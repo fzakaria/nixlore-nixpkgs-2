@@ -1,72 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "dlesl" <dlesl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.markdown: explicit checkPhase
-Date: Tue, 18 May 2021 15:13:34 +0000
-Message-ID: <123529.patch.45fccbfe3b34@nixpkgs.nixlore.dev>
-In-Reply-To: <123529@nixpkgs.nixlore.dev>
-References: <123529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add `beamDeps` argument to `rebar3Relx`
+Date: Tue, 18 May 2021 15:14:17 +0000
+Message-ID: <123384.rc634483586@nixpkgs.nixlore.dev>
+In-Reply-To: <123384.rc633682212@nixpkgs.nixlore.dev>
+References: <123384@nixpkgs.nixlore.dev> <123384.rc633682212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123529/commits/45fccbfe3b341a12b63cc99b490197358b4c0f06
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123384#discussion_r634483586
+X-GitHub-Login: dlesl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/markdown/default.nix       | 25 ++++++++++---------
- 1 file changed, 13 insertions(+), 12 deletions(-)
+> diff --git a/pkgs/development/beam-modules/rebar3-release.nix b/pkgs/development/beam-modules/rebar3-release.nix
+> @@ -27,28 +29,38 @@ let
+> [...]
+>      propagatedBuildInputs = [checkouts];
+>  
+>      dontStrip = true;
+>  
+>      inherit src;
+>  
+> -    setupHook = writeText "setupHook.sh" ''
+> -       addToSearchPath ERL_LIBS "$1/lib/erlang/lib/"
 
-diff --git a/pkgs/development/python-modules/markdown/default.nix b/pkgs/development/python-modules/markdown/default.nix
-index c0175a2e888b..c1eff88b926d 100644
---- a/pkgs/development/python-modules/markdown/default.nix
-+++ b/pkgs/development/python-modules/markdown/default.nix
-@@ -1,36 +1,37 @@
- { lib
- , buildPythonPackage
--, fetchPypi
--, setuptools
--, nose
--, pyyaml
- , pythonOlder
-+, fetchPypi
- , importlib-metadata
--, isPy3k
-+, pyyaml
-+, python
- }:
- 
- buildPythonPackage rec {
-   pname = "Markdown";
-   version = "3.3.4";
- 
-+  disabled = pythonOlder "3.6";
-+
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "31b5b491868dcc87d6c24b7e3d19a0d730d59d3e46f4eea6430a321bed387a49";
-   };
- 
--  propagatedBuildInputs = [
--    setuptools
--  ] ++ lib.optionals (pythonOlder "3.8") [
-+  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
-     importlib-metadata
-   ];
- 
--  disabled = !isPy3k;
-+  checkInputs = [ pyyaml ];
- 
--  checkInputs = [ nose pyyaml ];
-+  checkPhase = ''
-+    ${python.interpreter} -m unittest discover
-+  '';
- 
--  meta = {
-+  meta = with lib; {
-     description = "A Python implementation of John Gruber's Markdown with Extension support";
-     homepage = "https://github.com/Python-Markdown/markdown";
--    license = lib.licenses.bsd3;
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ dotlambda ];
-   };
- }
+My understanding of what happens (which might be incomplete) is that `buildRebar3` has [the same setup hook](https://github.com/NixOS/nixpkgs/blob/e097fa08c8c6908d3ed80952e30d6c984241fbd4/pkgs/development/beam-modules/build-rebar3.nix#L45). This ends up in a file in the final derivation under `nix-support/setup-hook`. When this derivation is added to `buildInputs`, as we do here (via `beamDeps`), [the setup hook will be executed](https://github.com/NixOS/nixpkgs/blob/e097fa08c8c6908d3ed80952e30d6c984241fbd4/pkgs/stdenv/generic/setup.sh#L499-L502), adding the libraries to `ERL_LIBS`, where rebar3 is able to find them and copy them into the final escript/release.
