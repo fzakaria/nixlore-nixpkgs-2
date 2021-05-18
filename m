@@ -1,87 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_scala=5F2=5F13:_2.13.5_=E2=86=92_2.13.6,_dotty:?= =?utf-8?q?_3.0.0-RC3_=E2=86=92_3.0.0?=
-Date: Tue, 18 May 2021 03:36:00 +0000
-Message-ID: <123441.c842800103@nixpkgs.nixlore.dev>
-In-Reply-To: <123441@nixpkgs.nixlore.dev>
-References: <123441@nixpkgs.nixlore.dev>
+Subject: Re: phosh: PIN unlock issue
+Date: Tue, 18 May 2021 03:37:19 +0000
+Message-ID: <123435.c842800465@nixpkgs.nixlore.dev>
+In-Reply-To: <123435@nixpkgs.nixlore.dev>
+References: <123435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123441#issuecomment-842800103
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123435#issuecomment-842800465
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123441` at a98f5738 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Ouch, that pam file is not testing for anything meaningful, so it shouldn't come as a surprise. Login works if you are not root.
 
-  2 packages built successfully:
+- pam_nologin is a PAM module that prevents users from logging into the system when /etc/nologin exists
+- pam_succeed_if.so is designed to succeed or fail authentication based on characteristics of the account belonging to the user being authenticated.
+- pam_securetty is a PAM module that allows root logins only if the user is logging in on a "secure" tty,
 
-- dotty
-- scala (scala_2_13)
+(Quoting from their individual manpages)
 
-  2 suggestions:
+> When using the manjaro bit verbatim, you just can't unlock!
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/compilers/scala/dotty.nix:14:3:
-```
-   |
-14 |   installPhase = ''
-   |   ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/compilers/scala/2.x.nix:40:3:
-```
-   |
-40 |   name = "scala-${version}";
-   |   ^
-```
-Near pkgs/development/compilers/scala/2.x.nix:38:10:
-```
-   |
-38 |   inherit version;
-   |          ^
-```
---------
-
-Result of `nixpkgs-review pr 123441` at a98f5738 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- dotty
-- scala (scala_2_13)
-- tests.trivial
-
-  2 suggestions:
-
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/compilers/scala/2.x.nix:40:3:
-```
-   |
-40 |   name = "scala-${version}";
-   |   ^
-```
-Near pkgs/development/compilers/scala/2.x.nix:38:10:
-```
-   |
-38 |   inherit version;
-   |          ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/compilers/scala/dotty.nix:14:3:
-```
-   |
-14 |   installPhase = ''
-   |   ^
-```
+Because we have no `system-local-login` pam.d file.
