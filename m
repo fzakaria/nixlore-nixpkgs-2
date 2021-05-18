@@ -1,27 +1,29 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picoscope: init at 6.14.44-4r5870
-Date: Tue, 18 May 2021 11:05:32 +0000
-Message-ID: <122160.rc634274201@nixpkgs.nixlore.dev>
-In-Reply-To: <122160.patch.3dedde77e26d@nixpkgs.nixlore.dev>
-References: <122160@nixpkgs.nixlore.dev> <122160.patch.3dedde77e26d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stgit: enable tests and install documentation
+Date: Tue, 18 May 2021 11:37:05 +0000
+Message-ID: <122370.rc634293564@nixpkgs.nixlore.dev>
+In-Reply-To: <122370.patch.37e713bf9fe6@nixpkgs.nixlore.dev>
+References: <122370@nixpkgs.nixlore.dev> <122370.patch.37e713bf9fe6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122160#discussion_r634274201
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122370#discussion_r634293564
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/electronics/picoscope/default.nix b/pkgs/applications/science/electronics/picoscope/default.nix
-> @@ -0,0 +1,131 @@
+> diff --git a/pkgs/applications/version-management/git-and-tools/stgit/default.nix b/pkgs/applications/version-management/git-and-tools/stgit/default.nix
+> @@ -11,16 +20,41 @@ python3Packages.buildPythonApplication rec {
 > [...]
+>  
+> -  postInstall = ''
+> -    installShellCompletion $out/share/stgit/completion/stg.fish
+> -    installShellCompletion --name stg $out/share/stgit/completion/stgit.bash
+> -    installShellCompletion --name _stg $out/share/stgit/completion/stgit.zsh
+> +  checkInputs = [ git perl ];
 > +
-> +    nativeBuildInputs = [ dpkg makeWrapper ];
-> +
-> +    dontConfigure = true;
-> +    dontBuild = true;
-> +
-> +    unpackPhase = ''
-> +      for source in ${toString srcs}; do
+> +  prePatch = ''
 
-For the sake of overrideability this should use the environment variable.
+```suggestion
+  postPatch = ''
+```
