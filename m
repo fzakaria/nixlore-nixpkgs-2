@@ -1,18 +1,77 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tests.trivial is always a changed path
-Date: Tue, 18 May 2021 20:54:10 +0000
-Message-ID: <123572.c843556041@nixpkgs.nixlore.dev>
-In-Reply-To: <123572@nixpkgs.nixlore.dev>
-References: <123572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koka: 2.1.1 -> 2.1.2
+Date: Tue, 18 May 2021 20:56:47 +0000
+Message-ID: <123574.c843557695@nixpkgs.nixlore.dev>
+In-Reply-To: <123574@nixpkgs.nixlore.dev>
+References: <123574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123572#issuecomment-843556041
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123574#issuecomment-843557695
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You're absolutely right, but I don't think I see the impact of this fact.
-It's not recursed into (no `recurseIntoAttrs`/`recurseForDerivations`) and it's not even built by ofborg. #123369
+Result of `nixpkgs-review pr 123574` at 34bb81e9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The test needs to compare `nix-store -q` results, but perhaps the actual evaluation can be removed from it; injected as store paths by the test runner instead. It won't make the test easier to read :(
+  2 packages built successfully:
+
+- koka
+- tests.trivial
+
+  6 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `hspec`.
+Near pkgs/development/compilers/koka/default.nix:3:31:
+```
+  |
+3 | , filepath, haskeline, hpack, hspec, hspec-core, json, lib, mtl
+  |                               ^
+```
+- warning: unused-argument
+
+Unused argument: `hspec-core`.
+Near pkgs/development/compilers/koka/default.nix:3:38:
+```
+  |
+3 | , filepath, haskeline, hpack, hspec, hspec-core, json, lib, mtl
+  |                                      ^
+```
+- warning: unused-argument
+
+Unused argument: `extra`.
+Near pkgs/development/compilers/koka/default.nix:2:63:
+```
+  |
+2 | , alex, array, base, bytestring, cond, containers, directory, extra
+  |                                                               ^
+```
+- warning: unused-argument
+
+Unused argument: `json`.
+Near pkgs/development/compilers/koka/default.nix:3:50:
+```
+  |
+3 | , filepath, haskeline, hpack, hspec, hspec-core, json, lib, mtl
+  |                                                  ^
+```
+- warning: unused-argument
+
+Unused argument: `filepath`.
+Near pkgs/development/compilers/koka/default.nix:3:3:
+```
+  |
+3 | , filepath, haskeline, hpack, hspec, hspec-core, json, lib, mtl
+  |   ^
+```
+- warning: unused-argument
+
+Unused argument: `regex-compat`.
+Near pkgs/development/compilers/koka/default.nix:4:20:
+```
+  |
+4 | , parsec, process, regex-compat, text, time }:
+  |                    ^
+```
