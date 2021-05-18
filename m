@@ -1,46 +1,70 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pulsectl: 21.5.0 -> 21.5.17
-Date: Tue, 18 May 2021 03:01:37 +0000
-Message-ID: <123443.patch.9a15638c3215@nixpkgs.nixlore.dev>
-In-Reply-To: <123443@nixpkgs.nixlore.dev>
-References: <123443@nixpkgs.nixlore.dev>
+Subject: dotnet-sdk: "Permission denied to modify the '/nix/store/*-dotnet-sdk-2.1.810/sdk/NuGetFallbackFolder' folder."
+Date: Tue, 18 May 2021 03:06:55 +0000
+Message-ID: <123444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123443/commits/9a15638c32152b6e75e042405afb50089b9f9803
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123444
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pulsectl/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+**Describe the bug**
+When running `dotnet fsi`, it always throws up a warning:
+```
+[nix-shell:~]$ dotnet fsi
 
-diff --git a/pkgs/development/python-modules/pulsectl/default.nix b/pkgs/development/python-modules/pulsectl/default.nix
-index 378e37ec69df..8af58a2565eb 100644
---- a/pkgs/development/python-modules/pulsectl/default.nix
-+++ b/pkgs/development/python-modules/pulsectl/default.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "pulsectl";
--  version = "21.5.0";
-+  version = "21.5.17";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "11dw8hij1vzqawlv5l1ax6i2zw6p4ccn4ww3v6q1kdmrwk46vi7r";
-+    sha256 = "1826wz4d7qnlwl5csnjds1xh9ainicj2s004hlwv54bdvwx2ny1z";
-   };
- 
-   patches = [
-@@ -24,7 +24,8 @@ buildPythonPackage rec {
-   checkInputs = [ pulseaudio ];
- 
-   checkPhase = ''
--    ${python.interpreter} -m unittest pulsectl.tests.all
-+    export HOME=$TMPDIR
-+    ${python.interpreter} -m unittest discover
-   '';
- 
-   meta = with lib; {
+Permission denied to modify the '/nix/store/4kya87xwmj81xbpf70inpmyjjhp3bww1-dotnet-sdk-2.1.810/sdk/NuGetFallbackFolder' folder.
+
+Here are some options to fix this error:
+----------------------------------------
+1. Re-run this command with elevated access.
+2. Disabled the first run experience by setting the environment variable DOTNET_SKIP_FIRST_TIME_EXPERIENCE to true.
+3. Copy the .NET Core SDK to a non-protected location and use it from there.
+    
+
+Microsoft (R) F# Interactive version 10.4.0 for F# 4.6
+Copyright (c) Microsoft Corporation. All Rights Reserved.
+
+For help type #help;;
+
+> 
+```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-shell -p dotnet-sdk`
+2. `dotnet fsi`
+
+**Expected behavior**
+Could add the `DOTNET_SKIP_FIRST_TIME_EXPERIENCE` env var to avoid this?
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.0-73-generic, Ubuntu, 20.04.2 LTS (Focal Fossa)`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.7`
+ - channels(skainswo): `"home-manager, nixgl, nixpkgs-21.05pre289536.c58b97674b1"`
+ - nixpkgs: `/home/skainswo/.nix-defexpr/channels/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: dotnet-sdk
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/123444
