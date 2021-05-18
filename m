@@ -1,22 +1,15 @@
 From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pihole-ftl: init at 5.8.1
-Date: Tue, 18 May 2021 01:29:06 +0000
-Message-ID: <108055.rc633967998@nixpkgs.nixlore.dev>
-In-Reply-To: <108055.patch.239c301752b1@nixpkgs.nixlore.dev>
-References: <108055@nixpkgs.nixlore.dev> <108055.patch.239c301752b1@nixpkgs.nixlore.dev>
+Date: Tue, 18 May 2021 01:29:44 +0000
+Message-ID: <108055.r661552140@nixpkgs.nixlore.dev>
+In-Reply-To: <108055@nixpkgs.nixlore.dev>
+References: <108055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108055#discussion_r633967998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108055#pullrequestreview-661552140
 X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/pihole-ftl/default.nix b/pkgs/tools/networking/pihole-ftl/default.nix
-> @@ -0,0 +1,50 @@
-> +{ cmake
-> +, fetchFromGitHub
-> +, gmp
-> +, lib
-
-`lib` should be the first input in this list. Following that, the inputs should be sorted in order of usage below.
+I look forward to getting this into Nixpkgs so I can ditch my old Pi that's showing its age :)
