@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: 6.5 -> 6.6
-Date: Tue, 18 May 2021 10:36:33 +0000
-Message-ID: <119983.c843057849@nixpkgs.nixlore.dev>
-In-Reply-To: <119983@nixpkgs.nixlore.dev>
-References: <119983@nixpkgs.nixlore.dev>
+Subject: Re: gnome-control-center installed brakes wayland programs
+Date: Tue, 18 May 2021 11:07:10 +0000
+Message-ID: <119769.c843076903@nixpkgs.nixlore.dev>
+In-Reply-To: <119769@nixpkgs.nixlore.dev>
+References: <119769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119983#issuecomment-843057849
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119769#issuecomment-843076903
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please also make sure to address https://github.com/NixOS/nixpkgs/issues/120705.
+GNOME 40 moves some schemas around breaking expectation of GTK. Since GTK update has been merged, this should be fixed on nixos-unstable.
