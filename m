@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages*.clang: fix linker invocation with LLVMgold plugin
-Date: Tue, 18 May 2021 17:29:38 +0000
-Message-ID: <123551@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages*.clang: fix linker invocation with LLVMgold plugin
+Date: Tue, 18 May 2021 17:29:39 +0000
+Message-ID: <123551.patch.3530837417da@nixpkgs.nixlore.dev>
+In-Reply-To: <123551@nixpkgs.nixlore.dev>
+References: <123551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123551
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123551/commits/3530837417da13076a2c8412de2c0c385dfbd648
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -30,77 +32,352 @@ clang to use a hard coded path to `${libllvm.lib}/lib` for discovering
 `LLVMgold.so`.
 
 Resolves #123361.
-
-Drawback of this that the patch is not upstreamable at all and may become a
-maintenance burden. An alternative solution would be to continue symlinking,
-moving the symlink for `LLVMgold.so` from `$lib` to `$out`.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ .../compilers/llvm/10/clang/default.nix           | 11 +++++------
+ .../compilers/llvm/11/clang/default.nix           | 11 +++++------
+ .../compilers/llvm/12/clang/default.nix           | 11 +++++------
+ .../compilers/llvm/5/clang/LLVMgold-path.patch    | 14 ++++++++++++++
+ .../compilers/llvm/5/clang/default.nix            | 11 +++++------
+ .../compilers/llvm/6/clang/default.nix            | 11 +++++------
+ .../compilers/llvm/7/clang/default.nix            | 11 +++++------
+ .../compilers/llvm/8/clang/default.nix            | 11 +++++------
+ .../compilers/llvm/9/clang/default.nix            | 11 +++++------
+ .../llvm/clang-11-12-LLVMgold-path.patch          | 13 +++++++++++++
+ .../compilers/llvm/clang-6-10-LLVMgold-path.patch | 15 +++++++++++++++
+ 11 files changed, 82 insertions(+), 48 deletions(-)
+ create mode 100644 pkgs/development/compilers/llvm/5/clang/LLVMgold-path.patch
+ create mode 100644 pkgs/development/compilers/llvm/clang-11-12-LLVMgold-path.patch
+ create mode 100644 pkgs/development/compilers/llvm/clang-6-10-LLVMgold-path.patch
 
-Tested in the following manner:
-```nix
-{ pkgs ? import ./. { } }:
-
-let
-  testBuild = llvmPackages:
-    pkgs.runCommandWith {
-      name = "test-${llvmPackages.clang-unwrapped.name}";
-      inherit (llvmPackages) stdenv;
-      derivationArgs = {
-        test = ''
-          #include <stdio.h>
-          int main() {
-            puts("Hello");
-            return 0;
-          }
-        '';
-        passAsFile = [ "test" ];
-      };
-    } ''
-      $CC -o $out -flto -x c $testPath
-    '';
-in
-  builtins.map testBuild [
-    pkgs.llvmPackages_5
-    pkgs.llvmPackages_6
-    pkgs.llvmPackages_7
-    pkgs.llvmPackages_8
-    pkgs.llvmPackages_9
-    pkgs.llvmPackages_10
-    pkgs.llvmPackages_11
-    pkgs.llvmPackages_12
-  ]
-
-```
-```console
-$ nix-build test.nix
-/nix/store/kyhxyd24gpx7zals2gn6wxa75xnk3mwp-test-clang-5.0.2
-/nix/store/nixj9by6lmsg7n75d92bakvcb63jf0jf-test-clang-6.0.1
-/nix/store/qn97crvm3z6hp5j1hg98kn4pgccb7y0g-test-clang-7.1.0
-/nix/store/lhq9jkwzs2shpi96yv9kg2ii71p1fq9s-test-clang-8.0.1
-/nix/store/fq99xc97zk1lgl5ylfh2acn5h744fj51-test-clang-9.0.1
-/nix/store/xfllpp4w0yzkzbxjk590chr8kb8gjs63-test-clang-10.0.1
-/nix/store/mjw6lhf3mk4b3l6hs44zcm29wlkl3jyp-test-clang-11.1.0
-/nix/store/9zr0rjhp2q80s63iplfa4lykpjwf3zja-test-clang-12.0.0
-```
-(Note that this was tested against the merge-base of staging and staging-next to lessen required rebuilds for testing.)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/123551
-base-commit: 6543c0558b511fa5986f5aa4d0331bee0a8e357b
+diff --git a/pkgs/development/compilers/llvm/10/clang/default.nix b/pkgs/development/compilers/llvm/10/clang/default.nix
+index e0c52651cadc..b42f40b96943 100644
+--- a/pkgs/development/compilers/llvm/10/clang/default.nix
++++ b/pkgs/development/compilers/llvm/10/clang/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, llvm_meta, fetch, cmake, libxml2, libllvm, version, clang-tools-extra_src, python3
++{ lib, stdenv, llvm_meta, fetch, substituteAll, cmake, libxml2, libllvm, version, clang-tools-extra_src, python3
+ , buildLlvmTools
+ , fixDarwinDylibNames
+ , enableManpages ? false
+@@ -46,6 +46,10 @@ let
+       # https://reviews.llvm.org/D51899
+       ./compiler-rt-baremetal.patch
+       ./gnu-install-dirs.patch
++      (substituteAll {
++        src = ../../clang-6-10-LLVMgold-path.patch;
++        libllvmLibdir = "${libllvm.lib}/lib";
++      })
+     ];
+ 
+     postPatch = ''
+@@ -64,12 +68,7 @@ let
+ 
+     outputs = [ "out" "lib" "dev" "python" ];
+ 
+-    # Clang expects to find LLVMgold in its own prefix
+     postInstall = ''
+-      if [ -e ${libllvm.lib}/lib/LLVMgold.so ]; then
+-        ln -sv ${libllvm.lib}/lib/LLVMgold.so $lib/lib
+-      fi
+-
+       ln -sv $out/bin/clang $out/bin/cpp
+ 
+       # Move libclang to 'lib' output
+diff --git a/pkgs/development/compilers/llvm/11/clang/default.nix b/pkgs/development/compilers/llvm/11/clang/default.nix
+index f23394a8b754..07e5326128aa 100644
+--- a/pkgs/development/compilers/llvm/11/clang/default.nix
++++ b/pkgs/development/compilers/llvm/11/clang/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, llvm_meta, fetch, fetchpatch, cmake, libxml2, libllvm, version, clang-tools-extra_src, python3
++{ lib, stdenv, llvm_meta, fetch, fetchpatch, substituteAll, cmake, libxml2, libllvm, version, clang-tools-extra_src, python3
+ , buildLlvmTools
+ , fixDarwinDylibNames
+ , enableManpages ? false
+@@ -57,6 +57,10 @@ let
+         excludes = [ "docs/*" "test/*" ];
+         sha256 = "0gxgmi0qbm89mq911dahallhi8m6wa9vpklklqmxafx4rplrr8ph";
+       })
++      (substituteAll {
++        src = ../../clang-11-12-LLVMgold-path.patch;
++        libllvmLibdir = "${libllvm.lib}/lib";
++      })
+     ];
+ 
+     postPatch = ''
+@@ -75,12 +79,7 @@ let
+ 
+     outputs = [ "out" "lib" "dev" "python" ];
+ 
+-    # Clang expects to find LLVMgold in its own prefix
+     postInstall = ''
+-      if [ -e ${libllvm.lib}/lib/LLVMgold.so ]; then
+-        ln -sv ${libllvm.lib}/lib/LLVMgold.so $lib/lib
+-      fi
+-
+       ln -sv $out/bin/clang $out/bin/cpp
+ 
+       # Move libclang to 'lib' output
+diff --git a/pkgs/development/compilers/llvm/12/clang/default.nix b/pkgs/development/compilers/llvm/12/clang/default.nix
+index 3d1106dbc52c..dbd6ea1e1ac4 100644
+--- a/pkgs/development/compilers/llvm/12/clang/default.nix
++++ b/pkgs/development/compilers/llvm/12/clang/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, llvm_meta, fetch, cmake, libxml2, libllvm, version, clang-tools-extra_src, python3
++{ lib, stdenv, llvm_meta, fetch, substituteAll, cmake, libxml2, libllvm, version, clang-tools-extra_src, python3
+ , buildLlvmTools
+ , fixDarwinDylibNames
+ , enableManpages ? false
+@@ -44,6 +44,10 @@ let
+       ./purity.patch
+       # https://reviews.llvm.org/D51899
+       ./gnu-install-dirs.patch
++      (substituteAll {
++        src = ../../clang-11-12-LLVMgold-path.patch;
++        libllvmLibdir = "${libllvm.lib}/lib";
++      })
+     ];
+ 
+     postPatch = ''
+@@ -59,12 +63,7 @@ let
+ 
+     outputs = [ "out" "lib" "dev" "python" ];
+ 
+-    # Clang expects to find LLVMgold in its own prefix
+     postInstall = ''
+-      if [ -e ${libllvm.lib}/lib/LLVMgold.so ]; then
+-        ln -sv ${libllvm.lib}/lib/LLVMgold.so $lib/lib
+-      fi
+-
+       ln -sv $out/bin/clang $out/bin/cpp
+ 
+       # Move libclang to 'lib' output
+diff --git a/pkgs/development/compilers/llvm/5/clang/LLVMgold-path.patch b/pkgs/development/compilers/llvm/5/clang/LLVMgold-path.patch
+new file mode 100644
+index 000000000000..6a09c91b5132
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/5/clang/LLVMgold-path.patch
+@@ -0,0 +1,14 @@
++diff --git a/lib/Driver/ToolChains/CommonArgs.cpp b/lib/Driver/ToolChains/CommonArgs.cpp
++index 00bd60bc24bb..17416b0bd3c0 100644
++--- a/lib/Driver/ToolChains/CommonArgs.cpp
+++++ b/lib/Driver/ToolChains/CommonArgs.cpp
++@@ -376,8 +376,7 @@ void tools::AddGoldPlugin(const ToolChain &ToolChain, const ArgList &Args,
++   // as gold requires -plugin to come before any -plugin-opt that -Wl might
++   // forward.
++   CmdArgs.push_back("-plugin");
++-  std::string Plugin =
++-      ToolChain.getDriver().Dir + "/../lib" CLANG_LIBDIR_SUFFIX "/LLVMgold.so";
+++  std::string Plugin = "@libllvmLibdir@" "/LLVMgold.so";
++   CmdArgs.push_back(Args.MakeArgString(Plugin));
++ 
++   // Try to pass driver level flags relevant to LTO code generation down to
+diff --git a/pkgs/development/compilers/llvm/5/clang/default.nix b/pkgs/development/compilers/llvm/5/clang/default.nix
+index b5887a23c65e..df3d26139866 100644
+--- a/pkgs/development/compilers/llvm/5/clang/default.nix
++++ b/pkgs/development/compilers/llvm/5/clang/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, llvm_meta, fetch, cmake, libxml2, libllvm, version, clang-tools-extra_src, python3
++{ lib, stdenv, llvm_meta, fetch, substituteAll, cmake, libxml2, libllvm, version, clang-tools-extra_src, python3
+ , buildLlvmTools
+ , fixDarwinDylibNames
+ , enableManpages ? false
+@@ -43,6 +43,10 @@ let
+     patches = [
+       ./purity.patch
+       ./gnu-install-dirs.patch
++      (substituteAll {
++        src = ./LLVMgold-path.patch;
++        libllvmLibdir = "${libllvm.lib}/lib";
++      })
+     ];
+ 
+     postPatch = ''
+@@ -58,12 +62,7 @@ let
+ 
+     outputs = [ "out" "lib" "dev" "python" ];
+ 
+-    # Clang expects to find LLVMgold in its own prefix
+     postInstall = ''
+-      if [ -e ${libllvm.lib}/lib/LLVMgold.so ]; then
+-        ln -sv ${libllvm.lib}/lib/LLVMgold.so $lib/lib
+-      fi
+-
+       ln -sv $out/bin/clang $out/bin/cpp
+ 
+       # Move libclang to 'lib' output
+diff --git a/pkgs/development/compilers/llvm/6/clang/default.nix b/pkgs/development/compilers/llvm/6/clang/default.nix
+index eba9111d9d32..ee8859c159a1 100644
+--- a/pkgs/development/compilers/llvm/6/clang/default.nix
++++ b/pkgs/development/compilers/llvm/6/clang/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, llvm_meta, fetch, cmake, libxml2, libllvm, version, clang-tools-extra_src, python3
++{ lib, stdenv, llvm_meta, fetch, substituteAll, cmake, libxml2, libllvm, version, clang-tools-extra_src, python3
+ , buildLlvmTools
+ , fixDarwinDylibNames
+ , enableManpages ? false
+@@ -43,6 +43,10 @@ let
+     patches = [
+       ./purity.patch
+       ./gnu-install-dirs.patch
++      (substituteAll {
++        src = ../../clang-6-10-LLVMgold-path.patch;
++        libllvmLibdir = "${libllvm.lib}/lib";
++      })
+     ];
+ 
+     postPatch = ''
+@@ -58,12 +62,7 @@ let
+ 
+     outputs = [ "out" "lib" "dev" "python" ];
+ 
+-    # Clang expects to find LLVMgold in its own prefix
+     postInstall = ''
+-      if [ -e ${libllvm.lib}/lib/LLVMgold.so ]; then
+-        ln -sv ${libllvm.lib}/lib/LLVMgold.so $lib/lib
+-      fi
+-
+       ln -sv $out/bin/clang $out/bin/cpp
+ 
+       # Move libclang to 'lib' output
+diff --git a/pkgs/development/compilers/llvm/7/clang/default.nix b/pkgs/development/compilers/llvm/7/clang/default.nix
+index e1b031ad352b..afa1669ace61 100644
+--- a/pkgs/development/compilers/llvm/7/clang/default.nix
++++ b/pkgs/development/compilers/llvm/7/clang/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, llvm_meta, fetch, cmake, libxml2, libllvm, version, clang-tools-extra_src, python3
++{ lib, stdenv, llvm_meta, fetch, substituteAll, cmake, libxml2, libllvm, version, clang-tools-extra_src, python3
+ , buildLlvmTools
+ , fixDarwinDylibNames
+ , enableManpages ? false
+@@ -52,6 +52,10 @@ let
+       # needed for our bootstrapping to not interfere with C.
+       ./unwindlib.patch
+       ./gnu-install-dirs.patch
++      (substituteAll {
++        src = ../../clang-6-10-LLVMgold-path.patch;
++        libllvmLibdir = "${libllvm.lib}/lib";
++      })
+     ];
+ 
+     postPatch = ''
+@@ -70,12 +74,7 @@ let
+ 
+     outputs = [ "out" "lib" "dev" "python" ];
+ 
+-    # Clang expects to find LLVMgold in its own prefix
+     postInstall = ''
+-      if [ -e ${libllvm.lib}/lib/LLVMgold.so ]; then
+-        ln -sv ${libllvm.lib}/lib/LLVMgold.so $lib/lib
+-      fi
+-
+       ln -sv $out/bin/clang $out/bin/cpp
+ 
+       # Move libclang to 'lib' output
+diff --git a/pkgs/development/compilers/llvm/8/clang/default.nix b/pkgs/development/compilers/llvm/8/clang/default.nix
+index c3399dccd1d7..5cb7720d026f 100644
+--- a/pkgs/development/compilers/llvm/8/clang/default.nix
++++ b/pkgs/development/compilers/llvm/8/clang/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, llvm_meta, fetch, cmake, libxml2, libllvm, version, clang-tools-extra_src, python3
++{ lib, stdenv, llvm_meta, fetch, substituteAll, cmake, libxml2, libllvm, version, clang-tools-extra_src, python3
+ , buildLlvmTools
+ , fixDarwinDylibNames
+ , enableManpages ? false
+@@ -59,6 +59,10 @@ let
+       # make clang -xhip use $PATH to find executables
+       ./HIP-use-PATH-8.patch
+       ./gnu-install-dirs.patch
++      (substituteAll {
++        src = ../../clang-6-10-LLVMgold-path.patch;
++        libllvmLibdir = "${libllvm.lib}/lib";
++      })
+     ];
+ 
+     postPatch = ''
+@@ -77,12 +81,7 @@ let
+ 
+     outputs = [ "out" "lib" "dev" "python" ];
+ 
+-    # Clang expects to find LLVMgold in its own prefix
+     postInstall = ''
+-      if [ -e ${libllvm.lib}/lib/LLVMgold.so ]; then
+-        ln -sv ${libllvm.lib}/lib/LLVMgold.so $lib/lib
+-      fi
+-
+       ln -sv $out/bin/clang $out/bin/cpp
+ 
+       # Move libclang to 'lib' output
+diff --git a/pkgs/development/compilers/llvm/9/clang/default.nix b/pkgs/development/compilers/llvm/9/clang/default.nix
+index 700fcb414fce..c98b4a830c42 100644
+--- a/pkgs/development/compilers/llvm/9/clang/default.nix
++++ b/pkgs/development/compilers/llvm/9/clang/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, llvm_meta, fetch, cmake, libxml2, libllvm, version, clang-tools-extra_src, python3
++{ lib, stdenv, llvm_meta, fetch, substituteAll, cmake, libxml2, libllvm, version, clang-tools-extra_src, python3
+ , buildLlvmTools
+ , fixDarwinDylibNames
+ , enableManpages ? false
+@@ -52,6 +52,10 @@ let
+       # make clang -xhip use $PATH to find executables
+       ./HIP-use-PATH-9.patch
+       ./gnu-install-dirs.patch
++      (substituteAll {
++        src = ../../clang-6-10-LLVMgold-path.patch;
++        libllvmLibdir = "${libllvm.lib}/lib";
++      })
+     ];
+ 
+     postPatch = ''
+@@ -70,12 +74,7 @@ let
+ 
+     outputs = [ "out" "lib" "dev" "python" ];
+ 
+-    # Clang expects to find LLVMgold in its own prefix
+     postInstall = ''
+-      if [ -e ${libllvm.lib}/lib/LLVMgold.so ]; then
+-        ln -sv ${libllvm.lib}/lib/LLVMgold.so $lib/lib
+-      fi
+-
+       ln -sv $out/bin/clang $out/bin/cpp
+ 
+       # Move libclang to 'lib' output
+diff --git a/pkgs/development/compilers/llvm/clang-11-12-LLVMgold-path.patch b/pkgs/development/compilers/llvm/clang-11-12-LLVMgold-path.patch
+new file mode 100644
+index 000000000000..8f8991976f33
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/clang-11-12-LLVMgold-path.patch
+@@ -0,0 +1,13 @@
++diff --git a/lib/Driver/ToolChains/CommonArgs.cpp b/lib/Driver/ToolChains/CommonArgs.cpp
++index 6b6e276b8ce7..7896542a1202 100644
++--- a/lib/Driver/ToolChains/CommonArgs.cpp
+++++ b/lib/Driver/ToolChains/CommonArgs.cpp
++@@ -409,7 +409,7 @@ void tools::addLTOOptions(const ToolChain &ToolChain, const ArgList &Args,
++ 
++     SmallString<1024> Plugin;
++     llvm::sys::path::native(
++-        Twine(D.Dir) + "/../lib" CLANG_LIBDIR_SUFFIX "/LLVMgold" + Suffix,
+++        Twine("@libllvmLibdir@" "/LLVMgold") + Suffix,
++         Plugin);
++     CmdArgs.push_back(Args.MakeArgString(Plugin));
++   }
+diff --git a/pkgs/development/compilers/llvm/clang-6-10-LLVMgold-path.patch b/pkgs/development/compilers/llvm/clang-6-10-LLVMgold-path.patch
+new file mode 100644
+index 000000000000..93504316edf3
+--- /dev/null
++++ b/pkgs/development/compilers/llvm/clang-6-10-LLVMgold-path.patch
+@@ -0,0 +1,15 @@
++diff --git a/lib/Driver/ToolChains/CommonArgs.cpp b/lib/Driver/ToolChains/CommonArgs.cpp
++index 37ec73468570..b73e75aa6e59 100644
++--- a/lib/Driver/ToolChains/CommonArgs.cpp
+++++ b/lib/Driver/ToolChains/CommonArgs.cpp
++@@ -370,8 +370,8 @@ void tools::AddGoldPlugin(const ToolChain &ToolChain, const ArgList &Args,
++ #endif
++ 
++   SmallString<1024> Plugin;
++-  llvm::sys::path::native(Twine(ToolChain.getDriver().Dir) +
++-                              "/../lib" CLANG_LIBDIR_SUFFIX "/LLVMgold" +
+++  llvm::sys::path::native(Twine("@libllvmLibdir@"
+++                                "/LLVMgold") +
++                               Suffix,
++                           Plugin);
++   CmdArgs.push_back(Args.MakeArgString(Plugin));
