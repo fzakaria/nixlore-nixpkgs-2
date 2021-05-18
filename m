@@ -1,19 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] picoscope: init at 6.14.44-4r5870
-Date: Tue, 18 May 2021 12:24:25 +0000
-Message-ID: <123511.r662008384@nixpkgs.nixlore.dev>
-In-Reply-To: <123511@nixpkgs.nixlore.dev>
-References: <123511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] samblaster: fix darwin build
+Date: Tue, 18 May 2021 12:26:08 +0000
+Message-ID: <123503.r662010193@nixpkgs.nixlore.dev>
+In-Reply-To: <123503@nixpkgs.nixlore.dev>
+References: <123503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123511#pullrequestreview-662008384
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123503#pullrequestreview-662010193
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Hopefully someone with hardware could test this…
+LGTM
 
-Reviewed-by: 7c6f434c <7c6f434c@users.noreply.github.com>
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>
