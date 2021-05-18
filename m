@@ -1,100 +1,116 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/30] notejot: 1.6.3 -> 3.0.4
-Date: Tue, 18 May 2021 17:45:13 +0000
-Message-ID: <123556.patch.8352b700e9ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/30] bless: 0.6.2 -> 0.6.3
+Date: Tue, 18 May 2021 17:45:14 +0000
+Message-ID: <123556.patch.21ac35737efe@nixpkgs.nixlore.dev>
 In-Reply-To: <123556@nixpkgs.nixlore.dev>
 References: <123556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123556/commits/8352b700e9efdbbdf2fe7fcc1be5f08a07a1c5f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123556/commits/21ac35737efe9cb4ec285733671cf88b73f6dd14
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/notejot/default.nix | 46 ++++++++++++++--------
- 1 file changed, 30 insertions(+), 16 deletions(-)
+ pkgs/applications/editors/bless/default.nix | 55 ++++++++-------------
+ 1 file changed, 20 insertions(+), 35 deletions(-)
 
-diff --git a/pkgs/applications/misc/notejot/default.nix b/pkgs/applications/misc/notejot/default.nix
-index 724d9285ec2b..bd30fa2bb211 100644
---- a/pkgs/applications/misc/notejot/default.nix
-+++ b/pkgs/applications/misc/notejot/default.nix
-@@ -1,15 +1,30 @@
--{ lib, stdenv, fetchFromGitHub, nix-update-script, vala, pkg-config, meson, ninja, python3, pantheon
--, gtk3, gtksourceview, json-glib, libgee, wrapGAppsHook }:
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, gtk4
-+, gtksourceview
-+, json-glib
-+, libadwaita
-+, libgee
+diff --git a/pkgs/applications/editors/bless/default.nix b/pkgs/applications/editors/bless/default.nix
+index 24fc8440bbd7..e613747aeab1 100644
+--- a/pkgs/applications/editors/bless/default.nix
++++ b/pkgs/applications/editors/bless/default.nix
+@@ -1,73 +1,58 @@
+ { lib, stdenv
+ , fetchFromGitHub
+-, autoreconfHook
+ , pkg-config
+ , mono
 +, meson
 +, ninja
-+, nix-update-script
-+, pantheon
-+, pkg-config
+ , gtk-sharp-2_0
+ , gettext
+ , makeWrapper
+ , glib
+ , gtk2-x11
+-, gnome2
++, libxslt
++, docbook_xsl
 +, python3
-+, vala
-+, wrapGAppsHook
-+}:
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "notejot";
--  version = "1.6.3";
-+  version = "3.0.4";
+   pname = "bless";
+-  version = "0.6.2";
++  version = "0.6.3";
  
    src = fetchFromGitHub {
-     owner = "lainsce";
+     owner = "afrantzis";
      repo = pname;
-     rev = version;
--    sha256 = "170dzgd6cnf2k3hfifjysmdggpskx6v1pjmblqgbwaj2d3snf3h8";
-+    hash = "sha256-p8rca3PsnT/3Lp6W30VvqR9aPr6EIuNrH5gsxL0lZ0Q=";
+     rev = "v${version}";
+-    sha256 = "04ra2mcx3pkhzbhcz0zwfmbpqj6cwisrypi6xbc2d6pxd4hdafn1";
++    hash = "sha256-rS+vJX0y9v1TiPsRfABroHiTuENQKEOxNsyKwagRuHM=";
    };
+ 
++  postPatch = ''
++    sed "s|get_option('tests')|false|g" -i meson.build
++    patchShebangs .
++  '';
++
+   buildInputs = [
+     gtk-sharp-2_0
+     mono
+     # runtime only deps
+     glib
+     gtk2-x11
+-    gnome2.libglade
+   ];
  
    nativeBuildInputs = [
-@@ -20,31 +35,30 @@ stdenv.mkDerivation rec {
-     python3
-     wrapGAppsHook
-   ];
--
-   buildInputs = [
--    gtk3
-+    gtk4
-     gtksourceview
-     json-glib
-+    libadwaita
-     libgee
-     pantheon.elementary-icon-theme
-     pantheon.granite
+     pkg-config
+-    autoreconfHook
++    meson
++    ninja
+     gettext
+     makeWrapper
++    libxslt
++    docbook_xsl
++    python3
    ];
  
-   postPatch = ''
--    patchShebangs meson/post_install.py
-+    chmod +x build-aux/post_install.py
-+    patchShebangs build-aux/post_install.py
-   '';
- 
--  passthru = {
--    updateScript = nix-update-script {
--      attrPath = pname;
--    };
--  };
+-  configureFlags = [
+-    # scrollkeeper is a gnome2 package, so it must be old and we shouldn't really support it
+-    # NOTE: that sadly doesn't turn off the compilation of the manual with scrollkeeper, so we have to fake the binaries below
+-    "--without-scrollkeeper"
+-  ];
 -
+-  autoreconfPhase = ''
+-    mkdir _bin
+-
+-    # this fakes the scrollkeeper commands, to keep the build happy
+-    for f in scrollkeeper-preinstall scrollkeeper-update; do
+-      echo "true" > ./_bin/$f
+-      chmod +x ./_bin/$f
+-    done
+-
+-    export PATH="$PWD/_bin:$PATH"
+-
+-    # and it also wants to install that file
+-    touch ./doc/user/bless-manual.omf
+-
+-    # patch mono path
+-    sed "s|^mono|${mono}/bin/mono|g" -i src/bless-script.in
+-
+-    ./autogen.sh
+-    '';
+-
+   preFixup = ''
+-    MPATH="${gtk-sharp-2_0}/lib/mono/gtk-sharp-2.0:${glib.out}/lib:${gtk2-x11}/lib:${gnome2.libglade}/lib:${gtk-sharp-2_0}/lib"
+-    wrapProgram $out/bin/bless --prefix MONO_PATH : "$MPATH" --prefix LD_LIBRARY_PATH : "$MPATH"
+-    '';
++    MPATH="${gtk-sharp-2_0}/lib/mono/gtk-sharp-2.0:${glib.out}/lib:${gtk2-x11}/lib:${gtk-sharp-2_0}/lib"
++    wrapProgram $out/bin/bless --prefix MONO_PATH : "$MPATH" --prefix LD_LIBRARY_PATH : "$MPATH" --prefix PATH : ${lib.makeBinPath [ mono ]}
++  '';
+ 
    meta = with lib; {
--    description = "Stupidly-simple sticky notes applet";
-     homepage = "https://github.com/lainsce/notejot";
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ ];
-+    description = "Stupidly-simple sticky notes applet";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ AndersonTorres ];
-     platforms = platforms.linux;
-   };
-+
-+  passthru.updateScript = nix-update-script {
-+    attrPath = pname;
-+  };
- }
+     homepage = "https://github.com/afrantzis/bless";
