@@ -1,15 +1,27 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/borgbackup: Document wrapper script and show excludes file path
-Date: Tue, 18 May 2021 16:31:33 +0000
-Message-ID: <107938.c843328529@nixpkgs.nixlore.dev>
-In-Reply-To: <107938@nixpkgs.nixlore.dev>
-References: <107938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pihole-ftl: init at 5.8.1
+Date: Tue, 18 May 2021 17:20:56 +0000
+Message-ID: <108055.rc634600323@nixpkgs.nixlore.dev>
+In-Reply-To: <108055.rc633968596@nixpkgs.nixlore.dev>
+References: <108055@nixpkgs.nixlore.dev> <108055.rc633968596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107938#issuecomment-843328529
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108055#discussion_r634600323
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, this PR documents the generated wrappers.
+> diff --git a/pkgs/tools/networking/pihole-ftl/default.nix b/pkgs/tools/networking/pihole-ftl/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +, nettle
+> +, readline
+> +, stdenv
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "pihole-ftl";
+> +  version = "5.7";
+
+The manual doesn't say anything about hardening flags that can disable werror. So I think just replacing it with the empty string is fine.
