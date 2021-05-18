@@ -1,15 +1,16 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] picoscope: init at 6.14.44-4r5870
-Date: Tue, 18 May 2021 16:34:43 +0000
-Message-ID: <123511.c843330771@nixpkgs.nixlore.dev>
-In-Reply-To: <123511@nixpkgs.nixlore.dev>
-References: <123511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cloudflared: init
+Date: Tue, 18 May 2021 16:39:33 +0000
+Message-ID: <123432.c843337935@nixpkgs.nixlore.dev>
+In-Reply-To: <123432@nixpkgs.nixlore.dev>
+References: <123432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123511#issuecomment-843330771
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123432#issuecomment-843337935
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great! I rebased it and it works on mono6 now.
+/marvin opt-in
+/status needs_reviewer
