@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] brscan5: init at 1.2.6-0
-Date: Tue, 18 May 2021 10:52:38 +0000
-Message-ID: <123426.rc634265851@nixpkgs.nixlore.dev>
-In-Reply-To: <123426.patch.a9b7300f6fac@nixpkgs.nixlore.dev>
-References: <123426@nixpkgs.nixlore.dev> <123426.patch.a9b7300f6fac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.spacy: 3.0.5 -> 3.0.6
+Date: Tue, 18 May 2021 10:54:48 +0000
+Message-ID: <123461.rc634267157@nixpkgs.nixlore.dev>
+In-Reply-To: <123461.patch.91b9bbe38c16@nixpkgs.nixlore.dev>
+References: <123461@nixpkgs.nixlore.dev> <123461.patch.91b9bbe38c16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123426#discussion_r634265851
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123461#discussion_r634267157
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/sane/backends/brscan5/default.nix b/pkgs/applications/graphics/sane/backends/brscan5/default.nix
-> @@ -0,0 +1,106 @@
+> diff --git a/pkgs/development/python-modules/srsly/default.nix b/pkgs/development/python-modules/srsly/default.nix
+> @@ -13,13 +13,13 @@
 > [...]
-> +in
-> +stdenv.mkDerivation rec {
-> +  pname = "brscan5";
-> +  version = "1.2.6-0";
-> +  src = {
-> +    "i686-linux" = fetchurl {
-> +      url = "http://download.brother.com/welcome/dlf104033/${pname}-${version}.i386.deb";
-> +      sha256 = lib.fakeHash;
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "e29730be53015970e4a59050e8e9f9be44d762108a617df56c9dfc981b515ab7";
+> +    hash = "sha256-sPKuwKMp5ufnQqCmDpmnSWjKKb5x81xcTeIh4ygXaSY=";
+>    };
+>  
+>    nativeBuildInputs = [ cython ];
 
-Missing hash.
+pytest no longer runs tests. Do the tests now work in the sandbox?
+
+Also unused input pathlib.
