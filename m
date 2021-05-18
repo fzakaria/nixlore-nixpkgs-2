@@ -1,17 +1,15 @@
-From: "savannidgerinel" <savannidgerinel@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.0.33-53.BETA -> 8.0.34-stable
-Date: Tue, 18 May 2021 20:09:41 +0000
-Message-ID: <123515.c843520709@nixpkgs.nixlore.dev>
-In-Reply-To: <123515@nixpkgs.nixlore.dev>
-References: <123515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: restore aliases
+Date: Tue, 18 May 2021 20:15:58 +0000
+Message-ID: <123402.merged.1621368958@nixpkgs.nixlore.dev>
+In-Reply-To: <123402@nixpkgs.nixlore.dev>
+References: <123402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123515#issuecomment-843520709
-X-GitHub-Login: savannidgerinel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123402
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry to be a broken record, but: looks like the commit title didn't change grimacing
-
-Maybe this time I actually fixed it. :|
+Merged into master as ab205c5de10ea343ad404c55b23154abc3479827.
