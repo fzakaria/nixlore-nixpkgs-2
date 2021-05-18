@@ -1,24 +1,42 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Refactor GHC expressions
-Date: Tue, 18 May 2021 23:29:17 +0000
-Message-ID: <123599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tests.trivial: Avoid evaluation and ${pkgs.path} dep
+Date: Tue, 18 May 2021 23:36:13 +0000
+Message-ID: <123597.c843635851@nixpkgs.nixlore.dev>
+In-Reply-To: <123597@nixpkgs.nixlore.dev>
+References: <123597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123599
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123597#issuecomment-843635851
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For lack of a better place my attempt at a to do list (feel free to edit and expand):
+Result of `nixpkgs-review pr 123597` at 35406647 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-* [x] Use new `stdenv.targetPlatform.linker` to check for gold
-* [ ] Separate wrapper from compiler derivation 
-* [x] Generic expression if possible
-* [ ] Support same set of features for all expressions as far as possible
-* [ ] Always build a cross compiler
+  1 package built successfully:
 
-cc @NixOS/haskell
+- tests.trivial
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/123599
+  2 suggestions:
+
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near nixos/lib/testing-python.nix:79:7:
+```
+   |
+79 |       buildCommand =
+   |       ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near nixos/lib/testing-python.nix:79:7:
+```
+   |
+79 |       buildCommand =
+   |       ^
+```
