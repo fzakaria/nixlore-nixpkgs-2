@@ -1,26 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] picoscope: init at 6.14.44-4r5870
-Date: Tue, 18 May 2021 12:51:33 +0000
-Message-ID: <123511.c843143784@nixpkgs.nixlore.dev>
-In-Reply-To: <123511@nixpkgs.nixlore.dev>
-References: <123511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retroshare: drop
+Date: Tue, 18 May 2021 12:56:29 +0000
+Message-ID: <123345.c843147258@nixpkgs.nixlore.dev>
+In-Reply-To: <123345@nixpkgs.nixlore.dev>
+References: <123345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123511#issuecomment-843143784
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123345#issuecomment-843147258
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123511` at 6e2bf70c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- picoscope <https://gist.github.com/e85a2b8c6030d612194c490b289ba012>
-
-  1 package built successfully:
-
-- tests.trivial
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+I'm not actually interested in Retroshare, I was just commenting on an old issue.
