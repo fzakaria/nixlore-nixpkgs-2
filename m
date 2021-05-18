@@ -1,15 +1,18 @@
-From: "futile" <futile@users.noreply.github.com>
+From: "mentalblock" <mentalblock@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] qtile: 0.0.16 -> 0.0.17
-Date: Tue, 18 May 2021 18:05:22 +0000
-Message-ID: <123257.c843409950@nixpkgs.nixlore.dev>
-In-Reply-To: <123257@nixpkgs.nixlore.dev>
-References: <123257@nixpkgs.nixlore.dev>
+Subject: Re: Minikube's kube-proxy fails
+Date: Tue, 18 May 2021 18:08:09 +0000
+Message-ID: <123315.c843411730@nixpkgs.nixlore.dev>
+In-Reply-To: <123315@nixpkgs.nixlore.dev>
+References: <123315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123257#issuecomment-843409950
-X-GitHub-Login: futile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123315#issuecomment-843411730
+X-GitHub-Login: mentalblock
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for doing the update! I can help out if there's something to do (NixOS on x86_64-linux), and will give running this as my local `qtile` a try.
+This seems to be related to a kernel upgrade. These are related issues:
+https://github.com/kubernetes-sigs/kind/issues/2240
+
+Seems the problem originates from a kernel upgrade. There is a workaround mentioned https://serverfault.com/questions/1063166/kube-proxy-wont-start-in-minikube-because-of-permission-denied-issue-with-proc
