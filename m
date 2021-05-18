@@ -1,41 +1,61 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rxvt-unicode: 9.22 -> 9.26
-Date: Tue, 18 May 2021 22:08:27 +0000
-Message-ID: <123590.patch.502885a3de71@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rxvt, mrxvt, eterm: Mark vulnerable to unexpected command execution
+Date: Tue, 18 May 2021 22:08:28 +0000
+Message-ID: <123590.patch.b4322b49eb0c@nixpkgs.nixlore.dev>
 In-Reply-To: <123590@nixpkgs.nixlore.dev>
 References: <123590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123590/commits/502885a3de712d8f675d5b769654611f497e4860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123590/commits/b4322b49eb0c6892574bb5ed7c6722684063522c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d6c64b2816f7fc221155fbb9b4b0371dcec0a769)
+https://www.openwall.com/lists/oss-security/2021/05/17/1
+(cherry picked from commit 6205c47b025bf88abad32dd621bd2a3c68083505)
 ---
- pkgs/applications/misc/rxvt-unicode/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/eterm/default.nix | 3 +++
+ pkgs/applications/misc/mrxvt/default.nix | 3 +++
+ pkgs/applications/misc/rxvt/default.nix  | 3 +++
+ 3 files changed, 9 insertions(+)
 
-diff --git a/pkgs/applications/misc/rxvt-unicode/default.nix b/pkgs/applications/misc/rxvt-unicode/default.nix
-index 6512f402ffbd..5fe6536539d6 100644
---- a/pkgs/applications/misc/rxvt-unicode/default.nix
-+++ b/pkgs/applications/misc/rxvt-unicode/default.nix
-@@ -9,7 +9,7 @@
- 
- let
-   pname = "rxvt-unicode";
--  version = "9.22";
-+  version = "9.26";
-   description = "A clone of the well-known terminal emulator rxvt";
- 
-   desktopItem = makeDesktopItem {
-@@ -31,7 +31,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "http://dist.schmorp.de/rxvt-unicode/Attic/rxvt-unicode-${version}.tar.bz2";
--    sha256 = "1pddjn5ynblwfrdmskylrsxb9vfnk3w4jdnq2l8xn2pspkljhip9";
-+    sha256 = "12y9p32q0v7n7rhjla0j2g9d5rj2dmwk20c9yhlssaaxlawiccb4";
+diff --git a/pkgs/applications/misc/eterm/default.nix b/pkgs/applications/misc/eterm/default.nix
+index b51acd9fa728..c6c1a0ab1296 100644
+--- a/pkgs/applications/misc/eterm/default.nix
++++ b/pkgs/applications/misc/eterm/default.nix
+@@ -22,5 +22,8 @@ stdenv.mkDerivation rec {
+     license = licenses.bsd2;
+     maintainers = [ maintainers.AndersonTorres ];
+     platforms = platforms.linux;
++    knownVulnerabilities = [
++      "Usage of ANSI escape sequences causes unexpected newline-termination, leading to unexpected command execution (https://www.openwall.com/lists/oss-security/2021/05/17/1)"
++    ];
    };
- 
-   buildInputs =
+ }
+diff --git a/pkgs/applications/misc/mrxvt/default.nix b/pkgs/applications/misc/mrxvt/default.nix
+index 4dc70133ec47..7b8c8104035b 100644
+--- a/pkgs/applications/misc/mrxvt/default.nix
++++ b/pkgs/applications/misc/mrxvt/default.nix
+@@ -36,5 +36,8 @@ stdenv.mkDerivation {
+     homepage = "https://sourceforge.net/projects/materm";
+     license = licenses.gpl2;
+     platforms = platforms.linux;
++    knownVulnerabilities = [
++      "Usage of ANSI escape sequences causes unexpected newline-termination, leading to unexpected command execution (https://www.openwall.com/lists/oss-security/2021/05/17/1)"
++    ];
+   };
+ }
+diff --git a/pkgs/applications/misc/rxvt/default.nix b/pkgs/applications/misc/rxvt/default.nix
+index c71973da13be..b8b66f5a71a8 100644
+--- a/pkgs/applications/misc/rxvt/default.nix
++++ b/pkgs/applications/misc/rxvt/default.nix
+@@ -35,5 +35,8 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ AndersonTorres ];
+     license = licenses.gpl2;
+     platforms = platforms.linux;
++    knownVulnerabilities = [
++      "Usage of ANSI escape sequences causes unexpected newline-termination, leading to unexpected command execution (https://www.openwall.com/lists/oss-security/2021/05/17/1)"
++    ];
+   };
+ }
