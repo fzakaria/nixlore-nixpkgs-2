@@ -1,36 +1,39 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] silicon: fix darwin build
-Date: Tue, 18 May 2021 11:48:25 +0000
-Message-ID: <123504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] silicon: fix darwin build
+Date: Tue, 18 May 2021 11:48:26 +0000
+Message-ID: <123504.patch.1f8d964c7778@nixpkgs.nixlore.dev>
+In-Reply-To: <123504@nixpkgs.nixlore.dev>
+References: <123504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123504/commits/1f8d964c77785ea61f2aae62f5568ee7c181b4e2
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-
-Hydra failure: https://hydra.nixos.org/build/142991185/nixlog/1
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123504
-base-commit: c6812829db72c1f09f71f9a4b91291d1ddbe5065
+ pkgs/tools/misc/silicon/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/silicon/default.nix b/pkgs/tools/misc/silicon/default.nix
+index c8b0090375c0..0436bd508434 100644
+--- a/pkgs/tools/misc/silicon/default.nix
++++ b/pkgs/tools/misc/silicon/default.nix
+@@ -9,6 +9,7 @@
+ , freetype
+ , libxcb
+ , python3
++, libiconv
+ , AppKit
+ , CoreText
+ , Security
+@@ -29,7 +30,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   buildInputs = [ llvmPackages.libclang expat freetype ]
+     ++ lib.optionals stdenv.isLinux [ libxcb ]
+-    ++ lib.optionals stdenv.isDarwin [ AppKit CoreText Security ];
++    ++ lib.optionals stdenv.isDarwin [ libiconv AppKit CoreText Security ];
+ 
+   nativeBuildInputs = [ cmake pkg-config ]
+     ++ lib.optionals stdenv.isLinux [ python3 ];
