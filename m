@@ -1,15 +1,36 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pyicu: 2.6 -> 2.7.3
-Date: Tue, 18 May 2021 11:40:07 +0000
-Message-ID: <123428.c843095451@nixpkgs.nixlore.dev>
-In-Reply-To: <123428@nixpkgs.nixlore.dev>
-References: <123428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] samblaster: fix darwin build
+Date: Tue, 18 May 2021 11:42:29 +0000
+Message-ID: <123503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123428#issuecomment-843095451
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123503
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't icu69 work? According to the changelog it should work.
+###### Motivation for this change
+
+ZHF: #122042
+cc @NixOS/nixos-release-managers
+
+Hydra failure: https://hydra.nixos.org/build/142940255/nixlog/1
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123503
+base-commit: c6812829db72c1f09f71f9a4b91291d1ddbe5065
