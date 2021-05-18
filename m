@@ -1,15 +1,33 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hcxtools: 6.1.6 -> 6.2.0
-Date: Tue, 18 May 2021 06:27:08 +0000
-Message-ID: <123451.merged.1621319228@nixpkgs.nixlore.dev>
-In-Reply-To: <123451@nixpkgs.nixlore.dev>
-References: <123451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.spacy_models: 2.3.0 -> 3.0.0
+Date: Tue, 18 May 2021 06:29:25 +0000
+Message-ID: <123208.r661685205@nixpkgs.nixlore.dev>
+In-Reply-To: <123208@nixpkgs.nixlore.dev>
+References: <123208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123451
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123208#pullrequestreview-661685205
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf639f5226f4fb516e6038726d5c3bd00799bd06.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 123208 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  11 packages built:
+
+- python38Packages.dawg-python
+- python38Packages.pymorphy2
+- python38Packages.pymorphy2-dicts-ru
+- python38Packages.spacy-alignments
+- python38Packages.spacy-pkuseg
+- python38Packages.spacy-transformers
+- python39Packages.dawg-python
+- python39Packages.pymorphy2
+- python39Packages.pymorphy2-dicts-ru
+- python39Packages.spacy-alignments
+- python39Packages.spacy-pkuseg
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
