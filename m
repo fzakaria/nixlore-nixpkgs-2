@@ -1,51 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qstopmotion: use ffmpeg instead of ffmpeg_3
-Date: Tue, 18 May 2021 09:32:58 +0000
-Message-ID: <123477.patch.f70656b81525@nixpkgs.nixlore.dev>
-In-Reply-To: <123477@nixpkgs.nixlore.dev>
-References: <123477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] avxsynth: drop
+Date: Tue, 18 May 2021 09:39:13 +0000
+Message-ID: <123478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123477/commits/f70656b81525e4ae7acd439082e3b4c01f7ef4a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123478
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FFmpeg isn't linked against, but the executable is used for rendering.
----
- pkgs/applications/video/qstopmotion/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/video/qstopmotion/default.nix b/pkgs/applications/video/qstopmotion/default.nix
-index 9a5bb5eb4620..469ba5b8eaa6 100644
---- a/pkgs/applications/video/qstopmotion/default.nix
-+++ b/pkgs/applications/video/qstopmotion/default.nix
-@@ -6,7 +6,7 @@
- , qtquickcontrols
- , qtimageformats
- , qtxmlpatterns
--, ffmpeg_3
-+, ffmpeg
- , guvcview
- , cmake
- , ninja
-@@ -40,7 +40,6 @@ mkDerivation rec {
-     v4l-utils
-     libv4l
-     pcre
--    ffmpeg_3
-     guvcview
-     qwt
-   ];
-@@ -64,6 +63,10 @@ mkDerivation rec {
-     grep -rl 'qwt' . | xargs sed -i 's@<qwt/qwt_slider.h>@<qwt_slider.h>@g'
-   '';
- 
-+  qtWrapperArgs = [
-+    "--prefix" "PATH" ":" (lib.makeBinPath [ ffmpeg ])
-+  ];
-+
-   meta = with lib; {
-     homepage = "http://www.qstopmotion.org";
-     description = "Create stopmotion animation with a (web)camera";
+###### Motivation for this change
+It was marked as broken in April 2018
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123478
+base-commit: a1d1f086c75554efdc9017d40590560abd8bbfc7
