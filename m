@@ -1,20 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] baresip: use ffmpeg instead of ffmpeg_3
-Date: Tue, 18 May 2021 10:27:59 +0000
-Message-ID: <123480.c843052846@nixpkgs.nixlore.dev>
-In-Reply-To: <123480@nixpkgs.nixlore.dev>
-References: <123480@nixpkgs.nixlore.dev>
+Subject: Re: `nix-shell -p bash` fails on missing outputs
+Date: Tue, 18 May 2021 10:30:38 +0000
+Message-ID: <123459.c843054324@nixpkgs.nixlore.dev>
+In-Reply-To: <123459@nixpkgs.nixlore.dev>
+References: <123459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123480#issuecomment-843052846
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123459#issuecomment-843054324
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123480` at 5db1f83e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- baresip
-- tests.trivial
+Problem solved: It was fixed on master 3 days ago but I was using an older nix from my system profile
