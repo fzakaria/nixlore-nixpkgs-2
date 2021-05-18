@@ -1,13 +1,13 @@
-From: "nessdoor" <nessdoor@users.noreply.github.com>
+From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/swap: add discardPolicy option
-Date: Tue, 18 May 2021 10:33:13 +0000
-Message-ID: <107728.rc634253535@nixpkgs.nixlore.dev>
+Date: Tue, 18 May 2021 12:18:04 +0000
+Message-ID: <107728.rc634321020@nixpkgs.nixlore.dev>
 In-Reply-To: <107728.rc634244945@nixpkgs.nixlore.dev>
 References: <107728@nixpkgs.nixlore.dev> <107728.rc634244945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107728#discussion_r634253535
-X-GitHub-Login: nessdoor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107728#discussion_r634321020
+X-GitHub-Login: ThibautMarty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +        before returning to the available pages pool. With "both", both policies are activated.  See
 > +        swapon(8) for more information.
 
-For future reference: line break at around 80 for human-readable text is the recommended style?
+The main problem was the lack of indentation, but yes I also wrapped it to 80 characters.
+There's no real rule:
+https://logs.nix.samueldr.com/nixos-dev/2021-05-18#1621331047-1621331140;
