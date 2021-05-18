@@ -1,17 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: CLING: `warning: argument unused during compilation: '-nostdinc++'`
-Date: Tue, 18 May 2021 19:52:54 +0000
-Message-ID: <123534.c843510269@nixpkgs.nixlore.dev>
-In-Reply-To: <123534@nixpkgs.nixlore.dev>
-References: <123534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qtile: 0.0.16 -> 0.0.17
+Date: Tue, 18 May 2021 19:53:50 +0000
+Message-ID: <123257.c843510848@nixpkgs.nixlore.dev>
+In-Reply-To: <123257@nixpkgs.nixlore.dev>
+References: <123257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123534#issuecomment-843510269
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123257#issuecomment-843510848
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We include both C and C++ standard headers. It doesn't seem harmful to have the C++ ones on the system path when you're in C mode. (When you run on a traditional Linux system, clang will look at normal system paths and usually find them anyway, I think. Not sure if it has special logic changing this in C mode.)
-
-Have you encountered any problems in C mode?
+Thanks, I'm currently working on a patch of qtile to make the tests work during derivation build which would facilitate the job of testers like you (who could then focus on non trivial bugs), It might take time considering all the tests but it's within reach.
