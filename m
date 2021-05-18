@@ -1,15 +1,36 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ultrastardx: 2020.4.0 -> 2021-04-03
-Date: Tue, 18 May 2021 07:04:33 +0000
-Message-ID: <123416.merged.1621321473@nixpkgs.nixlore.dev>
-In-Reply-To: <123416@nixpkgs.nixlore.dev>
-References: <123416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unpackerr: fix darwin build
+Date: Tue, 18 May 2021 07:08:01 +0000
+Message-ID: <123458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123416
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123458
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7cfce0e475eb78a18f554b2384a65de5d6c57a6.
+###### Motivation for this change
+
+ZHF: #122042
+cc @NixOS/nixos-release-managers
+
+Hydra failure: https://hydra.nixos.org/build/143298694/nixlog/3
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123458
+base-commit: d7cfce0e475eb78a18f554b2384a65de5d6c57a6
