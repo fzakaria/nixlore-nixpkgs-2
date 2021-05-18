@@ -1,15 +1,22 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tensorflow-lite: init at 2.5.0
-Date: Mon, 10 May 2021 16:28:20 +0000
-Message-ID: <96001.c836923976@nixpkgs.nixlore.dev>
-In-Reply-To: <96001@nixpkgs.nixlore.dev>
-References: <96001@nixpkgs.nixlore.dev>
+Subject: Re: texlab references rustc
+Date: Tue, 18 May 2021 13:57:22 +0000
+Message-ID: <95568.c843195159@nixpkgs.nixlore.dev>
+In-Reply-To: <95568@nixpkgs.nixlore.dev>
+References: <95568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/96001#issuecomment-836923976
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95568#issuecomment-843195159
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felschr I am, just hasn't been high priority. I will look into either finishing it up or closing it out this week.
+This is no longer a problem with the fix applied in #123414:
+
+https://github.com/NixOS/nixpkgs/pull/123414/files#diff-9b5cf33e6d36fc15bc1e54945cdaf1ac9be1e988bdc6cc91af70df5b1f81d075R31-R36.
+
+```shell
+> nix why-depends -f. texlab rustc
+'texlab' does not depend on 'rustc'
+```
