@@ -1,31 +1,27 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sunwait: fix darwin build
-Date: Tue, 18 May 2021 18:04:18 +0000
-Message-ID: <123560.patch.755fa6d3b3c4@nixpkgs.nixlore.dev>
-In-Reply-To: <123560@nixpkgs.nixlore.dev>
-References: <123560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add bootstrap tools for aarch64-darwin and add to supportedSystems
+Date: Tue, 18 May 2021 18:06:34 +0000
+Message-ID: <123557.rc634630696@nixpkgs.nixlore.dev>
+In-Reply-To: <123557.rc634623866@nixpkgs.nixlore.dev>
+References: <123557@nixpkgs.nixlore.dev> <123557.rc634623866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123560/commits/755fa6d3b3c41dc454aacd13b2615c414060f59d
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123557#discussion_r634630696
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/sunwait/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -5,15 +5,15 @@
+> [...]
+>          inherit sha256 executable;
+>        }; in {
+> -        sh      = fetch { file = "sh";    sha256 = "0000000000000000000000000000000000000000000000000000"; };
+> -        bzip2   = fetch { file = "bzip2"; sha256 = "0000000000000000000000000000000000000000000000000000"; };
+> -        mkdir   = fetch { file = "mkdir"; sha256 = "0000000000000000000000000000000000000000000000000000"; };
+> -        cpio    = fetch { file = "cpio";  sha256 = "0000000000000000000000000000000000000000000000000000"; };
+> -        tarball = fetch { file = "bootstrap-tools.cpio.bz2"; sha256 = "0000000000000000000000000000000000000000000000000000"; executable = false; };
+> +        sh      = fetch { file = "sh";    sha256 = "17m3xrlbl99j3vm7rzz3ghb47094dyddrbvs2a6jalczvmx7spnj"; };
 
-diff --git a/pkgs/applications/misc/sunwait/default.nix b/pkgs/applications/misc/sunwait/default.nix
-index c9581fe79f6c..2d1f8f46f5a6 100644
---- a/pkgs/applications/misc/sunwait/default.nix
-+++ b/pkgs/applications/misc/sunwait/default.nix
-@@ -11,6 +11,8 @@ stdenv.mkDerivation {
-     sha256 = "0cs8rdcnzsl10zia2k49a6c2z6gvp5rnf31sgn3hn5c7kgy7l3ax";
-   };
- 
-+  makeFlags = [ "C=${stdenv.cc.targetPrefix}c++" ];
-+
-   installPhase = ''
-     install -Dm755 sunwait -t $out/bin
-   '';
+The reason is that the plain file hash does not express the executable bit in any way, so plain-hashed paths in /nix/store are always without it.
