@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome-control-center installed brakes wayland programs
-Date: Tue, 18 May 2021 11:07:10 +0000
-Message-ID: <119769.c843076903@nixpkgs.nixlore.dev>
-In-Reply-To: <119769@nixpkgs.nixlore.dev>
-References: <119769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour: 6.5 -> 6.6
+Date: Tue, 18 May 2021 11:07:47 +0000
+Message-ID: <119983.c843077243@nixpkgs.nixlore.dev>
+In-Reply-To: <119983@nixpkgs.nixlore.dev>
+References: <119983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119769#issuecomment-843076903
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119983#issuecomment-843077243
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GNOME 40 moves some schemas around breaking expectation of GTK. Since GTK update has been merged, this should be fixed on nixos-unstable.
+> Should we just plan to backport 6.7 if it happens after NixOS 21.05 releases? Not 100% sure what the NixOS policy is about backporting releases because of non-security related bugs/breakage etc
+
+The update is justified so just backport it.
