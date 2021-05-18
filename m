@@ -1,27 +1,25 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stellar-core: 0.5.1 -> 17.0.0
-Date: Tue, 18 May 2021 16:34:27 +0000
-Message-ID: <123294.rc634567422@nixpkgs.nixlore.dev>
-In-Reply-To: <123294.rc633935941@nixpkgs.nixlore.dev>
-References: <123294@nixpkgs.nixlore.dev> <123294.rc633935941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlab: fix darwin build
+Date: Tue, 18 May 2021 16:34:28 +0000
+Message-ID: <123538.rc634567435@nixpkgs.nixlore.dev>
+In-Reply-To: <123538.patch.13280a1e2448@nixpkgs.nixlore.dev>
+References: <123538@nixpkgs.nixlore.dev> <123538.patch.13280a1e2448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123294#discussion_r634567422
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123538#discussion_r634567435
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/stellar-core.nix b/pkgs/applications/blockchains/stellar-core.nix
-> @@ -1,29 +1,25 @@
-> [...]
-> -    url = "https://github.com/stellar/stellar-core.git";
-> -    rev = "refs/tags/v${version}";
-> -    sha256 = "0ldw3qr0sajgam38z2w2iym0214ial6iahbzx3b965cw92n8n88z";
-> +  src = fetchFromGitHub {
-> +    owner = "stellar";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "1bq5j69zb9bhkqmz7mkz5s47p385szjd9pvm3pp3h898qc5m6am8";
+> diff --git a/pkgs/development/tools/misc/texlab/default.nix b/pkgs/development/tools/misc/texlab/default.nix
+> @@ -32,9 +34,9 @@ rustPlatform.buildRustPackage rec {
+>      # links to the generated rlib and doesn't reference the dylib. I
+>      # couldn't find any way to prevent building this by passing cargo flags.
+>      # See https://gitlab.com/Kanedias/html2md/-/blob/0.2.10/Cargo.toml#L20
+> -    rm "$out/lib/libhtml2md.so"
+> +    rm "$out/lib/libhtml2md.${if stdenv.isDarwin then "dylib" else "so"}"
 
-Get `1d1r5q1pac8bxffaz075980dfi4f8sh8vj8gcc1cz4icvsby1x50` here. Could be an instance of #8567
+```suggestion
+    rm "$out/lib/libhtml2md${stdenv.hostPlatform.extensions.sharedLibrary}"
+```
