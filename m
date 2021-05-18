@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] home-assistant: enable alot more component tests
-Date: Tue, 18 May 2021 08:41:46 +0000
-Message-ID: <123456.rc634170968@nixpkgs.nixlore.dev>
-In-Reply-To: <123456.patch.27cc2b105f94@nixpkgs.nixlore.dev>
-References: <123456@nixpkgs.nixlore.dev> <123456.patch.27cc2b105f94@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add `beamDeps` argument to `rebar3Relx`
+Date: Tue, 18 May 2021 08:42:01 +0000
+Message-ID: <123384.rc634171182@nixpkgs.nixlore.dev>
+In-Reply-To: <123384.rc633682212@nixpkgs.nixlore.dev>
+References: <123384@nixpkgs.nixlore.dev> <123384.rc633682212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123456#discussion_r634170968
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123384#discussion_r634171182
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-> @@ -55,6 +56,47 @@ let
+> diff --git a/pkgs/development/beam-modules/rebar3-release.nix b/pkgs/development/beam-modules/rebar3-release.nix
+> @@ -27,28 +29,38 @@ let
 > [...]
-> +        };
-> +        postPatch = ''
-> +          substituteInPlace pyproject.toml \
-> +            --replace 'msgpack = "^0.6.2"' 'msgpack = "*"' \
-> +            --replace 'ujson = "^1.35"' 'ujson = "*"'
-> +        '';
-> +        nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [
-> +          python3.pkgs.poetry
+>      propagatedBuildInputs = [checkouts];
+>  
+>      dontStrip = true;
+>  
+>      inherit src;
+>  
+> -    setupHook = writeText "setupHook.sh" ''
+> -       addToSearchPath ERL_LIBS "$1/lib/erlang/lib/"
 
-That should be converted to poetry-core.
+One question here. Isn't that how rebar checks for compiled deps?
+I'm about to do the same actually for mix release and was thinking about using this exact setup hook to achieve this. Was rebar giving you trouble if you used this ERL_LIBS var ?
+Perhaps add a comment down there of why you chose this approach, just to make sure knowledge doesn't get lost.
