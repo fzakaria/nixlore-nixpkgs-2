@@ -1,27 +1,27 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "polygon" <polygon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
-Date: Tue, 18 May 2021 19:01:36 +0000
-Message-ID: <123046.rc634670932@nixpkgs.nixlore.dev>
-In-Reply-To: <123046.rc633875701@nixpkgs.nixlore.dev>
-References: <123046@nixpkgs.nixlore.dev> <123046.rc633875701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blobfuse: 1.0.2 -> 1.3.7, separately build cpplite
+Date: Tue, 18 May 2021 19:24:22 +0000
+Message-ID: <122976.rc634684859@nixpkgs.nixlore.dev>
+In-Reply-To: <122976.rc633237128@nixpkgs.nixlore.dev>
+References: <122976@nixpkgs.nixlore.dev> <122976.rc633237128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r634670932
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122976#discussion_r634684859
+X-GitHub-Login: polygon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/paperless-ng.nix b/nixos/modules/services/misc/paperless-ng.nix
-> @@ -0,0 +1,251 @@
+> diff --git a/pkgs/tools/filesystems/blobfuse/default.nix b/pkgs/tools/filesystems/blobfuse/default.nix
+> @@ -1,19 +1,40 @@
 > [...]
-> +    ];
-> +    BindPaths = [
-> +      cfg.consumptionDir
-> +      cfg.dataDir
-> +      cfg.mediaDir
-> +    ];
-> +    CapabilityBoundingSet = "";
-> +    # ProtectClock adds DeviceAllow=char-rtc r
+>    };
+> +in
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = src_name;
+> +  version = src_version;
+> +
+> +  src = sources;
 
-Sidenote: I just found it again; most of this config is copied from `nixos/modules/services/networking/biboumi.nix`.
+Thanks a lot for the hints, much appreciated. I'd say that your version is better. New PR incoming, rebased to current master and squashed commits.
