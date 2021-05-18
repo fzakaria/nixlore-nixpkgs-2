@@ -1,83 +1,32 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tachyon: fix darwin build
-Date: Tue, 18 May 2021 17:56:03 +0000
-Message-ID: <123558.patch.8462324ff8cd@nixpkgs.nixlore.dev>
-In-Reply-To: <123558@nixpkgs.nixlore.dev>
-References: <123558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add bootstrap tools for aarch64-darwin and add to supportedSystems
+Date: Tue, 18 May 2021 17:56:14 +0000
+Message-ID: <123557.rc634623866@nixpkgs.nixlore.dev>
+In-Reply-To: <123557.patch.20a94472e427@nixpkgs.nixlore.dev>
+References: <123557@nixpkgs.nixlore.dev> <123557.patch.20a94472e427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123558/commits/8462324ff8cd3773db7d25ef5db1ebdff17fea13
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123557#discussion_r634623866
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/tachyon/darwin.patch            | 31 -------------------
- .../development/libraries/tachyon/default.nix | 10 ++++--
- 2 files changed, 7 insertions(+), 34 deletions(-)
- delete mode 100644 pkgs/development/libraries/tachyon/darwin.patch
+> diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+> @@ -5,15 +5,15 @@
+> [...]
+>          inherit sha256 executable;
+>        }; in {
+> -        sh      = fetch { file = "sh";    sha256 = "0000000000000000000000000000000000000000000000000000"; };
+> -        bzip2   = fetch { file = "bzip2"; sha256 = "0000000000000000000000000000000000000000000000000000"; };
+> -        mkdir   = fetch { file = "mkdir"; sha256 = "0000000000000000000000000000000000000000000000000000"; };
+> -        cpio    = fetch { file = "cpio";  sha256 = "0000000000000000000000000000000000000000000000000000"; };
+> -        tarball = fetch { file = "bootstrap-tools.cpio.bz2"; sha256 = "0000000000000000000000000000000000000000000000000000"; executable = false; };
+> +        sh      = fetch { file = "sh";    sha256 = "17m3xrlbl99j3vm7rzz3ghb47094dyddrbvs2a6jalczvmx7spnj"; };
 
-diff --git a/pkgs/development/libraries/tachyon/darwin.patch b/pkgs/development/libraries/tachyon/darwin.patch
-deleted file mode 100644
-index dbede586f073..000000000000
---- a/pkgs/development/libraries/tachyon/darwin.patch
-+++ /dev/null
-@@ -1,31 +0,0 @@
--diff --git a/unix/Make-arch b/unix/Make-arch
--index 08afb85..822c4fc 100644
----- a/unix/Make-arch
--+++ b/unix/Make-arch
--@@ -924,7 +924,7 @@ macosx-thr:
-- 	$(MAKE) all \
-- 	"ARCH = macosx-thr" \
-- 	"CC = cc" \
---	"CFLAGS = -Os -ffast-math -DBsd -DTHR -F/System/Library/Frameworks $(MISCFLAGS)" \
--+	"CFLAGS = -Os -ffast-math -DBsd -DTHR $(MISCFLAGS)" \
-- 	"AR = ar" \
-- 	"ARFLAGS = r" \
-- 	"STRIP = strip" \
--@@ -946,7 +946,7 @@ macosx-x86-thr:
-- 	$(MAKE) all \
-- 	"ARCH = macosx-x86-thr" \
-- 	"CC = cc" \
---	"CFLAGS = -O2 -ffast-math -DBsd -DTHR -F/System/Library/Frameworks $(MISCFLAGS)" \
--+	"CFLAGS = -O2 -ffast-math -DBsd -DTHR $(MISCFLAGS)" \
-- 	"AR = ar" \
-- 	"ARFLAGS = r" \
-- 	"STRIP = strip" \
--@@ -957,7 +957,7 @@ macosx-x86-thr-ogl:
-- 	$(MAKE) all \
-- 	"ARCH = macosx-x86-thr-ogl" \
-- 	"CC = cc" \
---	"CFLAGS = -O2 -ffast-math -DBsd -DTHR -I/usr/X11R6/include -F/System/Library/Frameworks $(MISCFLAGS) -DUSEOPENGL" \
--+	"CFLAGS = -O2 -ffast-math -DBsd -DTHR -I/usr/X11R6/include $(MISCFLAGS) -DUSEOPENGL" \
-- 	"AR = ar" \
-- 	"ARFLAGS = r" \
-- 	"STRIP = strip" \
-diff --git a/pkgs/development/libraries/tachyon/default.nix b/pkgs/development/libraries/tachyon/default.nix
-index 47cebd62df65..5994aeb0a590 100644
---- a/pkgs/development/libraries/tachyon/default.nix
-+++ b/pkgs/development/libraries/tachyon/default.nix
-@@ -48,14 +48,18 @@ stdenv.mkDerivation rec {
-          if stdenv.hostPlatform.system == "x686-freebsd"   then "bsd"           else
-          throw "Don't know what arch to select for tachyon build";
-   makeFlags = [ arch ];
-+
-   patches = [
-     # Remove absolute paths in Make-config (and unset variables so they can be set in preBuild)
-     ./no-absolute-paths.patch
-     # Include new targets (like arm)
-     ./make-archs.patch
--  ] ++
--  # Ensure looks for nix-provided Carbon, not system frameworks
--  lib.optional stdenv.isDarwin ./darwin.patch;
-+  ];
-+  postPatch = ''
-+    # Ensure looks for nix-provided Carbon, not system frameworks
-+    substituteInPlace unix/Make-arch \
-+      --replace '-F/System/Library/Frameworks' ""
-+  '';
- 
-   installPhase = ''
-     cd ../compile/${arch}
+My hash doesnt' match?
+
+```
+[grahamc@hyperchicken:~]$ nix hash to-base32 --type sha256 b4bb70d824de3c7c95d3d187479d092fda9fcec1a963a1a38ea6d0dcc978588c
+132qg34xrl56isis2qx9q779znig16flg1yisfapqg6y4kc71fxl
+```
