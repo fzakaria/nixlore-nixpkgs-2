@@ -1,32 +1,45 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaxg: use ffmpeg instead of ffmpeg_3
-Date: Tue, 18 May 2021 09:15:25 +0000
-Message-ID: <123474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaxg: use ffmpeg instead of ffmpeg_3
+Date: Tue, 18 May 2021 09:15:26 +0000
+Message-ID: <123474.patch.d496275b80c4@nixpkgs.nixlore.dev>
+In-Reply-To: <123474@nixpkgs.nixlore.dev>
+References: <123474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123474/commits/d496275b80c4fbc493b00ec61e1edd9bde614479
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/120705
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123474
-base-commit: a1d1f086c75554efdc9017d40590560abd8bbfc7
+ pkgs/tools/graphics/yaxg/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/graphics/yaxg/default.nix b/pkgs/tools/graphics/yaxg/default.nix
+index 349303346f42..9d83ae71d333 100644
+--- a/pkgs/tools/graphics/yaxg/default.nix
++++ b/pkgs/tools/graphics/yaxg/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, makeWrapper,
+-  maim, slop, ffmpeg_3, byzanz, libnotify, xdpyinfo }:
++  maim, slop, ffmpeg, byzanz, libnotify, xdpyinfo }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "yaxg";
+@@ -13,13 +13,13 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ maim slop ffmpeg_3 byzanz libnotify xdpyinfo ];
++  buildInputs = [ maim slop ffmpeg byzanz libnotify xdpyinfo ];
+ 
+   installPhase = ''
+     mkdir -p $out/bin/
+     mv yaxg $out/bin/
+     chmod +x $out/bin/yaxg
+-    wrapProgram $out/bin/yaxg --prefix PATH : ${ lib.makeBinPath [ maim slop ffmpeg_3 byzanz libnotify xdpyinfo ]}
++    wrapProgram $out/bin/yaxg --prefix PATH : ${ lib.makeBinPath [ maim slop ffmpeg byzanz libnotify xdpyinfo ]}
+   '';
+ 
+   meta = with lib; {
