@@ -1,25 +1,26 @@
-From: "schnusch" <schnusch@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oathToolkit: 2.6.6 -> 2.6.7
-Date: Mon, 17 May 2021 23:09:18 +0000
-Message-ID: <121491.c842700165@nixpkgs.nixlore.dev>
-In-Reply-To: <121491@nixpkgs.nixlore.dev>
-References: <121491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc/contributing: add lib.optional
+Date: Tue, 18 May 2021 00:04:03 +0000
+Message-ID: <121251.rc633941097@nixpkgs.nixlore.dev>
+In-Reply-To: <121251.rc633166496@nixpkgs.nixlore.dev>
+References: <121251@nixpkgs.nixlore.dev> <121251.rc633166496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121491#issuecomment-842700165
-X-GitHub-Login: schnusch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121251#discussion_r633941097
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I modified the derivation to download its source from GitLab [here](https://github.com/NixOS/nixpkgs/commits/dea5e458b9c/pkgs/tools/security/oath-toolkit/default.nix). nix-update does not work. I believe this is because the format of the [oath-toolkit's tags](https://gitlab.com/oath-toolkit/oath-toolkit/-/tags) is quite awful.
+> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+> @@ -181,6 +181,21 @@
+>    rev = "${version}";
+>    ```
+>  
+> +- Filling lists condionally _should_ be done with `lib.optional(s)` instead of using `if cond then [ ... ] else null`.
 
-Additionally the build process seems to obtain oathtool's version number from git, which is missing in the GitLab source tarball and `oathtool --version` prints the following:
+Because otherwise the surrounding sentence loses context but we can add both.
 
->oathtool (OATH Toolkit) **UNKNOWN**\
-Copyright (C) 2009-2021 Simon Josefsson.\
-License GPLv3+: GNU GPL version 3 or later <https://gnu.org/licenses/gpl.html>.\
-This is free software: you are free to change and redistribute it.\
-There is NO WARRANTY, to the extent permitted by law.\
-\
-Written by Simon Josefsson.
+```suggestion
+- Filling lists condionally _should_ be done with `lib.optional(s)` instead of using `if cond then [ ... ] else null` or `if cond then [ ... ] else [ ]`.
+```
