@@ -1,19 +1,27 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphite2: pull in libgcc if not using gcc for compilation
-Date: Tue, 18 May 2021 11:00:35 +0000
-Message-ID: <123420.c843072956@nixpkgs.nixlore.dev>
-In-Reply-To: <123420@nixpkgs.nixlore.dev>
-References: <123420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Synology Drive Client: init at 2.0.4
+Date: Tue, 18 May 2021 11:00:46 +0000
+Message-ID: <123493.rc634271176@nixpkgs.nixlore.dev>
+In-Reply-To: <123493.patch.d96cbea14554@nixpkgs.nixlore.dev>
+References: <123493@nixpkgs.nixlore.dev> <123493.patch.d96cbea14554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123420#issuecomment-843072956
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123493#discussion_r634271176
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NixOS/darwin-maintainers should the `gccStdenv` changes work fine for macOS builds?
+> diff --git a/pkgs/applications/networking/synology-drive-client/default.nix b/pkgs/applications/networking/synology-drive-client/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +, qt5
+> +, autoPatchelfHook
+> +, dpkg
+> +, fetchurl
+> +}:
+> +
+> +stdenv.mkDerivation {
+> +  name = "synology-drive-client";
 
-See also #123421. I've confirmed that at the very least the change is required to make `libgcc` build on macOS again.
-
-The PR is in master, I'll rebase this PR when the merge master into staging automation has run.
+this should be `pname`, `name` includes the version
