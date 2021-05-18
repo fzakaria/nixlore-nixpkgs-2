@@ -1,40 +1,38 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix mdadm monitor service
-Date: Tue, 18 May 2021 11:57:09 +0000
-Message-ID: <123466.rc634306720@nixpkgs.nixlore.dev>
-In-Reply-To: <123466.patch.380d73c9c768@nixpkgs.nixlore.dev>
-References: <123466@nixpkgs.nixlore.dev> <123466.patch.380d73c9c768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] spacenav-cube-example: fix darwin build
+Date: Tue, 18 May 2021 11:57:13 +0000
+Message-ID: <123506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123466#discussion_r634306720
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123506
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/swraid.nix b/nixos/modules/tasks/swraid.nix
-> @@ -1,17 +1,50 @@
-> [...]
-> +
-> +    (mkIf cfg.monitor.enable
-> +        {
-> +          systemd.services.mdadm-monitor = {
-> +            description = "Monitor RAID disks";
-> +            wantedBy = [ "multi-user.target" ];
-> +            script = "${pkgs.mdadm}/bin/mdadm --monitor -m ${assert cfg.adminAddr != null; cfg.adminAddr} --scan";
-> +          };
+###### Motivation for this change
 
-Wouldn't it have worked equally well to **not** remove the `systemd` units from the package, and instead use this:
+ZHF: #122042
+cc @NixOS/nixos-release-managers
 
-```
-systemd.services.mdadm-monitor = {
-  wantedBy = [ "multi-user.target" ];
-  environment.MDADM_MONITOR_ARGS = "-m ${assert cfg.adminAddr != null; cfg.adminAddr} --scan";
-};
-```
+Hydra failure: https://hydra.nixos.org/build/143298267/log
 
-Additionally we could create an option like `systemd.services.monitor.extraArgs` and rewrite the above `environment` directive as such:
+I removed `configureFlags` because there is not configure script.
 
-```
-environment.MDADM_MONITOR_ARGS = "-m ${assert cfg.adminAddr != null; cfg.adminAddr} --scan " + (lib.concatMapStringsSep " " cfg.monitor.extraArgs);
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123506
+base-commit: c6812829db72c1f09f71f9a4b91291d1ddbe5065
