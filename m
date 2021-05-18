@@ -1,19 +1,19 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gamemode: init at 1.6.1
-Date: Tue, 18 May 2021 23:19:21 +0000
-Message-ID: <123433.c843629319@nixpkgs.nixlore.dev>
-In-Reply-To: <123433@nixpkgs.nixlore.dev>
-References: <123433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcd: fix darwin build
+Date: Tue, 18 May 2021 23:24:46 +0000
+Message-ID: <123541.r662656619@nixpkgs.nixlore.dev>
+In-Reply-To: <123541@nixpkgs.nixlore.dev>
+References: <123541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123433#issuecomment-843629319
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123541#pullrequestreview-662656619
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I think a note at NixOS manual or nixos.wiki is a good start, search engines will probably pick it fast.
-> 
-> Thanks, I created a new Wiki page for it: https://nixos.wiki/wiki/Gamemode.
+Approved.
 
-Nice! Thanks for the effort to bring gamer things to NixOS!
+WFM macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
