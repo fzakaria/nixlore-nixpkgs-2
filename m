@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.spacy: 3.0.5 -> 3.0.6
-Date: Tue, 18 May 2021 19:51:10 +0000
-Message-ID: <123461.merged.1621367470@nixpkgs.nixlore.dev>
-In-Reply-To: <123461@nixpkgs.nixlore.dev>
-References: <123461@nixpkgs.nixlore.dev>
+Subject: Re: CLING: `warning: argument unused during compilation: '-nostdinc++'`
+Date: Tue, 18 May 2021 19:52:54 +0000
+Message-ID: <123534.c843510269@nixpkgs.nixlore.dev>
+In-Reply-To: <123534@nixpkgs.nixlore.dev>
+References: <123534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123461
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123534#issuecomment-843510269
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f03634ad78cef4ec026d191b0027d5f39a42642.
+We include both C and C++ standard headers. It doesn't seem harmful to have the C++ ones on the system path when you're in C mode. (When you run on a traditional Linux system, clang will look at normal system paths and usually find them anyway, I think. Not sure if it has special logic changing this in C mode.)
+
+Have you encountered any problems in C mode?
