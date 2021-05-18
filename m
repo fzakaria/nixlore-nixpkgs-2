@@ -1,15 +1,15 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "juanibiapina" <juanibiapina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: CUPS cannot print to network printer due to mdns timeouts
-Date: Tue, 18 May 2021 17:20:30 +0000
-Message-ID: <118628.c843376835@nixpkgs.nixlore.dev>
+Date: Tue, 18 May 2021 20:52:40 +0000
+Message-ID: <118628.c843555061@nixpkgs.nixlore.dev>
 In-Reply-To: <118628@nixpkgs.nixlore.dev>
 References: <118628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118628#issuecomment-843376835
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118628#issuecomment-843555061
+X-GitHub-Login: juanibiapina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, thanks for letting me know :-)
+Ok, my printer has sudently revived and this solves the issue for me as well.
