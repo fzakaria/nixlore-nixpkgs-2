@@ -1,27 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.0.33-53.BETA -> 8.0.34-stable
-Date: Tue, 18 May 2021 17:46:05 +0000
-Message-ID: <123515.rc634617092@nixpkgs.nixlore.dev>
-In-Reply-To: <123515.rc634541050@nixpkgs.nixlore.dev>
-References: <123515@nixpkgs.nixlore.dev> <123515.rc634541050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.0.11-9 -> 7.0.11-12
+Date: Tue, 18 May 2021 17:48:39 +0000
+Message-ID: <123225.c843399897@nixpkgs.nixlore.dev>
+In-Reply-To: <123225@nixpkgs.nixlore.dev>
+References: <123225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123515#discussion_r634617092
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123225#issuecomment-843399897
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
-> @@ -1,61 +1,92 @@
-> [...]
-> -    cp -a resources/icons $out/share
-> -
-> -    # Wrap the application with Electron.
-> -    makeWrapper "${electron_11}/bin/electron" "$out/bin/${pname}" \
-> -      --add-flags "$out/share/${pname}/resources/app.asar" \
-> -      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath runtimeLibs}"
-> +  installPhase = ''
-> +    mkdir -p $out/bin $out/share/1password
-
-Yes, please!
+@dotlambda  Alright, rebased and pushed.
