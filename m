@@ -1,15 +1,17 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] retry: init at 1.04
-Date: Tue, 18 May 2021 06:44:02 +0000
-Message-ID: <123413.c842895976@nixpkgs.nixlore.dev>
-In-Reply-To: <123413@nixpkgs.nixlore.dev>
-References: <123413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvd: init at 0.1.1
+Date: Tue, 18 May 2021 06:50:10 +0000
+Message-ID: <123310.r661699469@nixpkgs.nixlore.dev>
+In-Reply-To: <123310@nixpkgs.nixlore.dev>
+References: <123310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123413#issuecomment-842895976
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123310#pullrequestreview-661699469
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The commit/PR name should also follow the [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md)
+Approved.
+
+Reviewed-by: samuelgrf <samuelgrf@users.noreply.github.com>
