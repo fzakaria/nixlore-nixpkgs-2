@@ -1,34 +1,15 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tests.trivial: Add meta
-Date: Tue, 18 May 2021 23:05:27 +0000
-Message-ID: <123597.patch.14f54a8b3c61@nixpkgs.nixlore.dev>
-In-Reply-To: <123597@nixpkgs.nixlore.dev>
-References: <123597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [20.09] rxvt-unicode: 9.22 -> 9.26; rxvt, mrxvt, eterm: mark with knownVulnerable
+Date: Tue, 18 May 2021 23:08:45 +0000
+Message-ID: <123590.merged.1621379325@nixpkgs.nixlore.dev>
+In-Reply-To: <123590@nixpkgs.nixlore.dev>
+References: <123590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123597/commits/14f54a8b3c61282fcecf116db8ace6e1ea63ebe4
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123590
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/trivial-builders/test.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/build-support/trivial-builders/test.nix b/pkgs/build-support/trivial-builders/test.nix
-index cdc16b8af34d..204fb54fca3d 100644
---- a/pkgs/build-support/trivial-builders/test.nix
-+++ b/pkgs/build-support/trivial-builders/test.nix
-@@ -43,4 +43,11 @@ nixosTest {
-       ${./test.sh} 2>/dev/console
-     """)
-   '';
-+  meta = {
-+    license = lib.licenses.mit; # nixpkgs license
-+    maintainers = with lib.maintainers; [
-+      roberth
-+    ];
-+    description = "Run the Nixpkgs trivial builders tests";
-+  };
- }
+Merged into release-20.09 as 33824cdf8e4fec30c5b9ddc91b18991c3c375227.
