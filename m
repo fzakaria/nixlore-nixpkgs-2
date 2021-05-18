@@ -1,31 +1,36 @@
-From: "tfmoraes" <tfmoraes@users.noreply.github.com>
+From: "Thiago Franco de Moraes" <totonixsame@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Zettlr: 1.8.7 -> 1.8.9
-Date: Tue, 18 May 2021 01:28:38 +0000
-Message-ID: <123429@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Zettlr: 1.8.7 -> 1.8.9
+Date: Tue, 18 May 2021 01:28:39 +0000
+Message-ID: <123429.patch.97afad785ca1@nixpkgs.nixlore.dev>
+In-Reply-To: <123429@nixpkgs.nixlore.dev>
+References: <123429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123429/commits/97afad785ca180296104dacf7d5dcc7254eae7d4
 X-GitHub-Login: tfmoraes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123429
-base-commit: 594fbfe27905f2fd98d9431038814e497b4fcad1
+ pkgs/applications/misc/zettlr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/zettlr/default.nix b/pkgs/applications/misc/zettlr/default.nix
+index 3d7f56291233..77ff11b98622 100644
+--- a/pkgs/applications/misc/zettlr/default.nix
++++ b/pkgs/applications/misc/zettlr/default.nix
+@@ -10,11 +10,11 @@
+ # Based on https://gist.github.com/msteen/96cb7df66a359b827497c5269ccbbf94 and joplin-desktop nixpkgs.
+ let
+   pname = "zettlr";
+-  version = "1.8.7";
++  version = "1.8.9";
+   name = "${pname}-${version}";
+   src = fetchurl {
+     url = "https://github.com/Zettlr/Zettlr/releases/download/v${version}/Zettlr-${version}-x86_64.appimage";
+-    sha256 = "0zbmlk5qk92b3zycs0bmdwgc8fn4a4dv1yvq9q8q2wxz4ammx6c0";
++    sha256 = "sha256-1cU9HdPXrJ4ibSjOitO8iJfMIaGub/jjlb2lssYFfcU=";
+   };
+   appimageContents = appimageTools.extractType2 {
+     inherit name src;
