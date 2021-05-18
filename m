@@ -1,27 +1,32 @@
-From: "futile" <futile@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arc_unpacker: 2019-01-28 -> 2021-05-17, add darwin build
-Date: Tue, 18 May 2021 11:25:08 +0000
-Message-ID: <123393.rc634285998@nixpkgs.nixlore.dev>
-In-Reply-To: <123393.rc634271881@nixpkgs.nixlore.dev>
-References: <123393@nixpkgs.nixlore.dev> <123393.rc634271881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openjfx11: use ffmpeg instead of ffmpeg_3
+Date: Tue, 18 May 2021 11:29:54 +0000
+Message-ID: <123500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123393#discussion_r634285998
-X-GitHub-Login: futile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123500
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/arc_unpacker/default.nix b/pkgs/tools/archivers/arc_unpacker/default.nix
-> @@ -51,12 +45,14 @@ stdenv.mkDerivation rec {
-> [...]
-> +  doCheck = !stdenv.isAarch64;
->  
->    meta = with lib; {
->      description = "A tool to extract files from visual novel archives";
->      homepage = "https://github.com/vn-tools/arc_unpacker";
->      license = licenses.gpl3Plus;
->      maintainers = with maintainers; [ midchildan ];
-> +    platforms = platforms.unix ++ platforms.windows;
+###### Motivation for this change
+https://github.com/NixOS/nixpkgs/issues/120705
 
-done
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123500
+base-commit: c6812829db72c1f09f71f9a4b91291d1ddbe5065
