@@ -1,27 +1,26 @@
-From: "mattchrist" <mattchrist@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] brscan5: init at 1.2.6-0
-Date: Tue, 18 May 2021 12:41:06 +0000
-Message-ID: <123426.rc634337922@nixpkgs.nixlore.dev>
-In-Reply-To: <123426.rc634264414@nixpkgs.nixlore.dev>
-References: <123426@nixpkgs.nixlore.dev> <123426.rc634264414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] picoscope: init at 6.14.44-4r5870
+Date: Tue, 18 May 2021 12:51:33 +0000
+Message-ID: <123511.c843143784@nixpkgs.nixlore.dev>
+In-Reply-To: <123511@nixpkgs.nixlore.dev>
+References: <123511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123426#discussion_r634337922
-X-GitHub-Login: mattchrist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123511#issuecomment-843143784
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/graphics/sane/backends/brscan5/preload.c b/pkgs/applications/graphics/sane/backends/brscan5/preload.c
-> @@ -0,0 +1,182 @@
-> [...]
-> +FILE* fopen(const char* path, const char* mode)
-> +{
-> +  char buf[PATH_MAX];
-> +	FILE* (*_fopen) (const char*, const char*) = dlsym(RTLD_NEXT, "fopen");
-> +
-> +	return _fopen(rewrite(path, buf), mode);
-> +}
-> +
+Result of `nixpkgs-review pr 123511` at 6e2bf70c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Re-indented file.
+  1 package failed to build:
+
+- picoscope <https://gist.github.com/e85a2b8c6030d612194c490b289ba012>
+
+  1 package built successfully:
+
+- tests.trivial
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
