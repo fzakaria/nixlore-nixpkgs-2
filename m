@@ -1,36 +1,40 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jumanpp: fix darwin build
-Date: Tue, 18 May 2021 19:25:49 +0000
-Message-ID: <123568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jumanpp: fix darwin build
+Date: Tue, 18 May 2021 19:25:50 +0000
+Message-ID: <123568.patch.06b0d82dd45b@nixpkgs.nixlore.dev>
+In-Reply-To: <123568@nixpkgs.nixlore.dev>
+References: <123568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123568/commits/06b0d82dd45be55dcb9640628bf75a7249ef2ff6
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-
-Hydra failure: https://hydra.nixos.org/build/143258073/log
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123568
-base-commit: de8dbb21fbf740927ad2888bac59215a92a64ee0
+ pkgs/tools/text/jumanpp/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/jumanpp/default.nix b/pkgs/tools/text/jumanpp/default.nix
+index b670bcaec28e..5578ed417a27 100644
+--- a/pkgs/tools/text/jumanpp/default.nix
++++ b/pkgs/tools/text/jumanpp/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, cmake, protobuf }:
++{ lib, stdenv, fetchurl, cmake, protobuf, libiconv }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "jumanpp";
+@@ -8,8 +8,10 @@ stdenv.mkDerivation rec {
+     url = "https://github.com/ku-nlp/${pname}/releases/download/v${version}/${pname}-${version}.tar.xz";
+     sha256 = "sha256-ASdr6qbkSe71M7QmuuwidCa4xQhDVoXBJ2XqvSY53pQ=";
+   };
++
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ protobuf ];
++  buildInputs = [ protobuf ]
++    ++ lib.optional stdenv.isDarwin libiconv;
+ 
+   meta = with lib; {
+     description = "A Japanese morphological analyser using a recurrent neural network language model (RNNLM)";
