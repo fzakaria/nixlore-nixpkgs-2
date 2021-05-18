@@ -1,36 +1,56 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trunk: fix darwin build
-Date: Tue, 18 May 2021 17:28:43 +0000
-Message-ID: <123550@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trunk: fix darwin build
+Date: Tue, 18 May 2021 17:28:44 +0000
+Message-ID: <123550.patch.5c3b09aecb8b@nixpkgs.nixlore.dev>
+In-Reply-To: <123550@nixpkgs.nixlore.dev>
+References: <123550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123550/commits/5c3b09aecb8bec7237a6dbf1d46899f7445c681b
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-
-Hydra failure: https://hydra.nixos.org/build/142995044/nixlog/2
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123550
-base-commit: ed95b50a7bc39fb8a95de3487aa21c3f498ba475
+ pkgs/development/tools/trunk/default.nix | 7 +++++--
+ pkgs/top-level/all-packages.nix          | 4 +++-
+ 2 files changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/trunk/default.nix b/pkgs/development/tools/trunk/default.nix
+index d31c030edac7..9284e1df4547 100644
+--- a/pkgs/development/tools/trunk/default.nix
++++ b/pkgs/development/tools/trunk/default.nix
+@@ -1,4 +1,5 @@
+-{ rustPlatform, fetchFromGitHub, pkg-config, openssl, lib }:
++{ lib, stdenv, rustPlatform, fetchFromGitHub, pkg-config
++, openssl, libiconv, CoreServices, Security }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "trunk";
+@@ -12,7 +13,9 @@ rustPlatform.buildRustPackage rec {
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ openssl ];
++  buildInputs = if stdenv.isDarwin
++    then [ libiconv CoreServices Security ]
++    else [ openssl ];
+ 
+   cargoSha256 = "Qv7knTmNYtw0tbyWhFIV7tYkQiwFxcNPAeNiGCyeV8s=";
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 966a6cbc41b8..a7f2e0edf81e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9059,7 +9059,9 @@ in
+ 
+   trezor-suite = callPackage ../applications/blockchains/trezor-suite { };
+ 
+-  trunk = callPackage ../development/tools/trunk { };
++  trunk = callPackage ../development/tools/trunk {
++    inherit (darwin.apple_sdk.frameworks) CoreServices Security;
++  };
+ 
+   tthsum = callPackage ../applications/misc/tthsum { };
+ 
