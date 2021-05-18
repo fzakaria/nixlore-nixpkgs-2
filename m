@@ -1,31 +1,36 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libdrm: 2.4.105 -> 2.4.106
-Date: Tue, 18 May 2021 14:09:30 +0000
-Message-ID: <123519@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libdrm: 2.4.105 -> 2.4.106
+Date: Tue, 18 May 2021 14:09:31 +0000
+Message-ID: <123519.patch.9057122e0f38@nixpkgs.nixlore.dev>
+In-Reply-To: <123519@nixpkgs.nixlore.dev>
+References: <123519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123519
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123519/commits/9057122e0f38fbc3aa3b246550fd1d9efae503e2
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123519
-base-commit: 0bbf222d4bc7ac877dccbdd6cfa3a427e23ee06c
+ pkgs/development/libraries/libdrm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libdrm/default.nix b/pkgs/development/libraries/libdrm/default.nix
+index b7fd94f9f123..ca90750b8c24 100644
+--- a/pkgs/development/libraries/libdrm/default.nix
++++ b/pkgs/development/libraries/libdrm/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "libdrm";
+-  version = "2.4.105";
++  version = "2.4.106";
+ 
+   src = fetchurl {
+     url = "https://dri.freedesktop.org/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "0iiamypwdfiz250ki120nh598r48yyacmnndb4mkximdgi5h478x";
++    sha256 = "1m3vwpabjg3az84vmyxi96jyd7rrqm6qkhk1gq41w5wv89aarn4j";
+   };
+ 
+   outputs = [ "out" "dev" "bin" ];
