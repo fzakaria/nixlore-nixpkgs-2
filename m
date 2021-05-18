@@ -1,27 +1,29 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPythonPackage: add support for conda binary packages
-Date: Tue, 18 May 2021 07:21:29 +0000
-Message-ID: <123323.rc634111735@nixpkgs.nixlore.dev>
-In-Reply-To: <123323.rc633688405@nixpkgs.nixlore.dev>
-References: <123323@nixpkgs.nixlore.dev> <123323.rc633688405@nixpkgs.nixlore.dev>
+Subject: Re: julia_10-bin, julia_16-bin: add x86_64-darwin support
+Date: Tue, 18 May 2021 07:23:23 +0000
+Message-ID: <123394.c842924232@nixpkgs.nixlore.dev>
+In-Reply-To: <123394@nixpkgs.nixlore.dev>
+References: <123394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123323#discussion_r634111735
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123394#issuecomment-842924232
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/conda-install-hook.sh b/pkgs/development/interpreters/python/hooks/conda-install-hook.sh
-> @@ -0,0 +1,32 @@
-> [...]
-> +    else
-> +      cp -r . $out
-> +      rm $out/env-vars
-> +    fi
-> +
-> +    # remove condas place holder for the interpreter path.
-> +    if [ -e $out/bin ]; then
-> +      find $out/bin -type f -exec sed -i "s|/opt/anaconda1anaconda2anaconda3||g" {} \;
+On Mon 17 May 2021, Samuel Ainsworth wrote:
+> 
+> Now that https://github.com/NixOS/nixpkgs/pull/123188 has landed, we have derivations for binary releases of julia versions 1.0.x and 1.6.x on x86_64-linux. It would be nice to expand platform support for these derivations, esp. for x86_64-darwin since that's what I have access to and use frequently.
+> 
+> I've taken a hacky first stab at this already: https://gist.github.com/samuela/257b66127bceffcc11453a6992a92d3d. Unfortunately, it gets hung up on test failures bc of nix's strict build environment:
+> ```
+>         From worker startup:    ERROR: IOError: bind: operation not permitted (EPERM)
+> ```
+> I'm honestly not sure what the fix for this is. Removing the patch here (https://gist.github.com/samuela/257b66127bceffcc11453a6992a92d3d#file-1-6-bin-nix-L29) doesn't make any difference.
+> 
+> If anyone has any ideas, please do let me know!
 
-I removed the replacement now. I tested it and shebangs were patched correctly anyways.
+Agreed, `x86_64-darwin` support should be a priority. However, I lack the hardware, software, and competence to be of much use. Thus I think what we need is someone that has all those three to step up, devise a patch, and add themselves as a maintainer.
+
+Minor nitpick, this is not a bug. It is an enhancement request.
