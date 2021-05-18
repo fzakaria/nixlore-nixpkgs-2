@@ -1,37 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyatmo: 4.2.2 -> 4.2.3
-Date: Tue, 18 May 2021 17:37:33 +0000
-Message-ID: <123554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyatmo: 4.2.2 -> 4.2.3
+Date: Tue, 18 May 2021 17:37:34 +0000
+Message-ID: <123554.patch.8b8f37441423@nixpkgs.nixlore.dev>
+In-Reply-To: <123554@nixpkgs.nixlore.dev>
+References: <123554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123554/commits/8b8f3744142390b14c8daa3caf702f6abbbf19ea
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 4.2.3
-
-Change log: https://github.com/jabesq/pyatmo/releases/tag/v4.2.3
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/50801
-- Target Home Assistant release: current
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123554
-base-commit: ed95b50a7bc39fb8a95de3487aa21c3f498ba475
+ pkgs/development/python-modules/pyatmo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyatmo/default.nix b/pkgs/development/python-modules/pyatmo/default.nix
+index 6bea15df386f..ea6e85221776 100644
+--- a/pkgs/development/python-modules/pyatmo/default.nix
++++ b/pkgs/development/python-modules/pyatmo/default.nix
+@@ -12,14 +12,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyatmo";
+-  version = "4.2.2";
++  version = "4.2.3";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "jabesq";
+     repo = "pyatmo";
+     rev = "v${version}";
+-    sha256 = "sha256-3IxDDLa8KMHVkHAeTmdNVRPc5aKzF3VwL2kKnG8Fp7I=";
++    sha256 = "sha256-hbs+1x/pwv00dhm+1Yj1effddJZHDjs2K3oeBmdCY+k=";
+   };
+ 
+   postPatch = ''
