@@ -1,42 +1,23 @@
-From: "Bruce Toll" <4109762+tollb@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spice-vdagent: fix build error with glib > 2.68
-Date: Tue, 18 May 2021 13:48:41 +0000
-Message-ID: <123518.patch.e0e6ce7385dc@nixpkgs.nixlore.dev>
-In-Reply-To: <123518@nixpkgs.nixlore.dev>
-References: <123518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimalIso: remove ruby2.7
+Date: Tue, 18 May 2021 13:49:26 +0000
+Message-ID: <123502.c843188841@nixpkgs.nixlore.dev>
+In-Reply-To: <123502@nixpkgs.nixlore.dev>
+References: <123502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123518/commits/e0e6ce7385dc78d6833e2c554b09047b0218f90a
-X-GitHub-Login: tollb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123502#issuecomment-843188841
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The recent upgrade to glib 2.68.1 caused some deprecation errors in
-spice-vdagent related to g_memdup, which is now deprecated in favor of
-g_memdup2.
+Regarding Git: We did use `asciidoc` in the past but switched to `asciidoctor` in bbf96d898b96ea2d1ff19a09e545499e4f32d8d0 (#102020). It looks like this was mainly done to avoid a Python 2 dependency but "Asciidoc is severely outdated and is replaced by asciidoctor, according to https://github.com/asciidoc/asciidoc" might still be relevant (but I don't see that statement on the linked page anymore).
 
-See: https://bugzilla.redhat.com/show_bug.cgi?id=1943059
+Git only seems to state the following:
+https://github.com/git/git/blob/a65ce7f831aa5fcc596c6d23fcde543d98b39bd7/INSTALL#L200-L202
+> All formats require at least asciidoc 8.4.1. Alternatively, you can   use Asciidoctor (requires Ruby) by passing USE_ASCIIDOCTOR=YesPlease   to make. You need at least Asciidoctor version 1.5.<br class="Apple-interchange-newline">
 
-The simplest workaround (until this gets fixed upstream) is to allow
-deprecated declarations to be treated as warnings rather than fatal
-errors.
 ---
- pkgs/applications/virtualization/spice-vdagent/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/applications/virtualization/spice-vdagent/default.nix b/pkgs/applications/virtualization/spice-vdagent/default.nix
-index 67ac8119fd54..2abb16298d4e 100644
---- a/pkgs/applications/virtualization/spice-vdagent/default.nix
-+++ b/pkgs/applications/virtualization/spice-vdagent/default.nix
-@@ -8,6 +8,10 @@ stdenv.mkDerivation rec {
-     url = "https://www.spice-space.org/download/releases/${pname}-${version}.tar.bz2";
-     sha256 = "0n8jlc1pv6mkry161y656b1nk9hhhminjq6nymzmmyjl7k95ymzx";
-   };
-+
-+  # FIXME: May no longer be needed with spice-vdagent versions over 0.21.0
-+  NIX_CFLAGS_COMPILE = "-Wno-error=deprecated-declarations";
-+
-   postPatch = ''
-     substituteInPlace data/spice-vdagent.desktop --replace /usr $out
-   '';
+cc @braunse (bbf96d898b96ea2d1ff19a09e545499e4f32d8d0) and @raboof (91099b08aebb1aa5c98fe2b5b33f37d6f927d194)
