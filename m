@@ -1,17 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pybind11: drop
-Date: Tue, 18 May 2021 08:02:00 +0000
-Message-ID: <123008.c842950020@nixpkgs.nixlore.dev>
-In-Reply-To: <123008@nixpkgs.nixlore.dev>
-References: <123008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
+Date: Tue, 18 May 2021 08:19:02 +0000
+Message-ID: <123046.rc634153186@nixpkgs.nixlore.dev>
+In-Reply-To: <123046.rc633875884@nixpkgs.nixlore.dev>
+References: <123046@nixpkgs.nixlore.dev> <123046.rc633875884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123008#issuecomment-842950020
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r634153186
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The package contains a script called `pybind11-config`. Is this needed at the top level?
+> diff --git a/nixos/modules/services/misc/paperless-ng.nix b/nixos/modules/services/misc/paperless-ng.nix
+> @@ -0,0 +1,251 @@
+> [...]
+> +    DeviceAllow = "";
+> +    LockPersonality = true;
+> +    MemoryDenyWriteExecute = true;
+> +    NoNewPrivileges = true;
+> +    PrivateDevices = true;
+> +    PrivateMounts = true;
+> +    # Needs to connect to redis
+> +    # PrivateNetwork = true;
 
-No. If you add `python3.pkgs.pybind11` to `nativeBuildInputs` the script will also be available.
+The list of options here is (as far is I know) the exhaustive list of options to secure a systemd service. My intention was, that this list can be easily revised or copied to other services without the need to search through all systemd manpages again. That’s why I listed all options and commented on the ones that differ from the most secure setting.
