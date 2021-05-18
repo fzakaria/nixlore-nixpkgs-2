@@ -1,30 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg_3: mark as insecure
-Date: Tue, 18 May 2021 11:10:42 +0000
-Message-ID: <123496.patch.b8ce3da1bdcf@nixpkgs.nixlore.dev>
-In-Reply-To: <123496@nixpkgs.nixlore.dev>
-References: <123496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capture: use ffmpeg instead of ffmpeg_3
+Date: Tue, 18 May 2021 11:11:37 +0000
+Message-ID: <123491.c843079514@nixpkgs.nixlore.dev>
+In-Reply-To: <123491@nixpkgs.nixlore.dev>
+References: <123491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123496/commits/b8ce3da1bdcf4519d5d6c5f45eb7669531266544
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123491#issuecomment-843079514
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/3.4.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Result of `nixpkgs-review pr 123491` at 36f7a012 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/ffmpeg/3.4.nix b/pkgs/development/libraries/ffmpeg/3.4.nix
-index a5140fa01ca0..25c0a12f731a 100644
---- a/pkgs/development/libraries/ffmpeg/3.4.nix
-+++ b/pkgs/development/libraries/ffmpeg/3.4.nix
-@@ -9,4 +9,7 @@ callPackage ./generic.nix (rec {
-   branch = "3.4.8";
-   sha256 = "1d0r4yja2dkkyhdwx1migq46gsrcbajiv66263a5sq5bfr9dqkch";
-   darwinFrameworks = [ Cocoa CoreMedia ];
-+  knownVulnerabilities = [
-+    "CVE-2021-30123"
-+  ];
- } // args)
+  2 packages built successfully:
+
+- capture
+- tests.trivial
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/misc/capture/default.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
