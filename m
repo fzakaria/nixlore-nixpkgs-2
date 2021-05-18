@@ -1,19 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starboard-octant-plugin: 0.10.0 -> 0.10.3
-Date: Tue, 18 May 2021 16:24:07 +0000
-Message-ID: <123539.c843323396@nixpkgs.nixlore.dev>
-In-Reply-To: <123539@nixpkgs.nixlore.dev>
-References: <123539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pyicu: 2.6 -> 2.7.3
+Date: Tue, 18 May 2021 16:28:41 +0000
+Message-ID: <123428.c843326549@nixpkgs.nixlore.dev>
+In-Reply-To: <123428@nixpkgs.nixlore.dev>
+References: <123428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123539#issuecomment-843323396
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123428#issuecomment-843326549
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123539` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- starboard-octant-plugin
+Nothing to do about that then :(. Might be good to make a bugreport upstream if you'd like.
