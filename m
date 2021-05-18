@@ -1,67 +1,33 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.mercantile: init at 1.2.1
-Date: Tue, 18 May 2021 22:17:07 +0000
-Message-ID: <123592.patch.e0dbeb033494@nixpkgs.nixlore.dev>
-In-Reply-To: <123592@nixpkgs.nixlore.dev>
-References: <123592@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] geoclue2: fix getting a location if the computer has no wifi
+Date: Tue, 18 May 2021 22:19:48 +0000
+Message-ID: <123593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123592/commits/e0dbeb033494dff7c4af7e0b91ad32c147eb9180
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123593
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mercantile/default.nix     | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/mercantile/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/mercantile/default.nix b/pkgs/development/python-modules/mercantile/default.nix
-new file mode 100644
-index 000000000000..e7f307361ed3
---- /dev/null
-+++ b/pkgs/development/python-modules/mercantile/default.nix
-@@ -0,0 +1,28 @@
-+{ lib, buildPythonPackage, fetchFromGitHub
-+, click
-+, pytestCheckHook
-+, hypothesis
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "mercantile";
-+  version = "1.2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "mapbox";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "sha256-DiDXO2XnD3We6NhP81z7aIHzHrHDi/nkqy98OT9986w=";
-+  };
-+
-+  propagatedBuildInputs = [ click ];
-+
-+  checkInputs = [ pytestCheckHook hypothesis ];
-+
-+  meta = with lib; {
-+    description = "Spherical mercator tile and coordinate utilities";
-+    homepage = "https://github.com/mapbox/mercantile";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ sikmir ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f4a87554e3b9..9a77566327f0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4169,6 +4169,8 @@ in {
- 
-   memory_profiler = callPackage ../development/python-modules/memory_profiler { };
- 
-+  mercantile = callPackage ../development/python-modules/mercantile { };
-+
-   mercurial = toPythonModule (pkgs.mercurial.override {
-     python3Packages = self;
-   });
+https://github.com/NixOS/nixpkgs/pull/119383 updated to 2.5.7 which has a bug whereas systems with no WiFi will not be able to fetch location (https://gitlab.freedesktop.org/geoclue/geoclue/-/issues/142). This PR adds a patch taken from Debian which fixes the issue.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123593
+base-commit: 52833ef8c09084ffb33d6bc1fe08744307ec1340
