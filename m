@@ -1,22 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] proton-caller: init at 2.2.3
-Date: Tue, 18 May 2021 08:53:39 +0000
-Message-ID: <121471.rc634180327@nixpkgs.nixlore.dev>
-In-Reply-To: <121471.patch.f6266050735e@nixpkgs.nixlore.dev>
-References: <121471@nixpkgs.nixlore.dev> <121471.patch.f6266050735e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia_15: run test suite and mark as broken
+Date: Tue, 18 May 2021 09:12:05 +0000
+Message-ID: <121114.c843000108@nixpkgs.nixlore.dev>
+In-Reply-To: <121114@nixpkgs.nixlore.dev>
+References: <121114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121471#discussion_r634180327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121114#issuecomment-843000108
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -5164,6 +5164,12 @@
->      githubId = 546087;
->      name = "Kristoffer K. Føllesdal";
->    };
-> +  kho-dialga = {
+> The 21.05 feature freeze is now five days away [2]
 
-Please put this into a separate commit with the message ``maintainers: add kho-dialga`` and sort it alphabetically.
+We can always backport stuff.
