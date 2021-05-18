@@ -1,28 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spnavcfg: fix darwin build
-Date: Tue, 18 May 2021 19:30:51 +0000
-Message-ID: <123566.c843479039@nixpkgs.nixlore.dev>
-In-Reply-To: <123566@nixpkgs.nixlore.dev>
-References: <123566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fcft: 2.3.3 -> 2.4.0
+Date: Tue, 18 May 2021 19:32:32 +0000
+Message-ID: <123571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123566#issuecomment-843479039
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123571
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123566` at 92d0a489 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://codeberg.org/dnkl/fcft/releases/tag/2.4.0
 
-  2 packages built successfully:
+###### Motivation for this change
 
-- spnavcfg
-- tests.trivial
+###### Things done
 
---------
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 123566` at 92d0a489 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- spnavcfg
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123571
+base-commit: a4c431da35f22754d826432f7282faeba3f44ba7
