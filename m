@@ -1,40 +1,60 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rxvt-unicode: 9.22 -> 9.26
-Date: Tue, 18 May 2021 15:29:34 +0000
-Message-ID: <123531.patch.d6c64b2816f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rxvt, mrxvt, eterm: Mark vulnerable to unexpected command execution
+Date: Tue, 18 May 2021 15:29:35 +0000
+Message-ID: <123531.patch.6205c47b025b@nixpkgs.nixlore.dev>
 In-Reply-To: <123531@nixpkgs.nixlore.dev>
 References: <123531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123531/commits/d6c64b2816f7fc221155fbb9b4b0371dcec0a769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123531/commits/6205c47b025bf88abad32dd621bd2a3c68083505
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://www.openwall.com/lists/oss-security/2021/05/17/1
 ---
- pkgs/applications/terminal-emulators/rxvt-unicode/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/terminal-emulators/eterm/default.nix | 3 +++
+ pkgs/applications/terminal-emulators/mrxvt/default.nix | 3 +++
+ pkgs/applications/terminal-emulators/rxvt/default.nix  | 3 +++
+ 3 files changed, 9 insertions(+)
 
-diff --git a/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix b/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix
-index 82536e4b873a..02f1b100f49f 100644
---- a/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix
-+++ b/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix
-@@ -9,7 +9,7 @@
- 
- let
-   pname = "rxvt-unicode";
--  version = "9.22";
-+  version = "9.26";
-   description = "A clone of the well-known terminal emulator rxvt";
- 
-   desktopItem = makeDesktopItem {
-@@ -31,7 +31,7 @@ stdenv.mkDerivation {
- 
-   src = fetchurl {
-     url = "http://dist.schmorp.de/rxvt-unicode/Attic/rxvt-unicode-${version}.tar.bz2";
--    sha256 = "1pddjn5ynblwfrdmskylrsxb9vfnk3w4jdnq2l8xn2pspkljhip9";
-+    sha256 = "12y9p32q0v7n7rhjla0j2g9d5rj2dmwk20c9yhlssaaxlawiccb4";
+diff --git a/pkgs/applications/terminal-emulators/eterm/default.nix b/pkgs/applications/terminal-emulators/eterm/default.nix
+index 70b8311b1055..b5ca8b889592 100644
+--- a/pkgs/applications/terminal-emulators/eterm/default.nix
++++ b/pkgs/applications/terminal-emulators/eterm/default.nix
+@@ -39,5 +39,8 @@ stdenv.mkDerivation rec {
+     license = licenses.bsd2;
+     maintainers = [ maintainers.AndersonTorres ];
+     platforms = platforms.linux;
++    knownVulnerabilities = [
++      "Usage of ANSI escape sequences causes unexpected newline-termination, leading to unexpected command execution (https://www.openwall.com/lists/oss-security/2021/05/17/1)"
++    ];
    };
- 
-   buildInputs =
+ }
+diff --git a/pkgs/applications/terminal-emulators/mrxvt/default.nix b/pkgs/applications/terminal-emulators/mrxvt/default.nix
+index b0b9ee611187..bd01b0843fb1 100644
+--- a/pkgs/applications/terminal-emulators/mrxvt/default.nix
++++ b/pkgs/applications/terminal-emulators/mrxvt/default.nix
+@@ -36,5 +36,8 @@ stdenv.mkDerivation {
+     homepage = "https://sourceforge.net/projects/materm";
+     license = licenses.gpl2;
+     platforms = platforms.linux;
++    knownVulnerabilities = [
++      "Usage of ANSI escape sequences causes unexpected newline-termination, leading to unexpected command execution (https://www.openwall.com/lists/oss-security/2021/05/17/1)"
++    ];
+   };
+ }
+diff --git a/pkgs/applications/terminal-emulators/rxvt/default.nix b/pkgs/applications/terminal-emulators/rxvt/default.nix
+index 0cd4f13e465e..a6f4ab1321c3 100644
+--- a/pkgs/applications/terminal-emulators/rxvt/default.nix
++++ b/pkgs/applications/terminal-emulators/rxvt/default.nix
+@@ -35,5 +35,8 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ AndersonTorres ];
+     license = licenses.gpl2;
+     platforms = platforms.linux;
++    knownVulnerabilities = [
++      "Usage of ANSI escape sequences causes unexpected newline-termination, leading to unexpected command execution (https://www.openwall.com/lists/oss-security/2021/05/17/1)"
++    ];
+   };
+ }
