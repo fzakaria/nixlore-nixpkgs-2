@@ -1,42 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starspace: fix darwin build
-Date: Tue, 18 May 2021 19:26:02 +0000
-Message-ID: <123562.c843471547@nixpkgs.nixlore.dev>
-In-Reply-To: <123562@nixpkgs.nixlore.dev>
-References: <123562@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.luv: 0.5.7 -> 0.5.8
+Date: Tue, 18 May 2021 19:27:39 +0000
+Message-ID: <123569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123562#issuecomment-843471547
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123569
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123562` at 7c0c956a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built successfully:
+###### Things done
 
-- starspace
-- tests.trivial
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/science/machine-learning/starspace/default.nix:21:3:
-```
-   |
-21 |   installPhase = ''
-   |   ^
-```
-- warning: no-uri-literals <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-uri-literals.md>
-
-URI literals are deprecated.
-Near pkgs/applications/science/machine-learning/starspace/default.nix:28:16:
-```
-   |
-28 |     homepage = https://ai.facebook.com/tools/starspace/;
-   |                ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123569
+base-commit: de8dbb21fbf740927ad2888bac59215a92a64ee0
