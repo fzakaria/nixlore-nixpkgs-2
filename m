@@ -1,27 +1,19 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] retry: init at 1.04
-Date: Tue, 18 May 2021 16:23:54 +0000
-Message-ID: <123413.rc634552919@nixpkgs.nixlore.dev>
-In-Reply-To: <123413.rc634081918@nixpkgs.nixlore.dev>
-References: <123413@nixpkgs.nixlore.dev> <123413.rc634081918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starboard-octant-plugin: 0.10.0 -> 0.10.3
+Date: Tue, 18 May 2021 16:24:07 +0000
+Message-ID: <123539.c843323396@nixpkgs.nixlore.dev>
+In-Reply-To: <123539@nixpkgs.nixlore.dev>
+References: <123539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123413#discussion_r634552919
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123539#issuecomment-843323396
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -3651,6 +3651,12 @@
-> [...]
->      name = "Tobias Happ";
->    };
-> +  gfrascadorio = {
-> +    email = "gfrascadorio@tutanota.com";
-> +    github = "gfrascadorio";
-> +    githubId = 37602871;
-> +    name = "Galois";
-> +  };
+Result of `nixpkgs-review pr 123539` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Just a commit.
+  1 package built:
+
+- starboard-octant-plugin
