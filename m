@@ -1,33 +1,116 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bless: 0.6.2 -> 0.6.3
-Date: Tue, 18 May 2021 15:29:48 +0000
-Message-ID: <123532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bless: 0.6.2 -> 0.6.3
+Date: Tue, 18 May 2021 15:29:49 +0000
+Message-ID: <123532.patch.21ac35737efe@nixpkgs.nixlore.dev>
+In-Reply-To: <123532@nixpkgs.nixlore.dev>
+References: <123532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123532/commits/21ac35737efe9cb4ec285733671cf88b73f6dd14
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix & upgrade
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123532
-base-commit: 903665f31c5c8aeaaf6481c44c3e47702ea465ad
+ pkgs/applications/editors/bless/default.nix | 55 ++++++++-------------
+ 1 file changed, 20 insertions(+), 35 deletions(-)
+
+diff --git a/pkgs/applications/editors/bless/default.nix b/pkgs/applications/editors/bless/default.nix
+index 24fc8440bbd7..e613747aeab1 100644
+--- a/pkgs/applications/editors/bless/default.nix
++++ b/pkgs/applications/editors/bless/default.nix
+@@ -1,73 +1,58 @@
+ { lib, stdenv
+ , fetchFromGitHub
+-, autoreconfHook
+ , pkg-config
+ , mono
++, meson
++, ninja
+ , gtk-sharp-2_0
+ , gettext
+ , makeWrapper
+ , glib
+ , gtk2-x11
+-, gnome2
++, libxslt
++, docbook_xsl
++, python3
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "bless";
+-  version = "0.6.2";
++  version = "0.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "afrantzis";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "04ra2mcx3pkhzbhcz0zwfmbpqj6cwisrypi6xbc2d6pxd4hdafn1";
++    hash = "sha256-rS+vJX0y9v1TiPsRfABroHiTuENQKEOxNsyKwagRuHM=";
+   };
+ 
++  postPatch = ''
++    sed "s|get_option('tests')|false|g" -i meson.build
++    patchShebangs .
++  '';
++
+   buildInputs = [
+     gtk-sharp-2_0
+     mono
+     # runtime only deps
+     glib
+     gtk2-x11
+-    gnome2.libglade
+   ];
+ 
+   nativeBuildInputs = [
+     pkg-config
+-    autoreconfHook
++    meson
++    ninja
+     gettext
+     makeWrapper
++    libxslt
++    docbook_xsl
++    python3
+   ];
+ 
+-  configureFlags = [
+-    # scrollkeeper is a gnome2 package, so it must be old and we shouldn't really support it
+-    # NOTE: that sadly doesn't turn off the compilation of the manual with scrollkeeper, so we have to fake the binaries below
+-    "--without-scrollkeeper"
+-  ];
+-
+-  autoreconfPhase = ''
+-    mkdir _bin
+-
+-    # this fakes the scrollkeeper commands, to keep the build happy
+-    for f in scrollkeeper-preinstall scrollkeeper-update; do
+-      echo "true" > ./_bin/$f
+-      chmod +x ./_bin/$f
+-    done
+-
+-    export PATH="$PWD/_bin:$PATH"
+-
+-    # and it also wants to install that file
+-    touch ./doc/user/bless-manual.omf
+-
+-    # patch mono path
+-    sed "s|^mono|${mono}/bin/mono|g" -i src/bless-script.in
+-
+-    ./autogen.sh
+-    '';
+-
+   preFixup = ''
+-    MPATH="${gtk-sharp-2_0}/lib/mono/gtk-sharp-2.0:${glib.out}/lib:${gtk2-x11}/lib:${gnome2.libglade}/lib:${gtk-sharp-2_0}/lib"
+-    wrapProgram $out/bin/bless --prefix MONO_PATH : "$MPATH" --prefix LD_LIBRARY_PATH : "$MPATH"
+-    '';
++    MPATH="${gtk-sharp-2_0}/lib/mono/gtk-sharp-2.0:${glib.out}/lib:${gtk2-x11}/lib:${gtk-sharp-2_0}/lib"
++    wrapProgram $out/bin/bless --prefix MONO_PATH : "$MPATH" --prefix LD_LIBRARY_PATH : "$MPATH" --prefix PATH : ${lib.makeBinPath [ mono ]}
++  '';
+ 
+   meta = with lib; {
+     homepage = "https://github.com/afrantzis/bless";
