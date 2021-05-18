@@ -1,29 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.spacy: 3.0.5 -> 3.0.6
-Date: Tue, 18 May 2021 10:54:48 +0000
-Message-ID: <123461.rc634267157@nixpkgs.nixlore.dev>
-In-Reply-To: <123461.patch.91b9bbe38c16@nixpkgs.nixlore.dev>
-References: <123461@nixpkgs.nixlore.dev> <123461.patch.91b9bbe38c16@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] baresip: use ffmpeg instead of ffmpeg_3
+Date: Tue, 18 May 2021 10:55:18 +0000
+Message-ID: <123480.merged.1621335318@nixpkgs.nixlore.dev>
+In-Reply-To: <123480@nixpkgs.nixlore.dev>
+References: <123480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123461#discussion_r634267157
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123480
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/srsly/default.nix b/pkgs/development/python-modules/srsly/default.nix
-> @@ -13,13 +13,13 @@
-> [...]
->  
->    src = fetchPypi {
->      inherit pname version;
-> -    sha256 = "e29730be53015970e4a59050e8e9f9be44d762108a617df56c9dfc981b515ab7";
-> +    hash = "sha256-sPKuwKMp5ufnQqCmDpmnSWjKKb5x81xcTeIh4ygXaSY=";
->    };
->  
->    nativeBuildInputs = [ cython ];
-
-pytest no longer runs tests. Do the tests now work in the sandbox?
-
-Also unused input pathlib.
+Merged into master as 1943ac5961b68f2baf4af03a7ee2b8bb535e3b41.
