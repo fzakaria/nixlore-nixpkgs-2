@@ -1,32 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] devede: ffmpeg_3 -> ffmpeg
-Date: Tue, 18 May 2021 08:39:21 +0000
-Message-ID: <123465.c842976073@nixpkgs.nixlore.dev>
-In-Reply-To: <123465@nixpkgs.nixlore.dev>
-References: <123465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] anki-bin: 2.1.43 -> 2.1.44
+Date: Tue, 18 May 2021 08:40:58 +0000
+Message-ID: <123468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123465#issuecomment-842976073
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123468
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123465` at 9e4e445d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built successfully:
+###### Things done
 
-- devede
-- tests.trivial
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/applications/video/devede/default.nix:48:0:
-```
-   |
-48 |     description = "DVD Creator for Linux";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123468
+base-commit: cd0e8a2e12f08eae4d2d3438b9a1e13e40f75db1
