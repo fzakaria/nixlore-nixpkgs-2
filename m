@@ -1,23 +1,34 @@
-From: "edude03" <edude03@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pinned a few packages that relied on pyjwt1
-Date: Tue, 18 May 2021 15:12:11 +0000
-Message-ID: <123430.rc634480784@nixpkgs.nixlore.dev>
-In-Reply-To: <123430.rc634289292@nixpkgs.nixlore.dev>
-References: <123430@nixpkgs.nixlore.dev> <123430.rc634289292@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.markdown: explicit checkPhase
+Date: Tue, 18 May 2021 15:13:33 +0000
+Message-ID: <123529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123430#discussion_r634480784
-X-GitHub-Login: edude03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123529
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mwoauth/default.nix b/pkgs/development/python-modules/mwoauth/default.nix
-> @@ -1,7 +1,7 @@
->  { lib
->  , buildPythonPackage
->  , six
-> -, pyjwt
-> +, pyjwt1
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/123412
 
-Oh, looks like **you** fixed it already @fabaff https://github.com/NixOS/nixpkgs/pull/121891 - so I reverted my change.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @cgevans
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123529
+base-commit: 0bbf222d4bc7ac877dccbdd6cfa3a427e23ee06c
