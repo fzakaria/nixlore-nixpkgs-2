@@ -1,50 +1,38 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.catalogue: 2.0.1 -> 2.0.4
-Date: Tue, 18 May 2021 07:40:48 +0000
-Message-ID: <123461.patch.5722718317f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.thinc: 8.0.2 -> 8.0.3
+Date: Tue, 18 May 2021 07:40:49 +0000
+Message-ID: <123461.patch.8094b43c3817@nixpkgs.nixlore.dev>
 In-Reply-To: <123461@nixpkgs.nixlore.dev>
 References: <123461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123461/commits/5722718317f2b9263a955eb81b100b2dd14324a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123461/commits/8094b43c3817cfb08012c5d6b1f0a9648fbd2221
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-catalogue now vendors importlib-metadata, so the importlib-metadata
-dependency is obsolete.
+Changelog:
+https://github.com/explosion/thinc/releases/tag/v8.0.3
 ---
- pkgs/development/python-modules/catalogue/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/thinc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/catalogue/default.nix b/pkgs/development/python-modules/catalogue/default.nix
-index d07b7f29dc39..fbbaf92f4eb8 100644
---- a/pkgs/development/python-modules/catalogue/default.nix
-+++ b/pkgs/development/python-modules/catalogue/default.nix
-@@ -2,23 +2,20 @@
- , buildPythonPackage
- , fetchPypi
- , pythonOlder
--, importlib-metadata
- , pytestCheckHook
- }:
+diff --git a/pkgs/development/python-modules/thinc/default.nix b/pkgs/development/python-modules/thinc/default.nix
+index a92d349e9928..4aac0d756d46 100644
+--- a/pkgs/development/python-modules/thinc/default.nix
++++ b/pkgs/development/python-modules/thinc/default.nix
+@@ -24,11 +24,11 @@
  
  buildPythonPackage rec {
-   pname = "catalogue";
--  version = "2.0.1";
-+  version = "2.0.4";
- 
-   disabled = pythonOlder "3.6";
+   pname = "thinc";
+-  version = "8.0.2";
++  version = "8.0.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0d01077dbfca7aa53f3ef4adecccce636bce4f82e5b52237703ab2f56478e56e";
-+    hash = "sha256-ntNF0ShVrzFfFxVYNhKya4YhorCi4775dNxdcS95g6o=";
+-    sha256 = "20f033b3d9fbd02389d8f828cebcd3a42aee3e17ed4c2d56c6d5163af83a9cee";
++    hash = "sha256-w3CnpG0BtYjY1fmdjV42s8usRRJjg1b6Qw9/Urs6iJc=";
    };
  
--  propagatedBuildInputs = [ importlib-metadata ];
--
-   checkInputs = [ pytestCheckHook ];
- 
-   meta = with lib; {
+   buildInputs = [ cython ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk.frameworks; [
