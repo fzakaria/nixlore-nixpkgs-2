@@ -1,17 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "netcrns" <netcrns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: 6.5 -> 6.6
-Date: Tue, 18 May 2021 11:07:47 +0000
-Message-ID: <119983.c843077243@nixpkgs.nixlore.dev>
-In-Reply-To: <119983@nixpkgs.nixlore.dev>
-References: <119983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] sozu: 0.11.56 -> 0.12.0, nixos/sozu: init
+Date: Tue, 18 May 2021 12:47:37 +0000
+Message-ID: <120010.rc634342897@nixpkgs.nixlore.dev>
+In-Reply-To: <120010.rc633993405@nixpkgs.nixlore.dev>
+References: <120010@nixpkgs.nixlore.dev> <120010.rc633993405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119983#issuecomment-843077243
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120010#discussion_r634342897
+X-GitHub-Login: netcrns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we just plan to backport 6.7 if it happens after NixOS 21.05 releases? Not 100% sure what the NixOS policy is about backporting releases because of non-security related bugs/breakage etc
+> diff --git a/nixos/modules/services/networking/sozu.nix b/nixos/modules/services/networking/sozu.nix
+> @@ -0,0 +1,479 @@
+> [...]
+> +
+> +    package = mkOption {
+> +      type = types.package;
+> +      default = pkgs.sozu;
+> +      description = "Sozu package to use.";
+> +    };
+> +
+> +    configFile = mkOption {
 
-The update is justified so just backport it.
+It's for convenience.
