@@ -1,26 +1,15 @@
-From: "timstott" <timstott@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.0.33-53.BETA -> 8.0.34-stable
-Date: Tue, 18 May 2021 22:01:28 +0000
-Message-ID: <123515.r662612698@nixpkgs.nixlore.dev>
-In-Reply-To: <123515@nixpkgs.nixlore.dev>
-References: <123515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages*.clang: fix linker invocation with LLVMgold plugin
+Date: Tue, 18 May 2021 22:04:08 +0000
+Message-ID: <123551.merged.1621375448@nixpkgs.nixlore.dev>
+In-Reply-To: <123551@nixpkgs.nixlore.dev>
+References: <123551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123515#pullrequestreview-662612698
-X-GitHub-Login: timstott
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123551
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Fantastic work @savannidgerinel. I tested basic functionality on Gnome 3.38 :ok_hand:.
-- Can login
-- Sync works
-- Can create/edit item
-- Can copy password
-- Can show password in large
-
-Thank you for this
-
-Reviewed-by: timstott <timstott@users.noreply.github.com>
+Merged into staging as 8a9d3ed361467ae093c508a23a75fd43c1728196.
