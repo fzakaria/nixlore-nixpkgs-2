@@ -1,27 +1,26 @@
-From: "ahldr" <ahldr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scli: init at 0.6.1
-Date: Tue, 18 May 2021 12:25:16 +0000
-Message-ID: <122315.rc634326214@nixpkgs.nixlore.dev>
-In-Reply-To: <122315.rc633952259@nixpkgs.nixlore.dev>
-References: <122315@nixpkgs.nixlore.dev> <122315.rc633952259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stgit: enable tests and install documentation
+Date: Tue, 18 May 2021 13:30:13 +0000
+Message-ID: <122370.c843173378@nixpkgs.nixlore.dev>
+In-Reply-To: <122370@nixpkgs.nixlore.dev>
+References: <122370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122315#discussion_r634326214
-X-GitHub-Login: ahldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122370#issuecomment-843173378
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/scli/default.nix b/pkgs/applications/misc/scli/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  };
-> +  propagatedBuildInputs = [ signal-cli urwid urwid-readline dbus ];
-> +  dontBuild = true;
-> +  checkPhase = ''
-> +    # scli attempts to write to these directories, make sure they're writeable
-> +    export XDG_DATA_HOME=$(mktemp -d)
-> +    export XDG_CONFIG_HOME=$(mktemp -d)
-> +    chmod +x ./scli
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-nope I think that was just there when I was wrestling with it, it's removed now in 79127fe
+Result of `nixpkgs-review pr 122370` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and are new build failure:
+
+- stgit: plain log <https://termbin.com/1ew3>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/91c40a6159b8f0c7b0750bae25201fe6/raw/index.html>
+
+1 package built:
+
+- tests.trivial
