@@ -1,19 +1,40 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix mdadm monitor service
-Date: Tue, 18 May 2021 12:08:39 +0000
-Message-ID: <123466.r661977499@nixpkgs.nixlore.dev>
-In-Reply-To: <123466@nixpkgs.nixlore.dev>
-References: <123466@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spacenavd: fix darwin build
+Date: Tue, 18 May 2021 12:09:26 +0000
+Message-ID: <123508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123466#pullrequestreview-661977499
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123508
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for fixing this.
+###### Motivation for this change
 
-I feel like this PR is [throwing the baby out with the bathwater](https://en.wikipedia.org/wiki/Don%27t_throw_the_baby_out_with_the_bathwater) on the package changes. I **think** the upstream `systemd` unit provides us what we need via `MDADM_MONITOR_ARGS`, we just need to take advantage of it.
+ZHF: #122042
+cc @NixOS/nixos-release-managers
 
-That being said I have not actually tested my suggestions, so I suppose if you entirely ignore them you don't need to feel guilty...
+Hydra failure: https://hydra.nixos.org/build/142946017/nixlog/1
+
+Upstream PR: https://github.com/FreeSpacenav/spacenavd/pull/38
+
+~~Draft, because we may have to wait for upstream response before the fetchpatch URL becomes permanent.~~
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123508
+base-commit: 9f67421fe819aac118dcf5d9176e99abc12c4101
