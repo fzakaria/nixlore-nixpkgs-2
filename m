@@ -1,17 +1,33 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPythonPackage: add support for conda binary packages
-Date: Tue, 18 May 2021 07:35:01 +0000
-Message-ID: <123323.c842932173@nixpkgs.nixlore.dev>
-In-Reply-To: <123323@nixpkgs.nixlore.dev>
-References: <123323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deadbeef: ffmpeg_3 -> ffmpeg
+Date: Tue, 18 May 2021 07:35:58 +0000
+Message-ID: <123460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123323#issuecomment-842932173
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123460
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We also need to agree on who will maintain additions like these in Nixpkgs.
+###### Motivation for this change
+ #120705
 
-I'm happy to maintain the conda related hooks/packages. Is there any way I can add myself as a maintainer? Hooks don't have a meta field as far as I can tell.
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Still builds with ffmpegSupport enabled.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123460
+base-commit: 5b1d8990bd02d643a08fb4f7f41e559ec42896c1
