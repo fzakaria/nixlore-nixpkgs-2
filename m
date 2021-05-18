@@ -1,31 +1,32 @@
-From: "davidtwco" <davidtwco@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-bisect-rustc: init at 0.6.0
-Date: Tue, 18 May 2021 08:27:35 +0000
-Message-ID: <122561.rc634159649@nixpkgs.nixlore.dev>
-In-Reply-To: <122561.rc633975139@nixpkgs.nixlore.dev>
-References: <122561@nixpkgs.nixlore.dev> <122561.rc633975139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
+Date: Tue, 18 May 2021 08:33:15 +0000
+Message-ID: <123046.rc634164189@nixpkgs.nixlore.dev>
+In-Reply-To: <123046.rc633876572@nixpkgs.nixlore.dev>
+References: <123046@nixpkgs.nixlore.dev> <123046.rc633876572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122561#discussion_r634159649
-X-GitHub-Login: davidtwco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r634164189
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-bisect-rustc/0001-dynamically-patchelf-binaries.patch b/pkgs/development/tools/rust/cargo-bisect-rustc/0001-dynamically-patchelf-binaries.patch
-> @@ -0,0 +1,56 @@
+> diff --git a/nixos/modules/services/misc/paperless-ng.nix b/nixos/modules/services/misc/paperless-ng.nix
+> @@ -0,0 +1,251 @@
 > [...]
-> ++
-> ++        eprintln!("info: you seem to be running NixOS. Attempting to patch {}",
-> ++                  entry.path().to_str().unwrap());
-> ++        let _ = ::std::process::Command::new("@patchelf@/bin/patchelf")
-> ++            .arg("--set-rpath")
-> ++            .arg("@libPath@")
-> ++            .arg(entry.path())
-> ++            .output();
+> +    # Needs to connect to redis
+> +    # PrivateNetwork = true;
+> +    PrivateTmp = true;
+> +    PrivateUsers = true;
+> +    ProcSubset = "pid";
+> +    ProtectClock = true;
+> +    # Breaks if the home dir of the user is in /home
+> +    # ProtectHome = true;
 
-That's correct, the same is true of nixpkgs' `rustup` package (and the `rustup-toolchain-install-master` package):
+From the systemd.exec manpage (modified to make this snippet understandable on its own):
+> Setting `ProtectHome` to "yes" is mostly equivalent to set `/home/`, `/root`, and `/run/user` in `InaccessiblePaths=`.
 
-https://github.com/NixOS/nixpkgs/blob/5b1d8990bd02d643a08fb4f7f41e559ec42896c1/pkgs/development/tools/rust/rustup/default.nix#L33-L39
+`InaccessiblePaths` also hides any mounts that are in subdirectories, so if `dataDir=/home/user/whatever` and `ProtectHome=true`, `dataDir` would not be accessible to this service.
 
-I don't think this is a problem though, `cargo-bisect-rustc` downloads lots of rustc toolchains to bisect bugs introduced in rustc, those toolchains are most often removed as the bisection progresses (or at the end, I forget exactly) - thus it is unlikely that we end up with broken toolchains from this package. Without this patch, `cargo-bisect-rustc` won't work on NixOS (without using `buildFHSUserEnv` at least), so having this package makes `cargo-bisect-rustc` practical to use on NixOS.
+I agrees that `ProtectHome` does not have much of an effect with a temporary root file system. I’m happy to change the comment, but I’d like to keep the line commented out, just to have all the options in the list :)
