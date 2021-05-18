@@ -1,79 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ctheune" <ctheune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renpy: ffmpeg_3 -> ffmpeg
-Date: Tue, 18 May 2021 08:34:19 +0000
-Message-ID: <123464.c842972701@nixpkgs.nixlore.dev>
-In-Reply-To: <123464@nixpkgs.nixlore.dev>
-References: <123464@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix mdadm monitor service
+Date: Tue, 18 May 2021 08:34:29 +0000
+Message-ID: <123466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123464#issuecomment-842972701
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123466
+X-GitHub-Login: ctheune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123464` at 9e16b3b5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built successfully:
+In #72394 we see a situation where enabling the built-in systemd units for mdadm caused issues for users. I have reviewed the discussion in the thread and am providing a fix that
 
-- renpy
-- tests.trivial
+a) works out of the box without failing units
+b) allows to explicitly enable the mdadm monitor service, and
+c) takes care to remind the admin to provide an email address.
 
-  5 suggestions:
+This can likely be improved further inthe future but should be sufficient to mitigate #72394 and work as a reliable starting point.
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+###### Things done
 
-Package does not have a maintainer. Consider adding yourself?
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [] macOS
+   - [] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Near pkgs/development/interpreters/renpy/default.nix:12:3:
-```
-   |
-12 |   meta = with lib; {
-   |   ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-python2.pkgs.wrapPython is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/development/interpreters/renpy/default.nix:33:3:
-```
-   |
-33 |   buildInputs = [
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/development/interpreters/renpy/default.nix:44:3:
-```
-   |
-44 |   buildPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/interpreters/renpy/default.nix:48:3:
-```
-   |
-48 |   installPhase = ''
-   |   ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/interpreters/renpy/default.nix:25:5:
-```
-   |
-25 |     ./launcherenv.patch
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 123464` at 9e16b3b5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- renpy
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123466
+base-commit: a1635b38216d7b04ee86aca6f1e43f7fe2da43bc
