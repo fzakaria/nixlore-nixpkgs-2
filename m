@@ -1,55 +1,27 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] probe-run: fix darwin build
-Date: Tue, 18 May 2021 11:03:17 +0000
-Message-ID: <123494.patch.4a78d31a9fca@nixpkgs.nixlore.dev>
-In-Reply-To: <123494@nixpkgs.nixlore.dev>
-References: <123494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Synology Drive Client: init at 2.0.4
+Date: Tue, 18 May 2021 11:03:47 +0000
+Message-ID: <123493.rc634273105@nixpkgs.nixlore.dev>
+In-Reply-To: <123493.patch.d96cbea14554@nixpkgs.nixlore.dev>
+References: <123493@nixpkgs.nixlore.dev> <123493.patch.d96cbea14554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123494/commits/4a78d31a9fca2854213325b1a16147ca41aeb2c9
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123493#discussion_r634273105
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/probe-run/default.nix | 6 ++++--
- pkgs/top-level/all-packages.nix                   | 4 +++-
- 2 files changed, 7 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/synology-drive-client/default.nix b/pkgs/applications/networking/synology-drive-client/default.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +
+> +  srcs = [
+> +    (fetchurl {
+> +      url = "http://archive.ubuntu.com/ubuntu/pool/universe/q/qtlocation-opensource-src/libqt5positioning5_5.15.2+dfsg-2_amd64.deb";
+> +      sha256 = "01f9qgqkd6m3idr5f0w2k5cl9sjk7617fzp023d0qfnsw661wy56";
+> +    })
+> +    (fetchurl {
+> +      url = "https://global.download.synology.com/download/Utility/SynologyDriveClient/2.0.4-11112/Ubuntu/Installer/x86_64/synology-drive-client-11112.x86_64.deb";
 
-diff --git a/pkgs/development/tools/rust/probe-run/default.nix b/pkgs/development/tools/rust/probe-run/default.nix
-index 7371e4bb9baf..262d8c4945eb 100644
---- a/pkgs/development/tools/rust/probe-run/default.nix
-+++ b/pkgs/development/tools/rust/probe-run/default.nix
-@@ -1,4 +1,5 @@
--{ lib, rustPlatform, fetchFromGitHub, pkg-config, libusb1 }:
-+{ lib, stdenv, rustPlatform, fetchFromGitHub, pkg-config, libusb1
-+, libiconv, AppKit, IOKit }:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "probe-run";
-@@ -14,7 +15,8 @@ rustPlatform.buildRustPackage rec {
-   cargoSha256 = "HmDKfb8F6sGnaX64FR3No2GbBYm4bVopbjs8d35WiZQ=";
- 
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ libusb1 ];
-+  buildInputs = [ libusb1 ]
-+    ++ lib.optionals stdenv.isDarwin [ libiconv AppKit IOKit ];
- 
-   meta = with lib; {
-     description = "Run embedded programs just like native ones.";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e4ea8285d21e..441d1e71057c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -265,7 +265,9 @@ in
- 
-   html5validator = python3Packages.callPackage ../applications/misc/html5validator { };
- 
--  probe-run = callPackage ../development/tools/rust/probe-run {};
-+  probe-run = callPackage ../development/tools/rust/probe-run {
-+    inherit (darwin.apple_sdk.frameworks) AppKit IOKit;
-+  };
- 
-   proto-contrib = callPackage ../development/tools/proto-contrib {};
- 
+It would be nice if this url was based on the version rather than hardcoded
