@@ -1,15 +1,18 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "pschyska" <pschyska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnome:_Package_all_the_Gnome_extensions_?= =?utf-8?q?=E2=80=A6_again=3F!?=
-Date: Tue, 18 May 2021 21:43:09 +0000
-Message-ID: <118232.c843583488@nixpkgs.nixlore.dev>
-In-Reply-To: <118232@nixpkgs.nixlore.dev>
-References: <118232@nixpkgs.nixlore.dev>
+Subject: Re: `services.nsd.keys` is broken
+Date: Tue, 18 May 2021 23:11:56 +0000
+Message-ID: <118140.c843626240@nixpkgs.nixlore.dev>
+In-Reply-To: <118140@nixpkgs.nixlore.dev>
+References: <118140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118232#issuecomment-843583488
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118140#issuecomment-843626240
+X-GitHub-Login: pschyska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But since you asked about the run time, here's the `time` output on my machine: `./update-extensions.py  96.32s user 40.46s system 8% cpu 27:09.19 total`
+@hrdinka I took a stab at this, please take a look.
+We don't get around modifying nsd.conf in any case, so I opted to inject fake keys temporarily (just dropping the keys didn't work, because then `nsd-checkconf` complained at their references).
+This still retains the usefulness of checkconf during buildtime - at least partially because the build can't check the to-be-included keys, obviously.
+The only other option that I'm seeing right now is to skip checkconf alltogether.
