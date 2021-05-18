@@ -1,42 +1,27 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] powershell: fix darwin build
-Date: Tue, 18 May 2021 10:01:29 +0000
-Message-ID: <123484.patch.af58cf29a03c@nixpkgs.nixlore.dev>
-In-Reply-To: <123484@nixpkgs.nixlore.dev>
-References: <123484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gamemode: init at 1.6.1
+Date: Tue, 18 May 2021 10:01:32 +0000
+Message-ID: <123433.rc634232309@nixpkgs.nixlore.dev>
+In-Reply-To: <123433.rc634228522@nixpkgs.nixlore.dev>
+References: <123433@nixpkgs.nixlore.dev> <123433.rc634228522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123484/commits/af58cf29a03c612164953af3873df83b9da8430a
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123433#discussion_r634232309
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/powershell/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/programs/gamemode.nix b/nixos/modules/programs/gamemode.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +      };
+> +
+> +      settings = mkOption {
+> +        type = settingsFormat.type;
+> +        default = {};
+> +        description = ''
+> +          System-wide configuration for GameMode (/etc/gamemode.ini).
+> +          See gamemoded(8) man page for available settings.
 
-diff --git a/pkgs/shells/powershell/default.nix b/pkgs/shells/powershell/default.nix
-index dfc4f94e12b6..cedf578d46ab 100644
---- a/pkgs/shells/powershell/default.nix
-+++ b/pkgs/shells/powershell/default.nix
-@@ -38,6 +38,9 @@ stdenv.mkDerivation rec {
-     rm -f $pslibs/libcrypto${ext}.1.0.0
-     rm -f $pslibs/libssl${ext}.1.0.0
- 
-+    # At least the 7.1.3-osx package does not have the executable bit set.
-+    chmod a+x $pslibs/pwsh
-+
-     ls $pslibs
-   '' + lib.optionalString (!stdenv.isDarwin) ''
-     patchelf --replace-needed libcrypto${ext}.1.0.0 libcrypto${ext}.1.1 $pslibs/libmi.so
-@@ -55,7 +58,8 @@ stdenv.mkDerivation rec {
- 
-   doInstallCheck = true;
-   installCheckPhase = ''
--    $out/bin/pwsh --help > /dev/null
-+    # May need a writable home, seen on Darwin.
-+    HOME=$TMP $out/bin/pwsh --help > /dev/null
-   '';
- 
-   meta = with lib; {
+`gamemoded` is the name of the daemon. Manpage: https://github.com/FeralInteractive/gamemode/blob/master/data/gamemoded.8.in
