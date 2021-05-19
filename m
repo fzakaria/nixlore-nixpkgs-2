@@ -1,19 +1,30 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lens becomes unresponsive when trying to download logs.
-Date: Wed, 19 May 2021 15:59:33 +0000
-Message-ID: <123688.c844242599@nixpkgs.nixlore.dev>
-In-Reply-To: <123688@nixpkgs.nixlore.dev>
-References: <123688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nomad_1_0: 1.0.5 -> 1.0.6, nomad_1_1: init at 1.1.0
+Date: Wed, 19 May 2021 16:00:54 +0000
+Message-ID: <123695.c844243984@nixpkgs.nixlore.dev>
+In-Reply-To: <123695@nixpkgs.nixlore.dev>
+References: <123695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123688#issuecomment-844242599
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123695#issuecomment-844243984
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I dont think it can create them as root (apart if it's setuid but I dont see why it would be and I dont think it is the case). Also all the files belong to me. I haven't looked into but it calls rmdir while there are still files there so that could be it.
+Result of `nixpkgs-review pr 123695` at 700ee75d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I am curious, coudl you reproduce the issue about downloading the logs ?
+  3 packages built successfully:
 
-NB: thanks for packaging it, this software is really awesome.
+- nomad (nomad_1_0)
+- nomad_1_1
+- tests.trivial
+
+--------
+
+Result of `nixpkgs-review pr 123695` at 700ee75d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- nomad (nomad_1_0)
+- nomad_1_1
