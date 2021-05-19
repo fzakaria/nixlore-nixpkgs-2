@@ -1,19 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Runtime conflict for libpng in ROOT 6.22.08
-Date: Wed, 19 May 2021 07:15:43 +0000
-Message-ID: <123408.c843814867@nixpkgs.nixlore.dev>
-In-Reply-To: <123408@nixpkgs.nixlore.dev>
-References: <123408@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_11.compiler-rt: fix build on x86_64-darwin
+Date: Wed, 19 May 2021 07:18:20 +0000
+Message-ID: <123524.r662843035@nixpkgs.nixlore.dev>
+In-Reply-To: <123524@nixpkgs.nixlore.dev>
+References: <123524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123408#issuecomment-843814867
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123524#pullrequestreview-662843035
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think the commit that breaks ROOT is [7d6e0d5](https://github.com/NixOS/nixpkgs/commit/7d6e0d532461eb7bdbddd55df3fdda5fc4dedfb7). The commit immediately before that still has a working ROOT (6.18).
+Approved.
 
-That is helpful. Google says this is an old problem [1], so it has probably to do with incomplete afterimage unvendoring.
-
-[1] https://root-forum.cern.ch/t/tbrowser-is-not-opening/32280
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
