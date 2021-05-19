@@ -1,10 +1,12 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Jacek Galowicz" <jacek@galowicz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vmTools: update distributions
-Date: Wed, 19 May 2021 02:20:23 +0000
-Message-ID: <123612@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vmTools: update distributions
+Date: Wed, 19 May 2021 02:20:24 +0000
+Message-ID: <123612.patch.eac381105715@nixpkgs.nixlore.dev>
+In-Reply-To: <123612@nixpkgs.nixlore.dev>
+References: <123612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123612/commits/eac381105715b16ae48ab9168de1c5d186ee6d34
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,26 +14,63 @@ Content-Transfer-Encoding: 8bit
 
 add Ubuntu 21.04
 add Debian 10.09
-
-Is there anything where i should add those for automatic testing in hydra?
-pkgs/build-support/vm/test.nix does not seem to be used anywhere.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+remove "mktemp" from commonDebianPackages as it doesn't exist in latest
+debian version and old versions work without it, too
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123612
-base-commit: 12319aa718062c6397dec381466d1951ba8c3fd9
+ pkgs/build-support/vm/default.nix | 29 ++++++++++++++++++++++++++++-
+ 1 file changed, 28 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/vm/default.nix b/pkgs/build-support/vm/default.nix
+index f6be1b299f61..26c0e1e1b578 100644
+--- a/pkgs/build-support/vm/default.nix
++++ b/pkgs/build-support/vm/default.nix
+@@ -997,6 +997,23 @@ rec {
+       packages = commonDebPackages ++ [ "diffutils" "libc-bin" ];
+     };
+ 
++    ubuntu2104x86_64 = {
++      name = "ubuntu-21.04-hirsute-amd64";
++      fullName = "Ubuntu 21.04 Hirsute Hippo (amd64)";
++      packagesLists =
++        [ (fetchurl {
++            url = "mirror://ubuntu/dists/hirsute/main/binary-amd64/Packages.xz";
++            sha256 = "sha256-MJPu1K7xLSh8euH6MByreNWPxI49j6vN261gFt/eZCU=";
++          })
++          (fetchurl {
++            url = "mirror://ubuntu/dists/hirsute/universe/binary-amd64/Packages.xz";
++            sha256 = "sha256-jTUn5zjAutez0U3DhfV0nyCYzkMISlhWUwHckXaFYuA=";
++          })
++        ];
++      urlPrefix = "mirror://ubuntu";
++      packages = commonDebPackages ++ [ "diffutils" "libc-bin" ];
++    };
++
+     debian8i386 = {
+       name = "debian-8.11-jessie-i386";
+       fullName = "Debian 8.11 Jessie (i386)";
+@@ -1041,6 +1058,16 @@ rec {
+       packages = commonDebianPackages;
+     };
+ 
++    debian10x86_64 = {
++      name = "debian-10.9-buster";
++      fullName = "Debian 10.9 Buster (amd64)";
++      packagesList = fetchurl {
++        url = "http://snapshot.debian.org/archive/debian/20210518T203004Z/dists/buster/main/binary-amd64/Packages.xz";
++        sha256 = "sha256-k13toY1b3CX7GBPQ7Jm24OMqCEsgPlGK8M99x57o69o=";
++      };
++      urlPrefix = "mirror://debian";
++      packages = commonDebianPackages;
++    };
+ 
+   };
+ 
+@@ -1168,7 +1195,7 @@ rec {
+     "passwd"
+   ];
+ 
+-  commonDebianPackages = commonDebPackages ++ [ "sysvinit" "diff" "mktemp" ];
++  commonDebianPackages = commonDebPackages ++ [ "sysvinit" "diff" ];
+ 
+ 
+   /* A set of functions that build the Linux distributions specified
