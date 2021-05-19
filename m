@@ -1,27 +1,27 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] php.buildEnv: Provide a `dev` output with utilities pointing to us
-Date: Wed, 19 May 2021 18:09:38 +0000
-Message-ID: <123535.rc635474306@nixpkgs.nixlore.dev>
-In-Reply-To: <123535.rc635408560@nixpkgs.nixlore.dev>
-References: <123535@nixpkgs.nixlore.dev> <123535.rc635408560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsoup: support cross by disabling gobject-introspection and vala
+Date: Wed, 19 May 2021 18:11:57 +0000
+Message-ID: <123549.rc635475930@nixpkgs.nixlore.dev>
+In-Reply-To: <123549.rc634606079@nixpkgs.nixlore.dev>
+References: <123549@nixpkgs.nixlore.dev> <123549.rc634606079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123535#discussion_r635474306
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123549#discussion_r635475930
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -318,23 +321,46 @@ rec {
+> diff --git a/pkgs/development/libraries/libsoup/default.nix b/pkgs/development/libraries/libsoup/default.nix
+> @@ -1,6 +1,24 @@
 > [...]
-> +          mkdir -p $output_path
-> +          for i in $(eval cat \$${output}PathsPath); do
-> +            ${lndir}/bin/lndir -silent $i $output_path
-> +
-> +            # Replace previously propagated build outputs with our
-> +            # main output
-> +            if [ -e $output_path/nix-support/propagated-build-inputs ]; then
-> +              rm $output_path/nix-support/propagated-build-inputs
+> +, pkg-config
+> +, gnome
+> +, libsysprof-capture
+> +, gnomeSupport ? true
+> +, sqlite
+> +, glib-networking
+> +, gobject-introspection
+> +, withIntrospection ? stdenv.buildPlatform == stdenv.targetPlatform
 
-Ah, I see. I had missed that. Then it might be interesting to try copying and mangling the file to replace specifically the main output, but leave the others as-is.
+Fixed.
