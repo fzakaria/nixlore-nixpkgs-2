@@ -1,13 +1,13 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linuxPackages.rtl8814au: move to a more maintained fork
-Date: Wed, 19 May 2021 06:27:09 +0000
-Message-ID: <123632.rc634946311@nixpkgs.nixlore.dev>
-In-Reply-To: <123632.patch.4e045f313b58@nixpkgs.nixlore.dev>
-References: <123632@nixpkgs.nixlore.dev> <123632.patch.4e045f313b58@nixpkgs.nixlore.dev>
+Date: Wed, 19 May 2021 06:29:21 +0000
+Message-ID: <123632.rc634947388@nixpkgs.nixlore.dev>
+In-Reply-To: <123632.rc634946311@nixpkgs.nixlore.dev>
+References: <123632@nixpkgs.nixlore.dev> <123632.rc634946311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123632#discussion_r634946311
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123632#discussion_r634947388
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 >      maintainers = [ maintainers.lassulus ];
 > -    platforms = [ "x86_64-linux" "i686-linux" ];
 
-Why is this removed?
+The fork supports `aarch64`, so no need to isolate platforms to `x86_64` and `i686`.
+
+I could set it to `platforms.linux` but wouldn't that be redundant since this is in the `os-specific/linux` directory?
