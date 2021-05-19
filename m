@@ -1,15 +1,21 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dune.nix: Include dune version in warning when dune is not supported
-Date: Wed, 19 May 2021 12:07:21 +0000
-Message-ID: <123656.merged.1621426041@nixpkgs.nixlore.dev>
-In-Reply-To: <123656@nixpkgs.nixlore.dev>
-References: <123656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.karton-dashboard: 1.1.0 -> 1.2.0
+Date: Wed, 19 May 2021 12:10:11 +0000
+Message-ID: <123666.c844042055@nixpkgs.nixlore.dev>
+In-Reply-To: <123666@nixpkgs.nixlore.dev>
+References: <123666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123656
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123666#issuecomment-844042055
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41b485f7c4aba8b9f8c1d29387194b09b344085e.
+Result of `nixpkgs-review pr 123666` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- python38Packages.karton-dashboard
+- python39Packages.karton-dashboard
+- tests.trivial
