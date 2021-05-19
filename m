@@ -1,27 +1,25 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.hypercorn: init at 0.11.2
-Date: Wed, 19 May 2021 21:24:22 +0000
-Message-ID: <123697.rc635594619@nixpkgs.nixlore.dev>
-In-Reply-To: <123697.rc635522548@nixpkgs.nixlore.dev>
-References: <123697@nixpkgs.nixlore.dev> <123697.rc635522548@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlc: init at 1.11
+Date: Wed, 19 May 2021 21:26:04 +0000
+Message-ID: <123613.rc635595438@nixpkgs.nixlore.dev>
+In-Reply-To: <123613@nixpkgs.nixlore.dev>
+References: <123613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123697#discussion_r635594619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123613#discussion_r635595438
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hypercorn/default.nix b/pkgs/development/python-modules/hypercorn/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  };
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -8707,6 +8707,8 @@ in {
+>  
+>    winsspi = callPackage ../development/python-modules/winsspi { };
+>  
+> +  wlc = callPackage ../tools/misc/wlc { };
 > +
-> +  propagatedBuildInputs = [ wsproto toml h2 priority ]
-> +  ++ lib.optionals (pythonOlder "3.8") [ typing-extensions ];
-> +
-> +  checkInputs = [ tox ];
-> +
-> +  checkPhase = "tox -e py37,py38,py39 -s";
 
-You could probably use `pytestCheckHook` and `hypothesis`
+if it's only meant to be a cli application. I would rather not add it as a python module.
+```suggestion
+```
