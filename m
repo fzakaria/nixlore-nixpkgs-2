@@ -1,49 +1,53 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netdata: 1.30.1 -> 1.31.0
-Date: Wed, 19 May 2021 18:49:53 +0000
-Message-ID: <123707.c844376649@nixpkgs.nixlore.dev>
-In-Reply-To: <123707@nixpkgs.nixlore.dev>
-References: <123707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wslu: init at 3.2.3
+Date: Wed, 19 May 2021 18:50:51 +0000
+Message-ID: <123710.c844377242@nixpkgs.nixlore.dev>
+In-Reply-To: <123710@nixpkgs.nixlore.dev>
+References: <123710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123707#issuecomment-844376649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123710#issuecomment-844377242
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123707` at b3816eec run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 123710` at c0e9fbd3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  1 package built successfully:
 
-- netdata
-- tests.trivial
+- wslu
 
-  2 suggestions:
+  1 suggestion:
 
-- warning: unused-argument
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-Unused argument: `fetchpatch`.
-Near pkgs/tools/system/netdata/default.nix:11:3:
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/system/wslu/default.nix:19:5:
 ```
    |
-11 | , fetchpatch
-   |   ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/tools/system/netdata/default.nix:87:5:
-```
-   |
-87 |     maintainers = [ ];
+19 |     license = licenses.gpl3;
    |     ^
 ```
 --------
 
-Result of `nixpkgs-review pr 123707` at d2e04286 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 123710` at c0e9fbd3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  2 packages built successfully:
 
-- netdata
+- tests.trivial
+- wslu
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/system/wslu/default.nix:19:5:
+```
+   |
+19 |     license = licenses.gpl3;
+   |     ^
+```
