@@ -1,76 +1,43 @@
-From: "(cdep)illabout" <cdep.illabout@gmail.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/73] haskellPackages.dyre: fix build by removing out-dated patch and pulling from upstream
-Date: Wed, 19 May 2021 12:43:18 +0000
-Message-ID: <123682.patch.8f9f70446e90@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/73] haskellPackages.language-docker: use sdist
+Date: Wed, 19 May 2021 12:43:19 +0000
+Message-ID: <123682.patch.fa700b55d128@nixpkgs.nixlore.dev>
 In-Reply-To: <123682@nixpkgs.nixlore.dev>
 References: <123682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123682/commits/8f9f70446e90e335ad49e03a72b43a44d447db31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123682/commits/fa700b55d1282e90f23b36134476b0796abf33d5
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The upstream issue has been resolved and the current hackage sdist does
+include everything necessary for running its test suite.
 ---
- .../haskell-modules/configuration-nix.nix     | 14 +++++++++--
- .../haskell-modules/patches/dyre-nix.patch    | 25 -------------------
- 2 files changed, 12 insertions(+), 27 deletions(-)
- delete mode 100644 pkgs/development/haskell-modules/patches/dyre-nix.patch
+ .../haskell-modules/configuration-common.nix         | 12 ------------
+ 1 file changed, 12 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index 8f54a9260e35..d18f22c3e62d 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -259,8 +259,18 @@ self: super: builtins.intersectAttrs super {
-     '';
-   }));
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 0b451dd98432..09a1af083fb1 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1869,18 +1869,6 @@ self: super: {
+   gi-gtk-declarative = doJailbreak super.gi-gtk-declarative;
+   gi-gtk-declarative-app-simple = doJailbreak super.gi-gtk-declarative-app-simple;
  
--  # Patch to consider NIX_GHC just like xmonad does
--  dyre = appendPatch super.dyre ./patches/dyre-nix.patch;
-+  dyre =
-+    appendPatch
-+      # dyre's tests appear to be trying to directly call GHC.
-+      (dontCheck super.dyre)
-+      # Dyre needs special support for reading the NIX_GHC env var.  This is
-+      # available upstream in https://github.com/willdonnelly/dyre/pull/43, but
-+      # hasn't been released to Hackage as of dyre-0.9.1.  Likely included in
-+      # next version.
-+      (pkgs.fetchpatch {
-+        url = "https://github.com/willdonnelly/dyre/commit/c7f29d321aae343d6b314f058812dffcba9d7133.patch";
-+        sha256 = "10m22k35bi6cci798vjpy4c2l08lq5nmmj24iwp0aflvmjdgscdb";
-+      });
+-  # Test assets missing from sdist
+-  # https://github.com/hadolint/language-docker/issues/63
+-  language-docker = overrideSrc super.language-docker {
+-    src = pkgs.fetchFromGitHub {
+-      owner = "hadolint";
+-      repo = "language-docker";
+-      rev = "refs/tags/${super.language-docker.version}";
+-      sha256 = "06263jy538ni31vms5pzggmh64fyk62cv3lxnvkc6gylb94kljb8";
+-      name = "language-docker-${super.language-docker.version}-source";
+-    };
+-  };
+-
+   # 2021-05-09: Restrictive bound on hspec-golden. Dep removed in newer versions.
+   tomland = assert super.tomland.version == "1.3.2.0"; doJailbreak super.tomland;
  
-   # https://github.com/edwinb/EpiVM/issues/13
-   # https://github.com/edwinb/EpiVM/issues/14
-diff --git a/pkgs/development/haskell-modules/patches/dyre-nix.patch b/pkgs/development/haskell-modules/patches/dyre-nix.patch
-deleted file mode 100644
-index 458e540e0c4a..000000000000
---- a/pkgs/development/haskell-modules/patches/dyre-nix.patch
-+++ /dev/null
-@@ -1,25 +0,0 @@
----- dyre-0.8.12/Config/Dyre/Compile.hs	2015-04-13 11:00:20.794278350 +0100
--+++ dyre-0.8.12-patched/Config/Dyre/Compile.hs	2015-04-13 11:07:26.938893502 +0100
--@@ -10,11 +10,13 @@
-- import System.FilePath   ( (</>) )
-- import System.Directory  ( getCurrentDirectory, doesFileExist
--                          , createDirectoryIfMissing )
--+import System.Environment ( lookupEnv )
--+import Control.Applicative ((<$>))
-- import Control.Exception ( bracket )
---import GHC.Paths         ( ghc )
-- 
-- import Config.Dyre.Paths  ( getPaths )
-- import Config.Dyre.Params ( Params(..) )
--+import Data.Maybe         ( fromMaybe )
-- 
-- -- | Return the path to the error file.
-- getErrorPath :: Params cfgType -> IO FilePath
--@@ -47,6 +49,7 @@
--     errFile <- getErrorPath params
--     result <- bracket (openFile errFile WriteMode) hClose $ \errHandle -> do
--         ghcOpts <- makeFlags params configFile tempBinary cacheDir libsDir
--+        ghc <- fromMaybe "ghc" <$> lookupEnv "NIX_GHC"
--         ghcProc <- runProcess ghc ghcOpts (Just cacheDir) Nothing
--                               Nothing Nothing (Just errHandle)
--         waitForProcess ghcProc
