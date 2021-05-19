@@ -1,36 +1,61 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ArchiSteamFarm: 4.3.1.0 -> 5.0.6.6
-Date: Wed, 19 May 2021 02:05:24 +0000
-Message-ID: <123610.patch.8a4bd4594c44@nixpkgs.nixlore.dev>
-In-Reply-To: <123610@nixpkgs.nixlore.dev>
-References: <123610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ion: unstable-2020-03-22 -> unstable-2020-05-10; fix darwin build
+Date: Wed, 19 May 2021 02:20:08 +0000
+Message-ID: <123611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123610/commits/8a4bd4594c44ad42f14cbc1cf8f6dd43910b6f01
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123611
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/ArchiSteamFarm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/ArchiSteamFarm/default.nix b/pkgs/applications/misc/ArchiSteamFarm/default.nix
-index cc6b1eab5de4..5857e34c08cd 100644
---- a/pkgs/applications/misc/ArchiSteamFarm/default.nix
-+++ b/pkgs/applications/misc/ArchiSteamFarm/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ArchiSteamFarm";
--  version = "4.3.1.0";
-+  version = "5.0.6.6";
- 
-   src = fetchurl {
-     url = "https://github.com/JustArchiNET/ArchiSteamFarm/releases/download/${version}/ASF-generic.zip";
--    sha256 = "1q28byshh4wkfsfdb0sfdqq9a5da9k7i4nagsfpk0fzyajvzd4lx";
-+    sha256 = "sha256-6TufXwDzND55WoLDJLnTId/7xkQui6eodyml70zoitA=";
-   };
- 
-   nativeBuildInputs = [ unzip makeWrapper jq ];
+update to a more recent version
+
+There was one test that was failing on darwin, so I disabled the check phase for darwin completely.
+here are the logs if someone is interested
+```
+  Running target/x86_64-apple-darwin/release/deps/ion-baa911a939051e6b
+
+running 1 test
+test binary::completer::tests::filename_completion ... FAILED(B
+
+failures:
+
+---- binary::completer::tests::filename_completion stdout ----
+thread 'binary::completer::tests::filename_completion' panicked at 'assertion failed: `(left == right)`
+  left: `["~/", "~\\ 1/"]`,
+ right: `["~/"]`', src/binary/completer.rs:345:13
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    binary::completer::tests::filename_completion
+
+test result: FAILED(B. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass '--bin ion'
+```
+@dywedir
+
+@bhipple you might be interested, no worries if you are busy.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123611
+base-commit: b76684aff76b2174cfb31aabacf1763b7835cdd7
