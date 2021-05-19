@@ -1,61 +1,27 @@
-From: "Ivan Babrou" <github@ivan.computer>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.cryptography: add missing libiconv build dependency on darwin
-Date: Wed, 19 May 2021 17:15:34 +0000
-Message-ID: <123706.patch.77fa99e5b3df@nixpkgs.nixlore.dev>
-In-Reply-To: <123706@nixpkgs.nixlore.dev>
-References: <123706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libAfterImage: unvendor dependencies
+Date: Wed, 19 May 2021 17:19:30 +0000
+Message-ID: <123638.c844308228@nixpkgs.nixlore.dev>
+In-Reply-To: <123638@nixpkgs.nixlore.dev>
+References: <123638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123706/commits/77fa99e5b3df0b642f497e6543d802d7332a98c7
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123638#issuecomment-844308228
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixing the following:
+Result of `nixpkgs-review pr 123638` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-error: linking with `/nix/store/l3ca456ppdy8hi9hc0rvyr6mrm76si08-clang-wrapper-11.1.0/bin/cc` failed: exit code: 1
-  = note: ld: library not found for -liconv
-```
----
- pkgs/development/python-modules/cryptography/default.nix | 3 ++-
- pkgs/top-level/python-packages.nix                       | 4 +++-
- 2 files changed, 5 insertions(+), 2 deletions(-)
+  1 package failed to build:
 
-diff --git a/pkgs/development/python-modules/cryptography/default.nix b/pkgs/development/python-modules/cryptography/default.nix
-index fd6cbfc512e7..9b35b5654e26 100644
---- a/pkgs/development/python-modules/cryptography/default.nix
-+++ b/pkgs/development/python-modules/cryptography/default.nix
-@@ -15,6 +15,7 @@
- , pytest
- , pytest-subtests
- , pretend
-+, libiconv
- , iso8601
- , pytz
- , hypothesis
-@@ -48,7 +49,7 @@ buildPythonPackage rec {
-   ] ++ (with rustPlatform; [ rust.cargo rust.rustc ]);
- 
-   buildInputs = [ openssl ]
--             ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.Security;
-+             ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security libiconv ];
-   propagatedBuildInputs = [
-     packaging
-     six
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c1d83d7fe01f..e80eb16103a3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1590,7 +1590,9 @@ in {
- 
-   cryptacular = callPackage ../development/python-modules/cryptacular { };
- 
--  cryptography = callPackage ../development/python-modules/cryptography { };
-+  cryptography = callPackage ../development/python-modules/cryptography {
-+    inherit (pkgs.darwin) libiconv;
-+  };
- 
-   cryptography_vectors = callPackage ../development/python-modules/cryptography/vectors.nix { };
- 
+- yoda-with-root
+
+  5 packages built:
+
+- hepmc3
+- libAfterImage
+- python38Packages.hepmc3
+- python39Packages.hepmc3
+- root
