@@ -1,32 +1,34 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nodejs-16_x: 16.1.0 -> 16.2.0
-Date: Wed, 19 May 2021 11:55:24 +0000
-Message-ID: <123677.patch.7b4478eb4a8e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nodejs-15_x: drop
+Date: Wed, 19 May 2021 11:55:25 +0000
+Message-ID: <123677.patch.1a1beb121659@nixpkgs.nixlore.dev>
 In-Reply-To: <123677@nixpkgs.nixlore.dev>
 References: <123677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123677/commits/7b4478eb4a8e6560c784ea3a5296b643468f8401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123677/commits/1a1beb12165994e5694c63fdeab1ddc346225af5
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v16.2.0
+Node.js 15 is going to reach EOL on June 1, 2021.
 ---
- pkgs/development/web/nodejs/v16.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/v16.nix b/pkgs/development/web/nodejs/v16.nix
-index 2d7fd5df9219..dec02ad22f5f 100644
---- a/pkgs/development/web/nodejs/v16.nix
-+++ b/pkgs/development/web/nodejs/v16.nix
-@@ -8,6 +8,6 @@ let
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "16.1.0";
--    sha256 = "0z0808mw674mshgbmhgngqfkrdix3b61f77xcdz7bwf1j87j7ad0";
-+    version = "16.2.0";
-+    sha256 = "1krm3cnpbnqg4mfl3cpp8x2i1rr6hba9qbl60wyg5f5g8ac3pyfh";
-   }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 725056d41408..70765f80a149 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6317,10 +6317,6 @@ in
+   nodejs-slim-14_x = callPackage ../development/web/nodejs/v14.nix {
+     enableNpm = false;
+   };
+-  nodejs-15_x = callPackage ../development/web/nodejs/v15.nix { };
+-  nodejs-slim-15_x = callPackage ../development/web/nodejs/v15.nix {
+-    enableNpm = false;
+-  };
+   nodejs-16_x = callPackage ../development/web/nodejs/v16.nix { };
+   nodejs-slim-16_x = callPackage ../development/web/nodejs/v16.nix {
+     enableNpm = false;
