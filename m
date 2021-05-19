@@ -1,22 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk2: cap MACOSX_DEPLOYMENT_TARGET at 10.16
-Date: Wed, 19 May 2021 22:41:47 +0000
-Message-ID: <123726.rc635630249@nixpkgs.nixlore.dev>
-In-Reply-To: <123726.rc635606407@nixpkgs.nixlore.dev>
-References: <123726@nixpkgs.nixlore.dev> <123726.rc635606407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xh: add shell completion, xhs symlink
+Date: Wed, 19 May 2021 22:43:08 +0000
+Message-ID: <123738.c844546000@nixpkgs.nixlore.dev>
+In-Reply-To: <123738@nixpkgs.nixlore.dev>
+References: <123738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123726#discussion_r635630249
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123738#issuecomment-844546000
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/2.x.nix b/pkgs/development/libraries/gtk/2.x.nix
-> @@ -61,6 +61,10 @@ stdenv.mkDerivation rec {
->      ++ optionals cupsSupport [ cups ]
->      ++ optionals stdenv.isDarwin [ AppKit Cocoa ];
->  
-> +  preConfigure = lib.optionalString (lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11") ''
+@ducaale your first request was easy so went ahead and did that.
 
-Empty string or list don't work that way.  `null` would work, but I'm afraid such `if` would be slightly less readable.
+I'll look into 2.
