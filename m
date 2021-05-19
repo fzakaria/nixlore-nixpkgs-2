@@ -1,32 +1,50 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform_0_15: 0.15.3 -> 0.15.4
-Date: Wed, 19 May 2021 21:30:17 +0000
-Message-ID: <123734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] terraform_0_15: 0.15.3 -> 0.15.4
+Date: Wed, 19 May 2021 21:30:18 +0000
+Message-ID: <123734.patch.f6d57e237a3d@nixpkgs.nixlore.dev>
+In-Reply-To: <123734@nixpkgs.nixlore.dev>
+References: <123734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123734/commits/f6d57e237a3df8acb9c1d334f9c6fe4fdcf767c3
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123734
-base-commit: b0b97660af672679cdfb749be906d43b068c9fa2
+ pkgs/applications/networking/cluster/terraform/default.nix  | 6 +++---
+ .../networking/cluster/terraform/provider-path-0_15.patch   | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index 3b55c99b263b..2a4f10a8f117 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -164,9 +164,9 @@ in rec {
+   });
+ 
+   terraform_0_15 = pluggable (generic {
+-    version = "0.15.3";
+-    sha256 = "12dny8f89ry75ljarhdqlwgzv6py75s1wcmb62n5fp9nk03bjf2p";
+-    vendorSha256 = "13ap1arn81lcxry08j42ck6lgvdcvdxgah6d40pmpkzkw9jcf55b";
++    version = "0.15.4";
++    sha256 = "14pxnmxy0c7idn8vgns70fxm2835gbz5vd1hmwzvhm394vr62frp";
++    vendorSha256 = "12hrpxay6k3kz89ihyhl91c4lw4wp821ppa245w9977fq09fhnx0";
+     patches = [ ./provider-path-0_15.patch ];
+     passthru = { inherit plugins; };
+   });
+diff --git a/pkgs/applications/networking/cluster/terraform/provider-path-0_15.patch b/pkgs/applications/networking/cluster/terraform/provider-path-0_15.patch
+index 1896d6018f05..318df9ab69a8 100644
+--- a/pkgs/applications/networking/cluster/terraform/provider-path-0_15.patch
++++ b/pkgs/applications/networking/cluster/terraform/provider-path-0_15.patch
+@@ -1,6 +1,6 @@
+-diff -Naur terraform.old/command/init.go terraform.new/command/init.go
+---- terraform.old/command/init.go
+-+++ terraform.new/command/init.go
++diff -Naur terraform.old/internal/command/init.go terraform.new/internal/command/init.go
++--- terraform.old/internal/command/init.go
+++++ terraform.new/internal/command/init.go
+ @@ -3,6 +3,7 @@
+  import (
+  	"context"
