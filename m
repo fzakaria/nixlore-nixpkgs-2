@@ -1,31 +1,20 @@
-From: "Michael Francis" <edude03@gmail.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wayland: broken for darwin
-Date: Wed, 19 May 2021 14:01:32 +0000
-Message-ID: <123686.patch.6a97af4f8039@nixpkgs.nixlore.dev>
-In-Reply-To: <123686@nixpkgs.nixlore.dev>
-References: <123686@nixpkgs.nixlore.dev>
+Subject: redshift: 'vidmode' option disappeared
+Date: Wed, 19 May 2021 14:20:53 +0000
+Message-ID: <123687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123686/commits/6a97af4f8039821b09e7310289fdd9ca8a9f31ca
-X-GitHub-Login: edude03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123687
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/wayland/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+**Describe the bug**
 
-diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
-index 4a685b430739..a06d75e53dc4 100644
---- a/pkgs/development/libraries/wayland/default.nix
-+++ b/pkgs/development/libraries/wayland/default.nix
-@@ -111,6 +111,8 @@ stdenv.mkDerivation rec {
-     license = licenses.mit; # Expat version
-     platforms = if withLibraries then platforms.linux else platforms.unix;
-     maintainers = with maintainers; [ primeos codyopel qyliss ];
-+    # big sur doesn't support gcc stdenv and wayland doesn't build with clang
-+    broken = stdenv.isDarwin;
-   };
- 
-   passthru.version = version;
+Since gtk2 switched from mesa to libGL in  cd65dfa14cd2b0e665dd37595ded55b23f1e52cd, `redshift -m list` no longer lists `vidmode` as an option.
+
+I guess we don't use it anymore? I used it to be able to (manually) adjust the brightness of my display independently of redshift (autmatically) adjusting the color balance.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/123687
