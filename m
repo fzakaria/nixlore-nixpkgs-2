@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.vdirsyncer: fix build with python 3.9
-Date: Wed, 19 May 2021 21:11:21 +0000
-Message-ID: <123455.merged.1621458681@nixpkgs.nixlore.dev>
-In-Reply-To: <123455@nixpkgs.nixlore.dev>
-References: <123455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openjfx11: use ffmpeg instead of ffmpeg_3
+Date: Wed, 19 May 2021 21:35:43 +0000
+Message-ID: <123500.merged.1621460143@nixpkgs.nixlore.dev>
+In-Reply-To: <123500@nixpkgs.nixlore.dev>
+References: <123500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123455
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123500
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d6cd4343c134eb5414ca09833db049cbb4d1430.
+Merged into master as d2f2e638a9462c56360c890efea2dfceb958efee.
