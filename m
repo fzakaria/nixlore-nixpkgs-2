@@ -1,31 +1,42 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/73] haskellPackages.orbits: disable doctest on aarch64
-Date: Wed, 19 May 2021 12:43:39 +0000
-Message-ID: <123682.patch.34de748dbf64@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/73] top-level/release-haskell.nix: no darwin in static aggregate job
+Date: Wed, 19 May 2021 12:43:40 +0000
+Message-ID: <123682.patch.66722bc2f140@nixpkgs.nixlore.dev>
 In-Reply-To: <123682@nixpkgs.nixlore.dev>
 References: <123682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123682/commits/34de748dbf645df52595ffa576179db87a7a5bc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123682/commits/66722bc2f1407a000be98b448f199dbfed38c816
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64 doctests fail in general due to a GHC bug
+Since libiconv doesn't build in pkgsStatic on darwin, having these
+builds in our aggregate jobset are just gonna make it fail due to reason
+not really in scope for our jobset here.
 ---
- pkgs/development/haskell-modules/configuration-arm.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/top-level/release-haskell.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-arm.nix b/pkgs/development/haskell-modules/configuration-arm.nix
-index 57e71f0e00e9..b9f868b04ca5 100644
---- a/pkgs/development/haskell-modules/configuration-arm.nix
-+++ b/pkgs/development/haskell-modules/configuration-arm.nix
-@@ -86,6 +86,7 @@ self: super: {
-   yesod-paginator = dontCheck super.yesod-paginator;
-   grammatical-parsers = dontCheck super.grammatical-parsers;
-   construct = dontCheck super.construct;
-+  orbits = dontCheck super.orbits;
- 
-   # https://github.com/ekmett/half/issues/35
-   half = dontCheck super.half;
+diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+index 12f7ce6900f1..7a3eb608389d 100644
+--- a/pkgs/top-level/release-haskell.nix
++++ b/pkgs/top-level/release-haskell.nix
+@@ -295,7 +295,15 @@ let
+             lib.maintainers.rnhmjoj
+           ];
+         };
+-        constituents = accumulateDerivations [ jobs.pkgsStatic ];
++        constituents = [
++          # TODO: reenable darwin builds if static libiconv works
++          jobs.pkgsStatic.haskellPackages.hello.x86_64-linux
++          jobs.pkgsStatic.haskellPackages.hello.aarch64-linux
++          jobs.pkgsStatic.haskellPackages.lens.x86_64-linux
++          jobs.pkgsStatic.haskellPackages.lens.aarch64-linux
++          jobs.pkgsStatic.haskellPackages.random.x86_64-linux
++          jobs.pkgsStatic.haskellPackages.random.aarch64-linux
++        ];
+       };
+     }
+   ];
