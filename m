@@ -1,39 +1,48 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 44/73] haskellPackages.ap-normalize: 0.1.0.0 -> 0.1.0.1
-Date: Wed, 19 May 2021 12:43:42 +0000
-Message-ID: <123682.patch.d1f97a0dfb20@nixpkgs.nixlore.dev>
+Subject: [PATCH 45/73] bustle: remove darwin from platforms
+Date: Wed, 19 May 2021 12:43:43 +0000
+Message-ID: <123682.patch.7144de747bac@nixpkgs.nixlore.dev>
 In-Reply-To: <123682@nixpkgs.nixlore.dev>
 References: <123682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123682/commits/d1f97a0dfb208ec20f982860c5740cd08dd35ef2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123682/commits/7144de747bacb91acb995bcde61244c0288b0d64
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually upgrade for darwin build fix.
+The build fails due to the usage of unportable glibc functions. Since
+there is probably little interest in bustle on darwin, there is no real
+value in attempting to patch this.
 ---
- .../haskell-modules/configuration-common.nix          | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../haskell-modules/configuration-hackage2nix/main.yaml        | 1 +
+ pkgs/development/haskell-modules/hackage-packages.nix          | 3 +++
+ 2 files changed, 4 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index c09448e77391..08372141b7a4 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1969,4 +1969,15 @@ EOT
-       editedCabalFile = null;
-     });
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 2ea177510a1f..4769ac5fb123 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -322,6 +322,7 @@ unsupported-platforms:
+   bdcs-api:                                     [ x86_64-darwin ]
+   bindings-directfb:                            [ x86_64-darwin ]
+   bindings-sane:                                [ x86_64-darwin ]
++  bustle:                                       [ x86_64-darwin ] # uses glibc-specific ptsname_r
+   charsetdetect:                                [ aarch64-linux ] # not supported by vendored lib / not configured properly https://github.com/batterseapower/libcharsetdetect/issues/3
+   crackNum:                                     [ aarch64-linux ] # depends on sbv, which is not supported on aarch64-linux
+   cut-the-crap:                                 [ x86_64-darwin ]
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 83d0072fbf23..060a2f345236 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -46786,6 +46786,9 @@ self: {
+        testPkgconfigDepends = [ gio-unix ];
+        description = "Draw sequence diagrams of D-Bus traffic";
+        license = lib.licenses.lgpl21Plus;
++       platforms = [
++         "aarch64-linux" "armv7l-linux" "i686-linux" "x86_64-linux"
++       ];
+      }) {gio-unix = null; inherit (pkgs) libpcap; 
+          system-glib = pkgs.glib;};
  
-+  # 2021-05-25: Fixes darwin build: https://gitlab.com/lysxia/ap-normalize/-/issues/1
-+  ap-normalize =
-+    assert pkgs.lib.versionOlder super.ap-normalize.version "0.1.0.1";
-+    overrideSrc super.ap-normalize rec {
-+      version = "0.1.0.1";
-+      src = pkgs.fetchurl {
-+        url = "https://hackage.haskell.org/package/ap-normalize-${version}/ap-normalize-${version}.tar.gz";
-+        sha256 = "1212zxc4qn6msk0w13yhrza2qjs79h78misllb4chng75jqi61l2";
-+      };
-+    };
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
