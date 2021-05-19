@@ -1,18 +1,25 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "jleeuwes" <jleeuwes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python tests executed on source instead of artifacts
-Date: Wed, 19 May 2021 07:47:40 +0000
-Message-ID: <123561.c843839487@nixpkgs.nixlore.dev>
-In-Reply-To: <123561@nixpkgs.nixlore.dev>
-References: <123561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/openssh: clarify authorizedKeys warning for NixOps
+Date: Wed, 19 May 2021 07:49:19 +0000
+Message-ID: <123642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123561#issuecomment-843839487
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123642
+X-GitHub-Login: jleeuwes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess this issue is one more reason for separating build and check phase into different derivations.
+_This is a documentation-only change._
 
-But for the meantime, how about a `prepareForTests` hook that reads a list `keepDirsForCheckPhase` and deletes all directories from the current directory which are not listed?
-By default this list would include `./test ./tests`.
+###### Motivation for this change
+
+The warning about authorizedKeys in combination with NixOps is a bit too alarming. I'm using NixOps and provision my own keys, for which using authorizedKeys is just fine. Also, for non-root users there's also no problem.
+
+###### Things done
+
+Built the manual and visually checked that the change looked okay.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123642
+base-commit: 1341338ad41ce916ceb1547f883d5fcf74ca4688
