@@ -1,25 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "lonetech" <lonetech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlc: init at 1.11
-Date: Wed, 19 May 2021 21:27:12 +0000
-Message-ID: <123613.rc635596054@nixpkgs.nixlore.dev>
-In-Reply-To: <123613.patch.9bc16d2c92c8@nixpkgs.nixlore.dev>
-References: <123613@nixpkgs.nixlore.dev> <123613.patch.9bc16d2c92c8@nixpkgs.nixlore.dev>
+Subject: Re: lvm2 blkdeactivate shell script has incorrect hardcoded paths
+Date: Wed, 19 May 2021 21:28:22 +0000
+Message-ID: <123639.c844487072@nixpkgs.nixlore.dev>
+In-Reply-To: <123639@nixpkgs.nixlore.dev>
+References: <123639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123613#discussion_r635596054
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123639#issuecomment-844487072
+X-GitHub-Login: lonetech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -27039,6 +27039,8 @@ in
->  
->    write_stylus = libsForQt5.callPackage ../applications/graphics/write_stylus { };
->  
-> +  wlc = with python3Packages; toPythonApplication wlc;
+It's not clear to me where the loop comes from. It seems to me `lvm2` could depend on `coreutils` and `utillinux` without damage (though if the bloat of pulling in non-minimal packages is too much, one could spin off `blkdeactivate`; Debian has it in the `dmsetup` package, for instance). For the others, I guess it's more complicated and would involve something like a use flag. I didn't find `vdo`, but `multipath-tools` and `mdadm` don't seem to depend on `lvm2`, so they wouldn't loop (at first glance). 
 
-I would make this specific to an application
-```suggestion
-  wlc = callPackage  ../tools/misc/wlc { };
-```
+As a side note, I consider it a distinct bug that the script fails to take its failure into account; this would typically be handled by `set -e`. At the moment, it's a tool that doesn't work unless run in an FHS environment, but it appears nothing (except me, planning to make a disk management tool) tried to use it, so perhaps it's not as severe as I first thought.
