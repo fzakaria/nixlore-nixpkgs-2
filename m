@@ -1,54 +1,22 @@
-From: "Sirio Balmelli" <sirio@b-ad.ch>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pc-ble-driver: 4.1.1 -> 4.1.4
-Date: Wed, 19 May 2021 08:12:13 +0000
-Message-ID: <123645.patch.8718f93286d7@nixpkgs.nixlore.dev>
-In-Reply-To: <123645@nixpkgs.nixlore.dev>
-References: <123645@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.geopandas:_0.8.1_=E2=86=92_0.9.?= =?utf-8?q?0?=
+Date: Wed, 19 May 2021 08:13:31 +0000
+Message-ID: <123637.c843859678@nixpkgs.nixlore.dev>
+In-Reply-To: <123637@nixpkgs.nixlore.dev>
+References: <123637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123645/commits/8718f93286d74c118ab82c63efe06509299e590c
-X-GitHub-Login: siriobalmelli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123637#issuecomment-843859678
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sirio Balmelli <sirio@b-ad.ch>
----
- pkgs/development/libraries/pc-ble-driver/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+> Result of `nixpkgs-review pr 123637` at [c310a75](https://github.com/NixOS/nixpkgs/commit/c310a753ee55b7438cf8dbab7219a548a58c1a64) run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> 2 packages marked as broken and skipped:
+> 2 packages failed to build:
+> 
+> Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+> Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
 
-diff --git a/pkgs/development/libraries/pc-ble-driver/default.nix b/pkgs/development/libraries/pc-ble-driver/default.nix
-index 1777b0856f80..5f09860cb3a4 100644
---- a/pkgs/development/libraries/pc-ble-driver/default.nix
-+++ b/pkgs/development/libraries/pc-ble-driver/default.nix
-@@ -1,14 +1,18 @@
--{ lib, stdenv, fetchFromGitHub, git, cmake, catch2, asio, udev, IOKit }:
-+{ lib, stdenv, fetchFromGitHub
-+, cmake, git
-+, asio, catch2, spdlog
-+, IOKit, udev
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "pc-ble-driver";
--  version = "4.1.1";
-+  version = "4.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "NordicSemiconductor";
-     repo = "pc-ble-driver";
-     rev = "v${version}";
--    sha256 = "1llhkpbdbsq9d91m873vc96bprkgpb5wsm5fgs1qhzdikdhg077q";
-+    sha256 = "1609x17sbfi668jfwyvnfk9z29w6cgzvgv67xcpvpx5jv0czpcdj";
-   };
- 
-   cmakeFlags = [
-@@ -16,7 +20,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   nativeBuildInputs = [ cmake git ];
--  buildInputs = [ catch2 asio ];
-+  buildInputs = [ asio catch2 spdlog ];
- 
-   propagatedBuildInputs = [
- 
+Looks like Fiona dependency is broken on aarch64-linux.
