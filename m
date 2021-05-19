@@ -1,15 +1,29 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nbren12" <nbren12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-install-tools: init
-Date: Wed, 19 May 2021 15:45:43 +0000
-Message-ID: <122784.merged.1621439143@nixpkgs.nixlore.dev>
-In-Reply-To: <122784@nixpkgs.nixlore.dev>
-References: <122784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scikitlearn: disable flaky test
+Date: Wed, 19 May 2021 16:24:02 +0000
+Message-ID: <122687.rc635399954@nixpkgs.nixlore.dev>
+In-Reply-To: <122687.rc635009730@nixpkgs.nixlore.dev>
+References: <122687@nixpkgs.nixlore.dev> <122687.rc635009730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122784
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122687#discussion_r635399954
+X-GitHub-Login: nbren12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74bf82a202ef29574a5e2b7b0fd838c5e89bedd2.
+> diff --git a/pkgs/development/python-modules/scikit-learn/default.nix b/pkgs/development/python-modules/scikit-learn/default.nix
+> @@ -61,15 +61,27 @@ buildPythonPackage rec {
+> [...]
+> +    # Skip test_feature_importance_regression - does web fetch
+> +    "test_feature_importance_regression"
+> +    # NuSVC memmap tests causes segmentation faults in certain environments
+> +    # (e.g. Hydra Darwin machines) related to a long-standing joblib issue
+> +    # (https://github.com/joblib/joblib/issues/563). See also:
+> +    # https://github.com/scikit-learn/scikit-learn/issues/17582
+> +    "(NuSVC and memmap)"
+> +  ];
+
+The intent here was to only disable tests matching both `NuSVC AND memmap`, but not `NuSVC OR memmap`. I don't think this is possible to achieve through disabledTests.
+
+I originally had this in pytestFlagsArray, but then was asked to change it: https://github.com/NixOS/nixpkgs/pull/122687#discussion_r634263657
