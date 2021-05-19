@@ -1,32 +1,25 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] haskellPackages.glirc: remove unnecessary random override
-Date: Wed, 19 May 2021 12:55:10 +0000
-Message-ID: <123683.patch.b3edccc7c7fe@nixpkgs.nixlore.dev>
-In-Reply-To: <123683@nixpkgs.nixlore.dev>
-References: <123683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: allow 'pipe' and 'pipe2' SystemCallFilters
+Date: Wed, 19 May 2021 12:57:52 +0000
+Message-ID: <123649.rc635213036@nixpkgs.nixlore.dev>
+In-Reply-To: <123649.rc635203392@nixpkgs.nixlore.dev>
+References: <123649@nixpkgs.nixlore.dev> <123649.rc635203392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123683/commits/b3edccc7c7fe87aa2a8666bd88d5343b1e588ca7
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123649#discussion_r635213036
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-random 1.2.0 is our default version now.
----
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -859,7 +859,7 @@ in
+>          PrivateMounts = true;
+>          # System Call Filtering
+>          SystemCallArchitectures = "native";
+> -        SystemCallFilter = "~@cpu-emulation @debug @keyring @ipc @mount @obsolete @privileged @setuid";
+> +        SystemCallFilter = [ "~@cpu-emulation @debug @keyring @ipc @mount @obsolete @privileged @setuid" "pipe" "pipe2" ];
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 2e9d43466731..7e4fb5af4f16 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -267,7 +267,7 @@ self: super: {
-   GLFW-b = dontCheck super.GLFW-b;                      # https://github.com/bsl/GLFW-b/issues/50
-   #next release supports random 1.1; jailbroken because i didn't know about vty when glguy was updating the bounds
-   #should be fixed soon. maybe even before this is merged. currently glirc is 2.37
--  glirc = doJailbreak (super.glirc.override { random = self.random_1_2_0; });
-+  glirc = doJailbreak super.glirc;
-   hackport = dontCheck super.hackport;
-   hadoop-formats = dontCheck super.hadoop-formats;
-   haeredes = dontCheck super.haeredes;
+Oh right, I always miss strings ending and starting in these diffs. If you wanted to make it clearer, add newlines.
+
+But I still don't think this change is valid.
