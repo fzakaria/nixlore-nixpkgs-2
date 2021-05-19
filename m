@@ -1,22 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [ZHF] linuxPackages.dpdk: 20.05 -> 21.02, fix build
-Date: Wed, 19 May 2021 15:38:01 +0000
-Message-ID: <123605.rc635361978@nixpkgs.nixlore.dev>
-In-Reply-To: <123605.rc635110967@nixpkgs.nixlore.dev>
-References: <123605@nixpkgs.nixlore.dev> <123605.rc635110967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nomad_1_0: 1.0.5 -> 1.0.6, nomad_1_1: init at 1.1.0
+Date: Wed, 19 May 2021 15:39:04 +0000
+Message-ID: <123695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123605#discussion_r635361978
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123695
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
-> @@ -71,5 +75,6 @@ in stdenv.mkDerivation rec {
->      license = with licenses; [ lgpl21 gpl2 bsd2 ];
->      platforms =  platforms.linux;
->      maintainers = with maintainers; [ magenbluten orivej ];
-> +    broken = stdenv.isAarch64; # only supports armv8
+###### Motivation for this change
+Version bumps. Leaving 1.0 as the default for now.
 
-To clarify: aarch64 is armv8, so I don't think the comment is correct.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123695
+base-commit: 1cd5a7c80d0d2370aa9a0502ddfea7165c9b71ac
