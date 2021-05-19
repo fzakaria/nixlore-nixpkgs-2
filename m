@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] haskell-modules: Fixes build for beam-* and postgresql-simple-migration
-Date: Wed, 19 May 2021 01:54:15 +0000
-Message-ID: <118434.reopened.1621389255@nixpkgs.nixlore.dev>
-In-Reply-To: <118434@nixpkgs.nixlore.dev>
-References: <118434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: add google oauth2 config
+Date: Wed, 19 May 2021 03:08:34 +0000
+Message-ID: <118395.c843709129@nixpkgs.nixlore.dev>
+In-Reply-To: <118395@nixpkgs.nixlore.dev>
+References: <118395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118434
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118395#issuecomment-843709129
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+@GrahamcOfBorg test grafana
