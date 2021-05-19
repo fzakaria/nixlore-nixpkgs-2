@@ -1,22 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Systemtap: 4.1 -> 4.5
-Date: Mon, 17 May 2021 23:28:34 +0000
-Message-ID: <114691.rc633929541@nixpkgs.nixlore.dev>
-In-Reply-To: <114691.patch.14783d58ab74@nixpkgs.nixlore.dev>
-References: <114691@nixpkgs.nixlore.dev> <114691.patch.14783d58ab74@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chessx: 1.5.0 -> 1.5.6
+Date: Wed, 19 May 2021 00:11:16 +0000
+Message-ID: <114692.r662674413@nixpkgs.nixlore.dev>
+In-Reply-To: <114692@nixpkgs.nixlore.dev>
+References: <114692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114691#discussion_r633929541
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114692#pullrequestreview-662674413
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/profiling/systemtap/default.nix b/pkgs/development/tools/profiling/systemtap/default.nix
-> @@ -16,6 +16,7 @@ let
->      pname = "systemtap";
->      inherit version;
->      src = fetchgit { inherit url rev sha256; };
-> +    patches = [ ./PR27001.patch ];
+Approved.
 
-Please fetchpatch this.
+Builds & runs for me
+
+Result of `nixpkgs-review pr 114692` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- chessx
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>
