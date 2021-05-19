@@ -1,36 +1,38 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] sage: update tests to adapt to matplotlib and sphinx upgrades
-Date: Wed, 19 May 2021 15:50:58 +0000
-Message-ID: <123698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] sage: fix deprecation warning from matplotlib upgrade
+Date: Wed, 19 May 2021 15:50:59 +0000
+Message-ID: <123698.patch.9ec902fbf54a@nixpkgs.nixlore.dev>
+In-Reply-To: <123698@nixpkgs.nixlore.dev>
+References: <123698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123698/commits/9ec902fbf54a4bf414c383cf37bd785281e7ae84
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Sage is currently broken on Nixpkgs master because the Matplotlib upgrade from #119008 just graduated from staging-next.
-
-ZHF: #122042
-@NixOS/nixos-release-managers
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123698
-base-commit: 1f065cafc983aa77c94fd582eb5a03382cd80ae9
+ pkgs/applications/science/math/sage/sage-src.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/applications/science/math/sage/sage-src.nix b/pkgs/applications/science/math/sage/sage-src.nix
+index 36715764d09a..3051f5d5e50f 100644
+--- a/pkgs/applications/science/math/sage/sage-src.nix
++++ b/pkgs/applications/science/math/sage/sage-src.nix
+@@ -79,6 +79,15 @@ stdenv.mkDerivation rec {
+     # ignore a deprecation warning for usage of `cmp` in the attrs library in the doctests
+     ./patches/ignore-cmp-deprecation.patch
+ 
++    # remove use of matplotlib function deprecated in 3.4
++    # https://trac.sagemath.org/ticket/31827
++    (fetchSageDiff {
++      base = "9.3";
++      name = "remove-matplotlib-deprecated-function.patch";
++      rev = "32b2bcaefddc4fa3d2aee6fa690ce1466cbb5948";
++      sha256 = "sha256-SXcUGBMOoE9HpuBzgKC3P6cUmM5MiktXbe/7dVdrfWo=";
++    })
++
+     # https://trac.sagemath.org/ticket/30801. this patch has
+     # positive_review but has not been merged upstream yet, so we
+     # don't use fetchSageDiff because it returns a file that contains
