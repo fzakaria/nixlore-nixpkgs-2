@@ -1,32 +1,42 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ruby gems are not reproducible
-Date: Wed, 19 May 2021 19:25:59 +0000
-Message-ID: <123718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alacritty: 0.7.2 -> 0.8.0
+Date: Wed, 19 May 2021 19:26:39 +0000
+Message-ID: <123714.c844403033@nixpkgs.nixlore.dev>
+In-Reply-To: <123714@nixpkgs.nixlore.dev>
+References: <123714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123718
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123714#issuecomment-844403033
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See [diffoscope for ruby2.7.3-racc](https://r13y.com/diff/6fc10a25dd266369b6c7455cff325e8e38bf03dc34aff292857f7f4af5158b44-50c9d42094f69c41238e8a3e81d16d8f6cc6ccf694b4a7ec9b74a3c4ce28c7fc.html) and [diffoscope for ruby2.7.3-nokogiri](https://r13y.com/diff/214b63be4f09ab0a946177c9aed31de6777245cc7b78deaeba4a018134036f05-ffa348ffeb5947d08e19362d58be9e137e98ed13b7415f7f564288cef4034294.html).
+Result of `nixpkgs-review pr 123714` at 98a24ebb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-For example, this is a difference in the file list for nokogiri (for completeness, I assume that r13y doesn't keep those logs forever):
+  3 packages built successfully:
 
+- alacritty
+- tests.trivial
+- wio
+
+  1 suggestion:
+
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'xdg-open' doesn't match anything in file 'alacritty/src/config/mouse.rs'
+Near pkgs/applications/terminal-emulators/alacritty/default.nix:129:0:
 ```
-# A
-lib/​ruby/​gems/​2.​7.​0/​gems/​nokogiri-​1.​11.​1/​ext/​nokogiri/​.​gem.​20210503-​6-​1mgqrl9
-
-# B
-lib/​ruby/​gems/​2.​7.​0/​gems/​nokogiri-​1.​11.​1/​ext/​nokogiri/​.​gem.​20210518-​6-​1ts2gq0
+    |
+129 |     description = "A cross-platform, GPU-accelerated terminal emulator";
+    | ^
 ```
+--------
 
-It seems like the only thing that's preventing these from being fully reproducible is that the path contains the build date. It doesn't seem like a big challenge to change that, but I'm not familiar with the ruby nix recipes and neither with the ruby compiler / build system.
+Result of `nixpkgs-review pr 123714` at 98a24ebb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-See also: https://r13y.com/
+  2 packages built successfully:
 
-cc @raboof @alyssais
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/123718
+- alacritty
+- wio
