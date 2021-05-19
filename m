@@ -1,15 +1,21 @@
-From: "genericusername3" <genericusername3@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.fuzzy-app-search: 4 -> 4.0.1
-Date: Wed, 19 May 2021 13:17:23 +0000
-Message-ID: <123658.c844097656@nixpkgs.nixlore.dev>
-In-Reply-To: <123658@nixpkgs.nixlore.dev>
-References: <123658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskell.packages: deal with evaluation fall out of most recent stackage update
+Date: Wed, 19 May 2021 13:33:30 +0000
+Message-ID: <123683.c844111132@nixpkgs.nixlore.dev>
+In-Reply-To: <123683@nixpkgs.nixlore.dev>
+References: <123683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123658#issuecomment-844097656
-X-GitHub-Login: genericusername3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123683#issuecomment-844111132
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, I have created [a tag release for this](https://gitlab.com/Czarlie/gnome-fuzzy-app-search/-/releases/v4.0.1) (and will continue to create tag releases in the future) if you prefer to use those.
+> I feel like I had encountered these issues before. Can you tell how the loop got introduced?
+
+As outlined in the commit message:
+
+random 1.2.0 tests -> doctest -> syb tests -> tasty -> optparse-applicative tests -> QuickCheck -> random 1.2.0
+
+We actually had that in `cabal-install` where we already used random 1.2.0 (see 5110223f4ae72b15d2a4ffa14ea1f1594b8a2351) and we used the `dontCheck` approach as well there.
