@@ -1,59 +1,37 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-sharp: fix build
-Date: Wed, 19 May 2021 01:52:32 +0000
-Message-ID: <123603.c843684024@nixpkgs.nixlore.dev>
-In-Reply-To: <123603@nixpkgs.nixlore.dev>
-References: <123603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mixRelease: integrate mix2nix
+Date: Wed, 19 May 2021 01:53:28 +0000
+Message-ID: <123606.c843684302@nixpkgs.nixlore.dev>
+In-Reply-To: <123606@nixpkgs.nixlore.dev>
+References: <123606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123603#issuecomment-843684024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123606#issuecomment-843684302
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123603` at 8e319d3f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 123606` at f9659f22 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  1 package failed to build:
 
-- gtk-sharp-3_0
-- notify-sharp
+- elixir_ls <https://gist.github.com/1aebd5c78631de5d10c8c7d1228c6f6f>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
 
 --------
 
-Result of `nixpkgs-review pr 123603` at 8e319d3f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 123606` at f9659f22 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages skipped due to time constraints:
+  1 package failed to build:
 
-- sparkleshare
-- webkit2-sharp
+- elixir_ls <https://gist.github.com/a89a2e35dd3813e4df9dda345d4d2e1b>
 
-  4 packages built successfully:
+  1 package built successfully:
 
-- appindicator-sharp
-- gtk-sharp-3_0
-- notify-sharp
 - tests.trivial
 
-  2 suggestions:
-
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license.
-
-Near pkgs/development/libraries/gtk-sharp/3.0.nix:61:3:
-```
-   |
-61 |   meta = {
-   |   ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/libraries/gtk-sharp/3.0.nix:61:3:
-```
-   |
-61 |   meta = {
-   |   ^
-```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
