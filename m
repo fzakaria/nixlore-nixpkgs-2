@@ -1,33 +1,36 @@
-From: "Ivan Babrou" <github@ivan.computer>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk2: cap MACOSX_DEPLOYMENT_TARGET at 10.16
-Date: Wed, 19 May 2021 21:05:21 +0000
-Message-ID: <123726.patch.2426cc731aa0@nixpkgs.nixlore.dev>
-In-Reply-To: <123726@nixpkgs.nixlore.dev>
-References: <123726@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.envoy-reader: init at 0.19.0
+Date: Wed, 19 May 2021 21:05:41 +0000
+Message-ID: <123727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123726/commits/2426cc731aa0a27340642ed2a6e51efa337e3f54
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123727
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gtk/2.x.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+###### Motivation for this change
+Python module to read from Enphase Envoy units
 
-diff --git a/pkgs/development/libraries/gtk/2.x.nix b/pkgs/development/libraries/gtk/2.x.nix
-index ea112b3d33ce..1a7cc57fbeaf 100644
---- a/pkgs/development/libraries/gtk/2.x.nix
-+++ b/pkgs/development/libraries/gtk/2.x.nix
-@@ -61,6 +61,10 @@ stdenv.mkDerivation rec {
-     ++ optionals cupsSupport [ cups ]
-     ++ optionals stdenv.isDarwin [ AppKit Cocoa ];
- 
-+  preConfigure = if (lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11" && stdenv.isDarwin) then ''
-+    MACOSX_DEPLOYMENT_TARGET=10.16
-+  '' else null;
-+
-   configureFlags = [
-     "--with-gdktarget=${gdktarget}"
-     "--with-xinput=yes"
+https://github.com/jesserizzo/envoy_reader
+
+This is a Home Assistant depedency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123727
+base-commit: dbfdb51933210910f3ce4bd6e3d75e83bc17458d
