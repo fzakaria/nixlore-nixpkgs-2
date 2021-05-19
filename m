@@ -1,17 +1,49 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Ruby gems are not reproducible
-Date: Wed, 19 May 2021 20:01:53 +0000
-Message-ID: <123718.c844428092@nixpkgs.nixlore.dev>
-In-Reply-To: <123718@nixpkgs.nixlore.dev>
-References: <123718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 1config: init at 0.21.0
+Date: Wed, 19 May 2021 20:07:26 +0000
+Message-ID: <123716.c844431708@nixpkgs.nixlore.dev>
+In-Reply-To: <123716@nixpkgs.nixlore.dev>
+References: <123716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123718#issuecomment-844428092
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123716#issuecomment-844431708
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I saw that, but these paths _seem_ like a trivial issue. Might of course be totally wrong about that, but at least it's not a giant diff that's hard to understand.
+Result of `nixpkgs-review pr 123716` at 46d336c9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Might be a regression, haven't looked very deep into this. Just wanted to at least have a tracking issue, maybe someone has some ideas :).
+  2 packages built successfully:
+
+- _1config
+- tests.trivial
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/misc/1config/default.nix:27:3:
+```
+   |
+27 |   installPhase = ''
+   |   ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/tools/misc/1config/default.nix:8:3:
+```
+  |
+8 |   name = "1config";
+  |   ^
+```
+Near pkgs/tools/misc/1config/default.nix:9:3:
+```
+  |
+9 |   version = "0.21.0";
+  |   ^
+```
