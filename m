@@ -1,23 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: allow 'pipe' and 'pipe2' SystemCallFilters
-Date: Wed, 19 May 2021 15:57:53 +0000
-Message-ID: <123649.rc635379511@nixpkgs.nixlore.dev>
-In-Reply-To: <123649.rc635203392@nixpkgs.nixlore.dev>
-References: <123649@nixpkgs.nixlore.dev> <123649.rc635203392@nixpkgs.nixlore.dev>
+Subject: Re: lens becomes unresponsive when trying to download logs.
+Date: Wed, 19 May 2021 15:59:33 +0000
+Message-ID: <123688.c844242599@nixpkgs.nixlore.dev>
+In-Reply-To: <123688@nixpkgs.nixlore.dev>
+References: <123688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123649#discussion_r635379511
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123688#issuecomment-844242599
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -859,7 +859,7 @@ in
->          PrivateMounts = true;
->          # System Call Filtering
->          SystemCallArchitectures = "native";
-> -        SystemCallFilter = "~@cpu-emulation @debug @keyring @ipc @mount @obsolete @privileged @setuid";
-> +        SystemCallFilter = [ "~@cpu-emulation @debug @keyring @ipc @mount @obsolete @privileged @setuid" "pipe" "pipe2" ];
+I dont think it can create them as root (apart if it's setuid but I dont see why it would be and I dont think it is the case). Also all the files belong to me. I haven't looked into but it calls rmdir while there are still files there so that could be it.
 
-Ok. I still think that the pipe syscall is already allowed since its not explicitly blocked.
+I am curious, coudl you reproduce the issue about downloading the logs ?
+
+NB: thanks for packaging it, this software is really awesome.
