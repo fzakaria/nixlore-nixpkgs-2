@@ -1,68 +1,49 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "Guillaume Bouchard" <guillaum.bouchard@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/73] haskellPackages.webify: unbreak, jailbreak, as patches are not upstreamable atm
-Date: Wed, 19 May 2021 12:44:04 +0000
-Message-ID: <123682.patch.b401b432099d@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/73] ghc: add missing meta data
+Date: Wed, 19 May 2021 12:44:05 +0000
+Message-ID: <123682.patch.81c8d158a866@nixpkgs.nixlore.dev>
 In-Reply-To: <123682@nixpkgs.nixlore.dev>
 References: <123682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123682/commits/b401b432099d174dadd26a4c00f5afb62d7c2e01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123682/commits/81c8d158a86631cd6de7b73889730ed375dfb463
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+`haskellCompilerName` in cabal2nix and hence ghc 8.10.2 and 8.6.5
+"-binary" were not working correctly in this context.
 ---
- .../haskell-modules/configuration-common.nix         | 12 ++++--------
- .../configuration-hackage2nix/broken.yaml            |  1 -
- .../development/haskell-modules/hackage-packages.nix |  2 --
- 3 files changed, 4 insertions(+), 11 deletions(-)
+ pkgs/development/compilers/ghc/8.10.2-binary.nix | 3 +++
+ pkgs/development/compilers/ghc/8.6.5-binary.nix  | 3 +++
+ 2 files changed, 6 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 446e30481d79..5cc0a3e79cd5 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1212,14 +1212,10 @@ self: super: {
-   hasql-notifications = dontCheck super.hasql-notifications;
-   hasql-pool = dontCheck super.hasql-pool;
+diff --git a/pkgs/development/compilers/ghc/8.10.2-binary.nix b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+index 13eba00fae6b..ad1a47e5cc9f 100644
+--- a/pkgs/development/compilers/ghc/8.10.2-binary.nix
++++ b/pkgs/development/compilers/ghc/8.10.2-binary.nix
+@@ -212,6 +212,9 @@ stdenv.mkDerivation rec {
+   passthru = {
+     targetPrefix = "";
+     enableShared = true;
++
++    # Our Cabal compiler name
++    haskellCompilerName = "ghc-${version}";
+   };
  
--  # This bumps optparse-applicative to <0.16 in the cabal file, as otherwise
--  # the version bounds are not satisfied.  This can be removed if the PR at
--  # https://github.com/ananthakumaran/webify/pull/27 is merged and a new
--  # release of webify is published.
--  webify = appendPatch super.webify (pkgs.fetchpatch {
--    url = "https://github.com/ananthakumaran/webify/pull/27/commits/6d653e7bdc1ffda75ead46851b5db45e87cb2aa0.patch";
--    sha256 = "0xbfhzhzg94b4r5qy5dg1c40liswwpqarrc2chcwgfbfnrmwkfc2";
--  });
-+  # We jailbreak webify, as optparse-applicative evolved past the version bound
-+  # and the corresponding (and outdated) PR was not merged for a year.
-+  # https://github.com/ananthakumaran/webify/pull/27
-+  webify = doJailbreak super.webify;
+   meta = rec {
+diff --git a/pkgs/development/compilers/ghc/8.6.5-binary.nix b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+index 092511ba6d78..8a0994b8b6a5 100644
+--- a/pkgs/development/compilers/ghc/8.6.5-binary.nix
++++ b/pkgs/development/compilers/ghc/8.6.5-binary.nix
+@@ -171,6 +171,9 @@ stdenv.mkDerivation rec {
+   passthru = {
+     targetPrefix = "";
+     enableShared = true;
++
++    # Our Cabal compiler name
++    haskellCompilerName = "ghc-${version}";
+   };
  
-   # hasn‘t bumped upper bounds
-   # upstream: https://github.com/obsidiansystems/which/pull/6
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 0ac31d1f4b13..0356b46d0a96 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -5066,7 +5066,6 @@ broken-packages:
-   - web-encodings
-   - WeberLogic
-   - webfinger-client
--  - webify
-   - webkit-javascriptcore
-   - webmention
-   - web-output
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 6b8be688ed7c..0357b4049523 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -278751,8 +278751,6 @@ self: {
-        ];
-        description = "webfont generator";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
- 
-   "webkit" = callPackage
+   meta = rec {
