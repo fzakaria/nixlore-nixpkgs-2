@@ -1,33 +1,101 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] nixos/tests/vscodium-wayland: init
-Date: Wed, 19 May 2021 12:35:19 +0000
-Message-ID: <123680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] nixos/tests/vscodium-wayland: init
+Date: Wed, 19 May 2021 12:35:20 +0000
+Message-ID: <123680.patch.6ecb9a352f04@nixpkgs.nixlore.dev>
+In-Reply-To: <123680@nixpkgs.nixlore.dev>
+References: <123680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123680/commits/6ecb9a352f046013b8d81053678017705a150559
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I couldn't find the issue where this was originally mentioned, but here's a test for vscodium on wayland. It might be nice to unify the test scripts for wayland and xorg, but I don't really see a way how (suggestions welcome!)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123680
-base-commit: 1d1d332bb29aa651a22c4bea66a9d27ccbf9a760
+ nixos/tests/common/wayland-cage.nix | 14 ++++++++
+ nixos/tests/vscodium-wayland.nix    | 54 +++++++++++++++++++++++++++++
+ 2 files changed, 68 insertions(+)
+ create mode 100644 nixos/tests/common/wayland-cage.nix
+ create mode 100644 nixos/tests/vscodium-wayland.nix
+
+diff --git a/nixos/tests/common/wayland-cage.nix b/nixos/tests/common/wayland-cage.nix
+new file mode 100644
+index 000000000000..55aeb858d7a4
+--- /dev/null
++++ b/nixos/tests/common/wayland-cage.nix
+@@ -0,0 +1,14 @@
++{ ... }:
++
++{
++  imports = [ ./user-account.nix ];
++  services.cage = {
++    enable = true;
++    user = "alice";
++  };
++
++  virtualisation = {
++    memorySize = 1024;
++    qemu.options = [ "-vga virtio" ];
++  };
++}
+diff --git a/nixos/tests/vscodium-wayland.nix b/nixos/tests/vscodium-wayland.nix
+new file mode 100644
+index 000000000000..1321c8b98274
+--- /dev/null
++++ b/nixos/tests/vscodium-wayland.nix
+@@ -0,0 +1,54 @@
++import ./make-test-python.nix ({ pkgs, ...} :
++
++{
++  name = "vscodium-wayland";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ synthetica ];
++  };
++
++  machine = { ... }:
++
++  {
++    imports = [
++      ./common/wayland-cage.nix
++    ];
++
++    services.cage.program = ''
++      ${pkgs.vscodium}/bin/codium \
++        --enable-features=UseOzonePlatform \
++        --ozone-platform=wayland
++      '';
++
++    fonts.fonts = with pkgs; [
++      dejavu_fonts
++    ];
++  };
++
++  enableOCR = true;
++
++  testScript = { nodes, ... }: ''
++    start_all()
++    machine.wait_for_unit('graphical.target')
++    machine.wait_until_succeeds('pgrep -x codium')
++
++    machine.wait_for_text('VSCodium')
++    machine.screenshot('start_screen')
++
++    test_string = 'testfile'
++
++    machine.send_key('ctrl-n')
++    machine.wait_for_text('Untitled')
++    machine.screenshot('empty_editor')
++
++    machine.send_chars(test_string)
++    machine.wait_for_text(test_string)
++    machine.screenshot('editor')
++
++    machine.send_key('ctrl-s')
++    machine.wait_for_text('Save')
++    machine.screenshot('save_window')
++
++    machine.send_key('ret')
++    machine.wait_for_file(f'/home/alice/{test_string}')
++  '';
++})
