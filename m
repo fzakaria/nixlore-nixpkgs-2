@@ -1,36 +1,30 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-podcasts: removed cmake from dependencies
-Date: Wed, 19 May 2021 05:54:01 +0000
-Message-ID: <123623.c843767824@nixpkgs.nixlore.dev>
-In-Reply-To: <123623@nixpkgs.nixlore.dev>
-References: <123623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mercantile: init at 1.2.1
+Date: Wed, 19 May 2021 06:00:25 +0000
+Message-ID: <123592.rc634934865@nixpkgs.nixlore.dev>
+In-Reply-To: <123592.patch.e0dbeb033494@nixpkgs.nixlore.dev>
+References: <123592@nixpkgs.nixlore.dev> <123592.patch.e0dbeb033494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123623#issuecomment-843767824
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123592#discussion_r634934865
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123623` at 8990f68d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/mercantile/default.nix b/pkgs/development/python-modules/mercantile/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +
+> +  propagatedBuildInputs = [ click ];
+> +
+> +  checkInputs = [ pytestCheckHook hypothesis ];
+> +
+> +  meta = with lib; {
+> +    description = "Spherical mercator tile and coordinate utilities";
+> +    homepage = "http://mercantile.readthedocs.io/en/latest/";
 
-  1 package skipped due to time constraints:
-
-- tests.trivial
-
-  1 package built successfully:
-
-- gnome-podcasts
-
-  1 suggestion:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-desktop-file-utils is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/applications/audio/gnome-podcasts/default.nix:53:3:
+```suggestion
+    homepage = "https://github.com/mapbox/mercantile";
 ```
-   |
-53 |   buildInputs = [
-   |   ^
-```
+docs != homepage
