@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macchina: 0.7.2 -> 0.8.1
-Date: Wed, 19 May 2021 14:42:32 +0000
-Message-ID: <123520.c844172892@nixpkgs.nixlore.dev>
-In-Reply-To: <123520@nixpkgs.nixlore.dev>
-References: <123520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mtail: 3.0.0-rc43 -> 3.0.0-rc46
+Date: Wed, 19 May 2021 14:59:44 +0000
+Message-ID: <123544.c844189272@nixpkgs.nixlore.dev>
+In-Reply-To: <123544@nixpkgs.nixlore.dev>
+References: <123544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123520#issuecomment-844172892
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123544#issuecomment-844189272
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/525
+/marvin opt-in
+/status needs_reviewer
