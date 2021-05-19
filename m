@@ -1,27 +1,28 @@
-From: "mjsir911" <mjsir911@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] php.buildEnv: Provide a `dev` output with utilities pointing to us
-Date: Tue, 18 May 2021 23:25:47 +0000
-Message-ID: <123535.rc634815267@nixpkgs.nixlore.dev>
-In-Reply-To: <123535.patch.49f87c80f03f@nixpkgs.nixlore.dev>
-References: <123535@nixpkgs.nixlore.dev> <123535.patch.49f87c80f03f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arc-theme: install AUTORS again
+Date: Wed, 19 May 2021 00:31:36 +0000
+Message-ID: <123533.rc634836408@nixpkgs.nixlore.dev>
+In-Reply-To: <123533.patch.ea78a9a3ad62@nixpkgs.nixlore.dev>
+References: <123533@nixpkgs.nixlore.dev> <123533.patch.ea78a9a3ad62@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123535#discussion_r634815267
-X-GitHub-Login: mjsir911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123533#discussion_r634836408
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -318,23 +321,46 @@ rec {
-> [...]
-> +            # main output
-> +            if [ -e $output_path/nix-support/propagated-build-inputs ]; then
-> +              rm $output_path/nix-support/propagated-build-inputs
-> +              echo "$out" >> $output_path/nix-support/propagated-build-inputs
-> +            fi
-> +          done
-> +        done
-> +
+> diff --git a/pkgs/data/themes/arc/default.nix b/pkgs/data/themes/arc/default.nix
+> @@ -20,8 +20,9 @@ stdenv.mkDerivation rec {
+>    src = fetchFromGitHub {
+>      owner = "jnsh";
+>      repo = pname;
+> -    rev = version;
+> -    sha256 = "sha256-BNJirtBtdWsIzQfsJsZzg1zFbJEzZPq1j2qZ+1QjRH8=";
+> +    rev =  version;
+> +    sha256 = "BNJirtBtdWsIzQfsJsZzg1zFbJEzZPq1j2qZ+1QjRH8=";
+> +    fetchSubmodules = false;
 
-Is there a reason to treat `out` as special? Can this logic be generalized to all outputs, whether `out` or `dev`?
+`fetchSubmodules` is false by default:
+
+https://github.com/NixOS/nixpkgs/blob/4e211c1b09e70a1c4d0c164ea51497fd31c30c0b/pkgs/build-support/fetchgithub/default.nix#L4
