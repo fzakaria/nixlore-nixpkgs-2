@@ -1,33 +1,76 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] harfbuzz: cross compilation
-Date: Wed, 19 May 2021 18:24:09 +0000
-Message-ID: <123712@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] harfbuzz: nixpkgs-fmt
+Date: Wed, 19 May 2021 18:24:10 +0000
+Message-ID: <123712.patch.7ab7b86b193b@nixpkgs.nixlore.dev>
+In-Reply-To: <123712@nixpkgs.nixlore.dev>
+References: <123712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123712/commits/7ab7b86b193ba1b07eaf77897c3073bd19ec633b
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support cross-compilation by disabling introspection. Tested by building for aarch64-multiplatform.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123712
-base-commit: 2be97e90b3e53387fa298a802202030771cf7358
+ .../libraries/harfbuzz/default.nix            | 31 +++++++++++++------
+ 1 file changed, 22 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
+index d2287526278b..7199a5ad5be3 100644
+--- a/pkgs/development/libraries/harfbuzz/default.nix
++++ b/pkgs/development/libraries/harfbuzz/default.nix
+@@ -1,13 +1,26 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, glib, freetype, cairo, libintl
+-, meson, ninja
++{ lib
++, stdenv
++, fetchFromGitHub
++, pkg-config
++, glib
++, freetype
++, cairo
++, libintl
++, meson
++, ninja
+ , gobject-introspection
+-, icu, graphite2, harfbuzz # The icu variant uses and propagates the non-icu one.
+-, ApplicationServices, CoreText
++, icu
++, graphite2
++, harfbuzz # The icu variant uses and propagates the non-icu one.
++, ApplicationServices
++, CoreText
+ , withCoreText ? false
+ , withIcu ? false # recommended by upstream as default, but most don't needed and it's big
+ , withGraphite2 ? true # it is small and major distros do include it
+ , python3
+-, gtk-doc, docbook-xsl-nons, docbook_xml_dtd_43
++, gtk-doc
++, docbook-xsl-nons
++, docbook_xml_dtd_43
+ }:
+ 
+ let
+@@ -21,9 +34,9 @@ stdenv.mkDerivation {
+   name = "harfbuzz${optionalString withIcu "-icu"}-${version}";
+ 
+   src = fetchFromGitHub {
+-    owner  = "harfbuzz";
+-    repo   = "harfbuzz";
+-    rev    = version;
++    owner = "harfbuzz";
++    repo = "harfbuzz";
++    rev = version;
+     sha256 = "sha256-JnvOFGK2HWIpzuwgZtyt0IfKfnoXD1LMeVb3RzMmyY4=";
+   };
+ 
+@@ -60,7 +73,7 @@ stdenv.mkDerivation {
+   buildInputs = [ glib freetype cairo ] # recommended by upstream
+     ++ lib.optionals withCoreText [ ApplicationServices CoreText ];
+ 
+-  propagatedBuildInputs = []
++  propagatedBuildInputs = [ ]
+     ++ optional withGraphite2 graphite2
+     ++ optionals withIcu [ icu harfbuzz ];
+ 
