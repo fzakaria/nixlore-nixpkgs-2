@@ -1,15 +1,17 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 7.5.2 -> 7.5.6
-Date: Wed, 19 May 2021 20:14:27 +0000
-Message-ID: <123586.merged.1621455267@nixpkgs.nixlore.dev>
-In-Reply-To: <123586@nixpkgs.nixlore.dev>
-References: <123586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/tests/vscodium-wayland: init
+Date: Wed, 19 May 2021 20:15:33 +0000
+Message-ID: <123680.c844438022@nixpkgs.nixlore.dev>
+In-Reply-To: <123680@nixpkgs.nixlore.dev>
+References: <123680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123586
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123680#issuecomment-844438022
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fb00de6a5b911b61c371c77c3b30baf7cd8d3a0.
+Oh, my fault! Try again with this one!
+
+Easiest way to test is `nix-build -A nixosTests.vscodium`
