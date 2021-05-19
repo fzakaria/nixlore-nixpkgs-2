@@ -1,32 +1,24 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openmolcas: 20.10 -> 21.02
-Date: Wed, 19 May 2021 11:29:55 +0000
-Message-ID: <123667.c844013231@nixpkgs.nixlore.dev>
-In-Reply-To: <123667@nixpkgs.nixlore.dev>
-References: <123667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell: configuration-common.nix -> overrides.nix
+Date: Wed, 19 May 2021 11:30:49 +0000
+Message-ID: <123647.c844013827@nixpkgs.nixlore.dev>
+In-Reply-To: <123647@nixpkgs.nixlore.dev>
+References: <123647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123667#issuecomment-844013231
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123647#issuecomment-844013827
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123667` at 7570f11d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> interesting feedback, do results outside configuration-common matter that much ?
 
-  2 packages built successfully:
+We additional have:
 
-- openmolcas
-- tests.trivial
+* Platform-specific overrides: `configuration-arm.nix` (in the future probably `configuration-darwin.nix` as well)
+* Compiler-specific overrides: `configuration-ghc*`
+* Eternal overrides which make packages and nix behave well together: `configuration-nix.nix`
+* Day-to-day fixes: `configuration-common.nix`
 
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/applications/science/chemistry/openmolcas/default.nix:4:16:
-```
-  |
-4 | , makeWrapper, fetchpatch
-  |                ^
-```
+The latter is touched the most, but not the only important one of those, splitting them up does arguably make the whole affair more maintainable.
