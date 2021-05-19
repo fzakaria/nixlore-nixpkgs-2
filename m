@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] pythonPackages.hypercorn: init at 0.11.2
-Date: Wed, 19 May 2021 19:22:51 +0000
-Message-ID: <123697.rc635522548@nixpkgs.nixlore.dev>
-In-Reply-To: <123697.patch.74ffe4030940@nixpkgs.nixlore.dev>
-References: <123697@nixpkgs.nixlore.dev> <123697.patch.74ffe4030940@nixpkgs.nixlore.dev>
+Date: Wed, 19 May 2021 19:23:07 +0000
+Message-ID: <123697.rc635522746@nixpkgs.nixlore.dev>
+In-Reply-To: <123697.rc635522548@nixpkgs.nixlore.dev>
+References: <123697@nixpkgs.nixlore.dev> <123697.rc635522548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123697#discussion_r635522548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123697#discussion_r635522746
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  checkPhase = "tox -e py37,py38,py39 -s";
 
-shouldn't need to use tox directly. As nix already parameterizes the interpreter version.
+please run the code which they tell tox to run.
