@@ -1,22 +1,25 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "wishfort36" <wishfort36@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk2: cap MACOSX_DEPLOYMENT_TARGET at 10.16
-Date: Wed, 19 May 2021 22:53:14 +0000
-Message-ID: <123726.rc635634712@nixpkgs.nixlore.dev>
-In-Reply-To: <123726.rc635606407@nixpkgs.nixlore.dev>
-References: <123726@nixpkgs.nixlore.dev> <123726.rc635606407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiramisu: 1.0 -> unstable-2021-05-20
+Date: Wed, 19 May 2021 22:57:24 +0000
+Message-ID: <123703.rc635636386@nixpkgs.nixlore.dev>
+In-Reply-To: <123703.patch.5c747647aace@nixpkgs.nixlore.dev>
+References: <123703@nixpkgs.nixlore.dev> <123703.patch.5c747647aace@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123726#discussion_r635634712
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123703#discussion_r635636386
+X-GitHub-Login: wishfort36
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/2.x.nix b/pkgs/development/libraries/gtk/2.x.nix
-> @@ -61,6 +61,10 @@ stdenv.mkDerivation rec {
->      ++ optionals cupsSupport [ cups ]
->      ++ optionals stdenv.isDarwin [ AppKit Cocoa ];
->  
-> +  preConfigure = lib.optionalString (lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11") ''
+> diff --git a/pkgs/applications/misc/tiramisu/default.nix b/pkgs/applications/misc/tiramisu/default.nix
+> @@ -24,13 +20,13 @@ stdenv.mkDerivation rec {
+>    meta = with lib; {
+>      description = "Desktop notifications, the UNIX way";
+>      longDescription = ''
+> -    tiramisu is a notification daemon based on dunst that outputs notifications
+> -    to STDOUT in order to allow the user to process notifications any way they
+> -    prefer.
+> +      tiramisu is a notification daemon based on dunst that outputs notifications
 
-Should I drop it, keep as is, or do something else?
+I'm not sure if nixpkgs has style recommendations on the line lengths, but I'll add that the lines here are now longer than 80 characters long.
