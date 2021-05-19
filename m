@@ -1,13 +1,13 @@
-From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
+From: "nessdoor" <nessdoor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/swap: add discardPolicy option
-Date: Wed, 19 May 2021 11:57:17 +0000
-Message-ID: <107728.rc635168146@nixpkgs.nixlore.dev>
+Date: Wed, 19 May 2021 12:22:28 +0000
+Message-ID: <107728.rc635185521@nixpkgs.nixlore.dev>
 In-Reply-To: <107728.rc634244945@nixpkgs.nixlore.dev>
 References: <107728@nixpkgs.nixlore.dev> <107728.rc634244945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107728#discussion_r635168146
-X-GitHub-Login: ThibautMarty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107728#discussion_r635185521
+X-GitHub-Login: nessdoor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        before returning to the available pages pool. With "both", both policies are activated.  See
 > +        swapon(8) for more information.
 
-Please add two spaces for indentation like in the suggestion and others multiline blocks https://github.com/NixOS/nixpkgs/blob/4bda1320a4e066e365482619ba649977b35c9fc4/nixos/modules/config/swap.nix#L17-L27.
+oops sorry, totally missed the spaces
