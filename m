@@ -1,36 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] latte-dock: 0.9.11 -> 0.9.12
-Date: Wed, 19 May 2021 22:10:18 +0000
-Message-ID: <123737.patch.2fb60ab262cf@nixpkgs.nixlore.dev>
-In-Reply-To: <123737@nixpkgs.nixlore.dev>
-References: <123737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.envoy-reader: init at 0.19.0
+Date: Wed, 19 May 2021 22:12:52 +0000
+Message-ID: <123727.c844532669@nixpkgs.nixlore.dev>
+In-Reply-To: <123727@nixpkgs.nixlore.dev>
+References: <123727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123737/commits/2fb60ab262cf97e48f4e6f976ff6e648a25ed1e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123727#issuecomment-844532669
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/latte-dock/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/latte-dock/default.nix b/pkgs/applications/misc/latte-dock/default.nix
-index 424da3ad3605..1840804ce739 100644
---- a/pkgs/applications/misc/latte-dock/default.nix
-+++ b/pkgs/applications/misc/latte-dock/default.nix
-@@ -3,11 +3,11 @@
- 
- mkDerivation rec {
-   pname = "latte-dock";
--  version = "0.9.11";
-+  version = "0.9.12";
- 
-   src = fetchurl {
-     url = "https://download.kde.org/stable/${pname}/${pname}-${version}.tar.xz";
--    sha256 = "0x7a93a7axsa0fzpbkkv1z722k9za4p51xcpzdpnh5ih1zij0csi";
-+    sha256 = "sha256-srivjGnrEizLvph7AP/02dOsnMyTnL3a6f0xm8oGML4=";
-     name = "${pname}-${version}.tar.xz";
-   };
- 
+```
+Traceback (most recent call last):
+  File "/nix/store/pp3aa69gq6g21h6zbmzvb5525ybdq1gf-python3.8-ha-ffmpeg-3.0.2/lib/python3.8/site-packages/haffmpeg/core.py", line 136, in open
+    self._proc = await self._loop.run_in_executor(None, proc_func)
+  File "/nix/store/71kh64r972bfm9n4jfzvjk2mrmg8zlvl-python3-3.8.9/lib/python3.8/concurrent/futures/thread.py", line 57, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/nix/store/71kh64r972bfm9n4jfzvjk2mrmg8zlvl-python3-3.8.9/lib/python3.8/subprocess.py", line 858, in __init__
+    self._execute_child(args, executable, preexec_fn, close_fds,
+  File "/nix/store/71kh64r972bfm9n4jfzvjk2mrmg8zlvl-python3-3.8.9/lib/python3.8/subprocess.py", line 1704, in _execute_child
+    raise child_exception_type(errno_num, err_msg, err_filename)
+FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'
+```
