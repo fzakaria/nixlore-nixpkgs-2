@@ -1,55 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.hypercorn: init at 0.11.2
-Date: Wed, 19 May 2021 16:06:27 +0000
-Message-ID: <123697.c844248779@nixpkgs.nixlore.dev>
-In-Reply-To: <123697@nixpkgs.nixlore.dev>
-References: <123697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: allow 'pipe' and 'pipe2' SystemCallFilters
+Date: Wed, 19 May 2021 16:06:32 +0000
+Message-ID: <123649.rc635386522@nixpkgs.nixlore.dev>
+In-Reply-To: <123649.rc635203392@nixpkgs.nixlore.dev>
+References: <123649@nixpkgs.nixlore.dev> <123649.rc635203392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123697#issuecomment-844248779
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123649#discussion_r635386522
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123697` at 028fb6f6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -859,7 +859,7 @@ in
+>          PrivateMounts = true;
+>          # System Call Filtering
+>          SystemCallArchitectures = "native";
+> -        SystemCallFilter = "~@cpu-emulation @debug @keyring @ipc @mount @obsolete @privileged @setuid";
+> +        SystemCallFilter = [ "~@cpu-emulation @debug @keyring @ipc @mount @obsolete @privileged @setuid" "pipe" "pipe2" ];
 
-  2 packages built successfully:
-
-- python38Packages.hypercorn
-- python39Packages.hypercorn
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/hypercorn/default.nix:30:3:
-```
-   |
-30 |   meta = with lib; {
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 123697` at 028fb6f6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- python38Packages.hypercorn
-- python39Packages.hypercorn
-- tests.trivial
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/hypercorn/default.nix:30:3:
-```
-   |
-30 |   meta = with lib; {
-   |   ^
-```
+It is blocked as part of the deny list that includes `@ipc`.
