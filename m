@@ -1,35 +1,51 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [ZHF] linuxPackages.dpdk: 20.05 -> 21.02, fix build
-Date: Wed, 19 May 2021 01:15:44 +0000
-Message-ID: <123605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] linuxPackages.dpdk: 20.05 -> 21.02
+Date: Wed, 19 May 2021 01:15:45 +0000
+Message-ID: <123605.patch.7381583338fb@nixpkgs.nixlore.dev>
+In-Reply-To: <123605@nixpkgs.nixlore.dev>
+References: <123605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123605/commits/7381583338fb3f85ade85702cc570991ad5d808b
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-bump build, fix it
-
-ZHF: #122042
-
-cc me :)
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123605
-base-commit: 3f170880861d87374daf941af7a4bd7ed1a18ee1
+ pkgs/os-specific/linux/dpdk/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+index e71da643bb42..ad8152790290 100644
+--- a/pkgs/os-specific/linux/dpdk/default.nix
++++ b/pkgs/os-specific/linux/dpdk/default.nix
+@@ -11,11 +11,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "dpdk-${version}" + lib.optionalString mod "-${kernel.version}";
+-  version = "20.05";
++  version = "21.02";
+ 
+   src = fetchurl {
+     url = "https://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
+-    sha256 = "0h0xv2zwb91b9n29afg5ihn06a8q28in64hag2f112kc19f79jj8";
++    sha256 = "sha256-CZJKKoJVGqKZeKNoYYT4oQX1L1ZAsb4of1QLLJHpSJs=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -23,9 +23,13 @@ in stdenv.mkDerivation rec {
+     meson
+     ninja
+     pkg-config
+-    python3
++
++    # python3.withPackages isn't sufficient, because python3 during a
++    # meson build points to the one used by meson
++    python3.pkgs.pyelftools
+     python3.pkgs.sphinx
+   ];
++
+   buildInputs = [
+     jansson
+     libbpf
