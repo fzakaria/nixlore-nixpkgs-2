@@ -1,30 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "chivay" <chivay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.karton-asciimagic: 1.0.0 -> 1.0.1
-Date: Wed, 19 May 2021 11:08:22 +0000
-Message-ID: <123662.c843997521@nixpkgs.nixlore.dev>
-In-Reply-To: <123662@nixpkgs.nixlore.dev>
-References: <123662@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.karton-config-extractor: 2.0.0 -> 2.0.1
+Date: Wed, 19 May 2021 11:09:06 +0000
+Message-ID: <123670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123662#issuecomment-843997521
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123670
+X-GitHub-Login: chivay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123662` at c61d3ab2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages built successfully:
+###### Things done
 
-- python38Packages.karton-asciimagic
-- python39Packages.karton-asciimagic
-- tests.trivial
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
---------
-
-Result of `nixpkgs-review pr 123662` at c61d3ab2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.karton-asciimagic
-- python39Packages.karton-asciimagic
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123670
+base-commit: 7013a0f2791da4c38c7e6f56d48139aeb344991b
