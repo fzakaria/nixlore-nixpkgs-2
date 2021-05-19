@@ -1,31 +1,275 @@
-From: "syncom" <syncom@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/iso-image: Use fixed-order mcopy instead of file globbing
-Date: Tue, 18 May 2021 23:26:32 +0000
-Message-ID: <119657.c843632162@nixpkgs.nixlore.dev>
+Date: Wed, 19 May 2021 17:12:24 +0000
+Message-ID: <119657.c844303102@nixpkgs.nixlore.dev>
 In-Reply-To: <119657@nixpkgs.nixlore.dev>
 References: <119657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119657#issuecomment-843632162
-X-GitHub-Login: syncom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119657#issuecomment-844303102
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@misuzu I updated the PR description to point to the latest instructions for testing, as well as the `nix path-info -S` outputs.
+> @misuzu I updated the PR description to point to the latest instructions for testing, as well as the `nix path-info -S` outputs.
+> 
+> I also tried it on a third machine (a Ubuntu VM), and got the same sha256sum value as provided in my last comment. Would you be able to cross check the result? The repro steps are as follows (I also did a `rm result; nix-collect-garbage` before)
+> 
+> ```
+> git clone --depth 1 --branch syncom/deterministic-efiimg https://github.com/syncom/nixpkgs.git
+> pushd nixpkgs
+> git checkout e3cd6444584dc2d018a39ad7f94769caf043e621
+> popd
+> export NIX_PATH=nixpkgs=`pwd`/nixpkgs
+> git clone https://github.com/syncom/custom_nixos_iso.git
+> cd custom_nixos_iso/
+> git checkout b33fee2ae3eae23511692b6c031fab359ef0e773
+> nix-build iso.nix
+> ```
+> 
+> Thanks again for your time and effort in helping with the verification.
 
-I also tried it on a third machine (a Ubuntu VM), and got the same sha256sum value as provided in my last comment. Would you be able to cross check the result? The repro steps are as follows (I also did a `rm result; nix-collect-garbage` before)
+Tried it again after `nix-collect-garbage`, got the same hash:
+```bash
+$ sha256sum $(readlink -f result)/iso/nixos-21.05pre-git-x86_64-linux.iso
+7e93e48bd76b79db047c8d4ae376efdb83d1cfc38a17bd7ea5c7b7f6ce40be56  /nix/store/zpiscj1x68asg55zc9gbl2x5kz4hrg9a-nixos-21.05pre-git-x86_64-linux.iso/iso/nixos-21.05pre-git-x86_64-linux.iso
+$ sudo mount $(readlink -f result)/iso/nixos-21.05pre-git-x86_64-linux.iso /mnt
+$ find /mnt -type f -exec sha256sum {} \;
+371da3e3da6486fe2a9f9c519ecb0fe0b16758733dd32673e5f6ec37e39fbc59  /mnt/boot/bzImage
+66b02aa39f945a0d7d8ec280727a27bfebb2746582094854a9ad47933c2b233a  /mnt/boot/efi.img
+309d049ca1732a1122f9999420ec43983901692cda18ba2e4fb3b4ff8c007257  /mnt/boot/grub/loopback.cfg
+b2859a8ab4925c66d71333f6cc074b244707be43a9ef49fee5183d034f4209fa  /mnt/boot/initrd
+37a47200efdab6e78162f85940b8140f7ced03a4a789830f9d4809cb6c7000dd  /mnt/boot/memtest.bin
+52ea218365a6954335e404b39a1a07c8117fdbbadade37204a425e20a6c27620  /mnt/EFI/boot/bootx64.efi
+1d8d125681848501dbc6e599a9799033e202737f69512bc41822618f6ee58ea2  /mnt/EFI/boot/efi-background.png
+c5cf1b0e1876790612d6a9c25fc348bb74306ed8d27b1d8471f8403e00a28559  /mnt/EFI/boot/grub.cfg
+752811fe64f508c709d7d4f18facef640d3ea2cef9e47606e7822b1fda4856fe  /mnt/EFI/boot/grub-theme/background.png
+716b2967577e3908cdc80617cf881ecbc1be7ba70ccd316356fd45f295a6c869  /mnt/EFI/boot/grub-theme/boot_menu_c.png
+a69ae2031aa77b2bea3b1176f87d982d41baaf20acaf957a4791f94e0fff98ca  /mnt/EFI/boot/grub-theme/boot_menu_e.png
+7a79f9511276d4412b6ec30d7b634e223542eff7a0cb1508544ff2578aab8fa5  /mnt/EFI/boot/grub-theme/boot_menu_n.png
+638461095286db71bda4e6fd6d303feee440a53370d2c65e98ecdd3420dd5fec  /mnt/EFI/boot/grub-theme/boot_menu_ne.png
+611691d2983faf5f7ecd3d665062e9e3131b99d73acbd999be48eceebe8814db  /mnt/EFI/boot/grub-theme/boot_menu_nw.png
+732d1d38a5284ecc071c61e9c4315a76846b11c3fd1ecef5f335233bd6d45512  /mnt/EFI/boot/grub-theme/boot_menu_s.png
+3f65649d2b5fea09850a0e6fcb01c8db18a00fc2f8a8dadc2708d473ebdffb7b  /mnt/EFI/boot/grub-theme/boot_menu_se.png
+1b1cb441608415105eeebc8441197d38c81821944f8d2ac17412bf95aabcd88a  /mnt/EFI/boot/grub-theme/boot_menu_sw.png
+e52ba88c3f3083de8023d4070ad353b06cf3cbc2f700307631cbc69082233587  /mnt/EFI/boot/grub-theme/boot_menu_w.png
+87ef639f962d37aecac24a7260f1cf2ec2e133c376e2d4ffaa50fda6faa25d1d  /mnt/EFI/boot/grub-theme/dejavu.pf2
+6ed2ca30005bd15f2cefa64ddd9a7a759b0ffef9d69aaf42f2f5f7c674a5c2fc  /mnt/EFI/boot/grub-theme/fonts.sh
+a09ee28c4e2f728d286391d73f5e2dfbcc3703d38cccf4a9ff122cae77f39cad  /mnt/EFI/boot/grub-theme/icons/build.sh
+20ea16fc67409e6d0d82b7103c80b45e9f9bba542c3fb88219f3912fa22800b0  /mnt/EFI/boot/grub-theme/icons/copytoram.png
+c48db3df01496433b7bc91f7e98d8fb170263f5bd426f283ac8acc4ba86d3b5f  /mnt/EFI/boot/grub-theme/icons/copytoram.svg
+bebe88de6ebbb6803c80b7c0e7d2fb460b9cc20359f4add181200d8ed3cd80b5  /mnt/EFI/boot/grub-theme/icons/debug.png
+5115f68564ed4e79cd3d583c5a3d48781b22d2f24efed11bfe8ab2940049d7c5  /mnt/EFI/boot/grub-theme/icons/debug.svg
+b2a811332202816dd6ed4d7a6af821ea2abbfe0e43d9c2b2102753c4588d0d94  /mnt/EFI/boot/grub-theme/icons/hidpi.png
+73caa1c75d6d8f34208f439dca7671480afb0d9f17f576dd3d4e45b61794cc1c  /mnt/EFI/boot/grub-theme/icons/hidpi.svg
+42e04caf3b9f9352ded85c195910bf2391e17c3544a232dadd651595f919b5fa  /mnt/EFI/boot/grub-theme/icons/installer.png
+7e23da656cb7e660e63f391218d7bedf0428cf7eac8712aac54a9034ff64045d  /mnt/EFI/boot/grub-theme/icons/installer.svg
+0c24cccf99f5f616b91b2cd23d83956a41607e61c1c410ea1558f0e96c2f0afc  /mnt/EFI/boot/grub-theme/icons/nomodeset.png
+14f38ae34e98231bc079cef1841499a6cf48e699d64bf8b3b29ddf026772a579  /mnt/EFI/boot/grub-theme/icons/nomodeset.svg
+c2f6f9eace6adf250cd1e52fb01cc0a749efa3d8d4e94f34d0c46ae863bde9d6  /mnt/EFI/boot/grub-theme/icons/refind.png
+c25f982138f89b37805f037eb2d36da99fd85f7dcfd25537dc5df110cd95f0e8  /mnt/EFI/boot/grub-theme/icons/refind.svg
+77a51e606e8c6daa730e1240d60ed9faed0485ad595c6d344ec74a9fd7106e2b  /mnt/EFI/boot/grub-theme/icons/settings.png
+09ca91ed05332c489abfe4785c9787944b2a96d3e28143dd3138d3472e1a7447  /mnt/EFI/boot/grub-theme/icons/settings.svg
+84c147dfda8cca2e9148776f318e02cbddb585086e00137273d842a1aa8cd63b  /mnt/EFI/boot/grub-theme/icons/shutdown.png
+1591509a142c09cf336006ed0e29a420b472f4ffd71391236b9c596f3e18239d  /mnt/EFI/boot/grub-theme/icons/shutdown.svg
+f7e39fa9f3f92e6b9b7537300644bf027397e30648dad2872eee67862e37c5c7  /mnt/EFI/boot/grub-theme/logo.png
+50d56bad6a8efb881fff0e40113f7586aa12af56e127b055a9cd73afb1b26f6f  /mnt/EFI/boot/grub-theme/progress_bar_c.png
+378b3731be5af1d2a19b6a383057883855f4441ca452a07ffc06f1b4e38a2fb1  /mnt/EFI/boot/grub-theme/progress_highlight_c.png
+f6576a3c5f5a01cd719d65c50b6be3a816c38ccf9576b85c726114d6174b1e1e  /mnt/EFI/boot/grub-theme/select_c.png
+38b6dde0c6e53f5f195fed130cb9a0463903261934a5c30df5c6a11c985b2a8a  /mnt/EFI/boot/grub-theme/terminal_c.png
+72b0b95a8a47b2ba4b4dd711623dabf72ec8fc30ce4134342314a2984bd705f5  /mnt/EFI/boot/grub-theme/terminal_e.png
+72f6c406d846571fb4a72fd04e6db0fc9bdaa34427446ba21e4d7d6760633399  /mnt/EFI/boot/grub-theme/terminal_n.png
+a888d79bebb34f424eaf8f5ef497947b75e19a309a7940bc5724a00542ccfc37  /mnt/EFI/boot/grub-theme/terminal_ne.png
+998aac50768ae3f7ba1c1c518355f47d20513dfa301573db69e1cd4f2154369e  /mnt/EFI/boot/grub-theme/terminal_nw.png
+aaca9d04cc7ba9597f89fc00ae8ea23be8a90bf6216164512c561166800c3f51  /mnt/EFI/boot/grub-theme/terminal_s.png
+7b6e030c490596aa5b87320d413f45093a28cff983d259e022fe1fca3766dbf7  /mnt/EFI/boot/grub-theme/terminal_se.png
+e34aadc4cb85a80bf11154a6da44095b70fe238009d32003b63676987c6314d6  /mnt/EFI/boot/grub-theme/terminal_sw.png
+6f8fdbc117649ae4ca4384fdbd57bd68992d1ccdbf391f1992ecd33bc8041fcd  /mnt/EFI/boot/grub-theme/terminal_w.png
+34dca8ed6b0c8b02ee3393e01f5b407b0e913b761fca1f741acfc1b64a709079  /mnt/EFI/boot/grub-theme/theme.txt
+b5550ee6d069e29b4a84fc76c4345a678b1ba4cb941c2bcd9350b5144f95de3e  /mnt/EFI/boot/refind_x64.efi
+d7d6e42700f0895de26d72f3036822e56708935542e60c8a7a108b45df9b0aad  /mnt/EFI/boot/unicode.pf2
+2bdbb935ac1c41dd9f2a8a96f2adac34540833df148bc32b8e06f0ddb137acc7  /mnt/isolinux/altmbr.bin
+3e9ac2e0ad2d35b15fea3346d5e783653b91df0e88656176be9185eb3fb09ad5  /mnt/isolinux/altmbr_c.bin
+900518d6323dc8a66f4400e598e7c1cfa90f2bb8482e07d237e0831b8888f86d  /mnt/isolinux/altmbr_f.bin
+ad67939d30d36408d87f2a01710ee94b5192e762274fbedc73e42d98bf10e8f2  /mnt/isolinux/background.png
+349531f88d6b114d3421c0b333d5d138942f0b1636cb0f8360aa69235ceb019f  /mnt/isolinux/cat.c32
+97a218d5ce0babcfb78d3f36d2e7e379f09e19f50856595ba6eb62e74e3373a6  /mnt/isolinux/chain.c32
+3fdea465ddc3a97674ac828b94af86c24c521386f748f2e08d8ed6b18a8a6a01  /mnt/isolinux/cmd.c32
+e80b0f00b2ff8c9d52056d3b78574420e7b031067890513f4a9c67a544fbb4b1  /mnt/isolinux/cmenu.c32
+760a70d8815b4f15f760fae05e27b6250b98bdc2b10c3945b7572e5ae7a77b74  /mnt/isolinux/config.c32
+d2e010dac12461bcc09632672451f1b7b9559c58965d8ce1e7fa8405871bb85b  /mnt/isolinux/cptime.c32
+aa0e01e653f91ce5f836bf1e1b9e5897ffe7834a5c0ce176eb86938b958466b5  /mnt/isolinux/cpu.c32
+d5a2027b1eed76b3f517b4925425c81eeb65599f17af9013fe86027cbea3f0c2  /mnt/isolinux/cpuid.c32
+6475c637ad24f1acdf2233069e761806753b2f58544b1394fbe83ccbf8f49cc1  /mnt/isolinux/cpuidtest.c32
+cff995efc740f57d833e648edb8f1bae26d8067436183149384aa72be0d2b151  /mnt/isolinux/debug.c32
+1c5ac3a6ae471afce4d7e90ea3453ec4b9ee1903b2328184a97fa492f9aa7bed  /mnt/isolinux/dhcp.c32
+e2a105480ff90ca1d6a5124ca3917b3a290d642242ba2090a41d178992fe8788  /mnt/isolinux/diag/geodsp1s.img.xz
+6e75a44249ffee293d8b65581b4ea5bcddeeb7ba1c654fa692f84817bcb0ba4b  /mnt/isolinux/diag/geodspms.img.xz
+1ce430647233e86ec917106f22073c133b196bcebe630c2c78081eb23c0a14a3  /mnt/isolinux/diag/handoff.bin
+25b9664a7fa47705dac2428fb95b0a5d4b21b1f096e89b45338c33b6ba6b7184  /mnt/isolinux/dir.c32
+129f1fa74adfd62b0c15da66a40a3b334e327f41158af6d5569bc8eeae0eb80a  /mnt/isolinux/disk.c32
+d4d2a4f7ee86822054f26c16213b43c6d846d1e9870627547ea677bf34c26e06  /mnt/isolinux/dmi.c32
+bff59d9265f8ee71db3fb294863cc89b870fdec2271a70a302c7cdaef09e21ce  /mnt/isolinux/dmitest.c32
+116a418176275c41b7d61046d9b8d392d214184c0d548a2f151a90c4b3baba44  /mnt/isolinux/dosutil/copybs.com
+8534c5b160f7f2a4ac7fc41e75f2fcb39332d08f53749200de646b3ebb679228  /mnt/isolinux/dosutil/eltorito.sys
+1aed28421dd104b89f9c613a3cfede88360ba072b4905028d3825064ed7f3b63  /mnt/isolinux/dosutil/mdiskchk.com
+ab64e4ab5438c239f4276d92512e02b3cd8d8c6e4844b55dea8f55fb385d4538  /mnt/isolinux/efi32/cat.c32
+eec5fd842832c8eac06cc17594ce442df385f6e95beb7fc90bc2f6064c5747c2  /mnt/isolinux/efi32/chain.c32
+408ae9be16a901fe820790f3addd4962fb49cd6614275e0cfcda998ac04bc5a2  /mnt/isolinux/efi32/cmd.c32
+058e7b331e9034b338ca2f496b587dfb78214cf69aae4c7bcef38d0a585aba64  /mnt/isolinux/efi32/cmenu.c32
+d3e7c899356ab71769f32bea1de7a1eeac3535913c74f3693d87067631ce5c23  /mnt/isolinux/efi32/config.c32
+a7e3bb628b61d6ef4a1178dd64ae79bab811e8a3ba3bed12d1356a198fac2a5f  /mnt/isolinux/efi32/cptime.c32
+6186991d6fca14c055ce6c1bb538606cab80a90cee033b82ccfb1d27946d21ff  /mnt/isolinux/efi32/cpu.c32
+40949b18b8487bff61dc1de25fe13408ddf9792ba7def114d3959a1d18721e52  /mnt/isolinux/efi32/cpuid.c32
+c2da8682f38870bda697ad4c0fcd910aa8c419f66a0407404ae06aef6459eae8  /mnt/isolinux/efi32/cpuidtest.c32
+a3d144efaa0839a6d44c5e310390ba71399365f2321191b323be66b27f1677ea  /mnt/isolinux/efi32/debug.c32
+ec8567c47d85cf295aca1d11319af88973ad8f9d870e31979fe0c83a8b1a6b13  /mnt/isolinux/efi32/dhcp.c32
+5a5056cdcc0739993a2612c65ea7f76dd0ef1074dc40a19406d74d44d3a0e2d6  /mnt/isolinux/efi32/dir.c32
+d6acd23f07b1a99b7629e68e116a10966f2b396678e02a7017e535edba0df751  /mnt/isolinux/efi32/dmi.c32
+b1eb0a9dc6cc8607816f8a74a53c86ccdbe05bbb54e422fef0e1113eed773654  /mnt/isolinux/efi32/dmitest.c32
+511c646727883140972a9c1b3d12495fb0969de11302fe0cc8ec8a222cbf9afb  /mnt/isolinux/efi32/gfxboot.c32
+3421a6c450a58c901a386f76e73a5a111b023bfc1be65048c3ecf816817f959e  /mnt/isolinux/efi32/hdt.c32
+1b6f82b85fca4579bb0d77ee4633af4649f2640c96e83cf0d0b39bb87ac895b3  /mnt/isolinux/efi32/hexdump.c32
+a305fac63dbce4e2b9e3893eacdaef6c6507db20961e30c4de6412d5400290a5  /mnt/isolinux/efi32/host.c32
+42c665bc23da901013db84b4af98ed65daf62d1e7c003f0b93a81004d440e446  /mnt/isolinux/efi32/ifcpu.c32
+09c51ebb701e7feb93d9bc865410b85203011c6f5fa3a49af4cbc6899cc28b62  /mnt/isolinux/efi32/ifcpu64.c32
+77e58cef91bd4909a7077f006bd29817e2b8e7b6bc979aed4d8d7971c04b243f  /mnt/isolinux/efi32/ldlinux.e32
+6a183181391f49af167cd9d974db5ab99f2c95d52c2215d44164074ce3fa99d0  /mnt/isolinux/efi32/lfs.c32
+fc27283014270205f8b6dd842fa4791d4e879eca57468c8aeb44d72eeade5d4d  /mnt/isolinux/efi32/libcom32.c32
+5ad1b1f139fe44c27e1fb84b7421dc3cf8bb6692b90659a6c237d8eb9b24dd52  /mnt/isolinux/efi32/libgpl.c32
+70480ad0495399a072357468480cda4219f73c889b02f599c1745c1c21440226  /mnt/isolinux/efi32/liblua.c32
+113cf2470db969a126fe0665d2a02c1be037cb72ffccf9e6d7a8162d2e6b0031  /mnt/isolinux/efi32/libmenu.c32
+e7b999cd9926e535a955e84f069633e08363b5f80fac23a4ef3ffa761c3a6960  /mnt/isolinux/efi32/libutil.c32
+9535104a6d88d42707fe7b25a4544c4c42aa21c951729bcd22fb238e265a1248  /mnt/isolinux/efi32/linux.c32
+03fa1fe5ac27de2d3e3cb684afe923d4d1de72ef8d5d8f2cb14cb9db409c496c  /mnt/isolinux/efi32/ls.c32
+4d6c9896640239d0bfbf28f457a7836def22cd5368cde1056ed49cdbe8eb8c17  /mnt/isolinux/efi32/lua.c32
+70e044004a3bb3c6c9c18f6f56e30fb2d52257f0b9517de4be753100d8bd5d08  /mnt/isolinux/efi32/mboot.c32
+f8930f861450ac22764de7e33cc3a5046746ff21c0887eab7ae6ef4d40975f0c  /mnt/isolinux/efi32/meminfo.c32
+f229a5d12445323e36e79161ae457afc8fc0872ec0dc94e1d8922d9c5bd8d5da  /mnt/isolinux/efi32/menu.c32
+db9609fb27194df7a3ae51ef09ee0953fc8f3d662fd8484e2708662069816565  /mnt/isolinux/efi32/pci.c32
+7e71514e309e38a0eae86d0e4546e4d7e60c5ac1739c9af1505bb201a2582316  /mnt/isolinux/efi32/pwd.c32
+240758a580eb4ab308882b23c4ef906f2b93d8cc842fbf04396606da7fd537c6  /mnt/isolinux/efi32/reboot.c32
+1f892801ff9e9197ca75bc8c5e6a366bf2a6e83d04ce70a130672ffda24c37e4  /mnt/isolinux/efi32/rosh.c32
+ac595970e7ab1adc6178011b5cf1817422f6cdcd6371e7b848dd93b76373f68e  /mnt/isolinux/efi32/sysdump.c32
+60574a2fe8f89ef6ce48c2f62b09a2d2da54a23eeff0fc61e69d412af1169600  /mnt/isolinux/efi32/syslinux.c32
+dfb97aef493a7f3b58527369e5d498f2136d5dff514a38fc578aec79a37c2be4  /mnt/isolinux/efi32/syslinux.efi
+c9b1cce7e0371050b2b10bf78f59771ab28025f10bcf1d83dc1a2bd70af9a19f  /mnt/isolinux/efi32/vesa.c32
+261e3e74dbd064cc2780e90b424ba7d545ad41b375bc331f8f2c11d958df4ffd  /mnt/isolinux/efi32/vesamenu.c32
+53a993176c8deae59b02b5c0b1899d976535515fe5c491f26035e36bf60b0831  /mnt/isolinux/efi32/vpdtest.c32
+ba6470d1e243748d1aecfe83280f6a95e6d016dde1f61d9e82d6ec87a813368c  /mnt/isolinux/efi32/whichsys.c32
+4a8f46ded041fbf4289e36259a4051e609ec98ee4d1e370a3bfefbdd4e2f8f59  /mnt/isolinux/efi32/zzjson.c32
+85574006b42bdb93abe8c50dba36c32cc086b8eef5002dc70773e0494eed0dc2  /mnt/isolinux/efi64/cat.c32
+aa0182648d2ca1cbf1584a3f037a6fa25a08fa6f9a10071a03859b0ac9f7a428  /mnt/isolinux/efi64/chain.c32
+db6d07aa17d4303ea3f382922d010c0cb0f2bacd58c0c0c1ff72b054f5a32734  /mnt/isolinux/efi64/cmd.c32
+574052d3f9762dbb83a6c5f15d256aeae90e4191cd3b4bb34fc6c576ae0ce1e5  /mnt/isolinux/efi64/cmenu.c32
+108c447c41736d69b6b4d10f6a1d5381305535d83fa51733efb9dd3b787082d9  /mnt/isolinux/efi64/config.c32
+dae7848992a37593560076d4a7d5cbdec766f5b16b69af578e6044af85438564  /mnt/isolinux/efi64/cptime.c32
+b5b348ece8d96177b04257c44c1657a23919320cf1ab8fec825afead060a73ad  /mnt/isolinux/efi64/cpu.c32
+3b26ab8685da2939d2527ae545484983cb3118cb250a5532768850e7dbadb6f7  /mnt/isolinux/efi64/cpuid.c32
+12722d7bdb0073cf6d688f296e5525e7402af4f32d49b57785bd12cfad1d18fa  /mnt/isolinux/efi64/cpuidtest.c32
+dd4f1e97f6d03029d10f7fa6d5409d55738dc9fdbb22f274f1088eaa282be674  /mnt/isolinux/efi64/debug.c32
+c00a500abe787a120095a163202956e7e8bb3ce98ebd05cbd756dc84fec02928  /mnt/isolinux/efi64/dhcp.c32
+2637b37304acf2bb90a52c71b2b81033afba770e14a9543e7d910758a08dc2f5  /mnt/isolinux/efi64/dir.c32
+bc83e1a27818445cf2039e2af7b4a847a3a24dab96c1d0114f4bf5d05374f8c1  /mnt/isolinux/efi64/dmi.c32
+675d59980cdb8418ab2a00bb76dd15ea3fa94e878ed0a70b1050d3ab4033f643  /mnt/isolinux/efi64/dmitest.c32
+8e1a316d0dad0c4c793e427dad9a6ecdb81dc062857b75ee1e086a506181afdb  /mnt/isolinux/efi64/gfxboot.c32
+2b943b406a1f8d669605d368af218429299d623c6ff653cebd54534cd3dcd6f5  /mnt/isolinux/efi64/hdt.c32
+ed60e3ce1350b3bd218a732f55c74faa19679aa7e534f73d39a3d1d479c37db0  /mnt/isolinux/efi64/hexdump.c32
+433a543e9d993947cefffaee9375625164024173d309d75edbc2649d72fdee36  /mnt/isolinux/efi64/host.c32
+9e17486608df6c191585f700a0357b7dc231fd74b11302c8bafed5c8e1abe40b  /mnt/isolinux/efi64/ifcpu.c32
+f1ca0081f9e43ccf6bac2abb64e1dbf1a6a2e6138038f8fba4a28db8bcc65d0a  /mnt/isolinux/efi64/ifcpu64.c32
+1b67a003302da04a11b8e6fd2ddb56f87636d43c4b9433e0749dcf00b560355e  /mnt/isolinux/efi64/ldlinux.e64
+bc4e7c2847a94c827462f8eb9daecb8407ecfd4ec76cd6b0575bedcd83f45110  /mnt/isolinux/efi64/lfs.c32
+804917149ad0f43d19226ec4f780afe13a243a24cf05151b67c4f18e075fbf3e  /mnt/isolinux/efi64/libcom32.c32
+78b4eeba09b8604977555aa2b6453a724864c3df9fc4df9c9280f222309f8174  /mnt/isolinux/efi64/libgpl.c32
+f5c70896bbfc24b28c6dda6058b424024fc087410c1c75f889bba550949b55db  /mnt/isolinux/efi64/liblua.c32
+6c5e5a969496f87e98669e43952b13605cd9999f601e3fcf4b89db6c5dc00f94  /mnt/isolinux/efi64/libmenu.c32
+dccce22b0cc17421435058231194cd526b0c151be0cfd486a775528d73aabee6  /mnt/isolinux/efi64/libutil.c32
+83962b979c5ac4a7067985272fe4ba18d9b9b78ad65609ca30cdbbdc010389cc  /mnt/isolinux/efi64/linux.c32
+be3fe4e112c08551ec47d5d8aff8a1c2ea4f096f49ca990a5d2abd9cfc624d60  /mnt/isolinux/efi64/ls.c32
+986bb1b4c306193434244ddbab559b28bcb87e558e6f7cd213a41c89ff2e9764  /mnt/isolinux/efi64/lua.c32
+a54b5bf387d163f5865a6f58ee93a1834cd604552842759af2c36208144b360c  /mnt/isolinux/efi64/mboot.c32
+234ef32a71bb1ee6a8bc068e34d84a63db3c993c26b0d139a3a2f002295bd8c1  /mnt/isolinux/efi64/meminfo.c32
+c799e849b0b17b4869b8bd3fd46ceea63d4e570596b9c1c4bfc8fb472f971cb7  /mnt/isolinux/efi64/menu.c32
+dce19f53405f4b4290c2398a75fdb9c4f45b780c2651eecf06f8afca1e62d1da  /mnt/isolinux/efi64/pci.c32
+04f49cd7983e4f963e00bd4f263bfba5fd8f2b239609ca98eb46476420c51207  /mnt/isolinux/efi64/pwd.c32
+5602a2ddd3841aeb030f05a60a71e0d0d615a4dc0b22217e777bbd159a6f4b21  /mnt/isolinux/efi64/reboot.c32
+2cebedb5d57f74af98c564e935d3df633f614f55c9df69c4942c043b68a1b727  /mnt/isolinux/efi64/rosh.c32
+c52c2358d2d90c464d26314818213d577b5c26591f752997478ca877764ff389  /mnt/isolinux/efi64/sysdump.c32
+9be958b116ed9fbc0def54466f02cb978643bd8002aaa4c405ea043a6a474c28  /mnt/isolinux/efi64/syslinux.c32
+771b374b9fab485ee16d0b8b109e100ae26b4410fa72c3149ad68a498604e194  /mnt/isolinux/efi64/syslinux.efi
+55a38b03a521af76bb9c5213efd9c3a180e680a1544ae909720e60a9786b9d67  /mnt/isolinux/efi64/vesa.c32
+5bb86ebfedca74384f45a7a53bbc0a0dbdc2a6fbfeadb204010032274c695330  /mnt/isolinux/efi64/vesamenu.c32
+8416c170b2e9c81877cdee7770f85b91fd070fe8d1bb06408e1f2bc3323c7676  /mnt/isolinux/efi64/vpdtest.c32
+f4b86642373a245cdfb8ffa866c12b057d0d2e6103725092345d9ee00c216bff  /mnt/isolinux/efi64/whichsys.c32
+fc3b537f48479a1aee5f39f014630b11f2b9c7979e078e97d4941546425c500a  /mnt/isolinux/efi64/zzjson.c32
+e015c53d1e4dd22440ff1d301e3456546666a089e19500c63ce44414cde4a31b  /mnt/isolinux/elf.c32
+e9bf427e6bb36a57b2118b82b687b015027b3f4376fd2d47eaa36656af26bead  /mnt/isolinux/ethersel.c32
+7ef36a9610aef0da5816638b20e78aa1ef03867fd6ce951ba799d3091b867eec  /mnt/isolinux/gfxboot.c32
+d2a9081727f91f4c38494e52cdeb86ebd9009fead17a739effbad4011c581d1f  /mnt/isolinux/gptmbr.bin
+943d35354cbeb127e2f03725f30165926f99b7b49e14c48d7ca4c3753b2f36f1  /mnt/isolinux/gptmbr_c.bin
+4181e5a3457df6c7a973b1e10784518a29563097aee967f2481583afec5b3b73  /mnt/isolinux/gptmbr_f.bin
+74a8e570a787e9ef1836b2c59b0ea918e0196ab65feed2c782979129cec9b5bb  /mnt/isolinux/gpxecmd.c32
+534ecae4b76ae9f119e3467d6c7869cbd59615c5d5cc61e4d675530a89422a9b  /mnt/isolinux/hdt.c32
+eb61d917acdae35a68792e798d709e89bf9e176e35197217b9e1fe6d31bb6976  /mnt/isolinux/hexdump.c32
+b155ce7fdd03552c7d66ab5fd143d9e55ca65b93f256655ebe049800c8ea0a92  /mnt/isolinux/host.c32
+640bc99109487f0b7709b9c21662531ddc2c1f38a7647d415d73861dd5b44c23  /mnt/isolinux/ifcpu.c32
+e996f38759deb409114c6b3cac145bff1fb4d020245ae83af51f8c6d7a207bc2  /mnt/isolinux/ifcpu64.c32
+754b639dd6667366d46e5f23e76d07287f6efdf47eaec6cea95eca795392b0d7  /mnt/isolinux/ifmemdsk.c32
+a0f6022c91df133d2a33d57434fcf1075a292432fade2d8f9753a9e7edf17348  /mnt/isolinux/ifplop.c32
+7b43a4dd2061e95da55af51d57a2385c257d64444ee2a62264bcf634a1d0945b  /mnt/isolinux/isohdpfx.bin
+849a8b725994ed1313ba6f3f02dce86d9acb0e6b0541c31aa7afc755db7a2be4  /mnt/isolinux/isohdpfx_c.bin
+da6ae2ad52205b603cfcec6d3afeed2fd03e0cb444ddbe0a7dfec6490651c89b  /mnt/isolinux/isohdpfx_f.bin
+11f69db5a8aedf44395f4d1f30c1044436edf1831a725259e1acb7323dc0a8d2  /mnt/isolinux/isohdppx.bin
+aedfd2381d03c46c091ce178c1bbd9e6cea0ca51e1f281b7e4172612a0159a88  /mnt/isolinux/isohdppx_c.bin
+918b8a1f66f868375aefd9990f852582306f51459df5046df295814502b79d5b  /mnt/isolinux/isohdppx_f.bin
+81f63ff41564f07cf8a1acbf64b238f7b15093a2dce3a699eda800ee1766b9af  /mnt/isolinux/isolinux.bin
+154b640d1daf75cf613ce2edfef8c57d79f215b4fdea32081d4a9423e6daadcf  /mnt/isolinux/isolinux.cfg
+82f46095f63cc41bec485fae5d1bb306afc23ce34d803030667ed0cc25902da6  /mnt/isolinux/isolinux-debug.bin
+afffcc30fb1cc4cc2c1cace423769c132f2e7d1951a13c159cb0999cf5b9f0f0  /mnt/isolinux/kbdmap.c32
+a7d6b7f989700cd14b99daf0f1e8f5f78a79614eb82d807c4e3466508a8bbfa3  /mnt/isolinux/kontron_wdt.c32
+9401206053afb776c94830fb68402c12e10accf37477c215b3f4156c73476e97  /mnt/isolinux/ldlinux.c32
+1f2f22e377ddc541356d5dab1531ab6d920292cf90b302edbf98ebbfc05c9edc  /mnt/isolinux/lfs.c32
+7b8ede499586d96a9b024d4a98be7a582b41102bb54faece2a8875459500ac14  /mnt/isolinux/libcom32.c32
+617c26efd754f30465c11a51cd2542afe58e2f94711cafa5eccdbc63916c0bda  /mnt/isolinux/libgpl.c32
+196f4539092e7f39430b62bd3b71a254fb0bbd9b51a3b867f08dfc8c28816122  /mnt/isolinux/liblua.c32
+1f2878a8f3347b037df003d0c4248e7e0204daab86f8645a648ee176ea95accd  /mnt/isolinux/libmenu.c32
+650ca5a39db840beb549eefcaebff51e8638fe2e6964365cac6c7c456dd391f0  /mnt/isolinux/libutil.c32
+c137372d8735b41d27b81ed7b33e761cd05c4409fae634a8f1c12e14407ce9a6  /mnt/isolinux/linux.c32
+8046c2e744e4a497efa84a9ae620076f65feccde56718bd2c063fc2735b1a397  /mnt/isolinux/lpxelinux.0
+0cdae5dc8da0f8de3658b4260c4ad6e9fee0bc59bf98fa9cd517ff355cb398c4  /mnt/isolinux/ls.c32
+05209ad2944b42911ae0b197cfa10443f9ebc4ec99b953fab29507cab5967985  /mnt/isolinux/lua.c32
+2a9741a17def99693d46b656b45e2dd825e0e9584ba3b9d2c86d7c45eb319e11  /mnt/isolinux/mboot.c32
+4746f74bc9b9d3d579c41988a4a29bb7ac932ad1c70470ea779ea161eb799b64  /mnt/isolinux/mbr.bin
+66a1c4f8c67cff93326d4290a6991ff798fd304ac70c3e10cb192473cf5560f3  /mnt/isolinux/mbr_c.bin
+045aa462391c89e05375d7c45f3052fe3ab0472b5b97100e04fc1812621985e2  /mnt/isolinux/mbr_f.bin
+4b54ac1f42e440c2497371985092430c5ef1089e57a7df87ed83306e597e8252  /mnt/isolinux/memdisk
+755e20944409720dd3858fb0dd1133a29c00013406b2e1c9b3acc3ac9f451a20  /mnt/isolinux/meminfo.c32
+6588c195be1d3c6918bcc950b1f47f154717efaf0b1cd41bf08b01d0b52d9b34  /mnt/isolinux/menu.c32
+a51d8b5c5933aaf088132f2d42f5d36a30ad46474bfba15cae80277f81e308b9  /mnt/isolinux/pci.c32
+f2a820d1ba70f46003c7fb18cdc349965086b9d5e611c82b23a282f3438d2311  /mnt/isolinux/pcitest.c32
+57e297a04bc63aac28405a7ae6afc2a7e710cbe683a6d68abbf341158c7231f5  /mnt/isolinux/pmload.c32
+b134f011ae6011523c036d231ea2ad544b6f65015ac4b1e6e5d498323cf45888  /mnt/isolinux/poweroff.c32
+3008093f50a5f37efce4b64a838719495d9214a3bb8214ec76cb22fa5d98c5ea  /mnt/isolinux/prdhcp.c32
+fd1a5808aea7b8505efbb6cd81800ed0ae81d3a476da6a5ffeffb8217c5e5833  /mnt/isolinux/pwd.c32
+faceb770bb1ddd66f1f27ec417813d8499831e1494aea178f90cf0c16a2e6321  /mnt/isolinux/pxechn.c32
+254ae0254ad387339ce8592ee9472ea3c4a5efe9f6d5e3746e6fd70b757bc6ac  /mnt/isolinux/pxelinux.0
+fef2e5cac3e5617adf06dc2059235714bcb38233ca1adef9faece05bc8e383ec  /mnt/isolinux/reboot.c32
+85b6a31fb516d4d8ef9a837d8eeb2a068e37c6ddce3601a9f3dfe388ec5607f1  /mnt/isolinux/rosh.c32
+6b0ef71d90f58023d37c17777724e03dd90bebd84ace3a6256dda50f74374bbc  /mnt/isolinux/sanboot.c32
+120c26e4298da27fc5fdff9655eb2724bb253247be2ddb0f8a294515fc1a4c5f  /mnt/isolinux/sdi.c32
+d45219f1acd95c74a043424ab086b89ab42609eade407a4839956bcfca870e33  /mnt/isolinux/sysdump.c32
+1dae98831c64e784cb0256e2064eae618c1f24a2f33e768e985479ea11d70528  /mnt/isolinux/syslinux.c32
+0299ae5c8dee00eeb0f3a03fffb4f0d325578db317797511777f98c97fc6e87b  /mnt/isolinux/syslinux.com
+39840a6016e7a609daa2ba29708b19523509e4fa7d36517c28bf845d1026acad  /mnt/isolinux/vesa.c32
+086d7d2ab92f704eb7fd4aaca4d7cae400e66d31d06601a1f349d75c31361a8c  /mnt/isolinux/vesainfo.c32
+2cdca922b51cdb315b306568d87917572d52141ae97d8713d9e3527e2ce3c4b9  /mnt/isolinux/vesamenu.c32
+13cc69819cc148bf46dfaeaa95e5655f722b344cd40820526956fb970f301385  /mnt/isolinux/vpdtest.c32
+73b56a6d8ae27e98fc97684000fd6b480c0932c7e9b5befe09abdd83c7283d1f  /mnt/isolinux/whichsys.c32
+9badb75ae4943de44a007e089f249e2b3be40031fcca434b82acbbd1024881e4  /mnt/isolinux/zzjson.c32
+8c2e2e0de105c197123b78c5cb2fc80045fc2c00d5e58ed7dc5758d675ab73b2  /mnt/nix-store.squashfs
+3ae91409cc945205cea7e84e91806da6cfb0253cbf18c503889d925bdecda281  /mnt/version.txt
+cfdaada3b94ae3cc44aa175f792f59fd6372393a500a5af9a540cce9228180e9  /mnt/.boot.cat
 
 ```
-git clone --depth 1 --branch syncom/deterministic-efiimg https://github.com/syncom/nixpkgs.git
-pushd nixpkgs
-git checkout e3cd6444584dc2d018a39ad7f94769caf043e621
-popd
-export NIX_PATH=nixpkgs=`pwd`/nixpkgs
-git clone https://github.com/syncom/custom_nixos_iso.git
-cd custom_nixos_iso/
-git checkout b33fee2ae3eae23511692b6c031fab359ef0e773
-nix-build iso.nix
-```
-
-Thanks again for your time and effort in helping with the verification.
