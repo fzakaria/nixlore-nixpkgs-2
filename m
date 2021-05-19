@@ -1,17 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adwaita-qt: 1.1.4 -> 1.3.0
-Date: Wed, 19 May 2021 10:02:08 +0000
-Message-ID: <123629.c843948675@nixpkgs.nixlore.dev>
-In-Reply-To: <123629@nixpkgs.nixlore.dev>
-References: <123629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.fastpair : Updated version and pytest enabled
+Date: Wed, 19 May 2021 10:10:47 +0000
+Message-ID: <123630.rc635099819@nixpkgs.nixlore.dev>
+In-Reply-To: <123630.rc634979541@nixpkgs.nixlore.dev>
+References: <123630@nixpkgs.nixlore.dev> <123630.rc634979541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123629#issuecomment-843948675
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123630#discussion_r635099819
+X-GitHub-Login: Rakesh4G
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additionally, xorg.libxcb is now required on Linux:
+> diff --git a/pkgs/development/python-modules/fastpair/default.nix b/pkgs/development/python-modules/fastpair/default.nix
+> @@ -19,9 +19,6 @@ buildPythonPackage {
+>      scipy
+>    ];
+>  
+> -  # Does not support pytest 4 https://github.com/carsonfarmer/fastpair/issues/14
+> -  doCheck = false;
+> -
 
-https://github.com/FedoraQt/adwaita-qt/blob/b348762c7d5f92fb8cbbcb781c94ed675bf916f8/CMakeLists.txt#L25
+ok.
