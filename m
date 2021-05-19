@@ -1,21 +1,32 @@
-From: "TaiBa131" <TaiBa131@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rmapi: 0.0.13 -> 0.0.15
-Date: Wed, 19 May 2021 11:26:19 +0000
-Message-ID: <123672.c844010485@nixpkgs.nixlore.dev>
-In-Reply-To: <123672@nixpkgs.nixlore.dev>
-References: <123672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmolcas: 20.10 -> 21.02
+Date: Wed, 19 May 2021 11:29:55 +0000
+Message-ID: <123667.c844013231@nixpkgs.nixlore.dev>
+In-Reply-To: <123667@nixpkgs.nixlore.dev>
+References: <123667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123672#issuecomment-844010485
-X-GitHub-Login: TaiBa131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123667#issuecomment-844013231
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should solves https://github.com/NixOS/nixpkgs/issues/123665
+Result of `nixpkgs-review pr 123667` at 7570f11d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-How did you end up with those SHA256sums though ?
-Doing the same thing, I ended up with:
-`sha256 = "0ccbn2399jbv9a1vfvvlv0w7g3w5li1kr2w1wng2qrvp4wjpivlf";`
-and
-`vendorSha256 = "05bhkljg581wpb4spp8bwaw9fmy7k2d8j4h93flca9hlqimz8ks8";`
+  2 packages built successfully:
+
+- openmolcas
+- tests.trivial
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/applications/science/chemistry/openmolcas/default.nix:4:16:
+```
+  |
+4 | , makeWrapper, fetchpatch
+  |                ^
+```
