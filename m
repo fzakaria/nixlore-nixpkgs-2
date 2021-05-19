@@ -1,55 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.karton-dashboard: 1.1.0 -> 1.2.0
-Date: Wed, 19 May 2021 11:18:23 +0000
-Message-ID: <123666.c844004644@nixpkgs.nixlore.dev>
-In-Reply-To: <123666@nixpkgs.nixlore.dev>
-References: <123666@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trezor-suite: 21.4.1 -> 21.5.1
+Date: Wed, 19 May 2021 11:23:05 +0000
+Message-ID: <123674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123666#issuecomment-844004644
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123674
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123666` at e80e3670 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages built successfully:
+- version update
 
-- python38Packages.karton-dashboard
-- python39Packages.karton-dashboard
-- tests.trivial
+###### Things done
 
-  1 suggestion:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/karton-dashboard/default.nix:37:0:
-```
-   |
-37 |     description = "Web application that allows for Karton task and queue introspection";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 123666` at e80e3670 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.karton-dashboard
-- python39Packages.karton-dashboard
-
-  1 suggestion:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/karton-dashboard/default.nix:37:0:
-```
-   |
-37 |     description = "Web application that allows for Karton task and queue introspection";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123674
+base-commit: 7013a0f2791da4c38c7e6f56d48139aeb344991b
