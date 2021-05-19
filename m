@@ -1,33 +1,48 @@
-From: "johnae" <johnae@users.noreply.github.com>
+From: "John Axel Eriksson" <john@insane.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qutebrowser: support for webrtc pipewire (needed for wayland native screen sharing support)
-Date: Wed, 19 May 2021 20:35:27 +0000
-Message-ID: <123724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qtwebengine: enable pipewire/webrtc
+Date: Wed, 19 May 2021 20:35:28 +0000
+Message-ID: <123724.patch.7a714e8ed294@nixpkgs.nixlore.dev>
+In-Reply-To: <123724@nixpkgs.nixlore.dev>
+References: <123724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123724/commits/7a714e8ed2944f67f0df88130ebd145a9a31454e
 X-GitHub-Login: johnae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Qutebrowser can support screen sharing natively on Wayland but it requires a QtWebEngine built with such support as well as making the pipewire library available to Qutebrowser at runtime. This pull-request does that.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123724
-base-commit: c03bb4d8126bd36b0a7bdd4454f3687068ab0492
+ pkgs/development/libraries/qt-5/modules/qtwebengine.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+index 571c17dc4cfc..23ca50ba25ab 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+@@ -12,6 +12,7 @@
+ , libcap
+ , pciutils
+ , systemd
++, pipewire_0_2
+ , enableProprietaryCodecs ? true
+ , gn
+ , cups, darwin, openbsm, runCommand, xcbuild, writeScriptBin
+@@ -141,6 +142,7 @@ qtModule {
+   '';
+ 
+   qmakeFlags = [ "--" "-system-ffmpeg" ]
++    ++ optional stdenv.isLinux "-webengine-webrtc-pipewire"
+     ++ optional enableProprietaryCodecs "-proprietary-codecs";
+ 
+   propagatedBuildInputs = [
+@@ -173,6 +175,9 @@ qtModule {
+     # X11 libs
+     xorg.xrandr libXScrnSaver libXcursor libXrandr xorg.libpciaccess libXtst
+     xorg.libXcomposite xorg.libXdamage libdrm
++
++    # Pipewire
++    pipewire_0_2
+   ]
+ 
+   # FIXME These dependencies shouldn't be needed but can't find a way
