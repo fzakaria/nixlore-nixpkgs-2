@@ -1,32 +1,59 @@
-From: "sophrosyne97" <sophrosyne97@users.noreply.github.com>
+From: "sophrosyne97" <joshuaortiz@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scenebuilder: fix build error
-Date: Wed, 19 May 2021 17:07:30 +0000
-Message-ID: <123705@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scenebuilder: fix build error
+Date: Wed, 19 May 2021 17:07:31 +0000
+Message-ID: <123705.patch.1e2ae22d984b@nixpkgs.nixlore.dev>
+In-Reply-To: <123705@nixpkgs.nixlore.dev>
+References: <123705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123705/commits/1e2ae22d984bcb55f2773a50fb2203d5f1a86d2d
 X-GitHub-Login: sophrosyne97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123705
-base-commit: 066fb63b0285cae5dc724ef2fd0b1f6c177e02cf
+ pkgs/development/tools/scenebuilder/default.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/scenebuilder/default.nix b/pkgs/development/tools/scenebuilder/default.nix
+index 97c03fb45742..6bac5a95fcb7 100644
+--- a/pkgs/development/tools/scenebuilder/default.nix
++++ b/pkgs/development/tools/scenebuilder/default.nix
+@@ -1,7 +1,6 @@
+-{ lib, stdenv, fetchFromGitHub, jdk, gradleGen, makeDesktopItem, copyDesktopItems, perl, writeText, runtimeShell, makeWrapper, glib, wrapGAppsHook }:
++{ lib, stdenv, fetchFromGitHub, jdk11, gradleGen, makeDesktopItem, copyDesktopItems, perl, writeText, runtimeShell, makeWrapper, glib, wrapGAppsHook }:
+ let
+-  # The default one still uses jdk8 (#89731)
+-  gradle = (gradleGen.override (old: { java = jdk; })).gradle_6_8;
++  gradle = (gradleGen.override (old: { java = jdk11; })).gradle_6_8;
+ 
+   pname = "scenebuilder";
+   version = "15.0.1";
+@@ -17,7 +16,7 @@ let
+     name = "${pname}-deps";
+     inherit src;
+ 
+-    nativeBuildInputs = [ jdk perl gradle ];
++    nativeBuildInputs = [ jdk11 perl gradle ];
+ 
+     buildPhase = ''
+       export GRADLE_USER_HOME=$(mktemp -d);
+@@ -77,7 +76,7 @@ let
+ in stdenv.mkDerivation rec {
+   inherit pname src version;
+ 
+-  nativeBuildInputs = [ jdk gradle makeWrapper glib wrapGAppsHook ];
++  nativeBuildInputs = [ jdk11 gradle makeWrapper glib wrapGAppsHook ];
+ 
+   dontWrapGApps = true; # prevent double wrapping
+ 
+@@ -101,7 +100,7 @@ in stdenv.mkDerivation rec {
+   '';
+ 
+   postFixup = ''
+-    makeWrapper ${jdk}/bin/java $out/bin/${pname} --add-flags "-jar $out/share/${pname}/${pname}.jar" "''${gappsWrapperArgs[@]}"
++    makeWrapper ${jdk11}/bin/java $out/bin/${pname} --add-flags "-jar $out/share/${pname}/${pname}.jar" "''${gappsWrapperArgs[@]}"
+     '';
+ 
+   desktopItems = [ desktopItem ];
