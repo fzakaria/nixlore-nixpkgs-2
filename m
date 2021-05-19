@@ -1,52 +1,60 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "lonetech" <lonetech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] libAfterImage: compile against libX11
-Date: Wed, 19 May 2021 07:11:49 +0000
-Message-ID: <123638.patch.bfaeb1bdd7d4@nixpkgs.nixlore.dev>
-In-Reply-To: <123638@nixpkgs.nixlore.dev>
-References: <123638@nixpkgs.nixlore.dev>
+Subject: lvm2 blkdeactivate shell script has incorrect hardcoded paths
+Date: Wed, 19 May 2021 07:16:19 +0000
+Message-ID: <123639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123638/commits/bfaeb1bdd7d496f3b01113c7325e23c11e2b4a80
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123639
+X-GitHub-Login: lonetech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is needed to not have X_DISPLAY_MISSING for asimage2pixmap function
-to be implemented:
-https://root-forum.cern.ch/t/root-xpm-error-on-ubuntu-revisited/4552/10
----
- pkgs/development/libraries/libAfterImage/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+**Describe the bug**
+Shell script `blkdeactivate` has hardcoded paths to required tools like `lsblk`, `umount` and `sort`. Those paths (`/bin` in these cases) do not exist on NixOS. 
 
-diff --git a/pkgs/development/libraries/libAfterImage/default.nix b/pkgs/development/libraries/libAfterImage/default.nix
-index 1f833321d907..de463cdf42cb 100644
---- a/pkgs/development/libraries/libAfterImage/default.nix
-+++ b/pkgs/development/libraries/libAfterImage/default.nix
-@@ -1,5 +1,6 @@
--{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook, giflib, libjpeg, libpng, zlib
--, static ? stdenv.hostPlatform.isStatic }:
-+{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook, giflib, libjpeg, libpng, libX11, zlib
-+, static ? stdenv.hostPlatform.isStatic
-+, withX ? !stdenv.isDarwin }:
- 
- stdenv.mkDerivation {
-   pname = "libAfterImage";
-@@ -47,7 +48,7 @@ stdenv.mkDerivation {
-   patchFlags = [ "-p0" ];
- 
-   nativeBuildInputs = [ autoreconfHook ];
--  buildInputs = [ giflib libjpeg libpng zlib ];
-+  buildInputs = [ giflib libjpeg libpng zlib ] ++ lib.optional withX libX11;
- 
-   preConfigure = ''
-     rm -rf {libjpeg,libpng,libungif,zlib}/
-@@ -63,7 +64,7 @@ stdenv.mkDerivation {
-     "--disable-mmx-optimization"
-     "--${if static then "enable" else "disable"}-staticlibs"
-     "--${if !static then "enable" else "disable"}-sharedlibs"
--  ];
-+  ] ++ lib.optional withX "--with-x";
- 
-   meta = with lib; {
-     homepage = "http://www.afterstep.org/afterimage/";
+**To Reproduce**
+
+1. Identify a non-critical drive, e.g. a USB stick. 
+2. Run `blkdeactivate /dev/whatever` to unmount and deactivate (from lvm, dm, md, vdo layers) it. 
+
+**Expected behavior**
+Device should be unmounted and unmapped, leaving only the block device. It should no longer be mounted or participate in software RAID etc. 
+
+**Screenshots**
+```
+# blkdeactivate /dev/disk/by-id/usb-IBM-DTLA_-307075_293093F06178-0\:0 
+/run/current-system/sw/bin/blkdeactivate: line 47: /bin/umount: No such file or directory
+Deactivating block devices:
+/run/current-system/sw/bin/blkdeactivate: line 375: /bin/lsblk: No such file or directory
+/run/current-system/sw/bin/blkdeactivate: line 375: /bin/sort: No such file or directory
+/run/current-system/sw/bin/blkdeactivate: line 436: /bin/lsblk: No such file or directory
+/run/current-system/sw/bin/blkdeactivate: line 439: SKIP_DEVICE_LIST: bad array subscript
+```
+
+**Additional context**
+This script failing could cause problems with e.g. shutdowns on systems with software RAID. 
+
+**Notify maintainers**
+@raskin @ajs124 @flokli 
+
+**Metadata**
+ - system: `"i686-linux"`
+ - host os: `Linux 5.4.100, NixOS, 20.09.3343.8d82c865b41 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+Sorry, my first bug report and I don't know what to fill in here. 
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+ - nixpkgs.lvm2
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/123639
