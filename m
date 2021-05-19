@@ -1,35 +1,40 @@
-From: "Hubert Jasudowicz" <hubert.jasudowicz@cert.pl>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] fixup! pythonPackages.karton-yaramatcher: 1.1.0 -> 1.1.1
-Date: Wed, 19 May 2021 11:05:58 +0000
-Message-ID: <123668.patch.94cd3ca38bc9@nixpkgs.nixlore.dev>
-In-Reply-To: <123668@nixpkgs.nixlore.dev>
-References: <123668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] prometheus: 2.26.0 -> 2.27.1
+Date: Wed, 19 May 2021 11:07:20 +0000
+Message-ID: <123669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123668/commits/94cd3ca38bc96f986cd1ca31383fa86d5c568bd3
-X-GitHub-Login: chivay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123669
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove yara-python substitution
----
- .../python-modules/karton-yaramatcher/default.nix            | 5 -----
- 1 file changed, 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/karton-yaramatcher/default.nix b/pkgs/development/python-modules/karton-yaramatcher/default.nix
-index ac4a7b05b910..6183e9500059 100644
---- a/pkgs/development/python-modules/karton-yaramatcher/default.nix
-+++ b/pkgs/development/python-modules/karton-yaramatcher/default.nix
-@@ -22,11 +22,6 @@ buildPythonPackage rec {
-     yara-python
-   ];
- 
--  postPatch = ''
--    substituteInPlace requirements.txt \
--      --replace "yara-python==4.0.2" "yara-python" \
--  '';
--
-   checkPhase = ''
-     runHook preCheck
-     ${python.interpreter} -m unittest discover
+Open redirect vulnerability in the `/new` endpoint that was used for migration between the old and the new UI.
+
+https://github.com/prometheus/prometheus/security/advisories/GHSA-vx57-7f4q-fpc7
+
+Sadly the vulnerability was introduced in 2.23.0, which is the exact version we have in 20.09.
+
+https://github.com/prometheus/prometheus/releases/tag/v2.27.1
+https://github.com/prometheus/prometheus/releases/tag/v2.27.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123669
+base-commit: 7013a0f2791da4c38c7e6f56d48139aeb344991b
