@@ -1,17 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "bobrik" <bobrik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 20.11.4.13-stable -> 21.3.11.5-lts
-Date: Wed, 19 May 2021 21:08:41 +0000
-Message-ID: <123488.r663663520@nixpkgs.nixlore.dev>
-In-Reply-To: <123488@nixpkgs.nixlore.dev>
-References: <123488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Wed, 19 May 2021 21:09:25 +0000
+Message-ID: <123279.c844475097@nixpkgs.nixlore.dev>
+In-Reply-To: <123279@nixpkgs.nixlore.dev>
+References: <123279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123488#pullrequestreview-663663520
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279#issuecomment-844475097
+X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Some more PRs for aarch64-darwin:
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+* #123726 `gtk2` blocks 115 packages
+* #123729 `gsl` blocks 38 packages
+* #123728 `python3Packages.dbus-python` blocks 37 packages
