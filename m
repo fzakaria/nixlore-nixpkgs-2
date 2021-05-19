@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] haskell.packages: deal with evaluation fall out of most recent stackage update
-Date: Wed, 19 May 2021 12:55:05 +0000
-Message-ID: <123683@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] haskellPackages: fix infinite recursion by disabling random's tests
+Date: Wed, 19 May 2021 12:55:06 +0000
+Message-ID: <123683.patch.b37c8aded865@nixpkgs.nixlore.dev>
+In-Reply-To: <123683@nixpkgs.nixlore.dev>
+References: <123683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123683/commits/b37c8aded8657efc2c0d8ba25bac1546d8a99d33
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,23 +22,21 @@ tests on random here because it has seen the change that causes all
 of this. However, we may also want to consider doing this for
 optparse-applicative instead, since random seems like a more critical
 package to run the tests for possibly? Not sure, looking for feedback.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123683
-base-commit: 0a1c857489853d3c1c71e7584e63cea5ba3a2600
+ pkgs/development/haskell-modules/configuration-nix.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 52f9e94401f1..8f54a9260e35 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -803,4 +803,9 @@ self: super: builtins.intersectAttrs super {
+   hw-prim-bits = overrideCabal super.hw-prim-bits {
+     platforms = pkgs.lib.platforms.x86;
+   };
++
++  # random 1.2.0 has tests that indirectly depend on
++  # itself causing an infinite recursion at evaluation
++  # time
++  random = dontCheck super.random;
+ }
