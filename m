@@ -1,39 +1,42 @@
 From: "Leo Gaskin" <leo.gaskin@le0.gs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] netdata: 1.30.1 -> 1.31.0
-Date: Wed, 19 May 2021 17:40:36 +0000
-Message-ID: <123709.patch.4035ff22b2f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] netdata: Remove patch which is already present in new release
+Date: Wed, 19 May 2021 17:40:37 +0000
+Message-ID: <123709.patch.d2e042866e98@nixpkgs.nixlore.dev>
 In-Reply-To: <123709@nixpkgs.nixlore.dev>
 References: <123709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123709/commits/4035ff22b2f368bac6e493f31560fec5a5ae5acd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123709/commits/d2e042866e9847235313b3a129357dd8fd833493
 X-GitHub-Login: leotaku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/netdata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/system/netdata/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
 
 diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index 4dc0d80b3b58..86caa0b36e2c 100644
+index 86caa0b36e2c..d1fa401d4e06 100644
 --- a/pkgs/tools/system/netdata/default.nix
 +++ b/pkgs/tools/system/netdata/default.nix
-@@ -16,14 +16,14 @@ with lib;
- let
-   go-d-plugin = callPackage ./go.d.plugin.nix {};
- in stdenv.mkDerivation rec {
--  version = "1.30.1";
-+  version = "1.31.0";
-   pname = "netdata";
+@@ -8,7 +8,6 @@
+ , withNetfilter ? (!stdenv.isDarwin), libmnl, libnetfilter_acct
+ , withSsl ? true, openssl
+ , withDebug ? false
+-, fetchpatch
+ }:
  
-   src = fetchFromGitHub {
-     owner = "netdata";
-     repo = "netdata";
-     rev = "v${version}";
--    sha256 = "0cp6gbn38f1cr0jkr64vvwz005cvnwj3hgfxs147wap9w228k46r";
-+    sha256 = "0x6vg2z7x83b127flbfqkgpakd5md7n2w39dvs8s16facdy2lvry";
-   };
+ with lib;
+@@ -40,11 +39,6 @@ in stdenv.mkDerivation rec {
+     # required to prevent plugins from relying on /etc
+     # and /var
+     ./no-files-in-etc-and-var.patch
+-    # cgroups: fix network interfaces detection when using virsh
+-    (fetchpatch {
+-      url = "https://patch-diff.githubusercontent.com/raw/netdata/netdata/pull/11096.patch";
+-      sha256 = "0f2rd7kgbwbyq9wyn085d213ifvivnpl3qlx1gjrg42rkbi4n8jj";
+-    })
+   ];
  
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+   NIX_CFLAGS_COMPILE = optionalString withDebug "-O1 -ggdb -DNETDATA_INTERNAL_CHECKS=1";
