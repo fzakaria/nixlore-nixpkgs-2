@@ -1,24 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reproxy: attempt to fix failing tests
-Date: Wed, 19 May 2021 19:26:58 +0000
-Message-ID: <123579.c844403280@nixpkgs.nixlore.dev>
-In-Reply-To: <123579@nixpkgs.nixlore.dev>
-References: <123579@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] prometheus: fix open redirect vulnerability on /new endpoint
+Date: Wed, 19 May 2021 19:36:29 +0000
+Message-ID: <123719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123579#issuecomment-844403280
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123719
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still got a failur with 0.6
-```
-    file_test.go:99:
-                Error Trace:    file_test.go:99
-                Error:          Not equal:
-                                expected: 1
-                                actual  : 0
-                Test:           TestFile_Events_BusyListener
---- FAIL: TestFile_Events_BusyListener (0.53s)
-```
+###### Motivation for this change
+
+https://github.com/prometheus/prometheus/security/advisories/GHSA-vx57-7f4q-fpc7
+
+Fixes: CVE-2021-29622
+
+Related: #123669
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123719
+base-commit: f5adba3568a73a4257e9f31f98a70582f8395f62
