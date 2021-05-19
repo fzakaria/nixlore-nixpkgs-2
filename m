@@ -1,33 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: 2021.5.4 -> 2021.5.5
-Date: Wed, 19 May 2021 16:57:34 +0000
-Message-ID: <123704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.hatasmota: 0.2.12 -> 0.2.13
+Date: Wed, 19 May 2021 16:57:35 +0000
+Message-ID: <123704.patch.08cad391fdc0@nixpkgs.nixlore.dev>
+In-Reply-To: <123704@nixpkgs.nixlore.dev>
+References: <123704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123704/commits/08cad391fdc04b20451820938ffae4a1af9fe48b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/home-assistant/core/releases/tag/2021.5.5
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123704
-base-commit: 066fb63b0285cae5dc724ef2fd0b1f6c177e02cf
+ pkgs/development/python-modules/hatasmota/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hatasmota/default.nix b/pkgs/development/python-modules/hatasmota/default.nix
+index 36fb5b61c748..0164e84f8f77 100644
+--- a/pkgs/development/python-modules/hatasmota/default.nix
++++ b/pkgs/development/python-modules/hatasmota/default.nix
+@@ -7,13 +7,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "hatasmota";
+-  version = "0.2.12";
++  version = "0.2.13";
+ 
+   src = fetchFromGitHub {
+     owner = "emontnemery";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-rf0EB9PxageMQhPzG96oWovt+5L/u68VPllzPT4yp2A=";
++    sha256 = "sha256-RzBEiO8IfeMls7ssCZ2yhL78UVrpZykwDl1IUshqOu8=";
+   };
+ 
+   propagatedBuildInputs = [
