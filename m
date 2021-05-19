@@ -1,41 +1,27 @@
-From: "dgliwka" <dgliwka@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages.hypercorn: init at 0.11.2
-Date: Wed, 19 May 2021 20:58:22 +0000
-Message-ID: <123697.rc635580406@nixpkgs.nixlore.dev>
-In-Reply-To: <123697.rc635522548@nixpkgs.nixlore.dev>
-References: <123697@nixpkgs.nixlore.dev> <123697.rc635522548@nixpkgs.nixlore.dev>
+Subject: Re: tests.trivial is always a changed path
+Date: Wed, 19 May 2021 20:58:44 +0000
+Message-ID: <123572.c844468240@nixpkgs.nixlore.dev>
+In-Reply-To: <123572@nixpkgs.nixlore.dev>
+References: <123572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123697#discussion_r635580406
-X-GitHub-Login: dgliwka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123572#issuecomment-844468240
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/hypercorn/default.nix b/pkgs/development/python-modules/hypercorn/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  };
-> +
-> +  propagatedBuildInputs = [ wsproto toml h2 priority ]
-> +  ++ lib.optionals (pythonOlder "3.8") [ typing-extensions ];
-> +
-> +  checkInputs = [ tox ];
-> +
-> +  checkPhase = "tox -e py37,py38,py39 -s";
+@roberth I did, and it's been more than 12 hours since the commit landed.
 
-They tell to just use `tox`, but if I do it like `checkPhase = "tox"` it fails to test and build because of this error:
+At the same time my original repro doesn't see the issue:
 ```
-ERROR:   docs: could not install deps [git+https://github.com/pandas-dev/pydata-sphinx-theme.git@master, sphinx, trio]; v = InvocationError('/private/tmp/nix-build-python3.9-Hypercorn-0.11.2.drv-0/source/.tox/docs/bin/python -m pip install git+https://github.com/pandas-dev/pydata-sphinx-theme.git@master sphinx trio', 1)
-  format: commands succeeded
-ERROR:   mypy: commands failed
-ERROR:  py37: InterpreterNotFound: python3.7
-ERROR:  py38: InterpreterNotFound: python3.8
-  py39: commands succeeded
-  pep8: commands succeeded
-  setuppy: commands succeeded
-ERROR:   manifest: commands failed
-
-builder for '/nix/store/lfcgi79c2gsahnyx5bd9vxhblphwvmpp-python3.9-Hypercorn-0.11.2.drv' failed with exit code 1
+# nix-instantiate https://github.com/NixOS/nixpkgs/archive/8e9d803bac9faaa6fcd619ab2131375b7e2be64d.tar.gz -A tests.trivial
+unpacking 'https://github.com/NixOS/nixpkgs/archive/8e9d803bac9faaa6fcd619ab2131375b7e2be64d.tar.gz'...
+warning: you did not specify '--add-root'; the result might be removed by the garbage collector
+/nix/store/xy4x1frfxfxzbxw3kf5d4zcpn5pr4f4s-vm-test-run-nixpkgs-trivial-builders.drv
+# nix-instantiate https://github.com/NixOS/nixpkgs/archive/68c618cba3855568e9a3194823354e049635666d.tar.gz -A tests.trivial
+unpacking 'https://github.com/NixOS/nixpkgs/archive/68c618cba3855568e9a3194823354e049635666d.tar.gz'...
+warning: you did not specify '--add-root'; the result might be removed by the garbage collector
+/nix/store/xy4x1frfxfxzbxw3kf5d4zcpn5pr4f4s-vm-test-run-nixpkgs-trivial-builders.drv
 ```
-I build it with command `nix-build -I $NIXPKGS -A python39Packages.hypercorn`.
