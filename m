@@ -1,38 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aioshelly: 0.6.2 -> 0.6.3
-Date: Wed, 19 May 2021 21:09:48 +0000
-Message-ID: <123730.patch.27056f591da5@nixpkgs.nixlore.dev>
-In-Reply-To: <123730@nixpkgs.nixlore.dev>
-References: <123730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonPackages.hypercorn: init at 0.11.2
+Date: Wed, 19 May 2021 21:10:59 +0000
+Message-ID: <123697.rc635587489@nixpkgs.nixlore.dev>
+In-Reply-To: <123697.patch.74ffe4030940@nixpkgs.nixlore.dev>
+References: <123697@nixpkgs.nixlore.dev> <123697.patch.74ffe4030940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123730/commits/27056f591da5bdb44f2926ee187c56473256516b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123697#discussion_r635587489
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aioshelly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/hypercorn/default.nix b/pkgs/development/python-modules/hypercorn/default.nix
+> @@ -0,0 +1,41 @@
+> +{ lib
+> +, buildPythonPackage
+> +, fetchFromGitLab
+> +, isPy27, isPy35, isPy36
 
-diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
-index aa5e227ca65b..05b4794a826c 100644
---- a/pkgs/development/python-modules/aioshelly/default.nix
-+++ b/pkgs/development/python-modules/aioshelly/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "aioshelly";
--  version = "0.6.2";
-+  version = "0.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-vlIon+VAHeJiaSIVMEKEpwQC4gXA52vxfEkiQMC9yiw=";
-+    sha256 = "sha256-c4EFR7rcYdrCdM0AfmX/d7cP4woh6P1iAjeSQV9ieKM=";
-   };
- 
-   propagatedBuildInputs = [
+no longer being used
+```suggestion
+```
