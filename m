@@ -1,13 +1,13 @@
-From: "nbren12" <nbren12@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.scikitlearn: disable flaky test
-Date: Wed, 19 May 2021 16:24:02 +0000
-Message-ID: <122687.rc635399954@nixpkgs.nixlore.dev>
+Date: Wed, 19 May 2021 16:41:08 +0000
+Message-ID: <122687.rc635412803@nixpkgs.nixlore.dev>
 In-Reply-To: <122687.rc635009730@nixpkgs.nixlore.dev>
 References: <122687@nixpkgs.nixlore.dev> <122687.rc635009730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122687#discussion_r635399954
-X-GitHub-Login: nbren12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122687#discussion_r635412803
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "(NuSVC and memmap)"
 > +  ];
 
-The intent here was to only disable tests matching both `NuSVC AND memmap`, but not `NuSVC OR memmap`. I don't think this is possible to achieve through disabledTests.
-
-I originally had this in pytestFlagsArray, but then was asked to change it: https://github.com/NixOS/nixpkgs/pull/122687#discussion_r634263657
+@SuperSandro2000 I guess this should just go into pytestFlagsArray then? Or do you know a better way?
