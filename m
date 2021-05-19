@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [staging] autoconf: 2.70 -> 2.71
-Date: Fri, 14 May 2021 16:36:48 +0000
-Message-ID: <111431.merged.1621010208@nixpkgs.nixlore.dev>
-In-Reply-To: <111431@nixpkgs.nixlore.dev>
-References: <111431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreswan: 3.32 -> 4.1 [DRAFT for others to pick up]
+Date: Wed, 19 May 2021 11:37:33 +0000
+Message-ID: <111320.c844018270@nixpkgs.nixlore.dev>
+In-Reply-To: <111320@nixpkgs.nixlore.dev>
+References: <111320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111431
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111320#issuecomment-844018270
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0023f45705b87bcd7204a63aa42d473516a9f95f.
+Superseded by #123254.
