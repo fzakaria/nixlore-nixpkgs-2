@@ -1,70 +1,31 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/73] haskell: Add maintained packages for maralorn
-Date: Wed, 19 May 2021 12:43:38 +0000
-Message-ID: <123682.patch.a9a4eb18b192@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/73] haskellPackages.orbits: disable doctest on aarch64
+Date: Wed, 19 May 2021 12:43:39 +0000
+Message-ID: <123682.patch.34de748dbf64@nixpkgs.nixlore.dev>
 In-Reply-To: <123682@nixpkgs.nixlore.dev>
 References: <123682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123682/commits/a9a4eb18b192189281681978664aab1f04f80628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123682/commits/34de748dbf645df52595ffa576179db87a7a5bc0
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+aarch64 doctests fail in general due to a GHC bug
 ---
- .../haskell-modules/configuration-hackage2nix/main.yaml       | 2 ++
- pkgs/development/haskell-modules/hackage-packages.nix         | 4 ++++
- 2 files changed, 6 insertions(+)
+ pkgs/development/haskell-modules/configuration-arm.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 178a4375d54d..2ea177510a1f 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -205,8 +205,10 @@ package-maintainers:
-     - cabal-fmt
-     - generic-optics
-     - ghcup
-+    - ghcide
-     - haskell-language-server
-     - hedgehog
-+    - hlint
-     - hmatrix
-     - iCalendar
-     - neuron
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 97523cad29a0..83d0072fbf23 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -101896,6 +101896,7 @@ self: {
-        benchmarkToolDepends = [ hp2pretty implicit-hie ];
-        description = "The core of an IDE";
-        license = lib.licenses.asl20;
-+       maintainers = with lib.maintainers; [ maralorn ];
-      }) {};
+diff --git a/pkgs/development/haskell-modules/configuration-arm.nix b/pkgs/development/haskell-modules/configuration-arm.nix
+index 57e71f0e00e9..b9f868b04ca5 100644
+--- a/pkgs/development/haskell-modules/configuration-arm.nix
++++ b/pkgs/development/haskell-modules/configuration-arm.nix
+@@ -86,6 +86,7 @@ self: super: {
+   yesod-paginator = dontCheck super.yesod-paginator;
+   grammatical-parsers = dontCheck super.grammatical-parsers;
+   construct = dontCheck super.construct;
++  orbits = dontCheck super.orbits;
  
-   "ghcide_1_3_0_0" = callPackage
-@@ -101963,6 +101964,7 @@ self: {
-        description = "The core of an IDE";
-        license = lib.licenses.asl20;
-        hydraPlatforms = lib.platforms.none;
-+       maintainers = with lib.maintainers; [ maralorn ];
-      }) {};
- 
-   "ghcjs-ajax" = callPackage
-@@ -129719,6 +129721,7 @@ self: {
-        description = "Source code suggestions";
-        license = lib.licenses.bsd3;
-        hydraPlatforms = lib.platforms.none;
-+       maintainers = with lib.maintainers; [ maralorn ];
-      }) {};
- 
-   "hlint" = callPackage
-@@ -129744,6 +129747,7 @@ self: {
-        executableHaskellDepends = [ base ];
-        description = "Source code suggestions";
-        license = lib.licenses.bsd3;
-+       maintainers = with lib.maintainers; [ maralorn ];
-      }) {};
- 
-   "hlint-test" = callPackage
+   # https://github.com/ekmett/half/issues/35
+   half = dontCheck super.half;
