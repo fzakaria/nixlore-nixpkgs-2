@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Jaculabilis" <Jaculabilis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaformatter: 1.3.5 -> 1.3.6
-Date: Wed, 19 May 2021 15:20:37 +0000
-Message-ID: <123530.c844208500@nixpkgs.nixlore.dev>
-In-Reply-To: <123530@nixpkgs.nixlore.dev>
-References: <123530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nebula: Add release notes
+Date: Wed, 19 May 2021 15:20:59 +0000
+Message-ID: <123442.c844208824@nixpkgs.nixlore.dev>
+In-Reply-To: <123442@nixpkgs.nixlore.dev>
+References: <123442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123530#issuecomment-844208500
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123442#issuecomment-844208824
+X-GitHub-Login: Jaculabilis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/526
+@Ma27 There are already some services listed here, so I figured at least some things are added manually. Is there an existing process documented or hinted at somewhere?
