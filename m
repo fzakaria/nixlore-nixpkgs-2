@@ -1,19 +1,22 @@
-From: "lonetech" <lonetech@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lvm2 blkdeactivate shell script has incorrect hardcoded paths
-Date: Wed, 19 May 2021 15:17:39 +0000
-Message-ID: <123639.c844205896@nixpkgs.nixlore.dev>
-In-Reply-To: <123639@nixpkgs.nixlore.dev>
-References: <123639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [ZHF] linuxPackages.dpdk: 20.05 -> 21.02, fix build
+Date: Wed, 19 May 2021 15:25:00 +0000
+Message-ID: <123605.rc635350405@nixpkgs.nixlore.dev>
+In-Reply-To: <123605.rc635110967@nixpkgs.nixlore.dev>
+References: <123605@nixpkgs.nixlore.dev> <123605.rc635110967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123639#issuecomment-844205896
-X-GitHub-Login: lonetech
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123605#discussion_r635350405
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm guessing the purpose of the hardcoded paths is to avoid searching drives it may have already deactivated. Some of them are tested for and optional, including mdadm, vdo, multipathd and lvm. Perhaps they could check the path or use /run/current-system/sw/bin?
+> diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+> @@ -71,5 +75,6 @@ in stdenv.mkDerivation rec {
+>      license = with licenses; [ lgpl21 gpl2 bsd2 ];
+>      platforms =  platforms.linux;
+>      maintainers = with maintainers; [ magenbluten orivej ];
+> +    broken = stdenv.isAarch64; # only supports armv8
 
-mountpoint, umount, findmnt, lsblk and sort aren't tested for. Are those acceptable as dependencies? They appear to be in util-linux and coreutils. 
-
-I am unfamiliar with the intricacies of how a weak dependency or alternatives could be handled in Nix, and not sure when it's critical that this script in particular not use the search path.
+It's from https://github.com/NixOS/nixpkgs/pull/122588/checks?check_run_id=2560790845
