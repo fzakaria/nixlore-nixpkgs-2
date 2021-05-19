@@ -1,33 +1,56 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.rtl8814au: move to a more maintained fork
-Date: Wed, 19 May 2021 05:33:48 +0000
-Message-ID: <123632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.rtl8814au: move to a more maintained fork
+Date: Wed, 19 May 2021 05:33:49 +0000
+Message-ID: <123632.patch.4e045f313b58@nixpkgs.nixlore.dev>
+In-Reply-To: <123632@nixpkgs.nixlore.dev>
+References: <123632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123632/commits/4e045f313b58468dd0975b1894b90f6ea1b3ffd0
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #122042
-
-move to a community maintained fork of rtl8814au
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123632
-base-commit: 5b4915fb7a74ae13be2f9eb40a224f2005da2a4f
+ pkgs/os-specific/linux/rtl8814au/default.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/rtl8814au/default.nix b/pkgs/os-specific/linux/rtl8814au/default.nix
+index a710ef34e956..2b0fb9622a4b 100644
+--- a/pkgs/os-specific/linux/rtl8814au/default.nix
++++ b/pkgs/os-specific/linux/rtl8814au/default.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchFromGitHub, kernel }:
+ 
+-stdenv.mkDerivation rec {
+-  name = "rtl8814au-${kernel.version}-${version}";
+-  version = "4.3.21";
++stdenv.mkDerivation {
++  pname = "rtl8814au";
++  version = "${kernel.version}-unstable-2021-05-18";
+ 
+   src = fetchFromGitHub {
+-    owner = "zebulon2";
+-    repo = "rtl8814au";
+-    rev = "a58c56a5a6cb99ffb872f07cb67b68197911854f";
+-    sha256 = "1ffm67da183nz009gm5v9w1bab081hrm113kk8knl9s5qbqnn13q";
++    owner = "morrownr";
++    repo = "8814au";
++    rev = "388786c864f9b1437fc4d934b1eccf6d7f1e1355";
++    sha256 = "sha256-2EnheODPFWTGN/fz45LWRSOGeV6pTENEUrehahj+PJ4=";
+   };
+ 
+   buildInputs = kernel.moduleBuildDependencies;
+@@ -31,9 +31,8 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "Realtek 8814AU USB WiFi driver";
+-    homepage = "https://github.com/zebulon2/rtl8814au";
+-    license = licenses.gpl2;
++    homepage = "https://github.com/morrownr/8814au";
++    license = licenses.gpl2Only;
+     maintainers = [ maintainers.lassulus ];
+-    platforms = [ "x86_64-linux" "i686-linux" ];
+   };
+ }
