@@ -1,15 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwacom: 1.9 -> 1.10
-Date: Wed, 19 May 2021 22:23:00 +0000
-Message-ID: <123733.merged.1621462980@nixpkgs.nixlore.dev>
-In-Reply-To: <123733@nixpkgs.nixlore.dev>
-References: <123733@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xh: add shell completion, xhs symlink
+Date: Wed, 19 May 2021 22:24:02 +0000
+Message-ID: <123738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123733
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123738
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 8dcec3422ec0cb09a82c16c0777094067bbaf3fd.
+###### Motivation for this change
+
+Update version, contains fix for https://github.com/ducaale/xh/issues/135.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123738
+base-commit: 8d7d6f8c16dd0f57501cff553a5542e76e2b75ae
