@@ -1,23 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.0.33-53.BETA -> 8.0.34-stable
-Date: Wed, 19 May 2021 08:03:40 +0000
-Message-ID: <123515.r662880440@nixpkgs.nixlore.dev>
-In-Reply-To: <123515@nixpkgs.nixlore.dev>
-References: <123515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rav1e: fix cargoSha256
+Date: Wed, 19 May 2021 08:04:07 +0000
+Message-ID: <123522.c843851711@nixpkgs.nixlore.dev>
+In-Reply-To: <123522@nixpkgs.nixlore.dev>
+References: <123522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123515#pullrequestreview-662880440
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123522#issuecomment-843851711
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-The changes look like a large improvement to me. I made some small changes, the first two are minor nitpicks:
-
-1. Changed the title of the commit message, the first item should ideally be the exact attribute name.
-2. Changed the argument order. The canonical order in nixpkgs is: `lib`/`stdenv`, functions used in the derivation, native build inputs, build inputs, check inputs. Within each group, they are typically alphabetically sorted.
-3. I moved `rpath` into the `installPhase` scope with a `let`-binding. Having `rpath` as an argument to `stdenv` adds it as an environment variable in the builder. Scoping it keeps the environment clean :).
-
-Though, it seems that the icons and XDG desktop entries are not installed anymore (see the comment). Is there are particular reason for removing them?
+@primeos, this package seems to be related to `cargo-c` which you recently touched. Care to look at this?
