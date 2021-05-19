@@ -1,21 +1,25 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustPlatform.buildRustPackage: support direct use of Cargo.lock
-Date: Tue, 18 May 2021 22:49:23 +0000
-Message-ID: <122158.r662641610@nixpkgs.nixlore.dev>
-In-Reply-To: <122158@nixpkgs.nixlore.dev>
-References: <122158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] chia: init at 1.1.5
+Date: Wed, 19 May 2021 07:27:09 +0000
+Message-ID: <122324.r662850513@nixpkgs.nixlore.dev>
+In-Reply-To: <122324@nixpkgs.nixlore.dev>
+References: <122324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122158#pullrequestreview-662641610
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122324#pullrequestreview-662850513
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-From my point of view this looks good to go in. I was about to mention the setup hook but that has already been taken care of :+1:.
+Looks pretty clean and well done.
 
-If @alyssais is happy with the setup hook then lets merge this!
+Tested and it's working; the GUI isn't included but that beast can come at another time.
 
-Reviewed-by: andir <andir@users.noreply.github.com>
+For completeness sake; maybe also set `meta.platform = platforms.all;` as chia should be able to run on all of them.
+
+I'm not so sure about the cmake patches; is there not a built-in mechanism of overriding dependencies that are supposed to be fetched? They don't seem too unmaintainable though.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
