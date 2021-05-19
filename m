@@ -1,15 +1,38 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adwaita-qt: 1.1.4 -> 1.3.0
-Date: Wed, 19 May 2021 12:39:56 +0000
-Message-ID: <123629.merged.1621427996@nixpkgs.nixlore.dev>
-In-Reply-To: <123629@nixpkgs.nixlore.dev>
-References: <123629@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/73] Haskell updates
+Date: Wed, 19 May 2021 12:42:58 +0000
+Message-ID: <123682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123629
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123682
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 633b9193d0cf811faac536c57402624784651213.
+### This Merge
+
+This PR is the regularly merge of the `haskell-updates` branch into `master`.
+
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates.
+
+I will aim to merge this PR **by 2021-05-28**. If I can merge it earlier, there might be successor PRs in that time window. As part of our rotation @sternenseemann  will continue these merges from 2021-05-28 to 2021-06-11.
+
+### haskellPackages Workflow Summary
+
+Our workflow is currently described at `pkgs/development/haskell-modules/HACKING.md`.
+
+The short version is this:
+* We regularly update the stackage and hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the `mergeable` job is succeeding on hydra.
+* If a maintained package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+
+---
+
+This is the follow-up to #122719
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123682
+base-commit: 1834bc871199fc6583cf270474aacbda9e5127f2
