@@ -1,17 +1,34 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libidn2: fix build on darwin
-Date: Wed, 19 May 2021 16:46:26 +0000
-Message-ID: <123626.r663442662@nixpkgs.nixlore.dev>
-In-Reply-To: <123626@nixpkgs.nixlore.dev>
-References: <123626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] solc: make darwin friendly
+Date: Wed, 19 May 2021 16:49:20 +0000
+Message-ID: <123702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123626#pullrequestreview-663442662
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123702
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Address https://github.com/NixOS/nixpkgs/pull/115034#issuecomment-844090773
 
-Reviewed-by: bobrik <bobrik@users.noreply.github.com>
+cc @hlolli
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123702
+base-commit: 066fb63b0285cae5dc724ef2fd0b1f6c177e02cf
