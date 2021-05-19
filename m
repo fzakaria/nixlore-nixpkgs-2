@@ -1,30 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stellar-core: 0.5.1 -> 17.0.0
-Date: Wed, 19 May 2021 07:10:33 +0000
-Message-ID: <123294.rc634969405@nixpkgs.nixlore.dev>
-In-Reply-To: <123294.patch.7e00554a90e4@nixpkgs.nixlore.dev>
-References: <123294@nixpkgs.nixlore.dev> <123294.patch.7e00554a90e4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moc: always use newest ffmpeg
+Date: Wed, 19 May 2021 07:12:41 +0000
+Message-ID: <123486.c843812682@nixpkgs.nixlore.dev>
+In-Reply-To: <123486@nixpkgs.nixlore.dev>
+References: <123486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123294#discussion_r634969405
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123486#issuecomment-843812682
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/stellar-core.nix b/pkgs/applications/blockchains/stellar-core.nix
-> @@ -1,31 +1,26 @@
-> [...]
-> +    sha256 = "1ngl8yjqb8xzhdwzlxzzxf14q2hgwy2ysb17sn5380rrn0jswin1";
->      fetchSubmodules = true;
-> -    leaveDotGit = true;
->    };
->  
-> -  nativeBuildInputs = [ pkg-config ];
-> -  buildInputs = [ autoconf automake libtool git ];
-> +  nativeBuildInputs = [ automake autoconf git libtool pkg-config ];
+> Instead of pinning it to `ffmpeg_4`, shouldn't we take this opportunity and make it `ffmpeg` so we (possibly) don't have to touch it again?
 
-```suggestion
-  nativeBuildInputs = [ autoreconfHook pkg-config ];
-```
-and drop `preConfigure`
+Sure, but then we'd have to remove the `withffmpeg4` argument completely.
