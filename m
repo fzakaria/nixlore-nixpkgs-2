@@ -1,29 +1,29 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] linuxPackages.dpdk: mark broken for aarch64, unsupported
-Date: Wed, 19 May 2021 01:15:46 +0000
-Message-ID: <123605.patch.9b7113406353@nixpkgs.nixlore.dev>
-In-Reply-To: <123605@nixpkgs.nixlore.dev>
-References: <123605@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.rasterio:_1.1.5_=E2=86=92_1.2.6?=
+Date: Wed, 19 May 2021 01:27:13 +0000
+Message-ID: <123589.r662699266@nixpkgs.nixlore.dev>
+In-Reply-To: <123589@nixpkgs.nixlore.dev>
+References: <123589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123605/commits/9b7113406353c10b389784df32b3599c9650f97d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123589#pullrequestreview-662699266
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/dpdk/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
-index ad8152790290..7958016c75a5 100644
---- a/pkgs/os-specific/linux/dpdk/default.nix
-+++ b/pkgs/os-specific/linux/dpdk/default.nix
-@@ -75,5 +75,6 @@ in stdenv.mkDerivation rec {
-     license = with licenses; [ lgpl21 gpl2 bsd2 ];
-     platforms =  platforms.linux;
-     maintainers = with maintainers; [ magenbluten orivej ];
-+    broken = stdenv.isAarch64; # only supports armv8
-   };
- }
+please address test errors:
+```
+       last 10 log lines:
+       >     from shapely.geometry import shape
+       > ModuleNotFoundError: No module named 'shapely'
+       >
+       >
+       > ----------------------------------------------------------------------
+       > Ran 31 tests in 0.832s
+       >
+       > FAILED (errors=4)
+       > Test failed: <unittest.runner.TextTestResult run=31 errors=4 failures=0>
+       > error: Test failed: <unittest.runner.TextTestResult run=31 errors=4 failures=0>
+       For full logs, run 'nix log /nix/store/c3s9wf1q5nbws8li7p4k4702j4x935s0-python3.8-rasterio-1.2.3.drv'.
+```
