@@ -1,33 +1,45 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/73] haskellPackages.lsp-test: remove unnecessary override
-Date: Wed, 19 May 2021 12:43:06 +0000
-Message-ID: <123682.patch.89ca3346f001@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/73] haskellPackages.hashable: make test suite work with random 1.2.0
+Date: Wed, 19 May 2021 12:43:07 +0000
+Message-ID: <123682.patch.e467c282ba6e@nixpkgs.nixlore.dev>
 In-Reply-To: <123682@nixpkgs.nixlore.dev>
 References: <123682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123682/commits/89ca3346f0013cfcb74ea2fde8bf46b7d51ca50f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123682/commits/e467c282ba6e88305de00f2a60078beeb1da153e
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We arrived at 0.14.0.0 naturally via stackage.
+hashable's test suite pins random to < 1.2 even in the latest release on
+hackage, but lifting the bound fixes the build without any issues. Using
+a patch so we are reminded to remove it when it's unnecessary.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ .../haskell-modules/configuration-common.nix      | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 693a5b61fbc4..93891cc6e977 100644
+index 93891cc6e977..2e9d43466731 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1461,9 +1461,6 @@ self: super: {
-     ghc-lib-parser-ex = self.ghc-lib-parser-ex_9_0_0_4;
-   });
+@@ -1937,4 +1937,19 @@ EOT
+   # https://github.com/kcsongor/generic-lens/issues/133
+   generic-optics = dontCheck super.generic-optics;
  
--  # 2021-03-09: Overrides because nightly is to old for hls 1.0.0
--  lsp-test = doDistribute (dontCheck self.lsp-test_0_14_0_0);
--
-   # 2021-03-21 Test hangs
-   # https://github.com/haskell/haskell-language-server/issues/1562
-   # Jailbreak because of: https://github.com/haskell/haskell-language-server/pull/1595
++  # 2021-05-19: Allow random 1.2.0
++  # Remove at (presumably next release) which is > 1.3.1.0
++  hashable = overrideCabal super.hashable (drv: {
++    patches = [
++      (pkgs.fetchpatch {
++        url = "https://github.com/haskell-unordered-containers/hashable/commit/78fa8fdb4f8bec5d221f34110d6afa0d0a00b5f9.patch";
++        sha256 = "0bzgp9qf53zk4rzk73x5cf2kfqncvlmihcallpplaibpslzalyi4";
++      })
++    ] ++ (drv.patches or []);
++    # fix line endings preventing patch from applying
++    prePatch = ''
++      ${pkgs.dos2unix}/bin/dos2unix hashable.cabal
++    '' + (drv.prePatch or "");
++  });
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
