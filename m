@@ -1,35 +1,42 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow-bin_2: 2.2.0 -> 2.4.0
-Date: Wed, 19 May 2021 19:20:45 +0000
-Message-ID: <121998.rc635521202@nixpkgs.nixlore.dev>
-In-Reply-To: <121998.patch.0ed9c1d975e3@nixpkgs.nixlore.dev>
-References: <121998@nixpkgs.nixlore.dev> <121998.patch.0ed9c1d975e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: 4.0.6 -> 4.1.3
+Date: Wed, 19 May 2021 21:23:47 +0000
+Message-ID: <121893.c844484521@nixpkgs.nixlore.dev>
+In-Reply-To: <121893@nixpkgs.nixlore.dev>
+References: <121893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121998#discussion_r635521202
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121893#issuecomment-844484521
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/binary-hashes.nix b/pkgs/development/python-modules/tensorflow/binary-hashes.nix
-> @@ -1,51 +1,39 @@
-> [...]
-> +  url = "https://storage.googleapis.com/tensorflow/mac/cpu/tensorflow-2.4.0-cp37-cp37m-macosx_10_14_x86_64.whl";
-> +  sha256 = "1mgfyjgcwvx5jzawrpfnbch5sqw7kpnzp35rfxj22kwdsl28r47r";
-> +};
-> +mac_py_38_cpu = {
-> +  url = "https://storage.googleapis.com/tensorflow/mac/cpu/tensorflow-2.4.0-cp38-cp38-macosx_10_14_x86_64.whl";
-> +  sha256 = "034qh0nk786wxzma58179g086x479c3pd9vi8v8p26grs6f2fm0p";
->  };
->  }
+@lourkeur This broke xpra for me. When I do `xpra start :10`, I get the following in xpra logs:
 
-needs another:
 ```
-attribute 'mac_py_39_cpu' missing, at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-7/pkgs/development/python-modules/tensorflow/bin.nix:67:15
+(EE)
+Fatal server error:
+(EE) Unrecognized option:
+
+(EE)
+(EE)
+Please consult the The X.Org Foundation support
+         at http://wiki.x.org
+ for help.
+(EE)
+2021-05-19 14:20:48,026
+2021-05-19 14:20:48,026 Xvfb command has terminated! xpra cannot continue
+2021-05-19 14:20:48,026  if the display is already running, try a different one,
+2021-05-19 14:20:48,026  or use the --use-display flag
+2021-05-19 14:20:48,026  full command: /nix/store/x5gi8j2gx7qn61za1lh5nhw23m1ir554-xorg-server-1.20.11/bin/Xorg \
+    -noreset -novtswitch -nolisten tcp +extension GLX \
+    +extension RANDR +extension RENDER -auth $XAUTHORITY \
+    -logfile ${XPRA_LOG_DIR}/Xorg.${DISPLAY}.log \
+    -configdir ${XDG_RUNTIME_DIR}/xpra/xorg.conf.d/$PID \
+    -config \
+    /nix/store/w9b9gjyp4d0yj6i9s15lrg74cgp2r438-xpra-4.1.3/etc/xpra/xorg.conf
+2021-05-19 14:20:48,026
 ```
 
-or disable for python >= 3.9 
-```
-disabled = pythonAtLeast "3.9";
-```
+The reason seems to be that the entire argument string with line breaks is passed in as a single argument to Xorg.
