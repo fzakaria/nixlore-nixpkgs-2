@@ -1,40 +1,33 @@
-From: "Jamie Magee" <jamie.magee@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nzbhydra2: refactor
-Date: Wed, 19 May 2021 03:51:46 +0000
-Message-ID: <123621.patch.3396ba048de7@nixpkgs.nixlore.dev>
-In-Reply-To: <123621@nixpkgs.nixlore.dev>
-References: <123621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeql: 2.5.4 -> 2.5.5
+Date: Wed, 19 May 2021 04:01:21 +0000
+Message-ID: <123619.c843728151@nixpkgs.nixlore.dev>
+In-Reply-To: <123619@nixpkgs.nixlore.dev>
+References: <123619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123621/commits/3396ba048de7c3615f657af91410b4155ae3808d
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123619#issuecomment-843728151
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nzbhydra2/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Result of `nixpkgs-review pr 123619` at 69badd75 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/nzbhydra2/default.nix b/pkgs/servers/nzbhydra2/default.nix
-index b1d3b4970d67..12d2c0b7070e 100644
---- a/pkgs/servers/nzbhydra2/default.nix
-+++ b/pkgs/servers/nzbhydra2/default.nix
-@@ -13,6 +13,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ jre makeWrapper unzip ];
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     install -d -m 755 "$out/lib/${pname}"
-     cp -dpr --no-preserve=ownership "lib" "readme.md" "$out/lib/nzbhydra2"
-     install -D -m 755 "nzbhydra2wrapperPy3.py" "$out/lib/nzbhydra2/nzbhydra2wrapperPy3.py"
-@@ -20,6 +22,8 @@ stdenv.mkDerivation rec {
-     makeWrapper ${python3}/bin/python $out/bin/nzbhydra2 \
-       --add-flags "$out/lib/nzbhydra2/nzbhydra2wrapperPy3.py" \
-       --prefix PATH ":" ${jre}/bin
-+
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
+  2 packages built successfully:
+
+- codeql
+- tests.trivial
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/analysis/codeql/default.nix:42:3:
+```
+   |
+42 |   installPhase = ''
+   |   ^
+```
