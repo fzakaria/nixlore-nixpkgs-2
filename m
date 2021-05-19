@@ -1,22 +1,33 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.geopandas:_0.8.1_=E2=86=92_0.9.?= =?utf-8?q?0?=
-Date: Wed, 19 May 2021 08:13:31 +0000
-Message-ID: <123637.c843859678@nixpkgs.nixlore.dev>
-In-Reply-To: <123637@nixpkgs.nixlore.dev>
-References: <123637@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slack: 4.15.0 -> 4.16.0
+Date: Wed, 19 May 2021 08:14:46 +0000
+Message-ID: <123646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123637#issuecomment-843859678
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123646
+X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 123637` at [c310a75](https://github.com/NixOS/nixpkgs/commit/c310a753ee55b7438cf8dbab7219a548a58c1a64) run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-> 2 packages marked as broken and skipped:
-> 2 packages failed to build:
-> 
-> Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-> Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+###### Motivation for this change
 
-Looks like Fiona dependency is broken on aarch64-linux.
+Update slack to 4.16.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123646
+base-commit: ea87fc7c63bd906871c7182a9c385e879fbb8311
