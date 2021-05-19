@@ -1,35 +1,34 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "Linus Heckemann" <git@sphalerite.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] matrix-synapse: add openssl to buildInputs
-Date: Wed, 19 May 2021 15:00:08 +0000
-Message-ID: <123693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: add openssl to buildInputs
+Date: Wed, 19 May 2021 15:00:09 +0000
+Message-ID: <123693.patch.f26200f3b850@nixpkgs.nixlore.dev>
+In-Reply-To: <123693@nixpkgs.nixlore.dev>
+References: <123693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123693/commits/f26200f3b850ba7c3946dffa7a460f4b4e75ed75
 X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 It should be included regardless of whether tests are run or not, and
 overriding the package to disable tests would break this package up
 until this change.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Deployed own matrix server with this change
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123693
-base-commit: a858f1a90d777483b28f90756ea9c6b393de299d
+ pkgs/servers/matrix-synapse/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index 21cd4a6b86c7..b503bb554fe9 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -24,6 +24,8 @@ buildPythonApplication rec {
+     ./homeserver-script.patch
+   ];
+ 
++  buildInputs = [ openssl ];
++
+   propagatedBuildInputs = [
+     setuptools
+     bcrypt
