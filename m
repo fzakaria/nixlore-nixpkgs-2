@@ -1,27 +1,15 @@
-From: "netcrns" <netcrns@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] sozu: 0.11.56 -> 0.12.0, nixos/sozu: init
-Date: Wed, 19 May 2021 18:25:47 +0000
-Message-ID: <120010.rc635485257@nixpkgs.nixlore.dev>
-In-Reply-To: <120010.rc633996999@nixpkgs.nixlore.dev>
-References: <120010@nixpkgs.nixlore.dev> <120010.rc633996999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unstable-updater.nix now understands a branch argument
+Date: Wed, 19 May 2021 19:29:40 +0000
+Message-ID: <119610.c844405184@nixpkgs.nixlore.dev>
+In-Reply-To: <119610@nixpkgs.nixlore.dev>
+References: <119610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120010#discussion_r635485257
-X-GitHub-Login: netcrns
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119610#issuecomment-844405184
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/sozu.nix b/nixos/modules/services/networking/sozu.nix
-> @@ -0,0 +1,479 @@
-> [...]
-> +      default = {};
-> +      description = ''
-> +        Global settings that will be parsed into Sozu's <literal>config.toml</literal>.
-> +        Documentation <link xlink:href="https://github.com/sozu-proxy/sozu/blob/master/doc/configure.md">here</link>.
-> +      '';
-> +      type = types.submodule {
-> +
-> +        options = {
-
-Let me know if it's good now.
+Sorry, I've been busy. I'll see if I can take a look this weekend
