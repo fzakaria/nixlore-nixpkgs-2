@@ -1,29 +1,20 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] podman-compose: 0.1.5 -> 0.2.0pre-2021-05-18
-Date: Wed, 19 May 2021 09:08:05 +0000
-Message-ID: <123591.rc635053755@nixpkgs.nixlore.dev>
-In-Reply-To: <123591.patch.8bb4cc751eb3@nixpkgs.nixlore.dev>
-References: <123591@nixpkgs.nixlore.dev> <123591.patch.8bb4cc751eb3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esphome: 1.17.2 -> 1.18.0
+Date: Wed, 19 May 2021 09:10:42 +0000
+Message-ID: <123604.c843908302@nixpkgs.nixlore.dev>
+In-Reply-To: <123604@nixpkgs.nixlore.dev>
+References: <123604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123591#discussion_r635053755
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123604#issuecomment-843908302
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/podman-compose/default.nix b/pkgs/applications/virtualization/podman-compose/default.nix
-> @@ -1,12 +1,19 @@
-> [...]
-> +  # As of May 2021, the latest release (0.1.5) has fewer than half of all
-> +  # commits. This project seems to have no release management, so the last
-> +  # commit is the best one until proven otherwise.
-> +  src = fetchFromGitHub {
-> +    repo = "podman-compose";
-> +    owner = "containers";
-> +    rev = "62d2024feecf312e9591cc145f49cee9c70ab4fe";
-> +    sha256 = "sha256:17992imkvi6129wvajsp0iz5iicfmh53i20qy2mzz17kcz30r2pp";
+Result of `nixpkgs-review pr 123604` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    sha256 = "17992imkvi6129wvajsp0iz5iicfmh53i20qy2mzz17kcz30r2pp";
-```
+  2 packages built:
+
+- esphome
+- tests.trivial
