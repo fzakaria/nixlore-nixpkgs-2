@@ -1,34 +1,17 @@
-From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/30] linux/hardened/patches/5.4: 5.4.121-hardened1 -> 5.4.122-hardened1
-Date: Wed, 19 May 2021 09:59:35 +0000
-Message-ID: <123657.patch.1ce119e9bb3a@nixpkgs.nixlore.dev>
-In-Reply-To: <123657@nixpkgs.nixlore.dev>
-References: <123657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adwaita-qt: 1.1.4 -> 1.3.0
+Date: Wed, 19 May 2021 10:02:08 +0000
+Message-ID: <123629.c843948675@nixpkgs.nixlore.dev>
+In-Reply-To: <123629@nixpkgs.nixlore.dev>
+References: <123629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123657/commits/1ce119e9bb3ada25ad7f9fcfb7565194a4faffdb
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123629#issuecomment-843948675
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/hardened/patches.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Additionally, xorg.libxcb is now required on Linux:
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index fed73c80f918..6cf635da18b3 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -31,8 +31,8 @@
-     },
-     "5.4": {
-         "extra": "-hardened1",
--        "name": "linux-hardened-5.4.121-hardened1.patch",
--        "sha256": "0f7zx7vm8vfhpkjgrz3jqqns8pibjz1lk7nf0hayl23jy0qqymrs",
--        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.121-hardened1/linux-hardened-5.4.121-hardened1.patch"
-+        "name": "linux-hardened-5.4.122-hardened1.patch",
-+        "sha256": "1wa3h18gwgn4blkidf8mlw3r0nb2asya5rbwylghq3qnaa2hc0k7",
-+        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.122-hardened1/linux-hardened-5.4.122-hardened1.patch"
-     }
- }
+https://github.com/FedoraQt/adwaita-qt/blob/b348762c7d5f92fb8cbbcb781c94ed675bf916f8/CMakeLists.txt#L25
