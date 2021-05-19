@@ -1,25 +1,37 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] clementine: fetchpatch to fix execution on wayland; some cleanup
-Date: Wed, 19 May 2021 14:24:36 +0000
-Message-ID: <121493.c844156038@nixpkgs.nixlore.dev>
+Date: Wed, 19 May 2021 16:27:15 +0000
+Message-ID: <121493.c844266582@nixpkgs.nixlore.dev>
 In-Reply-To: <121493@nixpkgs.nixlore.dev>
 References: <121493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121493#issuecomment-844156038
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121493#issuecomment-844266582
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I understand that it can be frustrating if a drive-by contribution drags on for too long and takes more effort than expected, but at the same time I do not want to compromise on review standards. Thank you for going the extra mile and looking for the source of the error.
+> I understand that it can be frustrating if a drive-by contribution drags on for too long
 
-I would prefer the `fetchpatch` solution for multiple reasons:
+i'm more annoyed at seeing the maintainer merge another (newer) PR for this package but not even comment on this one
 
-- it's upstream's choice when to cut a release. "Overriding" them on this can have negative consequences, like nix users filing upstream issues while not being aware that they are using an unstable version. See [this](https://news.ycombinator.com/item?id=19936320) related comment.
-- 603 improvements are also 603 opportunities for new bugs. I don't know upstream's policy on changes to master and how "releasable" it is at any point in time. Again, I think its best to rely on them to decide which revisions end users should use.
-- Shipping an unstable version is against the user's expectations. Users will likely assume that they are using the latest (or something close to the latest) stable version, which can be confusing e.g. when looking up help or documentation online.
+> I do not want to compromise on review standards.
 
-I'm not opposed to shipping unstable versions in general, but if we do I would prefer if we are very explicit about this (i.e. adding an `-unstable` postfix to the package name or similar).
+please don't
 
-Would you consider staying on the old version and using `fetchpatch` instead? I'm not sure about the reformatting commit (there was some recent discussion about applying a formatter to nixpkgs, but I'm not sure what the current consensus is). Maybe it would be better to wait for a decision on treewide formatter, but I won't block this based on the formatting commit either way.
+> Would you consider staying on the old version and using fetchpatch instead?
+
+i did bring that up as an option, i was just a bit hesitant because 603 other commits sounds like a lot of opportunity for that patch to have unintended consequences, but it seems simple enough
+i don't think this is up to me to decide, but i wasn't going to do so without at least mentioning how far behind the rc1 is
+
+> I'm not sure about the reformatting commit
+
+i found it necessary to reformat at least the `nativeBuildInputs` part (the additions to which i made purely to suppress some configuration "not found" warnings),
+at which point i preferred to use a tool to do so
+
+(bikeshedding side note: i like having some freedom in package formatting,
+like having a few short inputs on the same line,
+or having a closing `;` on a separate line in a package that gets refactored often
+or having parenthesis around a single logical statement in an `if` if there's a chance i'd want to change the content
+and think at least `nixpkgs-fmt` would be too strict in that regard)
