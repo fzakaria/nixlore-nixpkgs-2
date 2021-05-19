@@ -1,36 +1,85 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.envoy-reader: init at 0.19.0
-Date: Wed, 19 May 2021 21:05:41 +0000
-Message-ID: <123727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.envoy-reader: init at 0.19.0
+Date: Wed, 19 May 2021 21:05:42 +0000
+Message-ID: <123727.patch.223f02380c4e@nixpkgs.nixlore.dev>
+In-Reply-To: <123727@nixpkgs.nixlore.dev>
+References: <123727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123727/commits/223f02380c4e2627fe0f9f52e6404e602661d944
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module to read from Enphase Envoy units
-
-https://github.com/jesserizzo/envoy_reader
-
-This is a Home Assistant depedency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123727
-base-commit: dbfdb51933210910f3ce4bd6e3d75e83bc17458d
+ .../python-modules/envoy-reader/default.nix   | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/envoy-reader/default.nix
+
+diff --git a/pkgs/development/python-modules/envoy-reader/default.nix b/pkgs/development/python-modules/envoy-reader/default.nix
+new file mode 100644
+index 000000000000..d72db523a21c
+--- /dev/null
++++ b/pkgs/development/python-modules/envoy-reader/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, httpx
++, pytest-asyncio
++, pytest-raises
++, pytest-runner
++, pytestCheckHook
++, respx
++}:
++
++buildPythonPackage rec {
++  pname = "envoy-reader";
++  version = "0.19.0";
++
++  src = fetchFromGitHub {
++    owner = "jesserizzo";
++    repo = "envoy_reader";
++    rev = version;
++    sha256 = "0jyrgm7dc6k66c94gadc69a6xsv2b48wn3b3rbpwgbssi5s7iiz6";
++  };
++
++  nativeBuildInputs = [
++    pytest-runner
++  ];
++
++  propagatedBuildInputs = [
++    httpx
++  ];
++
++  checkInputs = [
++    pytest-raises
++    pytest-asyncio
++    pytestCheckHook
++    respx
++  ];
++
++  pythonImportsCheck = [ "envoy_reader" ];
++
++  meta = with lib; {
++    description = "Python module to read from Enphase Envoy units";
++    homepage = "https://github.com/jesserizzo/envoy_reader";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7bd3aa5da996..cc5cb5c84946 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2193,6 +2193,8 @@ in {
+ 
+   envs = callPackage ../development/python-modules/envs { };
+ 
++  envoy-reader = callPackage ../development/python-modules/envoy-reader { };
++
+   enzyme = callPackage ../development/python-modules/enzyme { };
+ 
+   epc = callPackage ../development/python-modules/epc { };
