@@ -1,21 +1,23 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use conditionals for all architecture dependent initrd modules
-Date: Mon, 10 May 2021 18:48:24 +0000
-Message-ID: <109280.c837134425@nixpkgs.nixlore.dev>
-In-Reply-To: <109280@nixpkgs.nixlore.dev>
-References: <109280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] stdenv: support meta.broken as a string to explain why it's broken
+Date: Wed, 19 May 2021 09:04:20 +0000
+Message-ID: <109407.rc635051125@nixpkgs.nixlore.dev>
+In-Reply-To: <109407.patch.e4d7bae74c54@nixpkgs.nixlore.dev>
+References: <109407@nixpkgs.nixlore.dev> <109407.patch.e4d7bae74c54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/109280#issuecomment-837134425
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109407#discussion_r635051125
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An update to my last comment:
+> diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
+> @@ -61,7 +61,7 @@ in buildPythonPackage {
+>      platform = if stdenv.isDarwin then "mac" else "linux";
+>      unit = if cudaSupport then "gpu" else "cpu";
+>      key = "${platform}_py_${pyVerNoDot}_${unit}";
+> -  in fetchurl packages.${key};
+> +  in fetchurl packages.${key} or { };
 
-The image builder **does not** do this anymore. The `all-hardware.nix` profile is used instead.
-
- - https://github.com/NixOS/nixpkgs/blob/37f14fa4d98bce6fe2d6b10ec41c60051c2c4b9c/nixos/modules/profiles/all-hardware.nix#L49-L109
-
-We also do not have the Pi 4 SD image files anymore.
+is it relevant ?
