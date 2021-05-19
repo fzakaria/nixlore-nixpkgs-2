@@ -1,15 +1,15 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "nomeata" <nomeata@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules: add "sdhci_pci" to availableKernelModules
-Date: Thu, 13 May 2021 21:45:22 +0000
-Message-ID: <110435.merged.1620942322@nixpkgs.nixlore.dev>
-In-Reply-To: <110435@nixpkgs.nixlore.dev>
-References: <110435@nixpkgs.nixlore.dev>
+Subject: Re: rust-bindgen does not have its shebang fixed
+Date: Wed, 19 May 2021 13:44:51 +0000
+Message-ID: <110126.c844120591@nixpkgs.nixlore.dev>
+In-Reply-To: <110126@nixpkgs.nixlore.dev>
+References: <110126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110435
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110126#issuecomment-844120591
+X-GitHub-Login: nomeata
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 12ede41735664af7d96f46c932d3400b15e3dc38.
+Seems to be fixed now.
