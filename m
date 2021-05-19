@@ -1,40 +1,35 @@
-From: "happysalada" <raphael@megzari.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] beam: fix documentation
-Date: Wed, 19 May 2021 01:30:36 +0000
-Message-ID: <123606.patch.4dd198480e25@nixpkgs.nixlore.dev>
-In-Reply-To: <123606@nixpkgs.nixlore.dev>
-References: <123606@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openmw: ffmpeg_3 -> ffmpeg
+Date: Wed, 19 May 2021 01:32:15 +0000
+Message-ID: <123607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123606/commits/4dd198480e254c7c3372a83ded92b6c035e28ec2
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123607
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/languages-frameworks/beam.section.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
-index 2a4753a11991..959f956570a2 100644
---- a/doc/languages-frameworks/beam.section.md
-+++ b/doc/languages-frameworks/beam.section.md
-@@ -80,7 +80,7 @@ let
-   version = "0.0.1";
-   mixEnv = "prod";
- 
--  mixDeps = packages.fetchMixDeps {
-+  mixFodDeps = packages.fetchMixDeps {
-     pname = "mix-deps-${pname}";
-     inherit src mixEnv version;
-     # nix will complain and tell you the right value to replace this with
-@@ -124,7 +124,7 @@ let
- 
- 
- in packages.mixRelease {
--  inherit src pname version mixEnv mixDeps;
-+  inherit src pname version mixEnv mixFodDeps;
-   # if you have build time environment variables add them here
-   MY_ENV_VAR="my_value";
-   preInstall = ''
+#120705
+
+Cc: @abbradar
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123607
+base-commit: d33553a4ccacaae3ebb25489e110f66caa50a265
