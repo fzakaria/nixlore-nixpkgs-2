@@ -1,23 +1,20 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: allow 'pipe' and 'pipe2' SystemCallFilters
-Date: Wed, 19 May 2021 12:45:56 +0000
-Message-ID: <123649.rc635203392@nixpkgs.nixlore.dev>
-In-Reply-To: <123649.patch.0e81678f6b09@nixpkgs.nixlore.dev>
-References: <123649@nixpkgs.nixlore.dev> <123649.patch.0e81678f6b09@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zuki-themes: 3.36-4 -> 3.38-1
+Date: Wed, 19 May 2021 12:47:05 +0000
+Message-ID: <123676.c844071513@nixpkgs.nixlore.dev>
+In-Reply-To: <123676@nixpkgs.nixlore.dev>
+References: <123676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123649#discussion_r635203392
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123676#issuecomment-844071513
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
-> @@ -859,7 +859,7 @@ in
->          PrivateMounts = true;
->          # System Call Filtering
->          SystemCallArchitectures = "native";
-> -        SystemCallFilter = "~@cpu-emulation @debug @keyring @ipc @mount @obsolete @privileged @setuid";
-> +        SystemCallFilter = [ "~@cpu-emulation @debug @keyring @ipc @mount @obsolete @privileged @setuid" "pipe" "pipe2" ];
+Result of `nixpkgs-review pr 123676` at 76bf46af run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Is this list not blacklisting syscalls (leading ~)? You would actually blacklist the pipe syscall here.
+  2 packages built successfully:
+
+- tests.trivial
+- zuki-themes
