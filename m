@@ -1,19 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: add missing libiconv build dependency on darwin
-Date: Wed, 19 May 2021 18:33:31 +0000
-Message-ID: <123706.r663539031@nixpkgs.nixlore.dev>
-In-Reply-To: <123706@nixpkgs.nixlore.dev>
-References: <123706@nixpkgs.nixlore.dev>
+Subject: Re: python tests executed on source instead of artifacts
+Date: Wed, 19 May 2021 18:35:29 +0000
+Message-ID: <123561.c844366123@nixpkgs.nixlore.dev>
+In-Reply-To: <123561@nixpkgs.nixlore.dev>
+References: <123561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123706#pullrequestreview-663539031
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123561#issuecomment-844366123
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The CI build for Darwin did unfortunately timeout (https://github.com/NixOS/nixpkgs/pull/123706/checks?check_run_id=2623171370) but this LGTM.
-
-Reviewed-by: primeos <primeos@users.noreply.github.com>
+Why `preCheck = "pushd $out/${python.sitePackages}"` doesn't work for us?
