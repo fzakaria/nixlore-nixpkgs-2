@@ -1,47 +1,32 @@
-From: "uhthomas" <uhthomas@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gvisor: Depends on Go 1.14
-Date: Wed, 19 May 2021 12:35:45 +0000
-Message-ID: <123601.c844062299@nixpkgs.nixlore.dev>
-In-Reply-To: <123601@nixpkgs.nixlore.dev>
-References: <123601@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ucx: 1.10.0 -> 1.10.1
+Date: Wed, 19 May 2021 12:37:28 +0000
+Message-ID: <123681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123601#issuecomment-844062299
-X-GitHub-Login: uhthomas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123681
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, this issue is a little more nuanced than I initially thought.
+###### Motivation for this change
+Bugfix release: https://github.com/openucx/ucx/releases
 
-Go 1.14 just doesn't build for me at all.
+###### Things done
 
-```
---- FAIL: TestChown (0.00 s)
-  os_unix_test.go:58: gid: 100
-  os_unix_test.go:70: groups: [ 65534 65534 65534 65534 65534 65534 65534 65534 65534 65534 65534 100 ]
-  os_unix_test.go:73: chown /tmp/_Go_TestChown368184601 - 1 65534: chown /tmp/_Go_TestChown368184601: invalid argument
---- FAIL: TestFileChown (0.00s)
-  os_unix_test.go:101: gid: 100
-  os_unix_test.go:113: groups:  [65534 65534 65534 65534 65534 65534 65534 65534 65534 65534 65534 100]
-  os_unix_test.go:116: fchown /tmp/_Go_TestFileChown977451428 -1 65534: chown /tmp/_Go_TestFileChown977451428: invalid argument
---- FAIL: TestLchown (0.00s)
-  os_unix_test.go:153: gid: 100
-  os_unix_test.go:168: groups:  [65534 65534 65534 65534 65534 65534 65534 65534 65534 65534 65534 100]
-  os_unix_test.go:171: lchown /tmp/_Go_TestLchown8193635072 -1 65534: lchown /tmp/_Go_TestLchown8193635072: invalid argument
-FAIL
-FAIL    os      1.112s
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Go 1.15 and 1.16 also don't build but for different reasons.
-
-```
-ERROR: /build/source/pkg/tcpip/link/rawfile/BUILD:5:11: GoCompilePkg pkg/tcpip/link/rawfile/linux_amd64_pure_stripped/rawfile%/gvisor.dev/gvisor/pkg/tcpip/link/rawfile.a failed (Exit 1): builder failed: error executing command bazel-out/host/bin/external/go_sdk/builder compilepkg -sdk external/go_sdk -installsuffix linux_amd64 -src pkg/tcpip/link/rawfile/blockingpoll_noyield_unsafe.go -src ... (remaining 33 argument(s) skipped)
-```
-
-```
-compilepkg: error running subcommand: exit status 2
-/build/output/sandbox/linux-sandbox/619/execroot/__main__/pkg/tcpip/link/rawfile/rawfile_unsafe.go:137:10: undefined: BlockingPoll
-/build/output/sandbox/linux-sandbox/619/execroot/__main__/pkg/tcpip/link/rawfile/rawfile_unsafe.go:159:10: undefined: BlockingPoll
-/build/output/sandbox/linux-sandbox/619/execroot/__main__/pkg/tcpip/link/rawfile/rawfile_unsafe.go:189:14: undefined: BlockingPoll
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123681
+base-commit: 3aaa5c80ab44289d46d32b126ec8be7a8e6fd986
