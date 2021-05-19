@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloudflared: 2021.5.6 -> 2021.5.7
-Date: Wed, 19 May 2021 03:33:51 +0000
-Message-ID: <123618.patch.f86e5fa0bc18@nixpkgs.nixlore.dev>
-In-Reply-To: <123618@nixpkgs.nixlore.dev>
-References: <123618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cava: 0.7.3 -> 0.7.4
+Date: Wed, 19 May 2021 03:39:05 +0000
+Message-ID: <123616.c843721488@nixpkgs.nixlore.dev>
+In-Reply-To: <123616@nixpkgs.nixlore.dev>
+References: <123616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123618/commits/f86e5fa0bc180cb683734ebb30a0f22fc1bea376
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123616#issuecomment-843721488
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cloudflared/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 123616` at 4fdd4ecd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cloudflared/default.nix b/pkgs/applications/networking/cloudflared/default.nix
-index 054195435079..f78d4ecc9cdc 100644
---- a/pkgs/applications/networking/cloudflared/default.nix
-+++ b/pkgs/applications/networking/cloudflared/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "cloudflared";
--  version = "2021.5.6";
-+  version = "2021.5.7";
- 
-   src = fetchFromGitHub {
-     owner  = "cloudflare";
-     repo   = "cloudflared";
-     rev    = version;
--    sha256 = "sha256-CwwdU5phnJGcSVXCoea3jZoSa9uoABJKL/Z1BsYUY1g=";
-+    sha256 = "sha256-ekQ5cfQo6/IUIhYaVgyAqbHAaHABL55zhIpqLy6tQ8g=";
-   };
- 
-   vendorSha256 = null;
+  2 packages built successfully:
+
+- cava
+- tests.trivial
+
+  1 suggestion:
+
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/usr/share/consolefonts' doesn't match anything in file 'configure.ac'
+Near pkgs/applications/audio/cava/default.nix:32:0:
+```
+   |
+32 |     description = "Console-based Audio Visualizer for Alsa";
+   | ^
+```
