@@ -1,32 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cryptography: add missing libiconv build dependency on darwin
-Date: Wed, 19 May 2021 17:56:50 +0000
-Message-ID: <123706.rc635465875@nixpkgs.nixlore.dev>
-In-Reply-To: <123706.patch.77fa99e5b3df@nixpkgs.nixlore.dev>
-References: <123706@nixpkgs.nixlore.dev> <123706.patch.77fa99e5b3df@nixpkgs.nixlore.dev>
+Subject: Re: gambit: Fails to build since deterministically built gcc PR merge
+Date: Wed, 19 May 2021 17:57:29 +0000
+Message-ID: <123685.c844337386@nixpkgs.nixlore.dev>
+In-Reply-To: <123685@nixpkgs.nixlore.dev>
+References: <123685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123706#discussion_r635465875
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123685#issuecomment-844337386
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -1590,7 +1590,9 @@ in {
->  
->    cryptacular = callPackage ../development/python-modules/cryptacular { };
->  
-> -  cryptography = callPackage ../development/python-modules/cryptography { };
-> +  cryptography = callPackage ../development/python-modules/cryptography {
-> +    inherit (pkgs.darwin) libiconv;
-
-```suggestion
-    inherit (darwin) libiconv;
-```
-
-Nitpick: `pkgs.` shouldn't be required here (or is it relevant for something?).
-You can also `inherit (darwin.apple_sdk.frameworks) Security` for consistency, if you want / don't mind.
-
-Anyway, LGTM, thanks!
-(I cannot test/verify Darwin changes but CI should.)
+It's working in my repo/branch https://github.com/MuKnIO/nixpkgs/tree/alpha but #114449 is blocked because I can't get #116275 is blocked by RFC0091 https://github.com/NixOS/rfcs/pull/91 having no support.
