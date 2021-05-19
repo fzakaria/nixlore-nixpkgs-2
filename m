@@ -1,33 +1,80 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] libAfterImage: unvendor dependencies
-Date: Wed, 19 May 2021 07:11:45 +0000
-Message-ID: <123638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libAfterImage: unvendor dependencies
+Date: Wed, 19 May 2021 07:11:46 +0000
+Message-ID: <123638.patch.68cfba1ac698@nixpkgs.nixlore.dev>
+In-Reply-To: <123638@nixpkgs.nixlore.dev>
+References: <123638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123638/commits/68cfba1ac6985faa78c362adf78dec240ae692ee
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes: #123408
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123638
-base-commit: 376eabdac3c88b6993484bd344b28f966d35dbd4
+ .../libraries/libAfterImage/default.nix       | 47 ++++++++++++++++++-
+ 1 file changed, 45 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libAfterImage/default.nix b/pkgs/development/libraries/libAfterImage/default.nix
+index 1c88459ba9b6..e43999a5ca93 100644
+--- a/pkgs/development/libraries/libAfterImage/default.nix
++++ b/pkgs/development/libraries/libAfterImage/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, zlib }:
++{ lib, stdenv, fetchurl, fetchpatch, autoreconfHook, giflib, libjpeg, libpng, zlib }:
+ 
+ stdenv.mkDerivation {
+   pname = "libAfterImage";
+@@ -13,7 +13,50 @@ stdenv.mkDerivation {
+     sha256 = "0n74rxidwig3yhr6fzxsk7y19n1nq1f296lzrvgj5pfiyi9k48vf";
+   };
+ 
+-  buildInputs = [ zlib ];
++  patches = [
++    # add back --with-gif option
++    (fetchpatch {
++      name = "libafterimage-gif.patch";
++      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-libs/libafterimage/files/libafterimage-gif.patch?id=4aa4fca00611b0b3a4007870da43cc5fd63f76c4";
++      sha256 = "16pa94wlqpd7h6mzs4f0qm794yk1xczrwsgf93kdd3g0zbjq3rnr";
++    })
++
++    # fix build with newer giflib
++    (fetchpatch {
++      name = "libafterimage-giflib5-v2.patch";
++      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-libs/libafterimage/files/libafterimage-giflib5-v2.patch?id=4aa4fca00611b0b3a4007870da43cc5fd63f76c4";
++      sha256 = "0qwydqy9bm73cg5n3vm97aj4jfi70p7fxqmfbi54vi78z593brln";
++      stripLen = 1;
++    })
++
++    # fix build with newer libpng
++    (fetchpatch {
++      name = "libafterimage-libpng15.patch";
++      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-libs/libafterimage/files/libafterimage-libpng15.patch?id=4aa4fca00611b0b3a4007870da43cc5fd63f76c4";
++      sha256 = "1qyvf7786hayasfnnilfbri3p99cfz5wjpbli3gdqj2cvk6mpydv";
++    })
++
++    # fix an ldconfig problem
++    (fetchpatch {
++      name = "libafterimage-makefile.patch";
++      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-libs/libafterimage/files/libafterimage-makefile.in.patch?id=4aa4fca00611b0b3a4007870da43cc5fd63f76c4";
++      sha256 = "1n6fniz6dldms615046yhc4mlg9gb53y4yfia8wfz6szgq5zicj4";
++    })
++  ];
++  patchFlags = [ "-p0" ];
++
++  nativeBuildInputs = [ autoreconfHook ];
++  buildInputs = [ giflib libjpeg libpng zlib ];
++
++  preConfigure = ''
++    rm -rf {libjpeg,libpng,libungif,zlib}/
++    substituteInPlace Makefile.in \
++      --replace "include .depend" ""
++  '';
++
++  configureFlags = [
++    "--with-gif"
++  ];
+ 
+   meta = with lib; {
+     homepage = "http://www.afterstep.org/afterimage/";
