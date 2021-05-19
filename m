@@ -1,20 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Test nixos-install-tools package
-Date: Wed, 19 May 2021 15:42:12 +0000
-Message-ID: <123696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bunyan-rs: init at 0.1.2
+Date: Wed, 19 May 2021 15:45:32 +0000
+Message-ID: <123684.c844230128@nixpkgs.nixlore.dev>
+In-Reply-To: <123684@nixpkgs.nixlore.dev>
+References: <123684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123696
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123684#issuecomment-844230128
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 123684` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/pull/122784 provides the option to install NixOS from a mere Nix system via nix-shell.
+  1 package failed to build:
 
-Although it seems to be only a small deviation from the usual installation procedure, it'd be beneficial to test this installation method nonetheless. Ideally we'd test this using a non-NixOS VM image. If I understand correctly, this means that we can't reuse the existing installer tests or much of the NixOS VM testing infrastructure for that matter.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/123696
+- tests.trivial
