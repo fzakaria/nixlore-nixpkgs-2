@@ -1,33 +1,35 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.hdbscan: disable flaky test
-Date: Wed, 19 May 2021 22:03:21 +0000
-Message-ID: <123736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.hdbscan: disable flaky tests
+Date: Wed, 19 May 2021 22:03:22 +0000
+Message-ID: <123736.patch.62415602363b@nixpkgs.nixlore.dev>
+In-Reply-To: <123736@nixpkgs.nixlore.dev>
+References: <123736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123736/commits/62415602363ba9d5772b1cc86e7e96599b1a9915
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This test is acknowledged to be flaky: https://github.com/scikit-learn-contrib/hdbscan/issues/420
-
-ZHF #122042
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123736
-base-commit: 4aaa0593db48bfa4e884d7be76b1b1754711a3ad
+ pkgs/development/python-modules/hdbscan/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/development/python-modules/hdbscan/default.nix b/pkgs/development/python-modules/hdbscan/default.nix
+index 269062a1e71e..5264ff24890d 100644
+--- a/pkgs/development/python-modules/hdbscan/default.nix
++++ b/pkgs/development/python-modules/hdbscan/default.nix
+@@ -35,6 +35,12 @@ buildPythonPackage rec {
+     rm __init__.py
+   '';
+   checkInputs = [ pytestCheckHook ];
++  disabledTests = [
++    # known flaky tests: https://github.com/scikit-learn-contrib/hdbscan/issues/420
++    "test_mem_vec_diff_clusters"
++    "test_all_points_mem_vec_diff_clusters"
++    "test_approx_predict_diff_clusters"
++  ];
+ 
+   meta = with lib; {
+     description = "Hierarchical Density-Based Spatial Clustering of Applications with Noise, a clustering algorithm with a scikit-learn compatible API";
