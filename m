@@ -1,19 +1,15 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/tests/vscodium-wayland: init
-Date: Wed, 19 May 2021 20:24:29 +0000
-Message-ID: <123680.r663628786@nixpkgs.nixlore.dev>
-In-Reply-To: <123680@nixpkgs.nixlore.dev>
-References: <123680@nixpkgs.nixlore.dev>
+Subject: Re: Ruby gems are not reproducible
+Date: Wed, 19 May 2021 20:29:50 +0000
+Message-ID: <123718.c844448781@nixpkgs.nixlore.dev>
+In-Reply-To: <123718@nixpkgs.nixlore.dev>
+References: <123718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123680#pullrequestreview-663628786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123718#issuecomment-844448781
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM and runs on my machine. Did take ~230s to run everything, but that might be related to me building all kinds of things at the same time.
-
-Reviewed-by: Mindavi <Mindavi@users.noreply.github.com>
+I checked the release-20.09 branch and there nokogiri is also not reproducible. Also same issue with dates in the path, but also some non-determinism in ordering of some text. Seems like a minor difference though.
