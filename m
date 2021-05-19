@@ -1,38 +1,33 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zuki-themes: 3.36-4 -> 3.38-1
-Date: Wed, 19 May 2021 11:51:45 +0000
-Message-ID: <123676.patch.76bf46af7519@nixpkgs.nixlore.dev>
-In-Reply-To: <123676@nixpkgs.nixlore.dev>
-References: <123676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] nodejs: 14.16.1 -> 14.17.0, 16.1.0 -> 16.2.0
+Date: Wed, 19 May 2021 11:55:22 +0000
+Message-ID: <123677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123676/commits/76bf46af75197c8e1ad2cbed2c2a8a1e89547af5
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123677
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/zuki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/themes/zuki/default.nix b/pkgs/data/themes/zuki/default.nix
-index 217ca6c59cb6..098edf6cc2e1 100644
---- a/pkgs/data/themes/zuki/default.nix
-+++ b/pkgs/data/themes/zuki/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zuki-themes";
--  version = "3.36-4";
-+  version = "3.38-1";
- 
-   src = fetchFromGitHub {
-     owner = "lassekongo83";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "14r8dhfycpmwp2nj6vj0b2cwaaphc9sxbzglc4sr4q566whrhbgd";
-+    sha256 = "0890i8kavgnrhm8ic4zpl16wc4ngpnf1zi8js9gvki2cl7dlj1xm";
-   };
- 
-   nativeBuildInputs = [ meson ninja sassc ];
+https://github.com/nodejs/node/releases/tag/v14.17.0
+https://github.com/nodejs/node/releases/tag/v16.2.0
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123677
+base-commit: 480984e69685c0d15d875f2d888743caa342b9c8
