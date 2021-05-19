@@ -1,39 +1,22 @@
-From: "Sascha Grunert" <sgrunert@redhat.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] runc: 1.0.0-rc94 -> 1.0.0-rc95
-Date: Wed, 19 May 2021 10:19:54 +0000
-Message-ID: <123659.patch.697026299157@nixpkgs.nixlore.dev>
-In-Reply-To: <123659@nixpkgs.nixlore.dev>
-References: <123659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [ZHF] linuxPackages.dpdk: 20.05 -> 21.02, fix build
+Date: Wed, 19 May 2021 10:27:42 +0000
+Message-ID: <123605.rc635110967@nixpkgs.nixlore.dev>
+In-Reply-To: <123605.patch.9b7113406353@nixpkgs.nixlore.dev>
+References: <123605@nixpkgs.nixlore.dev> <123605.patch.9b7113406353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123659/commits/6970262991574d90877cb84c8774282709351611
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123605#discussion_r635110967
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
----
- pkgs/applications/virtualization/runc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+> @@ -71,5 +75,6 @@ in stdenv.mkDerivation rec {
+>      license = with licenses; [ lgpl21 gpl2 bsd2 ];
+>      platforms =  platforms.linux;
+>      maintainers = with maintainers; [ magenbluten orivej ];
+> +    broken = stdenv.isAarch64; # only supports armv8
 
-diff --git a/pkgs/applications/virtualization/runc/default.nix b/pkgs/applications/virtualization/runc/default.nix
-index 1f720d58f51e..795971a74920 100644
---- a/pkgs/applications/virtualization/runc/default.nix
-+++ b/pkgs/applications/virtualization/runc/default.nix
-@@ -16,13 +16,13 @@
- 
- buildGoPackage rec {
-   pname = "runc";
--  version = "1.0.0-rc94";
-+  version = "1.0.0-rc95";
- 
-   src = fetchFromGitHub {
-     owner = "opencontainers";
-     repo = "runc";
-     rev = "v${version}";
--    sha256 = "sha256-53P48jNSfC6ELpZNI30yAf7kofUsrJpNY96u0UT+ITg=";
-+    sha256 = "sha256-q4sXcvJO9gyo7m0vlaMrwh7ZZHYa58FJy3GatWndS6M=";
-   };
- 
-   goPackagePath = "github.com/opencontainers/runc";
+I don't believe this makes sense like this?
