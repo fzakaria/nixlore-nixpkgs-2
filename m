@@ -1,42 +1,34 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lens becomes unresponsive when trying to download logs.
-Date: Wed, 19 May 2021 14:23:44 +0000
-Message-ID: <123688@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bcal: cleanup package, enable aarch64-darwin build
+Date: Wed, 19 May 2021 14:37:10 +0000
+Message-ID: <123689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123688
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123689
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-I have had a few issues with lens recently, first I couldn't see the logs but removing ~/.config/Lens/extensions fixed it.
-On every reboot, I seem to run into though.
-```
-[Error: EACCES: permission denied, rmdir '/home/teto/.config/Lens/extensions/example-extension/dist'] {
-  errno: -13,
-  code: 'EACCES',
-  syscall: 'rmdir',
-  path: '/home/teto/.config/Lens/extensions/example-extension/dist'
-}
-Trace
-    at App.<anonymous> (/nix/store/awpa9hrf7m50zznjhdjg86r93kyh1px2-lens-4.2.4-extracted/resources/app.asar/static/build/main.js:1:189261)
-```
-Once I was able to see the logs of a pod (can be tricky, you have to go to the pods list and click one button at the top right), I tried to download the logs but then lens becomes unresponsive with the following log.
-`
-(kontena-lens:2): GLib-GIO-ERROR **: 15:47:30.768: No GSettings schemas are installed on the system
-`
-Nothing happens and I have to kill lens.
+- cleanup package
+- enable aarch64-darwin build
 
-(I've installed lens via nix-env with a rcent nixpkgs 35220510333528e005606552a63a83fcf500db47)
+###### Things done
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-cc @dbirks
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/123688
+GitHub: https://github.com/NixOS/nixpkgs/pull/123689
+base-commit: a858f1a90d777483b28f90756ea9c6b393de299d
