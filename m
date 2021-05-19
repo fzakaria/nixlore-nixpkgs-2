@@ -1,29 +1,37 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: pkgsCross.wasi32.buildPackages.clang_12: wasm32-unknown-wasi-ld wrapper refers to non-existing file
-Date: Wed, 19 May 2021 08:29:29 +0000
-Message-ID: <123648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/nginx: allow 'pipe' and 'pipe2' SystemCallFilters
+Date: Wed, 19 May 2021 08:30:40 +0000
+Message-ID: <123649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123648
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123649
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am trying to get a clang that can compile to WebAssembly; somehow things have changed since 20.09, and I am trying to use the `pkgsCross` setup now.
+###### Motivation for this change
+There is a possibility that nginx is using these calls.
 
-But it seems that recent clang versions are incomplete, e.g. are missing the `ld` tools:
-```
-~/build/nixpkgs $ grep wasi-ld $(nix-build -A pkgsCross.wasi32.buildPackages.clang_12)/bin/wasm32-unknown-wasi-ld
-    echo "extra flags before to /nix/store/942ll9kn89a2308n1fk5yfgy4hd5pk1x-wasm32-unknown-wasi-binutils-2.35.1/bin/wasm32-unknown-wasi-ld:" >&2
-    echo "original flags to /nix/store/942ll9kn89a2308n1fk5yfgy4hd5pk1x-wasm32-unknown-wasi-binutils-2.35.1/bin/wasm32-unknown-wasi-ld:" >&2
-    echo "extra flags after to /nix/store/942ll9kn89a2308n1fk5yfgy4hd5pk1x-wasm32-unknown-wasi-binutils-2.35.1/bin/wasm32-unknown-wasi-ld:" >&2
-exec /nix/store/942ll9kn89a2308n1fk5yfgy4hd5pk1x-wasm32-unknown-wasi-binutils-2.35.1/bin/wasm32-unknown-wasi-ld \
-~/build/nixpkgs $ ls  /nix/store/942ll9kn89a2308n1fk5yfgy4hd5pk1x-wasm32-unknown-wasi-binutils-2.35.1/bin
-wasm32-unknown-wasi-addr2line  wasm32-unknown-wasi-c++filt  wasm32-unknown-wasi-nm       wasm32-unknown-wasi-ranlib   wasm32-unknown-wasi-strings
-wasm32-unknown-wasi-ar         wasm32-unknown-wasi-elfedit  wasm32-unknown-wasi-objcopy  wasm32-unknown-wasi-readelf  wasm32-unknown-wasi-strip
-wasm32-unknown-wasi-as         wasm32-unknown-wasi-gprof    wasm32-unknown-wasi-objdump  wasm32-unknown-wasi-size
-```
+https://github.com/nginx/nginx/blob/master/src/os/unix/ngx_posix_init.c#L124
+https://github.com/nginx/nginx/blob/master/src/event/ngx_event_pipe.c#L119
+
+cc @mweinelt @Mic92
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/123648
+GitHub: https://github.com/NixOS/nixpkgs/pull/123649
+base-commit: ea87fc7c63bd906871c7182a9c385e879fbb8311
