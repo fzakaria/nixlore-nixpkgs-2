@@ -1,20 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: fix creating ./result symlink for flakes
-Date: Wed, 19 May 2021 20:21:22 +0000
-Message-ID: <123720.c844442842@nixpkgs.nixlore.dev>
-In-Reply-To: <123720@nixpkgs.nixlore.dev>
-References: <123720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus: 2.26.0 -> 2.27.1
+Date: Wed, 19 May 2021 20:22:40 +0000
+Message-ID: <123669.merged.1621455760@nixpkgs.nixlore.dev>
+In-Reply-To: <123669@nixpkgs.nixlore.dev>
+References: <123669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123720#issuecomment-844442842
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123669
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123720` at 52068cf6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- nixos-rebuild
-- tests.trivial
+Merged into master as 1fab055b92b189864e1551bb27b084abd4cb1c71.
