@@ -1,33 +1,33 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nodejs: 14.16.1 -> 14.17.0, 16.1.0 -> 16.2.0
-Date: Wed, 19 May 2021 11:55:22 +0000
-Message-ID: <123677@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nodejs-14_x: 14.16.1 -> 14.17.0
+Date: Wed, 19 May 2021 11:55:23 +0000
+Message-ID: <123677.patch.3e8eec9329c4@nixpkgs.nixlore.dev>
+In-Reply-To: <123677@nixpkgs.nixlore.dev>
+References: <123677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123677
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123677/commits/3e8eec9329c4aea491fac06b23db001a3cd19f84
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/nodejs/node/releases/tag/v14.17.0
-https://github.com/nodejs/node/releases/tag/v16.2.0
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123677
-base-commit: 480984e69685c0d15d875f2d888743caa342b9c8
+ pkgs/development/web/nodejs/v14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/web/nodejs/v14.nix b/pkgs/development/web/nodejs/v14.nix
+index 535bfab71239..7054e4c66b87 100644
+--- a/pkgs/development/web/nodejs/v14.nix
++++ b/pkgs/development/web/nodejs/v14.nix
+@@ -8,7 +8,7 @@ let
+ in
+   buildNodejs {
+     inherit enableNpm;
+-    version = "14.16.1";
+-    sha256 = "1hxsk83g2plv6vv3ir1ngca0rwqdy3lq70r504d2qv3msszdnjp4";
++    version = "14.17.0";
++    sha256 = "1vf989canwcx0wdpngvkbz2x232yccp7fzs1vcbr60rijgzmpq2n";
+     patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
+   }
