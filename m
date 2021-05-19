@@ -1,31 +1,23 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] sageWithDoc: fix static asset deduplication
-Date: Wed, 19 May 2021 15:51:01 +0000
-Message-ID: <123698.patch.3e89349f10f3@nixpkgs.nixlore.dev>
-In-Reply-To: <123698@nixpkgs.nixlore.dev>
-References: <123698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] haskell.packages: deal with evaluation fall out of most recent stackage update
+Date: Wed, 19 May 2021 15:52:52 +0000
+Message-ID: <123683.c844236710@nixpkgs.nixlore.dev>
+In-Reply-To: <123683@nixpkgs.nixlore.dev>
+References: <123683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123698/commits/3e89349f10f3b505a8996d8875db11068000366e
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123683#issuecomment-844236710
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/sage/sagedoc.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> > I feel like I had encountered these issues before. Can you tell how the loop got introduced?
+> 
+> As outlined in the commit message:
+> 
+> random 1.2.0 tests -> doctest -> syb tests -> tasty -> optparse-applicative tests -> QuickCheck -> random 1.2.0
+> 
+> We actually had that in `cabal-install` where we already used random 1.2.0 (see [5110223](https://github.com/NixOS/nixpkgs/commit/5110223f4ae72b15d2a4ffa14ea1f1594b8a2351)) and we used the `dontCheck` approach as well there.
 
-diff --git a/pkgs/applications/science/math/sage/sagedoc.nix b/pkgs/applications/science/math/sage/sagedoc.nix
-index 603c1a585c79..f4a8bf19b69c 100644
---- a/pkgs/applications/science/math/sage/sagedoc.nix
-+++ b/pkgs/applications/science/math/sage/sagedoc.nix
-@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
-     mv html/en/_static{,.tmp}
-     for _dir in `find -name _static` ; do
-           rm -r $_dir
--          ln -s /share/doc/sage/html/en/_static $_dir
-+          ln -s html/en/_static $_dir
-     done
-     mv html/en/_static{.tmp,}
-   '';
+What I meant is: Is this a new problem or did older random versions also have this loop and how did we solve this then? But it’s not that important …
