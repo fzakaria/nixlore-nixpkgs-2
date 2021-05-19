@@ -1,15 +1,30 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pysonos: 0.0.46 -> 0.0.48
-Date: Wed, 19 May 2021 07:08:36 +0000
-Message-ID: <123537.merged.1621408116@nixpkgs.nixlore.dev>
-In-Reply-To: <123537@nixpkgs.nixlore.dev>
-References: <123537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stellar-core: 0.5.1 -> 17.0.0
+Date: Wed, 19 May 2021 07:10:33 +0000
+Message-ID: <123294.rc634969405@nixpkgs.nixlore.dev>
+In-Reply-To: <123294.patch.7e00554a90e4@nixpkgs.nixlore.dev>
+References: <123294@nixpkgs.nixlore.dev> <123294.patch.7e00554a90e4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123537
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123294#discussion_r634969405
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 529e32ba474a39aac108ac3f1f28016306439f8e.
+> diff --git a/pkgs/applications/blockchains/stellar-core.nix b/pkgs/applications/blockchains/stellar-core.nix
+> @@ -1,31 +1,26 @@
+> [...]
+> +    sha256 = "1ngl8yjqb8xzhdwzlxzzxf14q2hgwy2ysb17sn5380rrn0jswin1";
+>      fetchSubmodules = true;
+> -    leaveDotGit = true;
+>    };
+>  
+> -  nativeBuildInputs = [ pkg-config ];
+> -  buildInputs = [ autoconf automake libtool git ];
+> +  nativeBuildInputs = [ automake autoconf git libtool pkg-config ];
+
+```suggestion
+  nativeBuildInputs = [ autoreconfHook pkg-config ];
+```
+and drop `preConfigure`
