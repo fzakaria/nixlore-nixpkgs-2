@@ -1,17 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_3: mark as insecure
-Date: Wed, 19 May 2021 21:50:03 +0000
-Message-ID: <123496.c844498824@nixpkgs.nixlore.dev>
-In-Reply-To: <123496@nixpkgs.nixlore.dev>
-References: <123496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] php.buildEnv: Provide a `dev` output with utilities pointing to us
+Date: Wed, 19 May 2021 22:07:27 +0000
+Message-ID: <123535.rc635615935@nixpkgs.nixlore.dev>
+In-Reply-To: <123535.rc635414932@nixpkgs.nixlore.dev>
+References: <123535@nixpkgs.nixlore.dev> <123535.rc635414932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123496#issuecomment-844498824
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123535#discussion_r635615935
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I will merge this so people have at least two days to notice disabled packages and make them use `ffmpeg` before branch-off.
+> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+> @@ -300,6 +300,9 @@ rec {
+>     *     |       `-- stack.fish -> /nix/store/6lzdpxshx78281vy056lbk553ijsdr44-stack-2.1.3.1/share/fish/vendor_completions.d/stack.fish
+>     * ...
+>     *
+> +   * # creates multiple outputs, each the result of combining the corresponding outputs of the paths
 
-sounds good
+The comment refers to the example given just below it, not generally.
