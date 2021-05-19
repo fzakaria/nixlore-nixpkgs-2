@@ -1,21 +1,32 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "netcrns" <netcrns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] haskell.packages: deal with evaluation fall out of most recent stackage update
-Date: Wed, 19 May 2021 13:33:30 +0000
-Message-ID: <123683.c844111132@nixpkgs.nixlore.dev>
-In-Reply-To: <123683@nixpkgs.nixlore.dev>
-References: <123683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bunyan-rs: init at 0.1.2
+Date: Wed, 19 May 2021 13:35:26 +0000
+Message-ID: <123684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123683#issuecomment-844111132
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123684
+X-GitHub-Login: netcrns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I feel like I had encountered these issues before. Can you tell how the loop got introduced?
+###### Motivation for this change
+It's just a nice piece of software to have handy.
 
-As outlined in the commit message:
+###### Things done
 
-random 1.2.0 tests -> doctest -> syb tests -> tasty -> optparse-applicative tests -> QuickCheck -> random 1.2.0
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-We actually had that in `cabal-install` where we already used random 1.2.0 (see 5110223f4ae72b15d2a4ffa14ea1f1594b8a2351) and we used the `dontCheck` approach as well there.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123684
+base-commit: c912d30f6505fa3ceb0a1a1cd28f66086a386101
