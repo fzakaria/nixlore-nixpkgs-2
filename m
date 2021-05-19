@@ -1,37 +1,42 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] prometheus: fix open redirect vulnerability on /new endpoint
-Date: Wed, 19 May 2021 19:36:29 +0000
-Message-ID: <123719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus: fix open redirect vulnerability on /new endpoint
+Date: Wed, 19 May 2021 19:36:30 +0000
+Message-ID: <123719.patch.5947f3bf589c@nixpkgs.nixlore.dev>
+In-Reply-To: <123719@nixpkgs.nixlore.dev>
+References: <123719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123719/commits/5947f3bf589cde1fcc6b72a04b9bb22883e1ab75
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/prometheus/prometheus/security/advisories/GHSA-vx57-7f4q-fpc7
 
 Fixes: CVE-2021-29622
-
-Related: #123669
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123719
-base-commit: f5adba3568a73a4257e9f31f98a70582f8395f62
+ pkgs/servers/monitoring/prometheus/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/servers/monitoring/prometheus/default.nix b/pkgs/servers/monitoring/prometheus/default.nix
+index 2852fb2afc29..884e6dff246b 100644
+--- a/pkgs/servers/monitoring/prometheus/default.nix
++++ b/pkgs/servers/monitoring/prometheus/default.nix
+@@ -37,6 +37,16 @@ in buildGoPackage rec {
+       url = "https://github.com/prometheus/prometheus/commit/8b64b70fe4a5aa2877c95aa12c6798b12d3ff7ec.patch";
+       sha256 = "sha256-RuXT5pBXv8z6WoE59KNGh+OXr1KGLGWs/n0Hjf4BuH8=";
+     })
++    (fetchpatch {
++      # https://github.com/prometheus/prometheus/security/advisories/GHSA-vx57-7f4q-fpc7
++      name = "CVE-2021-29622.patch";
++      url = "https://github.com/prometheus/prometheus/commit/6eeded0fdf760e81af75d9c44ce539ab77da4505.patch";
++      sha256 = "0d5d9r7aswgw3p77bsd4nf58d9nn0cwpvijs6q0rnvcbp84wcil1";
++      excludes = [
++        "CHANGELOG.md"
++        "VERSION"
++      ];
++    })
+   ];
+ 
+   postPatch = ''
