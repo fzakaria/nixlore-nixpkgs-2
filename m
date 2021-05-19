@@ -1,17 +1,19 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "lonetech" <lonetech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.fuzzy-app-search: 4 -> 4.0.1
-Date: Wed, 19 May 2021 15:13:32 +0000
-Message-ID: <123658.c844202226@nixpkgs.nixlore.dev>
-In-Reply-To: <123658@nixpkgs.nixlore.dev>
-References: <123658@nixpkgs.nixlore.dev>
+Subject: Re: lvm2 blkdeactivate shell script has incorrect hardcoded paths
+Date: Wed, 19 May 2021 15:17:39 +0000
+Message-ID: <123639.c844205896@nixpkgs.nixlore.dev>
+In-Reply-To: <123639@nixpkgs.nixlore.dev>
+References: <123639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123658#issuecomment-844202226
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123639#issuecomment-844205896
+X-GitHub-Login: lonetech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Actually, I have created [a tag release for this](https://gitlab.com/Czarlie/gnome-fuzzy-app-search/-/releases/v4.0.1) (and will continue to create tag releases in the future) if you prefer to use those.
+I'm guessing the purpose of the hardcoded paths is to avoid searching drives it may have already deactivated. Some of them are tested for and optional, including mdadm, vdo, multipathd and lvm. Perhaps they could check the path or use /run/current-system/sw/bin?
 
-Thank you for the input, I've updated it to the tag.
+mountpoint, umount, findmnt, lsblk and sort aren't tested for. Are those acceptable as dependencies? They appear to be in util-linux and coreutils. 
+
+I am unfamiliar with the intricacies of how a weak dependency or alternatives could be handled in Nix, and not sure when it's critical that this script in particular not use the search path.
