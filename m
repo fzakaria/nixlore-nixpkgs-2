@@ -1,43 +1,43 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 1.17.2 -> 1.18.0
-Date: Wed, 19 May 2021 09:28:08 +0000
-Message-ID: <123604.r662968435@nixpkgs.nixlore.dev>
-In-Reply-To: <123604@nixpkgs.nixlore.dev>
-References: <123604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8821au: switch to a more maintained fork
+Date: Wed, 19 May 2021 09:29:06 +0000
+Message-ID: <123650.c843923205@nixpkgs.nixlore.dev>
+In-Reply-To: <123650@nixpkgs.nixlore.dev>
+References: <123650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123604#pullrequestreview-662968435
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123650#issuecomment-843923205
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 123650` at b5825636 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/123604#issuecomment-843908302)
-- [ ] all depending packages build
-- [x] tested on x86_64
+  4 packages marked as broken and skipped:
 
-```bash
-...ew/pr-123604]$ esphome /home/fabaff/esphome-test.yaml version
-Version: 1.18.0
-...ew/pr-123604]$ esphome /home/fabaff/esphome-test.yaml run
-INFO Reading configuration /home/fabaff/esphome-test.yaml...
-[...]
-Archiving .pioenvs/test/libFrameworkArduino.a
-Indexing .pioenvs/test/libFrameworkArduino.a
-Linking .pioenvs/test/firmware.elf
-Building .pioenvs/test/firmware.bin
-Retrieving maximum program size .pioenvs/test/firmware.elf
-Checking size .pioenvs/test/firmware.elf
-Advanced Memory Usage is available via "PlatformIO Home > Project Inspect"
-RAM:   [=         ]  12.9% (used 42184 bytes from 327680 bytes)
-Flash: [=====     ]  49.0% (used 899286 bytes from 1835008 bytes)
-esptool.py v3.0
-================================================================================================================================================ [SUCCESS] Took 17.31 seconds =====================================
-[...]           
-```
+- linuxPackages-libre.rtl8821au
+- linuxPackages_hardkernel_4_14.rtl8821au
+- linuxPackages_hardkernel_latest.rtl8821au
+- linuxPackages_latest-libre.rtl8821au
 
-Change looks good to me.
+  1 package skipped due to time constraints:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- tests.trivial
+
+  14 packages built successfully:
+
+- linuxPackages.rtl8821au (linuxPackages_5_10.rtl8821au)
+- linuxPackages_4_14.rtl8821au
+- linuxPackages_4_19.rtl8821au
+- linuxPackages_4_4.rtl8821au
+- linuxPackages_4_9.rtl8821au
+- linuxPackages_5_11.rtl8821au (linuxPackages_latest.rtl8821au)
+- linuxPackages_5_12.rtl8821au
+- linuxPackages_5_4.rtl8821au
+- linuxPackages_hardened.rtl8821au
+- linuxPackages_latest_hardened.rtl8821au
+- linuxPackages_lqx.rtl8821au
+- linuxPackages_testing_bcachefs.rtl8821au
+- linuxPackages_xanmod.rtl8821au
+- linuxPackages_zen.rtl8821au
