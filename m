@@ -1,32 +1,56 @@
 From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/73] haskell-updates: add link for HACKING.md
-Date: Wed, 19 May 2021 12:43:55 +0000
-Message-ID: <123682.patch.197dae2b6359@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/73] haskell-updates: update workflow documentation to put goal first
+Date: Wed, 19 May 2021 12:43:56 +0000
+Message-ID: <123682.patch.bd6a1e163cac@nixpkgs.nixlore.dev>
 In-Reply-To: <123682@nixpkgs.nixlore.dev>
 References: <123682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123682/commits/197dae2b6359518b48424f7ac9e137ec62958f19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123682/commits/bd6a1e163cac33e6b583000fd22de0c69f2bd09d
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/HACKING.md | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/haskell-modules/HACKING.md | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/HACKING.md b/pkgs/development/haskell-modules/HACKING.md
-index 433865dbd6ca..c8a74e2f5a02 100644
+index c8a74e2f5a02..96b9e3393528 100644
 --- a/pkgs/development/haskell-modules/HACKING.md
 +++ b/pkgs/development/haskell-modules/HACKING.md
-@@ -60,7 +60,8 @@ I will aim to merge this PR **by 2021-TODO-TODO**. If I can merge it earlier, th
+@@ -1,15 +1,16 @@
  
- ### haskellPackages Workflow Summary
+ ## Maintainer Workflow
  
--Our workflow is currently described at `pkgs/development/haskell-modules/HACKING.md`.
-+Our workflow is currently described in
-+[`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+-This is the documentation for periodically merging the `haskell-updates` branch
+-into the `master` branch.  This workflow is performed by members in the
+-[@NixOS/haskell](https://github.com/orgs/NixOS/teams/haskell) team.
+-Each member of the team takes a two week period where they are in charge of
+-merging the `haskell-updates` branch into `master`.
++The goal of the [@NixOS/haskell](https://github.com/orgs/NixOS/teams/haskell)
++team is to keep the Haskell packages in Nixpkgs up-to-date, while making sure
++there are no Haskell-related evaluation errors or build errors that get into
++the Nixpkgs `master` branch.
  
- The short version is this:
- * We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+-The goal of this workflow is to regularly merge the `haskell-updates` branch
+-into the `master` branch, while making sure there are no evaluation errors or
+-build errors that get into `master`.
++We do this by periodically merging an updated set of Haskell packages on the
++`haskell-updates` branch into the `master` branch.  Each member of the team
++takes a two week period where they are in charge of merging the
++`haskell-updates` branch into `master`.  This is the documentation for this
++workflow.
+ 
+ The workflow generally proceeds in three main steps:
+ 
+@@ -17,7 +18,7 @@ The workflow generally proceeds in three main steps:
+ 1. wait for contributors to fix newly broken Haskell packages
+ 1. merge `haskell-updates` into `master`
+ 
+-We describe each of these steps in a separate section.
++Each of these steps is described in a separate section.
+ 
+ ### Initial `haskell-updates` PR
+ 
