@@ -1,12 +1,12 @@
 From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] php.buildEnv: Provide a `dev` output with utilities pointing to us
-Date: Wed, 19 May 2021 22:07:27 +0000
-Message-ID: <123535.rc635615935@nixpkgs.nixlore.dev>
+Date: Wed, 19 May 2021 22:11:28 +0000
+Message-ID: <123535.rc635617707@nixpkgs.nixlore.dev>
 In-Reply-To: <123535.rc635414932@nixpkgs.nixlore.dev>
 References: <123535@nixpkgs.nixlore.dev> <123535.rc635414932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123535#discussion_r635615935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123535#discussion_r635617707
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >     *
 > +   * # creates multiple outputs, each the result of combining the corresponding outputs of the paths
 
-The comment refers to the example given just below it, not generally.
+Maybe that could be made more obvious, though. I was trying to follow the structure of the examples above it..
