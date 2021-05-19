@@ -1,35 +1,18 @@
-From: "Pascal Winkelmann" <pascal@wnklmnn.de>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtk-sharp: fix build
-Date: Wed, 19 May 2021 01:01:22 +0000
-Message-ID: <123603.patch.8e319d3fec7e@nixpkgs.nixlore.dev>
-In-Reply-To: <123603@nixpkgs.nixlore.dev>
-References: <123603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.ati_drivers_x11: remove
+Date: Wed, 19 May 2021 01:03:49 +0000
+Message-ID: <123602.c843668509@nixpkgs.nixlore.dev>
+In-Reply-To: <123602@nixpkgs.nixlore.dev>
+References: <123602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123603/commits/8e319d3fec7e8b38afe819a010cef7197a8b33dd
-X-GitHub-Login: wnklmnn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123602#issuecomment-843668509
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gtk-sharp/3.0.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/pkgs/development/libraries/gtk-sharp/3.0.nix b/pkgs/development/libraries/gtk-sharp/3.0.nix
-index 491656a0c682..6b996244a9f3 100644
---- a/pkgs/development/libraries/gtk-sharp/3.0.nix
-+++ b/pkgs/development/libraries/gtk-sharp/3.0.nix
-@@ -42,6 +42,12 @@ stdenv.mkDerivation rec {
-       url = "https://github.com/mono/gtk-sharp/commit/401df51bc461de93c1a78b6a7a0d5adc63cf186c.patch";
-       sha256 = "0hrkcr5a7wkixnyp60v4d6j3arsb63h54rd30lc5ajfjb3p92kcf";
-     })
-+    # @see https://github.com/mono/gtk-sharp/pull/263
-+    (fetchpatch {
-+      name = "disambiguate_Gtk.Range.patch";
-+      url = "https://github.com/mono/gtk-sharp/commit/a00552ad68ae349e89e440dca21b86dbd6bccd30.patch";
-+      sha256 = "1ylplr9g9x7ybsgrydsgr6p3g7w6i46yng1hnl3afgn4vj45rag2";
-+    })
-   ];
- 
-   dontStrip = true;
+```
+16 packages removed:
+ati-drivers (†15.12-4.14.232) ati-drivers (†15.12-4.19.190) ati-drivers (†15.12-4.4.268) ati-drivers (†15.12-4.9.268) ati-drivers (†15.12-5.10.37) ati-drivers (†15.12-5.10.37) ati-drivers (†15.12-5.10.37) ati-drivers (†15.12-5.11.16) ati-drivers (†15.12-5.11.16) ati-drivers (†15.12-5.11.21) ati-drivers (†15.12-5.11.21) ati-drivers (†15.12-5.11.21) ati-drivers (†15.12-5.11.21) ati-drivers (†15.12-5.12.4) ati-drivers (†15.12-5.4.119) ati-drivers (†15.12-5.9.0-2020.11.20)
+```
