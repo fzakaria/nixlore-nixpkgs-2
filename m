@@ -1,32 +1,40 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rdma-core: 34.0 -> 35.0
-Date: Wed, 19 May 2021 11:43:04 +0000
-Message-ID: <123675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rdma-core: 34.0 -> 35.0
+Date: Wed, 19 May 2021 11:43:05 +0000
+Message-ID: <123675.patch.8d397799b982@nixpkgs.nixlore.dev>
+In-Reply-To: <123675@nixpkgs.nixlore.dev>
+References: <123675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123675/commits/8d397799b98245c396e2f72afd48b8099f3ce82d
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/linux-rdma/rdma-core/releases/tag/v35.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123675
-base-commit: bbcf840849fac7ded2e6349bb7de1cbec4e0e4a7
+ pkgs/os-specific/linux/rdma-core/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/rdma-core/default.nix b/pkgs/os-specific/linux/rdma-core/default.nix
+index dff451a01d3d..25a8f3bdafad 100644
+--- a/pkgs/os-specific/linux/rdma-core/default.nix
++++ b/pkgs/os-specific/linux/rdma-core/default.nix
+@@ -3,7 +3,7 @@
+ } :
+ 
+ let
+-  version = "34.0";
++  version = "35.0";
+ 
+ in stdenv.mkDerivation {
+   pname = "rdma-core";
+@@ -13,7 +13,7 @@ in stdenv.mkDerivation {
+     owner = "linux-rdma";
+     repo = "rdma-core";
+     rev = "v${version}";
+-    sha256 = "sha256-2HFtj595sDmWqAewIMwKMaiSDVVWKdQA9l0QsPcw8qA=";
++    sha256 = "0ra0m1s0029qgcq0li7md6pkri7pcc4iy3cd6jrrqs9c6n1clnnd";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config pandoc docutils ];
