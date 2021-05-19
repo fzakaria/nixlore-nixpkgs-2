@@ -1,52 +1,36 @@
 From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/73] haskell-updates: small fixes
-Date: Wed, 19 May 2021 12:43:47 +0000
-Message-ID: <123682.patch.efd291080d09@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/73] haskellPackages.cabal2nix-unstable: update to latest version from github
+Date: Wed, 19 May 2021 12:43:48 +0000
+Message-ID: <123682.patch.259177f1097b@nixpkgs.nixlore.dev>
 In-Reply-To: <123682@nixpkgs.nixlore.dev>
 References: <123682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123682/commits/efd291080d09150c3c13e1cec2643f63043c1b2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123682/commits/259177f1097be0f8de5969242e98f8e026df8037
 X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/HACKING.md | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/haskell-modules/cabal2nix-unstable.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/HACKING.md b/pkgs/development/haskell-modules/HACKING.md
-index 2c1f13763284..3f1baa7a4346 100644
---- a/pkgs/development/haskell-modules/HACKING.md
-+++ b/pkgs/development/haskell-modules/HACKING.md
-@@ -63,7 +63,7 @@ I will aim to merge this PR **by 2021-TODO-TODO**. If I can merge it earlier, th
- Our workflow is currently described at `pkgs/development/haskell-modules/HACKING.md`.
- 
- The short version is this:
--* We regularly update the stackage and hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
- * The community fixes builds of Haskell packages on that branch.
- * We aim at at least one merge of `haskell-updates` into `master` every two weeks.
- * We only do the merge if the `mergeable` job is succeeding on hydra.
-@@ -208,8 +208,9 @@ Here are some additional tips that didn't fit in above.
-     mass-rebuilds on the `haskell-updates` jobset.
- 
- -   Make sure never to update the Hackage package hashes in
--    `pkgs/data/misc/hackage/`, or the pinned Stackage Nightly versions on the
--    release branches (like `release-21.05`).
-+    [`pkgs/data/misc/hackage/`](../../../pkgs/data/misc/hackage/), or the
-+    pinned Stackage Nightly versions on the release branches (like
-+    `release-21.05`).
- 
-     This means that the
-     [`update-hackage.sh`](../../../maintainers/scripts/haskell/update-hackage.sh)
-@@ -219,7 +220,7 @@ Here are some additional tips that didn't fit in above.
- 
-     However, changing other files in `./.` and regenerating the package set is encouraged.
-     This can be done with
--    [`regenerated-hackage-packages.sh`](../../../maintainers/scripts/haskell/regenerated-hackage-packages.sh)
-+    [`regenerate-hackage-packages.sh`](../../../maintainers/scripts/haskell/regenerate-hackage-packages.sh)
-     as described above.
- 
- ## Contributor Workflow
+diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable.nix b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
+index 1ec16eaf5eb4..00bd9061f01a 100644
+--- a/pkgs/development/haskell-modules/cabal2nix-unstable.nix
++++ b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
+@@ -8,10 +8,10 @@
+ }:
+ mkDerivation {
+   pname = "cabal2nix";
+-  version = "unstable-2021-05-06";
++  version = "unstable-2021-05-28";
+   src = fetchzip {
+-    url = "https://github.com/NixOS/cabal2nix/archive/b598bc4682b0827554b5780acdd6f948d320283b.tar.gz";
+-    sha256 = "04afm56cyhj2l41cvq4z11k92jjchr21a8vg9pjaz438pma7jgw1";
++    url = "https://github.com/NixOS/cabal2nix/archive/5fb325e094af91328e02cc2ecfd211feaeb135a7.tar.gz";
++    sha256 = "1zbd336s99rgk24yjqlp012d0f66s5nf190sjmsl7mfhqx9j2y4l";
+   };
+   isLibrary = true;
+   isExecutable = true;
