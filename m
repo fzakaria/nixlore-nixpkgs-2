@@ -1,51 +1,31 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] nixosTests.vscodium: rename machines
-Date: Wed, 19 May 2021 12:35:24 +0000
-Message-ID: <123680.patch.2a04ae8b1252@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] nixosTests.vscodium: wait for different text
+Date: Wed, 19 May 2021 12:35:25 +0000
+Message-ID: <123680.patch.7201052de201@nixpkgs.nixlore.dev>
 In-Reply-To: <123680@nixpkgs.nixlore.dev>
 References: <123680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123680/commits/2a04ae8b125285ed980722614e75e220ee9847c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123680/commits/7201052de20144b11c4ef1eec7c29cb562257cb3
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/vscodium.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ nixos/tests/vscodium.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/tests/vscodium.nix b/nixos/tests/vscodium.nix
-index e217c1ec80f9..565296a5a738 100644
+index 565296a5a738..a572181b88e6 100644
 --- a/nixos/tests/vscodium.nix
 +++ b/nixos/tests/vscodium.nix
-@@ -1,6 +1,6 @@
- let
-   tests = {
--    vscodium-wayland = { pkgs, ... }: {
-+    wayland = { pkgs, ... }: {
-       imports = [ ./common/wayland-cage.nix ];
+@@ -39,7 +39,7 @@ let
+         machine.wait_for_unit('graphical.target')
+         machine.wait_until_succeeds('pgrep -x codium')
  
-       services.cage.program = ''
-@@ -11,7 +11,7 @@ let
+-        machine.wait_for_text('VSCodium')
++        machine.wait_for_text('File')
+         machine.screenshot('start_screen')
  
-       fonts.fonts = with pkgs; [ dejavu_fonts ];
-     };
--    vscodium-xorg = { pkgs, ... }: {
-+    xorg = { pkgs, ... }: {
-       imports = [ ./common/user-account.nix ./common/x11.nix ];
- 
-       virtualisation.memorySize = 2047;
-@@ -25,7 +25,10 @@ let
- 
-   mkTest = name: machine:
-     import ./make-test-python.nix ({ pkgs, ... }: {
--      inherit name machine;
-+      inherit name;
-+
-+      nodes = { "${name}" = machine; };
-+
-       meta = with pkgs.lib.maintainers; {
-         maintainers = [ synthetica turion ];
-       };
+         test_string = 'testfile'
