@@ -1,13 +1,13 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "mjsir911" <mjsir911@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] php.buildEnv: Provide a `dev` output with utilities pointing to us
-Date: Wed, 19 May 2021 14:07:35 +0000
-Message-ID: <123535.rc635274263@nixpkgs.nixlore.dev>
+Date: Wed, 19 May 2021 14:18:44 +0000
+Message-ID: <123535.rc635284696@nixpkgs.nixlore.dev>
 In-Reply-To: <123535.rc635233445@nixpkgs.nixlore.dev>
 References: <123535@nixpkgs.nixlore.dev> <123535.rc635233445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123535#discussion_r635274263
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123535#discussion_r635284696
+X-GitHub-Login: mjsir911
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -        }; # pass the defaults
 > +          outputs = [ "out" ] ++ secondaryOutputs;
 
-This makes sure that `"out"` is always present in the list - the user could supply a list without it, but we always need it. I suppose we could just always add it and run `lib.unique` on the list instead.
+I see! does it ever make sense to have an `outputs` provided to `symlinkJoin` that does not contain `"out"`?
+
+Maybe it would make more sense to have `secondaryOutputs` be an argument to symlinkJoin, and you have a guarantee that you can't ever not include `out` in the outputs
