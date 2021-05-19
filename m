@@ -1,29 +1,33 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtl8814au: move to a more maintained fork
-Date: Wed, 19 May 2021 06:29:21 +0000
-Message-ID: <123632.rc634947388@nixpkgs.nixlore.dev>
-In-Reply-To: <123632.rc634946311@nixpkgs.nixlore.dev>
-References: <123632@nixpkgs.nixlore.dev> <123632.rc634946311@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] androidStudioPackages.{beta, canary}: update
+Date: Wed, 19 May 2021 06:34:40 +0000
+Message-ID: <123633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123632#discussion_r634947388
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123633
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/rtl8814au/default.nix b/pkgs/os-specific/linux/rtl8814au/default.nix
-> @@ -31,9 +31,8 @@ stdenv.mkDerivation rec {
-> [...]
->    meta = with lib; {
->      description = "Realtek 8814AU USB WiFi driver";
-> -    homepage = "https://github.com/zebulon2/rtl8814au";
-> -    license = licenses.gpl2;
-> +    homepage = "https://github.com/morrownr/8814au";
-> +    license = licenses.gpl2Only;
->      maintainers = [ maintainers.lassulus ];
-> -    platforms = [ "x86_64-linux" "i686-linux" ];
+###### Motivation for this change
 
-The fork supports `aarch64`, so no need to isolate platforms to `x86_64` and `i686`.
+Update Android Studio packages to use latest available versions.
 
-I could set it to `platforms.linux` but wouldn't that be redundant since this is in the `os-specific/linux` directory?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123633
+base-commit: f4e14c17968bfcfca84f06ff05f15709cd72ac39
