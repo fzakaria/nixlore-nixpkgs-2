@@ -1,15 +1,17 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "bhankas" <bhankas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] spidermonkey_1_8_5: drop
-Date: Fri, 07 May 2021 16:55:50 +0000
-Message-ID: <117094.merged.1620406550@nixpkgs.nixlore.dev>
-In-Reply-To: <117094@nixpkgs.nixlore.dev>
-References: <117094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/plasma5: make it run using systemd and wayland
+Date: Wed, 19 May 2021 13:04:16 +0000
+Message-ID: <117102.c844086142@nixpkgs.nixlore.dev>
+In-Reply-To: <117102@nixpkgs.nixlore.dev>
+References: <117102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117094
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117102#issuecomment-844086142
+X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd609e7a1c48e324c1779a6845ef0f7e6face24e.
+@peterhoeg I am wondering if I can help test this, as branch off for 21.05 is scheduled for 21st May (2 days from now).
+
+Of course, we are all volunteers so if its not done, it won't really matter.
