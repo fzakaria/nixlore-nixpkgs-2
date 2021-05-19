@@ -1,50 +1,43 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform_0_15: 0.15.3 -> 0.15.4
-Date: Wed, 19 May 2021 21:30:18 +0000
-Message-ID: <123734.patch.f6d57e237a3d@nixpkgs.nixlore.dev>
-In-Reply-To: <123734@nixpkgs.nixlore.dev>
-References: <123734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlc: init at 1.11
+Date: Wed, 19 May 2021 21:30:19 +0000
+Message-ID: <123613.rc635597690@nixpkgs.nixlore.dev>
+In-Reply-To: <123613.patch.9bc16d2c92c8@nixpkgs.nixlore.dev>
+References: <123613@nixpkgs.nixlore.dev> <123613.patch.9bc16d2c92c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123734/commits/f6d57e237a3df8acb9c1d334f9c6fe4fdcf767c3
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123613#discussion_r635597690
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/terraform/default.nix  | 6 +++---
- .../networking/cluster/terraform/provider-path-0_15.patch   | 6 +++---
- 2 files changed, 6 insertions(+), 6 deletions(-)
+> diff --git a/pkgs/tools/misc/wlc/default.nix b/pkgs/tools/misc/wlc/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +  version = "1.11";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "sha256:0ysx250v2qycy1m3jj0wxmyf2f5n8fxf6br69vcbyq2cnqw609nx";
+> +  };
+> +
+> +  propagatedBuildInputs = [ argcomplete python-dateutil requests pyxdg pre-commit pytest pytest-cov responses twine ];
 
-diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-index 3b55c99b263b..2a4f10a8f117 100644
---- a/pkgs/applications/networking/cluster/terraform/default.nix
-+++ b/pkgs/applications/networking/cluster/terraform/default.nix
-@@ -164,9 +164,9 @@ in rec {
-   });
- 
-   terraform_0_15 = pluggable (generic {
--    version = "0.15.3";
--    sha256 = "12dny8f89ry75ljarhdqlwgzv6py75s1wcmb62n5fp9nk03bjf2p";
--    vendorSha256 = "13ap1arn81lcxry08j42ck6lgvdcvdxgah6d40pmpkzkw9jcf55b";
-+    version = "0.15.4";
-+    sha256 = "14pxnmxy0c7idn8vgns70fxm2835gbz5vd1hmwzvhm394vr62frp";
-+    vendorSha256 = "12hrpxay6k3kz89ihyhl91c4lw4wp821ppa245w9977fq09fhnx0";
-     patches = [ ./provider-path-0_15.patch ];
-     passthru = { inherit plugins; };
-   });
-diff --git a/pkgs/applications/networking/cluster/terraform/provider-path-0_15.patch b/pkgs/applications/networking/cluster/terraform/provider-path-0_15.patch
-index 1896d6018f05..318df9ab69a8 100644
---- a/pkgs/applications/networking/cluster/terraform/provider-path-0_15.patch
-+++ b/pkgs/applications/networking/cluster/terraform/provider-path-0_15.patch
-@@ -1,6 +1,6 @@
--diff -Naur terraform.old/command/init.go terraform.new/command/init.go
----- terraform.old/command/init.go
--+++ terraform.new/command/init.go
-+diff -Naur terraform.old/internal/command/init.go terraform.new/internal/command/init.go
-+--- terraform.old/internal/command/init.go
-++++ terraform.new/internal/command/init.go
- @@ -3,6 +3,7 @@
-  import (
-  	"context"
+really long, testing inputs should go in checkInputs
+```suggestion
+  propagatedBuildInputs = [
+    argcomplete
+    python-dateutil
+    requests
+    pyxdg
+    pre-commit
+    responses
+    twine
+  ];
+    
+    checkInputs = [
+      pytestCheckHook
+      pytest-cov
+   ]
+```
