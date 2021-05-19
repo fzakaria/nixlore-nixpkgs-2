@@ -1,15 +1,17 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "Tomahna" <Tomahna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gambit: Fails to build since deterministically built gcc PR merge
-Date: Wed, 19 May 2021 17:57:29 +0000
-Message-ID: <123685.c844337386@nixpkgs.nixlore.dev>
-In-Reply-To: <123685@nixpkgs.nixlore.dev>
-References: <123685@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_metals:_0.10.2_=E2=86=92_0.10.3?=
+Date: Wed, 19 May 2021 17:59:07 +0000
+Message-ID: <123578.r663508884@nixpkgs.nixlore.dev>
+In-Reply-To: <123578@nixpkgs.nixlore.dev>
+References: <123578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123685#issuecomment-844337386
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123578#pullrequestreview-663508884
+X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's working in my repo/branch https://github.com/MuKnIO/nixpkgs/tree/alpha but #114449 is blocked because I can't get #116275 is blocked by RFC0091 https://github.com/NixOS/rfcs/pull/91 having no support.
+Approved.
+
+Reviewed-by: Tomahna <Tomahna@users.noreply.github.com>
