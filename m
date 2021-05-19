@@ -1,31 +1,40 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] elixir_ls: update to new mixRelease api
-Date: Wed, 19 May 2021 01:30:35 +0000
-Message-ID: <123606.patch.b403911ad0fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] beam: fix documentation
+Date: Wed, 19 May 2021 01:30:36 +0000
+Message-ID: <123606.patch.4dd198480e25@nixpkgs.nixlore.dev>
 In-Reply-To: <123606@nixpkgs.nixlore.dev>
 References: <123606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123606/commits/b403911ad0fe21198fd5f877157f1e8fc52645e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123606/commits/4dd198480e254c7c3372a83ded92b6c035e28ec2
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/beam-modules/elixir_ls.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ doc/languages-frameworks/beam.section.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/beam-modules/elixir_ls.nix b/pkgs/development/beam-modules/elixir_ls.nix
-index b61db92584d1..5afab0e1babd 100644
---- a/pkgs/development/beam-modules/elixir_ls.nix
-+++ b/pkgs/development/beam-modules/elixir_ls.nix
-@@ -14,7 +14,7 @@ mixRelease rec {
-     fetchSubmodules = true;
-   };
+diff --git a/doc/languages-frameworks/beam.section.md b/doc/languages-frameworks/beam.section.md
+index 2a4753a11991..959f956570a2 100644
+--- a/doc/languages-frameworks/beam.section.md
++++ b/doc/languages-frameworks/beam.section.md
+@@ -80,7 +80,7 @@ let
+   version = "0.0.1";
+   mixEnv = "prod";
  
--  mixDeps = fetchMixDeps {
-+  mixFodDeps = fetchMixDeps {
+-  mixDeps = packages.fetchMixDeps {
++  mixFodDeps = packages.fetchMixDeps {
      pname = "mix-deps-${pname}";
-     inherit src version;
-     sha256 = "0r9x223imq4j9pn9niskyaybvk7jmq8dxcyzk7kwfsi128qig1a1";
+     inherit src mixEnv version;
+     # nix will complain and tell you the right value to replace this with
+@@ -124,7 +124,7 @@ let
+ 
+ 
+ in packages.mixRelease {
+-  inherit src pname version mixEnv mixDeps;
++  inherit src pname version mixEnv mixFodDeps;
+   # if you have build time environment variables add them here
+   MY_ENV_VAR="my_value";
+   preInstall = ''
