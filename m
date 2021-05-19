@@ -1,32 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adwaita-qt: 1.1.4 -> 1.3.0
-Date: Wed, 19 May 2021 06:24:51 +0000
-Message-ID: <123629.c843783325@nixpkgs.nixlore.dev>
-In-Reply-To: <123629@nixpkgs.nixlore.dev>
-References: <123629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8814au: move to a more maintained fork
+Date: Wed, 19 May 2021 06:27:09 +0000
+Message-ID: <123632.rc634946311@nixpkgs.nixlore.dev>
+In-Reply-To: <123632.patch.4e045f313b58@nixpkgs.nixlore.dev>
+References: <123632@nixpkgs.nixlore.dev> <123632.patch.4e045f313b58@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123629#issuecomment-843783325
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123632#discussion_r634946311
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123629` at e4dc552a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/rtl8814au/default.nix b/pkgs/os-specific/linux/rtl8814au/default.nix
+> @@ -31,9 +31,8 @@ stdenv.mkDerivation rec {
+> [...]
+>    meta = with lib; {
+>      description = "Realtek 8814AU USB WiFi driver";
+> -    homepage = "https://github.com/zebulon2/rtl8814au";
+> -    license = licenses.gpl2;
+> +    homepage = "https://github.com/morrownr/8814au";
+> +    license = licenses.gpl2Only;
+>      maintainers = [ maintainers.lassulus ];
+> -    platforms = [ "x86_64-linux" "i686-linux" ];
 
-  2 packages built successfully:
-
-- adwaita-qt
-- tests.trivial
-
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `pantheon`.
-Near pkgs/data/themes/adwaita-qt/default.nix:9:3:
-```
-  |
-9 | , pantheon
-  |   ^
-```
+Why is this removed?
