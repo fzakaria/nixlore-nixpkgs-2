@@ -1,15 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pihole-ftl: init at 5.8.1
-Date: Wed, 19 May 2021 06:15:11 +0000
-Message-ID: <108055.r662789787@nixpkgs.nixlore.dev>
-In-Reply-To: <108055@nixpkgs.nixlore.dev>
-References: <108055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/swap: add discardPolicy option
+Date: Wed, 19 May 2021 11:57:17 +0000
+Message-ID: <107728.rc635168146@nixpkgs.nixlore.dev>
+In-Reply-To: <107728.rc634244945@nixpkgs.nixlore.dev>
+References: <107728@nixpkgs.nixlore.dev> <107728.rc634244945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108055#pullrequestreview-662789787
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107728#discussion_r635168146
+X-GitHub-Login: ThibautMarty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, haven't tested this though.
+> diff --git a/nixos/modules/config/swap.nix b/nixos/modules/config/swap.nix
+> @@ -114,6 +114,18 @@ let
+> [...]
+> +        default = null;
+> +        example = "once";
+> +        type = types.nullOr (types.enum ["once" "pages" "both" ]);
+> +        description = ''
+> +        Specify the discard policy for the swap device. If "once", then the whole swap space is
+> +        discarded at swapon invocation. If "pages", asynchronous discard on freed pages is performed,
+> +        before returning to the available pages pool. With "both", both policies are activated.  See
+> +        swapon(8) for more information.
+
+Please add two spaces for indentation like in the suggestion and others multiline blocks https://github.com/NixOS/nixpkgs/blob/4bda1320a4e066e365482619ba649977b35c9fc4/nixos/modules/config/swap.nix#L17-L27.
