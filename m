@@ -1,20 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zuki-themes: 3.36-4 -> 3.38-1
-Date: Wed, 19 May 2021 12:47:05 +0000
-Message-ID: <123676.c844071513@nixpkgs.nixlore.dev>
-In-Reply-To: <123676@nixpkgs.nixlore.dev>
-References: <123676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: allow 'pipe' and 'pipe2' SystemCallFilters
+Date: Wed, 19 May 2021 12:49:43 +0000
+Message-ID: <123649.rc635206501@nixpkgs.nixlore.dev>
+In-Reply-To: <123649.rc635203392@nixpkgs.nixlore.dev>
+References: <123649@nixpkgs.nixlore.dev> <123649.rc635203392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123676#issuecomment-844071513
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123649#discussion_r635206501
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123676` at 76bf46af run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/web-servers/nginx/default.nix b/nixos/modules/services/web-servers/nginx/default.nix
+> @@ -859,7 +859,7 @@ in
+>          PrivateMounts = true;
+>          # System Call Filtering
+>          SystemCallArchitectures = "native";
+> -        SystemCallFilter = "~@cpu-emulation @debug @keyring @ipc @mount @obsolete @privileged @setuid";
+> +        SystemCallFilter = [ "~@cpu-emulation @debug @keyring @ipc @mount @obsolete @privileged @setuid" "pipe" "pipe2" ];
 
-  2 packages built successfully:
-
-- tests.trivial
-- zuki-themes
+Correct, also already blocked due to @ipc.
