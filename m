@@ -1,53 +1,24 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] harfbuzz: support cross-compilation by disabling introspection
-Date: Wed, 19 May 2021 18:24:12 +0000
-Message-ID: <123712.patch.dd28a8617d76@nixpkgs.nixlore.dev>
-In-Reply-To: <123712@nixpkgs.nixlore.dev>
-References: <123712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cryptography: add missing libiconv build dependency on darwin
+Date: Wed, 19 May 2021 18:32:31 +0000
+Message-ID: <123706.rc635490144@nixpkgs.nixlore.dev>
+In-Reply-To: <123706.rc635465875@nixpkgs.nixlore.dev>
+References: <123706@nixpkgs.nixlore.dev> <123706.rc635465875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123712/commits/dd28a8617d76ba2f0356e8393c6b936ef46ea5cd
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123706#discussion_r635490144
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also discussion about this in the WIP PR from @Ericson2314:
-- https://github.com/NixOS/nixpkgs/pull/88222
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -1590,7 +1590,9 @@ in {
+>  
+>    cryptacular = callPackage ../development/python-modules/cryptacular { };
+>  
+> -  cryptography = callPackage ../development/python-modules/cryptography { };
+> +  cryptography = callPackage ../development/python-modules/cryptography {
+> +    inherit (pkgs.darwin) libiconv;
 
-Related issue:
-- https://github.com/NixOS/nixpkgs/issues/72868
----
- pkgs/development/libraries/harfbuzz/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-index ed582248dfe5..7376611e1db9 100644
---- a/pkgs/development/libraries/harfbuzz/default.nix
-+++ b/pkgs/development/libraries/harfbuzz/default.nix
-@@ -28,6 +28,7 @@ let
-   inherit (lib) optional optionals optionalString;
-   mesonFeatureFlag = opt: b:
-     "-D${opt}=${if b then "enabled" else "disabled"}";
-+  isNativeCompilation = stdenv.buildPlatform == stdenv.hostPlatform;
- in
- 
- stdenv.mkDerivation {
-@@ -56,6 +57,7 @@ stdenv.mkDerivation {
-     (mesonFeatureFlag "graphite" withGraphite2)
-     (mesonFeatureFlag "icu" withIcu)
-     (mesonFeatureFlag "coretext" withCoreText)
-+    (mesonFeatureFlag "introspection" isNativeCompilation)
-   ];
- 
-   nativeBuildInputs = [
-@@ -71,7 +73,8 @@ stdenv.mkDerivation {
-   ];
- 
-   buildInputs = [ glib freetype cairo ] # recommended by upstream
--    ++ lib.optionals withCoreText [ ApplicationServices CoreText ];
-+    ++ lib.optionals withCoreText [ ApplicationServices CoreText ]
-+    ++ lib.optionals isNativeCompilation [ gobject-introspection ];
- 
-   propagatedBuildInputs = optional withGraphite2 graphite2
-     ++ optionals withIcu [ icu harfbuzz ];
+Oops, my bad, sorry :o My mind was in `all-packages.nix` but this is obviously for `python-packages.nix`.
