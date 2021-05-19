@@ -1,33 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetds: 1.2.18 -> 1.2.21
-Date: Wed, 19 May 2021 19:17:03 +0000
-Message-ID: <120995.r663575291@nixpkgs.nixlore.dev>
-In-Reply-To: <120995@nixpkgs.nixlore.dev>
-References: <120995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/duplicity: enable to prevent backup from growing infinitely
+Date: Wed, 19 May 2021 19:49:04 +0000
+Message-ID: <120622.rc635538522@nixpkgs.nixlore.dev>
+In-Reply-To: <120622.rc633119508@nixpkgs.nixlore.dev>
+References: <120622@nixpkgs.nixlore.dev> <120622.rc633119508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120995#pullrequestreview-663575291
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120622#discussion_r635538522
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/backup/duplicity.nix b/nixos/modules/services/backup/duplicity.nix
+> @@ -82,14 +83,61 @@ in {
+> [...]
+> +        description = ''
+> +          If non-null, delete all backups sets that are older than the count:th last full
+> +          backup (in other words, keep the last count full backups and
+> +          associated incremental sets).
+> +        '';
+> +      };
+> +      maxIncr = mkOption {
+> +        type= types.nullOr types.int;
 
-LGTM
-
-failures are broken on target branch
-```
-https://github.com/NixOS/nixpkgs/pull/120995
-
-2 packages marked as broken and skipped:
-postgresql11Packages.tds_fdw postgresqlPackages.tds_fdw
-
-1 package failed to build:
-pgloader
-
-11 packages built:
-check-mssql-health freetds perl530Packages.DBDsybase perl532Packages.DBDsybase php73Extensions.pdo_dblib php74Extensions.pdo_dblib php80Extensions.pdo_dblib rubyPackages.tiny_tds rubyPackages_2_6.tiny_tds rubyPackages_3_0.tiny_tds sqsh
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+done
