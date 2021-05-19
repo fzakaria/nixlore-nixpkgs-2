@@ -1,16 +1,16 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ruby: improve reproducibility of gem builds
-Date: Wed, 19 May 2021 21:21:05 +0000
-Message-ID: <123732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ruby: improve reproducibility of gem builds
+Date: Wed, 19 May 2021 21:21:06 +0000
+Message-ID: <123732.patch.44d976907019@nixpkgs.nixlore.dev>
+In-Reply-To: <123732@nixpkgs.nixlore.dev>
+References: <123732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123732/commits/44d9769070193841bc56c49f66ad98390e1881e1
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 By default, the gem build will leave a path like:
   lib/ruby/gems/2.7.0/gems/racc-1.5.2/ext/racc/cparse/.gem.20210503-6-csuqdb
@@ -20,24 +20,21 @@ efforts
 
 see #123718
 
-This is the tmp directory here https://github.com/ruby/ruby/blob/adcbae8d49ec04d365ce13274783b1495c3c7d0e/lib/rubygems/ext/ext_conf_builder.rb#L15
-https://github.com/ruby/ruby/blob/adcbae8d49ec04d365ce13274783b1495c3c7d0e/lib/tmpdir.rb#L140
-that is not collected correctly.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123732
-base-commit: 8dcec3422ec0cb09a82c16c0777094067bbaf3fd
+ pkgs/development/ruby-modules/gem/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/ruby-modules/gem/default.nix b/pkgs/development/ruby-modules/gem/default.nix
+index c8dba5142082..8146744e9fdd 100644
+--- a/pkgs/development/ruby-modules/gem/default.nix
++++ b/pkgs/development/ruby-modules/gem/default.nix
+@@ -218,7 +218,7 @@ stdenv.mkDerivation ((builtins.removeAttrs attrs ["source"]) // {
+     # looks like useless files which break build repeatability and consume space
+     pushd $out/${ruby.gemPath}
+     find doc/ -iname created.rid -delete -print
+-    find gems/*/ext/ extensions/ \( -iname Makefile -o -iname mkmf.log -o -iname gem_make.out \) -delete -print
++    find gems/*/ext/ extensions/ \( -iname Makefile -o -iname mkmf.log -o -iname gem_make.out -o \( -type d -regex '.*/.gem\.[0-9]+-.*' \) \) -delete -print
+     ${if keepGemCache then "" else "rm -fvr cache"}
+     popd
+ 
