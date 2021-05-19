@@ -1,19 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] koka: 2.1.1 -> 2.1.2
-Date: Wed, 19 May 2021 12:10:51 +0000
-Message-ID: <123574.c844042541@nixpkgs.nixlore.dev>
-In-Reply-To: <123574@nixpkgs.nixlore.dev>
-References: <123574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.karton-dashboard: 1.1.0 -> 1.2.0
+Date: Wed, 19 May 2021 12:11:20 +0000
+Message-ID: <123666.r663116150@nixpkgs.nixlore.dev>
+In-Reply-To: <123666@nixpkgs.nixlore.dev>
+References: <123666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123574#issuecomment-844042541
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123666#pullrequestreview-663116150
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123574` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
+Change looks good to me.
 
-- koka
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
