@@ -1,27 +1,22 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monero-gui: 0.17.2.1 -> 0.17.2.2
-Date: Thu, 20 May 2021 21:29:38 +0000
-Message-ID: <123832.r664912082@nixpkgs.nixlore.dev>
-In-Reply-To: <123832@nixpkgs.nixlore.dev>
-References: <123832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ytmdesktop: init at 1.13.0
+Date: Thu, 20 May 2021 21:30:51 +0000
+Message-ID: <123829.r664912863@nixpkgs.nixlore.dev>
+In-Reply-To: <123829@nixpkgs.nixlore.dev>
+References: <123829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123832#pullrequestreview-664912082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123829#pullrequestreview-664912863
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-diff LGTM
-gui launches fine
+you need to add an entry to `pkgs/top-level/all-packages.nix` for this to be discoverable:
 
 ```
-https://github.com/NixOS/nixpkgs/pull/123832
+Link to currently reviewing PR:
+https://github.com/NixOS/nixpkgs/pull/123829
 
-1 package built:
-monero-gui
+$ nix-shell /home/jon/.cache/nixpkgs-review/pr-123829/shell.nix
 ```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
