@@ -1,29 +1,26 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pysideShiboken: fix build with python 3.9
-Date: Thu, 20 May 2021 18:48:57 +0000
-Message-ID: <123778.rc636380445@nixpkgs.nixlore.dev>
-In-Reply-To: <123778.patch.987fcf52cf2e@nixpkgs.nixlore.dev>
-References: <123778@nixpkgs.nixlore.dev> <123778.patch.987fcf52cf2e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pysmf: fix build with python 3.9
+Date: Thu, 20 May 2021 18:49:10 +0000
+Message-ID: <123776.r664780682@nixpkgs.nixlore.dev>
+In-Reply-To: <123776@nixpkgs.nixlore.dev>
+References: <123776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123778#discussion_r636380445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123776#pullrequestreview-664780682
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyside/shiboken.nix b/pkgs/development/python-modules/pyside/shiboken.nix
-> @@ -39,8 +42,17 @@ buildPythonPackage rec {
-> [...]
->    '';
->  
-> -  # gcc6 patch was also sent upstream: https://github.com/pyside/Shiboken/pull/86
-> -  patches = [ ./gcc6.patch ] ++ (lib.optional (isPy35 || isPy36 || isPy37) ./shiboken_py35.patch);
-> +  patches = [
-> +    # gcc6 patch was also sent upstream: https://github.com/pyside/Shiboken/pull/86
-> +    ./gcc6.patch
-> +    (lib.optional (isPy35 || isPy36 || isPy37 || isPy38 || isPy39 ) ./shiboken_py35.patch)
+Approved.
 
-```suggestion
-    (lib.optional (pythonAtLeast "3.5") ./shiboken_py35.patch)
-```
+LGTM
+
+Result of nixpkgs-review pr 123776 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+
+- mididings
+- python38Packages.pysmf
+- python39Packages.pysmf
+- tests.trivial
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
