@@ -1,35 +1,27 @@
-From: "Malte Voos" <malte@malvo.org>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add malvo
-Date: Thu, 20 May 2021 17:18:23 +0000
-Message-ID: <123815.patch.e6f10e2c364d@nixpkgs.nixlore.dev>
-In-Reply-To: <123815@nixpkgs.nixlore.dev>
-References: <123815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] (linux_testing_)bcachefs(-tools): 5.9.0-2020.11.20 -> 5.13-2021-07-08
+Date: Thu, 20 May 2021 17:18:40 +0000
+Message-ID: <123765.rc636306402@nixpkgs.nixlore.dev>
+In-Reply-To: <123765.rc635740631@nixpkgs.nixlore.dev>
+References: <123765@nixpkgs.nixlore.dev> <123765.rc635740631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123815/commits/e6f10e2c364da8c3f2bd595ccd3bcb68594d8f39
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123765#discussion_r636306402
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+> @@ -1,18 +1,29 @@
+> [...]
+> +      name = "bcachefs-${commit}";
+> +      patch = fetchpatch {
+> +        name = "bcachefs-${commit}.diff";
+> +        url = "https://evilpiepirate.org/git/bcachefs.git/rawdiff/?id=${commit}&id2=v${lib.versions.major kernel.version}.${lib.versions.minor kernel.version}";
+> +        sha256 = diffHash;
+> +      };
+> +      extraConfig = "BCACHEFS_FS m";
+> +    }; in [ bcachefs-patch ] ++ lib.remove bcachefs-patch kernelPatches;
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1f3f409c808c..1decc31cebe3 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6104,6 +6104,12 @@
-     githubId = 2914269;
-     name = "Malo Bourgon";
-   };
-+  malvo = {
-+    email = "malte@malvo.org";
-+    github = "malte-v";
-+    githubId = 34393802;
-+    name = "Malte Voos";
-+  };
-   malyn = {
-     email = "malyn@strangeGizmo.com";
-     github = "malyn";
+Nope, it runs fine for me, even without the filter
