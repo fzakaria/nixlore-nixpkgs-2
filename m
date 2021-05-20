@@ -1,33 +1,32 @@
-From: "atrares" <atrares@users.noreply.github.com>
+From: "Thirst Man" <aleksandertrares@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode: fix symlink to executable
-Date: Thu, 20 May 2021 16:36:48 +0000
-Message-ID: <123811@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] fix symlink to executable
+Date: Thu, 20 May 2021 16:36:49 +0000
+Message-ID: <123811.patch.7c912dca2a38@nixpkgs.nixlore.dev>
+In-Reply-To: <123811@nixpkgs.nixlore.dev>
+References: <123811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123811/commits/7c912dca2a387436e7f600856eb483d96f83f864
 X-GitHub-Login: atrares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 it doesn't work
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123811
-base-commit: 57c248ec73a1faea95103fadd0a80b15c5ae9b06
+ pkgs/applications/editors/vscode/generic.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 2d8f639a0c61..f9cd9ee7e7de 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -77,7 +77,7 @@ let
+     '' + (if system == "x86_64-darwin" then ''
+       mkdir -p "$out/Applications/${longName}.app" $out/bin
+       cp -r ./* "$out/Applications/${longName}.app"
+-      ln -s "$out/Applications/${longName}.app/Contents/Resources/app/bin/code" $out/bin/${executableName}
++      ln -s "$out/Applications/${longName}.app/Contents/Resources/app/bin/codium" $out/bin/${executableName}
+     '' else ''
+       mkdir -p $out/lib/vscode $out/bin
+       cp -r ./* $out/lib/vscode
