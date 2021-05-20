@@ -1,20 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ducaale" <ducaale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-frdp: 3.37.1-unstable-2020-10-26 -> 3.37.1
-Date: Thu, 20 May 2021 19:29:31 +0000
-Message-ID: <123819.c845416032@nixpkgs.nixlore.dev>
-In-Reply-To: <123819@nixpkgs.nixlore.dev>
-References: <123819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xh: add shell completion, xhs symlink
+Date: Thu, 20 May 2021 19:29:40 +0000
+Message-ID: <123738.c845416143@nixpkgs.nixlore.dev>
+In-Reply-To: <123738@nixpkgs.nixlore.dev>
+References: <123738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123819#issuecomment-845416032
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123738#issuecomment-845416143
+X-GitHub-Login: ducaale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123819` at d083bdd1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- gnome-connections
-- gtk-frdp
+Normally, `compinit` command is needed for zsh completions to start working. Maybe nix requires the installation of additional packages?
+- https://discourse.nixos.org/t/nix-completions-for-zsh/5532
+- https://github.com/nix-community/home-manager/issues/771#issuecomment-520338368
