@@ -1,32 +1,50 @@
-From: "sophrosyne97" <sophrosyne97@users.noreply.github.com>
+From: "sophrosyne97" <joshuaortiz@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wt: 4.2.0 -> 4.5.0
-Date: Thu, 20 May 2021 19:54:45 +0000
-Message-ID: <123826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wt: 4.2.0 -> 4.5.0
+Date: Thu, 20 May 2021 19:54:46 +0000
+Message-ID: <123826.patch.70ebe1771ae0@nixpkgs.nixlore.dev>
+In-Reply-To: <123826@nixpkgs.nixlore.dev>
+References: <123826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123826/commits/70ebe1771ae0d5cc63c1130550eadb1de088cebf
 X-GitHub-Login: sophrosyne97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123826
-base-commit: 6e2c8555ee8bacecdde731ff998c260f97665458
+ pkgs/development/libraries/wt/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/wt/default.nix b/pkgs/development/libraries/wt/default.nix
+index 8887c4410f4c..cb3ceeae2f1c 100644
+--- a/pkgs/development/libraries/wt/default.nix
++++ b/pkgs/development/libraries/wt/default.nix
+@@ -21,7 +21,7 @@ let
+       buildInputs = [
+         boost doxygen qt48Full libharu
+         pango fcgi firebird libmysqlclient postgresql graphicsmagick glew
+-        openssl pcre
++        openssl pcre harfbuzz
+       ];
+ 
+       cmakeFlags = [
+@@ -32,8 +32,6 @@ let
+         "-DWT_WRASTERIMAGE_IMPLEMENTATION=GraphicsMagick"
+         "-DGM_PREFIX=${graphicsmagick}"
+       ]
+-      ++ lib.optional (harfbuzz != null)
+-        "-DHARFBUZZ_INCLUDE_DIR=${harfbuzz.dev}/include"
+       ++ lib.optional (libmysqlclient != null)
+         "-DMYSQL_PREFIX=${libmysqlclient}";
+ 
+@@ -52,7 +50,7 @@ in {
+   };
+ 
+   wt4 = generic {
+-    version = "4.2.0";
+-    sha256 = "0zrrdjz0sa8hrmybjp4aap1lcqcqvsicd7dj49zj1m5k8gnfpm4v";
++    version = "4.5.0";
++    sha256 = "16svzdma2mc2ggnpy5z7m1ggzhd5nrccmmj8xnc7bd1dd3486xwv";
+   };
+ }
