@@ -1,47 +1,46 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libslirp: 4.4.0 -> 4.5.0
-Date: Thu, 20 May 2021 08:59:18 +0000
-Message-ID: <123783.patch.da5166f91cd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] slirp4netns: 1.1.9 -> 1.1.10
+Date: Thu, 20 May 2021 08:59:19 +0000
+Message-ID: <123783.patch.63f0b0911813@nixpkgs.nixlore.dev>
 In-Reply-To: <123783@nixpkgs.nixlore.dev>
 References: <123783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123783/commits/da5166f91cd863f0a70b5b3e72cee933485dc5fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123783/commits/63f0b0911813f0d76ace857b314796c575f111ed
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/slirp/libslirp/-/releases/v4.5.0
+https://github.com/rootless-containers/slirp4netns/releases/tag/v1.1.10
 ---
- pkgs/development/libraries/libslirp/default.nix | 7 ++++---
+ pkgs/tools/networking/slirp4netns/default.nix | 7 ++++---
  1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libslirp/default.nix b/pkgs/development/libraries/libslirp/default.nix
-index 8bd74d292430..5da6cf6bbbcb 100644
---- a/pkgs/development/libraries/libslirp/default.nix
-+++ b/pkgs/development/libraries/libslirp/default.nix
+diff --git a/pkgs/tools/networking/slirp4netns/default.nix b/pkgs/tools/networking/slirp4netns/default.nix
+index 4a0b3c133942..c24b9a860e17 100644
+--- a/pkgs/tools/networking/slirp4netns/default.nix
++++ b/pkgs/tools/networking/slirp4netns/default.nix
 @@ -1,4 +1,5 @@
 -{ lib, stdenv
 +{ lib
 +, stdenv
- , fetchFromGitLab
- , meson
- , ninja
-@@ -8,14 +9,14 @@
+ , fetchFromGitHub
+ , autoreconfHook
+ , pkg-config
+@@ -11,13 +12,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "libslirp";
--  version = "4.4.0";
-+  version = "4.5.0";
+   pname = "slirp4netns";
+-  version = "1.1.9";
++  version = "1.1.10";
  
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "slirp";
-     repo = pname;
+   src = fetchFromGitHub {
+     owner = "rootless-containers";
+     repo = "slirp4netns";
      rev = "v${version}";
--    sha256 = "0abh337jvij664w65zszjql42n720zzfap0ab0amr4qcvkzw7bjx";
-+    sha256 = "sha256-UdKBED7xR0gDf3aj3+6I62CnAwGP7XxskaFzWeUUkkk=";
+-    sha256 = "sha256-jUxAkC9nMiDiHKyKtmdtOEyb9jqOEiy5D3NqymluX28=";
++    sha256 = "sha256-Qk5a8h9IkLwYRmPL8pFlyVsQ/xMZ2/wkq8zZ7yfrLEQ=";
    };
  
-   nativeBuildInputs = [ meson ninja pkg-config ];
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
