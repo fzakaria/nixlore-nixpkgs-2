@@ -1,37 +1,47 @@
-From: "evils" <evils@users.noreply.github.com>
+From: "johnae" <johnae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: hollywood
-Date: Thu, 20 May 2021 15:31:33 +0000
-Message-ID: <123808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qutebrowser: support for webrtc pipewire (needed for wayland native screen sharing support)
+Date: Thu, 20 May 2021 15:33:55 +0000
+Message-ID: <123724.c845226163@nixpkgs.nixlore.dev>
+In-Reply-To: <123724@nixpkgs.nixlore.dev>
+References: <123724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123808
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123724#issuecomment-845226163
+X-GitHub-Login: johnae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Fill your console with Hollywood melodrama technobabble
+On sway you need xdg-desktop-portal-wlr or it won't work. Also, while
+Google meet supposedly works in QTWebEngine (needs hangouts extension which
+should be part of 5.15.3) I can't get it to work.
 
-**Metadata**
+I've successfully tested screen sharing on Mozillas gum test page here:
 
-* homepage URL: "https://hollywood.computer"
-* source URL: "https://github.com/dustinkirkland/hollywood"
-* license: asl20
-* platforms: linux (base script is bash so presumably unix, but the more dependencies the better so...)
+https://mozilla.github.io/webrtc-landing/gum_test.html
 
-###### Notes
+Den tors 20 maj 2021 15:53Michele Guerini Rocco ***@***.***>
+skrev:
 
-i saw @FlorianFranzen opened https://github.com/dustinkirkland/hollywood/pull/45
-
-and i've had a go at trying to package it a while ago
-https://github.com/evils/nixpkgs/commit/b23d6e6ca847bd35c142392213f53606846c7388 (this doesn't work)
-
-as i can't seem to find that Florian on other nix related communication channels,
-and mentioning my prior work on the upstream PR seems off-topic
-
-i'm opening this PR in hopes of my prior work being of use
-and maybe get a working package in nixpkgs, because i definitely miss it :P
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/123808
+> I've tried to test this but it didn't go well, I'm not a wayland guy so
+> that's expected.
+>
+> Here's what I tried to do. I've built qutewebengine and qutebrowser, which
+> did work, installed sway with
+>
+> programs.sway.enable = true;
+> services.pipewire.enable = true;
+> xdg.portal.enable = true;
+>
+> tried sharing the desktop in a Jitsi meeting. This resulted in a bunch of
+> WebRTC errors like "No media source" in the console. I guess I must be
+> missing something...
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/123724#issuecomment-845144632>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAAG5LDREPYPMOODPU6ZZB3TOUH6HANCNFSM45FOGV6Q>
+> .
+>
