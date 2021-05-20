@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.rtl8821cu: switch to a more maintained fork
-Date: Thu, 20 May 2021 01:14:32 +0000
-Message-ID: <123636.merged.1621473272@nixpkgs.nixlore.dev>
-In-Reply-To: <123636@nixpkgs.nixlore.dev>
-References: <123636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk2: cap MACOSX_DEPLOYMENT_TARGET at 10.16
+Date: Thu, 20 May 2021 01:18:25 +0000
+Message-ID: <123726.rc635681898@nixpkgs.nixlore.dev>
+In-Reply-To: <123726.rc635659141@nixpkgs.nixlore.dev>
+References: <123726@nixpkgs.nixlore.dev> <123726.rc635659141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123636
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123726#discussion_r635681898
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 259e3fc46f986ff8502879d8a7408f82c9a19eb2.
+> diff --git a/pkgs/development/libraries/gtk/2.x.nix b/pkgs/development/libraries/gtk/2.x.nix
+> @@ -61,6 +61,10 @@ stdenv.mkDerivation rec {
+>      ++ optionals cupsSupport [ cups ]
+>      ++ optionals stdenv.isDarwin [ AppKit Cocoa ];
+>  
+> +  preConfigure = lib.optionalString (lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11" && stdenv.isDarwin) ''
+> +    MACOSX_DEPLOYMENT_TARGET=10.16
+> +  '';
+
+Isn't that the desired affect? Or am I wrong?
