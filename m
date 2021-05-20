@@ -1,36 +1,46 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] manim: use ffmpeg instead of ffmpeg_3
-Date: Thu, 20 May 2021 12:03:18 +0000
-Message-ID: <123799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] manim: use ffmpeg instead of ffmpeg_3
+Date: Thu, 20 May 2021 12:03:19 +0000
+Message-ID: <123799.patch.893c06f93e1e@nixpkgs.nixlore.dev>
+In-Reply-To: <123799@nixpkgs.nixlore.dev>
+References: <123799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123799/commits/893c06f93e1ea414408de51efb2d8f8da6825265
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/120705
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Manim shouldn't use `python3Packages.callPackage` and non-Python dependencies shouldn't be in `propagatedBuildInputs`.
-
-cc @sorokin @matthew-piziak
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123799
-base-commit: 2d166601af4acbf659aa02cf5ca62b485c5c35b9
+ pkgs/applications/video/manim/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/video/manim/default.nix b/pkgs/applications/video/manim/default.nix
+index f2d33506ffcd..0f224a5b1057 100644
+--- a/pkgs/applications/video/manim/default.nix
++++ b/pkgs/applications/video/manim/default.nix
+@@ -1,5 +1,5 @@
+ { lib, buildPythonApplication, fetchFromGitHub, pythonOlder, file, fetchpatch
+-, cairo, ffmpeg_3, sox, xdg-utils, texlive
++, cairo, ffmpeg, sox, xdg-utils, texlive
+ , colour, numpy, pillow, progressbar, scipy, tqdm, opencv , pycairo, pydub
+ , pbr, fetchPypi
+ }:
+@@ -28,14 +28,14 @@ buildPythonApplication rec {
+     pycairo
+     pydub
+ 
+-    cairo sox ffmpeg_3 xdg-utils
++    cairo sox ffmpeg xdg-utils
+   ];
+ 
+   # Test with texlive to see whether it works but don't propagate
+   # because it's huge and optional
+   # TODO: Use smaller TexLive distribution
+   #       Doesn't need everything but it's hard to figure out what it needs
+-  checkInputs = [ cairo sox ffmpeg_3 xdg-utils texlive.combined.scheme-full ];
++  checkInputs = [ cairo sox ffmpeg xdg-utils texlive.combined.scheme-full ];
+ 
+   # Simple test and complex test with LaTeX
+   checkPhase = ''
