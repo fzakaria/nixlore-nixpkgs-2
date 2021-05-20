@@ -1,15 +1,17 @@
-From: "olebedev" <olebedev@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bkyml: init at 1.4.3
-Date: Thu, 20 May 2021 02:25:06 +0000
-Message-ID: <122958.c844633565@nixpkgs.nixlore.dev>
-In-Reply-To: <122958@nixpkgs.nixlore.dev>
-References: <122958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/testing: add interactive serial stdout logs switch and dim them
+Date: Thu, 20 May 2021 03:29:21 +0000
+Message-ID: <123052.c844657885@nixpkgs.nixlore.dev>
+In-Reply-To: <123052@nixpkgs.nixlore.dev>
+References: <123052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122958#issuecomment-844633565
-X-GitHub-Login: olebedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123052#issuecomment-844657885
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@legendofmiracles, is that supposed from me to do something else to get this PR merged after your approval, or I just wait?
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/381
