@@ -1,37 +1,35 @@
-From: "LogicalOverflow" <LogicalOverflow@users.noreply.github.com>
+From: "Leon Vack" <dev@lgcl.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ytmdesktop: init at 1.13.0
-Date: Thu, 20 May 2021 20:15:06 +0000
-Message-ID: <123829@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add lgcl
+Date: Thu, 20 May 2021 20:15:07 +0000
+Message-ID: <123829.patch.6afabc7d4ed0@nixpkgs.nixlore.dev>
+In-Reply-To: <123829@nixpkgs.nixlore.dev>
+References: <123829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123829/commits/6afabc7d4ed00a5ac24f605e242f76822c66f2f0
 X-GitHub-Login: LogicalOverflow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds https://ytmdesktop.app/, a desktop app for YouTube Music, closes #122725.
-
-I've been using this package locally for a few days, and so far everything seems to be working fine. I tried running it with `strace -vfefile` and did not find any missing libraries.
-
-As this packages just wraps the AppImage, it does not support MacOS, even thought the application itself does. I tried building it from source at first, but sadly couldn't get that to work.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123829
-base-commit: 788deaad9dbc27b94c0d930b617f659e71ea7987
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1f3f409c808c..4e7b4b7a024f 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5706,6 +5706,12 @@
+     githubId = 6652840;
+     name = "Jade";
+   };
++  lgcl = {
++    email = "dev@lgcl.de";
++    name = "Leon Vack";
++    github = "LogicalOverflow";
++    githubId = 5919957;
++  };
+   lheckemann = {
+     email = "git@sphalerite.org";
+     github = "lheckemann";
