@@ -1,19 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cudatoolkit: set cmake flag CUDA_HOST_COMPILER to gcc
-Date: Thu, 20 May 2021 13:43:18 +0000
-Message-ID: <109838.r664400399@nixpkgs.nixlore.dev>
+Date: Thu, 20 May 2021 17:59:13 +0000
+Message-ID: <109838.c845344282@nixpkgs.nixlore.dev>
 In-Reply-To: <109838@nixpkgs.nixlore.dev>
 References: <109838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109838#pullrequestreview-664400399
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109838#issuecomment-845344282
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Diff looks good but I can't test CUDA stuff.
 
-Diff looks good but I can't test CUDA stuff.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+I have an NVIDIA GPU, but I don't want to run anything mining-related, so I can't test. Looks good to me otherwise.
