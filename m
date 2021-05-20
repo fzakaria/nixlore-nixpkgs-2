@@ -1,13 +1,13 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "mjsir911" <mjsir911@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] php.buildEnv: Provide a `dev` output with utilities pointing to us
-Date: Thu, 20 May 2021 15:38:11 +0000
-Message-ID: <123535.rc636222437@nixpkgs.nixlore.dev>
+Date: Thu, 20 May 2021 15:49:48 +0000
+Message-ID: <123535.rc636232007@nixpkgs.nixlore.dev>
 In-Reply-To: <123535.rc635233445@nixpkgs.nixlore.dev>
 References: <123535@nixpkgs.nixlore.dev> <123535.rc635233445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123535#discussion_r636222437
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123535#discussion_r636232007
+X-GitHub-Login: mjsir911
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > -        }; # pass the defaults
 > +          outputs = [ "out" ] ++ secondaryOutputs;
 
-No, it wouldn't make sense, since we're using `out` as our main output. Since `output` is an argument to `mkDerivation` and the expected name of the parameter, I'd prefer to keep it and only use `secondaryOutputs` internally.
+:+1: Sounds good. I can foresee some confusion by allowing an `output` without `"out"` (does `mkDerivation` allow the same?), what would the user even expect to happen? 
+
+But it's such an edge case & doesn't make sense anyways, I think is good enough, if not a bit unintuitive.
+
+Thank you for explaining!
