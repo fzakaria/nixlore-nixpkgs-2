@@ -1,15 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: fix generated kubeconfig
-Date: Thu, 20 May 2021 21:19:30 +0000
-Message-ID: <123831.c845484717@nixpkgs.nixlore.dev>
-In-Reply-To: <123831@nixpkgs.nixlore.dev>
-References: <123831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclib: 20190909 -> 20210625, import sage update patch
+Date: Thu, 20 May 2021 21:21:24 +0000
+Message-ID: <123692.rc636478256@nixpkgs.nixlore.dev>
+In-Reply-To: <123692.rc636450953@nixpkgs.nixlore.dev>
+References: <123692@nixpkgs.nixlore.dev> <123692.rc636450953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123831#issuecomment-845484717
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123692#discussion_r636478256
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this there a way to validate the schema structure? some cue validate or something
+> diff --git a/pkgs/development/libraries/eclib/default.nix b/pkgs/development/libraries/eclib/default.nix
+> @@ -14,16 +14,14 @@ assert withFlint -> flint != null;
+> [...]
+> -  src = fetchFromGitHub {
+> -    owner = "JohnCremona";
+> -    repo = pname;
+> -    rev = "v${version}";
+> -    sha256 = "0y1vdi4120gdw56gg2dn3wh625yr9wpyk3wpbsd25w4lv83qq5da";
+> +  src = fetchurl {
+> +    url = "https://github.com/JohnCremona/eclib/releases/download/${version}/eclib-${version}.tar.bz2";
+> +    sha256 = "sha256-cCm44EsrQ0mUA+E50XVt6E7Oz5lXhyZTI82w2QHaBqs=";
+
+Thanks for the review! I think I'll ping again you once this reaches a Sage beta.
+
+The main reason for the change is that v20210503 is not tagged. Combined with the fact that eclib release tarballs are now manually uploaded by the developer (no longer just a repository snapshot automatically created by GitHub), it looked like the most authoritative source.
