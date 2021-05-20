@@ -1,53 +1,15 @@
-From: "Eric Bailey" <e.bailey@sportradar.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kops: keep only three latest versions
-Date: Thu, 20 May 2021 00:35:54 +0000
-Message-ID: <123751.patch.07de30ff8114@nixpkgs.nixlore.dev>
-In-Reply-To: <123751@nixpkgs.nixlore.dev>
-References: <123751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlc: init at 1.11
+Date: Thu, 20 May 2021 00:36:36 +0000
+Message-ID: <123613.c844591127@nixpkgs.nixlore.dev>
+In-Reply-To: <123613@nixpkgs.nixlore.dev>
+References: <123613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123751/commits/07de30ff81149c3cc02702f7a8cab2c217d44f1e
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123613#issuecomment-844591127
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kops/default.nix | 10 ----------
- pkgs/top-level/all-packages.nix                       |  2 --
- 2 files changed, 12 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
-index 483b2b6faf94..5566854a325f 100644
---- a/pkgs/applications/networking/cluster/kops/default.nix
-+++ b/pkgs/applications/networking/cluster/kops/default.nix
-@@ -53,16 +53,6 @@ rec {
- 
-   mkKops = generic;
- 
--  kops_1_16 = mkKops {
--    version = "1.16.4";
--    sha256 = "0qi80hzd5wc8vn3y0wsckd7pq09xcshpzvcr7rl5zd4akxb0wl3f";
--  };
--
--  kops_1_17 = mkKops {
--    version = "1.17.2";
--    sha256 = "0fmrzjz163hda6sl1jkl7cmg8fw6mmqb9953048jnhmd3w428xlz";
--  };
--
-   kops_1_18 = mkKops {
-     version = "1.18.2";
-     sha256 = "17na83j6sfhk69w9ssvicc0xd1904z952ad3zzbpha50lcy6nlhp";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 49da8bd86a0a..6ea0658f055e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30397,8 +30397,6 @@ in
-   # Exceptions are versions that we need to keep to allow upgrades from older NixOS releases
-   inherit (callPackage ../applications/networking/cluster/kops {})
-     mkKops
--    kops_1_16
--    kops_1_17
-     kops_1_18
-     kops_1_19
-     kops_1_20
+@jonringer Thanks for the review. I've never packaged a python application before, so your comments were helpful. Hopefully I've done it all right.
