@@ -1,19 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty: 0.7.2 -> 0.8.0
-Date: Thu, 20 May 2021 06:12:06 +0000
-Message-ID: <123714.r663975789@nixpkgs.nixlore.dev>
-In-Reply-To: <123714@nixpkgs.nixlore.dev>
-References: <123714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gfshare: init at 2.0.0
+Date: Thu, 20 May 2021 06:18:01 +0000
+Message-ID: <123762.rc635796112@nixpkgs.nixlore.dev>
+In-Reply-To: <123762.patch.3869caac0fac@nixpkgs.nixlore.dev>
+References: <123762@nixpkgs.nixlore.dev> <123762.patch.3869caac0fac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123714#pullrequestreview-663975789
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123762#discussion_r635796112
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -8683,6 +8683,12 @@
+> [...]
+>      name = "Robert P. Seaton";
+>    };
+> +  rraval = {
+> +    email = "ronuk.raval@gmail.com";
+> +    github = "rraval";
+> +    githubId = 373566;
+> +    name = "Ronuk Raval";
+> +  };
 
-Diff LGTM.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+Separate commit: `maintainers: add <name>`
