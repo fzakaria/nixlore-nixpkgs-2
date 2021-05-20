@@ -1,61 +1,76 @@
-From: "fortuneteller2k" <lythe1107@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.rtl88x2bu: switch to more maintained fork
-Date: Thu, 20 May 2021 01:51:04 +0000
-Message-ID: <123754.patch.71a6e2530dbf@nixpkgs.nixlore.dev>
-In-Reply-To: <123754@nixpkgs.nixlore.dev>
-References: <123754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.watchdog: 2.1.1 -> 2.1.2
+Date: Thu, 20 May 2021 01:52:19 +0000
+Message-ID: <123731.c844620509@nixpkgs.nixlore.dev>
+In-Reply-To: <123731@nixpkgs.nixlore.dev>
+References: <123731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123754/commits/71a6e2530dbf28a811f4dfb73a2829e2c1ffed20
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123731#issuecomment-844620509
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/rtl88x2bu/default.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Result of `nixpkgs-review pr 123731` at 1495945f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/rtl88x2bu/default.nix b/pkgs/os-specific/linux/rtl88x2bu/default.nix
-index cc37ef13d50e..4b194bb2f335 100644
---- a/pkgs/os-specific/linux/rtl88x2bu/default.nix
-+++ b/pkgs/os-specific/linux/rtl88x2bu/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, kernel, bc }:
- 
- stdenv.mkDerivation rec {
--  name = "rtl88x2bu-${kernel.version}-${version}";
--  version = "unstable-2021-01-21";
-+  pname = "rtl88x2bu";
-+  version = "${kernel.version}-unstable-2021-05-18";
- 
-   src = fetchFromGitHub {
--    owner = "cilynx";
--    repo = "rtl88x2BU";
--    rev = "48e7c19c92a77554403e1347447f8e2cfd780228";
--    sha256 = "0nw2kgblpq6qlr43gbfxqvq0c83664f4czfwzsyfjr47rj00iyq7";
-+    owner = "morrownr";
-+    repo = "88x2bu";
-+    rev = "80b03962e33f86f99e898305d8d597140503de03";
-+    sha256 = "sha256-C7XOpKgwxM9UbfW3wHteInTmAUM3FFqN1MHMKxP8gBA=";
-   };
- 
-   hardeningDisable = [ "pic" ];
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ bc ];
-   buildInputs = kernel.moduleBuildDependencies;
- 
--  prePatch = ''
-+ prePatch = ''
-     substituteInPlace ./Makefile \
-       --replace /lib/modules/ "${kernel.dev}/lib/modules/" \
-       --replace '$(shell uname -r)' "${kernel.modDirVersion}" \
-@@ -30,7 +30,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Realtek rtl88x2bu driver";
--    homepage = "https://github.com/cilynx/rtl88x2bu";
-+    homepage = "https://github.com/morrownr/88x2bu";
-     license = licenses.gpl2Only;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.ralith ];
+  58 packages built successfully:
+
+- aws-sam-cli
+- coconut (python38Packages.coconut)
+- datasette (python38Packages.datasette)
+- devpi-client
+- devpi-server
+- home-assistant
+- hovercraft
+- maestral (python38Packages.maestral)
+- maestral-gui
+- markdown-pp
+- octoprint
+- pympress
+- python38Packages.Nikola
+- python38Packages.bpython
+- python38Packages.cornice
+- python38Packages.deform
+- python38Packages.easywatch
+- python38Packages.hupper
+- python38Packages.lektor
+- python38Packages.ndjson
+- python38Packages.pypugjs
+- python38Packages.pyramid
+- python38Packages.pyramid_beaker
+- python38Packages.pyramid_chameleon
+- python38Packages.pyramid_exclog
+- python38Packages.pyramid_hawkauth
+- python38Packages.pyramid_jinja2
+- python38Packages.pyramid_mako
+- python38Packages.pyramid_multiauth
+- python38Packages.pytest-watch
+- spyder (python38Packages.spyder)
+- staticjinja (python38Packages.staticjinja)
+- python38Packages.watchdog
+- python39Packages.Nikola
+- python39Packages.bpython
+- python39Packages.coconut
+- python39Packages.cornice
+- python39Packages.datasette
+- python39Packages.deform
+- python39Packages.easywatch
+- python39Packages.hupper
+- python39Packages.lektor
+- python39Packages.maestral
+- python39Packages.ndjson
+- python39Packages.pypugjs
+- python39Packages.pyramid
+- python39Packages.pyramid_beaker
+- python39Packages.pyramid_chameleon
+- python39Packages.pyramid_exclog
+- python39Packages.pyramid_hawkauth
+- python39Packages.pyramid_jinja2
+- python39Packages.pyramid_mako
+- python39Packages.pyramid_multiauth
+- python39Packages.pytest-watch
+- python39Packages.staticjinja
+- python39Packages.watchdog
+- streamlit
+- topydo
