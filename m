@@ -1,21 +1,27 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: fix generated kubeconfig
-Date: Thu, 20 May 2021 21:31:05 +0000
-Message-ID: <123831.c845491103@nixpkgs.nixlore.dev>
-In-Reply-To: <123831@nixpkgs.nixlore.dev>
-References: <123831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lvm2: fix blkdeactive
+Date: Thu, 20 May 2021 21:32:06 +0000
+Message-ID: <123743.rc636483777@nixpkgs.nixlore.dev>
+In-Reply-To: <123743.rc636409199@nixpkgs.nixlore.dev>
+References: <123743@nixpkgs.nixlore.dev> <123743.rc636409199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123831#issuecomment-845491103
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123743#discussion_r636483777
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The second commit (forced-polished) completes the fix.
+> diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
+> @@ -61,13 +64,27 @@ stdenv.mkDerivation rec {
+> [...]
+> +      --replace '/bin/mountpoint' '${util-linux}/bin/mountpoint' \
+> +      --replace '/bin/umount' '${util-linux}/bin/umount' \
+> +      --replace '/bin/lsblk' '${util-linux}/bin/lsblk' \
+> +      --replace '/bin/findmnt' '${util-linux}/bin/findmnt' \
+> +      --replace '/bin/sort' '${coreutils}/bin/sort'
+> +    ${lib.optionalString enableMdadm ''
+> +      substituteInPlace scripts/blkdeactivate.sh.in \
+> +        --replace '/sbin/mdadm' '${mdadm}/bin/sort' \
 
-I tried on [my `kubenix`](https://github.com/blaggacao/kubenix) with `NIX_PATH="nixpkgs=/home/blaggacao/ghq/github.com/NixOS/nixpkgs" nix-build [...]` and the current checkout (together with a variant of https://github.com/NixOS/nixpkgs/pull/123741) let me past the issue subject of this PR.
-
-> this there a way to validate the schema structure? some cue validate or something
-
-Beyond my capacities, and probably beyond the scope of this (hot-)fix. :disappointed:
+how about this?
