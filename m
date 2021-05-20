@@ -1,40 +1,41 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.zulip: 0.7.1 -> 0.8.0
-Date: Thu, 20 May 2021 12:49:14 +0000
-Message-ID: <123803.patch.11e3374ed683@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zulip-term: add notify-send to $PATH
+Date: Thu, 20 May 2021 12:49:15 +0000
+Message-ID: <123803.patch.f72d351a5ca2@nixpkgs.nixlore.dev>
 In-Reply-To: <123803@nixpkgs.nixlore.dev>
 References: <123803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123803/commits/11e3374ed683b3218a8f294e73dd0616d1bc424e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123803/commits/f72d351a5ca281e01cef9eb687056d18176352a3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zulip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/zulip-term/default.nix     | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/zulip/default.nix b/pkgs/development/python-modules/zulip/default.nix
-index ed2276623c3a..66033fcce311 100644
---- a/pkgs/development/python-modules/zulip/default.nix
-+++ b/pkgs/development/python-modules/zulip/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/applications/networking/instant-messengers/zulip-term/default.nix b/pkgs/applications/networking/instant-messengers/zulip-term/default.nix
+index 77935b30f06d..e97ea7bb65f5 100644
+--- a/pkgs/applications/networking/instant-messengers/zulip-term/default.nix
++++ b/pkgs/applications/networking/instant-messengers/zulip-term/default.nix
+@@ -2,6 +2,7 @@
+ , python3
+ , fetchFromGitHub
+ , glibcLocales
++, libnotify
+ }:
  
- buildPythonPackage rec {
-   pname = "zulip";
--  version = "0.7.1";
-+  version = "0.8.0";
+ python3.pkgs.buildPythonApplication rec {
+@@ -39,6 +40,10 @@ python3.pkgs.buildPythonApplication rec {
+     pytest-mock
+   ]);
  
-   disabled = !isPy3k;
- 
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "zulip";
-     repo = "python-zulip-api";
-     rev = version;
--    sha256 = "0da1ki1v252avy27j6d7snnc0gyq0xa9fypm3qdmxhw2w79d6q36";
-+    sha256 = "sha256-gJ+YRJC6wmQzPakApOqytyPy34cS/jjzEZhRIvWUBIQ=";
-   };
-   sourceRoot = "source/zulip";
- 
++  makeWrapperArgs = [
++    "--prefix" "PATH" ":" (lib.makeBinPath [ libnotify ])
++  ];
++
+   meta = with lib; {
+     description = "Zulip's official terminal client";
+     homepage = "https://github.com/zulip/zulip-terminal";
