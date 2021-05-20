@@ -1,42 +1,103 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sd-switch: 0.2.1 -> 0.2.2
-Date: Thu, 20 May 2021 22:13:51 +0000
-Message-ID: <123840.patch.ca67a6c4c34a@nixpkgs.nixlore.dev>
-In-Reply-To: <123840@nixpkgs.nixlore.dev>
-References: <123840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.angr: 9.0.6885 -> 9.0.7491
+Date: Thu, 20 May 2021 22:24:35 +0000
+Message-ID: <123838.c845520152@nixpkgs.nixlore.dev>
+In-Reply-To: <123838@nixpkgs.nixlore.dev>
+References: <123838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123840/commits/ca67a6c4c34aa940670c87be28e5b799a47935cf
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123838#issuecomment-845520152
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/sd-switch/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 123838` at 11788b82 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/sd-switch/default.nix b/pkgs/os-specific/linux/sd-switch/default.nix
-index faa766ecd979..d4b3d9116b9e 100644
---- a/pkgs/os-specific/linux/sd-switch/default.nix
-+++ b/pkgs/os-specific/linux/sd-switch/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sd-switch";
--  version = "0.2.1";
-+  version = "0.2.2";
- 
-   src = fetchFromGitLab {
-     owner = "rycee";
-     repo = pname;
-     rev = version;
--    sha256 = "0sg1y8lb2pnll3408fbqp65acys31mrlzsqfrwm4nvbkayf0jcv3";
-+    sha256 = "0vqvwly1vidzl3d89s7jysd5lc29d6skd52pf5ibxfwhrir50sw0";
-   };
- 
--  cargoSha256 = "16yb61wihg06i2h9vjqcsjqkjjpmxyv4df22i25034gkcgb20xcn";
-+  cargoSha256 = "1m08qrz2qhf71d1fxw08wc93gfyj0hrh2hp3s17g4g1cw0jvcmm5";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ dbus ];
+  10 packages marked as broken and skipped:
+
+- python38Packages.ailment
+- python38Packages.angr
+- python38Packages.angrop
+- python38Packages.cle
+- python38Packages.pyvex
+- python39Packages.ailment
+- python39Packages.angr
+- python39Packages.angrop
+- python39Packages.cle
+- python39Packages.pyvex
+
+  6 packages built successfully:
+
+- python38Packages.archinfo
+- python38Packages.claripy
+- python38Packages.pysmt
+- python39Packages.archinfo
+- python39Packages.claripy
+- python39Packages.pysmt
+
+  2 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `wheel`.
+Near pkgs/development/python-modules/pysmt/default.nix:4:3:
+```
+  |
+4 | , wheel
+  |   ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/ailment/default.nix:27:0:
+```
+   |
+27 |     description = "The angr Intermediate Language";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 123838` at 11788b82 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  16 packages built successfully:
+
+- python38Packages.ailment
+- python38Packages.angr
+- python38Packages.angrop
+- python38Packages.archinfo
+- python38Packages.claripy
+- python38Packages.cle
+- python38Packages.pysmt
+- python38Packages.pyvex
+- python39Packages.ailment
+- python39Packages.angr
+- python39Packages.angrop
+- python39Packages.archinfo
+- python39Packages.claripy
+- python39Packages.cle
+- python39Packages.pysmt
+- python39Packages.pyvex
+
+  2 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `wheel`.
+Near pkgs/development/python-modules/pysmt/default.nix:4:3:
+```
+  |
+4 | , wheel
+  |   ^
+```
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/ailment/default.nix:27:0:
+```
+   |
+27 |     description = "The angr Intermediate Language";
+   | ^
+```
