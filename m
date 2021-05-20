@@ -1,19 +1,15 @@
-From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
+From: "rjpcasalino" <rjpcasalino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam doesn't detect Xbox controllers when already running
-Date: Wed, 19 May 2021 00:03:42 +0000
-Message-ID: <101281.c843645454@nixpkgs.nixlore.dev>
-In-Reply-To: <101281@nixpkgs.nixlore.dev>
-References: <101281@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] check-meta.nix: Fix message for `nix build` users as well
+Date: Thu, 20 May 2021 03:23:43 +0000
+Message-ID: <101367.c844655631@nixpkgs.nixlore.dev>
+In-Reply-To: <101367@nixpkgs.nixlore.dev>
+References: <101367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101281#issuecomment-843645454
-X-GitHub-Login: bryanasdev000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101367#issuecomment-844655631
+X-GitHub-Login: rjpcasalino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am wih something similar here, I am using the gamepad via USB , before the config `hardware.steam-hardware.enable = true;` all software detected the control, and I was able to play without problems except for steam, which prevented me from using the big picture, after enabling this option I have the same behavior as steam for all applications, if I plug in the control it does not work until the next reboot.
-
-Any suggestions on where to debug to understand why this behavior?
-
-Dmesg and lsusb look ok.
+@doronbehar sorry for bumping something from over a year ago but I managed to find my way here mostly because of your comments on discourse (in the above mentioned and others). Are there any updates on this? I know things might be a bit wild in your neck of the woods right about now.
