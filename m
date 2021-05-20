@@ -1,29 +1,32 @@
-From: "DaveWM" <DaveWM@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] 1config: init at 0.21.0
-Date: Thu, 20 May 2021 22:06:50 +0000
-Message-ID: <123716.rc636507313@nixpkgs.nixlore.dev>
-In-Reply-To: <123716.rc635540682@nixpkgs.nixlore.dev>
-References: <123716@nixpkgs.nixlore.dev> <123716.rc635540682@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] python3Packages.angr: 9.0.6885 -> 9.0.7491
+Date: Thu, 20 May 2021 22:08:17 +0000
+Message-ID: <123838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123716#discussion_r636507313
-X-GitHub-Login: DaveWM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123838
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/1config/default.nix b/pkgs/tools/misc/1config/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  buildInputs = [ stdenv.cc.cc.lib zlib ];
-> +  nativeBuildInputs = [ autoPatchelfHook ];
-> +
-> +  src = fetchurl {
-> +    url = "https://github.com/BrunoBonacci/1config/releases/download/0.21.0/1cfg-Linux";
-> +    sha256 = "0rynj8q903i3gypgmyvv43vk0hfz3q7bk2l65pmmk6fhyg9r2r9z";
-> +    executable = true;
-> +  };
+###### Motivation for this change
+Update to latest upstream release 9.0.7491
 
-@legendofmiracles I've had a go at building the binaries, but I couldn't get it working unfortunately. The issue is that the build uses `leiningen` to download packages outside of nix, which AFAIK isn't allowed (or at least I couldn't get it working). In theory I could try to generate a `pom.xml` and use `mvn2nix`, but to be honest I'm still pretty new to nix and I think it would take me too long to get that working.
+###### Things done
 
-I think the options at this point are either: close the PR and I'll have another go when I have more time and experience, or merge it as-is. Let me know what you think would be best, or I'm happy to try another approach if I've missed something :slightly_smiling_face:.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123838
+base-commit: e445fc8661fcd0e68bcf6e9745dd0f60718c0781
