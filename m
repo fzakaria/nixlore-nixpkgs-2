@@ -1,25 +1,26 @@
-From: "syncom" <syncom@users.noreply.github.com>
+From: "greizgh" <greizgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/iso-image: Use fixed-order mcopy instead of file globbing
-Date: Thu, 20 May 2021 19:12:04 +0000
-Message-ID: <119657.rc636398474@nixpkgs.nixlore.dev>
-In-Reply-To: <119657.rc636366865@nixpkgs.nixlore.dev>
-References: <119657@nixpkgs.nixlore.dev> <119657.rc636366865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/seafile: init service
+Date: Thu, 20 May 2021 20:18:04 +0000
+Message-ID: <119719.c845448465@nixpkgs.nixlore.dev>
+In-Reply-To: <119719@nixpkgs.nixlore.dev>
+References: <119719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119657#discussion_r636398474
-X-GitHub-Login: syncom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119719#issuecomment-845448465
+X-GitHub-Login: greizgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-> @@ -415,7 +416,24 @@ let
->        echo "Image size: $image_size"
->        truncate --size=$image_size "$out"
->        faketime "2000-01-01 00:00:00" mkfs.vfat -i 12345678 -n EFIBOOT "$out"
-> -      mcopy -psvm -i "$out" ./EFI ./boot ::
-> +
-> +      # Force a fixed order in mcopy for better determinism, and avoid file globbing
-> +      for d in $(find EFI -type d | sort); do
+> @greizgh still no luck:
+>
+> ```
+> $ sudo nixos-container create seafile --nixos-path ~/src/seafile-nixpkgs --config-file ./container.nix
+> host IP is 10.233.1.1, container IP is 10.233.1.2
+> error: expression does not evaluate to a derivation (or a set or list of those)
+> /run/current-system/sw/bin/nixos-container: failed to build initial container configuration
+> ```
+>
+> I need to investigate that tomorrow if the same thing is working for you.
 
-I like your suggestion.
+@schmittlauch Not sure if this is a copy/paste mishap but your path `--nixos-path` should point to the **nixos** directory, not the root nixpkgs: `<nixpkgs>/nixos`
