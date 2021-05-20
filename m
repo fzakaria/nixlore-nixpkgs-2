@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnome-inform7: init at unstable-2021-04-06
-Date: Thu, 20 May 2021 16:33:04 +0000
-Message-ID: <122642.merged.1621528384@nixpkgs.nixlore.dev>
-In-Reply-To: <122642@nixpkgs.nixlore.dev>
-References: <122642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdeconnect: fix empty buttons
+Date: Thu, 20 May 2021 19:00:24 +0000
+Message-ID: <122859.merged.1621537224@nixpkgs.nixlore.dev>
+In-Reply-To: <122859@nixpkgs.nixlore.dev>
+References: <122859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122642
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122859
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b0cf2964049762199f09c3fe8ac8a5f5447825f.
+Merged into master as 320bb842dabc0400d74f97a12d806f649f63d01d.
