@@ -1,23 +1,27 @@
-From: "ydlr" <ydlr@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mixRelease: integrate mix2nix
-Date: Thu, 20 May 2021 14:04:46 +0000
-Message-ID: <123606.c845153971@nixpkgs.nixlore.dev>
-In-Reply-To: <123606@nixpkgs.nixlore.dev>
-References: <123606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] (linux_testing_)bcachefs(-tools): 5.9.0-2020.11.20 -> 5.13-2021-07-08
+Date: Thu, 20 May 2021 14:04:47 +0000
+Message-ID: <123765.rc636137556@nixpkgs.nixlore.dev>
+In-Reply-To: <123765.rc635740631@nixpkgs.nixlore.dev>
+References: <123765@nixpkgs.nixlore.dev> <123765.rc635740631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123606#issuecomment-845153971
-X-GitHub-Login: ydlr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123765#discussion_r636137556
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with @dlesl that is would be better to replace `mixNixDeps` with `buildInputs`:
+> diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+> @@ -1,18 +1,29 @@
+> [...]
+> +      name = "bcachefs-${commit}";
+> +      patch = fetchpatch {
+> +        name = "bcachefs-${commit}.diff";
+> +        url = "https://evilpiepirate.org/git/bcachefs.git/rawdiff/?id=${commit}&id2=v${lib.versions.major kernel.version}.${lib.versions.minor kernel.version}";
+> +        sha256 = diffHash;
+> +      };
+> +      extraConfig = "BCACHEFS_FS m";
+> +    }; in [ bcachefs-patch ] ++ lib.remove bcachefs-patch kernelPatches;
 
-1. It makes it easier to use independently compiled dependencies without something like mix2nix.
-2. It gives more control over which dependencies are included. mix2nix adds dev and test dependencies to the package set, which will likely not be wanted in a release.
-3. It matches expectations about how dependencies are passed into a package expression more generally.
-
-I tested this to make sure that all needed dependencies are still bundled with the release, even when only direct dependencies are added to buildInputs. It does.
-
-I don't understand how this would require removing mixFodDeps. I agree with @minijackson that the FOD is the only practical way of managing a something with 100+ dependencies. I just don't think we have to choose only one approach.
+Are you sure the patch is applied twice otherwise / does it fail or something?
