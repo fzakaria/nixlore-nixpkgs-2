@@ -1,26 +1,27 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: phosh: Night Light feature doesn't work
-Date: Thu, 20 May 2021 06:27:28 +0000
-Message-ID: <123772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gfshare: init at 2.0.0
+Date: Thu, 20 May 2021 06:29:47 +0000
+Message-ID: <123762.rc635801952@nixpkgs.nixlore.dev>
+In-Reply-To: <123762.patch.bf0a5ffbf483@nixpkgs.nixlore.dev>
+References: <123762@nixpkgs.nixlore.dev> <123762.patch.bf0a5ffbf483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123772
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123762#discussion_r635801952
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assuming gnome settings services are working, see https://github.com/NixOS/nixpkgs/issues/123735#issuecomment-844726397
+> diff --git a/pkgs/tools/security/gfshare/default.nix b/pkgs/tools/security/gfshare/default.nix
+> @@ -0,0 +1,26 @@
+> +{ lib, stdenv, fetchgit, autoreconfHook }: stdenv.mkDerivation {
+> +  pname = "gfshare";
+> +  version = "2.0.0";
+> +
+> +  src = fetchgit {
+> +    url = "git://git.gitano.org.uk/libgfshare.git";
+> +    rev = "da0566422af4e0ad5c9e17cfe21f563e4274338d";
 
-Enabling the feature shows this error message in the log:
-
+ ```suggestion
+    rev = version;
 ```
-May 20 02:16:50 toddflanders .gsd-color-wrap[1897]: unable to get EDID for xrandr-DSI-1: unable to get EDID for output
-```
-
-I haven't taken the time to investigate further. It looks like that, at least as far as phosh is concerned, it's asking nicely for the night light to apply.
-
-cc @zhaofengli @dotlambda @jtojnar
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/123772
