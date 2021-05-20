@@ -1,22 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ytmdesktop: init at 1.13.0
-Date: Thu, 20 May 2021 21:30:51 +0000
-Message-ID: <123829.r664912863@nixpkgs.nixlore.dev>
-In-Reply-To: <123829@nixpkgs.nixlore.dev>
-References: <123829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: fix generated kubeconfig
+Date: Thu, 20 May 2021 21:31:05 +0000
+Message-ID: <123831.c845491103@nixpkgs.nixlore.dev>
+In-Reply-To: <123831@nixpkgs.nixlore.dev>
+References: <123831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123829#pullrequestreview-664912863
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123831#issuecomment-845491103
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you need to add an entry to `pkgs/top-level/all-packages.nix` for this to be discoverable:
+The second commit (forced-polished) completes the fix.
 
-```
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/123829
+I tried on [my `kubenix`](https://github.com/blaggacao/kubenix) with `NIX_PATH="nixpkgs=/home/blaggacao/ghq/github.com/NixOS/nixpkgs" nix-build [...]` and the current checkout (together with a variant of https://github.com/NixOS/nixpkgs/pull/123741) let me past the issue subject of this PR.
 
-$ nix-shell /home/jon/.cache/nixpkgs-review/pr-123829/shell.nix
-```
+> this there a way to validate the schema structure? some cue validate or something
+
+Beyond my capacities, and probably beyond the scope of this (hot-)fix. :disappointed:
