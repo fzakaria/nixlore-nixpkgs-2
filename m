@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk-frdp: 3.37.1-unstable-2020-10-26 -> 3.37.1
-Date: Thu, 20 May 2021 18:55:11 +0000
-Message-ID: <123819.c845388750@nixpkgs.nixlore.dev>
-In-Reply-To: <123819@nixpkgs.nixlore.dev>
-References: <123819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghostunnel: init
+Date: Thu, 20 May 2021 18:57:49 +0000
+Message-ID: <123744.r664788050@nixpkgs.nixlore.dev>
+In-Reply-To: <123744@nixpkgs.nixlore.dev>
+References: <123744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123819#issuecomment-845388750
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123744#pullrequestreview-664788050
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a downgrade.
+Approved.
+
+Reviewed-by: zimbatm <zimbatm@users.noreply.github.com>
