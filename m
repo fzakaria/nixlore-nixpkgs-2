@@ -1,24 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/solanum: init
-Date: Thu, 20 May 2021 21:42:06 +0000
-Message-ID: <123828.rc636491222@nixpkgs.nixlore.dev>
-In-Reply-To: <123828.patch.48c16e48aaaa@nixpkgs.nixlore.dev>
-References: <123828@nixpkgs.nixlore.dev> <123828.patch.48c16e48aaaa@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/jenkins-job-builder: add support for folder jobs
+Date: Thu, 20 May 2021 21:42:12 +0000
+Message-ID: <123835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123828#discussion_r636491222
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123835
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/solanum.nix b/nixos/modules/services/networking/solanum.nix
-> @@ -0,0 +1,132 @@
-> +{ config, lib, pkgs, ... }:
-> +
-> +let
-> +  inherit (lib) mkEnableOption mkIf mkOption singleton types;
+###### Motivation for this change
+Add support for folder jobs
+(https://plugins.jenkins.io/cloudbees-folder/) by reworking the service
+to support nested jobs.
 
-```suggestion
-  inherit (lib) mkEnableOption mkIf mkOption types;
-```
+This also fixes this deprecation warning (as a happy side effect):
+
+  WARNING:jenkins_jobs.cli.subcommand.test:(Deprecated) The default output behavior of `jenkins-jobs test` when given the --output flag will change in JJB 3.0. Instead of writing jobs to OUTPUT/jobname; they will be written to OUTPUT/jobname/config.xml. The new behavior can be enabled by the passing `--config-xml` parameter
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123835
+base-commit: fc9a86afb02c76e432743e145021ddd188345286
