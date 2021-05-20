@@ -1,100 +1,84 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.mautrix: 0.8.17 -> 0.9.2
-Date: Thu, 20 May 2021 02:50:00 +0000
-Message-ID: <123760.patch.e4c872445fd6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] maubot: init at 0.1.1
+Date: Thu, 20 May 2021 02:50:01 +0000
+Message-ID: <123760.patch.5838ab44c462@nixpkgs.nixlore.dev>
 In-Reply-To: <123760@nixpkgs.nixlore.dev>
 References: <123760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123760/commits/e4c872445fd6cb7a5fe4c07674dbfe6bc0e0c537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123760/commits/5838ab44c4621408dcb459143afdd7d20202f94b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mautrix/default.nix        | 55 +++++++++++++++----
- 1 file changed, 45 insertions(+), 10 deletions(-)
+ .../instant-messengers/maubot/default.nix     | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/applications/networking/instant-messengers/maubot/default.nix
 
-diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
-index 6a6e35367331..c4ae90bc9d27 100644
---- a/pkgs/development/python-modules/mautrix/default.nix
-+++ b/pkgs/development/python-modules/mautrix/default.nix
-@@ -1,32 +1,67 @@
--{ lib, buildPythonPackage, fetchPypi, aiohttp, pythonOlder
--, sqlalchemy, ruamel_yaml, CommonMark, lxml
+diff --git a/pkgs/applications/networking/instant-messengers/maubot/default.nix b/pkgs/applications/networking/instant-messengers/maubot/default.nix
+new file mode 100644
+index 000000000000..597ef972da75
+--- /dev/null
++++ b/pkgs/applications/networking/instant-messengers/maubot/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchPypi
-+, aiohttp
-+, asyncpg
-+, attrs
-+, CommonMark
-+, lxml
-+, prometheus_client
-+, pycryptodome
-+, python-olm
-+, python_magic
-+, ruamel_yaml
-+, sqlalchemy
-+, unpaddedbase64
-+, uvloop
-+, yarl
- }:
- 
- buildPythonPackage rec {
-   pname = "mautrix";
--  version = "0.8.17";
-+  version = "0.9.2";
-+  format = "setuptools";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "9a15a8e39f9d0b36c91dfe0f5dd1efc8752cc1d317057840a3dbffd6ee90e068";
-+    sha256 = "0nv9nnr02asvkxziibdsb1vjc8crhil41l5a5zxw9h2vb0k2hjgx";
-   };
- 
-   propagatedBuildInputs = [
-+    # requirements.txt
-     aiohttp
++, python3
++}:
++
++with python3.pkgs; buildPythonApplication rec {
++  pname = "maubot";
++  version = "0.1.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "1m2n9ly38gqf301qpw38fc6dqx78amf9i2lkyyifvzr1kvky4gv9";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    alembic
 +    attrs
-+    yarl
- 
--    # defined in optional-requirements.txt
--    sqlalchemy
--    ruamel_yaml
-+    # optional-requirements.txt
-     CommonMark
-+    asyncpg
-     lxml
-+    prometheus_client
-+    pycryptodome
-+    python-olm
-+    python_magic
++    bcrypt
++    click
++    colorama
++    CommonMark
++    jinja2
++    mautrix
++    packaging
++    pyinquirer
 +    ruamel_yaml
 +    sqlalchemy
-+    unpaddedbase64
-+    uvloop
-   ];
- 
--  disabled = pythonOlder "3.7";
--
-   # no tests available
-   doCheck = false;
- 
--  pythonImportsCheck = [ "mautrix" ];
-+  pythonImportsCheck = [
-+    # https://github.com/tulir/mautrix-python#components
-+    "mautrix"
-+    "mautrix.api"
-+    "mautrix.client.api"
-+    "mautrix.appservice"
-+    "mautrix.crypto"
-+    "mautrix.bridge"
-+    "mautrix.client"
++    yarl
 +  ];
++
++  checkPhase = ''
++    $out/bin/mbc --help > /dev/null
++  '';
++
++  pythonImportsCheck = [
++    "maubot"
++  ];
++
++  meta = with lib; {
++    description = "A plugin-based Matrix bot system written in Python";
++    homepage = "https://github.com/maubot/maubot";
++    license = licenses.agpl3Plus;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 70765f80a149..6993c83e6036 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6181,6 +6181,8 @@ in
  
-   meta = with lib; {
-     homepage = "https://github.com/tulir/mautrix-python";
+   matrix-corporal = callPackage ../servers/matrix-corporal { };
+ 
++  maubot = callPackage ../applications/networking/instant-messengers/maubot { };
++
+   mautrix-signal = recurseIntoAttrs (callPackage ../servers/mautrix-signal { });
+ 
+   mautrix-telegram = recurseIntoAttrs (callPackage ../servers/mautrix-telegram { });
