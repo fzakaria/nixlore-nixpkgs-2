@@ -1,47 +1,23 @@
-From: "Sascha Grunert" <sgrunert@redhat.com>
+From: "ydlr" <ydlr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildah: 1.20.1 -> 1.21.0
-Date: Thu, 20 May 2021 14:04:18 +0000
-Message-ID: <123806.patch.c7bbe6a07a45@nixpkgs.nixlore.dev>
-In-Reply-To: <123806@nixpkgs.nixlore.dev>
-References: <123806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mixRelease: integrate mix2nix
+Date: Thu, 20 May 2021 14:04:46 +0000
+Message-ID: <123606.c845153971@nixpkgs.nixlore.dev>
+In-Reply-To: <123606@nixpkgs.nixlore.dev>
+References: <123606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123806/commits/c7bbe6a07a45044ebf92f271ad4303b1d5851e35
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123606#issuecomment-845153971
+X-GitHub-Login: ydlr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
----
- pkgs/development/tools/buildah/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+I agree with @dlesl that is would be better to replace `mixNixDeps` with `buildInputs`:
 
-diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
-index b1491bfa481a..86aef4de9b8e 100644
---- a/pkgs/development/tools/buildah/default.nix
-+++ b/pkgs/development/tools/buildah/default.nix
-@@ -14,21 +14,17 @@
- 
- buildGoModule rec {
-   pname = "buildah";
--  version = "1.20.1";
-+  version = "1.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "buildah";
-     rev = "v${version}";
--    sha256 = "sha256-nlZblUPS0678dR0hyp+V9uH/nHL9YH81+O1Zzq8T8Pw=";
-+    sha256 = "sha256-uNb5HCEft1vXASli+2zdKWzFzsAlI9/ILBWa7OQZBwE=";
-   };
- 
-   outputs = [ "out" "man" ];
- 
--  patches = [
--    ../../../applications/virtualization/podman/remove-unconfigured-runtime-warn.patch
--  ];
--
-   vendorSha256 = null;
- 
-   doCheck = false;
+1. It makes it easier to use independently compiled dependencies without something like mix2nix.
+2. It gives more control over which dependencies are included. mix2nix adds dev and test dependencies to the package set, which will likely not be wanted in a release.
+3. It matches expectations about how dependencies are passed into a package expression more generally.
+
+I tested this to make sure that all needed dependencies are still bundled with the release, even when only direct dependencies are added to buildInputs. It does.
+
+I don't understand how this would require removing mixFodDeps. I agree with @minijackson that the FOD is the only practical way of managing a something with 100+ dependencies. I just don't think we have to choose only one approach.
