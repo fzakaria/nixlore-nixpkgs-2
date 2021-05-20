@@ -1,49 +1,53 @@
 From: "Eric Bailey" <e.bailey@sportradar.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kops: 1.19.2 -> 1.20.1
-Date: Thu, 20 May 2021 00:35:53 +0000
-Message-ID: <123751.patch.534558827a48@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kops: keep only three latest versions
+Date: Thu, 20 May 2021 00:35:54 +0000
+Message-ID: <123751.patch.07de30ff8114@nixpkgs.nixlore.dev>
 In-Reply-To: <123751@nixpkgs.nixlore.dev>
 References: <123751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123751/commits/534558827a48924ebca03da963e8ea292b417195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123751/commits/07de30ff81149c3cc02702f7a8cab2c217d44f1e
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/cluster/kops/default.nix | 6 ++++++
- pkgs/top-level/all-packages.nix                       | 3 ++-
- 2 files changed, 8 insertions(+), 1 deletion(-)
+ pkgs/applications/networking/cluster/kops/default.nix | 10 ----------
+ pkgs/top-level/all-packages.nix                       |  2 --
+ 2 files changed, 12 deletions(-)
 
 diff --git a/pkgs/applications/networking/cluster/kops/default.nix b/pkgs/applications/networking/cluster/kops/default.nix
-index 6358a7565c0d..483b2b6faf94 100644
+index 483b2b6faf94..5566854a325f 100644
 --- a/pkgs/applications/networking/cluster/kops/default.nix
 +++ b/pkgs/applications/networking/cluster/kops/default.nix
-@@ -73,4 +73,10 @@ rec {
-     sha256 = "15csxih1xy8myky37n5dyzp5mc31pc4bq9asaw6zz51mgw8ad5r9";
-     rev = "v${version}";
-   };
-+
-+  kops_1_20 = mkKops rec {
-+    version = "1.20.1";
-+    sha256 = "sha256-k6ODXbh7Bh+rBw6bjSNLxLY0fz7JLnrmJibnXz5qnSc=";
-+    rev = "v${version}";
-+  };
- }
+@@ -53,16 +53,6 @@ rec {
+ 
+   mkKops = generic;
+ 
+-  kops_1_16 = mkKops {
+-    version = "1.16.4";
+-    sha256 = "0qi80hzd5wc8vn3y0wsckd7pq09xcshpzvcr7rl5zd4akxb0wl3f";
+-  };
+-
+-  kops_1_17 = mkKops {
+-    version = "1.17.2";
+-    sha256 = "0fmrzjz163hda6sl1jkl7cmg8fw6mmqb9953048jnhmd3w428xlz";
+-  };
+-
+   kops_1_18 = mkKops {
+     version = "1.18.2";
+     sha256 = "17na83j6sfhk69w9ssvicc0xd1904z952ad3zzbpha50lcy6nlhp";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fc34e1d23531..49da8bd86a0a 100644
+index 49da8bd86a0a..6ea0658f055e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -30401,8 +30401,9 @@ in
-     kops_1_17
+@@ -30397,8 +30397,6 @@ in
+   # Exceptions are versions that we need to keep to allow upgrades from older NixOS releases
+   inherit (callPackage ../applications/networking/cluster/kops {})
+     mkKops
+-    kops_1_16
+-    kops_1_17
      kops_1_18
      kops_1_19
-+    kops_1_20
-     ;
--  kops = kops_1_19;
-+  kops = kops_1_20;
- 
-   lguf-brightness = callPackage ../misc/lguf-brightness { };
- 
+     kops_1_20
