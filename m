@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mycrypto: 1.7.13 -> 1.7.16
-Date: Thu, 20 May 2021 19:19:11 +0000
-Message-ID: <123798.c845409704@nixpkgs.nixlore.dev>
-In-Reply-To: <123798@nixpkgs.nixlore.dev>
-References: <123798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nzbhydra2: refactor
+Date: Thu, 20 May 2021 19:21:12 +0000
+Message-ID: <123621.merged.1621538472@nixpkgs.nixlore.dev>
+In-Reply-To: <123621@nixpkgs.nixlore.dev>
+References: <123621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123798#issuecomment-845409704
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123621
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-meant to tap approve... oh well
+Merged into master as d65876bd06debac9369937d62c74ab4a9a87d8f0.
