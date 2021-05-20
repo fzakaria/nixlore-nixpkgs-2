@@ -1,24 +1,42 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk2: cap MACOSX_DEPLOYMENT_TARGET at 10.16
-Date: Thu, 20 May 2021 01:26:27 +0000
-Message-ID: <123726.rc635684620@nixpkgs.nixlore.dev>
-In-Reply-To: <123726.rc635659141@nixpkgs.nixlore.dev>
-References: <123726@nixpkgs.nixlore.dev> <123726.rc635659141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ghostunnel: init
+Date: Thu, 20 May 2021 01:29:22 +0000
+Message-ID: <123744.c844611981@nixpkgs.nixlore.dev>
+In-Reply-To: <123744@nixpkgs.nixlore.dev>
+References: <123744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123726#discussion_r635684620
-X-GitHub-Login: bobrik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123744#issuecomment-844611981
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/2.x.nix b/pkgs/development/libraries/gtk/2.x.nix
-> @@ -61,6 +61,10 @@ stdenv.mkDerivation rec {
->      ++ optionals cupsSupport [ cups ]
->      ++ optionals stdenv.isDarwin [ AppKit Cocoa ];
->  
-> +  preConfigure = lib.optionalString (lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11" && stdenv.isDarwin) ''
-> +    MACOSX_DEPLOYMENT_TARGET=10.16
-> +  '';
+Result of `nixpkgs-review pr 123744` at 0c973a71 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It is.
+  1 package failed to build:
+
+- nixos-install-tools
+
+  2 packages built successfully:
+
+- ghostunnel
+- tests.trivial
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 123744` at 0c973a71 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- nixos-install-tools
+
+  1 package built successfully:
+
+- ghostunnel
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
