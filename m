@@ -1,36 +1,15 @@
-From: "David Arnold" <dar@xoe.solutions>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes: fix generated kubeconfig
-Date: Thu, 20 May 2021 20:54:17 +0000
-Message-ID: <123831.patch.d4fc6ab300a9@nixpkgs.nixlore.dev>
-In-Reply-To: <123831@nixpkgs.nixlore.dev>
-References: <123831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sage: update tests to adapt to matplotlib and sphinx upgrades
+Date: Thu, 20 May 2021 20:55:54 +0000
+Message-ID: <123698.c845470872@nixpkgs.nixlore.dev>
+In-Reply-To: <123698@nixpkgs.nixlore.dev>
+References: <123698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123831/commits/d4fc6ab300a93a684fc397c4472479defd61529f
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123698#issuecomment-845470872
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The absence of current-context in the right place resulted in obscure
-bugs. The reason this has not been detected before can only be that
-it was unused.
----
- nixos/modules/services/cluster/kubernetes/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/cluster/kubernetes/default.nix b/nixos/modules/services/cluster/kubernetes/default.nix
-index 0dc3649237b7..33d217ba60ed 100644
---- a/nixos/modules/services/cluster/kubernetes/default.nix
-+++ b/nixos/modules/services/cluster/kubernetes/default.nix
-@@ -48,8 +48,9 @@ let
-         cluster = "local";
-         user = name;
-       };
--      current-context = "local";
-+      name = "local";
-     }];
-+    current-context = "local";
-   });
- 
-   caCert = secret "ca";
+Thanks for staying on top of this @collares. I think it would be nice to have some reference to the upstream sphinx ticket. I would prefer fetching the patch from the ticket (to indicate that a similar change is at least considered upstream). Mostly I would like to see a comment that refers to the ticket though.
