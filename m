@@ -1,15 +1,27 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: use usb-ehci controller instead of piix3-usb-uhci
-Date: Thu, 20 May 2021 20:31:05 +0000
-Message-ID: <123823.c845456340@nixpkgs.nixlore.dev>
-In-Reply-To: <123823@nixpkgs.nixlore.dev>
-References: <123823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eclib: 20190909 -> 20210625, import sage update patch
+Date: Thu, 20 May 2021 20:33:03 +0000
+Message-ID: <123692.rc636450953@nixpkgs.nixlore.dev>
+In-Reply-To: <123692.patch.30cd543b32d5@nixpkgs.nixlore.dev>
+References: <123692@nixpkgs.nixlore.dev> <123692.patch.30cd543b32d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123823#issuecomment-845456340
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123692#discussion_r636450953
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test boot.biosUsb boot.uefiUsb
+> diff --git a/pkgs/development/libraries/eclib/default.nix b/pkgs/development/libraries/eclib/default.nix
+> @@ -14,16 +14,14 @@ assert withFlint -> flint != null;
+> [...]
+> -  src = fetchFromGitHub {
+> -    owner = "JohnCremona";
+> -    repo = pname;
+> -    rev = "v${version}";
+> -    sha256 = "0y1vdi4120gdw56gg2dn3wh625yr9wpyk3wpbsd25w4lv83qq5da";
+> +  src = fetchurl {
+> +    url = "https://github.com/JohnCremona/eclib/releases/download/${version}/eclib-${version}.tar.bz2";
+> +    sha256 = "sha256-cCm44EsrQ0mUA+E50XVt6E7Oz5lXhyZTI82w2QHaBqs=";
+
+Is there a reason for this change?
