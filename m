@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NULLx76" <NULLx76@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: fix generated kubeconfig
-Date: Thu, 20 May 2021 20:57:58 +0000
-Message-ID: <123831.c845472076@nixpkgs.nixlore.dev>
-In-Reply-To: <123831@nixpkgs.nixlore.dev>
-References: <123831@nixpkgs.nixlore.dev>
+Subject: Re: minio: access key is not properly set
+Date: Thu, 20 May 2021 20:58:32 +0000
+Message-ID: <123759.c845472417@nixpkgs.nixlore.dev>
+In-Reply-To: <123759@nixpkgs.nixlore.dev>
+References: <123759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123831#issuecomment-845472076
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123759#issuecomment-845472417
+X-GitHub-Login: NULLx76
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/527
+Yeah minio (on unstable) seems to be working just fine for me, but updating the variables seems to be the proper thing to do.
