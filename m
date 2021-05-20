@@ -1,19 +1,32 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "sophrosyne97" <sophrosyne97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adobe-reader: mark as broken
-Date: Thu, 20 May 2021 19:45:32 +0000
-Message-ID: <123824.r664832239@nixpkgs.nixlore.dev>
-In-Reply-To: <123824@nixpkgs.nixlore.dev>
-References: <123824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wt: 4.2.0 -> 4.5.0
+Date: Thu, 20 May 2021 19:54:45 +0000
+Message-ID: <123826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123824#pullrequestreview-664832239
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123826
+X-GitHub-Login: sophrosyne97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+###### Motivation for this change
+ZHF: #122042
+cc @NixOS/nixos-release-managers
+###### Things done
 
-Well it works for me on 7a1fbc38a4b538450ac0d42aec8a3e513b4d723e
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-What revision did you try?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123826
+base-commit: 6e2c8555ee8bacecdde731ff998c260f97665458
