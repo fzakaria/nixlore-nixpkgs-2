@@ -1,24 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmsman: 3.6.10 -> 3.6.11
-Date: Thu, 20 May 2021 15:29:37 +0000
-Message-ID: <123635.r664534985@nixpkgs.nixlore.dev>
-In-Reply-To: <123635@nixpkgs.nixlore.dev>
-References: <123635@nixpkgs.nixlore.dev>
+Subject: hollywood
+Date: Thu, 20 May 2021 15:31:33 +0000
+Message-ID: <123808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123635#pullrequestreview-664534985
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123808
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
+Fill your console with Hollywood melodrama technobabble
 
-LGTM
+**Metadata**
 
-Result of nixpkgs-review pr 123635 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+* homepage URL: "https://hollywood.computer"
+* source URL: "https://github.com/dustinkirkland/hollywood"
+* license: asl20
+* platforms: linux (base script is bash so presumably unix, but the more dependencies the better so...)
 
-- helmsman
-- tests.trivial
+###### Notes
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+i saw @FlorianFranzen opened https://github.com/dustinkirkland/hollywood/pull/45
+
+and i've had a go at trying to package it a while ago
+https://github.com/evils/nixpkgs/commit/b23d6e6ca847bd35c142392213f53606846c7388 (this doesn't work)
+
+as i can't seem to find that Florian on other nix related communication channels,
+and mentioning my prior work on the upstream PR seems off-topic
+
+i'm opening this PR in hopes of my prior work being of use
+and maybe get a working package in nixpkgs, because i definitely miss it :P
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/123808
