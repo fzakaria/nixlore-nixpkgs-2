@@ -1,17 +1,15 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "dlesl" <dlesl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installation Iso dropping into grub prompt on boot
-Date: Thu, 20 May 2021 15:52:39 +0000
-Message-ID: <123376.c845240350@nixpkgs.nixlore.dev>
-In-Reply-To: <123376@nixpkgs.nixlore.dev>
-References: <123376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beam-packages: drop erlang R18 R19 R20
+Date: Thu, 20 May 2021 16:10:19 +0000
+Message-ID: <123333.c845253882@nixpkgs.nixlore.dev>
+In-Reply-To: <123333@nixpkgs.nixlore.dev>
+References: <123333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123376#issuecomment-845240350
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123333#issuecomment-845253882
+X-GitHub-Login: dlesl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also have this problem on my Lenovo ThinkPad T420. The bug seems to come from GRUB 2.06-rc1, as replacing it with 2.04 on the same ISO fixes the problem. I investigated a bit a while ago and [filed a bug](https://savannah.gnu.org/bugs/index.php?60565), but it doesn't seem to have gotten any attention yet.
-
-EDIT: @drishal, how did you manage to boot exactly?
+Rebar3 0.16.0 (which just came out) drops support for OTP 21. Maybe we should consider doing the same since having multiple versions of rebar3 could get messy.
