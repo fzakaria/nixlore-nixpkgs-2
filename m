@@ -1,15 +1,30 @@
-From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bee: make it able to start n instances
-Date: Wed, 19 May 2021 17:42:26 +0000
-Message-ID: <113940.c844325926@nixpkgs.nixlore.dev>
-In-Reply-To: <113940@nixpkgs.nixlore.dev>
-References: <113940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/noisetorch: init
+Date: Thu, 20 May 2021 19:17:13 +0000
+Message-ID: <114015.rc636401611@nixpkgs.nixlore.dev>
+In-Reply-To: <114015.rc588460872@nixpkgs.nixlore.dev>
+References: <114015@nixpkgs.nixlore.dev> <114015.rc588460872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113940#issuecomment-844325926
-X-GitHub-Login: attila-lendvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114015#discussion_r636401611
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FTR, i've converted this back into a draft because meanwhile a new bee release became imminent, and i'll also address this by using umask to avoid leaking secrets: https://github.com/NixOS/nixpkgs/issues/121293
+> diff --git a/nixos/modules/programs/noisetorch.nix b/nixos/modules/programs/noisetorch.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +  options.programs.noisetorch = {
+> +    enable = mkEnableOption "noisetorch + setcap wrapper";
+> +
+> +    package = mkOption {
+> +      type = types.package;
+> +      default = pkgs.noisetorch;
+> +      description = ''
+> +        The package to use.
+
+Please expand description
+```suggestion
+        The noisetorch package to use.
+```
