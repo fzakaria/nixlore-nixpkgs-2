@@ -1,39 +1,32 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mycrypto: 1.7.13 -> 1.7.16
-Date: Thu, 20 May 2021 11:53:49 +0000
-Message-ID: <123798.patch.dbc0671de0ac@nixpkgs.nixlore.dev>
-In-Reply-To: <123798@nixpkgs.nixlore.dev>
-References: <123798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopro: use ffmpeg instead of ffmpeg_3
+Date: Thu, 20 May 2021 11:54:47 +0000
+Message-ID: <123795.c845027344@nixpkgs.nixlore.dev>
+In-Reply-To: <123795@nixpkgs.nixlore.dev>
+References: <123795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123798/commits/dbc0671de0ac0b65f4b0296d408410dbace369c1
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123795#issuecomment-845027344
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/mycrypto/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 123795` at 01e9122e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/blockchains/mycrypto/default.nix b/pkgs/applications/blockchains/mycrypto/default.nix
-index 17e884c5794e..d8867da5fd56 100644
---- a/pkgs/applications/blockchains/mycrypto/default.nix
-+++ b/pkgs/applications/blockchains/mycrypto/default.nix
-@@ -4,13 +4,13 @@
- 
- let
-   pname = "MyCrypto";
--  version = "1.7.13";
--  sha256 = "15m21n68lxnz6fxwf1bb3cxg5qi6nrwcnqymiw8s9wizvv575vj7";
-+  version = "1.7.16";
-+  hash = "sha256-fvV/dT9tj8/d/kjM0dVj3IC/O7Y/yG8fscDCzUBwHKI=";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/mycryptohq/mycrypto/releases/download/${version}/linux-x86-64_${version}_MyCrypto.AppImage";
--    inherit sha256;
-+    inherit hash;
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+  1 package built successfully:
+
+- gopro
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/video/gopro/default.nix:35:5:
+```
+   |
+35 |     license = licenses.gpl3;
+   |     ^
+```
