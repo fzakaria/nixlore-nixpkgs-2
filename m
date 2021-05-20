@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "malte-v" <malte-v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] (linux_testing_)bcachefs(-tools): 5.9.0-2020.11.20 -> 5.13-2021-07-08
+Subject: Re: [PATCH 0/2] soju: init at 0.1.2
 Date: Thu, 20 May 2021 18:59:52 +0000
-Message-ID: <123765.rc636391038@nixpkgs.nixlore.dev>
-In-Reply-To: <123765.rc635740631@nixpkgs.nixlore.dev>
-References: <123765@nixpkgs.nixlore.dev> <123765.rc635740631@nixpkgs.nixlore.dev>
+Message-ID: <123815.rc636391033@nixpkgs.nixlore.dev>
+In-Reply-To: <123815.rc636363825@nixpkgs.nixlore.dev>
+References: <123815@nixpkgs.nixlore.dev> <123815.rc636363825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123765#discussion_r636391038
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123815#discussion_r636391033
+X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-> @@ -1,18 +1,29 @@
+> diff --git a/pkgs/applications/networking/soju/default.nix b/pkgs/applications/networking/soju/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +      name = "bcachefs-${commit}";
-> +      patch = fetchpatch {
-> +        name = "bcachefs-${commit}.diff";
-> +        url = "https://evilpiepirate.org/git/bcachefs.git/rawdiff/?id=${commit}&id2=v${lib.versions.major kernel.version}.${lib.versions.minor kernel.version}";
-> +        sha256 = diffHash;
-> +      };
-> +      extraConfig = "BCACHEFS_FS m";
-> +    }; in [ bcachefs-patch ] ++ lib.remove bcachefs-patch kernelPatches;
+> +    installManPage doc/soju.1
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A user-friendly IRC bouncer";
+> +    homepage = "https://soju.im";
+> +    license = licenses.agpl3Only;
+> +    maintainers = with maintainers; [ malvo ];
 
-Turns out you're right, and I absolutely cannot tell you what else originally caused the double application. For me that replaces one mystery with another, but for you it's solved. 😅
+Oops, thought I already did that ._.
