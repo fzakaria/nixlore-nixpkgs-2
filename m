@@ -1,21 +1,43 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] elixir_1_12: init
-Date: Thu, 20 May 2021 10:56:17 +0000
-Message-ID: <123774.c844980510@nixpkgs.nixlore.dev>
-In-Reply-To: <123774@nixpkgs.nixlore.dev>
-References: <123774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boundary: 0.2.1 -> 0.2.2
+Date: Thu, 20 May 2021 10:56:24 +0000
+Message-ID: <123781.rc635994182@nixpkgs.nixlore.dev>
+In-Reply-To: <123781.rc635974320@nixpkgs.nixlore.dev>
+References: <123781@nixpkgs.nixlore.dev> <123781.rc635974320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123774#issuecomment-844980510
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123781#discussion_r635994182
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with @cw789 on keeping versions officially supported upstream. I think nixpkgs user are going to expect all stable versions to be packaged and maintained.
+> diff --git a/pkgs/tools/networking/boundary/default.nix b/pkgs/tools/networking/boundary/default.nix
+> @@ -18,9 +18,9 @@ stdenv.mkDerivation rec {
+>        };
+>      in
+>      fetchsrc version {
 
-On the default version, I would use the latest version, and keep it at the same version for the duration of the NixOS release (i.e. the release track would not change on 20.09, 21.05, etc.), but changes on nixos-unstable, and notify breaking changes on the release notes.
+ok cool. Thoughts on a function to have the error message twice but not have to type it out both times? Or just leave it as you had it?
 
-If users are worried of breaking changes, they can still pin the Elixir release track, which we could recommend in the manual.
-
-But breaking changes will happen nonetheless, I think the best we can do is being predictable, by following upstream.
+```
+  src =
+    let
+      inherit (stdenv.hostPlatform) system;
+      access = obj: obj.${system} or (throw "Unsupported system: ${system}");
+      suffix = access {
+        x86_64-linux = "linux_amd64";
+        aarch64-linux = "linux_arm64";
+        x86_64-darwin = "darwin_amd64";
+      };
+      sha256 = access {
+        x86_64-linux = "sha256-K9WlOS9pRhBcoGaSZ3AhbGoTfKUrn4SDq50x6wnIib8=";
+        aarch64-linux = "sha256-BRm0Hy9vuxZSYINrPIMwl2UGZdWTSixLT8EJ1OzCGMg=";
+        x86_64-darwin = "sha256-pinmzz6GbQWAj3Ut/IB2o75w8X+CS2tXhE6nekYO4vc=";
+      };
+    in
+    fetchzip {
+      url = "https://releases.hashicorp.com/boundary/${version}/boundary_${version}_${suffix}.zip";
+      inherit sha256;
+    };
+```
