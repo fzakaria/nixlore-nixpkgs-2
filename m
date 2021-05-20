@@ -1,32 +1,38 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gopro: use ffmpeg instead of ffmpeg_3
-Date: Thu, 20 May 2021 11:30:26 +0000
-Message-ID: <123795@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gopro: use ffmpeg instead of ffmpeg_3
+Date: Thu, 20 May 2021 11:30:27 +0000
+Message-ID: <123795.patch.01e9122e7cc5@nixpkgs.nixlore.dev>
+In-Reply-To: <123795@nixpkgs.nixlore.dev>
+References: <123795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123795/commits/01e9122e7cc55a6935b5516d34f76ce405a33446
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/120705
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123795
-base-commit: 565c83c7a84e1d8c5f14d7f2f0707f8c756e9a81
+ pkgs/tools/video/gopro/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/video/gopro/default.nix b/pkgs/tools/video/gopro/default.nix
+index 71b85b845ebf..a1991772bf10 100644
+--- a/pkgs/tools/video/gopro/default.nix
++++ b/pkgs/tools/video/gopro/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub
+-, ffmpeg_3
++, ffmpeg
+ , imagemagick
+ , makeWrapper
+ , mplayer
+@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
+ 
+     install -Dm755 gopro -t $out/bin
+     wrapProgram $out/bin/gopro \
+-      --prefix PATH ":" "${lib.makeBinPath [ ffmpeg_3 imagemagick mplayer ]}"
++      --prefix PATH ":" "${lib.makeBinPath [ ffmpeg imagemagick mplayer ]}"
+ 
+     runHook postInstall
+   '';
