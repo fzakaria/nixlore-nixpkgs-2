@@ -1,32 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] python3Packages.angr: 9.0.6885 -> 9.0.7491
-Date: Thu, 20 May 2021 22:08:17 +0000
-Message-ID: <123838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.0.44 -> 6.0.45
+Date: Thu, 20 May 2021 22:08:18 +0000
+Message-ID: <123836.c845513126@nixpkgs.nixlore.dev>
+In-Reply-To: <123836@nixpkgs.nixlore.dev>
+References: <123836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123838
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123836#issuecomment-845513126
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 9.0.7491
+Result of `nixpkgs-review pr 123836` at 5adcf1f4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-###### Things done
+  1 package built successfully:
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- metasploit
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/123838
-base-commit: e445fc8661fcd0e68bcf6e9745dd0f60718c0781
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/security/metasploit/default.nix:24:3:
+```
+   |
+24 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 123836` at 5adcf1f4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- metasploit
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/security/metasploit/default.nix:24:3:
+```
+   |
+24 |   installPhase = ''
+   |   ^
+```
