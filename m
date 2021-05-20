@@ -1,27 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] (linux_testing_)bcachefs(-tools): 5.9.0-2020.11.20 -> 5.13-2021-07-08
-Date: Thu, 20 May 2021 13:55:12 +0000
-Message-ID: <123765.rc636128613@nixpkgs.nixlore.dev>
-In-Reply-To: <123765.rc635740631@nixpkgs.nixlore.dev>
-References: <123765@nixpkgs.nixlore.dev> <123765.rc635740631@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildah: 1.20.1 -> 1.21.0
+Date: Thu, 20 May 2021 14:04:17 +0000
+Message-ID: <123806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123765#discussion_r636128613
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123806
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-> @@ -1,18 +1,29 @@
-> [...]
-> +      name = "bcachefs-${commit}";
-> +      patch = fetchpatch {
-> +        name = "bcachefs-${commit}.diff";
-> +        url = "https://evilpiepirate.org/git/bcachefs.git/rawdiff/?id=${commit}&id2=v${lib.versions.major kernel.version}.${lib.versions.minor kernel.version}";
-> +        sha256 = diffHash;
-> +      };
-> +      extraConfig = "BCACHEFS_FS m";
-> +    }; in [ bcachefs-patch ] ++ lib.remove bcachefs-patch kernelPatches;
 
-No, that is unrelated.
+###### Motivation for this change
+
+Updated to the latest release
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @NixOS/podman @Profpatsch
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123806
+base-commit: a5eee47d7f49c1b629b100fa657c545153f40ba1
