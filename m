@@ -1,19 +1,17 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclib: 20190909 -> 20210625, import sage update patch
-Date: Thu, 20 May 2021 20:43:51 +0000
-Message-ID: <123692.r664871424@nixpkgs.nixlore.dev>
-In-Reply-To: <123692@nixpkgs.nixlore.dev>
-References: <123692@nixpkgs.nixlore.dev>
+Subject: Re: minio: access key is not properly set
+Date: Thu, 20 May 2021 20:46:10 +0000
+Message-ID: <123759.c845465119@nixpkgs.nixlore.dev>
+In-Reply-To: <123759@nixpkgs.nixlore.dev>
+References: <123759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123692#pullrequestreview-664871424
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123759#issuecomment-845465119
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update looks non-trivial. It has been a while since the last one, which might make bugs or other potentially breaking changes in behavior more likely. I would tend towards waiting a bit longer.
+@antoinerg While the variables are deprecated, they are [still supported](https://github.com/minio/minio/blob/master/cmd/common-main.go#L311) by minio. So I'm not sure this is really the cause of the breakage.
 
-You're more in touch with the upstream (sage) developments than I am these days, so I actually do think you're (one of the) best person(s) to decide this. Since you don't seem to be opposed to waiting, let's wait a bit.
-
-Edit: "A bit" is pretty vague. I'll let you decide what exactly that means here ;) Feel free to ping me when you think it is time to reconsider this.
+However I will update the module to make use of the new variables and maybe even rename (or alias) the current options to make it consistent.
