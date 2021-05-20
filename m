@@ -1,96 +1,100 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.pyinquirer: init at 1.0.3
-Date: Thu, 20 May 2021 02:49:59 +0000
-Message-ID: <123760.patch.92bed8334a50@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.mautrix: 0.8.17 -> 0.9.2
+Date: Thu, 20 May 2021 02:50:00 +0000
+Message-ID: <123760.patch.e4c872445fd6@nixpkgs.nixlore.dev>
 In-Reply-To: <123760@nixpkgs.nixlore.dev>
 References: <123760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123760/commits/92bed8334a508ea25363a0ce3520b47d91dc1f4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123760/commits/e4c872445fd6cb7a5fe4c07674dbfe6bc0e0c537
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyinquirer/default.nix     | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyinquirer/default.nix
+ .../python-modules/mautrix/default.nix        | 55 +++++++++++++++----
+ 1 file changed, 45 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyinquirer/default.nix b/pkgs/development/python-modules/pyinquirer/default.nix
-new file mode 100644
-index 000000000000..f65ef597eb93
---- /dev/null
-+++ b/pkgs/development/python-modules/pyinquirer/default.nix
-@@ -0,0 +1,57 @@
+diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
+index 6a6e35367331..c4ae90bc9d27 100644
+--- a/pkgs/development/python-modules/mautrix/default.nix
++++ b/pkgs/development/python-modules/mautrix/default.nix
+@@ -1,32 +1,67 @@
+-{ lib, buildPythonPackage, fetchPypi, aiohttp, pythonOlder
+-, sqlalchemy, ruamel_yaml, CommonMark, lxml
 +{ lib
 +, buildPythonPackage
-+, fetchFromGitHub
-+, prompt_toolkit1
-+, regex
-+, pygments
-+, pytest-html
-+, pytest-xdist
-+, pytestCheckHook
-+, ptyprocess
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "PyInquirer";
-+  version = "1.0.3";
++, pythonOlder
++, fetchPypi
++, aiohttp
++, asyncpg
++, attrs
++, CommonMark
++, lxml
++, prometheus_client
++, pycryptodome
++, python-olm
++, python_magic
++, ruamel_yaml
++, sqlalchemy
++, unpaddedbase64
++, uvloop
++, yarl
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "mautrix";
+-  version = "0.8.17";
++  version = "0.9.2";
 +  format = "setuptools";
-+
-+  src = fetchFromGitHub {
-+    owner = "CITGuru";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "1qv2bfcmnnblzysksgp6qd9ipm6hrk9vjm72ava869qhcfn11zni";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace requirements.txt \
-+      --replace "prompt_toolkit==1.0.14" "prompt_toolkit<2.0"
-+  '';
-+
-+  propagatedBuildInputs = [
-+    prompt_toolkit1
-+    pygments
-+    regex
-+  ];
-+
-+  # The tests have been in a broken state for a while, with gems like this:
-+  #   AssertionError: assert '? Do you like bacon?  No\n' == '? Do you lik...pizza?  (y/N)'
-+  doCheck = false;
-+
-+  checkInputs = [
-+    pytest-html
-+    pytest-xdist
-+    pytestCheckHook
-+    ptyprocess
-+  ];
-+
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "9a15a8e39f9d0b36c91dfe0f5dd1efc8752cc1d317057840a3dbffd6ee90e068";
++    sha256 = "0nv9nnr02asvkxziibdsb1vjc8crhil41l5a5zxw9h2vb0k2hjgx";
+   };
+ 
+   propagatedBuildInputs = [
++    # requirements.txt
+     aiohttp
++    attrs
++    yarl
+ 
+-    # defined in optional-requirements.txt
+-    sqlalchemy
+-    ruamel_yaml
++    # optional-requirements.txt
+     CommonMark
++    asyncpg
+     lxml
++    prometheus_client
++    pycryptodome
++    python-olm
++    python_magic
++    ruamel_yaml
++    sqlalchemy
++    unpaddedbase64
++    uvloop
+   ];
+ 
+-  disabled = pythonOlder "3.7";
+-
+   # no tests available
+   doCheck = false;
+ 
+-  pythonImportsCheck = [ "mautrix" ];
 +  pythonImportsCheck = [
-+    "PyInquirer"
++    # https://github.com/tulir/mautrix-python#components
++    "mautrix"
++    "mautrix.api"
++    "mautrix.client.api"
++    "mautrix.appservice"
++    "mautrix.crypto"
++    "mautrix.bridge"
++    "mautrix.client"
 +  ];
-+
-+  meta = with lib; {
-+    description = "A Python module for common interactive command line user interfaces";
-+    homepage = "https://github.com/CITGuru/PyInquirer";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ hexa ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b855e3e4741a..35bd52e00001 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5749,6 +5749,8 @@ in {
  
-   pyinputevent = callPackage ../development/python-modules/pyinputevent { };
- 
-+  pyinquirer = callPackage ../development/python-modules/pyinquirer { };
-+
-   pyinsteon = callPackage ../development/python-modules/pyinsteon { };
- 
-   pyintesishome = callPackage ../development/python-modules/pyintesishome { };
+   meta = with lib; {
+     homepage = "https://github.com/tulir/mautrix-python";
