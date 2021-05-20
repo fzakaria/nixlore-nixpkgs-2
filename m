@@ -1,15 +1,33 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sage: update tests to adapt to matplotlib and sphinx upgrades
-Date: Thu, 20 May 2021 20:55:54 +0000
-Message-ID: <123698.c845470872@nixpkgs.nixlore.dev>
-In-Reply-To: <123698@nixpkgs.nixlore.dev>
-References: <123698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/solanum: init
+Date: Thu, 20 May 2021 20:57:53 +0000
+Message-ID: <123828.c845472023@nixpkgs.nixlore.dev>
+In-Reply-To: <123828@nixpkgs.nixlore.dev>
+References: <123828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123698#issuecomment-845470872
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123828#issuecomment-845472023
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for staying on top of this @collares. I think it would be nice to have some reference to the upstream sphinx ticket. I would prefer fetching the patch from the ticket (to indicate that a similar change is at least considered upstream). Mostly I would like to see a comment that refers to the ticket though.
+Result of `nixpkgs-review pr 123828` at 37fe84f1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- nixos-install-tools
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 123828` at 37fe84f1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- nixos-install-tools
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
