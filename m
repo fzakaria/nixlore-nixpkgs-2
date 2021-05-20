@@ -1,21 +1,30 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixFlakes: enable flakes
-Date: Thu, 20 May 2021 05:43:46 +0000
-Message-ID: <120141.c844716315@nixpkgs.nixlore.dev>
-In-Reply-To: <120141@nixpkgs.nixlore.dev>
-References: <120141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] manim: remove old manim(lib) package and init at 0.15.2
+Date: Thu, 20 May 2021 12:07:23 +0000
+Message-ID: <120479.rc636039814@nixpkgs.nixlore.dev>
+In-Reply-To: <120479.r664294984@nixpkgs.nixlore.dev>
+References: <120479@nixpkgs.nixlore.dev> <120479.r664294984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120141#issuecomment-844716315
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120479#discussion_r636039814
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thinking about that, I can understand that it would be very undesirable if someone accidentally starts depending on flakes without knowing this.
+> diff --git a/pkgs/applications/video/manim-community/default.nix b/pkgs/applications/video/manim-community/default.nix
+> @@ -0,0 +1,141 @@
+> +{ lib
+> +, fetchPypi
+> +
+> +, buildPythonApplication
+> +, pythonOlder
+> +
+> +, cairo
+> +, ffmpeg_4
 
-I agree, a CLI warning that an experimental feature is being used would ensure that no user is lead into false assumptions.
-
-I guess one can see in `nixExperimental` an overshoot, but I still sustain and share your initial reasoning about `nixFlakes`.
-
-So does "revert `nixExperimemtal` and add a warning into the `nix` command" sound like a solution?
+Why not
+```suggestion
+, ffmpeg
+```
+?
