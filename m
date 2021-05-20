@@ -1,27 +1,31 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] (linux_testing_)bcachefs(-tools): 5.9.0-2020.11.20 -> 5.13-2021-07-08
-Date: Thu, 20 May 2021 12:59:53 +0000
-Message-ID: <123765.rc636079584@nixpkgs.nixlore.dev>
-In-Reply-To: <123765.rc635740631@nixpkgs.nixlore.dev>
-References: <123765@nixpkgs.nixlore.dev> <123765.rc635740631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.zulip: 0.7.1 -> 0.8.0
+Date: Thu, 20 May 2021 13:09:32 +0000
+Message-ID: <123803.c845105549@nixpkgs.nixlore.dev>
+In-Reply-To: <123803@nixpkgs.nixlore.dev>
+References: <123803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123765#discussion_r636079584
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123803#issuecomment-845105549
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-> @@ -1,18 +1,29 @@
-> [...]
-> +      name = "bcachefs-${commit}";
-> +      patch = fetchpatch {
-> +        name = "bcachefs-${commit}.diff";
-> +        url = "https://evilpiepirate.org/git/bcachefs.git/rawdiff/?id=${commit}&id2=v${lib.versions.major kernel.version}.${lib.versions.minor kernel.version}";
-> +        sha256 = diffHash;
-> +      };
-> +      extraConfig = "BCACHEFS_FS m";
-> +    }; in [ bcachefs-patch ] ++ lib.remove bcachefs-patch kernelPatches;
+Result of `nixpkgs-review pr 123803` at f72d351a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-does it help to remove the `rec` below, and use `linux_5_11.kernelPatches` instead of `kernel.kernelPatches` ?
+  3 packages built successfully:
+
+- python38Packages.zulip
+- python39Packages.zulip
+- zulip-term
+
+--------
+
+Result of `nixpkgs-review pr 123803` at f72d351a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- python38Packages.zulip
+- python39Packages.zulip
+- zulip-term
