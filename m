@@ -1,31 +1,33 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustup: 1.24.1 -> 1.24.2
-Date: Thu, 20 May 2021 23:10:09 +0000
-Message-ID: <123839.c845540456@nixpkgs.nixlore.dev>
-In-Reply-To: <123839@nixpkgs.nixlore.dev>
-References: <123839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/podman: Add docker socket support
+Date: Thu, 20 May 2021 23:21:37 +0000
+Message-ID: <123841.c845545646@nixpkgs.nixlore.dev>
+In-Reply-To: <123841@nixpkgs.nixlore.dev>
+References: <123841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123839#issuecomment-845540456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123841#issuecomment-845545646
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123839` at 12ccb8a8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 123841` at 5b3620f7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  1 package failed to build:
 
-- rustup
+- nixos-install-tools
 
-  1 suggestion:
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+--------
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/tools/rust/rustup/default.nix:33:5:
-```
-   |
-33 |     (runCommand "0001-dynamically-patchelf-binaries.patch" { CC=stdenv.cc; patchelf = patchelf; libPath = "$ORIGIN/../lib:${libPath}"; } ''
-   |     ^
-```
+Result of `nixpkgs-review pr 123841` at 7426cc56 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- nixos-install-tools
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
