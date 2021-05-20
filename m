@@ -1,32 +1,32 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mixRelease: integrate mix2nix
-Date: Thu, 20 May 2021 23:46:50 +0000
-Message-ID: <123606.c845554017@nixpkgs.nixlore.dev>
-In-Reply-To: <123606@nixpkgs.nixlore.dev>
-References: <123606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heisenbridge: init at unstable-2021-05-23
+Date: Thu, 20 May 2021 23:48:37 +0000
+Message-ID: <123846.rc636545311@nixpkgs.nixlore.dev>
+In-Reply-To: <123846.patch.b37098fc0c8c@nixpkgs.nixlore.dev>
+References: <123846@nixpkgs.nixlore.dev> <123846.patch.b37098fc0c8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123606#issuecomment-845554017
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123846#discussion_r636545311
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@minijackson @ydlr thanks a lot for your comments on this!
+> diff --git a/pkgs/servers/heisenbridge/default.nix b/pkgs/servers/heisenbridge/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  checkInputs = [ python3Packages.pytest ];
+> +  checkPhase = ''
+> +    pytest
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A bouncer-style Matrix-IRC bridge.";
 
-- Regarding the mix.lock format. The conversation in the elixir dev mailing list had one answer saying that the mix.lock format had been stable for a while and that there are no planned changes.
-- Regarding FOD being the only way to manage a lot of dependencies, understood.
-- Regarding removing FOD.
-If we use the buildInputs parameter instead to pass dependencies, the problem lies in the fact that we need to make a check that if there are nix dependencies, then there can't be FOD. As things stand, this check is done in
-`assert mixNixDeps != { } -> mixFodDeps == null;`
-if we use buildInputs however, that would become
-`assert buildInputs != [] -> mixFodDeps == null;`
-That means that somebody using FOD, will not be able to use buildInputs anymore. Which is a little weird IMO.
-(let me know if you want to go into more details as to why the check is needed)
-(one example of where buildInputs might be needed even with fod would be phoenix with elixir 12. Apparently you need libstdc++ to be available. So any phoenix app wanted to use FOD will need the buildInputs.)
+Does it not have a homepage?
 
-Here is what I propose going forward.
-- We don't remove mixFodDeps.
-- We keep the mixNixDeps api even if it is a little clumsy for now.
-
-If you have a solution that would enable using `buildInputs`, I'm open of course.
+```suggestion
+    description = "A bouncer-style Matrix-IRC bridge.";
+    homepage = "https://github.com/hifi/heisenbridge";
+```
