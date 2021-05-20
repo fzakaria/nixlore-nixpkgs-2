@@ -1,16 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bkyml: init at 1.4.3
-Date: Thu, 20 May 2021 06:14:02 +0000
-Message-ID: <122958.c844737182@nixpkgs.nixlore.dev>
-In-Reply-To: <122958@nixpkgs.nixlore.dev>
-References: <122958@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_wally-cli:_remove_unnecessary_line_(zsa/wally-c?= =?utf-8?q?li/pulls/1_has_long_been_m=E2=80=A6?=
+Date: Thu, 20 May 2021 11:17:04 +0000
+Message-ID: <122730.c844994987@nixpkgs.nixlore.dev>
+In-Reply-To: <122730@nixpkgs.nixlore.dev>
+References: <122730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122958#issuecomment-844737182
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122730#issuecomment-844994987
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My approval is basically worthless, I can't merge the PR, and I'm still relatively new to all this, so I often miss basic things when reviewing PR's.
-So you'll have to wait for someone with write permission to look over this, and merge it
+@r-burns @spacekookie @ThibautMarty Are we waiting on anything for the merge and and branch deletion?
