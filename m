@@ -1,24 +1,28 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk2: cap MACOSX_DEPLOYMENT_TARGET at 10.16
-Date: Thu, 20 May 2021 01:18:25 +0000
-Message-ID: <123726.rc635681898@nixpkgs.nixlore.dev>
-In-Reply-To: <123726.rc635659141@nixpkgs.nixlore.dev>
-References: <123726@nixpkgs.nixlore.dev> <123726.rc635659141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kops: 1.19.2 -> 1.20.1
+Date: Thu, 20 May 2021 01:21:39 +0000
+Message-ID: <123751.c844609205@nixpkgs.nixlore.dev>
+In-Reply-To: <123751@nixpkgs.nixlore.dev>
+References: <123751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123726#discussion_r635681898
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123751#issuecomment-844609205
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtk/2.x.nix b/pkgs/development/libraries/gtk/2.x.nix
-> @@ -61,6 +61,10 @@ stdenv.mkDerivation rec {
->      ++ optionals cupsSupport [ cups ]
->      ++ optionals stdenv.isDarwin [ AppKit Cocoa ];
->  
-> +  preConfigure = lib.optionalString (lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11" && stdenv.isDarwin) ''
-> +    MACOSX_DEPLOYMENT_TARGET=10.16
-> +  '';
+Result of `nixpkgs-review pr 123751` at dca63d44 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Isn't that the desired affect? Or am I wrong?
+  2 packages built successfully:
+
+- kops (kops_1_20)
+- tests.trivial
+
+--------
+
+Result of `nixpkgs-review pr 123751` at dca63d44 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- kops (kops_1_20)
