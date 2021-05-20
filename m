@@ -1,35 +1,23 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumBeta: 91.0.4472.57 -> 91.0.4472.69
-Date: Thu, 20 May 2021 10:01:44 +0000
-Message-ID: <123787.patch.57983646b176@nixpkgs.nixlore.dev>
-In-Reply-To: <123787@nixpkgs.nixlore.dev>
-References: <123787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tts: 0.0.13 -> 0.0.14
+Date: Thu, 20 May 2021 10:03:59 +0000
+Message-ID: <123752.r664187884@nixpkgs.nixlore.dev>
+In-Reply-To: <123752@nixpkgs.nixlore.dev>
+References: <123752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123787/commits/57983646b1761edb014fa96349c0e7137ee3bb07
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123752#pullrequestreview-664187884
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 1dfa0bcb5e9e..8bb9114c8771 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -18,9 +18,9 @@
-     }
-   },
-   "beta": {
--    "version": "91.0.4472.57",
--    "sha256": "1kbd5zyi5ndbln5pibdg3yhv65m84arfwfv4v00js3cbr13pyjzv",
--    "sha256bin64": "1bk30b9kn5bxp4yywdiy3dqd6km5q3rrf2z82kd1qyr9cc45hz8s",
-+    "version": "91.0.4472.69",
-+    "sha256": "0yqc7py5x48wqg5x90j57vp07qfc20w1j0f30rmyxbgl6v346s0z",
-+    "sha256bin64": "1z82i6pq4wbx44d6ij32dkappywdpaxlfp23kl3p7x4x9hv1c0yq",
-     "deps": {
-       "gn": {
-         "version": "2021-04-06",
+Change looks good
+
+Builds, works
+
+Thanks for the update! :sparkles:
+
+Reviewed-by: davidak <davidak@users.noreply.github.com>
