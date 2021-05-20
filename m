@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbhydra2: refactor
-Date: Thu, 20 May 2021 19:21:12 +0000
-Message-ID: <123621.merged.1621538472@nixpkgs.nixlore.dev>
-In-Reply-To: <123621@nixpkgs.nixlore.dev>
-References: <123621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elixir_1_12: init
+Date: Thu, 20 May 2021 19:25:38 +0000
+Message-ID: <123774.c845413699@nixpkgs.nixlore.dev>
+In-Reply-To: <123774@nixpkgs.nixlore.dev>
+References: <123774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123621
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123774#issuecomment-845413699
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d65876bd06debac9369937d62c74ab4a9a87d8f0.
+let's be sure to document this too, even if if it's just a link to the Elixir deprecation schedule in https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/beam.section.md
