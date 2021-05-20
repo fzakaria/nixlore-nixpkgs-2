@@ -1,49 +1,26 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elixir: 1.11.4 -> 1.12.0
-Date: Thu, 20 May 2021 06:27:16 +0000
-Message-ID: <123770.c844746183@nixpkgs.nixlore.dev>
-In-Reply-To: <123770@nixpkgs.nixlore.dev>
-References: <123770@nixpkgs.nixlore.dev>
+Subject: phosh: Night Light feature doesn't work
+Date: Thu, 20 May 2021 06:27:28 +0000
+Message-ID: <123772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123770#issuecomment-844746183
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123772
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123770` at 74e5ab5b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Assuming gnome settings services are working, see https://github.com/NixOS/nixpkgs/issues/123735#issuecomment-844726397
 
-  4 packages built successfully:
+Enabling the feature shows this error message in the log:
 
-- elixir (elixir_1_11)
-- elixir_ls
-- mix2nix
-- tests.trivial
-
-  1 suggestion:
-
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/interpreters/elixir/generic-builder.nix:19:5:
 ```
-   |
-19 |     name = "${baseName}-${version}";
-   |     ^
+May 20 02:16:50 toddflanders .gsd-color-wrap[1897]: unable to get EDID for xrandr-DSI-1: unable to get EDID for output
 ```
-Near pkgs/development/interpreters/elixir/generic-builder.nix:21:12:
-```
-   |
-21 |     inherit src version;
-   |            ^
-```
---------
 
-Result of `nixpkgs-review pr 123770` at 74e5ab5b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I haven't taken the time to investigate further. It looks like that, at least as far as phosh is concerned, it's asking nicely for the night light to apply.
 
-  2 packages built successfully:
+cc @zhaofengli @dotlambda @jtojnar
 
-- elixir (elixir_1_11)
-- elixir_ls
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/123772
