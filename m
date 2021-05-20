@@ -1,28 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.envoy-reader: init at 0.19.0
-Date: Thu, 20 May 2021 08:40:46 +0000
-Message-ID: <123727.c844867698@nixpkgs.nixlore.dev>
-In-Reply-To: <123727@nixpkgs.nixlore.dev>
-References: <123727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg-full: fix darwin build
+Date: Thu, 20 May 2021 08:41:16 +0000
+Message-ID: <123782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123727#issuecomment-844867698
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123782
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> Traceback (most recent call last):
->   File "/nix/store/pp3aa69gq6g21h6zbmzvb5525ybdq1gf-python3.8-ha-ffmpeg-3.0.2/lib/python3.8/site-packages/haffmpeg/core.py", line 136, in open
->     self._proc = await self._loop.run_in_executor(None, proc_func)
->   File "/nix/store/71kh64r972bfm9n4jfzvjk2mrmg8zlvl-python3-3.8.9/lib/python3.8/concurrent/futures/thread.py", line 57, in run
->     result = self.fn(*self.args, **self.kwargs)
->   File "/nix/store/71kh64r972bfm9n4jfzvjk2mrmg8zlvl-python3-3.8.9/lib/python3.8/subprocess.py", line 858, in __init__
->     self._execute_child(args, executable, preexec_fn, close_fds,
->   File "/nix/store/71kh64r972bfm9n4jfzvjk2mrmg8zlvl-python3-3.8.9/lib/python3.8/subprocess.py", line 1704, in _execute_child
->     raise child_exception_type(errno_num, err_msg, err_filename)
-> FileNotFoundError: [Errno 2] No such file or directory: 'ffmpeg'
-> ```
+###### Motivation for this change
 
-@mweinelt Did that happen in your deployment of Home Assistant? You should set https://www.home-assistant.io/integrations/ffmpeg#ffmpeg_bin.
+ZHF: #122042
+Please ping @NixOS/nixos-release-managers
+
+Hydra failure: https://hydra.nixos.org/build/143393335/log
+Fixes #123758
+
+It looks like, from the `configure` script, glslang is a dependency of Vulkan filters, so only makes sense if those are enabled. On Darwin we disabled Vulkan, but enabled glslang, which caused the build to link in `glslang.o` but not add `-lSPIRV`.
+
+Additionally, configure checks for C++ code were failing because it tried to invoke `g++`, while on Darwin this should be `clang++`.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123782
+base-commit: 1f0fd6dbe45f7a52244569f851cfb2e64c44b1c0
