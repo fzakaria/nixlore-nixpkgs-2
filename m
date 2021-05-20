@@ -1,33 +1,35 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/test-driver: use usb-ehci controller instead of piix3-usb-uhci
-Date: Thu, 20 May 2021 19:38:12 +0000
-Message-ID: <123823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/test-driver: use usb-ehci controller instead of piix3-usb-uhci
+Date: Thu, 20 May 2021 19:38:13 +0000
+Message-ID: <123823.patch.b2319b086cf1@nixpkgs.nixlore.dev>
+In-Reply-To: <123823@nixpkgs.nixlore.dev>
+References: <123823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123823/commits/b2319b086cf16263e1cbc822bb7cf7da562458d2
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`nixosTests.boot.biosUsb` and `nixosTests.boot.uefiUsb` are very slow to run right now.
-On my system this change cuts running time of these tests from ~13 minutes to ~2 minutes.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+On my system this change offers ~5X speed up of
+nixosTests.boot.biosUsb and nixosTests.boot.uefiUsb tests.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123823
-base-commit: 6e2c8555ee8bacecdde731ff998c260f97665458
+ nixos/lib/test-driver/test-driver.py | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index 270a5969cda5..56b941fa8b67 100644
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -307,8 +307,9 @@ class Machine:
+             start_command += "-cdrom " + args["cdrom"] + " "
+ 
+         if "usb" in args:
++            # https://github.com/qemu/qemu/blob/master/docs/usb2.txt
+             start_command += (
+-                "-device piix3-usb-uhci -drive "
++                "-device usb-ehci -drive "
+                 + "id=usbdisk,file="
+                 + args["usb"]
+                 + ",if=none,readonly "
