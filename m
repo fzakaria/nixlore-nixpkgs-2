@@ -1,16 +1,15 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Deprecate deepspeech in favor of stt
-Date: Thu, 20 May 2021 16:01:16 +0000
-Message-ID: <121809.c845247077@nixpkgs.nixlore.dev>
-In-Reply-To: <121809@nixpkgs.nixlore.dev>
-References: <121809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mosquitto: fix escaping, types, allow multiple listeners
+Date: Thu, 20 May 2021 21:31:22 +0000
+Message-ID: <121888.c845491242@nixpkgs.nixlore.dev>
+In-Reply-To: <121888@nixpkgs.nixlore.dev>
+References: <121888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121809#issuecomment-845247077
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121888#issuecomment-845491242
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for taking so long.
-Rebased on latest master and commited `git mv` in https://github.com/NixOS/nixpkgs/pull/121809/commits/33b0e0d7920378f2d83dfe490eef0dabcea7b5bb - it doesn't look like this can be squashed in one commit, since then git treats this diff as a deletion and a new file addition due to amount of changes.
+took a good long look at rewriting the module. due to deficiencies in the mosquitto config parser we'd have to do *a lot* of validation in the module, requiring an option definition for almost every option mosquitto has. if that sounds like a good idea we can do that, but honestly we'd rather not.
