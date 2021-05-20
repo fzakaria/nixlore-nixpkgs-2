@@ -1,23 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] virt-manager: add tests
-Date: Thu, 20 May 2021 17:51:57 +0000
-Message-ID: <123802.rc636330240@nixpkgs.nixlore.dev>
-In-Reply-To: <123802.rc636279917@nixpkgs.nixlore.dev>
-References: <123802@nixpkgs.nixlore.dev> <123802.rc636279917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dendrite: remove
+Date: Thu, 20 May 2021 17:52:57 +0000
+Message-ID: <123753.c845340092@nixpkgs.nixlore.dev>
+In-Reply-To: <123753@nixpkgs.nixlore.dev>
+References: <123753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123802#discussion_r636330240
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123753#issuecomment-845340092
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26862,7 +26862,7 @@ in
->  
->    virt-what = callPackage ../applications/virtualization/virt-what { };
->  
-> -  virt-manager = callPackage ../applications/virtualization/virt-manager {
-> +  virt-manager = python3Packages.callPackage ../applications/virtualization/virt-manager {
-
-Done.
+I'm not using this currently but what about only removing on the release branch (which is not created yet afaik) and keeping in unstable?
