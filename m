@@ -1,24 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cicero-tui: 0.2.0 -> 0.2.1
-Date: Thu, 20 May 2021 21:44:28 +0000
-Message-ID: <123617.r664924979@nixpkgs.nixlore.dev>
-In-Reply-To: <123617@nixpkgs.nixlore.dev>
-References: <123617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/solanum: init
+Date: Thu, 20 May 2021 21:44:30 +0000
+Message-ID: <123828.rc636492948@nixpkgs.nixlore.dev>
+In-Reply-To: <123828.patch.48c16e48aaaa@nixpkgs.nixlore.dev>
+References: <123828@nixpkgs.nixlore.dev> <123828.patch.48c16e48aaaa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123617#pullrequestreview-664924979
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123828#discussion_r636492948
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/solanum.nix b/nixos/modules/services/networking/solanum.nix
+> @@ -0,0 +1,132 @@
+> [...]
+> +        wantedBy = [ "multi-user.target" ];
+> +        environment = {
+> +          BANDB_DBPATH = "${cfg.statedir}/ban.db";
+> +        };
+> +        serviceConfig = {
+> +          ExecStart   = "${solanum}/bin/solanum -foreground -logfile /dev/stdout -configfile ${configFile} -pidfile ${cfg.statedir}/ircd.pid";
+> +          Group = cfg.group;
+> +          User = cfg.user;
 
-LGTM
+Can we get away with
 
-Result of nixpkgs-review pr 123617 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+```suggestion
+          DynamicUser = true;
+          User = "solanum";
+          StateDirectory = "solanum";
+          RuntimeDirectory = "solanum";
+          LogsDirectory = "solanum";
+```
 
-- cicero-tui
-- tests.trivial
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+If someone needs the acme group it can be added via `SupplementaryGroups`.
