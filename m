@@ -1,74 +1,86 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bind: 9.16.15 -> 9.16.16
-Date: Thu, 20 May 2021 12:17:18 +0000
-Message-ID: <123790.c845049099@nixpkgs.nixlore.dev>
-In-Reply-To: <123790@nixpkgs.nixlore.dev>
-References: <123790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manim: use ffmpeg instead of ffmpeg_3
+Date: Thu, 20 May 2021 12:26:24 +0000
+Message-ID: <123799.c845057974@nixpkgs.nixlore.dev>
+In-Reply-To: <123799@nixpkgs.nixlore.dev>
+References: <123799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123790#issuecomment-845049099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123799#issuecomment-845057974
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123790` at d0335f16 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 123799` at 893c06f9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages skipped due to time constraints:
+  1 package built successfully:
 
-- bind
-- dig (dnsutils)
+- manim
 
-  21 packages built successfully:
+  3 suggestions:
 
-- autofs5
-- bashSnippets
-- blueberry
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-screensaver
-- cinnamon.cinnamon-session
-- cinnamon.cjs
-- cinnamon.nemo
-- cinnamon.warpinator
-- cinnamon.xapps
-- cinnamon.xviewer
-- dwm-status
-- host
-- inxi
-- monitoring-plugins
-- python38Packages.xapp
-- python39Packages.xapp
-- sssd
-- twa
-- xed-editor
-- xplayer
+- warning: unused-argument
+
+Unused argument: `fetchFromGitHub`.
+Near pkgs/applications/video/manim/default.nix:1:32:
+```
+  |
+1 | { lib, buildPythonApplication, fetchFromGitHub, pythonOlder, file, fetchpatch
+  |                                ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/video/manim/default.nix:16:15:
+```
+   |
+16 |   patches = [ ./remove-dependency-constraints.patch ];
+   |               ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/applications/video/manim/default.nix:1:68:
+```
+  |
+1 | { lib, buildPythonApplication, fetchFromGitHub, pythonOlder, file, fetchpatch
+  |                                                                    ^
+```
+--------
+
+Result of `nixpkgs-review pr 123799` at 893c06f9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- manim
 
   3 suggestions:
 
 - warning: unused-argument
 
 Unused argument: `fetchpatch`.
-Near pkgs/servers/dns/bind/default.nix:1:34:
+Near pkgs/applications/video/manim/default.nix:1:68:
 ```
   |
-1 | { config, stdenv, lib, fetchurl, fetchpatch
-  |                                  ^
+1 | { lib, buildPythonApplication, fetchFromGitHub, pythonOlder, file, fetchpatch
+  |                                                                    ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchFromGitHub`.
+Near pkgs/applications/video/manim/default.nix:1:32:
+```
+  |
+1 | { lib, buildPythonApplication, fetchFromGitHub, pythonOlder, file, fetchpatch
+  |                                ^
 ```
 - warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
 
 Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/servers/dns/bind/default.nix:23:5:
+Near pkgs/applications/video/manim/default.nix:16:15:
 ```
    |
-23 |     ./dont-keep-configure-flags.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/servers/dns/bind/default.nix:24:5:
-```
-   |
-24 |     ./remove-mkdir-var.patch
-   |     ^
+16 |   patches = [ ./remove-dependency-constraints.patch ];
+   |               ^
 ```
