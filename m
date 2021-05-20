@@ -1,46 +1,34 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "laMudri" <laMudri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boundary: 0.2.1 -> 0.2.2
-Date: Thu, 20 May 2021 10:33:24 +0000
-Message-ID: <123781.rc635978905@nixpkgs.nixlore.dev>
-In-Reply-To: <123781.rc635974320@nixpkgs.nixlore.dev>
-References: <123781@nixpkgs.nixlore.dev> <123781.rc635974320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmusfm: 2020-07-23 -> 2021-05-19
+Date: Thu, 20 May 2021 10:37:27 +0000
+Message-ID: <123788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123781#discussion_r635978905
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123788
+X-GitHub-Login: laMudri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/boundary/default.nix b/pkgs/tools/networking/boundary/default.nix
-> @@ -18,9 +18,9 @@ stdenv.mkDerivation rec {
->        };
->      in
->      fetchsrc version {
+###### Motivation for this change
 
-The function was originally defined outside of the `stdenv.mkDerivation` until I was asked to move it inside so it needed to be passed version and I thought it was quite readable that way: https://github.com/NixOS/nixpkgs/blob/29bf7e2b89110dfaa0821a432228cdea316cc793/pkgs/tools/networking/boundary/default.nix
+Bug fix for https://github.com/Arkq/cmusfm/issues/40.
+Add self as maintainer.
 
-I can just remove the version part but I'm not sure what to do for the sha256:
+###### Things done
 
-```
-src =
-    let
-      inherit (stdenv.hostPlatform) system;
-      suffix = {
-        x86_64-linux = "linux_amd64";
-        aarch64-linux = "linux_arm64";
-        x86_64-darwin = "darwin_amd64";
-      }.${system} or (throw "Unsupported system: ${system}");
-      fetchsrc = s: fetchzip {
-        url = "https://releases.hashicorp.com/boundary/${version}/boundary_${version}_${suffix}.zip";
-        sha256 = s.${system};
-      };
-    in
-    fetchsrc {
-      x86_64-linux = "sha256-K9WlOS9pRhBcoGaSZ3AhbGoTfKUrn4SDq50x6wnIib8=";
-      aarch64-linux = "sha256-BRm0Hy9vuxZSYINrPIMwl2UGZdWTSixLT8EJ1OzCGMg=";
-      x86_64-darwin = "sha256-pinmzz6GbQWAj3Ut/IB2o75w8X+CS2tXhE6nekYO4vc=";
-    };
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-LMK what you suggest :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123788
+base-commit: 91f76f9fec2310e28b9cef9c99606e0a3ebe0f16
