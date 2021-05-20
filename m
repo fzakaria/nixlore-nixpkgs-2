@@ -1,37 +1,44 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "lunik1" <ch.gpg@themaw.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ppsspp: fix build against ffmpeg 4.4
-Date: Thu, 20 May 2021 23:08:24 +0000
-Message-ID: <123843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ppsspp: fix build against ffmpeg 4.4
+Date: Thu, 20 May 2021 23:08:25 +0000
+Message-ID: <123843.patch.babd906230da@nixpkgs.nixlore.dev>
+In-Reply-To: <123843@nixpkgs.nixlore.dev>
+References: <123843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123843/commits/babd906230da851b27fb66f18b90a2beac4c7ddd
 X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Applying the same fix for compilation against ffmpeg 4.4 that I used for the libretro core in #123842.
-
-I can't verify the resulting binary works. It crashes with an OpenGL error for me, but so does ppsspp on 20.09 so it's something on my end.
-
-edit to ping the ppsspp maintainer: @AndersonTorres
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123843
-base-commit: 1f065cafc983aa77c94fd582eb5a03382cd80ae9
+ pkgs/misc/emulators/ppsspp/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/pkgs/misc/emulators/ppsspp/default.nix b/pkgs/misc/emulators/ppsspp/default.nix
+index 4f5b4f7d69b6..cadbbd3810d9 100644
+--- a/pkgs/misc/emulators/ppsspp/default.nix
++++ b/pkgs/misc/emulators/ppsspp/default.nix
+@@ -1,5 +1,6 @@
+ { mkDerivation
+ , fetchFromGitHub
++, fetchpatch
+ , SDL2
+ , cmake
+ , ffmpeg
+@@ -26,6 +27,14 @@ mkDerivation rec {
+     sha256 = "sha256-vfp/vacIItlPP5dR7jzDT7oOUNFnjvvdR46yi79EJKU=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "fix_ffmpeg_4.4.patch"; # to be removed with next release
++      url = "https://patch-diff.githubusercontent.com/raw/hrydgard/ppsspp/pull/14176.patch";
++      sha256 = "sha256-ecDoOydaLfL6+eFpahcO1TnRl866mZZVHlr6Qrib1mo=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace git-version.cmake --replace unknown ${src.rev}
+     substituteInPlace UI/NativeApp.cpp --replace /usr/share $out/share
