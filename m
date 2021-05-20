@@ -1,24 +1,27 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "zeri42" <zeri42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] php.buildEnv: Provide a `dev` output with utilities pointing to us
-Date: Thu, 20 May 2021 18:55:31 +0000
-Message-ID: <123535.rc636388306@nixpkgs.nixlore.dev>
-In-Reply-To: <123535.rc635414932@nixpkgs.nixlore.dev>
-References: <123535@nixpkgs.nixlore.dev> <123535.rc635414932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zod: 2011-03-18 -> 2011-09-06
+Date: Thu, 20 May 2021 19:13:06 +0000
+Message-ID: <123180.rc636399140@nixpkgs.nixlore.dev>
+In-Reply-To: <123180.rc633661514@nixpkgs.nixlore.dev>
+References: <123180@nixpkgs.nixlore.dev> <123180.rc633661514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123535#discussion_r636388306
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123180#discussion_r636399140
+X-GitHub-Login: zeri42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -300,6 +300,9 @@ rec {
->     *     |       `-- stack.fish -> /nix/store/6lzdpxshx78281vy056lbk553ijsdr44-stack-2.1.3.1/share/fish/vendor_completions.d/stack.fish
->     * ...
->     *
-> +   * # creates multiple outputs, each the result of combining the corresponding outputs of the paths
+> diff --git a/pkgs/games/zod/default.nix b/pkgs/games/zod/default.nix
+> @@ -1,46 +1,105 @@
+> [...]
+> +      zod_map_editor
+> +      zod_assets
+> +    ];
+> +    meta = with lib; {
+> +      description = "Multiplayer remake of ZED";
+> +      homepage = "http://zod.sourceforge.net/";
+> +      maintainers = with maintainers; [ zeri ];
+> +      license = lib.licenses.gpl3Plus; /* Says the website */
 
-Ah, yes, now I see what you mean. I've updated the comment to reflect this.
-
-I would guess that we want the main outputs to be combined like this almost always, but if there are times where it's inappropriate, we would need a parameter to change the behavior. Do you see a use-case where we need the outputs to correspond exactly?
+fixed
