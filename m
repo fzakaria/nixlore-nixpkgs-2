@@ -1,31 +1,17 @@
-From: "mjsir911" <mjsir911@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] php.buildEnv: Provide a `dev` output with utilities pointing to us
-Date: Thu, 20 May 2021 15:49:48 +0000
-Message-ID: <123535.rc636232007@nixpkgs.nixlore.dev>
-In-Reply-To: <123535.rc635233445@nixpkgs.nixlore.dev>
-References: <123535@nixpkgs.nixlore.dev> <123535.rc635233445@nixpkgs.nixlore.dev>
+Subject: Re: Installation Iso dropping into grub prompt on boot
+Date: Thu, 20 May 2021 15:52:39 +0000
+Message-ID: <123376.c845240350@nixpkgs.nixlore.dev>
+In-Reply-To: <123376@nixpkgs.nixlore.dev>
+References: <123376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123535#discussion_r636232007
-X-GitHub-Login: mjsir911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123376#issuecomment-845240350
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -318,23 +321,46 @@ rec {
-> [...]
-> +        value = lib.flatten (map (p: p.${output} or []) paths);
-> +      };
->        args = removeAttrs args_ [ "name" "postBuild" ]
->          // {
->            inherit preferLocalBuild allowSubstitutes;
-> -          passAsFile = [ "paths" ];
-> -        }; # pass the defaults
-> +          outputs = [ "out" ] ++ secondaryOutputs;
+I also have this problem on my Lenovo ThinkPad T420. The bug seems to come from GRUB 2.06-rc1, as replacing it with 2.04 on the same ISO fixes the problem. I investigated a bit a while ago and [filed a bug](https://savannah.gnu.org/bugs/index.php?60565), but it doesn't seem to have gotten any attention yet.
 
-:+1: Sounds good. I can foresee some confusion by allowing an `output` without `"out"` (does `mkDerivation` allow the same?), what would the user even expect to happen? 
-
-But it's such an edge case & doesn't make sense anyways, I think is good enough, if not a bit unintuitive.
-
-Thank you for explaining!
+EDIT: @drishal, how did you manage to boot exactly?
