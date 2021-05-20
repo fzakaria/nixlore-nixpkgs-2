@@ -1,15 +1,60 @@
-From: "necessarily-equal" <necessarily-equal@users.noreply.github.com>
+From: "veehaitch" <veehaitch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unvanquished: init at 0.52.0
-Date: Thu, 20 May 2021 07:47:57 +0000
-Message-ID: <118921.c844821754@nixpkgs.nixlore.dev>
-In-Reply-To: <118921@nixpkgs.nixlore.dev>
-References: <118921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unifi: harden service
+Date: Thu, 20 May 2021 08:58:23 +0000
+Message-ID: <118855.c844882624@nixpkgs.nixlore.dev>
+In-Reply-To: <118855@nixpkgs.nixlore.dev>
+References: <118855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118921#issuecomment-844821754
-X-GitHub-Login: necessarily-equal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118855#issuecomment-844882624
+X-GitHub-Login: veehaitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased and pushed :X
+Thanks for this PR! I was just about to create a PR as well. I've been using the following module:
+
+```nix
+{ config, lib, ... }:
+with lib;
+{
+  config = mkIf config.services.unifi.enable {
+    systemd.services.unifi.serviceConfig = {
+      # Hardening
+      AmbientCapabilities = "";
+      CapabilityBoundingSet = "";
+      # ProtectClock= adds DeviceAllow=char-rtc r
+      DeviceAllow = "";
+      DevicePolicy = "closed";
+      LockPersonality = true;
+      NoNewPrivileges = true;
+      PrivateDevices = true;
+      PrivateMounts = true;
+      PrivateTmp = true;
+      PrivateUsers = true;
+      ProtectClock = true;
+      ProtectControlGroups = true;
+      ProtectHome = true;
+      ProtectHostname = true;
+      ProtectKernelLogs = true;
+      ProtectKernelModules = true;
+      ProtectKernelTunables = true;
+      ProtectSystem = "strict";
+      RemoveIPC = true;
+      RestrictNamespaces = true;
+      RestrictRealtime = true;
+      RestrictSUIDSGID = true;
+      SystemCallErrorNumber = "EPERM";
+      SystemCallFilter = [ "@system-service" ];
+
+      # Required for ProtectSystem=strict
+      BindPaths = [ "/var/lib/unifi" ];
+
+      # Needs network access
+      PrivateNetwork = false;
+      # Cannot be true due to OpenJDK
+      MemoryDenyWriteExecute = false;
+    };
+  };
+}
+```
