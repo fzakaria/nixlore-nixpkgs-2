@@ -1,12 +1,12 @@
 From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] mix2nix: init at 0.1.2
-Date: Thu, 20 May 2021 02:57:19 +0000
-Message-ID: <121555.r663872158@nixpkgs.nixlore.dev>
+Date: Thu, 20 May 2021 02:59:15 +0000
+Message-ID: <121555.r663873924@nixpkgs.nixlore.dev>
 In-Reply-To: <121555@nixpkgs.nixlore.dev>
 References: <121555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121555#pullrequestreview-663872158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121555#pullrequestreview-663873924
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
