@@ -1,19 +1,24 @@
-From: "knedlsepp" <knedlsepp@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.geopandas:_0.8.1_=E2=86=92_0.9.?= =?utf-8?q?0?=
-Date: Thu, 20 May 2021 17:48:34 +0000
-Message-ID: <123637.r664694391@nixpkgs.nixlore.dev>
-In-Reply-To: <123637@nixpkgs.nixlore.dev>
-References: <123637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virt-manager: add tests
+Date: Thu, 20 May 2021 17:51:35 +0000
+Message-ID: <123802.rc636329985@nixpkgs.nixlore.dev>
+In-Reply-To: <123802.rc636270527@nixpkgs.nixlore.dev>
+References: <123802@nixpkgs.nixlore.dev> <123802.rc636270527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123637#pullrequestreview-664694391
-X-GitHub-Login: knedlsepp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123802#discussion_r636329985
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
+> @@ -53,8 +54,14 @@ python3Packages.buildPythonApplication rec {
+>      gappsWrapperArgs+=(--prefix PATH : "${makeBinPath [ cpio e2fsprogs file findutils gzip ]}")
+>    '';
+>  
+> -  # Failed tests
+> -  doCheck = false;
+> +  checkInputs = [ pytest cpio cdrtools ];
 
-Thanks for the update. Looks good IMO.
-
-Reviewed-by: knedlsepp <knedlsepp@users.noreply.github.com>
+Done.
