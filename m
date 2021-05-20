@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _1password-gui: 8.0.33-53.BETA -> 8.0.34-stable
-Date: Thu, 20 May 2021 18:06:09 +0000
-Message-ID: <123515.r664708541@nixpkgs.nixlore.dev>
-In-Reply-To: <123515@nixpkgs.nixlore.dev>
-References: <123515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions.topicons-plus: enable GNOME 40 compatibility
+Date: Thu, 20 May 2021 18:23:06 +0000
+Message-ID: <123392.c845359654@nixpkgs.nixlore.dev>
+In-Reply-To: <123392@nixpkgs.nixlore.dev>
+References: <123392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123515#pullrequestreview-664708541
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123392#issuecomment-845359654
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+cc @NixOS/gnome
