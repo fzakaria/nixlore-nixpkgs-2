@@ -1,26 +1,22 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.ytmusicapi: 0.16.0 -> 0.17.1
-Date: Thu, 20 May 2021 00:01:55 +0000
-Message-ID: <123745.r663750154@nixpkgs.nixlore.dev>
-In-Reply-To: <123745@nixpkgs.nixlore.dev>
-References: <123745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtk2: cap MACOSX_DEPLOYMENT_TARGET at 10.16
+Date: Thu, 20 May 2021 00:02:59 +0000
+Message-ID: <123726.rc635658955@nixpkgs.nixlore.dev>
+In-Reply-To: <123726.rc635606407@nixpkgs.nixlore.dev>
+References: <123726@nixpkgs.nixlore.dev> <123726.rc635606407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123745#pullrequestreview-663750154
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123726#discussion_r635658955
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/gtk/2.x.nix b/pkgs/development/libraries/gtk/2.x.nix
+> @@ -61,6 +61,10 @@ stdenv.mkDerivation rec {
+>      ++ optionals cupsSupport [ cups ]
+>      ++ optionals stdenv.isDarwin [ AppKit Cocoa ];
+>  
+> +  preConfigure = lib.optionalString (lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11") ''
 
-LGTM
-
-```
-https://github.com/NixOS/nixpkgs/pull/123745
-
-4 packages built:
-python38Packages.ytmusicapi python39Packages.ytmusicapi spotdl tests.trivial
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+oh right. @vcunat is right
