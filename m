@@ -1,15 +1,15 @@
-From: "SEbbaDK" <SEbbaDK@users.noreply.github.com>
+From: "egasimus" <egasimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kakoune: add kakboard plugin
-Date: Tue, 18 May 2021 09:52:14 +0000
-Message-ID: <107283.closed.1621331534@nixpkgs.nixlore.dev>
-In-Reply-To: <107283@nixpkgs.nixlore.dev>
-References: <107283@nixpkgs.nixlore.dev>
+Subject: Re: cargo-tarpaulin 0.17.0 has been yanked.
+Date: Thu, 20 May 2021 00:29:41 +0000
+Message-ID: <107158.c844588741@nixpkgs.nixlore.dev>
+In-Reply-To: <107158@nixpkgs.nixlore.dev>
+References: <107158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107283
-X-GitHub-Login: SEbbaDK
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107158#issuecomment-844588741
+X-GitHub-Login: egasimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@HugoReeves can we update to 0.16.0 or 0.18.0-alpha3?
