@@ -1,41 +1,66 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ffmpeg-full: fix darwin build
-Date: Thu, 20 May 2021 08:41:16 +0000
-Message-ID: <123782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ffmpeg-full: fix darwin build
+Date: Thu, 20 May 2021 08:41:17 +0000
+Message-ID: <123782.patch.db7329356ec1@nixpkgs.nixlore.dev>
+In-Reply-To: <123782@nixpkgs.nixlore.dev>
+References: <123782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123782/commits/db7329356ec1b6f64e4c51911ddda4c534949bff
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ZHF: #122042
-Please ping @NixOS/nixos-release-managers
-
-Hydra failure: https://hydra.nixos.org/build/143393335/log
-Fixes #123758
-
-It looks like, from the `configure` script, glslang is a dependency of Vulkan filters, so only makes sense if those are enabled. On Darwin we disabled Vulkan, but enabled glslang, which caused the build to link in `glslang.o` but not add `-lSPIRV`.
-
-Additionally, configure checks for C++ code were failing because it tried to invoke `g++`, while on Darwin this should be `clang++`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+libglslang is a dependency of vulkan filters, so only makes sense if
+those are enabled.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123782
-base-commit: 1f0fd6dbe45f7a52244569f851cfb2e64c44b1c0
+ pkgs/development/libraries/ffmpeg-full/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
+index e9c9f2fdf6a1..dcd1388143da 100644
+--- a/pkgs/development/libraries/ffmpeg-full/default.nix
++++ b/pkgs/development/libraries/ffmpeg-full/default.nix
+@@ -272,7 +272,6 @@ stdenv.mkDerivation rec {
+     # On some ARM platforms --enable-thumb
+     "--enable-shared"
+     (enableFeature true "pic")
+-    (if stdenv.cc.isClang then "--cc=clang" else null)
+     (enableFeature smallBuild "small")
+     (enableFeature runtimeCpuDetectBuild "runtime-cpudetect")
+     (enableFeature enableLto "lto")
+@@ -404,7 +403,7 @@ stdenv.mkDerivation rec {
+     (enableFeature (zeromq4 != null) "libzmq")
+     (enableFeature (zlib != null) "zlib")
+     (enableFeature (isLinux && vulkan-loader != null) "vulkan")
+-    (enableFeature (glslang != null) "libglslang")
++    (enableFeature (isLinux && vulkan-loader != null && glslang != null) "libglslang")
+     #(enableFeature (zvbi != null && gplLicensing) "libzvbi")
+     /*
+      * Developer flags
+@@ -416,6 +415,9 @@ stdenv.mkDerivation rec {
+   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+     "--cross-prefix=${stdenv.cc.targetPrefix}"
+     "--enable-cross-compile"
++  ] ++ optionals stdenv.cc.isClang [
++    "--cc=clang"
++    "--cxx=clang++"
+   ];
+ 
+   nativeBuildInputs = [ addOpenGLRunpath perl pkg-config texinfo yasm ];
+@@ -426,12 +428,12 @@ stdenv.mkDerivation rec {
+     libogg libopus librsvg libssh libtheora libvdpau libvorbis libvpx libwebp libX11
+     libxcb libXv libXext xz openal openjpeg libpulseaudio rav1e svt-av1 rtmpdump opencore-amr
+     samba SDL2 soxr speex srt vid-stab vo-amrwbenc x264 x265 xavs xvidcore
+-    zeromq4 zlib glslang
++    zeromq4 zlib
+   ] ++ optionals openglExtlib [ libGL libGLU ]
+     ++ optionals nonfreeLicensing [ fdk_aac openssl ]
+     ++ optional ((isLinux || isFreeBSD) && libva != null) libva
+     ++ optional (!isAarch64 && libvmaf != null && version3Licensing) libvmaf
+-    ++ optionals isLinux [ alsaLib libraw1394 libv4l vulkan-loader ]
++    ++ optionals isLinux [ alsaLib libraw1394 libv4l vulkan-loader glslang ]
+     ++ optional (isLinux && !isAarch64 && libmfx != null) libmfx
+     ++ optional nvenc nv-codec-headers
+     ++ optionals stdenv.isDarwin [ Cocoa CoreServices CoreAudio AVFoundation
