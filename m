@@ -1,31 +1,61 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ats-acc: init at 2018-10-21
-Date: Thu, 20 May 2021 10:54:30 +0000
-Message-ID: <123789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ats-acc: init at 2018-10-21
+Date: Thu, 20 May 2021 10:54:31 +0000
+Message-ID: <123789.patch.3f39b5a04d66@nixpkgs.nixlore.dev>
+In-Reply-To: <123789@nixpkgs.nixlore.dev>
+References: <123789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123789/commits/3f39b5a04d660b985136f2e8ebcb48d85a84d433
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123789
-base-commit: 91f76f9fec2310e28b9cef9c99606e0a3ebe0f16
+ pkgs/development/tools/ats-acc/default.nix | 22 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 ++
+ 2 files changed, 24 insertions(+)
+ create mode 100644 pkgs/development/tools/ats-acc/default.nix
+
+diff --git a/pkgs/development/tools/ats-acc/default.nix b/pkgs/development/tools/ats-acc/default.nix
+new file mode 100644
+index 000000000000..73e475da3942
+--- /dev/null
++++ b/pkgs/development/tools/ats-acc/default.nix
+@@ -0,0 +1,22 @@
++{ lib, stdenv, fetchFromGitHub, ats2 }:
++
++stdenv.mkDerivation rec {
++  pname = "ats-acc";
++  version = "unstable-2018-10-21";
++
++  src = fetchFromGitHub {
++    owner = "sparverius";
++    repo = pname;
++    rev = "2d49f4e76d0fe1f857ceb70deba4aed13c306dcb";
++    sha256 = "sha256-Wp39488YNL40GKp4KaJwhi75PsYP+gMtrZqAvs4Q/sw=";
++  };
++
++  nativeBuildInputs = [ ats2 ];
++
++  meta = with lib; {
++    description = "Pretty-print error messages of the ATS Compiler";
++    homepage = "https://github.com/sparverius/ats-acc";
++    maintainers = with maintainers; [ fortuneteller2k ];
++    license = licenses.unfree; # Upstream has no license
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a332d6dbed54..c77d247d825a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10218,6 +10218,8 @@ in
+   ats = callPackage ../development/compilers/ats { };
+   ats2 = callPackage ../development/compilers/ats2 { };
+ 
++  ats-acc = callPackage ../development/tools/ats-acc { };
++
+   avra = callPackage ../development/compilers/avra { };
+ 
+   bigloo = callPackage ../development/compilers/bigloo { };
