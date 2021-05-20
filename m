@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] manim: remove old manim(lib) package and init at 0.15.2
-Date: Thu, 20 May 2021 12:10:57 +0000
-Message-ID: <120479.r664294984@nixpkgs.nixlore.dev>
-In-Reply-To: <120479@nixpkgs.nixlore.dev>
-References: <120479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] build jellyfin from source, jellyfin: 10.7.2 -> 10.7.5
+Date: Thu, 20 May 2021 18:55:19 +0000
+Message-ID: <120344.c845389040@nixpkgs.nixlore.dev>
+In-Reply-To: <120344@nixpkgs.nixlore.dev>
+References: <120344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120479#pullrequestreview-664294984
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120344#issuecomment-845389040
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Arch failure looks related to https://github.com/NixOS/nix/issues/4810
