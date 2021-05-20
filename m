@@ -1,27 +1,29 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] (linux_testing_)bcachefs(-tools): 5.9.0-2020.11.20 -> 5.13-2021-07-08
-Date: Thu, 20 May 2021 14:43:09 +0000
-Message-ID: <123765.rc636172784@nixpkgs.nixlore.dev>
-In-Reply-To: <123765.rc635740631@nixpkgs.nixlore.dev>
-References: <123765@nixpkgs.nixlore.dev> <123765.rc635740631@nixpkgs.nixlore.dev>
+Subject: shotcut: VAAPI does not work on hybrid graphics
+Date: Thu, 20 May 2021 14:58:53 +0000
+Message-ID: <123807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123765#discussion_r636172784
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123807
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-> @@ -1,18 +1,29 @@
-> [...]
-> +      name = "bcachefs-${commit}";
-> +      patch = fetchpatch {
-> +        name = "bcachefs-${commit}.diff";
-> +        url = "https://evilpiepirate.org/git/bcachefs.git/rawdiff/?id=${commit}&id2=v${lib.versions.major kernel.version}.${lib.versions.minor kernel.version}";
-> +        sha256 = diffHash;
-> +      };
-> +      extraConfig = "BCACHEFS_FS m";
-> +    }; in [ bcachefs-patch ] ++ lib.remove bcachefs-patch kernelPatches;
+Copying from https://github.com/mltframework/shotcut/issues/771#issuecomment-845193693, as it's also a nixpkgs issue:
 
-ah never mind, that was my mistake.. I can see it now, but it is only applied once for me (and succeeds) I think?
+@peti In https://github.com/NixOS/nixpkgs/commit/1accfe77b73c9b2e9b481792b8fd35d0a58d07ba you patched out `vaapi=vaapi0:,connection_type=x11` to be `vaapi=vaapi0`.
+In https://github.com/NixOS/nixpkgs/commit/901a37af34032d390a5ca6b3bda5a1ebe632ef62 you removed that patching-out again.
+
+Was it no longer necessary for you with Shotcut `20.07.11`?
+
+It seems the patching-out is necessary for me on NixOS 20.09, with a Thinkpad T25 that has a hybrid NVIDIA GeForce 940MX, and Intel HD graphics.
+
+When trying with `ffmpeg`, it works only **without** the `:,connection_type=x11` (thus resulting in 3x less encoding performance).
+
+---
+
+CC `shotcut` maintainers: @goibhniu @woffs @peti
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/123807
