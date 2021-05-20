@@ -1,23 +1,26 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtk2: cap MACOSX_DEPLOYMENT_TARGET at 10.16
-Date: Thu, 20 May 2021 16:01:58 +0000
-Message-ID: <123726.r664577184@nixpkgs.nixlore.dev>
-In-Reply-To: <123726@nixpkgs.nixlore.dev>
-References: <123726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] virt-manager: add tests
+Date: Thu, 20 May 2021 16:02:47 +0000
+Message-ID: <123802.c845248199@nixpkgs.nixlore.dev>
+In-Reply-To: <123802@nixpkgs.nixlore.dev>
+References: <123802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123726#pullrequestreview-664577184
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123802#issuecomment-845248199
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> You could try setting `HOME=.` for the /homeless-shelter test failures.
 
-LGTM
+Tried:
+```
+   checkPhase = ''
+    export HOME="."
+    pytest --ignore tests/test_cli.py \
+           --ignore tests/test_disk.py
+   '';
+```
 
-Result of nixpkgs-review pr 123726 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- tests.trivial
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Also errors: https://termbin.com/dqxi
