@@ -1,32 +1,40 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nwjs: use ffmpeg instead of ffmpeg_3
-Date: Thu, 20 May 2021 11:47:28 +0000
-Message-ID: <123796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nwjs: use ffmpeg instead of ffmpeg_3
+Date: Thu, 20 May 2021 11:47:29 +0000
+Message-ID: <123796.patch.27872b08523d@nixpkgs.nixlore.dev>
+In-Reply-To: <123796@nixpkgs.nixlore.dev>
+References: <123796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123796/commits/27872b08523d75d924f7d6dc39b439d29ed50945
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/120705
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123796
-base-commit: 2d166601af4acbf659aa02cf5ca62b485c5c35b9
+ pkgs/development/tools/nwjs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/nwjs/default.nix b/pkgs/development/tools/nwjs/default.nix
+index 1356bc46ced8..9cfb3c448e84 100644
+--- a/pkgs/development/tools/nwjs/default.nix
++++ b/pkgs/development/tools/nwjs/default.nix
+@@ -3,7 +3,7 @@
+ , xorg, alsaLib, dbus, glib, gtk3, atk, pango, freetype, fontconfig
+ , gdk-pixbuf, cairo, nss, nspr, gconf, expat, systemd, libcap
+ , libnotify
+-, ffmpeg_3, libxcb, cups
++, ffmpeg, libxcb, cups
+ , sqlite, udev
+ , libuuid
+ , sdk ? false
+@@ -22,7 +22,7 @@ let
+       xorg.libXScrnSaver cups
+       libcap libnotify
+       # libnw-specific (not chromium dependencies)
+-      ffmpeg_3 libxcb
++      ffmpeg libxcb
+       # chromium runtime deps (dlopen’d)
+       sqlite udev
+       libuuid
