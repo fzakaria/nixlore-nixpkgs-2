@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube3d: 4.4.3 -> 4.4.4
-Date: Thu, 20 May 2021 19:27:32 +0000
-Message-ID: <123699.c845414825@nixpkgs.nixlore.dev>
-In-Reply-To: <123699@nixpkgs.nixlore.dev>
-References: <123699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vnstat: 2.6 -> 2.7
+Date: Thu, 20 May 2021 19:28:29 +0000
+Message-ID: <123655.merged.1621538909@nixpkgs.nixlore.dev>
+In-Reply-To: <123655@nixpkgs.nixlore.dev>
+References: <123655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123699#issuecomment-845414825
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123655
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @06kellyjac, I think you're right, unfortunately. I've never used k3d before, so I can't speak to past success with podman. I'll try that variable. :crossed_fingers:
+Merged into master as 9ae7b7e70622afc6148fbbf045a8867d496b3f6d.
