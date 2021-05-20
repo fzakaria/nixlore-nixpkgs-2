@@ -1,18 +1,27 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes: fix generated kubeconfig
-Date: Thu, 20 May 2021 21:16:00 +0000
-Message-ID: <123831.c845482666@nixpkgs.nixlore.dev>
-In-Reply-To: <123831@nixpkgs.nixlore.dev>
-References: <123831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] soju: init at 0.1.2
+Date: Thu, 20 May 2021 21:17:59 +0000
+Message-ID: <123815.r664904648@nixpkgs.nixlore.dev>
+In-Reply-To: <123815@nixpkgs.nixlore.dev>
+References: <123815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123831#issuecomment-845482666
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123815#pullrequestreview-664904648
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This actually don't yet seem to be the entire, proper fix:
+Approved.
+
+LGTM
+shows usage
+
 ```
-machine1 # [  181.117598] kube-proxy[1997]: F0520 21:15:11.570357    1997 server.go:489] invalid configuration: [context was not found for specified context: local, cluster has no server defined]
+https://github.com/NixOS/nixpkgs/pull/123815
+
+1 package built:
+soju
 ```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
