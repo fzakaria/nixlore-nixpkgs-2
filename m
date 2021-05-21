@@ -1,16 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/matrix-synapse: protect created files
-Date: Fri, 21 May 2021 22:52:24 +0000
-Message-ID: <123941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/matrix-synapse: protect created files
+Date: Fri, 21 May 2021 22:52:25 +0000
+Message-ID: <123941.patch.79e675444caf@nixpkgs.nixlore.dev>
+In-Reply-To: <123941@nixpkgs.nixlore.dev>
+References: <123941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123941/commits/79e675444caf7b491b2c0d25277b046d3f6d8e04
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Enforce UMask on the systemd unit to restrict the permissions of files
 created. Especially the homeserver signing key should not be world
@@ -18,31 +18,49 @@ readable, and media is served through synapse itself, so no other user
 needs access to these files.
 
 Use a prestart chmod to fixup the permissions on the signing key.
-
-Discovered by @andir
-```
-# ls -lah /var/lib/matrix-synapse/
-total 4.0K
-drwx------ 1 matrix-synapse matrix-synapse  54 May  8  2020 .
-drwxr-xr-x 1 root           root           276 May 13 06:15 ..
--rw-r--r-- 1 matrix-synapse matrix-synapse  59 May  8  2020 homeserver.signing.key
-drwxr-xr-x 1 matrix-synapse matrix-synapse 176 May 17  2020 media
-```
-**Not critical, since the StateDirectory is 0700.**
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123941
-base-commit: 91f69cd0ad40d938d7433602bf8bba52190c9d2d
+ nixos/modules/services/misc/matrix-synapse.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
+index 290b5af1d606..dff587453042 100644
+--- a/nixos/modules/services/misc/matrix-synapse.nix
++++ b/nixos/modules/services/misc/matrix-synapse.nix
+@@ -699,12 +699,12 @@ in {
+     ];
+ 
+     users.users.matrix-synapse = {
+-        group = "matrix-synapse";
+-        home = cfg.dataDir;
+-        createHome = true;
+-        shell = "${pkgs.bash}/bin/bash";
+-        uid = config.ids.uids.matrix-synapse;
+-      };
++      group = "matrix-synapse";
++      home = cfg.dataDir;
++      createHome = true;
++      shell = "${pkgs.bash}/bin/bash";
++      uid = config.ids.uids.matrix-synapse;
++    };
+ 
+     users.groups.matrix-synapse = {
+       gid = config.ids.gids.matrix-synapse;
+@@ -726,6 +726,10 @@ in {
+         User = "matrix-synapse";
+         Group = "matrix-synapse";
+         WorkingDirectory = cfg.dataDir;
++        ExecStartPre = [ ("+" + (pkgs.writeShellScript "matrix-synapse-fix-permissions" ''
++          chown matrix-synapse:matrix-synapse ${cfg.dataDir}/homeserver.signing.key
++          chmod 0600 ${cfg.dataDir}/homeserver.signing.key
++        '')) ];
+         ExecStart = ''
+           ${cfg.package}/bin/homeserver \
+             ${ concatMapStringsSep "\n  " (x: "--config-path ${x} \\") ([ configFile ] ++ cfg.extraConfigFiles) }
+@@ -733,6 +737,7 @@ in {
+         '';
+         ExecReload = "${pkgs.util-linux}/bin/kill -HUP $MAINPID";
+         Restart = "on-failure";
++        UMask = "0077";
+       };
+     };
+   };
