@@ -1,15 +1,15 @@
 From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] Merge staging-next into staging
-Date: Fri, 21 May 2021 22:04:34 +0000
-Message-ID: <123934.patch.004f8cd986ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] Merge pull request #122938 from bobrik/ivan/autogen-aarch64-darwin
+Date: Fri, 21 May 2021 22:04:35 +0000
+Message-ID: <123934.patch.dac3ffe730b0@nixpkgs.nixlore.dev>
 In-Reply-To: <123934@nixpkgs.nixlore.dev>
 References: <123934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/004f8cd986ca6e8bcad1a71419f6a53bd89fed73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/dac3ffe730b02a71f6e1eebfa2efed9f7b5581d5
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 004f8cd986ca6e8bcad1a71419f6a53bd89fed73 is a merge and has no patch of its own.]
+[nixlore: commit dac3ffe730b02a71f6e1eebfa2efed9f7b5581d5 is a merge and has no patch of its own.]
