@@ -1,19 +1,23 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] python3Packages.azure*: bump
-Date: Fri, 21 May 2021 22:29:01 +0000
-Message-ID: <123865.c846293096@nixpkgs.nixlore.dev>
-In-Reply-To: <123865@nixpkgs.nixlore.dev>
-References: <123865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardour: 6.5 -> 6.7
+Date: Fri, 21 May 2021 22:29:58 +0000
+Message-ID: <123930.rc637267143@nixpkgs.nixlore.dev>
+In-Reply-To: <123930.patch.59c328fbdf1f@nixpkgs.nixlore.dev>
+References: <123930@nixpkgs.nixlore.dev> <123930.patch.59c328fbdf1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123865#issuecomment-846293096
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123930#discussion_r637267143
+X-GitHub-Login: mitchmindtree
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @jonringer would be nice if you would remove the unused inputs.
+> diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
+> @@ -183,8 +177,8 @@ stdenv.mkDerivation rec {
+>        https://community.ardour.org/donate
+>      '';
+>      homepage = "https://ardour.org/";
+> -    license = licenses.gpl2Plus;
+> +    license = licenses.gpl2;
 
-problem is that some of the packages get overriden to previous versions by azure-cli. So it's hard to know which ones no longer need them in both cases.
-
-Once they are done migrating to "azure-mgmt 2.0", I'lll remove the old inputs.
+Just for reference, I was originally asked to amend this [here](https://github.com/NixOS/nixpkgs/pull/115121#issuecomment-790912722) due to `gpl2` being deprecated.
