@@ -1,27 +1,24 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/solanum: init
-Date: Fri, 21 May 2021 13:33:11 +0000
-Message-ID: <123828.rc636922512@nixpkgs.nixlore.dev>
-In-Reply-To: <123828.rc636845323@nixpkgs.nixlore.dev>
-References: <123828@nixpkgs.nixlore.dev> <123828.rc636845323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/podman: Add docker socket support
+Date: Fri, 21 May 2021 13:41:03 +0000
+Message-ID: <123841.c845958382@nixpkgs.nixlore.dev>
+In-Reply-To: <123841@nixpkgs.nixlore.dev>
+References: <123841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123828#discussion_r636922512
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123841#issuecomment-845958382
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/solanum.nix b/nixos/modules/services/networking/solanum.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +
-> +  config = mkIf cfg.enable (lib.mkMerge [
-> +    {
-> +      systemd.services.solanum = {
-> +        description = "Solanum IRC daemon";
-> +        wantedBy = [ "network.target" ];
-> +        environment = {
-> +          BANDB_DBPATH = "/run/solanum/ban.db";
+> Is there some way the `networkSocket` option can allow for a different proxy, defaulting to `ghostunnel`, so we can have the best of both worlds (sane defaults and optionality with respect to the choice of proxy)?
 
-Actually nevermind, judging from the [systemd documentation](https://freedesktop.org/software/systemd/man/systemd.exec.html#RuntimeDirectory=) the location of the state dirs is not configurable.
+That's possible. You could even use the module system's type merging to make it open for extension. I'd lay it out as follows:
+
+ - `podman-network-socket.nix`, declaring the options, including a new `enum` option `virtualization.podman.networkSocket.server`
+ - `podman-network-socket-ghostunnel.nix`, extending the `server` type with `"ghostunnel"` and conditionally providing the implementation. `mkIf (cfg.server == "ghostunnel")` etc.
+
+Providing other server integrations will be a matter of adding another module similar to the `-ghostunnel.nix` one.
+
+If that sounds ok to you, I'll implement it that way.
