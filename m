@@ -1,74 +1,47 @@
-From: "sterni" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "s1341" <s1341@github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] bionic: use fetchzip for everything (#123010)
-Date: Fri, 21 May 2021 22:05:14 +0000
-Message-ID: <123934.patch.bc6da686504d@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] The max llvm package should do calculated using ints, not string
+Date: Fri, 21 May 2021 22:05:15 +0000
+Message-ID: <123934.patch.6e177852ef94@nixpkgs.nixlore.dev>
 In-Reply-To: <123934@nixpkgs.nixlore.dev>
 References: <123934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/bc6da686504d0dad7e451e65c030b6c423f84e8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/6e177852ef94d5004876d55a0f5d74b52a04ff7a
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the hashes of the remaining two archives that used fetchurl broke,
-now as good a time as any to switch the remaining fetchurls to fetchzip.
 ---
- pkgs/os-specific/linux/bionic-prebuilt/default.nix | 14 +++++++-------
- pkgs/os-specific/linux/kernel-headers/default.nix  |  2 --
- 2 files changed, 7 insertions(+), 9 deletions(-)
+ pkgs/top-level/all-packages.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/bionic-prebuilt/default.nix b/pkgs/os-specific/linux/bionic-prebuilt/default.nix
-index 4536067cbf37..920732a2020d 100644
---- a/pkgs/os-specific/linux/bionic-prebuilt/default.nix
-+++ b/pkgs/os-specific/linux/bionic-prebuilt/default.nix
-@@ -1,4 +1,4 @@
--{ stdenvNoCC, lib, fetchurl, fetchzip, pkgs
-+{ stdenvNoCC, lib, fetchzip, pkgs
- }:
- let
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c28d71dfb63f..08f94a54a587 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11224,16 +11224,17 @@ in
+     # This returns the minimum suported version for the platform. The
+     # assumption is that or any later version is good.
+     choose = platform:
+-      /**/ if platform.isDarwin then "7"
+-      else if platform.isFreeBSD then "7"
+-      else if platform.isAndroid then "12"
+-      else if platform.isLinux then "7"
+-      else if platform.isWasm then "8"
+-      else "latest";
++      /**/ if platform.isDarwin then 7
++      else if platform.isFreeBSD then 7
++      else if platform.isAndroid then 12
++      else if platform.isLinux then 7
++      else if platform.isWasm then 8
++      else 11; # latest
+     # We take the "max of the mins". Why? Since those are lower bounds of the
+     # supported version set, this is like intersecting those sets and then
+     # taking the min bound of that.
+-    minSupported = lib.max (choose stdenv.hostPlatform) (choose stdenv.targetPlatform);
++    minSupported = toString (lib.trivial.max (choose stdenv.hostPlatform) (choose
++      stdenv.targetPlatform));
+   in pkgs.${"llvmPackages_${minSupported}"};
  
-@@ -28,9 +28,10 @@ let
- 
-   kernelHeaders = pkgs.makeLinuxHeaders {
-     version = "android-common-11-5.4";
--    src = fetchurl {
-+    src = fetchzip {
-       url = "https://android.googlesource.com/kernel/common/+archive/48ffcbf0b9e7f0280bfb8c32c68da0aaf0fdfef6.tar.gz";
--      sha256 = "0ksm1243zm9hsv0a6q9v15jabf2rivsn14kmnm2qw6zk3mjd4jvv";
-+      sha256 = "1y7cmlmcr5vdqydd9n785s139yc4aylc3zhqa59xsylmkaf5habk";
-+      stripRoot = false;
-     };
-   };
- 
-@@ -39,13 +40,12 @@ stdenvNoCC.mkDerivation rec {
-   pname = "bionic-prebuilt";
-   version = "ndk-release-r23";
- 
--  src = fetchurl {
-+  src = fetchzip {
-     url = "https://android.googlesource.com/platform/bionic/+archive/00e8ce1142d8823b0d2fc8a98b40119b0f1f02cd.tar.gz";
--    sha256 = "0cfkwdcb2c9nnlmkx0inbsja3cyiha71nj92lm66m5an70zc3b8q";
-+    sha256 = "10z5mp4w0acvjvgxv7wlqa7m70hcyarmjdlfxbd9rwzf4mrsr8d1";
-+    stripRoot = false;
-   };
- 
--  sourceRoot = ".";
--
-   NIX_DONT_SET_RPATH = true;
- 
-   dontConfigure = true;
-diff --git a/pkgs/os-specific/linux/kernel-headers/default.nix b/pkgs/os-specific/linux/kernel-headers/default.nix
-index d9dac5e53a50..9d727838b3fb 100644
---- a/pkgs/os-specific/linux/kernel-headers/default.nix
-+++ b/pkgs/os-specific/linux/kernel-headers/default.nix
-@@ -30,8 +30,6 @@ let
- 
-     hardeningDisable = lib.optional stdenvNoCC.buildPlatform.isDarwin "format";
- 
--    sourceRoot = lib.optionalString stdenvNoCC.hostPlatform.isAndroid ".";
--
-     makeFlags = [
-       "SHELL=bash"
-       # Avoid use of runtime build->host compilers for checks. These
+   llvmPackages_5 = recurseIntoAttrs (callPackage ../development/compilers/llvm/5 {
