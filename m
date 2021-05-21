@@ -1,57 +1,103 @@
 From: "Eelco Dolstra" <edolstra@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixFlakes: Turn into an alias
-Date: Fri, 21 May 2021 13:28:15 +0000
-Message-ID: <123898.patch.49c22083b924@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Replace nixFlakes -> nixUnstable
+Date: Fri, 21 May 2021 13:28:16 +0000
+Message-ID: <123898.patch.62ee635d533c@nixpkgs.nixlore.dev>
 In-Reply-To: <123898@nixpkgs.nixlore.dev>
 References: <123898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123898/commits/49c22083b92404ddbeb6a88ce87cc5fbd6b879e2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123898/commits/62ee635d533c45b781255cc01c784969237d3afb
 X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/nix/default.nix | 2 --
- pkgs/top-level/aliases.nix                    | 1 +
- pkgs/top-level/all-packages.nix               | 3 +--
- 3 files changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/tools/misc/hydra/default.nix            | 4 ++--
+ pkgs/tools/misc/nix-direnv/default.nix                   | 4 ++--
+ pkgs/tools/package-management/nix-update/default.nix     | 4 ++--
+ pkgs/tools/package-management/nixpkgs-review/default.nix | 4 ++--
+ 4 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 0d93d1d7b1b1..159fc5b39c12 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -227,6 +227,4 @@ in rec {
-     ];
-   });
+diff --git a/pkgs/development/tools/misc/hydra/default.nix b/pkgs/development/tools/misc/hydra/default.nix
+index 142322eb59d4..a124b4a5c6e2 100644
+--- a/pkgs/development/tools/misc/hydra/default.nix
++++ b/pkgs/development/tools/misc/hydra/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchFromGitHub, nixStable, callPackage, nixFlakes, nixosTests }:
++{ fetchFromGitHub, nixStable, callPackage, nixUnstable, nixosTests }:
  
--  nixFlakes = nixUnstable;
--
- }
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index a275fbd80575..6fddebdfc557 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -492,6 +492,7 @@ mapAliases ({
-   nginxUnstable = nginxMainline; # added 2018-04-25
-   nilfs_utils = nilfs-utils; # added 2018-04-25
-   nix-review = nixpkgs-review; # added 2019-12-22
-+  nixFlakes = nixUnstable; # added 2021-05-21
-   nmap_graphical = nmap-graphical;  # added 2017-01-19
-   nologin = shadow; # added 2018-04-25
-   nxproxy = nx-libs; # added 2019-02-15
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f7954947659b..74ce21be6544 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30321,8 +30321,7 @@ in
-       })
-     nix
-     nixStable
--    nixUnstable
--    nixFlakes;
-+    nixUnstable;
+ {
+   hydra-unstable = callPackage ./common.nix {
+@@ -9,7 +9,7 @@
+       rev = "886e6f85e45a1f757e9b77d2a9e4539fbde29468";
+       sha256 = "t7Qb57Xjc0Ou+VDGC1N5u9AmeODW6MVOwKSrYRJq5f0=";
+     };
+-    nix = nixFlakes;
++    nix = nixUnstable;
  
-   nixStatic = pkgsStatic.nix;
+     tests = {
+       basic = nixosTests.hydra.hydra-unstable;
+diff --git a/pkgs/tools/misc/nix-direnv/default.nix b/pkgs/tools/misc/nix-direnv/default.nix
+index 61078e7edfe9..94ce54a2a9ac 100644
+--- a/pkgs/tools/misc/nix-direnv/default.nix
++++ b/pkgs/tools/misc/nix-direnv/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, gnugrep, nixFlakes }:
++{ lib, stdenv, fetchFromGitHub, gnugrep, nixUnstable }:
  
+ stdenv.mkDerivation rec {
+   pname = "nix-direnv";
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+   # Substitute instead of wrapping because the resulting file is
+   # getting sourced, not executed:
+   postPatch = ''
+-    sed -i "1a NIX_BIN_PREFIX=${nixFlakes}/bin/" direnvrc
++    sed -i "1a NIX_BIN_PREFIX=${nixUnstable}/bin/" direnvrc
+     substituteInPlace direnvrc --replace "grep" "${gnugrep}/bin/grep"
+   '';
+ 
+diff --git a/pkgs/tools/package-management/nix-update/default.nix b/pkgs/tools/package-management/nix-update/default.nix
+index 296f3be49cc9..c205550b267d 100644
+--- a/pkgs/tools/package-management/nix-update/default.nix
++++ b/pkgs/tools/package-management/nix-update/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , buildPythonApplication
+ , fetchFromGitHub
+-, nixFlakes
++, nixUnstable
+ , nix-prefetch
+ , nixpkgs-fmt
+ , nixpkgs-review
+@@ -19,7 +19,7 @@ buildPythonApplication rec {
+   };
+ 
+   makeWrapperArgs = [
+-    "--prefix" "PATH" ":" (lib.makeBinPath [ nixFlakes nix-prefetch nixpkgs-fmt nixpkgs-review ])
++    "--prefix" "PATH" ":" (lib.makeBinPath [ nixUnstable nix-prefetch nixpkgs-fmt nixpkgs-review ])
+   ];
+ 
+   checkPhase = ''
+diff --git a/pkgs/tools/package-management/nixpkgs-review/default.nix b/pkgs/tools/package-management/nixpkgs-review/default.nix
+index 2229e0c6a1de..3bfb89fe1050 100644
+--- a/pkgs/tools/package-management/nixpkgs-review/default.nix
++++ b/pkgs/tools/package-management/nixpkgs-review/default.nix
+@@ -1,7 +1,7 @@
+ { lib
+ , python3
+ , fetchFromGitHub
+-, nixFlakes
++, nixUnstable
+ , git
+ }:
+ 
+@@ -17,7 +17,7 @@ python3.pkgs.buildPythonApplication rec {
+   };
+ 
+   makeWrapperArgs = [
+-    "--prefix" "PATH" ":" (lib.makeBinPath [ nixFlakes git ])
++    "--prefix" "PATH" ":" (lib.makeBinPath [ nixUnstable git ])
+   ];
+ 
+   doCheck = false;
