@@ -1,37 +1,51 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] python3Packages.azure-identity: 1.5.0 -> 1.6.0
-Date: Fri, 21 May 2021 05:31:35 +0000
-Message-ID: <123865.patch.94d25cd555fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] python3Packages.azure-mgmt-billing: 1.0.0 -> 6.0.0
+Date: Fri, 21 May 2021 05:31:36 +0000
+Message-ID: <123865.patch.68d3a916af18@nixpkgs.nixlore.dev>
 In-Reply-To: <123865@nixpkgs.nixlore.dev>
 References: <123865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123865/commits/94d25cd555fbd981ba36ef176c3955ad0d9b95c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123865/commits/68d3a916af18b48b3d62a67355538e90504fc4e4
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/azure-identity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/azure-mgmt-billing/default.nix           | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-identity/default.nix b/pkgs/development/python-modules/azure-identity/default.nix
-index a0120ae35060..10c455ce072d 100644
---- a/pkgs/development/python-modules/azure-identity/default.nix
-+++ b/pkgs/development/python-modules/azure-identity/default.nix
-@@ -17,12 +17,12 @@
+diff --git a/pkgs/development/python-modules/azure-mgmt-billing/default.nix b/pkgs/development/python-modules/azure-mgmt-billing/default.nix
+index d1cb009355de..91ec3c069c8b 100644
+--- a/pkgs/development/python-modules/azure-mgmt-billing/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-billing/default.nix
+@@ -3,6 +3,7 @@
+ , fetchPypi
+ , msrestazure
+ , azure-common
++, azure-mgmt-core
+ , azure-mgmt-nspkg
+ , python
+ , isPy3k
+@@ -10,17 +11,18 @@
  
  buildPythonPackage rec {
-   pname = "azure-identity";
--  version = "1.5.0";
-+  version = "1.6.0";
+   pname = "azure-mgmt-billing";
+-  version = "1.0.0"; #pypi's 0.2.0 doesn't build ootb
++  version = "6.0.0"; #pypi's 0.2.0 doesn't build ootb
  
    src = fetchPypi {
      inherit pname version;
+-    sha256 = "8b55064546c8e94839d9f8c98e9ea4b021004b3804e192bf39fa65b603536ad0";
++    sha256 = "d4f5c5a4188a456fe1eb32b6c45f55ca2069c74be41eb76921840b39f2f5c07f";
      extension = "zip";
--    sha256 = "872adfa760b2efdd62595659b283deba92d47b7a67557eb9ff48f0b5d04ee396";
-+    sha256 = "2e70b00874e4f288e37804bc06bfaf216de8565c759594bf79cccfbf9ca2c78a";
    };
  
    propagatedBuildInputs = [
+     msrestazure
+     azure-common
++    azure-mgmt-core
+     azure-mgmt-nspkg
+   ];
+ 
