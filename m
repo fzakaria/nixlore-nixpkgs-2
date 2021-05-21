@@ -1,46 +1,39 @@
-From: "JL Euler" <Lithimlin@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] inter: fix call structure
-Date: Fri, 21 May 2021 12:42:51 +0000
-Message-ID: <123894.patch.d31ab9605eca@nixpkgs.nixlore.dev>
-In-Reply-To: <123894@nixpkgs.nixlore.dev>
-References: <123894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/podman: Add docker socket support
+Date: Fri, 21 May 2021 12:44:37 +0000
+Message-ID: <123841.rc636888478@nixpkgs.nixlore.dev>
+In-Reply-To: <123841.rc636651832@nixpkgs.nixlore.dev>
+References: <123841@nixpkgs.nixlore.dev> <123841.rc636651832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123894/commits/d31ab9605eca7ac81586a7f8e476132247e97085
-X-GitHub-Login: Lithimlin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123841#discussion_r636888478
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The previous addition to the package was faulty and led to errors.
-This should now be fixed. I took `nerdfonts` as a reference.
----
- pkgs/data/fonts/inter/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+> diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
+> @@ -111,14 +184,50 @@ in
+> [...]
+> +        '') ];
+> +
+> +      systemd.tmpfiles.rules =
+> +        lib.optionals cfg.dockerSocket.enable [
+> +          "L! /run/docker.sock - - - - /run/podman/podman.sock"
+> +        ];
+> +
+> +      services.ghostunnel = lib.mkIf cfg.networkSocket.enable {
 
-diff --git a/pkgs/data/fonts/inter/default.nix b/pkgs/data/fonts/inter/default.nix
-index f3c1a68c736c..c89ba6a4965e 100644
---- a/pkgs/data/fonts/inter/default.nix
-+++ b/pkgs/data/fonts/inter/default.nix
-@@ -1,4 +1,8 @@
--{ lib, fetchzip }:
-+{ lib
-+, fetchzip
-+# select a font type to install.
-+# Default is opentype with file extension '.otf'
-+, type ? "opentype"}:
- 
- let
-   version = "3.18";
-@@ -13,11 +17,6 @@ let
- 
- in
- 
--{ # select a font type to install.
--  # Default is opentype with file extension '.otf'
--  type ? "opentype"
--}:
--
- assert builtins.hasAttr type exts;
- assert builtins.hasAttr type hashes;
- 
+> Why is the `ghostunnel` stuff here
+
+Good point. I've moved it into a separate module and it's much cleaner now.
+I've also added myself as a maintainer there.
+
+> and in the test
+
+I'm a hesitant to split the tests up further, because of the VM startup overhead. I'm not too concerned about Hydra (It's like 10 to 20 seconds perhaps) but about running the tests locally.
+I did create a new test for the socket-based compatibility stuff, because the "core" podman tests in `nixosTests.podman` must work without the compatibility stuff.
+
+> seems odd to add have the implementation of a specific proxy in the podman module. Can't it live somewhere else?
+
+Having a module make an implementation choice isn't anything new. For instance, we have acme modules and options that are implemented by the `lego` client. In other words, it's ok for a module to be opinionated. I don't care about the choice of TLS server and I don't think swapping it out would cause any issues.
