@@ -1,24 +1,31 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] firefox: take LLVM tools from buildStdenv
-Date: Fri, 21 May 2021 11:01:46 +0000
-Message-ID: <123886.c845870467@nixpkgs.nixlore.dev>
-In-Reply-To: <123886@nixpkgs.nixlore.dev>
-References: <123886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] revert #85073 & #85073
+Date: Fri, 21 May 2021 11:09:27 +0000
+Message-ID: <123889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123886#issuecomment-845870467
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123889
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Off the top of your head, do you understand some of the other llvm parts in firefox?
-```nix
-{
-  # Force the use of lld and other llvm tools for LTO
-  llvmPackages = llvmPackages0.override {
-    bootBintoolsNoLibc = null;
-    bootBintools = null;
-  };
-}
-```
+###### Motivation for this change
+more details in #85073
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123889
+base-commit: d3ad6d42cad6660dae4364ad0436c60da6a5c5aa
