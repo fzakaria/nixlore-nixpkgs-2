@@ -1,33 +1,66 @@
-From: "agbrooks" <agbrooks@users.noreply.github.com>
+From: "Andrew Brooks" <andrew.brooks@flightaware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tcltls: 1.6.7 -> 1.7.21
-Date: Fri, 21 May 2021 23:03:11 +0000
-Message-ID: <123942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tcltls: 1.6.7 -> 1.7.21
+Date: Fri, 21 May 2021 23:03:12 +0000
+Message-ID: <123942.patch.eb1a7074eefb@nixpkgs.nixlore.dev>
+In-Reply-To: <123942@nixpkgs.nixlore.dev>
+References: <123942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123942/commits/eb1a7074eefba8e50c55dc44c92437a0babcc268
 X-GitHub-Login: agbrooks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This PR addresses #38406 by upgrading `tcltls` to a version that builds against the default `openssl`.
-
-I'm requesting to merge to `staging` because this PR won't fix #38406 without the changes included in #122472 (the changes in #122472 haven't yet made it to `master` at the time of writing). Please let me know if there's a better way to handle this.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Upgrade tcltls and use new tcl-lang.org homepage.
+This version no longer needs to be built against openssl_1_0_2.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123942
-base-commit: 391e94d6bad205a649f634cdd98e4da06403eb0f
+ pkgs/development/libraries/tcltls/default.nix | 9 +++++----
+ pkgs/top-level/all-packages.nix               | 4 +---
+ 2 files changed, 6 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/tcltls/default.nix b/pkgs/development/libraries/tcltls/default.nix
+index 3fac78724ea2..6b671c4569c4 100644
+--- a/pkgs/development/libraries/tcltls/default.nix
++++ b/pkgs/development/libraries/tcltls/default.nix
+@@ -2,11 +2,11 @@
+ 
+ tcl.mkTclDerivation rec {
+   pname = "tcltls";
+-  version = "1.6.7";
++  version = "1.7.21";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/tls/tls${version}-src.tar.gz";
+-    sha256 = "1f53sfcnrridjl5ayrq1xrqkahs8khf8c3d0m2brndbhahzdw6ai";
++    url = "https://core.tcl-lang.org/tcltls/uv/tcltls-${version}.tar.gz";
++    sha256 = "0xf1rfsnn4k9j1bd2a1p8ir0xr4a3phgr9lcgbazh4084l2y8sl0";
+   };
+ 
+   buildInputs = [ openssl ];
+@@ -16,8 +16,9 @@ tcl.mkTclDerivation rec {
+   ];
+ 
+   meta = {
+-    homepage = "http://tls.sourceforge.net/";
++    homepage = "https://core.tcl-lang.org/tcltls/index";
+     description = "An OpenSSL / RSA-bsafe Tcl extension";
++    maintainers = [ lib.maintainers.agbrooks ];
+     license = lib.licenses.tcltk;
+     platforms = lib.platforms.unix;
+   };
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b21fdc61281d..48ddc789533a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -18080,9 +18080,7 @@ in
+ 
+   tcllib = callPackage ../development/libraries/tcllib { };
+ 
+-  tcltls = callPackage ../development/libraries/tcltls {
+-    openssl = openssl_1_0_2;
+-  };
++  tcltls = callPackage ../development/libraries/tcltls { };
+ 
+   tclx = callPackage ../development/libraries/tclx { };
+ 
