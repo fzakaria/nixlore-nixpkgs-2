@@ -1,44 +1,15 @@
-From: "John Ericson" <John.Ericson@Obsidian.Systems>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] llvmPackages: Fix default version calculation
-Date: Fri, 21 May 2021 22:04:55 +0000
-Message-ID: <123934.patch.e3a1c149d26b@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] Merge #122803: llvm*: patch to fix a test on older CPUs
+Date: Fri, 21 May 2021 22:04:56 +0000
+Message-ID: <123934.patch.1a7ef60b2f92@nixpkgs.nixlore.dev>
 In-Reply-To: <123934@nixpkgs.nixlore.dev>
 References: <123934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/e3a1c149d26bd82c4b42ba5e06fec73933ce8bf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/1a7ef60b2f925227fe4a187755ae3cfbe5fd1e40
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a comment with explanation, which I should have done all along.
----
- pkgs/top-level/all-packages.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b3e669bab95f..3fd6a307b43e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11198,6 +11198,8 @@ in
-   llvm_5  = llvmPackages_5.llvm;
- 
-   llvmPackages = let
-+    # This returns the minimum suported version for the platform. The
-+    # assumption is that or any later version is good.
-     choose = platform:
-       /**/ if platform.isDarwin then "7"
-       else if platform.isFreeBSD then "7"
-@@ -11205,7 +11207,10 @@ in
-       else if platform.isLinux then "7"
-       else if platform.isWasm then "8"
-       else "latest";
--    minSupported = lib.min (choose stdenv.hostPlatform) (choose stdenv.targetPlatform);
-+    # We take the "max of the mins". Why? Since those are lower bounds of the
-+    # supported version set, this is like intersecting those sets and then
-+    # taking the min bound of that.
-+    minSupported = lib.max (choose stdenv.hostPlatform) (choose stdenv.targetPlatform);
-   in pkgs.${"llvmPackages_${minSupported}"};
- 
-   llvmPackages_5 = recurseIntoAttrs (callPackage ../development/compilers/llvm/5 {
+[nixlore: commit 1a7ef60b2f925227fe4a187755ae3cfbe5fd1e40 is a merge and has no patch of its own.]
