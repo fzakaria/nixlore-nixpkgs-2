@@ -1,27 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdk-pixbuf: support cross-compilation by disabling introspection and gtk_doc
-Date: Fri, 21 May 2021 21:57:31 +0000
-Message-ID: <123927.rc637254802@nixpkgs.nixlore.dev>
-In-Reply-To: <123927.patch.4a98b2f40e50@nixpkgs.nixlore.dev>
-References: <123927@nixpkgs.nixlore.dev> <123927.patch.4a98b2f40e50@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diopser: init at unstable-2021-5-13
+Date: Fri, 21 May 2021 21:58:44 +0000
+Message-ID: <123931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123927#discussion_r637254802
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123931
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
-> @@ -17,16 +17,20 @@
-> [...]
->  stdenv.mkDerivation rec {
->    pname = "gdk-pixbuf";
->    version = "2.42.6";
->  
-> -  outputs = [ "out" "dev" "man" "devdoc" "installedTests" ];
-> +  outputs = [ "out" "dev" "man" ]
-> +    ++ lib.optional withGtkDoc "devdoc"
-> +    ++ lib.optional (stdenv.buildPlatform == stdenv.hostPlatform) "installedTests";
+###### Motivation for this change
 
-Installed tests are only run at runtime (on host) so I do not see why they should not cross-compile.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123931
+base-commit: c11aaff283211929bc1f990f55350be9656e6a8f
