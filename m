@@ -1,15 +1,16 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] minimalIso: remove ruby2.7
-Date: Fri, 21 May 2021 08:00:54 +0000
-Message-ID: <123502.c845744969@nixpkgs.nixlore.dev>
+Date: Fri, 21 May 2021 08:06:16 +0000
+Message-ID: <123502.c845748379@nixpkgs.nixlore.dev>
 In-Reply-To: <123502@nixpkgs.nixlore.dev>
 References: <123502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123502#issuecomment-845744969
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123502#issuecomment-845748379
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see this PR now targets `staging-next`, shouldn't it target `staging`? (https://nixos.org/manual/nixpkgs/stable/#submitting-changes-staging-next-branch)
+https://github.com/NixOS/nixpkgs/pull/123279 is the last staging-next before branch-off AFAICT, so targeting staging would miss it.  
+Minimal ISO r13y PRs were in the 21.05 milestone IIRC, so this should go in before too.
