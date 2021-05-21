@@ -1,30 +1,239 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Update Elisp packages infrastructure
-Date: Fri, 21 May 2021 03:35:10 +0000
-Message-ID: <123859@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] Rename emacs-modes to emacs/elisp-packages
+Date: Fri, 21 May 2021 03:35:11 +0000
+Message-ID: <123859.patch.70a5cbc2987b@nixpkgs.nixlore.dev>
+In-Reply-To: <123859@nixpkgs.nixlore.dev>
+References: <123859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123859
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123859/commits/70a5cbc2987b61e2c964c3390cffcedf394de1ad
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123859
-base-commit: 788deaad9dbc27b94c0d930b617f659e71ea7987
+ .../editors/emacs-modes/cedet/default.nix     |     51 -
+ .../editors/emacs-modes/cedille/default.nix   |     30 -
+ .../color-theme-solarized/default.nix         |     33 -
+ .../editors/emacs-modes/elpa-generated.nix    |   4340 -
+ .../editors/emacs-modes/elpa-packages.nix     |     65 -
+ .../editors/emacs-modes/emacs2nix.nix         |     23 -
+ .../editors/emacs-modes/emacspeak/default.nix |     42 -
+ .../ess-R-object-popup/default.nix            |     22 -
+ .../emacs-modes/font-lock-plus/default.nix    |     19 -
+ .../emacs-modes/helm-words/default.nix        |     23 -
+ .../editors/emacs-modes/hsc3/default.nix      |     28 -
+ .../emacs-modes/ido-ubiquitous/default.nix    |     27 -
+ .../editors/emacs-modes/jam-mode/default.nix  |     22 -
+ .../editors/emacs-modes/libgenerated.nix      |     95 -
+ .../editors/emacs-modes/manual-packages.nix   |    256 -
+ .../editors/emacs-modes/melpa-packages.nix    |    533 -
+ .../editors/emacs-modes/org-generated.nix     |     33 -
+ .../emacs-modes/org-mac-link/default.nix      |     31 -
+ .../editors/emacs-modes/org-packages.nix      |     32 -
+ .../emacs-modes/perl-completion/default.nix   |     23 -
+ .../editors/emacs-modes/pod-mode/default.nix  |     18 -
+ .../editors/emacs-modes/prolog/default.nix    |     22 -
+ .../editors/emacs-modes/railgun/default.nix   |     22 -
+ .../emacs-modes/recipes-archive-melpa.json    | 112947 ---------------
+ .../editors/emacs-modes/rect-mark/default.nix |     32 -
+ .../session-management-for-emacs/default.nix  |     27 -
+ .../emacs-modes/sunrise-commander/default.nix |     42 -
+ .../emacs-modes/sv-kalender/default.nix       |     22 -
+ .../editors/emacs-modes/tramp/default.nix     |     16 -
+ .../editors/emacs-modes/update-elpa           |      4 -
+ .../editors/emacs-modes/update-from-overlay   |     21 -
+ .../editors/emacs-modes/update-melpa          |      6 -
+ .../editors/emacs-modes/update-melpa.el       |    437 -
+ .../editors/emacs-modes/update-org            |      4 -
+ .../editors/emacs-modes/updater-emacs.nix     |     40 -
+ .../editors/emacs-modes/zeitgeist/default.nix |     25 -
+ .../emacs/elisp-packages/cedet/default.nix    |     51 +
+ .../emacs/elisp-packages/cedille/default.nix  |     30 +
+ .../color-theme-solarized/default.nix         |     33 +
+ .../emacs/elisp-packages/elpa-generated.nix   |   4340 +
+ .../emacs/elisp-packages/elpa-packages.nix    |     66 +
+ .../emacs/elisp-packages/emacs2nix.nix        |     23 +
+ .../elisp-packages/emacspeak/default.nix      |     42 +
+ .../ess-R-object-popup/default.nix            |     22 +
+ .../elisp-packages/font-lock-plus/default.nix |     19 +
+ .../elisp-packages/helm-words/default.nix     |     23 +
+ .../emacs/elisp-packages/hsc3/default.nix     |     28 +
+ .../elisp-packages/ido-ubiquitous/default.nix |     27 +
+ .../emacs/elisp-packages/jam-mode/default.nix |     22 +
+ .../emacs/elisp-packages/libgenerated.nix     |     95 +
+ .../emacs/elisp-packages/manual-packages.nix  |    256 +
+ .../emacs/elisp-packages/melpa-packages.nix   |    533 +
+ .../emacs/elisp-packages/org-generated.nix    |     33 +
+ .../elisp-packages/org-mac-link/default.nix   |     31 +
+ .../emacs/elisp-packages/org-packages.nix     |     32 +
+ .../perl-completion/default.nix               |     23 +
+ .../emacs/elisp-packages/pod-mode/default.nix |     18 +
+ .../emacs/elisp-packages/prolog/default.nix   |     22 +
+ .../emacs/elisp-packages/railgun/default.nix  |     22 +
+ .../elisp-packages/recipes-archive-melpa.json | 112947 +++++++++++++++
+ .../elisp-packages/rect-mark/default.nix      |     32 +
+ .../session-management-for-emacs/default.nix  |     27 +
+ .../sunrise-commander/default.nix             |     42 +
+ .../elisp-packages/sv-kalender/default.nix    |     22 +
+ .../emacs/elisp-packages/tramp/default.nix    |     16 +
+ .../editors/emacs/elisp-packages/update-elpa  |      4 +
+ .../emacs/elisp-packages/update-from-overlay  |     21 +
+ .../editors/emacs/elisp-packages/update-melpa |      6 +
+ .../emacs/elisp-packages/update-melpa.el      |    437 +
+ .../editors/emacs/elisp-packages/update-org   |      4 +
+ .../emacs/elisp-packages/updater-emacs.nix    |     40 +
+ .../elisp-packages/zeitgeist/default.nix      |     25 +
+ pkgs/top-level/emacs-packages.nix             |      8 +-
+ 73 files changed, 119418 insertions(+), 119417 deletions(-)
+ delete mode 100644 pkgs/applications/editors/emacs-modes/cedet/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/cedille/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/color-theme-solarized/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/elpa-generated.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/elpa-packages.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/emacs2nix.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/emacspeak/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/ess-R-object-popup/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/font-lock-plus/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/helm-words/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/hsc3/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/ido-ubiquitous/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/jam-mode/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/libgenerated.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/manual-packages.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/melpa-packages.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/org-generated.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/org-mac-link/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/org-packages.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/perl-completion/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/pod-mode/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/prolog/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/railgun/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/recipes-archive-melpa.json
+ delete mode 100644 pkgs/applications/editors/emacs-modes/rect-mark/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/session-management-for-emacs/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/sunrise-commander/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/sv-kalender/default.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/tramp/default.nix
+ delete mode 100755 pkgs/applications/editors/emacs-modes/update-elpa
+ delete mode 100755 pkgs/applications/editors/emacs-modes/update-from-overlay
+ delete mode 100755 pkgs/applications/editors/emacs-modes/update-melpa
+ delete mode 100644 pkgs/applications/editors/emacs-modes/update-melpa.el
+ delete mode 100755 pkgs/applications/editors/emacs-modes/update-org
+ delete mode 100644 pkgs/applications/editors/emacs-modes/updater-emacs.nix
+ delete mode 100644 pkgs/applications/editors/emacs-modes/zeitgeist/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/cedet/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/cedille/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/color-theme-solarized/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/emacspeak/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/ess-R-object-popup/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/font-lock-plus/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/helm-words/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/hsc3/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/ido-ubiquitous/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/jam-mode/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/libgenerated.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/org-mac-link/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/org-packages.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/perl-completion/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/pod-mode/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/prolog/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/railgun/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/rect-mark/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/session-management-for-emacs/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/sunrise-commander/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/sv-kalender/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/tramp/default.nix
+ create mode 100755 pkgs/applications/editors/emacs/elisp-packages/update-elpa
+ create mode 100755 pkgs/applications/editors/emacs/elisp-packages/update-from-overlay
+ create mode 100755 pkgs/applications/editors/emacs/elisp-packages/update-melpa
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/update-melpa.el
+ create mode 100755 pkgs/applications/editors/emacs/elisp-packages/update-org
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/updater-emacs.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/zeitgeist/default.nix
+
+[nixlore: this patch is 6058977 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/editors/emacs-modes/cedet/default.nix b/pkgs/applications/editors/emacs-modes/cedet/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/cedille/default.nix b/pkgs/applications/editors/emacs-modes/cedille/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/color-theme-solarized/default.nix b/pkgs/applications/editors/emacs-modes/color-theme-solarized/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/elpa-generated.nix b/pkgs/applications/editors/emacs-modes/elpa-generated.nix
+diff --git a/pkgs/applications/editors/emacs-modes/elpa-packages.nix b/pkgs/applications/editors/emacs-modes/elpa-packages.nix
+diff --git a/pkgs/applications/editors/emacs-modes/emacs2nix.nix b/pkgs/applications/editors/emacs-modes/emacs2nix.nix
+diff --git a/pkgs/applications/editors/emacs-modes/emacspeak/default.nix b/pkgs/applications/editors/emacs-modes/emacspeak/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/ess-R-object-popup/default.nix b/pkgs/applications/editors/emacs-modes/ess-R-object-popup/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/font-lock-plus/default.nix b/pkgs/applications/editors/emacs-modes/font-lock-plus/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/helm-words/default.nix b/pkgs/applications/editors/emacs-modes/helm-words/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/hsc3/default.nix b/pkgs/applications/editors/emacs-modes/hsc3/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/ido-ubiquitous/default.nix b/pkgs/applications/editors/emacs-modes/ido-ubiquitous/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/jam-mode/default.nix b/pkgs/applications/editors/emacs-modes/jam-mode/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/libgenerated.nix b/pkgs/applications/editors/emacs-modes/libgenerated.nix
+diff --git a/pkgs/applications/editors/emacs-modes/manual-packages.nix b/pkgs/applications/editors/emacs-modes/manual-packages.nix
+diff --git a/pkgs/applications/editors/emacs-modes/melpa-packages.nix b/pkgs/applications/editors/emacs-modes/melpa-packages.nix
+diff --git a/pkgs/applications/editors/emacs-modes/org-generated.nix b/pkgs/applications/editors/emacs-modes/org-generated.nix
+diff --git a/pkgs/applications/editors/emacs-modes/org-mac-link/default.nix b/pkgs/applications/editors/emacs-modes/org-mac-link/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/org-packages.nix b/pkgs/applications/editors/emacs-modes/org-packages.nix
+diff --git a/pkgs/applications/editors/emacs-modes/perl-completion/default.nix b/pkgs/applications/editors/emacs-modes/perl-completion/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/pod-mode/default.nix b/pkgs/applications/editors/emacs-modes/pod-mode/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/prolog/default.nix b/pkgs/applications/editors/emacs-modes/prolog/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/railgun/default.nix b/pkgs/applications/editors/emacs-modes/railgun/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/recipes-archive-melpa.json b/pkgs/applications/editors/emacs-modes/recipes-archive-melpa.json
+diff --git a/pkgs/applications/editors/emacs-modes/rect-mark/default.nix b/pkgs/applications/editors/emacs-modes/rect-mark/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/session-management-for-emacs/default.nix b/pkgs/applications/editors/emacs-modes/session-management-for-emacs/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/sunrise-commander/default.nix b/pkgs/applications/editors/emacs-modes/sunrise-commander/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/sv-kalender/default.nix b/pkgs/applications/editors/emacs-modes/sv-kalender/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/tramp/default.nix b/pkgs/applications/editors/emacs-modes/tramp/default.nix
+diff --git a/pkgs/applications/editors/emacs-modes/update-elpa b/pkgs/applications/editors/emacs-modes/update-elpa
+diff --git a/pkgs/applications/editors/emacs-modes/update-from-overlay b/pkgs/applications/editors/emacs-modes/update-from-overlay
+diff --git a/pkgs/applications/editors/emacs-modes/update-melpa b/pkgs/applications/editors/emacs-modes/update-melpa
+diff --git a/pkgs/applications/editors/emacs-modes/update-melpa.el b/pkgs/applications/editors/emacs-modes/update-melpa.el
+diff --git a/pkgs/applications/editors/emacs-modes/update-org b/pkgs/applications/editors/emacs-modes/update-org
+diff --git a/pkgs/applications/editors/emacs-modes/updater-emacs.nix b/pkgs/applications/editors/emacs-modes/updater-emacs.nix
+diff --git a/pkgs/applications/editors/emacs-modes/zeitgeist/default.nix b/pkgs/applications/editors/emacs-modes/zeitgeist/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/cedet/default.nix b/pkgs/applications/editors/emacs/elisp-packages/cedet/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/cedille/default.nix b/pkgs/applications/editors/emacs/elisp-packages/cedille/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/color-theme-solarized/default.nix b/pkgs/applications/editors/emacs/elisp-packages/color-theme-solarized/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix b/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/emacspeak/default.nix b/pkgs/applications/editors/emacs/elisp-packages/emacspeak/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/ess-R-object-popup/default.nix b/pkgs/applications/editors/emacs/elisp-packages/ess-R-object-popup/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/font-lock-plus/default.nix b/pkgs/applications/editors/emacs/elisp-packages/font-lock-plus/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/helm-words/default.nix b/pkgs/applications/editors/emacs/elisp-packages/helm-words/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/hsc3/default.nix b/pkgs/applications/editors/emacs/elisp-packages/hsc3/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/ido-ubiquitous/default.nix b/pkgs/applications/editors/emacs/elisp-packages/ido-ubiquitous/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/jam-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/jam-mode/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/libgenerated.nix b/pkgs/applications/editors/emacs/elisp-packages/libgenerated.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/org-generated.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/org-mac-link/default.nix b/pkgs/applications/editors/emacs/elisp-packages/org-mac-link/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/org-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/org-packages.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/perl-completion/default.nix b/pkgs/applications/editors/emacs/elisp-packages/perl-completion/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/pod-mode/default.nix b/pkgs/applications/editors/emacs/elisp-packages/pod-mode/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/prolog/default.nix b/pkgs/applications/editors/emacs/elisp-packages/prolog/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/railgun/default.nix b/pkgs/applications/editors/emacs/elisp-packages/railgun/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json b/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/rect-mark/default.nix b/pkgs/applications/editors/emacs/elisp-packages/rect-mark/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/session-management-for-emacs/default.nix b/pkgs/applications/editors/emacs/elisp-packages/session-management-for-emacs/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/sunrise-commander/default.nix b/pkgs/applications/editors/emacs/elisp-packages/sunrise-commander/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/sv-kalender/default.nix b/pkgs/applications/editors/emacs/elisp-packages/sv-kalender/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/tramp/default.nix b/pkgs/applications/editors/emacs/elisp-packages/tramp/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-elpa b/pkgs/applications/editors/emacs/elisp-packages/update-elpa
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay b/pkgs/applications/editors/emacs/elisp-packages/update-from-overlay
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-melpa b/pkgs/applications/editors/emacs/elisp-packages/update-melpa
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-melpa.el b/pkgs/applications/editors/emacs/elisp-packages/update-melpa.el
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-org b/pkgs/applications/editors/emacs/elisp-packages/update-org
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/updater-emacs.nix b/pkgs/applications/editors/emacs/elisp-packages/updater-emacs.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/zeitgeist/default.nix b/pkgs/applications/editors/emacs/elisp-packages/zeitgeist/default.nix
+diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/70a5cbc2987b61e2c964c3390cffcedf394de1ad.patch
