@@ -1,44 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubelogin-oidc: 1.23.1 -> 1.23.2
-Date: Fri, 21 May 2021 01:25:22 +0000
-Message-ID: <123854.patch.a3213c451561@nixpkgs.nixlore.dev>
-In-Reply-To: <123854@nixpkgs.nixlore.dev>
-References: <123854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] grpc: 1.37.1 -> 1.38.0
+Date: Fri, 21 May 2021 01:25:49 +0000
+Message-ID: <123855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123854/commits/a3213c451561c06044cf45ee31fd646a1186db80
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123855
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/kubelogin-oidc/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/kubelogin-oidc/default.nix b/pkgs/applications/networking/cluster/kubelogin-oidc/default.nix
-index a51230d5ff46..fa893f3fa7d4 100644
---- a/pkgs/applications/networking/cluster/kubelogin-oidc/default.nix
-+++ b/pkgs/applications/networking/cluster/kubelogin-oidc/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "kubelogin";
--  version = "1.23.1";
-+  version = "1.23.2";
- 
-   src = fetchFromGitHub {
-     owner = "int128";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-YK/QGx6QzSeyeZ61KgdYO3POJQFK1F6yJayd2gcRWS4=";
-+    sha256 = "sha256-Vj7qk1x4d94GgthmHhWbQvsfnZE1UL3Bdk5zjAb3vWs=";
-   };
- 
-   subPackages = ["."];
- 
--  vendorSha256 = "sha256-tnjgs8Ziqdo1ciVOWtL0D8puv2SZGqSHgo2SV7N8F0M=";
-+  vendorSha256 = "sha256-JsBseRIbStsX44rLsGAERFUSWUuLcNycRDAcOMconnE=";
- 
-   # Rename the binary instead of symlinking to avoid conflict with the
-   # Azure version of kubelogin
+https://github.com/grpc/grpc/releases/tag/v1.38.0
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123855
+base-commit: 211fee9c4379714d861b3c875f642addbd25e920
