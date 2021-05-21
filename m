@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] firefox: take LLVM tools from buildStdenv
-Date: Fri, 21 May 2021 10:44:51 +0000
-Message-ID: <123886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] firefox: take LLVM tools from buildStdenv
+Date: Fri, 21 May 2021 10:44:52 +0000
+Message-ID: <123886.patch.849fe554d573@nixpkgs.nixlore.dev>
+In-Reply-To: <123886@nixpkgs.nixlore.dev>
+References: <123886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123886/commits/849fe554d57326b38d3cc6ad146c2b978b96737a
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,30 +14,33 @@ Content-Transfer-Encoding: 8bit
 
 Since 37194a325de0 llvmPackages*.bintools is a bintools-wrapper. Thus it
 only contains a wrapper for `as` and `ld`. This change makes sense, but
-causes regressions like this one. Since we need the LLVM tools
-specifically opting to use llvmPackages.llvm instead of the alternative
-which would be using the passed through “raw” bintools derivation
-llvmPackages.bintools.bintools.
-
+causes regressions like this one. Since the buildStdenv uses the llvm
+bintool set including lld as a linker we can use the
+cc.bintools.bintools derivation to get all the tools we need.
+Technically we wouldn't need to set absolute paths as all tools are also
+added to PATH, but it doesn't hurt either.
 ---
+ .../networking/browsers/firefox/common.nix             | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Untested, but verified all paths in `firefox-unwrapped.makeFlags` are now correct.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/123886
-base-commit: 5efa447c8858b2e4a522f4fe007298271dc7bf7d
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index c97fe6efb77a..e35fd6ca701b 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -327,11 +327,11 @@ buildStdenv.mkDerivation ({
+     "BUILD_OFFICIAL=1"
+   ]
+   ++ lib.optionals ltoSupport [
+-    "AR=${llvmPackages.bintools}/bin/llvm-ar"
+-    "LLVM_OBJDUMP=${llvmPackages.bintools}/bin/llvm-objdump"
+-    "NM=${llvmPackages.bintools}/bin/llvm-nm"
+-    "RANLIB=${llvmPackages.bintools}/bin/llvm-ranlib"
+-    "STRIP=${llvmPackages.bintools}/bin/llvm-strip"
++    "AR=${buildStdenv.cc.bintools.bintools}/bin/llvm-ar"
++    "LLVM_OBJDUMP=${buildStdenv.cc.bintools.bintools}/bin/llvm-objdump"
++    "NM=${buildStdenv.cc.bintools.bintools}/bin/llvm-nm"
++    "RANLIB=${buildStdenv.cc.bintools.bintools}/bin/llvm-ranlib"
++    "STRIP=${buildStdenv.cc.bintools.bintools}/bin/llvm-strip"
+   ]
+   ++ extraMakeFlags;
+ 
