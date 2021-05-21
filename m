@@ -1,52 +1,31 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgudev: support cross-compilation by disabling introspection and vala
-Date: Fri, 21 May 2021 23:41:00 +0000
-Message-ID: <123936.c846310941@nixpkgs.nixlore.dev>
-In-Reply-To: <123936@nixpkgs.nixlore.dev>
-References: <123936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tcltls: 1.6.7 -> 1.7.21
+Date: Fri, 21 May 2021 23:43:26 +0000
+Message-ID: <123942.c846311418@nixpkgs.nixlore.dev>
+In-Reply-To: <123942@nixpkgs.nixlore.dev>
+References: <123942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123936#issuecomment-846310941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123942#issuecomment-846311418
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123936` at 7f6f24fa run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 123942` at eb1a7074 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  559 packages marked as broken and skipped:
+  1 package built successfully:
 
-- aqemu
-- gimpPlugins.exposureBlend
-- gimpPlugins.texturize
-- glimpsePlugins.exposureBlend
-- glimpsePlugins.texturize
-- gnome.gnome-documents
-- goldendict
-- googleearth-pro
-- hplipWithPlugin_3_18_5
-- hplip_3_18_5
-- ...
+- tcltls
 
-  2113 packages skipped due to time constraints:
+  1 suggestion:
 
-- AusweisApp2
-- OSCAR
-- Sylk
-- adapta-gtk-theme
-- adwaita-qt
-- ahoviewer
-- aj-snapshot
-- ajour
-- alarm-clock-applet
-- albert
-- ...
+- warning: unused-argument
 
-  6 packages built successfully:
-
-- libgudev (gnome.libgudev)
-- libinput
-- libmanette
-- libmbim
-- libqmi
-- libwacom
+Unused argument: `stdenv`.
+Near pkgs/development/libraries/tcltls/default.nix:1:8:
+```
+  |
+1 | { lib, stdenv, fetchurl, tcl, openssl }:
+  |        ^
+```
