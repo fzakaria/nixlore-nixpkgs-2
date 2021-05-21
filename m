@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchpatch: allow empty hash
-Date: Fri, 21 May 2021 11:07:57 +0000
-Message-ID: <122543.c845873871@nixpkgs.nixlore.dev>
-In-Reply-To: <122543@nixpkgs.nixlore.dev>
-References: <122543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mastodon: 3.3.0 -> 3.4.0
+Date: Fri, 21 May 2021 13:04:13 +0000
+Message-ID: <122287.merged.1621602253@nixpkgs.nixlore.dev>
+In-Reply-To: <122287@nixpkgs.nixlore.dev>
+References: <122287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122543#issuecomment-845873871
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122287
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I initially used `patch` as file name as well in https://github.com/NixOS/nixpkgs/pull/81564 but had some issues so I changed it back to hash. Unfortunately, I cannot recall what the problem was. Maybe it was all in my head after all.
+Merged into master as 224df6940f0f322c0cfaa8a7c6f58d0b890898df.
