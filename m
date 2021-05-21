@@ -1,15 +1,37 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geoclue2: fix getting a location if the computer has no wifi
-Date: Fri, 21 May 2021 15:17:24 +0000
-Message-ID: <123593.c846026685@nixpkgs.nixlore.dev>
-In-Reply-To: <123593@nixpkgs.nixlore.dev>
-References: <123593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: 4.1.3 -> 4.2
+Date: Fri, 21 May 2021 15:27:07 +0000
+Message-ID: <123901.c846033573@nixpkgs.nixlore.dev>
+In-Reply-To: <123901@nixpkgs.nixlore.dev>
+References: <123901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123593#issuecomment-846026685
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123901#issuecomment-846033573
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to the issue, [reverting the commits causes issues as well](https://gitlab.freedesktop.org/geoclue/geoclue/-/issues/142#note_743278). Would not it be better to disable the wifi module using `services.geoclue2.enableWifi = false` NixOS option?
+Result of `nixpkgs-review pr 123901` at 4f8c41e4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- ib-controller
+
+  2 packages built successfully:
+
+- run-scaled
+- xpra
+
+--------
+
+Result of `nixpkgs-review pr 123901` at 4f8c41e4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- ib-controller
+
+  2 packages built successfully:
+
+- run-scaled
+- xpra
