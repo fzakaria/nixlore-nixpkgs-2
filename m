@@ -1,72 +1,38 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atk: support cross-compilation by disabling introspection
-Date: Fri, 21 May 2021 21:24:45 +0000
-Message-ID: <123923.c846270848@nixpkgs.nixlore.dev>
-In-Reply-To: <123923@nixpkgs.nixlore.dev>
-References: <123923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nordic: 1.9.0 -> 2021-05-21
+Date: Fri, 21 May 2021 21:25:45 +0000
+Message-ID: <123928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123923#issuecomment-846270848
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123928
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123923` at 444cec96 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  697 packages marked as broken and skipped:
+- Update to head, as upstream stopped uploading new releases  to the github repository. Updates are being published at  https://www.pling.com/p/1267246/. See  https://github.com/EliverLara/Nordic/issues/125 for a request for  more frequently releases at github.
 
-- adobe-reader
-- adoptopenjdk-hotspot-bin-13
-- adoptopenjdk-hotspot-bin-14
-- adoptopenjdk-jre-hotspot-bin-13
-- adoptopenjdk-jre-hotspot-bin-14
-- adoptopenjdk-jre-openj9-bin-13
-- adoptopenjdk-jre-openj9-bin-14
-- adoptopenjdk-openj9-bin-13
-- adoptopenjdk-openj9-bin-14
-- agdaPackages.iowa-stdlib
-- ...
+- Do not package the source files (they are not distributed in the  upstream releases).
 
-  4255 packages skipped due to time constraints:
+- Fix the license.
 
-- AusweisApp2
-- DisnixWebService
-- MIDIVisualizer
-- OSCAR
-- R
-- SDL_mixer
-- Sylk
-- _1password-gui
-- abcl
-- abiword
-- ...
+- Cleanup the description.
 
-  26 packages built successfully:
+###### Things done
 
-- adoptopenjdk-bin (adoptopenjdk-hotspot-bin-11 ,openjdk11-bootstrap)
-- openjdk16-bootstrap (adoptopenjdk-hotspot-bin-15)
-- openjdk8-bootstrap (adoptopenjdk-hotspot-bin-8)
-- at-spi2-atk
-- atk (gnome.atk ,gnome2.atk)
-- gnome.gnome-desktop (gnome.gnome_desktop)
-- gtk3 (gnome.gtk ,gtk3-x11)
-- gtk2 (gnome2.gtk ,gtk2-x11 ,xfce.gtk)
-- xfce.libglade (gnome2.libglade)
-- gssdp
-- gtk-engine-murrine
-- gupnp
-- gupnp-igd
-- libappindicator (libappindicator-gtk3)
-- libdbusmenu-gtk3
-- libindicator (libindicator-gtk3)
-- lilv
-- lv2
-- openconnect (openconnect_gnutls)
-- saleae-logic
-- spnavcfg
-- sratom
-- stoken
-- sublime
-- tixati
-- usbview
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123928
+base-commit: 71fb79ee6b2485c2c91ddec5213eec553fe6aa42
