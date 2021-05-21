@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnome:_Package_all_the_Gnome_extensions_?= =?utf-8?q?=E2=80=A6_again=3F!?=
-Date: Fri, 21 May 2021 20:30:36 +0000
-Message-ID: <118232.rc637216354@nixpkgs.nixlore.dev>
+Date: Fri, 21 May 2021 20:37:09 +0000
+Message-ID: <118232.rc637219442@nixpkgs.nixlore.dev>
 In-Reply-To: <118232.rc636864195@nixpkgs.nixlore.dev>
 References: <118232@nixpkgs.nixlore.dev> <118232.rc636864195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118232#discussion_r637216354
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118232#discussion_r637219442
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            if index == 0:
 > +                out.write("[   ")
 
-Yeah, that is what is weird. I would not consider the items with leading commas indented, there is only one space after the comma, which is consistent with typographic rules.
+So shall I change this to a single space (`[ `, `, `)? Or how would you like to see the formatting?
