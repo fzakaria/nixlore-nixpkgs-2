@@ -1,23 +1,31 @@
-From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: 6.5 -> 6.7
-Date: Fri, 21 May 2021 22:29:58 +0000
-Message-ID: <123930.rc637267143@nixpkgs.nixlore.dev>
-In-Reply-To: <123930.patch.59c328fbdf1f@nixpkgs.nixlore.dev>
-References: <123930@nixpkgs.nixlore.dev> <123930.patch.59c328fbdf1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ajour: 1.1.0 -> 1.2.0
+Date: Fri, 21 May 2021 22:31:13 +0000
+Message-ID: <123938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123930#discussion_r637267143
-X-GitHub-Login: mitchmindtree
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123938
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
-> @@ -183,8 +177,8 @@ stdenv.mkDerivation rec {
->        https://community.ardour.org/donate
->      '';
->      homepage = "https://ardour.org/";
-> -    license = licenses.gpl2Plus;
-> +    license = licenses.gpl2;
+###### Motivation for this change
 
-Just for reference, I was originally asked to amend this [here](https://github.com/NixOS/nixpkgs/pull/115121#issuecomment-790912722) due to `gpl2` being deprecated.
+https://github.com/ajour/ajour/releases/tag/1.2.0
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123938
+base-commit: a420acab1e197c0c4a2f2b960f3bf1e6b8043caa
