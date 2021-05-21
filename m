@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty: fix darwin build;
-Date: Fri, 21 May 2021 11:47:10 +0000
-Message-ID: <123891.merged.1621597630@nixpkgs.nixlore.dev>
-In-Reply-To: <123891@nixpkgs.nixlore.dev>
-References: <123891@nixpkgs.nixlore.dev>
+Subject: Re: NixOS on Raspberry Pi 4 Model B | bluetoothctl issue: No default controller available
+Date: Fri, 21 May 2021 11:47:35 +0000
+Message-ID: <123725.c845894306@nixpkgs.nixlore.dev>
+In-Reply-To: <123725@nixpkgs.nixlore.dev>
+References: <123725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123891
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123725#issuecomment-845894306
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7cb549910c93a0b3e9269f065e778200b4068df5.
+Looking at google results it seems that some kernels broke Bluetooth support, so updating kernel to the latest revision in style of https://github.com/NixOS/nixpkgs/pull/118548 might fix it.
