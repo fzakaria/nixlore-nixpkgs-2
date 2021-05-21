@@ -1,32 +1,52 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] atk: support cross-compilation by disabling introspection
-Date: Fri, 21 May 2021 20:28:58 +0000
-Message-ID: <123923@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] atk: support cross-compilation by disabling introspection
+Date: Fri, 21 May 2021 20:28:59 +0000
+Message-ID: <123923.patch.25c0253f00e7@nixpkgs.nixlore.dev>
+In-Reply-To: <123923@nixpkgs.nixlore.dev>
+References: <123923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123923/commits/25c0253f00e792ae631668ec00d003ccf7c0c304
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support cross-compilation for atk.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123923
-base-commit: d0fd8a029de0b3a1f4b81d020893b337f35a4348
+ pkgs/development/libraries/atk/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/atk/default.nix b/pkgs/development/libraries/atk/default.nix
+index 7961211dc63e..38c557316982 100644
+--- a/pkgs/development/libraries/atk/default.nix
++++ b/pkgs/development/libraries/atk/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv, fetchurl, meson, ninja, gettext, pkg-config, glib
+ , fixDarwinDylibNames, gobject-introspection, gnome
++, withIntrospection ? stdenv.buildPlatform == stdenv.hostPlatform
+ }:
+ 
+ let
+@@ -17,8 +18,9 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "dev" ];
+ 
+-  nativeBuildInputs = [ meson ninja pkg-config gettext gobject-introspection glib ]
+-    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
++  nativeBuildInputs = [ meson ninja pkg-config gettext glib ]
++    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames
++    ++ lib.optional withIntrospection gobject-introspection;
+ 
+   propagatedBuildInputs = [
+     # Required by atk.pc
+@@ -31,6 +33,10 @@ stdenv.mkDerivation rec {
+     ./fix_pc.patch
+   ];
+ 
++  mesonFlags = [
++    "-Dintrospection=${lib.boolToString withIntrospection}"
++  ];
++
+   doCheck = true;
+ 
+   passthru = {
