@@ -1,54 +1,31 @@
-From: "jcumming" <jcumming@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Virtualbox 6.1.22 fails to load libpulse.so
-Date: Fri, 21 May 2021 01:00:07 +0000
-Message-ID: <123851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sudo-font: 0.52 -> 0.53.1
+Date: Fri, 21 May 2021 01:00:45 +0000
+Message-ID: <123852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123851
-X-GitHub-Login: jcumming
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123852
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The pulseaudio backend stopped working with the update of Virtualbox 6.1.18 -> Virtualbox 6.1.22 (ba0da8a076e94ff1119cd46fe58d12c54f9e978b)
+###### Motivation for this change
 
-Virtualbox 6.1.20 [overhauled the audio device backend](https://www.virtualbox.org/wiki/Changelog), and changed the way libpulse.so is loaded 
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. set up a VM with `pulseaudio` as a backend
-2. start vm
-3. you will get a popup about not being able to start audio backend
-
-**Expected behavior**
-
-Audio works! No Errors!
-
-**Screenshots**
-
-Here is the `VBox.log` for the session. 
-
-```
-    00:00:00.941279 HDA: Asynchronous I/O enabled
-    00:00:00.941313 Audio: Initializing PulseAudio driver
-    00:00:00.941320 audioLoadPulseLib: Failed to load library /nix/store/j8vl05zdjkp62pg23qrqra4dcahc77hg-libpulseaudio-14.2/lib/libpulse.so.0: VERR_INVALID_PARAMETER
-    00:00:00.941344 PulseAudio: Failed to load the PulseAudio shared library! Error VERR_INVALID_PARAMETER
-    00:00:00.941389 Audio: Initialization of host driver 'PulseAudio' failed with VERR_INVALID_PARAMETER
-    00:00:00.941404 VM: Raising runtime error 'HostAudioNotResponding' (fFlags=0x0)
-    00:00:00.941411 Console: VM runtime error: fatal=false, errorID=HostAudioNotResponding message="Host audio backend initialization has failed. Selecting the NULL audio backend with the consequence that no sound is audible"
-    00:00:00.941509 HDA: Codec reset
-    00:00:00.941533 HDA: Reset
-```
-
-@svanderburg 
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/123851
+GitHub: https://github.com/NixOS/nixpkgs/pull/123852
+base-commit: 6bad8a5633d6c485c37b169905048b6cd365a67b
