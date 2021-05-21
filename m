@@ -1,39 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] lua5_4: fix eval
-Date: Fri, 21 May 2021 22:05:04 +0000
-Message-ID: <123934.patch.5b278213a2bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] Merge staging-next into staging
+Date: Fri, 21 May 2021 22:05:05 +0000
+Message-ID: <123934.patch.49ec716c04a5@nixpkgs.nixlore.dev>
 In-Reply-To: <123934@nixpkgs.nixlore.dev>
 References: <123934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/5b278213a2bcf07c3dc2f71305100bba9010e8f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/49ec716c04a5143bf02b494cfddf7ee9c77eaf50
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch was removed in 34f8d7e15a3 ("lua: one dso patch to rule
-them all"), and the reference to it in lua5_4 was removed at the time,
-but it seems to have found its way back somehow (probably through a
-merge?).
----
- pkgs/development/interpreters/lua-5/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
-
-diff --git a/pkgs/development/interpreters/lua-5/default.nix b/pkgs/development/interpreters/lua-5/default.nix
-index 3f525e6d6f0d..95b593fb5dbb 100644
---- a/pkgs/development/interpreters/lua-5/default.nix
-+++ b/pkgs/development/interpreters/lua-5/default.nix
-@@ -6,11 +6,7 @@ rec {
-     sourceVersion = { major = "5"; minor = "4"; patch = "2"; };
-     hash = "0ksj5zpj74n0jkamy3di1p6l10v4gjnd2zjnb453qc6px6bhsmqi";
- 
--    patches = if stdenv.isDarwin then [ ./5.4.darwin.patch ] else [
--      # build lua as a shared library as well, MIT-licensed from
--      # https://github.com/archlinux/svntogit-packages/tree/packages/lua/trunk
--      ./liblua.so.patch
--    ];
-+    patches = lib.optional stdenv.isDarwin ./5.4.darwin.patch;
-   };
- 
-   lua5_4_compat = lua5_4.override({
+[nixlore: commit 49ec716c04a5143bf02b494cfddf7ee9c77eaf50 is a merge and has no patch of its own.]
