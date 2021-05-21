@@ -1,53 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/18] python3Packages.azure-mgmt-deploymentmanager: 0.2.0 -> 1.0.0
-Date: Fri, 21 May 2021 05:31:39 +0000
-Message-ID: <123865.patch.848ca49051b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/18] python3Packages.azure-mgmt-iothub: 1.0.0 -> 2.0.0
+Date: Fri, 21 May 2021 05:31:40 +0000
+Message-ID: <123865.patch.106b2ce4b76f@nixpkgs.nixlore.dev>
 In-Reply-To: <123865@nixpkgs.nixlore.dev>
 References: <123865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123865/commits/848ca49051b117441316779c076b30b64904f44d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123865/commits/106b2ce4b76f0aea756e52c8fd6d545c6cbb167c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../azure-mgmt-deploymentmanager/default.nix         | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/azure-mgmt-iothub/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-deploymentmanager/default.nix b/pkgs/development/python-modules/azure-mgmt-deploymentmanager/default.nix
-index f6be961060e6..c8f15f5960c1 100644
---- a/pkgs/development/python-modules/azure-mgmt-deploymentmanager/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-deploymentmanager/default.nix
-@@ -1,21 +1,27 @@
- { lib, buildPythonPackage, fetchPypi, isPy27
- , azure-common
-+, azure-mgmt-core
- , msrest
- , msrestazure
- }:
+diff --git a/pkgs/development/python-modules/azure-mgmt-iothub/default.nix b/pkgs/development/python-modules/azure-mgmt-iothub/default.nix
+index c51d43ec4447..f4e1534a61d6 100644
+--- a/pkgs/development/python-modules/azure-mgmt-iothub/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-iothub/default.nix
+@@ -11,12 +11,12 @@
  
  buildPythonPackage rec {
--  version = "0.2.0";
-+  version = "1.0.0";
-   pname = "azure-mgmt-deploymentmanager";
-   disabled = isPy27;
+   pname = "azure-mgmt-iothub";
+-  version = "1.0.0";
++  version = "2.0.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0c6pyr36n9snx879vas5r6l25db6nlp2z96xn759mz4kg4i45qs6";
-+    sha256 = "9badb768617209149c33e68ca2e59c35b1d3d11427e2969872f2e236e14eee78";
      extension = "zip";
+-    sha256 = "7acf24088395a299974dd26406db2686d8d59a3fffbe47c24617b36d445f2de8";
++    sha256 = "653a765f0beb6af0c9ecbd290b4101e1b5e0f6450405faf28ab8234c15d8b38b";
    };
  
--  propagatedBuildInputs = [ azure-common msrest msrestazure ];
-+  propagatedBuildInputs = [
-+    azure-common
-+    azure-mgmt-core
-+    msrest
-+    msrestazure
-+  ];
- 
-   # no tests included
-   doCheck = false;
+   propagatedBuildInputs = [
