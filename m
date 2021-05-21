@@ -1,32 +1,27 @@
-From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: 6.5 -> 6.7
-Date: Fri, 21 May 2021 22:52:41 +0000
-Message-ID: <123930.rc637283080@nixpkgs.nixlore.dev>
-In-Reply-To: <123930.patch.59c328fbdf1f@nixpkgs.nixlore.dev>
-References: <123930@nixpkgs.nixlore.dev> <123930.patch.59c328fbdf1f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgudev: support cross-compilation by disabling introspection and vala
+Date: Fri, 21 May 2021 22:53:22 +0000
+Message-ID: <123936.rc637283531@nixpkgs.nixlore.dev>
+In-Reply-To: <123936.rc637272429@nixpkgs.nixlore.dev>
+References: <123936@nixpkgs.nixlore.dev> <123936.rc637272429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123930#discussion_r637283080
-X-GitHub-Login: mitchmindtree
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123936#discussion_r637283531
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
-> @@ -163,15 +161,11 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
+> @@ -23,11 +25,11 @@ stdenv.mkDerivation rec {
 > [...]
-> -    wrapProgram "$out/bin/ardour6" \
-> -      --prefix PATH : "${lib.makeBinPath [ harvid xjadeo ]}"
->    '';
->  
->    LINKFLAGS = "-lpthread";
->  
-> -  meta = with lib; {
-> +  meta = with stdenv.lib; {
+> -    gobject-introspection
+>      meson
+>      ninja
+> -    vala
+> -  ];
+> +    glib
+> +  ] ++ lib.optional withIntrospection gobject-introspection
+> +    ++ lib.optional withVala vala;
 
-Running `nix-build -A ardour` produces the following warning:
-
-```
-[mindtree@mindtree:~/programming/nix/nixpkgs]$ nix-build -A ardour                                                                                             
-trace: Warning: `stdenv.lib` is deprecated and will be removed in the next release. Please use `lib` instead. For more information see https://github.com/NixOS/nixpkgs/issues/108938
-```
+I didn't know this was considered the 'clean style', but thanks for pointing out that that's preferred. I like it better too.
