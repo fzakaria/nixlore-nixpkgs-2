@@ -1,27 +1,37 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lvm2: fix blkdeactive
-Date: Fri, 21 May 2021 20:39:54 +0000
-Message-ID: <123743.rc637220725@nixpkgs.nixlore.dev>
-In-Reply-To: <123743.rc636409199@nixpkgs.nixlore.dev>
-References: <123743@nixpkgs.nixlore.dev> <123743.rc636409199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nbval: Skip failing tests
+Date: Fri, 21 May 2021 20:40:33 +0000
+Message-ID: <123921.c846248108@nixpkgs.nixlore.dev>
+In-Reply-To: <123921@nixpkgs.nixlore.dev>
+References: <123921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123743#discussion_r637220725
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123921#issuecomment-846248108
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
-> @@ -61,13 +64,27 @@ stdenv.mkDerivation rec {
-> [...]
-> +      --replace '/bin/mountpoint' '${util-linux}/bin/mountpoint' \
-> +      --replace '/bin/umount' '${util-linux}/bin/umount' \
-> +      --replace '/bin/lsblk' '${util-linux}/bin/lsblk' \
-> +      --replace '/bin/findmnt' '${util-linux}/bin/findmnt' \
-> +      --replace '/bin/sort' '${coreutils}/bin/sort'
-> +    ${lib.optionalString enableMdadm ''
-> +      substituteInPlace scripts/blkdeactivate.sh.in \
-> +        --replace '/sbin/mdadm' '${mdadm}/bin/sort' \
+Result of `nixpkgs-review pr 123921` at 455832e0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM :)
+  6 packages built successfully:
+
+- python38Packages.ipydatawidgets
+- python38Packages.nbval
+- python38Packages.onnx
+- python39Packages.ipydatawidgets
+- python39Packages.nbval
+- python39Packages.onnx
+
+--------
+
+Result of `nixpkgs-review pr 123921` at 455832e0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built successfully:
+
+- python38Packages.ipydatawidgets
+- python38Packages.nbval
+- python38Packages.onnx
+- python39Packages.ipydatawidgets
+- python39Packages.nbval
+- python39Packages.onnx
