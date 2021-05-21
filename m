@@ -1,47 +1,19 @@
-From: "rapenne-s" <rapenne-s@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openmw aborts when running wizard or launcher binaries
-Date: Fri, 21 May 2021 07:55:52 +0000
-Message-ID: <123875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter: 0.19.3 -> 0.19.5
+Date: Fri, 21 May 2021 08:03:02 +0000
+Message-ID: <123874.c845746175@nixpkgs.nixlore.dev>
+In-Reply-To: <123874@nixpkgs.nixlore.dev>
+References: <123874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123875
-X-GitHub-Login: rapenne-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123874#issuecomment-845746175
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-It seems the package openmw (morrowind game engine) is missing dependencies, maybe Qt related.
+It looks like the `cargoSha256` is not deterministic. On my machine, I get `/nix/store/z3qyhf3phdgwj96rm824xqdxkw3zshj9-tree-sitter-0.19.5-vendor.tar.gz.drv` but on CI we have `/nix/store/h68df2804rgfcdkcf4f8mp1kxqq4qb3r-tree-sitter-0.19.5-vendor.tar.gz` and thus the build fails, correctly complaining about a sha256 mismatch.
 
-```
-openmw-wizard 
-qt.qpa.plugin: Could not find the Qt platform plugin "xcb" in ""
-This application failed to start because no Qt platform plugin could be initialized. Reinstalling the application may fix this problem.
+@Profpatsch carnix / cargo2nix to the rescue? Any preferences or do you have something prepared already? EDIT: carnix does not work with tree-sitter's Cargo.lock and seems abandoned (404). I have updated the cargo hash for now. Not sure why I have a different one locally. There's definitely something funny going on.
 
-Aborted (core dumped)
-```
-
-**To Reproduce**
-
-Install openmw and run `openmw-wizard` or `openmw-launcher`, you don't need Morrowind asset files to run them.
-
-**Expected behavior**
-
-A window is opened.
-
-**Notify maintainers**
-
-- @abbradar 
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.37, NixOS, 21.05pre289339.83d907fd760 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.11`
- - channels(root): `"nixos-21.05pre289339.83d907fd760"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/123875
+Further, tree-sitter-yaml does not seem to build on MacOS. `<vector>` cannot be found which seems very odd. Since I don't have Mac, I'm unable to investigate this. How shall we proceed with this?
