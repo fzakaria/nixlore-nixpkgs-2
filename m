@@ -1,19 +1,32 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] firefox: take LLVM tools from buildStdenv
-Date: Fri, 21 May 2021 11:13:29 +0000
-Message-ID: <123886.c845876847@nixpkgs.nixlore.dev>
-In-Reply-To: <123886@nixpkgs.nixlore.dev>
-References: <123886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxml2: Work around lxml API misuse
+Date: Fri, 21 May 2021 11:17:56 +0000
+Message-ID: <123890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123886#issuecomment-845876847
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123890
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That snippet forces `clangUseLLVM` to use the llvm bintools instead of whatever `stdenv.cc.bintools` is (which usually would be GNU binutils). This ensures that `${buildStdenv.cc.bintools}/bin/ld` is a linker that actually can deal with clang's LTO.
+###### Motivation for this change
+https://gitlab.gnome.org/GNOME/libxml2/issues/255
+cc @jonringer @vcunat
 
-Note that instead of `llvmPackages.llvm` in my change I could've used `llvmPackages.bintools-unwrapped`, `buildStdenv.cc.bintools.bintools` or even `buildStdenv.cc.libllvm.out`.
+###### Things done
 
-Since we have a common `llvmPackages` for all of those it doesn't really matter, but it may be cleaner to take the bintools from `buildStdenv` actually. Might amend this later, gonna eat first!
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123890
+base-commit: 535d92d7db8d9fc9154482efd4e2831eff545dd6
