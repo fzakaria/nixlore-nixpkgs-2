@@ -1,25 +1,17 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixFlakes: enable flakes
-Date: Fri, 21 May 2021 13:14:41 +0000
-Message-ID: <120141.c845942019@nixpkgs.nixlore.dev>
-In-Reply-To: <120141@nixpkgs.nixlore.dev>
-References: <120141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] neovimUtils: pass plugin config with plugin
+Date: Fri, 21 May 2021 15:45:42 +0000
+Message-ID: <120445.c846048165@nixpkgs.nixlore.dev>
+In-Reply-To: <120445@nixpkgs.nixlore.dev>
+References: <120445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120141#issuecomment-845942019
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120445#issuecomment-846048165
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DavHau Yes, exactly. Experimental doesn't mean unusable.
+I consider this complete. I've added one basic neovim test. The goal is to ease the generation of project-specific vimrc.
 
-@blaggacao 
-
-> In reality, people that want to use it only had been bothered by a very bad UX to enable it. 
-
-Is it very bad UX? You add a line to a configuration file or set a flag on the command line. This seems pretty similar to how you enable experimental features in rustc, for instance.
-
-> I agree, a CLI warning that an experimental feature is being used would ensure that no user is lead into false assumptions.
-
-That's possible, but warnings would be annoyingly spammy. I don't have to be reminded on every invocation that I enabled an experimental feature.
+home-manager has some neat neovim tests that I would like to (partially) move to nixpkgs because otherwise bugs are detected too late. This will be my next step (see https://github.com/NixOS/nixpkgs/issues/119474).
