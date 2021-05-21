@@ -1,29 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] octomap: 1.9.6 -> 1.9.7
-Date: Fri, 21 May 2021 20:45:12 +0000
-Message-ID: <123922.c846250103@nixpkgs.nixlore.dev>
-In-Reply-To: <123922@nixpkgs.nixlore.dev>
-References: <123922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud: 21.0.1 -> 21.0.2
+Date: Fri, 21 May 2021 20:49:31 +0000
+Message-ID: <123870.r665878257@nixpkgs.nixlore.dev>
+In-Reply-To: <123870@nixpkgs.nixlore.dev>
+References: <123870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123922#issuecomment-846250103
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123870#pullrequestreview-665878257
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123922` at 034ec2b5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built successfully:
+Successfully tested it on my personal instance :+1:
 
-- fcl
-- octomap
-
---------
-
-Result of `nixpkgs-review pr 123922` at 034ec2b5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- fcl
-- octomap
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>
