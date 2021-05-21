@@ -1,40 +1,40 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] kdeplasma-addons: remove kdelibs4support dependency
-Date: Fri, 21 May 2021 22:03:52 +0000
-Message-ID: <123934.patch.615e436a880e@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] kinfocenter: remove kdelibs4support dependency
+Date: Fri, 21 May 2021 22:03:53 +0000
+Message-ID: <123934.patch.bea99f11dd4f@nixpkgs.nixlore.dev>
 In-Reply-To: <123934@nixpkgs.nixlore.dev>
 References: <123934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/615e436a880e3a07daeeb528c8dc4c6e93b0202f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/bea99f11dd4f2b170ea99782c888256ea6a0ac3c
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/plasma-5/kdeplasma-addons.nix | 4 ++--
+ pkgs/desktops/plasma-5/kinfocenter.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/kdeplasma-addons.nix b/pkgs/desktops/plasma-5/kdeplasma-addons.nix
-index f214d4070eec..94cf73084bfa 100644
---- a/pkgs/desktops/plasma-5/kdeplasma-addons.nix
-+++ b/pkgs/desktops/plasma-5/kdeplasma-addons.nix
-@@ -1,7 +1,7 @@
- {
-   mkDerivation,
+diff --git a/pkgs/desktops/plasma-5/kinfocenter.nix b/pkgs/desktops/plasma-5/kinfocenter.nix
+index f7f50dc3b57f..14bd3ffc34fe 100644
+--- a/pkgs/desktops/plasma-5/kinfocenter.nix
++++ b/pkgs/desktops/plasma-5/kinfocenter.nix
+@@ -3,7 +3,7 @@
    extra-cmake-modules, kdoctools,
--  kconfig, kconfigwidgets, kcoreaddons, kcmutils, kdelibs4support, kholidays,
-+  kconfig, kconfigwidgets, kcoreaddons, kcmutils, kholidays,
-   kio, knewstuff, kpurpose, kross, krunner, kservice, ksysguard,
-   kunitconversion, ibus, plasma-framework, plasma-workspace, qtdeclarative,
-   qtwebengine, qtx11extras
-@@ -11,7 +11,7 @@ mkDerivation {
-   name = "kdeplasma-addons";
+   qtbase,
+   kcmutils, kcompletion, kconfig, kconfigwidgets, kcoreaddons, kdbusaddons,
+-  kdeclarative, kdelibs4support, ki18n, kiconthemes, kio, kirigami2, kpackage,
++  kdeclarative, ki18n, kiconthemes, kio, kirigami2, kpackage,
+   kservice, kwayland, kwidgetsaddons, kxmlgui, libraw1394, libGLU, pciutils,
+   solid, systemsettings
+ }:
+@@ -13,7 +13,7 @@ mkDerivation {
    nativeBuildInputs = [ extra-cmake-modules kdoctools ];
    buildInputs = [
--    kconfig kconfigwidgets kcoreaddons kcmutils kdelibs4support kholidays kio
-+    kconfig kconfigwidgets kcoreaddons kcmutils kholidays kio
-     knewstuff kpurpose kross krunner kservice ksysguard kunitconversion ibus
-     plasma-framework plasma-workspace qtdeclarative qtwebengine qtx11extras
+     kcmutils kcompletion kconfig kconfigwidgets kcoreaddons kdbusaddons
+-    kdeclarative kdelibs4support ki18n kiconthemes kio kirigami2 kpackage
++    kdeclarative ki18n kiconthemes kio kirigami2 kpackage
+     kservice kwayland kwidgetsaddons kxmlgui libraw1394 libGLU pciutils solid systemsettings
    ];
+   preFixup = ''
