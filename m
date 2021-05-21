@@ -1,40 +1,50 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.elementpath: 2.2.1 -> 2.2.2
-Date: Fri, 21 May 2021 05:20:29 +0000
-Message-ID: <123862.patch.464c408a0660@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.xmlschema: 1.5.3 -> 1.6.2
+Date: Fri, 21 May 2021 05:20:30 +0000
+Message-ID: <123862.patch.3ad3f381c9b0@nixpkgs.nixlore.dev>
 In-Reply-To: <123862@nixpkgs.nixlore.dev>
 References: <123862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123862/commits/464c408a0660b7694ded9dbf6f3f7e8d13113a2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123862/commits/3ad3f381c9b0f74c145322fdd5f9bb8739b86d01
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/elementpath/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/xmlschema/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/elementpath/default.nix b/pkgs/development/python-modules/elementpath/default.nix
-index c98937804a31..3bb9269d460b 100644
---- a/pkgs/development/python-modules/elementpath/default.nix
-+++ b/pkgs/development/python-modules/elementpath/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildPythonPackage, fetchFromGitHub, isPy27 }:
+diff --git a/pkgs/development/python-modules/xmlschema/default.nix b/pkgs/development/python-modules/xmlschema/default.nix
+index 58d50d7b6cf3..7008814ba287 100644
+--- a/pkgs/development/python-modules/xmlschema/default.nix
++++ b/pkgs/development/python-modules/xmlschema/default.nix
+@@ -5,25 +5,20 @@
+ }:
  
  buildPythonPackage rec {
--  version = "2.2.1";
-+  version = "2.2.2";
-   pname = "elementpath";
-   disabled = isPy27; # uses incompatible class syntax
+-  version = "1.5.3";
++  version = "1.6.2";
+   pname = "xmlschema";
  
-@@ -9,7 +9,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "sissaschool";
-     repo = "elementpath";
+     repo = "xmlschema";
      rev = "v${version}";
--    sha256 = "15yjl18n81zddd27789mcy12gnja3cqycjdykybwgd9i0ysj96gl";
-+    sha256 = "sha256-n4zIn2WmFHaVaah2J0mz7Q6G4Ptb8Ms0dwQYbh0Ofcs=";
+-    sha256 = "0pv8zdz03wjnjwrgjr5pc3q69h7zh51h0iwgwxwl65qi1r6ydk54";
++    sha256 = "sha256-GL2PlHxKDSEsZwHPBAy+tjBSbKyvlbXUWwXakKPmzSs=";
    };
  
-   # avoid circular dependency with xmlschema which directly depends on this
+   propagatedBuildInputs = [ elementpath ];
+ 
+   checkInputs = [ lxml pytest ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace "elementpath~=2.0.0" "elementpath~=2.0"
+-  '';
+-
+   # Ignore broken fixtures, and tests for files which don't exist.
+   # For darwin, we need to explicity say we can't reach network
+   checkPhase = ''
