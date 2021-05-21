@@ -1,17 +1,30 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/minio: replace deprecated variables
-Date: Fri, 21 May 2021 09:27:35 +0000
-Message-ID: <123834.r665269052@nixpkgs.nixlore.dev>
-In-Reply-To: <123834@nixpkgs.nixlore.dev>
-References: <123834@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rubyPackages: update
+Date: Fri, 21 May 2021 09:31:15 +0000
+Message-ID: <123880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123834#pullrequestreview-665269052
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123880
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-Reviewed-by: rissson <rissson@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123880
+base-commit: d3ad6d42cad6660dae4364ad0436c60da6a5c5aa
