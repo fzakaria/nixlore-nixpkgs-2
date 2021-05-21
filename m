@@ -1,15 +1,27 @@
-From: "fare" <fare@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Pop, object system with multiple-inheritance for nix
-Date: Fri, 21 May 2021 19:17:33 +0000
-Message-ID: <116275.c846190174@nixpkgs.nixlore.dev>
-In-Reply-To: <116275@nixpkgs.nixlore.dev>
-References: <116275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cocotb: 1.5.1 -> 1.5.2
+Date: Fri, 21 May 2021 19:46:19 +0000
+Message-ID: <116168.c846209053@nixpkgs.nixlore.dev>
+In-Reply-To: <116168@nixpkgs.nixlore.dev>
+References: <116168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116275#issuecomment-846190174
-X-GitHub-Login: fare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116168#issuecomment-846209053
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I could move the code to be under the gerbil directory, but so as not to cause chicken-and-egg issues, it has to be addressed from a name outside of the gerbil hierarchy, because the gerbil hierarchy depends on it. Thus, I could register, e.g. `POP` directly under `pkgs`, but that wouldn't make it nicer than being under `pkgs.lib`.
+> I don't think we actually have a better way of doing it than patching it out :S
+
+It's more interesting than that. If I remove `extras_require={ "bus": ["cocotb_bus"] }` from `setup.py` it still somehow creeps back in and I see the following error:
+```
+Finished executing setuptoolsBuildPhase
+installing
+Executing pipInstallPhase
+/tmp/nix-build-python3.8-cocotb-1.5.2.drv-0/cocotb-1.5.2/dist /tmp/nix-build-python3.8-cocotb-1.5.2.drv-0/cocotb-1.5.2
+Processing ./cocotb-1.5.2-cp38-cp38-linux_aarch64.whl
+ERROR: Could not find a version that satisfies the requirement cocotb-bus<1.0 (from cocotb)
+ERROR: No matching distribution found for cocotb-bus<1.0
+```
+So I don't think the culprit is in the setup.py.
