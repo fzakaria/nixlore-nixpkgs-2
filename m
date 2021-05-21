@@ -1,52 +1,27 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] atk: support cross-compilation by disabling introspection
-Date: Fri, 21 May 2021 20:28:59 +0000
-Message-ID: <123923.patch.25c0253f00e7@nixpkgs.nixlore.dev>
-In-Reply-To: <123923@nixpkgs.nixlore.dev>
-References: <123923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/minio: replace deprecated variables
+Date: Fri, 21 May 2021 20:34:09 +0000
+Message-ID: <123834.rc637218036@nixpkgs.nixlore.dev>
+In-Reply-To: <123834.rc637166877@nixpkgs.nixlore.dev>
+References: <123834@nixpkgs.nixlore.dev> <123834.rc637166877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123923/commits/25c0253f00e792ae631668ec00d003ccf7c0c304
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123834#discussion_r637218036
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/atk/default.nix | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-servers/minio.nix b/nixos/modules/services/web-servers/minio.nix
+> @@ -29,23 +35,18 @@ in
+> [...]
+> -        <literal>configDir</literal> directory.
+> +        The access key for the root user.
+>        '';
+>      };
+> 
+> -    secretKey = mkOption {
+> -      default = "";
+> +    rootPassword = mkOption {
 
-diff --git a/pkgs/development/libraries/atk/default.nix b/pkgs/development/libraries/atk/default.nix
-index 7961211dc63e..38c557316982 100644
---- a/pkgs/development/libraries/atk/default.nix
-+++ b/pkgs/development/libraries/atk/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, fetchurl, meson, ninja, gettext, pkg-config, glib
- , fixDarwinDylibNames, gobject-introspection, gnome
-+, withIntrospection ? stdenv.buildPlatform == stdenv.hostPlatform
- }:
- 
- let
-@@ -17,8 +18,9 @@ stdenv.mkDerivation rec {
- 
-   outputs = [ "out" "dev" ];
- 
--  nativeBuildInputs = [ meson ninja pkg-config gettext gobject-introspection glib ]
--    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
-+  nativeBuildInputs = [ meson ninja pkg-config gettext glib ]
-+    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames
-+    ++ lib.optional withIntrospection gobject-introspection;
- 
-   propagatedBuildInputs = [
-     # Required by atk.pc
-@@ -31,6 +33,10 @@ stdenv.mkDerivation rec {
-     ./fix_pc.patch
-   ];
- 
-+  mesonFlags = [
-+    "-Dintrospection=${lib.boolToString withIntrospection}"
-+  ];
-+
-   doCheck = true;
- 
-   passthru = {
+Sure if somebody can point me to how to do this?
