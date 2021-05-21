@@ -1,31 +1,37 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pybids: 0.12.4 -> 0.13
-Date: Fri, 21 May 2021 05:26:12 +0000
-Message-ID: <123864@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pybids: 0.12.4 -> 0.13
+Date: Fri, 21 May 2021 05:26:13 +0000
+Message-ID: <123864.patch.96e0fd052979@nixpkgs.nixlore.dev>
+In-Reply-To: <123864@nixpkgs.nixlore.dev>
+References: <123864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123864/commits/96e0fd052979cfca806dca8bed966a16ecf57dc9
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-routine bump
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123864
-base-commit: 788deaad9dbc27b94c0d930b617f659e71ea7987
+ pkgs/development/python-modules/pybids/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pybids/default.nix b/pkgs/development/python-modules/pybids/default.nix
+index 034bdb6363a0..143f578b08d5 100644
+--- a/pkgs/development/python-modules/pybids/default.nix
++++ b/pkgs/development/python-modules/pybids/default.nix
+@@ -14,12 +14,12 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "0.12.4";
++  version = "0.13";
+   pname = "pybids";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "830f3f518ab0d2e058e9ba6d6ff9a942792909c874433b3ad58a3339a23f46bf";
++    sha256 = "sha256-zVFaGAKgTP9UiUdmO4+Tut8Qc64xuGyB26cQLRHOqYw=";
+   };
+ 
+   propagatedBuildInputs = [
