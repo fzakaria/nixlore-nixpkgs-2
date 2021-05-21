@@ -1,33 +1,23 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add `beamDeps` argument to `rebar3Relx`
-Date: Thu, 20 May 2021 23:56:51 +0000
-Message-ID: <123384.rc636548080@nixpkgs.nixlore.dev>
-In-Reply-To: <123384.rc633682212@nixpkgs.nixlore.dev>
-References: <123384@nixpkgs.nixlore.dev> <123384.rc633682212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just: 0.9.1 -> 0.9.3
+Date: Fri, 21 May 2021 01:07:40 +0000
+Message-ID: <123326.r665013877@nixpkgs.nixlore.dev>
+In-Reply-To: <123326@nixpkgs.nixlore.dev>
+References: <123326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123384#discussion_r636548080
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123326#pullrequestreview-665013877
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/beam-modules/rebar3-release.nix b/pkgs/development/beam-modules/rebar3-release.nix
-> @@ -27,28 +29,38 @@ let
-> [...]
->      propagatedBuildInputs = [checkouts];
->  
->      dontStrip = true;
->  
->      inherit src;
->  
-> -    setupHook = writeText "setupHook.sh" ''
-> -       addToSearchPath ERL_LIBS "$1/lib/erlang/lib/"
+Approved.
 
-keeping the FOD was also what came out of the mixRelease conversation.
+LGTM
 
-I personally like the check. It prevent people from running into an error, creating an issue and somebody explaining to them later.
+Result of nixpkgs-review pr 123326 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-Regarding documentation how about adding a section in the `beam_section.md` to document behavior of `rebarRelx` ? I feel this would be a good way to recommend a way for developpers to use the tool.
-Let me know if you would rather have this done in a separate PR (by you or somebody else).
-I'm good to merge this as is.
+- just
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
