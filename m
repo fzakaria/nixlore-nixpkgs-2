@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "contrun" <contrun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cloudflared: init
-Date: Fri, 21 May 2021 23:18:20 +0000
-Message-ID: <123432.c846305973@nixpkgs.nixlore.dev>
-In-Reply-To: <123432@nixpkgs.nixlore.dev>
-References: <123432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goldendict: use ffmpeg instead of ffmpeg_3
+Date: Fri, 21 May 2021 23:32:35 +0000
+Message-ID: <123527.r666081383@nixpkgs.nixlore.dev>
+In-Reply-To: <123527@nixpkgs.nixlore.dev>
+References: <123527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123432#issuecomment-846305973
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123527#pullrequestreview-666081383
+X-GitHub-Login: contrun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/530
+Thanks. Goldendict built by `nixpkgs-review pr 123527` works on my machine.
+
+Reviewed-by: contrun <contrun@users.noreply.github.com>
