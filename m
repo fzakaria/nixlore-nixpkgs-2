@@ -1,42 +1,23 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libxml2: Work around lxml API misuse
-Date: Fri, 21 May 2021 11:17:57 +0000
-Message-ID: <123890.patch.60ef58e9117a@nixpkgs.nixlore.dev>
-In-Reply-To: <123890@nixpkgs.nixlore.dev>
-References: <123890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] firefox: take LLVM tools from buildStdenv
+Date: Fri, 21 May 2021 11:19:28 +0000
+Message-ID: <123886.c845880002@nixpkgs.nixlore.dev>
+In-Reply-To: <123886@nixpkgs.nixlore.dev>
+References: <123886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123890/commits/60ef58e9117ad302d6e331718a5afad19eb25cb6
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123886#issuecomment-845880002
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libxml2/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+For reference, this is how the `bintools` used for `clangUseLLVM` is chosen: If `null` is passed as `bootBintools`, then we use the LLVM bintools including `lld` as linker, otherwise whatever is passed in from the outside.
 
-diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
-index ca3cbc4a1884..1b58b4539e46 100644
---- a/pkgs/development/libraries/libxml2/default.nix
-+++ b/pkgs/development/libraries/libxml2/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl
-+{ stdenv, lib, fetchurl, fetchpatch
- , zlib, xz, libintl, python, gettext, ncurses, findXMLCatalogs
- , pythonSupport ? enableShared && stdenv.buildPlatform == stdenv.hostPlatform
- , icuSupport ? false, icu ? null
-@@ -27,6 +27,13 @@ stdenv.mkDerivation rec {
-     #   https://github.com/NixOS/nixpkgs/pull/63174
-     #   https://github.com/NixOS/nixpkgs/pull/72342
-     ./utf8-xmlErrorFuncHandler.patch
-+
-+    # Work around lxml API misuse.
-+    # https://gitlab.gnome.org/GNOME/libxml2/issues/255
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/libxml2/commit/85b1792e37b131e7a51af98a37f92472e8de5f3f.patch";
-+      sha256 = "epqlNs2S0Zczox3KyCB6R2aJKh87lXydlZ0x6tLHweE=";
-+    })
-   ];
- 
-   outputs = [ "bin" "dev" "out" "man" "doc" ]
+<https://github.com/NixOS/nixpkgs/blob/acb7a605e21db44bc6e2fa7b11e1cdfbe082f4c0/pkgs/development/compilers/llvm/11/default.nix#L52-L59>
+
+The default is `pkgs.bintools{,NoLibc}` which I don't think will differ from `stdenv.cc.bintools` usually.
+
+https://github.com/NixOS/nixpkgs/blob/acb7a605e21db44bc6e2fa7b11e1cdfbe082f4c0/pkgs/top-level/all-packages.nix#L12738-L12767
+
+The intention behind these changes is to make `useLLVM` more flexible: You can now either have `useLLVM` with `lld` like it used to be or use other linkers (cctools, bfd, …).
