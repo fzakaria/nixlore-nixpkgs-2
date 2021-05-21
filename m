@@ -1,34 +1,88 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "Matt Votava" <mvnetbiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pyvisa: init at 1.11.3, python3Packages.pyvisa-py: init at 0.5.1
-Date: Fri, 21 May 2021 05:52:45 +0000
-Message-ID: <123868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pyvisa: init at 1.11.3
+Date: Fri, 21 May 2021 05:52:46 +0000
+Message-ID: <123868.patch.b0b25ba9a4b4@nixpkgs.nixlore.dev>
+In-Reply-To: <123868@nixpkgs.nixlore.dev>
+References: <123868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123868/commits/b0b25ba9a4b46dec6bfe7f6abccd998161adeb62
 X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add python library for communicating with test instruments (oscilloscope, waveform generator, power supply, etc.)
-
-###### Things done
-
-Added pyvisa and pyvisa-py (pure python backend)
-Tested connecting to instruments over IP and basic queries work.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123868
-base-commit: 2e03ce94402d816fc546223c3ef91f9b06401eae
+ .../python-modules/pyvisa/default.nix         | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyvisa/default.nix
+
+diff --git a/pkgs/development/python-modules/pyvisa/default.nix b/pkgs/development/python-modules/pyvisa/default.nix
+new file mode 100644
+index 000000000000..7cb159de87ca
+--- /dev/null
++++ b/pkgs/development/python-modules/pyvisa/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, fetchFromGitHub
++, buildPythonPackage
++, setuptools_scm
++, setuptools
++, typing-extensions
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "pyvisa";
++  version = "1.11.3";
++
++  src = fetchFromGitHub {
++    owner = "pyvisa";
++    repo = "pyvisa";
++    rev = version;
++    hash = "sha256-Qe7W1zPI1aedLDnhkLTDPTa/lsNnCGik5Hu+jLn+meA=";
++  };
++
++  nativeBuildInputs = [
++    setuptools_scm
++  ];
++
++  propagatedBuildInputs = [
++    typing-extensions
++    setuptools
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  # Test can't find cli tool bin path correctly
++  disabledTests = [
++    "test_visa_info"
++  ];
++
++  postConfigure = ''
++    export SETUPTOOLS_SCM_PRETEND_VERSION="v${version}"
++  '';
++
++  meta = with lib; {
++    description = "Python package for support of the Virtual Instrument Software Architecture (VISA)";
++    homepage = "https://github.com/pyvisa/pyvisa";
++    license = licenses.mit;
++    maintainers = with maintainers; [ mvnetbiz ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f331e80124b1..40be0be1b0a3 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6903,6 +6903,8 @@ in {
+ 
+   pyvicare = callPackage ../development/python-modules/pyvicare { };
+ 
++  pyvisa = callPackage ../development/python-modules/pyvisa { };
++
+   pyviz-comms = callPackage ../development/python-modules/pyviz-comms { };
+ 
+   pyvizio = callPackage ../development/python-modules/pyvizio { };
