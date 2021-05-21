@@ -1,50 +1,31 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.xmlschema: 1.5.3 -> 1.6.2
-Date: Fri, 21 May 2021 05:20:30 +0000
-Message-ID: <123862.patch.3ad3f381c9b0@nixpkgs.nixlore.dev>
-In-Reply-To: <123862@nixpkgs.nixlore.dev>
-References: <123862@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.purl: 1.5 -> 1.6
+Date: Fri, 21 May 2021 05:23:03 +0000
+Message-ID: <123863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123862/commits/3ad3f381c9b0f74c145322fdd5f9bb8739b86d01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123863
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xmlschema/default.nix | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+###### Motivation for this change
+routine bump
 
-diff --git a/pkgs/development/python-modules/xmlschema/default.nix b/pkgs/development/python-modules/xmlschema/default.nix
-index 58d50d7b6cf3..7008814ba287 100644
---- a/pkgs/development/python-modules/xmlschema/default.nix
-+++ b/pkgs/development/python-modules/xmlschema/default.nix
-@@ -5,25 +5,20 @@
- }:
- 
- buildPythonPackage rec {
--  version = "1.5.3";
-+  version = "1.6.2";
-   pname = "xmlschema";
- 
-   src = fetchFromGitHub {
-     owner = "sissaschool";
-     repo = "xmlschema";
-     rev = "v${version}";
--    sha256 = "0pv8zdz03wjnjwrgjr5pc3q69h7zh51h0iwgwxwl65qi1r6ydk54";
-+    sha256 = "sha256-GL2PlHxKDSEsZwHPBAy+tjBSbKyvlbXUWwXakKPmzSs=";
-   };
- 
-   propagatedBuildInputs = [ elementpath ];
- 
-   checkInputs = [ lxml pytest ];
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "elementpath~=2.0.0" "elementpath~=2.0"
--  '';
--
-   # Ignore broken fixtures, and tests for files which don't exist.
-   # For darwin, we need to explicity say we can't reach network
-   checkPhase = ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123863
+base-commit: 788deaad9dbc27b94c0d930b617f659e71ea7987
