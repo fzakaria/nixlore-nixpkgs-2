@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fare" <fare@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.cocotb: 1.5.1 -> 1.5.2
-Date: Fri, 21 May 2021 19:13:47 +0000
-Message-ID: <116168.c846188423@nixpkgs.nixlore.dev>
-In-Reply-To: <116168@nixpkgs.nixlore.dev>
-References: <116168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] Pop, object system with multiple-inheritance for nix
+Date: Fri, 21 May 2021 19:17:33 +0000
+Message-ID: <116275.c846190174@nixpkgs.nixlore.dev>
+In-Reply-To: <116275@nixpkgs.nixlore.dev>
+References: <116275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116168#issuecomment-846188423
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116275#issuecomment-846190174
+X-GitHub-Login: fare
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think we actually have a better way of doing it than patching it out :S
-
-So I'd just let `substituteInPlace` be your friend.
+I could move the code to be under the gerbil directory, but so as not to cause chicken-and-egg issues, it has to be addressed from a name outside of the gerbil hierarchy, because the gerbil hierarchy depends on it. Thus, I could register, e.g. `POP` directly under `pkgs`, but that wouldn't make it nicer than being under `pkgs.lib`.
