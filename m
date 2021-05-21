@@ -1,33 +1,37 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpoly: fix darwin build
-Date: Fri, 21 May 2021 22:03:07 +0000
-Message-ID: <123933@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpoly: fix darwin build
+Date: Fri, 21 May 2021 22:03:08 +0000
+Message-ID: <123933.patch.81788c8c917f@nixpkgs.nixlore.dev>
+In-Reply-To: <123933@nixpkgs.nixlore.dev>
+References: <123933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123933/commits/81788c8c917f5240079fd318452434a98b9609ff
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF #122042
-
-Seems to just be incorrect cmake quoting in a seldom-built configuration. Issue reported upstream @ https://github.com/SRI-CSL/libpoly/pull/52.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+issue reported upstream
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123933
-base-commit: a420acab1e197c0c4a2f2b960f3bf1e6b8043caa
+ pkgs/applications/science/logic/poly/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/science/logic/poly/default.nix b/pkgs/applications/science/logic/poly/default.nix
+index d0344a3737da..75ad91bc54de 100644
+--- a/pkgs/applications/science/logic/poly/default.nix
++++ b/pkgs/applications/science/logic/poly/default.nix
+@@ -12,6 +12,13 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-E2lHo8Bt4ujoGQ623fjkQbqRnDYJYilXdRt4lnF4wJk=";
+   };
+ 
++  # https://github.com/SRI-CSL/libpoly/pull/52
++  postPatch = lib.optionalString stdenv.isDarwin ''
++    substituteInPlace src/CMakeLists.txt --replace \
++      '"utils/open_memstream.c ''${poly_SOURCES}"' \
++      'utils/open_memstream.c ''${poly_SOURCES}'
++  '';
++
+   nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = [ gmp python3 ];
