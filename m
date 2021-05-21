@@ -1,15 +1,24 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsass: 3.6.4 -> 3.6.5
-Date: Fri, 21 May 2021 01:28:23 +0000
-Message-ID: <123853.c845587645@nixpkgs.nixlore.dev>
-In-Reply-To: <123853@nixpkgs.nixlore.dev>
-References: <123853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sage: update tests to adapt to matplotlib and sphinx upgrades
+Date: Fri, 21 May 2021 01:29:01 +0000
+Message-ID: <123698.r665020781@nixpkgs.nixlore.dev>
+In-Reply-To: <123698@nixpkgs.nixlore.dev>
+References: <123698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123853#issuecomment-845587645
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123698#pullrequestreview-665020781
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased, please reopen the pull request to restart CI
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 123698 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- sage
+- sageWithDoc
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
