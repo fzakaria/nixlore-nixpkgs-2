@@ -1,27 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-plugins.matrix-synapse-mjolnir-antispam: init at 0.1.17
-Date: Fri, 21 May 2021 16:00:26 +0000
-Message-ID: <123879.rc637035743@nixpkgs.nixlore.dev>
-In-Reply-To: <123879.patch.5be91dcf84bc@nixpkgs.nixlore.dev>
-References: <123879@nixpkgs.nixlore.dev> <123879.patch.5be91dcf84bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/video: remove obsolete ati modules
+Date: Fri, 21 May 2021 16:00:33 +0000
+Message-ID: <123904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123879#discussion_r637035743
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123904
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix b/pkgs/servers/matrix-synapse/plugins/mjolnir-antispam.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  propagatedBuildInputs = [ matrix-synapse ];
-> +
-> +  doCheck = false; # no tests
-> +  pythonImportsCheck = [ "mjolnir" ];
-> +
-> +  meta = with lib; {
-> +    description = "AntiSpam / Banlist plugin to be used with mjolnir";
-> +    longDescription = ''
+###### Motivation for this change
+Address: https://github.com/NixOS/nixpkgs/commit/29c7d3c40a167720783641af2f3512506e1b868a#commitcomment-51127009
 
-Can we add a homepage or link to github repo?
+follow up to: #123602
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123904
+base-commit: edc01ad50bc85dd343d1455e7b1b247075038208
