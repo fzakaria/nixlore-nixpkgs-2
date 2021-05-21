@@ -1,26 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-synapse: protect created files
-Date: Fri, 21 May 2021 23:50:29 +0000
-Message-ID: <123941.rc637301355@nixpkgs.nixlore.dev>
-In-Reply-To: <123941.rc637284631@nixpkgs.nixlore.dev>
-References: <123941@nixpkgs.nixlore.dev> <123941.rc637284631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hobbes: fix build error
+Date: Fri, 21 May 2021 23:53:06 +0000
+Message-ID: <123944.r666112070@nixpkgs.nixlore.dev>
+In-Reply-To: <123944@nixpkgs.nixlore.dev>
+References: <123944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123941#discussion_r637301355
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123944#pullrequestreview-666112070
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
-> @@ -719,6 +719,9 @@ in {
->            --config-path ${configFile} \
->            --keys-directory ${cfg.dataDir} \
->            --generate-keys
-> +
-> +        # restrict permissions on already existing signing keys
-> +        chmod 0600 ${cfg.dataDir}/homeserver.signing.key
+Approved.
 
-Though that looks like a scenario where the media history is shared among multiple homeservers or even outsourced to an S3 backend. Either way we could set the media directory 750 and thereby require group access to read and access it. Does that sound good?
+WFM macos 10.15, nixos x86_64
 
-Edit: I think this is a non-issue, since the state directory is 0700 anyway.
+Reviewed-by: risicle <risicle@users.noreply.github.com>
