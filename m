@@ -1,32 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/solanum: init
-Date: Thu, 20 May 2021 23:59:19 +0000
-Message-ID: <123828.rc636548830@nixpkgs.nixlore.dev>
-In-Reply-To: <123828.patch.48c16e48aaaa@nixpkgs.nixlore.dev>
-References: <123828@nixpkgs.nixlore.dev> <123828.patch.48c16e48aaaa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sage: update tests to adapt to matplotlib and sphinx upgrades
+Date: Fri, 21 May 2021 00:00:40 +0000
+Message-ID: <123698.c845558450@nixpkgs.nixlore.dev>
+In-Reply-To: <123698@nixpkgs.nixlore.dev>
+References: <123698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123828#discussion_r636548830
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123698#issuecomment-845558450
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/solanum.nix b/nixos/modules/services/networking/solanum.nix
-> @@ -0,0 +1,132 @@
-> [...]
-> +        environment = {
-> +          BANDB_DBPATH = "${cfg.statedir}/ban.db";
-> +        };
-> +        serviceConfig = {
-> +          ExecStart   = "${solanum}/bin/solanum -foreground -logfile /dev/stdout -configfile ${configFile} -pidfile ${cfg.statedir}/ircd.pid";
-> +          Group = cfg.group;
-> +          User = cfg.user;
-> +        };
-
-```suggestion
-          LimitNOFILE = "${toString cfg.openFilesLimit}";
-        };
-```
-
-The maximum number of sockets limit the clients and server connections, so an option should be exposed to that end. Default should be 1024, and users who need it should know what to do.
+@jonringer Thanks for testing! I made a mistake when updating the patch, but it should be fixed now, as described in the edit of my previous comment. I am also running nixpkgs-review to be sure. The current version is the one reviewed by timokau, with an extra comment as suggested.
