@@ -1,18 +1,29 @@
-From: "Algram" <Algram@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Swappy is broken
-Date: Fri, 21 May 2021 15:54:49 +0000
-Message-ID: <123153.c846055723@nixpkgs.nixlore.dev>
-In-Reply-To: <123153@nixpkgs.nixlore.dev>
-References: <123153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] php.buildEnv: Provide a `dev` output with utilities pointing to us
+Date: Fri, 21 May 2021 15:57:29 +0000
+Message-ID: <123535.rc637032429@nixpkgs.nixlore.dev>
+In-Reply-To: <123535.patch.49f87c80f03f@nixpkgs.nixlore.dev>
+References: <123535@nixpkgs.nixlore.dev> <123535.patch.49f87c80f03f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123153#issuecomment-846055723
-X-GitHub-Login: Algram
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123535#discussion_r637032429
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Artturin  Even with your command I am getting the following error now:
-![image](https://user-images.githubusercontent.com/5053729/119165280-9e919d00-ba5d-11eb-9e82-3e8ab5add7e8.png)
+> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+> @@ -300,6 +300,18 @@ rec {
+> [...]
+> +   * # of combining the main outputs of all packages in `paths`, and
+> +   * # `dev` and `man` are the result of combining their corresponding
+> +   * # outputs of all packages in `paths`
+> +   * symlinkJoin { name = "multiexample"; paths = [ pkgs.libpng pkgs.openssl ]; outputs = [ "out" "dev" "man" ]; }
+> +   *
+> +   * Note that this means that if a package uses `out` as a secondary
+> +   * output, you need to explicitly include it if you're interested in
+> +   * its contents. For example, if you want the `openssl`s `out`
 
-It was working a week ago.
+```suggestion
+   * its contents. For example, if you want the `openssl`’s `out`
+```
