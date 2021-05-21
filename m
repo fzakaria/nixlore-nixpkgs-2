@@ -1,17 +1,15 @@
 From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] alacritty: fix darwin build;
-Date: Fri, 21 May 2021 11:47:04 +0000
-Message-ID: <123891.r665376383@nixpkgs.nixlore.dev>
+Date: Fri, 21 May 2021 11:47:10 +0000
+Message-ID: <123891.merged.1621597630@nixpkgs.nixlore.dev>
 In-Reply-To: <123891@nixpkgs.nixlore.dev>
 References: <123891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123891#pullrequestreview-665376383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123891
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: marsam <marsam@users.noreply.github.com>
+Merged into master as 7cb549910c93a0b3e9269f065e778200b4068df5.
