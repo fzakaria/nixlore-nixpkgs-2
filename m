@@ -1,15 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/solanum: init
-Date: Fri, 21 May 2021 21:23:02 +0000
-Message-ID: <123828.merged.1621632182@nixpkgs.nixlore.dev>
-In-Reply-To: <123828@nixpkgs.nixlore.dev>
-References: <123828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gdk-pixbuf: support cross-compilation by disabling introspection and gtk_doc
+Date: Fri, 21 May 2021 21:23:23 +0000
+Message-ID: <123927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123828
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123927
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71fb79ee6b2485c2c91ddec5213eec553fe6aa42.
+###### Motivation for this change
+
+Support cross-compilation of gdk-pixbuf.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123927
+base-commit: 82cf111f8d416af3e66828027f7790610a6be866
