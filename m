@@ -1,13 +1,13 @@
-From: "NorfairKing" <NorfairKing@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] php.extensions.snuffleupagus: init at 0.7.0
-Date: Fri, 21 May 2021 16:10:56 +0000
-Message-ID: <120699.rc637042485@nixpkgs.nixlore.dev>
+Date: Fri, 21 May 2021 19:07:05 +0000
+Message-ID: <120699.rc637161138@nixpkgs.nixlore.dev>
 In-Reply-To: <120699.rc637036219@nixpkgs.nixlore.dev>
 References: <120699@nixpkgs.nixlore.dev> <120699.rc637036219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120699#discussion_r637042485
-X-GitHub-Login: NorfairKing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120699#discussion_r637161138
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/jvoisin/snuffleupagus";
 > +    maintainers = teams.php.members;
 
-I would prefer not to maintain this. If anyone, it should be `niteoweb`.
+But you want to use it? Well we don't need to add you but putting the maintenance burden on the php team is not nice and it might just break over time because no one fixes it.
