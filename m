@@ -1,49 +1,31 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.purl: 1.5 -> 1.6
-Date: Fri, 21 May 2021 05:23:04 +0000
-Message-ID: <123863.patch.30e5965f6bb9@nixpkgs.nixlore.dev>
-In-Reply-To: <123863@nixpkgs.nixlore.dev>
-References: <123863@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pybids: 0.12.4 -> 0.13
+Date: Fri, 21 May 2021 05:26:12 +0000
+Message-ID: <123864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123863/commits/30e5965f6bb904cb0e28ac6f02c36c6101ada49a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123864
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/purl/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+###### Motivation for this change
+routine bump
 
-diff --git a/pkgs/development/python-modules/purl/default.nix b/pkgs/development/python-modules/purl/default.nix
-index 43fd5b71ca6c..aa85ea3965ab 100644
---- a/pkgs/development/python-modules/purl/default.nix
-+++ b/pkgs/development/python-modules/purl/default.nix
-@@ -1,22 +1,19 @@
- { lib, buildPythonPackage, fetchFromGitHub
--, nose
--, six
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "purl";
--  version = "1.5";
-+  version = "1.6";
- 
-   src = fetchFromGitHub {
-     owner = "codeinthehole";
-     repo = "purl";
-     rev = version;
--    sha256 = "0vi7xdm2xc1rbqrz5jwpr7x7dnkcrbjf1mb4w1q2c2f8jca0kk0g";
-+    sha256 = "sha256-Jb3JRW/PtQ7NlO4eQ9DmTPu/sjvFTg2mztphoIF79gc=";
-   };
- 
--  propagatedBuildInputs = [ six ];
--
--  checkInputs = [ nose ];
-+  checkInputs = [ pytestCheckHook];
- 
-   meta = with lib; {
-     description = "Immutable URL class for easy URL-building and manipulation";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123864
+base-commit: 788deaad9dbc27b94c0d930b617f659e71ea7987
