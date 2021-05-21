@@ -1,17 +1,15 @@
-From: "timokau" <timokau@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sage: update tests to adapt to matplotlib and sphinx upgrades
-Date: Fri, 21 May 2021 14:10:57 +0000
-Message-ID: <123698.c845977971@nixpkgs.nixlore.dev>
-In-Reply-To: <123698@nixpkgs.nixlore.dev>
-References: <123698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geoclue2: fix getting a location if the computer has no wifi
+Date: Fri, 21 May 2021 14:19:52 +0000
+Message-ID: <123593.c845983595@nixpkgs.nixlore.dev>
+In-Reply-To: <123593@nixpkgs.nixlore.dev>
+References: <123593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123698#issuecomment-845977971
-X-GitHub-Login: timokau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123593#issuecomment-845983595
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I reverted to using my patch, but added a comment pointing to the ticket.
-
-Sounds good. Thanks @jonringer for taking care of the merge before branchoff :)
+I've been using this on my desktop since I opened the PR, I haven't noticed any regressions so far but I'm not sure I'm using any software that uses WebKitGTK heavily.
