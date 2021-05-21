@@ -1,39 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python3Packages.pytorch: unvendor pybind11
-Date: Fri, 21 May 2021 22:04:47 +0000
-Message-ID: <123934.patch.41dbf5c32ede@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] llvmPackages_12.lld: make sure llvm libunwind is passed
+Date: Fri, 21 May 2021 22:04:48 +0000
+Message-ID: <123934.patch.f7b49ea2af13@nixpkgs.nixlore.dev>
 In-Reply-To: <123934@nixpkgs.nixlore.dev>
 References: <123934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/41dbf5c32ede128ad0ebd109f44f2e2f5089ba40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/f7b49ea2af1342ea3ff0d32e9048c17ac122bceb
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytorch/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+lld needs LLVM's libunwind for its headers. That libunwind is not part
+of the tools scope in pkgs/development/compilers/llvm/12/default.nix,
+which means that lld previously received libunwind from top-level pkgs
+which of course doesn't have the required headers.
 
-diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
-index 59a8c74f709c..8fae54c84660 100644
---- a/pkgs/development/python-modules/pytorch/default.nix
-+++ b/pkgs/development/python-modules/pytorch/default.nix
-@@ -6,7 +6,7 @@
-   cudaArchList ? null,
+To resolve this pass libunwind from the libraries scope — platform
+concerns don't really mattern as only libunwind.src is used.
+
+libunwind was initially passed correctly, but that was removed in
+e830db4320ac3b38c648d492b3d04c71a0860a54. This regression was likely
+introduced accidentally.
+---
+ pkgs/development/compilers/llvm/12/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/compilers/llvm/12/default.nix b/pkgs/development/compilers/llvm/12/default.nix
+index db43c5bd00bd..4b71a458eb73 100644
+--- a/pkgs/development/compilers/llvm/12/default.nix
++++ b/pkgs/development/compilers/llvm/12/default.nix
+@@ -96,6 +96,7 @@ let
  
-   # Native build inputs
--  cmake, util-linux, linkFarm, symlinkJoin, which,
-+  cmake, util-linux, linkFarm, symlinkJoin, which, pybind11,
+     lld = callPackage ./lld {
+       inherit llvm_meta;
++      inherit (libraries) libunwind;
+     };
  
-   # Build inputs
-   numactl,
-@@ -216,6 +216,7 @@ in buildPythonPackage rec {
-     util-linux
-     which
-     ninja
-+    pybind11
-   ] ++ lib.optionals cudaSupport [ cudatoolkit_joined ];
- 
-   buildInputs = [ blas blas.provider ]
+     lldb = callPackage ./lldb {
