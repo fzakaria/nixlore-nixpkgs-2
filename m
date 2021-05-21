@@ -1,27 +1,27 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pr-tracker: init at 1.0.0
-Date: Fri, 21 May 2021 20:36:02 +0000
-Message-ID: <123914.rc637218942@nixpkgs.nixlore.dev>
-In-Reply-To: <123914.rc637201097@nixpkgs.nixlore.dev>
-References: <123914@nixpkgs.nixlore.dev> <123914.rc637201097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lvm2: fix blkdeactive
+Date: Fri, 21 May 2021 20:39:54 +0000
+Message-ID: <123743.rc637220725@nixpkgs.nixlore.dev>
+In-Reply-To: <123743.rc636409199@nixpkgs.nixlore.dev>
+References: <123743@nixpkgs.nixlore.dev> <123743.rc636409199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123914#discussion_r637218942
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123743#discussion_r637220725
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/pr-tracker/default.nix b/pkgs/servers/pr-tracker/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/os-specific/linux/lvm2/default.nix b/pkgs/os-specific/linux/lvm2/default.nix
+> @@ -61,13 +64,27 @@ stdenv.mkDerivation rec {
 > [...]
-> +    description = "Nixpkgs pull request channel tracker";
-> +    longDescription = ''
-> +      A web server that displays the path a Nixpkgs pull request will take
-> +      through the various release channels.
-> +    '';
-> +    platforms = platforms.linux;
-> +    homepage = "https://git.qyliss.net/pr-tracker";
-> +    license = licenses.mit;
+> +      --replace '/bin/mountpoint' '${util-linux}/bin/mountpoint' \
+> +      --replace '/bin/umount' '${util-linux}/bin/umount' \
+> +      --replace '/bin/lsblk' '${util-linux}/bin/lsblk' \
+> +      --replace '/bin/findmnt' '${util-linux}/bin/findmnt' \
+> +      --replace '/bin/sort' '${coreutils}/bin/sort'
+> +    ${lib.optionalString enableMdadm ''
+> +      substituteInPlace scripts/blkdeactivate.sh.in \
+> +        --replace '/sbin/mdadm' '${mdadm}/bin/sort' \
 
-:facepalm: that's what I get from copying from another package. Should be fixed now.
+LGTM :)
