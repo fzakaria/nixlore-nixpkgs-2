@@ -1,31 +1,40 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.elementpath: 2.2.1 -> 2.2.2
-Date: Fri, 21 May 2021 05:20:28 +0000
-Message-ID: <123862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.elementpath: 2.2.1 -> 2.2.2
+Date: Fri, 21 May 2021 05:20:29 +0000
+Message-ID: <123862.patch.464c408a0660@nixpkgs.nixlore.dev>
+In-Reply-To: <123862@nixpkgs.nixlore.dev>
+References: <123862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123862/commits/464c408a0660b7694ded9dbf6f3f7e8d13113a2f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-routine bump
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123862
-base-commit: a420acab1e197c0c4a2f2b960f3bf1e6b8043caa
+ pkgs/development/python-modules/elementpath/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/elementpath/default.nix b/pkgs/development/python-modules/elementpath/default.nix
+index c98937804a31..3bb9269d460b 100644
+--- a/pkgs/development/python-modules/elementpath/default.nix
++++ b/pkgs/development/python-modules/elementpath/default.nix
+@@ -1,7 +1,7 @@
+ { lib, buildPythonPackage, fetchFromGitHub, isPy27 }:
+ 
+ buildPythonPackage rec {
+-  version = "2.2.1";
++  version = "2.2.2";
+   pname = "elementpath";
+   disabled = isPy27; # uses incompatible class syntax
+ 
+@@ -9,7 +9,7 @@ buildPythonPackage rec {
+     owner = "sissaschool";
+     repo = "elementpath";
+     rev = "v${version}";
+-    sha256 = "15yjl18n81zddd27789mcy12gnja3cqycjdykybwgd9i0ysj96gl";
++    sha256 = "sha256-n4zIn2WmFHaVaah2J0mz7Q6G4Ptb8Ms0dwQYbh0Ofcs=";
+   };
+ 
+   # avoid circular dependency with xmlschema which directly depends on this
