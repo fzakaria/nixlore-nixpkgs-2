@@ -1,32 +1,32 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "hyperfekt" <git@hyperfekt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/filesystems: condition mount-pstore.service on unmounted /sys/fs/pstore
-Date: Fri, 21 May 2021 15:53:56 +0000
-Message-ID: <123902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/filesystems: condition mount-pstore.service on unmounted /sys/fs/pstore
+Date: Fri, 21 May 2021 15:53:57 +0000
+Message-ID: <123902.patch.ef991f9b8bb4@nixpkgs.nixlore.dev>
+In-Reply-To: <123902@nixpkgs.nixlore.dev>
+References: <123902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123902/commits/ef991f9b8bb4d69fe728d93d0caebc4c8b6d411a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-For unknown reasons, switching to a system that first introduces this service has it fail with /sys/fs/pstore already having been mounted (see discussion in #85073).
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+For unknown reasons, switching to a system that first introduces this
+service has it fail with /sys/fs/pstore already having been mounted.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123902
-base-commit: 289f685fda0d3eec189de2ddd9ce44f3bf37f2cf
+ nixos/modules/tasks/filesystems.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+index 24f71d29427f..065d6cc95d18 100644
+--- a/nixos/modules/tasks/filesystems.nix
++++ b/nixos/modules/tasks/filesystems.nix
+@@ -321,6 +321,7 @@ in
+             RemainAfterExit = true;
+           };
+           unitConfig = {
++            ConditionPathIsMountPoint = "!/sys/fs/pstore";
+             ConditionVirtualization = "!container";
+             DefaultDependencies = false; # needed to prevent a cycle
+           };
