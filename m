@@ -1,129 +1,277 @@
 From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] nixos/pantalaimon: add test
-Date: Fri, 21 May 2021 12:45:51 +0000
-Message-ID: <123896.patch.c4d18b307115@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] nixos/mjolnir: init
+Date: Fri, 21 May 2021 12:45:52 +0000
+Message-ID: <123896.patch.a4c4060efbbf@nixpkgs.nixlore.dev>
 In-Reply-To: <123896@nixpkgs.nixlore.dev>
 References: <123896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123896/commits/c4d18b307115989c4198b2a0795f6367194ae513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123896/commits/a4c4060efbbf07159cf24d6a14a7a8cb90043ea0
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: sumnerevans <me@sumnerevans.com>
 ---
- nixos/tests/all-tests.nix                     |  1 +
- nixos/tests/matrix/pantalaimon.nix            | 65 +++++++++++++++++++
- .../pantalaimon/default.nix                   |  6 +-
- 3 files changed, 71 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/matrix/pantalaimon.nix
+ nixos/modules/module-list.nix             |   1 +
+ nixos/modules/services/matrix/mjolnir.nix | 239 ++++++++++++++++++++++
+ 2 files changed, 240 insertions(+)
+ create mode 100644 nixos/modules/services/matrix/mjolnir.nix
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 325caba07ea3..579f89e03d2c 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -336,6 +336,7 @@ in
-   packagekit = handleTest ./packagekit.nix {};
-   pam-oath-login = handleTest ./pam-oath-login.nix {};
-   pam-u2f = handleTest ./pam-u2f.nix {};
-+  pantalaimon = handleTest ./matrix/pantalaimon.nix {};
-   pantheon = handleTest ./pantheon.nix {};
-   paperless-ng = handleTest ./paperless-ng.nix {};
-   parsedmarc = handleTest ./parsedmarc {};
-diff --git a/nixos/tests/matrix/pantalaimon.nix b/nixos/tests/matrix/pantalaimon.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 69365ca9b72a..23b95ed8d975 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -477,6 +477,7 @@
+   ./services/mail/roundcube.nix
+   ./services/mail/sympa.nix
+   ./services/mail/nullmailer.nix
++  ./services/matrix/mjolnir.nix
+   ./services/matrix/pantalaimon.nix
+   ./services/misc/airsonic.nix
+   ./services/misc/ankisyncd.nix
+diff --git a/nixos/modules/services/matrix/mjolnir.nix b/nixos/modules/services/matrix/mjolnir.nix
 new file mode 100644
-index 000000000000..fcb9904b2138
+index 000000000000..03ef8def376f
 --- /dev/null
-+++ b/nixos/tests/matrix/pantalaimon.nix
-@@ -0,0 +1,65 @@
-+import ../make-test-python.nix (
-+  { pkgs, ... }:
-+  let
-+    pantalaimonInstanceName = "testing";
++++ b/nixos/modules/services/matrix/mjolnir.nix
+@@ -0,0 +1,239 @@
++{ config, lib, pkgs, ... }:
 +
-+    # Set up SSL certs for Synapse to be happy.
-+    runWithOpenSSL = file: cmd: pkgs.runCommand file
-+      {
-+        buildInputs = [ pkgs.openssl ];
-+      }
-+      cmd;
++with lib;
++let
++  cfg = config.services.mjolnir;
 +
-+    ca_key = runWithOpenSSL "ca-key.pem" "openssl genrsa -out $out 2048";
-+    ca_pem = runWithOpenSSL "ca.pem" ''
-+      openssl req \
-+        -x509 -new -nodes -key ${ca_key} \
-+        -days 10000 -out $out -subj "/CN=snakeoil-ca"
-+    '';
-+    key = runWithOpenSSL "matrix_key.pem" "openssl genrsa -out $out 2048";
-+    csr = runWithOpenSSL "matrix.csr" ''
-+      openssl req \
-+         -new -key ${key} \
-+         -out $out -subj "/CN=localhost" \
-+    '';
-+    cert = runWithOpenSSL "matrix_cert.pem" ''
-+      openssl x509 \
-+        -req -in ${csr} \
-+        -CA ${ca_pem} -CAkey ${ca_key} \
-+        -CAcreateserial -out $out \
-+        -days 365
-+    '';
-+  in
-+  {
-+    name = "pantalaimon";
-+    meta = with pkgs.lib; {
-+      maintainers = teams.matrix.members;
++  yamlConfig = {
++    inherit (cfg) dataPath managementRoom protectedRooms;
++
++    accessToken = "@ACCESS_TOKEN@"; # will be replaced in "generateConfig"
++    homeserverUrl =
++      if cfg.pantalaimon.enable then
++        "http://${cfg.pantalaimon.options.listenAddress}:${toString cfg.pantalaimon.options.listenPort}"
++      else
++        cfg.homeserverUrl;
++
++    pantalaimon = {
++      inherit (cfg.pantalaimon) username;
++
++      use = cfg.pantalaimon.enable;
++      password = "@PANTALAIMON_PASSWORD@"; # will be replaced in "generateConfig"
 +    };
-+
-+    machine = { pkgs, ... }: {
-+      services.pantalaimon-headless.instances.${pantalaimonInstanceName} = {
-+        homeserver = "https://localhost:8448";
-+        listenAddress = "0.0.0.0";
-+        listenPort = 8888;
-+        logLevel = "debug";
-+        ssl = false;
-+      };
-+
-+      services.matrix-synapse = {
-+        enable = true;
-+        database_type = "sqlite3";
-+        tls_certificate_path = "${cert}";
-+        tls_private_key_path = "${key}";
-+      };
-+    };
-+
-+    testScript = ''
-+      start_all()
-+      machine.wait_for_unit("pantalaimon-${pantalaimonInstanceName}.service")
-+      machine.wait_for_unit("matrix-synapse.service")
-+      machine.wait_until_succeeds(
-+          "curl --fail -L http://localhost:8888/"
-+      )
-+    '';
-+  }
-+)
-diff --git a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
-index 153819fc8417..9722d3b89e32 100644
---- a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, buildPythonApplication, fetchFromGitHub, pythonOlder,
-   attrs, aiohttp, appdirs, click, keyring, Logbook, peewee, janus,
-   prompt-toolkit, matrix-nio, dbus-python, pydbus, notify2, pygobject3,
--  setuptools, installShellFiles,
-+  setuptools, installShellFiles, nixosTests,
- 
-   pytest, faker, pytest-aiohttp, aioresponses,
- 
-@@ -63,6 +63,10 @@ buildPythonApplication rec {
-     installManPage docs/man/*.[1-9]
-   '';
- 
-+  passthru.tests = {
-+    inherit (nixosTests) pantalaimon;
 +  };
 +
-   meta = with lib; {
-     description = "An end-to-end encryption aware Matrix reverse proxy daemon";
-     homepage = "https://github.com/matrix-org/pantalaimon";
++  moduleConfigFile = pkgs.writeText "module-config.yaml" (
++    generators.toYAML { } (filterAttrs (_: v: v != null)
++      (fold recursiveUpdate { } [ yamlConfig cfg.settings ])));
++
++  # these config files will be merged one after the other to build the final config
++  configFiles = [
++    "${pkgs.mjolnir}/share/mjolnir/config/default.yaml"
++    moduleConfigFile
++  ];
++
++  # this will generate the default.yaml file with all configFiles as inputs and
++  # replace all secret strings using replace-secret
++  generateConfig = pkgs.writeShellScript "mjolnir-generate-config" (
++    let
++      yqEvalStr = concatImapStringsSep " * " (pos: _: "select(fileIndex == ${toString (pos - 1)})") configFiles;
++      yqEvalArgs = concatStringsSep " " configFiles;
++    in
++    ''
++      set -euo pipefail
++
++      umask 077
++
++      # mjolnir will try to load a config from "./config/default.yaml" in the working directory
++      # -> let's place the generated config there
++      mkdir -p ${cfg.dataPath}/config
++
++      # merge all config files into one, overriding settings of the previous one with the next config
++      # e.g. "eval-all 'select(fileIndex == 0) * select(fileIndex == 1)' filea.yaml fileb.yaml" will merge filea.yaml with fileb.yaml
++      ${pkgs.yq-go}/bin/yq eval-all -P '${yqEvalStr}' ${yqEvalArgs} > ${cfg.dataPath}/config/default.yaml
++
++      ${optionalString (cfg.accessTokenFile != null) ''
++        ${pkgs.replace-secret}/bin/replace-secret '@ACCESS_TOKEN@' '${cfg.accessTokenFile}' ${cfg.dataPath}/config/default.yaml
++      ''}
++      ${optionalString (cfg.pantalaimon.passwordFile != null) ''
++        ${pkgs.replace-secret}/bin/replace-secret '@PANTALAIMON_PASSWORD@' '${cfg.pantalaimon.passwordFile}' ${cfg.dataPath}/config/default.yaml
++      ''}
++    ''
++  );
++in
++{
++  options.services.mjolnir = {
++    enable = mkEnableOption "Mjolnir, a moderation tool for Matrix";
++
++    homeserverUrl = mkOption {
++      type = types.str;
++      default = "https://matrix.org";
++      description = ''
++        Where the homeserver is located (client-server URL).
++
++        If <literal>pantalaimon.enable</literal> is <literal>true</literal>, this option will become the homeserver to which <literal>pantalaimon</literal> connects.
++        The listen address of <literal>pantalaimon</literal> will then become the <literal>homeserverUrl</literal> of <literal>mjolnir</literal>.
++      '';
++    };
++
++    accessTokenFile = mkOption {
++      type = with types; nullOr path;
++      default = null;
++      description = ''
++        File containing the matrix access token for the <literal>mjolnir</literal> user.
++      '';
++    };
++
++    pantalaimon = mkOption {
++      description = ''
++        <literal>pantalaimon</literal> options (enables E2E Encryption support).
++
++        This will create a <literal>pantalaimon</literal> instance with the name "mjolnir".
++      '';
++      default = { };
++      type = types.submodule {
++        options = {
++          enable = mkEnableOption ''
++            If true, accessToken is ignored and the username/password below will be
++            used instead. The access token of the bot will be stored in the dataPath.
++          '';
++
++          username = mkOption {
++            type = types.str;
++            description = "The username to login with.";
++          };
++
++          passwordFile = mkOption {
++            type = with types; nullOr path;
++            default = null;
++            description = ''
++              File containing the matrix password for the <literal>mjolnir</literal> user.
++            '';
++          };
++
++          options = mkOption {
++            type = types.submodule (import ./pantalaimon-options.nix);
++            default = { };
++            description = ''
++              passthrough additional options to the <literal>pantalaimon</literal> service.
++            '';
++          };
++        };
++      };
++    };
++
++    dataPath = mkOption {
++      type = types.path;
++      default = "/var/lib/mjolnir";
++      description = ''
++        The directory the bot should store various bits of information in.
++      '';
++    };
++
++    managementRoom = mkOption {
++      type = types.str;
++      default = "#moderators:example.org";
++      description = ''
++        The room ID where people can use the bot. The bot has no access controls, so
++        anyone in this room can use the bot - secure your room!
++        This should be a room alias or room ID - not a matrix.to URL.
++        Note: <literal>mjolnir</literal> is fairly verbose - expect a lot of messages from it.
++      '';
++    };
++
++    protectedRooms = mkOption {
++      type = types.listOf types.str;
++      default = [ ];
++      example = literalExample ''
++        [
++          "https://matrix.to/#/#yourroom:example.org"
++          "https://matrix.to/#/#anotherroom:example.org"
++        ]
++      '';
++      description = ''
++        A list of rooms to protect (matrix.to URLs).
++      '';
++    };
++
++    settings = mkOption {
++      default = { };
++      type = (pkgs.formats.yaml { }).type;
++      example = literalExample ''
++        {
++          autojoinOnlyIfManager = true;
++          automaticallyRedactForReasons = [ "spam" "advertising" ];
++        }
++      '';
++      description = ''
++        Additional settings (see <link xlink:href="https://github.com/matrix-org/mjolnir/blob/main/config/default.yaml">mjolnir default config</link> for available settings). These settings will override settings made by the module config.
++      '';
++    };
++  };
++
++  config = mkIf config.services.mjolnir.enable {
++    assertions = [
++      {
++        assertion = !(cfg.pantalaimon.enable && cfg.pantalaimon.passwordFile == null);
++        message = "Specify pantalaimon.passwordFile";
++      }
++      {
++        assertion = !(cfg.pantalaimon.enable && cfg.accessTokenFile != null);
++        message = "Do not specify accessTokenFile when using pantalaimon";
++      }
++      {
++        assertion = !(!cfg.pantalaimon.enable && cfg.accessTokenFile == null);
++        message = "Specify accessTokenFile when not using pantalaimon";
++      }
++    ];
++
++    services.pantalaimon-headless.instances."mjolnir" = mkIf cfg.pantalaimon.enable
++      {
++        homeserver = cfg.homeserverUrl;
++      } // cfg.pantalaimon.options;
++
++    systemd.services.mjolnir = {
++      description = "mjolnir - a moderation tool for Matrix";
++      wants = [ "network-online.target" ] ++ optionals (cfg.pantalaimon.enable) [ "pantalaimon-mjolnir.service" ];
++      after = [ "network-online.target" ] ++ optionals (cfg.pantalaimon.enable) [ "pantalaimon-mjolnir.service" ];
++      wantedBy = [ "multi-user.target" ];
++
++      serviceConfig = {
++        ExecStart = ''${pkgs.mjolnir}/bin/mjolnir'';
++        ExecStartPre = [ generateConfig ];
++        WorkingDirectory = cfg.dataPath;
++        StateDirectory = "mjolnir";
++        StateDirectoryMode = "0700";
++        ProtectSystem = "strict";
++        ProtectHome = true;
++        PrivateTmp = true;
++        NoNewPrivileges = true;
++        PrivateDevices = true;
++        User = "mjolnir";
++        Restart = "on-failure";
++
++        /* TODO: wait for #102397 to be resolved. Then load secrets from $CREDENTIALS_DIRECTORY+"/NAME"
++        DynamicUser = true;
++        LoadCredential = [] ++
++          optionals (cfg.accessTokenFile != null) [
++            "access_token:${cfg.accessTokenFile}"
++          ] ++
++          optionals (cfg.pantalaimon.passwordFile != null) [
++            "pantalaimon_password:${cfg.pantalaimon.passwordFile}"
++          ];
++        */
++      };
++    };
++
++    users = {
++      users.mjolnir = {
++        group = "mjolnir";
++        isSystemUser = true;
++      };
++      groups.mjolnir = { };
++    };
++  };
++
++  meta = {
++    maintainers = with maintainers; [ jojosch ];
++  };
++}
