@@ -1,13 +1,13 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "kennyballou" <kennyballou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs-modes: add buildInputs override for erlang
-Date: Fri, 21 May 2021 18:09:52 +0000
-Message-ID: <123911.rc637111615@nixpkgs.nixlore.dev>
-In-Reply-To: <123911@nixpkgs.nixlore.dev>
-References: <123911@nixpkgs.nixlore.dev>
+Date: Fri, 21 May 2021 18:12:15 +0000
+Message-ID: <123911.rc637112896@nixpkgs.nixlore.dev>
+In-Reply-To: <123911.rc637111615@nixpkgs.nixlore.dev>
+References: <123911@nixpkgs.nixlore.dev> <123911.rc637111615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123911#discussion_r637111615
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123911#discussion_r637112896
+X-GitHub-Login: kennyballou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +          buildInputs = attrs.buildInputs ++ [
 > +            pkgs.perl530
 
-Does this not work with a more recent perl?
+That's a good question.  The configure script of erlang seems to suggest 5 and I thought `pkgs.perl` and `pkgs.perl530` point to the same thing.  I'll try building with a different version of perl and update if it works with a new version.
