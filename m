@@ -1,15 +1,25 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sage: update tests to adapt to matplotlib and sphinx upgrades
-Date: Fri, 21 May 2021 00:00:40 +0000
-Message-ID: <123698.c845558450@nixpkgs.nixlore.dev>
-In-Reply-To: <123698@nixpkgs.nixlore.dev>
-References: <123698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/podman: Add docker socket support
+Date: Fri, 21 May 2021 00:07:54 +0000
+Message-ID: <123841.c845561343@nixpkgs.nixlore.dev>
+In-Reply-To: <123841@nixpkgs.nixlore.dev>
+References: <123841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123698#issuecomment-845558450
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123841#issuecomment-845561343
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer Thanks for testing! I made a mistake when updating the patch, but it should be fixed now, as described in the edit of my previous comment. I am also running nixpkgs-review to be sure. The current version is the one reviewed by timokau, with an extra comment as suggested.
+> Can we test docker compose?
+
+That will be a nice addition. I have to do more (unplanned) work on [arion](https://github.com/hercules-ci/arion) as well, so let's not delay this PR.
+
+> Can you add yourself as a maintainer for the podman compat test
+
+Done.
+
+> (or add yourself to the podman team)?
+
+Thanks, but sadly I'm not in a position to commit to more maintenance responsibilities.
