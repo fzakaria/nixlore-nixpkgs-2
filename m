@@ -1,33 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyvisa: init at 1.11.3, python3Packages.pyvisa-py: init at 0.5.1
-Date: Fri, 21 May 2021 07:11:54 +0000
-Message-ID: <123868.c845716789@nixpkgs.nixlore.dev>
-In-Reply-To: <123868@nixpkgs.nixlore.dev>
-References: <123868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tree-sitter: 0.19.3 -> 0.19.5
+Date: Fri, 21 May 2021 07:12:49 +0000
+Message-ID: <123874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123868#issuecomment-845716789
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123874
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123868` at 2fd5e8f0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  4 packages built successfully:
+package update and some new grammars:
 
-- python38Packages.pyvisa
-- python38Packages.pyvisa-py
-- python39Packages.pyvisa
-- python39Packages.pyvisa-py
+* tree-sitter-tsq (this one is upstream and I personally don't care about)
+* tree-sitter-zig (this one I'm interested in)
 
---------
+###### Things done
 
-Result of `nixpkgs-review pr 123868` at 2fd5e8f0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  4 packages built successfully:
-
-- python38Packages.pyvisa
-- python38Packages.pyvisa-py
-- python39Packages.pyvisa
-- python39Packages.pyvisa-py
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123874
+base-commit: 555afaa94e60f0dae5572174a5f4af2ee715eb14
