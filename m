@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_wally-cli:_remove_unnecessary_line_(zsa/wally-c?= =?utf-8?q?li/pulls/1_has_long_been_m=E2=80=A6?=
-Date: Fri, 21 May 2021 19:20:28 +0000
-Message-ID: <122730.merged.1621624828@nixpkgs.nixlore.dev>
-In-Reply-To: <122730@nixpkgs.nixlore.dev>
-References: <122730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: prioritize safer auth methods over fingerprints
+Date: Fri, 21 May 2021 19:21:00 +0000
+Message-ID: <122674.c846191769@nixpkgs.nixlore.dev>
+In-Reply-To: <122674@nixpkgs.nixlore.dev>
+References: <122674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122730
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122674#issuecomment-846191769
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9eac827b9f7b7e357470a1b2726f0433a6adc83d.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
