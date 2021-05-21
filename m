@@ -1,38 +1,40 @@
-From: "Hubert Jasudowicz" <hubert.jasudowicz@cert.pl>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.karton-asciimagic: 1.0.1 -> 1.1.0
-Date: Fri, 21 May 2021 10:56:43 +0000
-Message-ID: <123887.patch.d7e1537f176a@nixpkgs.nixlore.dev>
-In-Reply-To: <123887@nixpkgs.nixlore.dev>
-References: <123887@nixpkgs.nixlore.dev>
+Subject: mount-pstore.service error on nixos-rebuild switch
+Date: Fri, 21 May 2021 10:58:12 +0000
+Message-ID: <123888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123887/commits/d7e1537f176ac57f836ac857f238bca593d9f76b
-X-GitHub-Login: chivay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123888
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/karton-asciimagic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Since #85073 landed, `nixos-rebuild switch` errors as:
+```
+building the system configuration...
+activating the configuration...
+setting up /etc...
+reloading user units for intj...
+setting up tmpfiles
+reloading the following units: dbus.service
+warning: the following units failed: mount-pstore.service
 
-diff --git a/pkgs/development/python-modules/karton-asciimagic/default.nix b/pkgs/development/python-modules/karton-asciimagic/default.nix
-index 087775b2ef7a..6edafea1d560 100644
---- a/pkgs/development/python-modules/karton-asciimagic/default.nix
-+++ b/pkgs/development/python-modules/karton-asciimagic/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "karton-asciimagic";
--  version = "1.0.1";
-+  version = "1.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "CERT-Polska";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0d15fhb3y0jpwdfm4y11i6pmfa9szr943cm6slvf0ir31f9nznyz";
-+    sha256 = "0vj4b8man81g99g4c53zyvp1gc47c2imj5ha9r4z4bf8gs3aqsv6";
-   };
- 
-   propagatedBuildInputs = [
+● mount-pstore.service
+     Loaded: loaded (/nix/store/rszfkvs6jjz6xi2016n48aay23a5n75m-unit-mount-pstore.service/mount-pstore.service; enabled; vendor preset: enabled)
+     Active: failed (Result: exit-code) since Fri 2021-05-21 07:52:54 -03; 133ms ago
+    Process: 7021 ExecStart=/nix/store/5kw5x24rbwv8gp2mgr75vd0i4nkp2zvz-util-linux-2.36.2-bin/bin/mount -t pstore -o nosuid,noexec,nodev pstore /sys/fs/pstore (code=exited, status=32)
+   Main PID: 7021 (code=exited, status=32)
+         IP: 0B in, 0B out
+        CPU: 10ms
+
+mai 21 07:52:54 k1 systemd[1]: Starting mount-pstore.service...
+mai 21 07:52:54 k1 mount[7021]: mount: /sys/fs/pstore: pstore already mounted on /sys/fs/pstore.
+mai 21 07:52:54 k1 systemd[1]: mount-pstore.service: Main process exited, code=exited, status=32/n/a
+mai 21 07:52:54 k1 systemd[1]: mount-pstore.service: Failed with result 'exit-code'.
+mai 21 07:52:54 k1 systemd[1]: Failed to start mount-pstore.service.
+warning: error(s) occurred while switching to the new configuration
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/123888
