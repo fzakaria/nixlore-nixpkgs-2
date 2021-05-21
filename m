@@ -1,27 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/podman: Add docker socket support
-Date: Fri, 21 May 2021 05:48:47 +0000
-Message-ID: <123841.rc636651832@nixpkgs.nixlore.dev>
-In-Reply-To: <123841.patch.52844efcd670@nixpkgs.nixlore.dev>
-References: <123841@nixpkgs.nixlore.dev> <123841.patch.52844efcd670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/solanum: init
+Date: Fri, 21 May 2021 05:50:05 +0000
+Message-ID: <123828.rc636652304@nixpkgs.nixlore.dev>
+In-Reply-To: <123828.rc636492948@nixpkgs.nixlore.dev>
+References: <123828@nixpkgs.nixlore.dev> <123828.rc636492948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123841#discussion_r636651832
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123828#discussion_r636652304
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
-> @@ -111,14 +184,50 @@ in
+> diff --git a/nixos/modules/services/networking/solanum.nix b/nixos/modules/services/networking/solanum.nix
+> @@ -0,0 +1,132 @@
 > [...]
-> +        '') ];
-> +
-> +      systemd.tmpfiles.rules =
-> +        lib.optionals cfg.dockerSocket.enable [
-> +          "L! /run/docker.sock - - - - /run/podman/podman.sock"
-> +        ];
-> +
-> +      services.ghostunnel = lib.mkIf cfg.networkSocket.enable {
+> +        wantedBy = [ "multi-user.target" ];
+> +        environment = {
+> +          BANDB_DBPATH = "${cfg.statedir}/ban.db";
+> +        };
+> +        serviceConfig = {
+> +          ExecStart   = "${solanum}/bin/solanum -foreground -logfile /dev/stdout -configfile ${configFile} -pidfile ${cfg.statedir}/ircd.pid";
+> +          Group = cfg.group;
+> +          User = cfg.user;
 
-Why is the `ghostunnel` stuff here and in the test, seems odd to add have the implementation of a specific proxy in the podman module. Can't it live somewhere else?
+not sure where the BANDB should be if we don't have a statedir?
