@@ -1,15 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] containerd: 1.4.3 -> 1.4.6
-Date: Fri, 21 May 2021 23:32:51 +0000
-Message-ID: <123899.c846309308@nixpkgs.nixlore.dev>
-In-Reply-To: <123899@nixpkgs.nixlore.dev>
-References: <123899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-synapse: protect created files
+Date: Fri, 21 May 2021 23:34:04 +0000
+Message-ID: <123941.rc637297761@nixpkgs.nixlore.dev>
+In-Reply-To: <123941.rc637284631@nixpkgs.nixlore.dev>
+References: <123941@nixpkgs.nixlore.dev> <123941.rc637284631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123899#issuecomment-846309308
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123941#discussion_r637297761
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-do you mind investigating failures?
+> diff --git a/nixos/modules/services/misc/matrix-synapse.nix b/nixos/modules/services/misc/matrix-synapse.nix
+> @@ -719,6 +719,9 @@ in {
+>            --config-path ${configFile} \
+>            --keys-directory ${cfg.dataDir} \
+>            --generate-keys
+> +
+> +        # restrict permissions on already existing signing keys
+> +        chmod 0600 ${cfg.dataDir}/homeserver.signing.key
+
+There is https://github.com/turt2live/matrix-media-repo, so it's possible somehow, if I'm not misunderstanding things.
