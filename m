@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Pop, object system with multiple-inheritance for nix
-Date: Fri, 21 May 2021 19:49:27 +0000
-Message-ID: <116275.c846214209@nixpkgs.nixlore.dev>
-In-Reply-To: <116275@nixpkgs.nixlore.dev>
-References: <116275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.cocotb: 1.5.1 -> 1.5.2
+Date: Fri, 21 May 2021 19:52:56 +0000
+Message-ID: <116168.c846218509@nixpkgs.nixlore.dev>
+In-Reply-To: <116168@nixpkgs.nixlore.dev>
+References: <116168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116275#issuecomment-846214209
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116168#issuecomment-846218509
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the chicken-and-egg issue? You could have a local `default.nix` that takes `newScope` from the outer scope of `pkgs`, imports `pop.nix`, then constructs a new `callPackage` that has `pop` and calls `gerbil-stable.nix` etc. using it. And probably exposes `pop` somewhere…
+Ah, right. The dependency was specified only in the `setup.py` of the released tarball. Fix coming shortly.
