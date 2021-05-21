@@ -1,15 +1,16 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] closureInfo: disallow substitutes, instead of only prefering local build
-Date: Fri, 21 May 2021 23:12:23 +0000
-Message-ID: <123943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] closureInfo: disallow substitutes, instead of only preffering local build
+Date: Fri, 21 May 2021 23:12:24 +0000
+Message-ID: <123943.patch.8c9720e1cd50@nixpkgs.nixlore.dev>
+In-Reply-To: <123943@nixpkgs.nixlore.dev>
+References: <123943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123943/commits/8c9720e1cd500a523d67410a012e91b409b76283
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
 
 "exportReferencesGraph" combined with "__structuredAttrs = true" "includes
 the sizes and hashes of paths". If the result of the closureInfo is
@@ -18,22 +19,20 @@ the binary cache and the local store, which can easily happen, because
 not everything is perfectly reproducible, this leads to hash mismatches in
 the image builders, which pass the output of closureInfo to
 "nix-store --load-db".
-
-Also see https://github.com/NixOS/nix/issues/4840
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123943
-base-commit: a420acab1e197c0c4a2f2b960f3bf1e6b8043caa
+ pkgs/build-support/closure-info.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/closure-info.nix b/pkgs/build-support/closure-info.nix
+index 6b3ff6fd62b0..d02e88bd60bc 100644
+--- a/pkgs/build-support/closure-info.nix
++++ b/pkgs/build-support/closure-info.nix
+@@ -17,7 +17,7 @@ stdenv.mkDerivation {
+ 
+   exportReferencesGraph.closure = rootPaths;
+ 
+-  preferLocalBuild = true;
++  allowSubstitutes = false;
+ 
+   PATH = "${buildPackages.coreutils}/bin:${buildPackages.jq}/bin";
+ 
