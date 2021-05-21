@@ -1,27 +1,21 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] php.buildEnv: Provide a `dev` output with utilities pointing to us
-Date: Fri, 21 May 2021 16:02:53 +0000
-Message-ID: <123535.rc637037426@nixpkgs.nixlore.dev>
-In-Reply-To: <123535.rc636852963@nixpkgs.nixlore.dev>
-References: <123535@nixpkgs.nixlore.dev> <123535.rc636852963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Fri, 21 May 2021 16:16:26 +0000
+Message-ID: <123279.c846075183@nixpkgs.nixlore.dev>
+In-Reply-To: <123279@nixpkgs.nixlore.dev>
+References: <123279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123535#discussion_r637037426
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123279#issuecomment-846075183
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -300,6 +300,13 @@ rec {
-> [...]
->     * ...
->     *
-> +
-> +   * # creates multiple outputs, where the `out` output is the result
-> +   * # of combining the main outputs of all packages in `paths`, and
-> +   * # `bin` and `dev` are the result of combining their corresponding
-> +   * # outputs of all packages in `paths`
-> +   * symlinkJoin { name = "multiexample"; paths = [ pkgs.libpng pkgs.openssl ]; outputs = [ "out" "bin" "dev" ]; }
+> For libxml2, maybe #123890
 
-Hmm, actually that raises another question. If one explicitly adds `openssl.out` should `openssl.dev` (actually `openssl.out.dev`) still end up in dev? Or should we use `lib.optionalString ((path.outputUnspecified or false) && path ? ${output})`.
+Having some difficulty verifying if that fixes `phpExtensions.dom`. When merging it into staging-next:
+ - On Darwin, it is a stdenv rebuild.
+ - On Linux, I have to go through gnutls which fails for some reason.
+
+😕
