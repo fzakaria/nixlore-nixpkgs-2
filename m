@@ -1,27 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnome:_Package_all_the_Gnome_extensions_?= =?utf-8?q?=E2=80=A6_again=3F!?=
-Date: Fri, 21 May 2021 20:50:14 +0000
-Message-ID: <118232.rc637225392@nixpkgs.nixlore.dev>
-In-Reply-To: <118232.rc636864195@nixpkgs.nixlore.dev>
-References: <118232@nixpkgs.nixlore.dev> <118232.rc636864195@nixpkgs.nixlore.dev>
+Date: Fri, 21 May 2021 20:59:53 +0000
+Message-ID: <118232.c846256908@nixpkgs.nixlore.dev>
+In-Reply-To: <118232@nixpkgs.nixlore.dev>
+References: <118232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118232#discussion_r637225392
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118232#issuecomment-846256908
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/extensions/update-extensions.py b/pkgs/desktops/gnome/extensions/update-extensions.py
-> @@ -0,0 +1,281 @@
-> [...]
-> +    )
-> +
-> +    with open("extensions.json", "w") as out:
-> +        # Manually pretty-print the outer level, but then do one compact line per extension
-> +        # This allows for the diffs to be manageable (one line of change per extension) despite their quantity
-> +        for index, extension in enumerate(processed_extensions):
-> +            if index == 0:
-> +                out.write("[   ")
-
-Done.
+Thanks for bearing with me. Great work. Let me just quickly rebase it and then let’s merge it.
