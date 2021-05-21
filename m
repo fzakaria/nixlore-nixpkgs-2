@@ -1,32 +1,38 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octomap: 1.9.6 -> 1.9.7
-Date: Fri, 21 May 2021 20:16:40 +0000
-Message-ID: <123922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] octomap: 1.9.6 -> 1.9.7
+Date: Fri, 21 May 2021 20:16:41 +0000
+Message-ID: <123922.patch.034ec2b56b72@nixpkgs.nixlore.dev>
+In-Reply-To: <123922@nixpkgs.nixlore.dev>
+References: <123922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123922/commits/034ec2b56b72e4830526f52e219619831d1ebe44
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates octomap to the latest version. 1.9.7 was actually already released when I added the package, but wasn't marked as the latest release on the GitHub page, so I missed it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123922
-base-commit: 5dbd28d75410738ee7a948c7dec9f9cb5a41fa9d
+ pkgs/development/libraries/octomap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/octomap/default.nix b/pkgs/development/libraries/octomap/default.nix
+index 7e82842c0b94..e35a0df79f08 100644
+--- a/pkgs/development/libraries/octomap/default.nix
++++ b/pkgs/development/libraries/octomap/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "octomap";
+-  version = "1.9.6";
++  version = "1.9.7";
+ 
+   src = fetchFromGitHub {
+     owner = "OctoMap";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "03v341dffa0pfzmf2431xb5nq50zq9zlhgl6k2aa3fsza5xmbb70";
++    sha256 = "1pb58w6vka7wzs533lcy7i6y5nwjfrzy6b35fhrb1dhq2mgszc79";
+   };
+   sourceRoot = "source/octomap";
+ 
