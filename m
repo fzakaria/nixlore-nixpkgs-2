@@ -1,36 +1,63 @@
-From: "acairncross" <acairncross@users.noreply.github.com>
+From: "Aiken Cairncross" <acairncross@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.nbval: Skip failing tests
-Date: Fri, 21 May 2021 20:04:24 +0000
-Message-ID: <123921@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.nbval: Skip failing tests
+Date: Fri, 21 May 2021 20:04:25 +0000
+Message-ID: <123921.patch.455832e090dc@nixpkgs.nixlore.dev>
+In-Reply-To: <123921@nixpkgs.nixlore.dev>
+References: <123921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123921
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123921/commits/455832e090dcb90242564bf8063cf92cdfdc061c
 X-GitHub-Login: acairncross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF: #122042
-
-###### Motivation for this change
-
-matplotlib likes to print warnings and the nbval tests are picky about there being no warnings. In this case matplotlib prints deprecation warnings because our version of IPython is too old and is calling deprecated matplotlib functions (see here for an actual solution: https://github.com/computationalmodelling/nbval/issues/167). This isn't the first time these tests have failed because of matplotlib warnings so it's easiest to just skip them.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@NixOS/nixos-release-managers
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123921
-base-commit: 5dbd28d75410738ee7a948c7dec9f9cb5a41fa9d
+ .../python-modules/nbval/default.nix          | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/nbval/default.nix b/pkgs/development/python-modules/nbval/default.nix
+index 704bc21d7e1a..b9a336f7fbe9 100644
+--- a/pkgs/development/python-modules/nbval/default.nix
++++ b/pkgs/development/python-modules/nbval/default.nix
+@@ -5,6 +5,7 @@
+ , ipykernel
+ , jupyter_client
+ , nbformat
++, pytestCheckHook
+ , pytest
+ , six
+ , glibcLocales
+@@ -23,7 +24,7 @@ buildPythonPackage rec {
+   };
+ 
+   checkInputs = [
+-    pytest
++    pytestCheckHook
+     matplotlib
+     sympy
+     pytestcov
+@@ -40,14 +41,15 @@ buildPythonPackage rec {
+     six
+   ];
+ 
+-  # Set HOME so that matplotlib doesn't try to use
+-  # /homeless-shelter/.config/matplotlib, otherwise some of the tests fail for
+-  # having an unexpected warning on stderr produced by matplotlib.
+-  # Ignore impure tests.
+-  checkPhase = ''
+-    export HOME=$(mktemp -d)
+-    pytest tests --ignore tests/test_timeouts.py
+-  '';
++  pytestFlagsArray = [
++    "tests"
++    # These are the main tests but they're fragile so skip them. They error
++    # whenever matplotlib outputs any unexpected warnings, e.g. deprecation
++    # warnings.
++    "--ignore=tests/test_unit_tests_in_notebooks.py"
++    # Impure
++    "--ignore=tests/test_timeouts.py"
++  ];
+ 
+   # Some of the tests use localhost networking.
+   __darwinAllowLocalNetworking = true;
