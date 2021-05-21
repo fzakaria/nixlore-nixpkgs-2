@@ -1,32 +1,50 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Libgudev/cross compilation
-Date: Fri, 21 May 2021 22:03:44 +0000
-Message-ID: <123934@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] konquest: remove kdelibs4support dependency
+Date: Fri, 21 May 2021 22:03:45 +0000
+Message-ID: <123934.patch.b8f583e509c6@nixpkgs.nixlore.dev>
+In-Reply-To: <123934@nixpkgs.nixlore.dev>
+References: <123934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/b8f583e509c6a307f7e594d39215f1dd1bec3326
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support cross-compilation for libgudev, which is a dependency of libwacom.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123934
-base-commit: a420acab1e197c0c4a2f2b960f3bf1e6b8043caa
+ pkgs/applications/kde/konquest.nix | 14 ++++++++++++--
+ 1 file changed, 12 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/kde/konquest.nix b/pkgs/applications/kde/konquest.nix
+index 7802b9c66c39..5957df47956f 100644
+--- a/pkgs/applications/kde/konquest.nix
++++ b/pkgs/applications/kde/konquest.nix
+@@ -2,7 +2,13 @@
+ , mkDerivation
+ , extra-cmake-modules
+ , kdoctools
+-, kdelibs4support
++, kconfig
++, kcoreaddons
++, kcrash
++, kdbusaddons
++, kguiaddons
++, kxmlgui
++, kwidgetsaddons
+ , libkdegames
+ , qtquickcontrols
+ }:
+@@ -10,7 +16,11 @@
+ mkDerivation {
+   pname = "konquest";
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+-  buildInputs = [ kdelibs4support libkdegames qtquickcontrols ];
++  buildInputs = [
++    kconfig kcoreaddons kcrash kdbusaddons kguiaddons kxmlgui kwidgetsaddons
++    libkdegames
++    qtquickcontrols
++  ];
+   meta = {
+     license = with lib.licenses; [ gpl2 ];
+     maintainers = with lib.maintainers; [ lheckemann ];
