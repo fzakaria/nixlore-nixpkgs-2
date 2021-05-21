@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnome:_Package_all_the_Gnome_extensions_?= =?utf-8?q?=E2=80=A6_again=3F!?=
-Date: Fri, 21 May 2021 20:46:22 +0000
-Message-ID: <118232.rc637223740@nixpkgs.nixlore.dev>
+Date: Fri, 21 May 2021 20:50:14 +0000
+Message-ID: <118232.rc637225392@nixpkgs.nixlore.dev>
 In-Reply-To: <118232.rc636864195@nixpkgs.nixlore.dev>
 References: <118232@nixpkgs.nixlore.dev> <118232.rc636864195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118232#discussion_r637223740
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118232#discussion_r637225392
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            if index == 0:
 > +                out.write("[   ")
 
-Yeah, that would probably be the best. (Sorry for this nit picking.)
+Done.
