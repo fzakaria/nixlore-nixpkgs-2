@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_gnome:_Package_all_the_Gnome_extensions_?= =?utf-8?q?=E2=80=A6_again=3F!?=
-Date: Fri, 21 May 2021 15:24:22 +0000
-Message-ID: <118232.rc637006839@nixpkgs.nixlore.dev>
-In-Reply-To: <118232.patch.b642ac7b707f@nixpkgs.nixlore.dev>
-References: <118232@nixpkgs.nixlore.dev> <118232.patch.b642ac7b707f@nixpkgs.nixlore.dev>
+Date: Fri, 21 May 2021 15:29:27 +0000
+Message-ID: <118232.rc637010349@nixpkgs.nixlore.dev>
+In-Reply-To: <118232.rc637006839@nixpkgs.nixlore.dev>
+References: <118232@nixpkgs.nixlore.dev> <118232.rc637006839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118232#discussion_r637006839
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118232#discussion_r637010349
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +    # and can always be found in the metadata.json of every extension.
 > +      uuid
 
-BTW, with indented attrs, you might want to use trailing commas: https://github.com/nix-community/nixpkgs-fmt/issues/248
+https://github.com/NixOS/nixpkgs/pull/108414#discussion_r598357209
