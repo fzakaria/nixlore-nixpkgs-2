@@ -1,27 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] php.buildEnv: Provide a `dev` output with utilities pointing to us
-Date: Fri, 21 May 2021 12:33:59 +0000
-Message-ID: <123535.rc636882047@nixpkgs.nixlore.dev>
-In-Reply-To: <123535.rc636852963@nixpkgs.nixlore.dev>
-References: <123535@nixpkgs.nixlore.dev> <123535.rc636852963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] minimalIso: remove ruby2.7
+Date: Fri, 21 May 2021 15:14:20 +0000
+Message-ID: <123502.c846024278@nixpkgs.nixlore.dev>
+In-Reply-To: <123502@nixpkgs.nixlore.dev>
+References: <123502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123535#discussion_r636882047
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123502#issuecomment-846024278
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -300,6 +300,13 @@ rec {
-> [...]
->     * ...
->     *
-> +
-> +   * # creates multiple outputs, where the `out` output is the result
-> +   * # of combining the main outputs of all packages in `paths`, and
-> +   * # `bin` and `dev` are the result of combining their corresponding
-> +   * # outputs of all packages in `paths`
-> +   * symlinkJoin { name = "multiexample"; paths = [ pkgs.libpng pkgs.openssl ]; outputs = [ "out" "bin" "dev" ]; }
+> #123279 is the last staging-next before branch-off AFAICT, so targeting staging would miss it.
+> Minimal ISO r13y PRs were in the 21.05 milestone IIRC, so this should go in before too.
 
-Yeah, I do not think there is right answer either. But we probably should not include things like this in an example – I would either remove the `bin` output or use `openssl.out`. And add a comment emphasizing that behaviour.
+Yea, but the builders are still having a hard time buildilng everything. I would rather have this go into staging, and then do a backport to staging-21.05.
+
+EDIT: writing is hard
