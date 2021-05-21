@@ -1,19 +1,30 @@
-From: "S-NA" <S-NA@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] firefox: take LLVM tools from buildStdenv
-Date: Fri, 21 May 2021 22:42:45 +0000
-Message-ID: <123886.c846296777@nixpkgs.nixlore.dev>
-In-Reply-To: <123886@nixpkgs.nixlore.dev>
-References: <123886@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] boops: init at 1.4.0
+Date: Fri, 21 May 2021 22:44:09 +0000
+Message-ID: <123940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123886#issuecomment-846296777
-X-GitHub-Login: S-NA
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123940
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not exactly relevant to this PR but for what it is worth, the `buildStdenv` abstraction exists because Firefox used to be built with GCC (and still can be if you disable LTO). Considering upstream only has CI testing on LLVM it would be best if we could move forward to removing that abstraction and just always have Firefox built with the LLVM `stdenv`. LTO or not.
+###### Motivation for this change
 
-> Since we are using the correct binutils actually, we should probably just set AR=llvm-ar etc. since they are correctly added to PATH…
+###### Things done
 
-I am not so sure if the conditional `makeFlags` behind `ltoSupport` are still needed or if Mozilla has fixed their build system to resolve them. I have not tested it but you likely can just remove them entirely and Firefox should still build. Which I am in favor of to make the Nix expression more concise.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123940
+base-commit: 7900720d27643ce540399770057e8248bd78fa9e
