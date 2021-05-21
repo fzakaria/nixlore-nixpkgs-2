@@ -1,32 +1,15 @@
-From: "hyperfekt" <git@hyperfekt.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/filesystems: condition mount-pstore.service on unmounted /sys/fs/pstore
-Date: Fri, 21 May 2021 15:53:57 +0000
-Message-ID: <123902.patch.ef991f9b8bb4@nixpkgs.nixlore.dev>
-In-Reply-To: <123902@nixpkgs.nixlore.dev>
-References: <123902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] containerd: 1.4.3 -> 1.4.6
+Date: Fri, 21 May 2021 15:56:52 +0000
+Message-ID: <123899.c846057384@nixpkgs.nixlore.dev>
+In-Reply-To: <123899@nixpkgs.nixlore.dev>
+References: <123899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123902/commits/ef991f9b8bb4d69fe728d93d0caebc4c8b6d411a
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123899#issuecomment-846057384
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For unknown reasons, switching to a system that first introduces this
-service has it fail with /sys/fs/pstore already having been mounted.
----
- nixos/modules/tasks/filesystems.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-index 24f71d29427f..065d6cc95d18 100644
---- a/nixos/modules/tasks/filesystems.nix
-+++ b/nixos/modules/tasks/filesystems.nix
-@@ -321,6 +321,7 @@ in
-             RemainAfterExit = true;
-           };
-           unitConfig = {
-+            ConditionPathIsMountPoint = "!/sys/fs/pstore";
-             ConditionVirtualization = "!container";
-             DefaultDependencies = false; # needed to prevent a cycle
-           };
+We could cherry-pick https://github.com/NixOS/nixpkgs/commit/f2ed6d87a40ad55c5b71dd95bbf3287900e42ae9#diff-d4c36e4b2859cf623d3e2d399423b39e59d962f8ebf6a396836e3bd86f93b552 and then upgrade from there.
