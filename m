@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.karton-asciimagic: 1.0.1 -> 1.1.0
-Date: Fri, 21 May 2021 19:05:49 +0000
-Message-ID: <123887.merged.1621623949@nixpkgs.nixlore.dev>
-In-Reply-To: <123887@nixpkgs.nixlore.dev>
-References: <123887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse-plugins.matrix-synapse-mjolnir-antispam: init at 0.1.17
+Date: Fri, 21 May 2021 19:08:06 +0000
+Message-ID: <123879.merged.1621624086@nixpkgs.nixlore.dev>
+In-Reply-To: <123879@nixpkgs.nixlore.dev>
+References: <123879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123887
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123879
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa8e75fd2db84a39a25ed64f0035652bf25b0e01.
+Merged into master as 38b6fd832ab4fe0605acb5a5a8c8f0a6f96edb13.
