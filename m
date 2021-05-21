@@ -1,31 +1,36 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "acairncross" <acairncross@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] Update pkgs/misc/vim-plugins/generated.nix
-Date: Fri, 21 May 2021 20:02:25 +0000
-Message-ID: <123920.patch.6187a1f53b75@nixpkgs.nixlore.dev>
-In-Reply-To: <123920@nixpkgs.nixlore.dev>
-References: <123920@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.nbval: Skip failing tests
+Date: Fri, 21 May 2021 20:04:24 +0000
+Message-ID: <123921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123920/commits/6187a1f53b75621e605d99e170fbeb5e1561902f
-X-GitHub-Login: RonanMacF
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123921
+X-GitHub-Login: acairncross
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ZHF: #122042
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 77f791f46b53..eb87c2679045 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -5757,7 +5757,7 @@ final: prev:
-       owner = "flazz";
-       repo = "vim-colorschemes";
-       rev = "fd8f122cef604330c96a6a6e434682dbdfb878c9";
--      sha256 = "0kpsf6j20fgblc8vhqn7ymr52v2d1h52vc7rbxmxfwdm80nvv3g5";
-+      sha256 = "1cg8q7w0vgl73aw1b9zz0zh5vw5d2pm8pm54fhfzva4azg56f416";
-     };
-     meta.homepage = "https://github.com/flazz/vim-colorschemes/";
-   };
+###### Motivation for this change
+
+matplotlib likes to print warnings and the nbval tests are picky about there being no warnings. In this case matplotlib prints deprecation warnings because our version of IPython is too old and is calling deprecated matplotlib functions (see here for an actual solution: https://github.com/computationalmodelling/nbval/issues/167). This isn't the first time these tests have failed because of matplotlib warnings so it's easiest to just skip them.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+@NixOS/nixos-release-managers
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123921
+base-commit: 5dbd28d75410738ee7a948c7dec9f9cb5a41fa9d
