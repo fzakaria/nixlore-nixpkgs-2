@@ -1,27 +1,27 @@
-From: "sableseyler" <sableseyler@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terra: 1.0.0pre1175_ef6a75f -> 1.0.0-beta3
-Date: Fri, 21 May 2021 05:32:21 +0000
-Message-ID: <122665.rc636646301@nixpkgs.nixlore.dev>
-In-Reply-To: <122665.rc634851751@nixpkgs.nixlore.dev>
-References: <122665@nixpkgs.nixlore.dev> <122665.rc634851751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell-generic-builder: disable static PIE
+Date: Fri, 21 May 2021 05:52:04 +0000
+Message-ID: <122586.rc636653104@nixpkgs.nixlore.dev>
+In-Reply-To: <122586.rc636568201@nixpkgs.nixlore.dev>
+References: <122586@nixpkgs.nixlore.dev> <122586.rc636568201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122665#discussion_r636646301
-X-GitHub-Login: sableseyler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122586#discussion_r636653104
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/terra/default.nix b/pkgs/development/compilers/terra/default.nix
-> @@ -1,61 +1,70 @@
+> diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+> @@ -417,6 +417,14 @@ stdenv.mkDerivation ({
 > [...]
->    enableParallelBuilding = true;
->    hardeningDisable = [ "fortify" ];
->    outputs = [ "bin" "dev" "out" "static" ];
+>    inherit configureFlags;
 >  
-> -  patches = [ ./nix-cflags.patch ];
-> +  patches = [
-> +    # Should be removed as https://github.com/terralang/terra/pull/495 get merged and released.
-> +    ./get-compiler-from-envvar-fix-cpu-detection.patch
+> +  # Note: the options here must be always added, regardless of whether the
+> +  # package specifies `hardeningDisable`.
+> +  hardeningDisable = lib.optionals (args ? hardeningDisable) hardeningDisable
+> +    ++ lib.optional (ghc.isHaLVM or false) "all"
+> +    # Static libraries fails to build if Nix forcibly adds `-pie` to the linker
+> +    # flags: it conflicts with `-r` and `-no-pie` added by GHC (see ghc/ghc#19580).
 
-How so?
+It seems that by default Nix adds `-pie` to the linker flags, while GHC adds `-r -no-pie` which have the opposite meaning and so the linking fails. Adding `hardeningDisable = [ "pie" ]` prevent Nix from adding `-pie`: the option has a negative meaning.
