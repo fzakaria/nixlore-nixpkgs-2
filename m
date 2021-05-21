@@ -1,22 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "sophrosyne97" <sophrosyne97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgudev: support cross-compilation by disabling introspection and vala
-Date: Fri, 21 May 2021 23:13:49 +0000
-Message-ID: <123936.rc637293395@nixpkgs.nixlore.dev>
-In-Reply-To: <123936.patch.05aa68850cc5@nixpkgs.nixlore.dev>
-References: <123936@nixpkgs.nixlore.dev> <123936.patch.05aa68850cc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hobbes: fix build error
+Date: Fri, 21 May 2021 23:15:03 +0000
+Message-ID: <123944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123936#discussion_r637293395
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123944
+X-GitHub-Login: sophrosyne97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
-> @@ -6,8 +6,10 @@
->  , udev
->  , glib
->  , gobject-introspection
-> +, withIntrospection ? stdenv.buildPlatform == stdenv.hostPlatform
+###### Motivation for this change
+ZHF: #122042
+cc @NixOS/nixos-release-managers
+###### Things done
 
-The rest of the changes could be removed now.
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123944
+base-commit: 5b61edfe47ca6671fd4642588fdd1b83206ea79c
