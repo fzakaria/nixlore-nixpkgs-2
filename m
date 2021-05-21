@@ -1,15 +1,15 @@
-From: "egasimus" <egasimus@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cargo-tarpaulin 0.17.0 has been yanked.
-Date: Thu, 20 May 2021 00:29:41 +0000
-Message-ID: <107158.c844588741@nixpkgs.nixlore.dev>
-In-Reply-To: <107158@nixpkgs.nixlore.dev>
-References: <107158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boops: init at 1.2.0
+Date: Fri, 21 May 2021 22:34:45 +0000
+Message-ID: <107063.closed.1621636485@nixpkgs.nixlore.dev>
+In-Reply-To: <107063@nixpkgs.nixlore.dev>
+References: <107063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107158#issuecomment-844588741
-X-GitHub-Login: egasimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107063
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@HugoReeves can we update to 0.16.0 or 0.18.0-alpha3?
+Closed without merging.
