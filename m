@@ -1,25 +1,41 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/podman: Add docker socket support
-Date: Fri, 21 May 2021 00:07:54 +0000
-Message-ID: <123841.c845561343@nixpkgs.nixlore.dev>
-In-Reply-To: <123841@nixpkgs.nixlore.dev>
-References: <123841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_5_12.rtl88xxau-aircrack: fix build
+Date: Fri, 21 May 2021 00:09:52 +0000
+Message-ID: <123845.r664995056@nixpkgs.nixlore.dev>
+In-Reply-To: <123845@nixpkgs.nixlore.dev>
+References: <123845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123841#issuecomment-845561343
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123845#pullrequestreview-664995056
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we test docker compose?
+Approved.
 
-That will be a nice addition. I have to do more (unplanned) work on [arion](https://github.com/hercules-ci/arion) as well, so let's not delay this PR.
+LGTM
 
-> Can you add yourself as a maintainer for the podman compat test
+Result of nixpkgs-review pr 123845 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages marked as broken and skipped:
 
-Done.
+- linuxPackages-libre.rtl88xxau-aircrack
+- linuxPackages_hardkernel_4_14.rtl88xxau-aircrack
+- linuxPackages_hardkernel_latest.rtl88xxau-aircrack
+- linuxPackages_latest-libre.rtl88xxau-aircrack    14 packages built:
 
-> (or add yourself to the podman team)?
+- linuxPackages.rtl88xxau-aircrack (linuxPackages_5_10.rtl88xxau-aircrack)
+- linuxPackages_4_14.rtl88xxau-aircrack
+- linuxPackages_4_19.rtl88xxau-aircrack
+- linuxPackages_4_4.rtl88xxau-aircrack
+- linuxPackages_4_9.rtl88xxau-aircrack
+- linuxPackages_5_11.rtl88xxau-aircrack (linuxPackages_latest.rtl88xxau-aircrack)
+- linuxPackages_5_12.rtl88xxau-aircrack
+- linuxPackages_5_4.rtl88xxau-aircrack
+- linuxPackages_hardened.rtl88xxau-aircrack
+- linuxPackages_latest_hardened.rtl88xxau-aircrack
+- linuxPackages_lqx.rtl88xxau-aircrack
+- linuxPackages_testing_bcachefs.rtl88xxau-aircrack
+- linuxPackages_xanmod.rtl88xxau-aircrack
+- linuxPackages_zen.rtl88xxau-aircrack
 
-Thanks, but sadly I'm not in a position to commit to more maintenance responsibilities.
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
