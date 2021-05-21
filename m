@@ -1,21 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maturin: 0.10.4 -> 0.10.6
-Date: Fri, 21 May 2021 06:39:14 +0000
-Message-ID: <123867.r665133133@nixpkgs.nixlore.dev>
-In-Reply-To: <123867@nixpkgs.nixlore.dev>
-References: <123867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dendrite: remove
+Date: Fri, 21 May 2021 06:43:47 +0000
+Message-ID: <123753.c845700471@nixpkgs.nixlore.dev>
+In-Reply-To: <123753@nixpkgs.nixlore.dev>
+References: <123753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123867#pullrequestreview-665133133
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123753#issuecomment-845700471
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-did you want to fix darwin?
+> That sounds like a good option.
 
-```
-ld: library not found for -liconv
-```
+Ok! I'll file this same PR with that message into 21.05 after branch-off. 
 
-should just be `pkgs.darwin.libiconv`
+Re: systemd 248, sg, I will try this weekend to get everything running and if it works we can fix the module on nixpkgs-unstable.
