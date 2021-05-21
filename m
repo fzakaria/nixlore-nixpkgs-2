@@ -1,23 +1,25 @@
-From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
+From: "sophrosyne97" <sophrosyne97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ardour: 6.5 -> 6.7
-Date: Fri, 21 May 2021 23:23:39 +0000
-Message-ID: <123930.rc637295549@nixpkgs.nixlore.dev>
-In-Reply-To: <123930.rc637267143@nixpkgs.nixlore.dev>
-References: <123930@nixpkgs.nixlore.dev> <123930.rc637267143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hobbes: fix build error
+Date: Fri, 21 May 2021 23:23:49 +0000
+Message-ID: <123944.rc637295580@nixpkgs.nixlore.dev>
+In-Reply-To: <123944.rc637294478@nixpkgs.nixlore.dev>
+References: <123944@nixpkgs.nixlore.dev> <123944.rc637294478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123930#discussion_r637295549
-X-GitHub-Login: mitchmindtree
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123944#discussion_r637295580
+X-GitHub-Login: sophrosyne97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
-> @@ -183,8 +177,8 @@ stdenv.mkDerivation rec {
->        https://community.ardour.org/donate
->      '';
->      homepage = "https://ardour.org/";
-> -    license = licenses.gpl2Plus;
-> +    license = licenses.gpl2;
+> diff --git a/pkgs/development/tools/hobbes/default.nix b/pkgs/development/tools/hobbes/default.nix
+> @@ -20,8 +20,10 @@ stdenv.mkDerivation {
+>      ncurses
+>      readline
+>      zlib
+> +    libxml2
+>    ];
+>  
+> +
 
-I think [this line](https://github.com/Ardour/ardour/blob/master/libs/ardour/ardour/ardour.h#L11-L12) in the src is what lead me to think this was `gpl2Plus` - is there somewhere the ardour folks specify it's gpl2 only?
+fixed
