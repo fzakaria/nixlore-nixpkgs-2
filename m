@@ -1,32 +1,30 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pydicom: disable flaky test on darwin
-Date: Fri, 21 May 2021 00:10:51 +0000
-Message-ID: <123847.patch.91edac8160fc@nixpkgs.nixlore.dev>
-In-Reply-To: <123847@nixpkgs.nixlore.dev>
-References: <123847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeipmi: 1.6.7 -> 1.6.8
+Date: Fri, 21 May 2021 00:13:49 +0000
+Message-ID: <123844.r664996443@nixpkgs.nixlore.dev>
+In-Reply-To: <123844@nixpkgs.nixlore.dev>
+References: <123844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123847/commits/91edac8160fcc8596676ee8f745015abb5917f68
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123844#pullrequestreview-664996443
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pydicom/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pydicom/default.nix b/pkgs/development/python-modules/pydicom/default.nix
-index 2cb89812ea5d..a0924fa7f633 100644
---- a/pkgs/development/python-modules/pydicom/default.nix
-+++ b/pkgs/development/python-modules/pydicom/default.nix
-@@ -53,6 +53,9 @@ buildPythonPackage {
-   ] ++ lib.optionals stdenv.isAarch64 [
-     # https://github.com/pydicom/pydicom/issues/1386
-     "test_array"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    # flaky, hard to reproduce failure outside hydra
-+    "test_time_check"
-   ];
- 
-   meta = with lib; {
+LGTM
+
+Result of nixpkgs-review pr 123844 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages marked as broken and skipped:
+
+- python38Packages.pyslurm
+- python39Packages.pyslurm    5 packages built:
+
+- freeipmi
+- netdata
+- nut
+- slurm
+- slurm-spank-x11
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
