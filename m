@@ -1,23 +1,19 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "timokau" <timokau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnupg23: add variant for beta 2.3.3
-Date: Fri, 21 May 2021 12:31:48 +0000
-Message-ID: <121083.r665407503@nixpkgs.nixlore.dev>
-In-Reply-To: <121083@nixpkgs.nixlore.dev>
-References: <121083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] clementine: fetchpatch to fix execution on wayland; some cleanup
+Date: Fri, 21 May 2021 14:32:47 +0000
+Message-ID: <121493.r665532643@nixpkgs.nixlore.dev>
+In-Reply-To: <121493@nixpkgs.nixlore.dev>
+References: <121493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121083#pullrequestreview-665407503
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121493#pullrequestreview-665532643
+X-GitHub-Login: timokau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, been testing this and seems to work OK:
-- Yubikey enc/sign/auth
-- TPM2+nistp256 enc/sign/auth
+Approved.
 
-Added some code to make tpm2 work with tpm2-tss 
+Thank you for taking the time to fix this, even though you may not be a regular clementine user.
 
-Had to add `disable-ccid` to `~/.gnupg/scdaemon.conf` for Yubikeys to work.
-
-Thx for doing this PR :)
+Reviewed-by: timokau <timokau@users.noreply.github.com>
