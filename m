@@ -1,34 +1,39 @@
-From: "kennyballou" <kennyballou@users.noreply.github.com>
+From: "Kenny Ballou" <kb@devnulllabs.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs-modes: add buildInputs override for erlang
-Date: Fri, 21 May 2021 17:40:59 +0000
-Message-ID: <123911@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] elisp-packages: add perl5 and ncurses to buildInputs via overrideAttrs
+Date: Fri, 21 May 2021 17:41:00 +0000
+Message-ID: <123911.patch.c06126fe26f3@nixpkgs.nixlore.dev>
+In-Reply-To: <123911@nixpkgs.nixlore.dev>
+References: <123911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123911/commits/c06126fe26f39f0dc0a87875d531b24e39208639
 X-GitHub-Login: kennyballou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Erlang mode needs perl5 and ncurses to build, add buildInputs override.
 
-###### Things done
-
-Using this branch as my nixpkgs upstream, I've compiled this with the latest commit nix-community/emacs-overlay@f9f4e40f55c9e3d9b0fba29f14ac5d7cffecf675.  Everything checked out, I was able to build.  Without this change, the erlang-mode fails to build due to missing buildInputs.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Kenny Ballou <kb@devnulllabs.io>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123911
-base-commit: 3973a5644052ba2145f08820719fda72a36a26c7
+ .../editors/emacs/elisp-packages/melpa-packages.nix        | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+index 9e7662fe4902..79290b5859ef 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+@@ -116,6 +116,13 @@ let
+           stripDebugList = [ "share" ];
+         });
+ 
++        erlang = super.erlang.overrideAttrs (attrs: {
++          buildInputs = attrs.buildInputs ++ [
++            pkgs.perl
++            pkgs.ncurses
++          ];
++        });
++
+         # https://github.com/syl20bnr/evil-escape/pull/86
+         evil-escape = super.evil-escape.overrideAttrs (attrs: {
+           postPatch = ''
