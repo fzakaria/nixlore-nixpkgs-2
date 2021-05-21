@@ -1,32 +1,39 @@
-From: "megheaiulian" <megheaiulian@users.noreply.github.com>
+From: "Meghea Iulian" <iulian.meghea@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] avocode: add missing deps
-Date: Fri, 21 May 2021 06:04:12 +0000
-Message-ID: <123869@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] avocode: add missing deps
+Date: Fri, 21 May 2021 06:04:13 +0000
+Message-ID: <123869.patch.01f0665aacdf@nixpkgs.nixlore.dev>
+In-Reply-To: <123869@nixpkgs.nixlore.dev>
+References: <123869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123869/commits/01f0665aacdf96ed556e1f4152a2d17668be92d7
 X-GitHub-Login: megheaiulian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Currently the latest avocode package binary fails to run because of missing library dependencies.
-This PR fixes that.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123869
-base-commit: 788deaad9dbc27b94c0d930b617f659e71ea7987
+ pkgs/applications/graphics/avocode/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/graphics/avocode/default.nix b/pkgs/applications/graphics/avocode/default.nix
+index 2693f03972cf..515933533343 100644
+--- a/pkgs/applications/graphics/avocode/default.nix
++++ b/pkgs/applications/graphics/avocode/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, makeDesktopItem, fetchurl, unzip
+ , gdk-pixbuf, glib, gtk3, atk, at-spi2-atk, pango, cairo, freetype, fontconfig, dbus, nss, nspr, alsaLib, cups, expat, udev, gnome
+-, xorg, mozjpeg, makeWrapper, wrapGAppsHook, libuuid, at-spi2-core, libdrm, mesa
++, xorg, mozjpeg, makeWrapper, wrapGAppsHook, libuuid, at-spi2-core, libdrm, mesa, libxkbcommon
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -33,6 +33,8 @@ stdenv.mkDerivation rec {
+     udev
+     libX11
+     libxcb
++    libxshmfence
++    libxkbcommon
+     libXi
+     libXcursor
+     libXdamage
