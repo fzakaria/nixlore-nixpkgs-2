@@ -1,21 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiodiscover: 1.4.0 -> 1.4.2
-Date: Fri, 21 May 2021 21:52:00 +0000
-Message-ID: <123924.c846281317@nixpkgs.nixlore.dev>
-In-Reply-To: <123924@nixpkgs.nixlore.dev>
-References: <123924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdk-pixbuf: support cross-compilation by disabling introspection and gtk_doc
+Date: Fri, 21 May 2021 21:56:22 +0000
+Message-ID: <123927.rc637254419@nixpkgs.nixlore.dev>
+In-Reply-To: <123927.patch.4a98b2f40e50@nixpkgs.nixlore.dev>
+References: <123927@nixpkgs.nixlore.dev> <123927.patch.4a98b2f40e50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123924#issuecomment-846281317
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123927#discussion_r637254419
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Target Home Assistant release: current (only dependency update, no code changes)
+> diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
+> @@ -44,16 +48,18 @@ stdenv.mkDerivation rec {
+> [...]
+>      # for man pages
+>      libxslt
+>      docbook-xsl-nons
+>      docbook_xml_dtd_43
+> -  ] ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
+> +  ] ++ lib.optional stdenv.isDarwin fixDarwinDylibNames
+> +    ++ lib.optionals withIntrospection [
+> +    gi-docgen
 
-Better:
-
-> Target Home Assistant release: 2021.6.0
-
-Because it is in fact not part of 2021.5.5 as far as I can tell.
+Huh, is this still not cross-compatible? It should not rely on introspection.
