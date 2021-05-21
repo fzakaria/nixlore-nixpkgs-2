@@ -1,40 +1,44 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] elixir: format: group inherit
-Date: Fri, 21 May 2021 08:39:51 +0000
-Message-ID: <123876.patch.b3f999a22ec7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] elixir: remove unused setup hook
+Date: Fri, 21 May 2021 08:39:52 +0000
+Message-ID: <123876.patch.9e8b216117a1@nixpkgs.nixlore.dev>
 In-Reply-To: <123876@nixpkgs.nixlore.dev>
 References: <123876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123876/commits/b3f999a22ec77a8ef051f85db5b0a4f1d5f5724f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123876/commits/9e8b216117a16172d93bee3f9a8cc4f278ea33e5
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/elixir/generic-builder.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/development/interpreters/elixir/generic-builder.nix | 2 --
+ pkgs/development/interpreters/elixir/setup-hook.sh       | 5 -----
+ 2 files changed, 7 deletions(-)
+ delete mode 100644 pkgs/development/interpreters/elixir/setup-hook.sh
 
 diff --git a/pkgs/development/interpreters/elixir/generic-builder.nix b/pkgs/development/interpreters/elixir/generic-builder.nix
-index 41806d2b752b..3c8b3c9eb656 100644
+index 3c8b3c9eb656..646fd70ff8f9 100644
 --- a/pkgs/development/interpreters/elixir/generic-builder.nix
 +++ b/pkgs/development/interpreters/elixir/generic-builder.nix
-@@ -27,7 +27,7 @@ assert versionAtLeast (getVersion erlang) minimumOTPVersion;
- stdenv.mkDerivation ({
-   name = "${baseName}-${version}";
+@@ -35,8 +35,6 @@ stdenv.mkDerivation ({
+   LANG = "C.UTF-8";
+   LC_TYPE = "C.UTF-8";
  
--  inherit src version;
-+  inherit src version debugInfo;
- 
-   nativeBuildInputs = [ makeWrapper ];
-   buildInputs = [ erlang ];
-@@ -37,8 +37,6 @@ stdenv.mkDerivation ({
- 
-   setupHook = ./setup-hook.sh;
- 
--  inherit debugInfo;
+-  setupHook = ./setup-hook.sh;
 -
    buildFlags = optional debugInfo "ERL_COMPILER_OPTIONS=debug_info";
  
    preBuild = ''
+diff --git a/pkgs/development/interpreters/elixir/setup-hook.sh b/pkgs/development/interpreters/elixir/setup-hook.sh
+deleted file mode 100644
+index 501eca3cf02a..000000000000
+--- a/pkgs/development/interpreters/elixir/setup-hook.sh
++++ /dev/null
+@@ -1,5 +0,0 @@
+-addErlLibPath() {
+-    addToSearchPath ERL_LIBS $1/lib/elixir/lib
+-}
+-
+-addEnvHooks "$hostOffset" addErlLibPath
