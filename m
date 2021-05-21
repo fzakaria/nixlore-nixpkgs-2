@@ -1,32 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diopser: init at unstable-2021-5-13
-Date: Fri, 21 May 2021 23:07:41 +0000
-Message-ID: <123931.c846303225@nixpkgs.nixlore.dev>
-In-Reply-To: <123931@nixpkgs.nixlore.dev>
-References: <123931@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] closureInfo: disallow substitutes, instead of only prefering local build
+Date: Fri, 21 May 2021 23:12:23 +0000
+Message-ID: <123943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123931#issuecomment-846303225
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123943
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123931` at 96401204 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+"exportReferencesGraph" combined with "__structuredAttrs = true" "includes
+the sizes and hashes of paths". If the result of the closureInfo is
+substituted, but the contents of any path of the closure differs between
+the binary cache and the local store, which can easily happen, because
+not everything is perfectly reproducible, this leads to hash mismatches in
+the image builders, which pass the output of closureInfo to
+"nix-store --load-db".
 
-- diopser
+Also see https://github.com/NixOS/nix/issues/4840
 
-  1 suggestion:
+###### Things done
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/audio/diopser/default.nix:66:3:
-```
-   |
-66 |   installPhase = ''
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123943
+base-commit: a420acab1e197c0c4a2f2b960f3bf1e6b8043caa
