@@ -1,27 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/solanum: init
-Date: Fri, 21 May 2021 13:26:23 +0000
-Message-ID: <123828.rc636917322@nixpkgs.nixlore.dev>
-In-Reply-To: <123828.rc636845323@nixpkgs.nixlore.dev>
-References: <123828@nixpkgs.nixlore.dev> <123828.rc636845323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: fix generated kubeconfig
+Date: Fri, 21 May 2021 13:27:19 +0000
+Message-ID: <123831.r665463702@nixpkgs.nixlore.dev>
+In-Reply-To: <123831@nixpkgs.nixlore.dev>
+References: <123831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123828#discussion_r636917322
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123831#pullrequestreview-665463702
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/solanum.nix b/nixos/modules/services/networking/solanum.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +
-> +  config = mkIf cfg.enable (lib.mkMerge [
-> +    {
-> +      systemd.services.solanum = {
-> +        description = "Solanum IRC daemon";
-> +        wantedBy = [ "network.target" ];
-> +        environment = {
-> +          BANDB_DBPATH = "/run/solanum/ban.db";
+Approved.
 
-So `$STATE_DIRECTORY`? I'm not sure, I think `/var/lib/solanum` would be quite stable.
+LGTM
+
+Reviewed-by: saschagrunert <saschagrunert@users.noreply.github.com>
