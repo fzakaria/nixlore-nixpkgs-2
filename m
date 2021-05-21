@@ -1,27 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.angr: 9.0.6885 -> 9.0.7491
-Date: Fri, 21 May 2021 00:19:30 +0000
-Message-ID: <123838.rc636555244@nixpkgs.nixlore.dev>
-In-Reply-To: <123838.patch.1274ba1572f7@nixpkgs.nixlore.dev>
-References: <123838@nixpkgs.nixlore.dev> <123838.patch.1274ba1572f7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustup: 1.24.1 -> 1.24.2
+Date: Fri, 21 May 2021 00:21:59 +0000
+Message-ID: <123839.c845566380@nixpkgs.nixlore.dev>
+In-Reply-To: <123839@nixpkgs.nixlore.dev>
+References: <123839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123838#discussion_r636555244
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123839#issuecomment-845566380
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysmt/default.nix b/pkgs/development/python-modules/pysmt/default.nix
-> @@ -1,28 +1,21 @@
-> [...]
-> +, fetchPypi
->  }:
->  
->  buildPythonPackage rec {
->    pname = "pysmt";
-> -  version = "0.9.0";
-> +  version = "0.9.1.dev132";
-> +  format = "wheel";
+Result of `nixpkgs-review pr 123839` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-why the wheel?
+  1 package failed to build:
+
+- rustup
