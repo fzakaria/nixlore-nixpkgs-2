@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] miraclecast: don't manually enableParallelBuilding
-Date: Fri, 21 May 2021 22:04:16 +0000
-Message-ID: <123934.patch.1de492430f81@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] bzip2_1_1: don't manually enableParallelBuilding
+Date: Fri, 21 May 2021 22:04:17 +0000
+Message-ID: <123934.patch.9a13661b3814@nixpkgs.nixlore.dev>
 In-Reply-To: <123934@nixpkgs.nixlore.dev>
 References: <123934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/1de492430f81ff5ec3dd7e54b749ca0b36468665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/9a13661b3814a06790cb315286fca6a443813090
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 This is automatic for Meson builds.
 ---
- pkgs/os-specific/linux/miraclecast/default.nix | 2 --
+ pkgs/tools/compression/bzip2/1_1.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/miraclecast/default.nix b/pkgs/os-specific/linux/miraclecast/default.nix
-index 8545d31c71ab..b5efaa40afe9 100644
---- a/pkgs/os-specific/linux/miraclecast/default.nix
-+++ b/pkgs/os-specific/linux/miraclecast/default.nix
-@@ -16,8 +16,6 @@ stdenv.mkDerivation {
+diff --git a/pkgs/tools/compression/bzip2/1_1.nix b/pkgs/tools/compression/bzip2/1_1.nix
+index 7557c5843ccc..ca5670a2e512 100644
+--- a/pkgs/tools/compression/bzip2/1_1.nix
++++ b/pkgs/tools/compression/bzip2/1_1.nix
+@@ -34,8 +34,6 @@ stdenv.mkDerivation rec {
  
-   buildInputs = [ glib pcre readline systemd udev ];
+   strictDeps = true;
  
 -  enableParallelBuilding = true;
 -
-   mesonFlags = [
-     "-Drely-udev=true"
-     "-Dbuild-tests=true"
+   meta = with lib; {
+     description = "High-quality data compression program";
+     license = licenses.bsdOriginal;
