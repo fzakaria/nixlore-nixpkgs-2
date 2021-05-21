@@ -1,31 +1,33 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "Robbert Gurdeep Singh" <git@beardhatcode.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nextcloud: 21.0.1 -> 21.0.2
-Date: Fri, 21 May 2021 06:34:30 +0000
-Message-ID: <123870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nextcloud: 21.0.1 -> 21.0.2
+Date: Fri, 21 May 2021 06:34:31 +0000
+Message-ID: <123870.patch.63542dbf0a9c@nixpkgs.nixlore.dev>
+In-Reply-To: <123870@nixpkgs.nixlore.dev>
+References: <123870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123870/commits/63542dbf0a9c8d87f386bed8b4830462868668d1
 X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump nextcloud
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123870
-base-commit: d10236eb20163b9a5871a45bada37886b2bc1d39
+ pkgs/servers/nextcloud/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
+index 8c15ca57e15f..ea3dbe52a611 100644
+--- a/pkgs/servers/nextcloud/default.nix
++++ b/pkgs/servers/nextcloud/default.nix
+@@ -58,8 +58,8 @@ in {
+   };
+ 
+   nextcloud21 = generic {
+-    version = "21.0.1";
+-    sha256 = "dd7c8ccc01547914a75b44bbf86028289c8919dc39f4e2e720147b6bd596aebe";
++    version = "21.0.2";
++    sha256 = "5e5b38109a3485db5fd2d248f24478eabe6c0790ec10b030acbbee207d5511fe";
+   };
+   # tip: get she sha with:
+   # curl 'https://download.nextcloud.com/server/releases/nextcloud-${version}.tar.bz2.sha256'
