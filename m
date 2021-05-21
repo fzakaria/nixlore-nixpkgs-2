@@ -1,35 +1,17 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: 92.0.4503.0 -> 92.0.4512.4
-Date: Fri, 21 May 2021 10:23:45 +0000
-Message-ID: <123885.patch.6581cd7f5c20@nixpkgs.nixlore.dev>
-In-Reply-To: <123885@nixpkgs.nixlore.dev>
-References: <123885@nixpkgs.nixlore.dev>
+Subject: Re: gambit: Fails to build since deterministically built gcc PR merge
+Date: Fri, 21 May 2021 10:25:32 +0000
+Message-ID: <123685.c845851093@nixpkgs.nixlore.dev>
+In-Reply-To: <123685@nixpkgs.nixlore.dev>
+References: <123685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123885/commits/6581cd7f5c20c681c5c0f71ce73dbc204f597f86
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123685#issuecomment-845851093
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Nice!  It gets as far as the illegal instruction on master now.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 8bb9114c8771..37383393bea6 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -31,9 +31,9 @@
-     }
-   },
-   "dev": {
--    "version": "92.0.4503.0",
--    "sha256": "1fp4xz6x80m3ipcy4myzazyy1yj95qamyl6wf38mk2i6302gi2gb",
--    "sha256bin64": "0fwq8rn3v1dijj9xh6z7jw3xx2ihq0qcyh3bbcdd066w5ny6padm",
-+    "version": "92.0.4512.4",
-+    "sha256": "0ycwr11bz2hlzczs6cajxn5k32m44ndhmqh86iykcbi982dj7jq2",
-+    "sha256bin64": "0wv29rghcbin725qbl8cq20j8w5mlcjmjaqdcr73m753dv3jv8rq",
-     "deps": {
-       "gn": {
-         "version": "2021-05-07",
+@baloo Any thoughts on how that PR could make gambit fail with "Illegal instruction: 4"?  Is the deterministic gcc somehow pinned to an architecture or does it make weird executables?
