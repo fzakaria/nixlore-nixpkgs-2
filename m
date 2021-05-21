@@ -1,40 +1,48 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] konsole: remove kdelibs4support dependency
-Date: Fri, 21 May 2021 22:03:46 +0000
-Message-ID: <123934.patch.d5c10cdd556c@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] krfb: remove kdelibs4support dependency
+Date: Fri, 21 May 2021 22:03:47 +0000
+Message-ID: <123934.patch.bf547e3a51c8@nixpkgs.nixlore.dev>
 In-Reply-To: <123934@nixpkgs.nixlore.dev>
 References: <123934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/d5c10cdd556c8e1380814be0634f2b9472f80758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/bf547e3a51c801d7b47481c168b7deb983dae61f
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/konsole.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/kde/krfb.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/kde/konsole.nix b/pkgs/applications/kde/konsole.nix
-index b49507e0b8e3..18750d1f1605 100644
---- a/pkgs/applications/kde/konsole.nix
-+++ b/pkgs/applications/kde/konsole.nix
-@@ -2,7 +2,7 @@
+diff --git a/pkgs/applications/kde/krfb.nix b/pkgs/applications/kde/krfb.nix
+index aa280d019b1d..905c72b3675e 100644
+--- a/pkgs/applications/kde/krfb.nix
++++ b/pkgs/applications/kde/krfb.nix
+@@ -1,7 +1,10 @@
+ {
    mkDerivation, lib,
    extra-cmake-modules, kdoctools,
-   kbookmarks, kcompletion, kconfig, kconfigwidgets, kcoreaddons, kguiaddons,
--  ki18n, kiconthemes, kinit, kdelibs4support, kio, knotifications,
-+  ki18n, kiconthemes, kinit, kio, knotifications,
-   knotifyconfig, kparts, kpty, kservice, ktextwidgets, kwidgetsaddons,
-   kwindowsystem, kxmlgui, qtscript, knewstuff
+-  kdelibs4support, kdnssd, libvncserver, libXtst, libXdamage, qtx11extras
++  kconfig, kcoreaddons, kcrash, kdbusaddons, kdnssd, knotifications, kwallet,
++  kwidgetsaddons, kwindowsystem, kxmlgui,
++  libvncserver, libXtst, libXdamage,
++  qtx11extras
  }:
-@@ -15,7 +15,7 @@ mkDerivation {
+ 
+ mkDerivation {
+@@ -11,6 +14,11 @@ mkDerivation {
+     maintainers = with lib.maintainers; [ jerith666 ];
    };
    nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    kbookmarks kcompletion kconfig kconfigwidgets kcoreaddons kdelibs4support
-+    kbookmarks kcompletion kconfig kconfigwidgets kcoreaddons
-     kguiaddons ki18n kiconthemes kinit kio knotifications knotifyconfig kparts kpty
-     kservice ktextwidgets kwidgetsaddons kwindowsystem kxmlgui qtscript knewstuff
-   ];
+-  buildInputs = [ libvncserver libXtst libXdamage qtx11extras ];
+-  propagatedBuildInputs = [ kdelibs4support kdnssd ];
++  buildInputs = [
++    libvncserver libXtst libXdamage
++    kconfig kcoreaddons kcrash kdbusaddons knotifications kwallet kwidgetsaddons
++    kwindowsystem kxmlgui
++    qtx11extras
++  ];
++  propagatedBuildInputs = [ kdnssd ];
+ }
