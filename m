@@ -1,42 +1,31 @@
-From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qemu: fix darwin build
-Date: Fri, 21 May 2021 07:01:44 +0000
-Message-ID: <123872.patch.44a41a2e11d8@nixpkgs.nixlore.dev>
-In-Reply-To: <123872@nixpkgs.nixlore.dev>
-References: <123872@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] poppler: drop patches already contained in src
+Date: Fri, 21 May 2021 07:11:17 +0000
+Message-ID: <123873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123872/commits/44a41a2e11d8e08045ad2ab09830c00865848496
-X-GitHub-Login: stephank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123873
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Michael Roitzsch <reactorcontrol@icloud.com>
----
- pkgs/applications/virtualization/qemu/default.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+###### Motivation for this change
+It fails :-)
 
-diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
-index f471ac8c064b..0a9de4eb10a7 100644
---- a/pkgs/applications/virtualization/qemu/default.nix
-+++ b/pkgs/applications/virtualization/qemu/default.nix
-@@ -103,10 +103,17 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
--  # Otherwise tries to ensure /var/run exists.
-   postPatch = ''
-+    # Otherwise tries to ensure /var/run exists.
-     sed -i "/install_subdir('run', install_dir: get_option('localstatedir'))/d" \
-         qga/meson.build
-+
-+    # TODO: On aarch64-darwin, we automatically codesign everything, but qemu
-+    # needs specific entitlements and does its own signing. This codesign
-+    # command fails, but we have no fix at the moment, so this disables it.
-+    # This means `-accel hvf` is broken for now, on aarch64-darwin only.
-+    substituteInPlace meson.build \
-+      --replace 'if exe_sign' 'if false'
-   '';
- 
-   preConfigure = ''
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] N/A NixOS
+   - [ ] macOS
+   - [ ] N/A other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123873
+base-commit: 2b12bace86395e8356efdd0d5081be57d5434e9f
