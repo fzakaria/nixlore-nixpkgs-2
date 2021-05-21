@@ -1,42 +1,30 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosquitto: use libwebsockets 4.x
-Date: Fri, 21 May 2021 19:34:15 +0000
-Message-ID: <123917.c846203036@nixpkgs.nixlore.dev>
-In-Reply-To: <123917@nixpkgs.nixlore.dev>
-References: <123917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/solanum: init
+Date: Fri, 21 May 2021 19:35:49 +0000
+Message-ID: <123828.rc637180190@nixpkgs.nixlore.dev>
+In-Reply-To: <123828.rc637176360@nixpkgs.nixlore.dev>
+References: <123828@nixpkgs.nixlore.dev> <123828.rc637176360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123917#issuecomment-846203036
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123828#discussion_r637180190
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, this doesn't seem to work. Converted to draft PR.
+> diff --git a/nixos/modules/services/networking/solanum.nix b/nixos/modules/services/networking/solanum.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +
+> +  ###### implementation
+> +
+> +  config = mkIf cfg.enable (lib.mkMerge [
+> +    {
+> +      systemd.services.solanum = {
+> +        description = "Solanum IRC daemon";
+> +        wantedBy = [ "network.target" ];
 
-I've tried this in the following way:
+WantedBy multi-user.target
+After network.target
 
-```
-# mosquitto.conf
-log_type debug
-listener 9001
-protocol websockets
-```
-
-With the change to 4.x:
-```
-$ mosquitto -c mosquitto.conf -v
-1621625844: mosquitto version 2.0.10 starting
-1621625844: Config loaded from mosquitto.conf.
-1621625844: Opening websockets listen socket on port 9001.
-1621625844: Error: Unable to start any listening sockets, exiting.
-```
-
-Without the change (with libwebsockets 3.1):
-```
-$ mosquitto -c mosquitto.conf -v
-1621625919: mosquitto version 2.0.10 starting
-1621625919: Config loaded from mosquitto.conf.
-1621625919: Opening websockets listen socket on port 9001.
-1621625919: mosquitto version 2.0.10 running
-```
+IMO
