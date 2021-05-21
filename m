@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs-modes: add buildInputs override for erlang
-Date: Fri, 21 May 2021 17:49:16 +0000
-Message-ID: <123911.c846132861@nixpkgs.nixlore.dev>
-In-Reply-To: <123911@nixpkgs.nixlore.dev>
-References: <123911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tremor-rs: 0.11.1 -> 0.11.2
+Date: Fri, 21 May 2021 17:49:53 +0000
+Message-ID: <123700.merged.1621619393@nixpkgs.nixlore.dev>
+In-Reply-To: <123700@nixpkgs.nixlore.dev>
+References: <123700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123911#issuecomment-846132861
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123700
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/529
+Merged into staging-next as fc5270551202548990cea87767f32b889a2ef9d3.
