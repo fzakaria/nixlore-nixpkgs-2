@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] glibmm: don't manually enableParallelBuilding
-Date: Fri, 21 May 2021 22:04:07 +0000
-Message-ID: <123934.patch.058854e4e0db@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] gtkmm: don't manually enableParallelBuilding
+Date: Fri, 21 May 2021 22:04:08 +0000
+Message-ID: <123934.patch.f6d6908898d3@nixpkgs.nixlore.dev>
 In-Reply-To: <123934@nixpkgs.nixlore.dev>
 References: <123934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/058854e4e0db0b72e09a659e34cdbc3576db8110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/f6d6908898d335673451c00829385b602ca3d5b1
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 This is automatic for Meson builds.
 ---
- pkgs/development/libraries/glibmm/default.nix | 2 --
+ pkgs/development/libraries/gtkmm/3.x.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/glibmm/default.nix b/pkgs/development/libraries/glibmm/default.nix
-index 9c4488a04a97..344fcb43eba0 100644
---- a/pkgs/development/libraries/glibmm/default.nix
-+++ b/pkgs/development/libraries/glibmm/default.nix
-@@ -24,8 +24,6 @@ stdenv.mkDerivation rec {
-   ]);
-   propagatedBuildInputs = [ glib libsigcxx ];
+diff --git a/pkgs/development/libraries/gtkmm/3.x.nix b/pkgs/development/libraries/gtkmm/3.x.nix
+index 1e5932c3854e..0f6811815f60 100644
+--- a/pkgs/development/libraries/gtkmm/3.x.nix
++++ b/pkgs/development/libraries/gtkmm/3.x.nix
+@@ -16,8 +16,6 @@ stdenv.mkDerivation rec {
+ 
+   propagatedBuildInputs = [ glibmm gtk3 atkmm cairomm pangomm ];
  
 -  enableParallelBuilding = true;
 -
-   doCheck = false; # fails. one test needs the net, another /etc/fstab
+   # https://bugzilla.gnome.org/show_bug.cgi?id=764521
+   doCheck = false;
  
-   passthru = {
