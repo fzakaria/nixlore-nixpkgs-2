@@ -1,67 +1,22 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boops: init at 1.4.0
-Date: Fri, 21 May 2021 22:44:10 +0000
-Message-ID: <123940.patch.6ceed3e9c674@nixpkgs.nixlore.dev>
-In-Reply-To: <123940@nixpkgs.nixlore.dev>
-References: <123940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] firefox: take LLVM tools from buildStdenv
+Date: Fri, 21 May 2021 22:45:12 +0000
+Message-ID: <123886.c846297386@nixpkgs.nixlore.dev>
+In-Reply-To: <123886@nixpkgs.nixlore.dev>
+References: <123886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123940/commits/6ceed3e9c6740b991a12bc046bb9433f8d0e9c09
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123886#issuecomment-846297386
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/boops/default.nix | 28 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/applications/audio/boops/default.nix
+You bring up valid points, but I think this is the lowest-impact change we can make which has the least chance of breaking it in a different way which is what I am looking for in a staging-next PR. I'd say we do the other changes on master next and maybe backport them to 21.05.
 
-diff --git a/pkgs/applications/audio/boops/default.nix b/pkgs/applications/audio/boops/default.nix
-new file mode 100644
-index 000000000000..ce6c4d1723fc
---- /dev/null
-+++ b/pkgs/applications/audio/boops/default.nix
-@@ -0,0 +1,28 @@
-+{ stdenv, lib, fetchFromGitHub, xorg, cairo, lv2, libsndfile, pkg-config }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "boops";
-+  version = "1.4.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "sjaehn";
-+    repo = "BOops";
-+    rev = version;
-+    sha256 = "1kkp6s431pjb1qrg1dq8ak3lj0ksqnxsij9jg6biscpfgbmaqdcq";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [
-+    xorg.libX11 cairo lv2 libsndfile
-+  ];
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/sjaehn/BOops";
-+    description = "Sound glitch effect sequencer LV2 plugin";
-+    maintainers = [ maintainers.magnetophon ];
-+    platforms = platforms.linux;
-+    license = licenses.gpl3Plus;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ec1fefce9c22..5f39e468fbb4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22673,6 +22673,8 @@ in
- 
-   bookworm = callPackage ../applications/office/bookworm { };
- 
-+  boops = callPackage ../applications/audio/boops { };
-+
-   CHOWTapeModel = callPackage ../applications/audio/CHOWTapeModel { };
- 
-   chromium = callPackage ../applications/networking/browsers/chromium (config.chromium or {});
+Confirmed this fixes the build on `x86_64-linux` at least:
+
+````
+$ nix-store -r /nix/store/yy5r4b1xk5v6x4lq3gnvc5ahby5r1wva-firefox-88.0.1.drv
+/nix/store/xcxhfncn3rbk2qj7jxcsg3cgz8pzgmbz-firefox-88.0.1
+````
