@@ -1,27 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gdk-pixbuf: support cross-compilation by disabling introspection and gtk_doc
-Date: Fri, 21 May 2021 21:56:22 +0000
-Message-ID: <123927.rc637254419@nixpkgs.nixlore.dev>
+Date: Fri, 21 May 2021 21:57:31 +0000
+Message-ID: <123927.rc637254802@nixpkgs.nixlore.dev>
 In-Reply-To: <123927.patch.4a98b2f40e50@nixpkgs.nixlore.dev>
 References: <123927@nixpkgs.nixlore.dev> <123927.patch.4a98b2f40e50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123927#discussion_r637254419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123927#discussion_r637254802
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/gdk-pixbuf/default.nix b/pkgs/development/libraries/gdk-pixbuf/default.nix
-> @@ -44,16 +48,18 @@ stdenv.mkDerivation rec {
+> @@ -17,16 +17,20 @@
 > [...]
->      # for man pages
->      libxslt
->      docbook-xsl-nons
->      docbook_xml_dtd_43
-> -  ] ++ lib.optional stdenv.isDarwin fixDarwinDylibNames;
-> +  ] ++ lib.optional stdenv.isDarwin fixDarwinDylibNames
-> +    ++ lib.optionals withIntrospection [
-> +    gi-docgen
+>  stdenv.mkDerivation rec {
+>    pname = "gdk-pixbuf";
+>    version = "2.42.6";
+>  
+> -  outputs = [ "out" "dev" "man" "devdoc" "installedTests" ];
+> +  outputs = [ "out" "dev" "man" ]
+> +    ++ lib.optional withGtkDoc "devdoc"
+> +    ++ lib.optional (stdenv.buildPlatform == stdenv.hostPlatform) "installedTests";
 
-Huh, is this still not cross-compatible? It should not rely on introspection.
+Installed tests are only run at runtime (on host) so I do not see why they should not cross-compile.
