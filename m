@@ -1,48 +1,34 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] Revert "Revert "hwdata: 0.344 -> 0.347""
-Date: Fri, 21 May 2021 22:05:19 +0000
-Message-ID: <123934.patch.21541fc97cd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] gnutar: fix cross compilation on darwin
+Date: Fri, 21 May 2021 22:05:20 +0000
+Message-ID: <123934.patch.0a5dcc9840ee@nixpkgs.nixlore.dev>
 In-Reply-To: <123934@nixpkgs.nixlore.dev>
 References: <123934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/21541fc97cd154c2c9b396334f451e008c36aa09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123934/commits/0a5dcc9840ee52170fb0eccb5cac819753a0b452
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit f070de253cf7bf071f313a8a1a0222d2adaee59f.
 ---
- pkgs/os-specific/linux/hwdata/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/archivers/gnutar/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/hwdata/default.nix b/pkgs/os-specific/linux/hwdata/default.nix
-index bd52f37e62f8..f700bf035de8 100644
---- a/pkgs/os-specific/linux/hwdata/default.nix
-+++ b/pkgs/os-specific/linux/hwdata/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/archivers/gnutar/default.nix b/pkgs/tools/archivers/gnutar/default.nix
+index 5f456f922172..fcc92e673a55 100644
+--- a/pkgs/tools/archivers/gnutar/default.nix
++++ b/pkgs/tools/archivers/gnutar/default.nix
+@@ -30,9 +30,8 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "hwdata";
--  version = "0.344";
-+  version = "0.347";
+   outputs = [ "out" "info" ];
  
-   src = fetchFromGitHub {
-     owner = "vcrhonek";
-     repo = "hwdata";
-     rev = "v${version}";
--    sha256 = "0rsnm94r814shr86jk6f2323i1n4p58inkgkx7362yz9k4a8ir7a";
-+    sha256 = "19kmz25zq6qqs67ppqhws4mh3qf6zrp55cpyxyw36q95yjdcqp21";
-   };
+-  buildInputs = [ ]
+-    ++ lib.optional stdenv.isLinux acl
+-    ++ lib.optional stdenv.isDarwin autoreconfHook;
++  nativeBuildInputs = lib.optional stdenv.isDarwin autoreconfHook;
++  buildInputs = lib.optional stdenv.isLinux acl;
  
-   preConfigure = "patchShebangs ./configure";
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
- 
-   outputHashMode = "recursive";
-   outputHashAlgo = "sha256";
--  outputHash = "011lyldzskfb4sfn4i7qyyq3i4gaf1v9yfbc82889cabka0n4nfz";
-+  outputHash = "0haaczd6pi9q2vdlvbwn7100sb87zsy64z94xhpbmlari4vzjmz0";
- 
-   meta = {
-     homepage = "https://github.com/vcrhonek/hwdata";
+   # May have some issues with root compilation because the bootstrap tool
+   # cannot be used as a login shell for now.
