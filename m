@@ -1,21 +1,24 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "dguibert" <dguibert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: prioritize safer auth methods over fingerprints
-Date: Fri, 21 May 2021 19:21:00 +0000
-Message-ID: <122674.c846191769@nixpkgs.nixlore.dev>
-In-Reply-To: <122674@nixpkgs.nixlore.dev>
-References: <122674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocaml csvtool: init at 2.4
+Date: Fri, 21 May 2021 19:30:11 +0000
+Message-ID: <122855.rc637175475@nixpkgs.nixlore.dev>
+In-Reply-To: <122855.rc637050864@nixpkgs.nixlore.dev>
+References: <122855@nixpkgs.nixlore.dev> <122855.rc637050864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122674#issuecomment-846191769
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122855#discussion_r637175475
+X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/pkgs/development/ocaml-modules/csv/csvtool.nix b/pkgs/development/ocaml-modules/csv/csvtool.nix
+> @@ -0,0 +1,16 @@
+> +{ lib, buildDunePackage, ocaml, csv, ocaml_lwt, uutf }:
+> +
+> +if !lib.versionAtLeast ocaml.version "4.02"
+> +then throw "csvtool is not available for OCaml ${ocaml.version}"
+> +else
+> +
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+ok, applied
