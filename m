@@ -1,17 +1,20 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirtd: fix ovmf for aarch64
-Date: Fri, 21 May 2021 00:34:23 +0000
-Message-ID: <123583.r665003043@nixpkgs.nixlore.dev>
-In-Reply-To: <123583@nixpkgs.nixlore.dev>
-References: <123583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] sage: update tests to adapt to matplotlib and sphinx upgrades
+Date: Fri, 21 May 2021 00:37:05 +0000
+Message-ID: <123698.c845571463@nixpkgs.nixlore.dev>
+In-Reply-To: <123698@nixpkgs.nixlore.dev>
+References: <123698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123583#pullrequestreview-665003043
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123698#issuecomment-845571463
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 123698` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: samueldr <samueldr@users.noreply.github.com>
+  2 packages built:
+
+- sage
+- sageWithDoc
