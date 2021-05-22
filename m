@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "chvp" <chvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] eid-mw: 4.4.27 -> 5.0.21
-Date: Sat, 22 May 2021 10:27:15 +0000
-Message-ID: <122247.rc637385916@nixpkgs.nixlore.dev>
-In-Reply-To: <122247.patch.cabfc153d5a8@nixpkgs.nixlore.dev>
-References: <122247@nixpkgs.nixlore.dev> <122247.patch.cabfc153d5a8@nixpkgs.nixlore.dev>
+Date: Sat, 22 May 2021 10:29:20 +0000
+Message-ID: <122247.rc637386171@nixpkgs.nixlore.dev>
+In-Reply-To: <122247.rc637385916@nixpkgs.nixlore.dev>
+References: <122247@nixpkgs.nixlore.dev> <122247.rc637385916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122247#discussion_r637385916
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122247#discussion_r637386171
+X-GitHub-Login: chvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +  # pinentry uses hardcoded `/usr/bin/pinentry`, so use the built-in (uglier) dialogs for pinentry.
 
-Why are we not patching this path?
+It didn't seem worth it to introduce a custom patch for something that is not actually required.
