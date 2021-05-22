@@ -1,15 +1,15 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.hnix: Patch to fix broken location annotations
-Date: Sat, 22 May 2021 11:33:21 +0000
-Message-ID: <123991.merged.1621683201@nixpkgs.nixlore.dev>
-In-Reply-To: <123991@nixpkgs.nixlore.dev>
-References: <123991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glibc: allow to build position-independent static executable
+Date: Sat, 22 May 2021 11:35:29 +0000
+Message-ID: <123989.c846395356@nixpkgs.nixlore.dev>
+In-Reply-To: <123989@nixpkgs.nixlore.dev>
+References: <123989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123991
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123989#issuecomment-846395356
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as e5341ffbb912e1857161ec38c51001280fcb5135.
+Ha! It works now. After compiling glibc from source I could pin-point the assertion that broke the execution.
