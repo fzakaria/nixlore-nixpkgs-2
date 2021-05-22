@@ -1,28 +1,28 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] python3Packages.pyroute2-ipset: init at 0.6.1
-Date: Sat, 22 May 2021 22:33:52 +0000
-Message-ID: <124079.patch.c64126b658a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] python3Packages.pyroute2-protocols: init at 0.6.1
+Date: Sat, 22 May 2021 22:33:53 +0000
+Message-ID: <124079.patch.c48ebb385f55@nixpkgs.nixlore.dev>
 In-Reply-To: <124079@nixpkgs.nixlore.dev>
 References: <124079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124079/commits/c64126b658a5243742c14761c443842358e6df09
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124079/commits/c48ebb385f55ae2e18b48c1e7a342e562ca1316a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyroute2-ipset/default.nix | 35 +++++++++++++++++++
+ .../pyroute2-protocols/default.nix            | 35 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyroute2-ipset/default.nix
+ create mode 100644 pkgs/development/python-modules/pyroute2-protocols/default.nix
 
-diff --git a/pkgs/development/python-modules/pyroute2-ipset/default.nix b/pkgs/development/python-modules/pyroute2-ipset/default.nix
+diff --git a/pkgs/development/python-modules/pyroute2-protocols/default.nix b/pkgs/development/python-modules/pyroute2-protocols/default.nix
 new file mode 100644
-index 000000000000..5ea6c7ce5d4d
+index 000000000000..389ca2ab44d0
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyroute2-ipset/default.nix
++++ b/pkgs/development/python-modules/pyroute2-protocols/default.nix
 @@ -0,0 +1,35 @@
 +{ lib
 +, buildPythonPackage
@@ -31,13 +31,13 @@ index 000000000000..5ea6c7ce5d4d
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyroute2-ipset";
++  pname = "pyroute2-protocols";
 +  version = "0.6.1";
 +
 +  src = fetchPypi {
-+    pname = "pyroute2.ipset";
++    pname = "pyroute2.protocols";
 +    inherit version;
-+    sha256 = "1d5l9f028y7fjfbxpp5wls9ffdgrln24dlz8k4p11b5n445liakx";
++    sha256 = "16c22ygyxdn1mhnd2f34q9b2mqa27klk6di91w27ycb3aczmadlm";
 +  };
 +
 +  propagatedBuildInputs = [
@@ -48,11 +48,11 @@ index 000000000000..5ea6c7ce5d4d
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "pr2modules.ipset"
++    "pr2modules.protocols"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Ipset module for pyroute2";
++    description = "Protocols module for pyroute2";
 +    homepage = "https://github.com/svinota/pyroute2";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ fab ];
@@ -60,14 +60,14 @@ index 000000000000..5ea6c7ce5d4d
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0362cd20db71..99557154c6b2 100644
+index 99557154c6b2..b5a2257ae504 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6168,6 +6168,8 @@ in {
+@@ -6170,6 +6170,8 @@ in {
  
-   pyroute2-ipdb = callPackage ../development/python-modules/pyroute2-ipdb { };
+   pyroute2-ipset = callPackage ../development/python-modules/pyroute2-ipset { };
  
-+  pyroute2-ipset = callPackage ../development/python-modules/pyroute2-ipset { };
++  pyroute2-protocols = callPackage ../development/python-modules/pyroute2-protocols { };
 +
    pyrr = callPackage ../development/python-modules/pyrr { };
  
