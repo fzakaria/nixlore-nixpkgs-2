@@ -1,21 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "jnetod" <jnetod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginxModules.video-thumbextractor: update to unstable and switch to ffmpeg_4
-Date: Sat, 22 May 2021 02:14:47 +0000
-Message-ID: <123881.r666143219@nixpkgs.nixlore.dev>
-In-Reply-To: <123881@nixpkgs.nixlore.dev>
-References: <123881@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.bacpypes: 0.18.1 -> 0.18.4
+Date: Sat, 22 May 2021 02:21:23 +0000
+Message-ID: <123953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123881#pullrequestreview-666143219
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123953
+X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-diff LGTM
+ZHF: #122042
 
-would like for someone to test this scenario
+###### Things done
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123953
+base-commit: 8c9a799bca055b9e4b324ae31ec8bc81957819ce
