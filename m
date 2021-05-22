@@ -1,17 +1,19 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: 0.19.3 -> 0.19.5
-Date: Sat, 22 May 2021 21:01:58 +0000
-Message-ID: <123874.r666210823@nixpkgs.nixlore.dev>
-In-Reply-To: <123874@nixpkgs.nixlore.dev>
-References: <123874@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.vdf:_3.3_=E2=86=92_3.4?=
+Date: Sat, 22 May 2021 21:04:11 +0000
+Message-ID: <124048.r666210924@nixpkgs.nixlore.dev>
+In-Reply-To: <124048@nixpkgs.nixlore.dev>
+References: <124048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123874#pullrequestreview-666210823
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124048#pullrequestreview-666210924
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+`nixpkgs-review` happy for me, macos 10.15, nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
