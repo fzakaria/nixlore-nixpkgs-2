@@ -1,24 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maubot: init at 0.1.1
-Date: Sat, 22 May 2021 23:35:07 +0000
-Message-ID: <123760.rc637462881@nixpkgs.nixlore.dev>
-In-Reply-To: <123760.rc637458561@nixpkgs.nixlore.dev>
-References: <123760@nixpkgs.nixlore.dev> <123760.rc637458561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sssd: 1.16.4 -> 1.16.5
+Date: Sat, 22 May 2021 23:44:47 +0000
+Message-ID: <123993.r666217575@nixpkgs.nixlore.dev>
+In-Reply-To: <123993@nixpkgs.nixlore.dev>
+References: <123993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123760#discussion_r637462881
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123993#pullrequestreview-666217575
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -5271,6 +5271,8 @@ in {
->  
->    prompt_toolkit = callPackage ../development/python-modules/prompt_toolkit { };
->  
-> +  prompt_toolkit1 = callPackage ../development/python-modules/prompt_toolkit/1.nix { };
+Approved.
 
-Yeah, shit is on fire. :shrug: 
+`nixpkgs-review` happy nixos x86_64 inc nixos test.
 
-We don't need to merge this, I'm not sure I want to use it myself. I just thought I'd package it up openly instead of just for myself, but I haven't had time or place to try it out.
+Reviewed-by: risicle <risicle@users.noreply.github.com>
