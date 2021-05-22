@@ -1,32 +1,31 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caffeine-ng: set 'meta.mainProgram'
-Date: Sat, 22 May 2021 17:14:14 +0000
-Message-ID: <124047@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caffeine-ng: set 'meta.mainProgram'
+Date: Sat, 22 May 2021 17:14:15 +0000
+Message-ID: <124047.patch.2e32481b359c@nixpkgs.nixlore.dev>
+In-Reply-To: <124047@nixpkgs.nixlore.dev>
+References: <124047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124047/commits/2e32481b359c6d5bceafade086a6c99cde531ed6
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This allows doing `nix run nixpkgs#caffeine-ng`.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124047
-base-commit: c912d30f6505fa3ceb0a1a1cd28f66086a386101
+ pkgs/tools/X11/caffeine-ng/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/tools/X11/caffeine-ng/default.nix b/pkgs/tools/X11/caffeine-ng/default.nix
+index 4f709ee9db08..8493d312eb47 100644
+--- a/pkgs/tools/X11/caffeine-ng/default.nix
++++ b/pkgs/tools/X11/caffeine-ng/default.nix
+@@ -43,6 +43,7 @@ python3Packages.buildPythonApplication rec {
+   '';
+ 
+   meta = with lib; {
++    mainProgram = "caffeine";
+     maintainers = with maintainers; [ marzipankaiser ];
+     description = "Status bar application to temporarily inhibit screensaver and sleep mode";
+     homepage = "https://github.com/caffeine-ng/caffeine-ng";
