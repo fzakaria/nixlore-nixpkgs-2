@@ -1,25 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "bhankas" <bhankas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] add vim plugins
-Date: Sat, 22 May 2021 14:30:49 +0000
-Message-ID: <123920.rc637410774@nixpkgs.nixlore.dev>
-In-Reply-To: <123920.rc637296190@nixpkgs.nixlore.dev>
-References: <123920@nixpkgs.nixlore.dev> <123920.rc637296190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xh: 0.9.2 -> 0.10.0
+Date: Sat, 22 May 2021 14:31:24 +0000
+Message-ID: <124034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123920#discussion_r637410774
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124034
+X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-> @@ -5661,7 +5745,7 @@ final: prev:
->        owner = "flazz";
->        repo = "vim-colorschemes";
->        rev = "fd8f122cef604330c96a6a6e434682dbdfb878c9";
-> -      sha256 = "1cg8q7w0vgl73aw1b9zz0zh5vw5d2pm8pm54fhfzva4azg56f416";
-> +      sha256 = "0kpsf6j20fgblc8vhqn7ymr52v2d1h52vc7rbxmxfwdm80nvv3g5";
+###### Motivation for this change
+Upstream update
 
-```suggestion
-      sha256 = "1cg8q7w0vgl73aw1b9zz0zh5vw5d2pm8pm54fhfzva4azg56f416";
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124034
+base-commit: 2b5910ac631f755832381cdbdf7aa93f18d45d4e
