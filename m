@@ -1,37 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "RonanMacF" <RonanMacF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caf: 0.18.1 -> 0.18.3
-Date: Sat, 22 May 2021 08:46:16 +0000
-Message-ID: <123988.c846376529@nixpkgs.nixlore.dev>
-In-Reply-To: <123988@nixpkgs.nixlore.dev>
-References: <123988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] add vim plugins
+Date: Sat, 22 May 2021 09:05:17 +0000
+Message-ID: <123920.rc637377758@nixpkgs.nixlore.dev>
+In-Reply-To: <123920.rc637296190@nixpkgs.nixlore.dev>
+References: <123920@nixpkgs.nixlore.dev> <123920.rc637296190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123988#issuecomment-846376529
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123920#discussion_r637377758
+X-GitHub-Login: RonanMacF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123988` at 15af55eb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+> @@ -5661,7 +5745,7 @@ final: prev:
+>        owner = "flazz";
+>        repo = "vim-colorschemes";
+>        rev = "fd8f122cef604330c96a6a6e434682dbdfb878c9";
+> -      sha256 = "1cg8q7w0vgl73aw1b9zz0zh5vw5d2pm8pm54fhfzva4azg56f416";
+> +      sha256 = "0kpsf6j20fgblc8vhqn7ymr52v2d1h52vc7rbxmxfwdm80nvv3g5";
 
-  1 package skipped due to time constraints:
-
-- zeek (python38Packages.zeek)
-
-  2 packages built successfully:
-
-- caf
-- python39Packages.zeek
-
---------
-
-Result of `nixpkgs-review pr 123988` at 15af55eb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package skipped due to time constraints:
-
-- python39Packages.zeek
-
-  2 packages built successfully:
-
-- caf
-- zeek (python38Packages.zeek)
+not sure how that occurred, anyways have kept it as 1cg8q7w0vgl73aw1b9zz0zh5vw5d2pm8pm54fhfzva4azg56f416
