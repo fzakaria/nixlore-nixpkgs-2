@@ -1,25 +1,25 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] glibc: allow to build position-independent static executable
-Date: Sat, 22 May 2021 11:57:10 +0000
-Message-ID: <123989.rc637394881@nixpkgs.nixlore.dev>
-In-Reply-To: <123989.patch.602b5f8747e6@nixpkgs.nixlore.dev>
-References: <123989@nixpkgs.nixlore.dev> <123989.patch.602b5f8747e6@nixpkgs.nixlore.dev>
+Date: Sat, 22 May 2021 11:59:02 +0000
+Message-ID: <123989.rc637395054@nixpkgs.nixlore.dev>
+In-Reply-To: <123989.patch.61c74e1aee1b@nixpkgs.nixlore.dev>
+References: <123989@nixpkgs.nixlore.dev> <123989.patch.61c74e1aee1b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123989#discussion_r637394881
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123989#discussion_r637395054
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
-> @@ -52,6 +52,11 @@ if [[ "${NIX_ENFORCE_PURITY:-}" = 1 && -n "${NIX_STORE:-}"
->                  # Using a dynamic linker for static binaries can lead to crashes.
->                  # This was observed for rust binaries.
->                  setDynamicLinker=0
-> +                if [[ "$p" = -static-pie ]]; then
-> +                    # At least glibc does not support RPATH in static binaries:
-> +                    # https://github.com/bminor/glibc/blob/49e182c7376b0fa30c18d0b7003a8e84624494c0/elf/get-dynamic-info.h#L141
-> +                    NIX_DONT_SET_RPATH_@suffixSalt@=1
+> diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+> @@ -153,6 +153,8 @@ stdenv.mkDerivation ({
+>        "--enable-add-ons"
+>        "--sysconfdir=/etc"
+>        "--enable-stackguard-randomization"
+> +      "--enable-static-pie"
+> +      "--enable-bind-now"
 
-I am still waiting for the stdenv rebuild to check if this works.
+Static pie needs this. It is also a security hardening know as full-relo: https://ctf101.org/binary-exploitation/relocation-read-only/
+
+This is know close to what Archlinux has in its gcc.
