@@ -1,16 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pull request template: cleanup
-Date: Sat, 22 May 2021 16:57:34 +0000
-Message-ID: <117537.c846435560@nixpkgs.nixlore.dev>
-In-Reply-To: <117537@nixpkgs.nixlore.dev>
-References: <117537@nixpkgs.nixlore.dev>
+Subject: Re: luksroot: blockers for 21.05
+Date: Sat, 22 May 2021 17:31:32 +0000
+Message-ID: <117449.c846439999@nixpkgs.nixlore.dev>
+In-Reply-To: <117449@nixpkgs.nixlore.dev>
+References: <117449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117537#issuecomment-846435560
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117449#issuecomment-846439999
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes to all I'd say.   
-Maybe not the library if the fallout is handled by us and there's no intended user-visible change because of it.
+Has there been any progress?
