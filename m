@@ -1,26 +1,33 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Revert nixExperimental / nixFlakes changes and deprecate nixFlakes attribute
-Date: Sat, 22 May 2021 05:50:35 +0000
-Message-ID: <123898.c846355425@nixpkgs.nixlore.dev>
-In-Reply-To: <123898@nixpkgs.nixlore.dev>
-References: <123898@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages: Add maintainer expipiplus1
+Date: Sat, 22 May 2021 05:52:21 +0000
+Message-ID: <123975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123898#issuecomment-846355425
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123975
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm sorry for the inconvenience this might have caused. My intention was not to undermine upstream, just to improve usability.
+Me and my packages. Some already have maintainers which I have left as
+is.
 
-Though I have a question for you @roberth.
-If a maintainer of chromium requests our `ungoogled-chromium` package to  be removed because it does not reflect the status quo of the upstream project, will we remove `ungoogled-chromium` from our package set?
-I guess we would not. It is open source and we're free to create modified packages to fulfill the needs of our community.
+###### Motivation for this change
 
-I don't want to say we should not remove nixFlakes. I understand that it might cause wrong expectations, as I took an existing attribute and changed its meaning.
-But if your general stance is that upstream should be entitled to dictate downstream modifications of their software, I find that questionable.
+###### Things done
 
-If some members of the community benefit of a modified package, it should be legitimate to have a discussion about it.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-There were concerns about wrong expectation. Those could also have been solved for example by changing the packages description or changing the attribute to something like `unstableNixWithFlakes` to make it very clear that this variation is still unstable.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123975
+base-commit: 830ef6422f643d5c639fd79bca834c726787ec51
