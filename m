@@ -1,32 +1,69 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "Tom McLaughlin" <tom@codedown.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] init: octave_kernel at 0.32.0, metakernel at 0.27.5
-Date: Sat, 22 May 2021 01:10:01 +0000
-Message-ID: <123948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] init: metakernel at 0.27.5
+Date: Sat, 22 May 2021 01:10:02 +0000
+Message-ID: <123948.patch.d026185c79ee@nixpkgs.nixlore.dev>
+In-Reply-To: <123948@nixpkgs.nixlore.dev>
+References: <123948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123948/commits/d026185c79eebdc94d64a167e026fd60e1f26e7e
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Init the Octave Jupyter kernel. Needed to add the Python `metakernel` package as a dependency as well.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions (Ubuntu 20.04)
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123948
-base-commit: 23c5d04f5673785a0d2c3c8a5737eeea871873ee
+ .../python-modules/metakernel/default.nix     | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/metakernel/default.nix
+
+diff --git a/pkgs/development/python-modules/metakernel/default.nix b/pkgs/development/python-modules/metakernel/default.nix
+new file mode 100644
+index 000000000000..eec3da25e0f2
+--- /dev/null
++++ b/pkgs/development/python-modules/metakernel/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, ipykernel
++, isPy27
++, mock
++, pytest
++}:
++
++buildPythonPackage rec {
++  pname = "metakernel";
++  version = "0.27.5";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "0aqq9zil6h7kxsg3v2008nr6lv47qvcsash8qzmi1xh6r4x606zy";
++  };
++
++  propagatedBuildInputs = [ ipykernel ];
++
++  # Tests hang, so disable
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Jupyter/IPython Kernel Tools";
++    homepage = "https://github.com/Calysto/metakernel";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ thomasjm ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f331e80124b1..8e2ee354243f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4220,6 +4220,8 @@ in {
+ 
+   mesonpep517 = callPackage ../development/python-modules/mesonpep517 { };
+ 
++  metakernel = callPackage ../development/python-modules/metakernel { };
++
+   metar = callPackage ../development/python-modules/metar { };
+ 
+   mezzanine = callPackage ../development/python-modules/mezzanine { };
