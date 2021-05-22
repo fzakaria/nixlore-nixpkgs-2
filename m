@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/botamusique: init
-Date: Sat, 22 May 2021 23:02:16 +0000
-Message-ID: <121626.rc637460314@nixpkgs.nixlore.dev>
+Date: Sat, 22 May 2021 23:07:54 +0000
+Message-ID: <121626.rc637460702@nixpkgs.nixlore.dev>
 In-Reply-To: <121626.rc637459063@nixpkgs.nixlore.dev>
 References: <121626@nixpkgs.nixlore.dev> <121626.rc637459063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121626#discussion_r637460314
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121626#discussion_r637460702
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  options.services.botamusique = {
 > +    enable = mkEnableOption "botamusique";
 
-Updated, thanks!
+Oh didn't realize that it constructed the description. sorry!
