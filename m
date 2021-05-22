@@ -1,30 +1,27 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airwindows: init at unstable-2022-01-29
-Date: Sat, 22 May 2021 02:51:23 +0000
-Message-ID: <123954.rc637343579@nixpkgs.nixlore.dev>
-In-Reply-To: <123954.patch.3ddec205563c@nixpkgs.nixlore.dev>
-References: <123954@nixpkgs.nixlore.dev> <123954.patch.3ddec205563c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.bacpypes: 0.18.1 -> 0.18.4
+Date: Sat, 22 May 2021 02:51:35 +0000
+Message-ID: <123953.rc637343596@nixpkgs.nixlore.dev>
+In-Reply-To: <123953.rc637340924@nixpkgs.nixlore.dev>
+References: <123953@nixpkgs.nixlore.dev> <123953.rc637340924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123954#discussion_r637343579
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123953#discussion_r637343596
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/airwindows/default.nix b/pkgs/applications/audio/airwindows/default.nix
-> @@ -0,0 +1,61 @@
+> diff --git a/pkgs/development/python-modules/bacpypes/default.nix b/pkgs/development/python-modules/bacpypes/default.nix
+> @@ -1,15 +1,16 @@
 > [...]
-> +    name = "vstsdk366_27_06_2016_build_61";
-> +    src = requireFile {
-> +      name = "${name}.zip";
-> +      url = "https://www.steinberg.net/sdk_downloads/vstsdk366_27_06_2016_build_61.zip";
-> +      sha256 = "05gsr13bpi2hhp34rvhllsvmn44rqvmjdpg9fsgfzgylfkz0kiki";
-> +    };
-> +    nativeBuildInputs = [ unzip ];
-> +    installPhase = "cp -r . $out";
+> -, wheel, pytestCheckHook, pytestrunner }:
+> +, wheel, pytestCheckHook, pytestrunner, pythonAtLeast }:
+>  
+>  buildPythonPackage rec {
+> -  version = "0.18.1";
+> +  version = "0.18.4";
+>    pname = "bacpypes";
+> +  disabled = pythonAtLeast "3.9";
 
-When I add ``license = lib.licenses.unfree;`` here, as [suggested](https://github.com/NixOS/nixpkgs/pull/89084#discussion_r431676581) by @OPNA2608  I get:
-```
-error: cannot coerce a set to a string, at /home/bart/source/nixpkgs/pkgs/stdenv/generic/make-derivation.nix:201:11
-```
+this looks right
