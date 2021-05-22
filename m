@@ -1,31 +1,48 @@
-From: "sophrosyne97" <sophrosyne97@users.noreply.github.com>
+From: "sophrosyne97" <joshuaortiz@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lite: fix build error
-Date: Sat, 22 May 2021 17:10:19 +0000
-Message-ID: <124046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lite: fix build error
+Date: Sat, 22 May 2021 17:10:20 +0000
+Message-ID: <124046.patch.8780e8ddb005@nixpkgs.nixlore.dev>
+In-Reply-To: <124046@nixpkgs.nixlore.dev>
+References: <124046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124046/commits/8780e8ddb005921c2331a5b4fd888715fff8c07a
 X-GitHub-Login: sophrosyne97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124046
-base-commit: c912d30f6505fa3ceb0a1a1cd28f66086a386101
+ pkgs/applications/editors/lite/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/lite/default.nix b/pkgs/applications/editors/lite/default.nix
+index a313ea18212f..5ed1603ba8a8 100644
+--- a/pkgs/applications/editors/lite/default.nix
++++ b/pkgs/applications/editors/lite/default.nix
+@@ -4,6 +4,7 @@
+ , lua52Packages
+ , pkg-config
+ , makeWrapper
++, openlibm
+ } :
+ 
+ stdenv.mkDerivation rec {
+@@ -19,7 +20,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ makeWrapper pkg-config ];
+ 
+-  buildInputs = [ SDL2 lua52Packages.lua ];
++  buildInputs = [ SDL2 lua52Packages.lua openlibm ];
+ 
+   postPatch = ''
+     # use system Lua 5.2
+@@ -34,7 +35,7 @@ stdenv.mkDerivation rec {
+     # extracted and adapted from build.sh
+     CC=$NIX_CC/bin/cc
+     CFLAGS="-Wall -O3 -g -std=gnu11 -Isrc -DLUA_USE_POPEN $(pkg-config --cflags lua sdl2)"
+-    LDFLAGS="$(pkg-config --libs lua sdl2)"
++    LDFLAGS="$(pkg-config --libs lua sdl2 openlibm)"
+     for f in $(find src -name "*.c"); do
+       $CC -c $CFLAGS $f -o "''${f//\//_}.o"
+     done
