@@ -1,48 +1,52 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] podman: add systemd to LD_LIBRARY_PATH for journald log driver
-Date: Sat, 22 May 2021 09:16:52 +0000
-Message-ID: <123997.patch.b71086499de8@nixpkgs.nixlore.dev>
-In-Reply-To: <123997@nixpkgs.nixlore.dev>
-References: <123997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glibc: allow to build position-independent static executable
+Date: Sat, 22 May 2021 09:21:16 +0000
+Message-ID: <123989.c846380692@nixpkgs.nixlore.dev>
+In-Reply-To: <123989@nixpkgs.nixlore.dev>
+References: <123989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123997/commits/b71086499de8644780bbe59dd31d1eb3d04f3c06
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123989#issuecomment-846380692
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/podman/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Also @Ericson2314 claims static-pie support, it is not quite true yet: https://news.ycombinator.com/item?id=23657020
+Not sure if glibc support is incomplete but I still cannot create a simple static application with it:
+```c
+#include <stdio.h>
 
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index c8b8467def5c..beaeb890a195 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , pkg-config
- , installShellFiles
-+, makeWrapper
- , buildGoModule
- , gpgme
- , lvm2
-@@ -36,7 +37,7 @@ buildGoModule rec {
- 
-   outputs = [ "out" "man" ];
- 
--  nativeBuildInputs = [ pkg-config go-md2man installShellFiles ];
-+  nativeBuildInputs = [ pkg-config go-md2man installShellFiles makeWrapper ];
- 
-   buildInputs = lib.optionals stdenv.isLinux [
-     btrfs-progs
-@@ -69,6 +70,8 @@ buildGoModule rec {
-     installShellCompletion --zsh completions/zsh/*
-     MANDIR=$man/share/man make install.man-nobuild
-   '' + lib.optionalString stdenv.isLinux ''
-+    wrapProgram $out/bin/podman \
-+      --prefix LD_LIBRARY_PATH : "${lib.getLib systemd}/lib"
-     install -Dm644 contrib/tmpfile/podman.conf -t $out/lib/tmpfiles.d
-     install -Dm644 contrib/systemd/system/podman.{socket,service} -t $out/lib/systemd/system
-   '' + ''
+int main() {
+    printf("main: %p\n", main);
+    return 0;
+}
+```
+```nix
+with import <nixpkgs> {};
+stdenv.mkDerivation {
+  name = "env";
+  nativeBuildInputs = [
+    bashInteractive
+  ];
+  buildInputs = [
+    glibc.static
+  ];
+}
+```
+```console
+$ gcc -static-pie -o main main.c
+$ gdb ./main
+Reading symbols from ./main...
+(gdb) r
+Starting program: /tmp/tmp.kSRlP5T372/solo5/main
+
+Program received signal SIGSEGV, Segmentation fault.
+0x00007ffff7f5115c in __dcigettext ()
+(gdb) bt
+#0  0x00007ffff7f5115c in __dcigettext ()
+#1  0x00007ffff7f502ce in __assert_fail ()
+#2  0x00007ffff7f90415 in _dl_relocate_static_pie ()
+#3  0x00007ffff7f4f3b8 in __libc_start_main ()
+#4  0x00007ffff7f4ee1a in _start () at ../sysdeps/x86_64/start.S:120
+```
