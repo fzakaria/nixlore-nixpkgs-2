@@ -1,25 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] top-level/release-haskell.nix: test static linking as well
-Date: Sat, 22 May 2021 13:08:49 +0000
-Message-ID: <124025.rc637402215@nixpkgs.nixlore.dev>
-In-Reply-To: <124025.patch.0fddf5bd5a3e@nixpkgs.nixlore.dev>
-References: <124025@nixpkgs.nixlore.dev> <124025.patch.0fddf5bd5a3e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] mjolnir: init at 1.1.20, nixos/mjolnir: init, nixos/pantalaimon: init
+Date: Sat, 22 May 2021 13:10:49 +0000
+Message-ID: <123896.c846406344@nixpkgs.nixlore.dev>
+In-Reply-To: <123896@nixpkgs.nixlore.dev>
+References: <123896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124025#discussion_r637402215
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123896#issuecomment-846406344
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
-> @@ -93,6 +96,16 @@ let
->          writers = testPlatforms.writers;
->        };
->  
-> +      # test some statically linked packages to catch regressions
-> +      # and get some cache going for static compilation with GHC
-> +      pkgsStatic.haskellPackages = {
-> +        inherit (staticHaskellPackagesPlatforms)
+@symphorien I've added the option to define multiple instances of pantalaimon. With the `headless` option enabled pantalaimon is compatible with bots (like mjolnir) and when the option is disabled a systemd-user service is available.
 
-any suggestions on changes to this list? It shouldn't be too big, but some packages which are a) important and b) unlikely to break (or will degrade the quality of haskellPackages significantly if they break). Also maybe some kind of smaller tool which is a bit more complicated than `hello` could be a good idea.
+I've tested both variants (headless "bot" mode with mjolnir and the regular mode on my laptop with fractal as a client). Fractal was able to display messages in encrypted rooms. Verification with `panctl` worked out of the box.
+
+When enabling pantalaimon in mjolnir, a new pantalaimon instance "mjolnir" is created and configured for headless-mode.
