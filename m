@@ -1,35 +1,38 @@
-From: "kimat" <kimat@users.noreply.github.com>
+From: "Kimat Boven" <kimat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmrig: 6.6.1 -> 6.12.1
-Date: Sat, 22 May 2021 13:30:34 +0000
-Message-ID: <124028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmrig: 6.6.1 -> 6.12.1
+Date: Sat, 22 May 2021 13:30:35 +0000
+Message-ID: <124028.patch.a1b2c8a66860@nixpkgs.nixlore.dev>
+In-Reply-To: <124028@nixpkgs.nixlore.dev>
+References: <124028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124028/commits/a1b2c8a66860066ee3f24fcfa64bd93badf7a3f5
 X-GitHub-Login: kimat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[CHANGELOG](https://github.com/xmrig/xmrig/blob/master/CHANGELOG.md#v6121)
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-124028]$ ./results/xmrig/bin/xmrig --version
-XMRig 6.12.1
-```
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124028
-base-commit: 32faecd2dc287c0f4bfcb87a097caa54cae1d798
+ pkgs/applications/misc/xmrig/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/xmrig/default.nix b/pkgs/applications/misc/xmrig/default.nix
+index 35a19cb3063e..fc96a01e8ef9 100644
+--- a/pkgs/applications/misc/xmrig/default.nix
++++ b/pkgs/applications/misc/xmrig/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xmrig";
+-  version = "6.6.1";
++  version = "6.12.1";
+ 
+   src = fetchFromGitHub {
+     owner = "xmrig";
+     repo = "xmrig";
+     rev = "v${version}";
+-    sha256 = "03phq1c6fylvkg5x7l0bskspr9jdfx61jy67yx2lxhymqgpbf64z";
++    sha256 = "0bi8zzicss93g54kd8ivwfaq75mpwx5vbnl4dh422lrmwpj3v2fl";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
