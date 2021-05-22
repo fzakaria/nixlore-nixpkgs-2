@@ -1,29 +1,35 @@
-From: "piegames" <git@piegames.de>
+From: "sbruder" <sbruder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] CODEOWNERS: Add GNOME
-Date: Sat, 22 May 2021 10:13:20 +0000
-Message-ID: <124005.patch.57ee64942663@nixpkgs.nixlore.dev>
-In-Reply-To: <124005@nixpkgs.nixlore.dev>
-References: <124005@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xvidcore: 1.3.5 -> 1.3.7
+Date: Sat, 22 May 2021 10:20:30 +0000
+Message-ID: <124006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124005/commits/57ee649426639fb882cdfd97131b8ab38deb6c46
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124006
+X-GitHub-Login: sbruder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/CODEOWNERS | 3 +++
- 1 file changed, 3 insertions(+)
+This also switches to the new upstream URL, since the old one is
+deprecated and does not provide current versions.
 
-diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-index 256abac7b413..dc9eb2a2a6ea 100644
---- a/.github/CODEOWNERS
-+++ b/.github/CODEOWNERS
-@@ -224,3 +224,6 @@
- 
- # Cinnamon
- /pkgs/desktops/cinnamon @mkg20001
-+
-+# GNOME
-+/pkgs/desktops/gnome            @NixOS/GNOME
+###### Motivation for this change
+
+Version 1.3.5 segfaults at initialisation with binutils ≥ 2.31.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124006
+base-commit: 73ca6652d1b00fa10fa9766fbca01fe032883842
