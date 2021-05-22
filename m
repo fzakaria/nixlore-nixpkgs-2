@@ -1,31 +1,33 @@
-From: "Nicolas Dudebout" <nicolas.dudebout@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] stlink-gui: add top level entry
-Date: Sat, 22 May 2021 11:18:07 +0000
-Message-ID: <124017.patch.6412e5710605@nixpkgs.nixlore.dev>
-In-Reply-To: <124017@nixpkgs.nixlore.dev>
-References: <124017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.hass-nabucasa: 0.43.0 -> 0.43.1
+Date: Sat, 22 May 2021 11:19:01 +0000
+Message-ID: <124018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124017/commits/6412e57106057e6a4df6fa921ba659bf5dbe07c5
-X-GitHub-Login: dudebout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124018
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It ensures it gets built by Hydra.
----
- pkgs/top-level/all-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+Update to latest upstream release 0.43.1
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 464f34d2fa92..aaa5174791a6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17925,6 +17925,7 @@ in
-   stfl = callPackage ../development/libraries/stfl { };
- 
-   stlink = callPackage ../development/tools/misc/stlink { };
-+  stlink-gui = callPackage ../development/tools/misc/stlink { withGUI = true; };
- 
-   stegseek = callPackage ../tools/security/stegseek {};
- 
+Change log: https://github.com/NabuCasa/hass-nabucasa/releases/tag/0.43.1
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124018
+base-commit: bb35b1c11806b31e1e298e24b47224c9756b7e11
