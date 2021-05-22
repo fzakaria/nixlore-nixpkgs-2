@@ -1,36 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] corosync: 3.1.2 -> 3.1.3
-Date: Sat, 22 May 2021 09:28:01 +0000
-Message-ID: <123998.patch.a31e653403ba@nixpkgs.nixlore.dev>
-In-Reply-To: <123998@nixpkgs.nixlore.dev>
-References: <123998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sssd: 1.16.4 -> 1.16.5
+Date: Sat, 22 May 2021 09:31:31 +0000
+Message-ID: <123993.c846381921@nixpkgs.nixlore.dev>
+In-Reply-To: <123993@nixpkgs.nixlore.dev>
+References: <123993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123998/commits/a31e653403ba11ac484568778a3252433a58d63f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123993#issuecomment-846381921
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/corosync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 123993` at 8370a809 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/corosync/default.nix b/pkgs/servers/corosync/default.nix
-index 97b9f12b8f99..26060150df00 100644
---- a/pkgs/servers/corosync/default.nix
-+++ b/pkgs/servers/corosync/default.nix
-@@ -10,11 +10,11 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "corosync";
--  version = "3.1.2";
-+  version = "3.1.3";
- 
-   src = fetchurl {
-     url = "http://build.clusterlabs.org/corosync/releases/${pname}-${version}.tar.gz";
--    sha256 = "sha256-eAypUbDeGa3GKF/wJ602dyTW5FlkvjWeCRXT6h0d4zw=";
-+    sha256 = "sha256-UlwF1DmWh52yJ4c9SbpaoVaV/L65r4dQ238M3/+Esps=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper pkg-config ];
+  2 packages built successfully:
+
+- autofs5
+- sssd
+
+--------
+
+Result of `nixpkgs-review pr 123993` at 8370a809 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- autofs5
+- sssd
+
+  2 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+pkg-config is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/os-specific/linux/sssd/default.nix:66:3:
+```
+   |
+66 |   buildInputs = [ augeas dnsutils c-ares curl cyrus_sasl ding-libs libnl libunistring nss
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+doxygen is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/os-specific/linux/sssd/default.nix:66:3:
+```
+   |
+66 |   buildInputs = [ augeas dnsutils c-ares curl cyrus_sasl ding-libs libnl libunistring nss
+   |   ^
+```
