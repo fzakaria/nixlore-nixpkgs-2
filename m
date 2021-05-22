@@ -1,21 +1,30 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.cocotb: 1.5.1 -> 1.5.2
-Date: Fri, 21 May 2021 20:58:23 +0000
-Message-ID: <116168.c846256255@nixpkgs.nixlore.dev>
-In-Reply-To: <116168@nixpkgs.nixlore.dev>
-References: <116168@nixpkgs.nixlore.dev>
+Date: Sat, 22 May 2021 02:05:38 +0000
+Message-ID: <116168.rc637339149@nixpkgs.nixlore.dev>
+In-Reply-To: <116168.patch.0f2201119b41@nixpkgs.nixlore.dev>
+References: <116168@nixpkgs.nixlore.dev> <116168.patch.0f2201119b41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116168#issuecomment-846256255
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116168#discussion_r637339149
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sigh.
+> diff --git a/pkgs/development/python-modules/cocotb/default.nix b/pkgs/development/python-modules/cocotb/default.nix
+> @@ -1,19 +1,28 @@
+> [...]
+> +    inherit pname version;
+> +    sha256 = "9f4f3e6eb9caeb479e98d604770645b57469cd25b39e28df1916ffcd593efbe6";
+>    };
+>  
+> -  propagatedBuildInputs = [
+> -    setuptools
+> -  ];
+> +  buildInputs = [ setuptools setuptools_scm ];
 
+```suggestion
+  nativeBuildInputs = [ setuptools-scm ];
+  buildInputs = [ setuptools ];
 ```
-ModuleNotFoundError: No module named 'cocotb_bus'
-```
-
-At least one of the `cocotb` tests expects `cocotb-bus`. Could either disable the test or do something super-weird to bootstrap the build of `cocotb-bus` with a `cocotb-bus`-less build of `cocotb` and _then_ use that to build the final user-facing `cocotb`. I'm not sure how much people would approve of that though.
