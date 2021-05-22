@@ -1,31 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.construct: 2.10.63 -> 2.10.67
-Date: Sat, 22 May 2021 11:09:06 +0000
-Message-ID: <124016@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.construct: 2.10.63 -> 2.10.67
+Date: Sat, 22 May 2021 11:09:07 +0000
+Message-ID: <124016.patch.b324cb863fd6@nixpkgs.nixlore.dev>
+In-Reply-To: <124016@nixpkgs.nixlore.dev>
+References: <124016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124016/commits/b324cb863fd6a6c3603f0b8d0c14bf4809e3f00a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.10.67
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124016
-base-commit: 0de023b4f9d4aeef16d5a46fa5c52b7e9352c881
+ pkgs/development/python-modules/construct/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/construct/default.nix b/pkgs/development/python-modules/construct/default.nix
+index 3a3a3d327189..06805e0482c7 100644
+--- a/pkgs/development/python-modules/construct/default.nix
++++ b/pkgs/development/python-modules/construct/default.nix
+@@ -5,7 +5,7 @@
+ 
+ buildPythonPackage rec {
+   pname   = "construct";
+-  version = "2.10.63";
++  version = "2.10.67";
+ 
+   disabled = pythonOlder "3.6";
+ 
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
+     owner  = pname;
+     repo   = pname;
+     rev    = "v${version}";
+-    sha256 = "0dnj815qdxrn0q6bpwsmkca2jy02gjy6d3amqg4y6gha1kc1mymv";
++    sha256 = "sha256-XP+vjR4tW+v2iUSNSTAz2d2+R4eMTBZoIBMXcmrkkdk=";
+   };
+ 
+   # not an explicit dependency, but it's imported by an entrypoint
