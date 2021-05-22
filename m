@@ -1,23 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] add vim plugins
-Date: Sat, 22 May 2021 11:11:01 +0000
-Message-ID: <123920.rc637390169@nixpkgs.nixlore.dev>
-In-Reply-To: <123920.rc637296190@nixpkgs.nixlore.dev>
-References: <123920@nixpkgs.nixlore.dev> <123920.rc637296190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] comby: init at 1.5.1
+Date: Sat, 22 May 2021 11:11:19 +0000
+Message-ID: <123986.rc637390206@nixpkgs.nixlore.dev>
+In-Reply-To: <123986.patch.6decbaa747c1@nixpkgs.nixlore.dev>
+References: <123986@nixpkgs.nixlore.dev> <123986.patch.6decbaa747c1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123920#discussion_r637390169
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123986#discussion_r637390206
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-> @@ -5661,7 +5745,7 @@ final: prev:
->        owner = "flazz";
->        repo = "vim-colorschemes";
->        rev = "fd8f122cef604330c96a6a6e434682dbdfb878c9";
-> -      sha256 = "1cg8q7w0vgl73aw1b9zz0zh5vw5d2pm8pm54fhfzva4azg56f416";
-> +      sha256 = "0kpsf6j20fgblc8vhqn7ymr52v2d1h52vc7rbxmxfwdm80nvv3g5";
+> diff --git a/pkgs/development/tools/comby/default.nix b/pkgs/development/tools/comby/default.nix
+> @@ -0,0 +1,50 @@
+> +{ pkgs, ocamlPackages, fetchFromGitHub, lib }:
+> +let
+> +  mkCombyPackage = { pname }:
+> +    ocamlPackages.buildDunePackage rec {
+> +      inherit pname;
+> +      version = "1.5.1";
+> +      useDune2 = true;
+> +      minimumOcamlVersion = "4.11.0";
 
-If ofborg is telling it is wrong it needs to be updated. Also please resolve the merge conflict.
+According to opam.
+
+```suggestion
+      minimumOcamlVersion = "4.08.1";
+```
