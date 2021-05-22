@@ -1,17 +1,29 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Request: Runescape (3)
-Date: Sat, 22 May 2021 22:44:31 +0000
-Message-ID: <124069.c846472320@nixpkgs.nixlore.dev>
-In-Reply-To: <124069@nixpkgs.nixlore.dev>
-References: <124069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] iso-image: Fix issues with UEFI installer image
+Date: Sat, 22 May 2021 22:46:26 +0000
+Message-ID: <124076.rc637459005@nixpkgs.nixlore.dev>
+In-Reply-To: <124076.patch.ca0ebe3cb1d5@nixpkgs.nixlore.dev>
+References: <124076@nixpkgs.nixlore.dev> <124076.patch.ca0ebe3cb1d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124069#issuecomment-846472320
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124076#discussion_r637459005
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem :slightly_smiling_face:. I'll try to see if I can put together an update script that can be used by [nixpkgs-update](https://github.com/ryantm/nixpkgs-update), but for now the NUR repo is probably the best option.
+> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
+> @@ -403,7 +421,9 @@ let
+>        mkdir ./boot
+>        cp -p "${config.boot.kernelPackages.kernel}/${config.system.boot.loader.kernelFile}" \
+>          "${config.system.build.initialRamdisk}/${config.system.boot.loader.initrdFile}" ./boot/
+> -      touch --date=@0 ./EFI ./boot
+> +
+> +      # Rewrite dates for everything in the FS
+> +      find . -exec touch --date=@$DATE '{}' ';'
 
-One thing to note though is that I currently have a PR open to rename my repo from `metadark` -> `kira-bruneau`: https://github.com/nix-community/NUR/pull/361
+```suggestion
+      find . -exec touch --date=2000-01-01 {} +
+```
+
+to process more than one file at once
