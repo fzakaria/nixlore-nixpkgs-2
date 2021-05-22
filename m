@@ -1,27 +1,27 @@
-From: "NomisIV" <NomisIV@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdfonts-patcher: init at v2.1.0
-Date: Sat, 22 May 2021 22:54:19 +0000
-Message-ID: <124042.rc637459642@nixpkgs.nixlore.dev>
-In-Reply-To: <124042.rc637451590@nixpkgs.nixlore.dev>
-References: <124042@nixpkgs.nixlore.dev> <124042.rc637451590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Extend writeShellScript and friends
+Date: Sat, 22 May 2021 22:54:50 +0000
+Message-ID: <123608.rc637459706@nixpkgs.nixlore.dev>
+In-Reply-To: <123608.rc637453246@nixpkgs.nixlore.dev>
+References: <123608@nixpkgs.nixlore.dev> <123608.rc637453246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124042#discussion_r637459642
-X-GitHub-Login: NomisIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123608#discussion_r637459706
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/nerdfonts-patcher/default.nix b/pkgs/data/fonts/nerdfonts-patcher/default.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+> @@ -1,5 +1,31 @@
 > [...]
-> +    python3
-> +    fontforge
-> +  ];
-> +
-> +  buildPhase = ''
-> +    runHook preBuild
-> +    mkdir -p $out/share/fonts
-> +    find ${toString patchFont}/share/fonts/**/*.ttf -exec python font-patcher ${glyphFlags} -o $out/share/fonts/ {} \;
+> +  bash = { 
+> +    preamble = "#!${lib.getBin bash}/bin/bash"; 
+> +    checkPhase = ''
+> +      ${lib.getBin bash}/bin/bash -n $out
+> +    '';
+> +  };
+> +  zsh = { 
+> +    preamble = "#!${lib.getBin zsh}/bin/zsh";
 
-Good one. I'll fix this tomorrow
+Created a quick and dirty proof of concept in #124080.
