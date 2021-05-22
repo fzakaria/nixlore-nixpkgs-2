@@ -1,17 +1,17 @@
 From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Installation Iso dropping into grub prompt on boot
-Date: Sat, 22 May 2021 20:13:04 +0000
-Message-ID: <123376.c846457998@nixpkgs.nixlore.dev>
+Date: Sat, 22 May 2021 20:19:47 +0000
+Message-ID: <123376.c846458708@nixpkgs.nixlore.dev>
 In-Reply-To: <123376@nixpkgs.nixlore.dev>
 References: <123376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123376#issuecomment-846457998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123376#issuecomment-846458708
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if there's also a combination knock-on effects of failure states not being handled the same way.
+(Since there were no links to the commit)
 
-I don't have any *failure-inducing* hardware to test with, but my gut feeling tells me that on GRUB 2.04 failures would be much softer and things *tried* to continue, while on 2.06 it looks like (hard to tell!) that it might not really try.
+GRUB@[20def1a3c3952982395cd7c3ea7e78638527962b](https://git.savannah.gnu.org/cgit/grub.git/commit/?h=20def1a3c3952982395cd7c3ea7e78638527962b)
