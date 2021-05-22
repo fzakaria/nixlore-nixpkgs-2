@@ -1,109 +1,65 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Ashe" <Ashe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unscd: init at 0.53
-Date: Sat, 22 May 2021 12:22:21 +0000
-Message-ID: <124019.c846400708@nixpkgs.nixlore.dev>
-In-Reply-To: <124019@nixpkgs.nixlore.dev>
-References: <124019@nixpkgs.nixlore.dev>
+Subject: Re: Runelite cannot enable GPU plugin (AMD hardware?)
+Date: Sat, 22 May 2021 12:23:00 +0000
+Message-ID: <123827.c846400787@nixpkgs.nixlore.dev>
+In-Reply-To: <123827@nixpkgs.nixlore.dev>
+References: <123827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124019#issuecomment-846400708
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123827#issuecomment-846400787
+X-GitHub-Login: Ashe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124019` at c8578d23 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+More information (not sure if its a hardware thing or a general thing): It seems that the launcher for runelite downloads these 'missing' libraries into `.runelite` as shown below. I wonder if this issue with the GPU is because of some NixOS-specific issues with runelite being installed and not having access. 
 
-  1 package failed to build:
-
-- nixos-install-tools
-
-  1 package built successfully:
-
-- unscd
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 124019` at c8578d23 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- nixos-install-tools
-
-  2 packages built successfully:
-
-- tests.trivial
-- unscd
-
-  7 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/os-specific/linux/unscd/default.nix:19:5:
+I believe setting the following fixed the missing `libgluegen` error, but there's still the error with regards to `GLProfile` in the original post.
 ```
-   |
-19 |     (fetchpatch {
-   |     ^
+LD_LIBRARY_PATH=~/.runelite/repository2:$LD_LIBRARY_PATH
 ```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/os-specific/linux/unscd/default.nix:48:3:
+These are the libraries inside `.runelite/repository2`
 ```
-   |
-48 |   installPhase = ''
-   |   ^
+~/.runelite/repository2
+❯ tree
+.
+├── aopalliance-1.0.jar
+├── archive-patcher-1.0.jar
+├── client-1.7.8.1.jar
+├── client-patch-1.7.8.1.jar
+├── commons-csv-1.4.jar
+├── commons-lang3-3.7.jar
+├── commons-text-1.2.jar
+├── discord-1.4.jar
+├── gluegen-rt-2.4.0-rc-20200429.jar
+├── gluegen-rt-2.4.0-rc-20200429-natives-linux-amd64.jar
+├── gluegen-rt-2.4.0-rc-20200429-natives-windows-amd64.jar
+├── gluegen-rt-2.4.0-rc-20200429-natives-windows-i586.jar
+├── gluegen-rt-natives-macosx-2.4.0-rc-20210117.jar
+├── gson-2.8.5.jar
+├── guava-23.2-jre.jar
+├── guice-4.1.0-no_aop.jar
+├── http-api-1.7.8.1.jar
+├── javax.inject-1.jar
+├── jna-4.5.1.jar
+├── jna-platform-4.5.1.jar
+├── jocl-1.0.jar
+├── jocl-1.0-macos-arm64.jar
+├── jocl-1.0-macos-x64.jar
+├── jogl-all-2.4.0-rc-20200429.jar
+├── jogl-all-2.4.0-rc-20200429-natives-linux-amd64.jar
+├── jogl-all-2.4.0-rc-20200429-natives-windows-amd64.jar
+├── jogl-all-2.4.0-rc-20200429-natives-windows-i586.jar
+├── jogl-all-natives-macosx-2.4.0-rc-20210117.jar
+├── jopt-simple-5.0.1.jar
+├── jsr305-3.0.2.jar
+├── logback-classic-1.2.3.jar
+├── logback-core-1.2.3.jar
+├── okhttp-3.7.0.jar
+├── okio-1.12.0.jar
+├── runelite-api-1.7.8.1.jar
+├── slf4j-api-1.7.25.jar
+├── substance-8.0.02.jar
+└── trident-1.5.00.jar
 ```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/os-specific/linux/unscd/default.nix:39:3:
-```
-   |
-39 |   buildPhase = ''
-   |   ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/os-specific/linux/unscd/default.nix:23:5:
-```
-   |
-23 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/os-specific/linux/unscd/default.nix:27:5:
-```
-   |
-27 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/os-specific/linux/unscd/default.nix:31:5:
-```
-   |
-31 |     (fetchpatch {
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/os-specific/linux/unscd/default.nix:18:5:
-```
-   |
-18 |     ./remove-old-socket.diff
-   |     ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
