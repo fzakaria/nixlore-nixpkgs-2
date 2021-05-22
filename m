@@ -1,33 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] README.md: mention SEPA transfers
-Date: Sat, 22 May 2021 21:34:49 +0000
-Message-ID: <124070.patch.19b491249ca0@nixpkgs.nixlore.dev>
-In-Reply-To: <124070@nixpkgs.nixlore.dev>
-References: <124070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sublime4: init at 4107
+Date: Sat, 22 May 2021 21:42:49 +0000
+Message-ID: <124057.rc637453925@nixpkgs.nixlore.dev>
+In-Reply-To: <124057.rc637452652@nixpkgs.nixlore.dev>
+References: <124057@nixpkgs.nixlore.dev> <124057.rc637452652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124070/commits/19b491249ca0dc0733b351e154030cebeef9f442
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124057#discussion_r637453925
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They don't incur a fee and should thus be preferred.
----
- README.md | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/editors/sublime/4/common.nix b/pkgs/applications/editors/sublime/4/common.nix
+> @@ -0,0 +1,148 @@
+> [...]
+> +
+> +      runHook postInstall
+> +    '';
+> +
+> +    dontWrapGApps = true; # non-standard location, need to wrap the executables manually
+> +
+> +    postFixup = ''
+> +      sed -i 's#/usr/bin/pkexec#pkexec\x00\x00\x00\x00\x00\x00\x00\x00\x00#g' "$out/${primaryBinary}"
 
-diff --git a/README.md b/README.md
-index 8f52d9150053..048c1421ca37 100644
---- a/README.md
-+++ b/README.md
-@@ -97,7 +97,8 @@ Foundation](https://nixos.org/nixos/foundation.html). To ensure the
- continuity and expansion of the NixOS infrastructure, we are looking
- for donations to our organization.
- 
--You can donate to the NixOS foundation by using Open Collective:
-+You can donate to the NixOS foundation through [SEPA bank
-+transfers](https://nixos.org/donate.html) or by using Open Collective:
- 
- <a href="https://opencollective.com/nixos#support"><img src="https://opencollective.com/nixos/tiers/supporter.svg?width=890" /></a>
- 
+(This is the same problem as https://github.com/NixOS/nixpkgs/pull/10517#issuecomment-150702971 by @demin-dmitriy)
