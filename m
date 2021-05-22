@@ -1,15 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "NomisIV" <NomisIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] powerline-mem-segment: init at 2.4.1
-Date: Sat, 22 May 2021 22:44:21 +0000
-Message-ID: <123978.r666215304@nixpkgs.nixlore.dev>
-In-Reply-To: <123978@nixpkgs.nixlore.dev>
-References: <123978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdfonts-patcher: init at v2.1.0
+Date: Sat, 22 May 2021 22:49:12 +0000
+Message-ID: <124042.rc637459234@nixpkgs.nixlore.dev>
+In-Reply-To: <124042.rc637452006@nixpkgs.nixlore.dev>
+References: <124042@nixpkgs.nixlore.dev> <124042.rc637452006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123978#pullrequestreview-666215304
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124042#discussion_r637459234
+X-GitHub-Login: NomisIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-please also check that tests are running.
+> diff --git a/pkgs/data/fonts/nerdfonts-patcher/default.nix b/pkgs/data/fonts/nerdfonts-patcher/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +assert (patchFont != null);
+> +assert (fontName != null);
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = fontName + "-nerd-font";
+> +  version = "v2.1.0";
+> +  
+> +  src = fetchFromGitHub {
+
+I have tried this before, and it doesn't work. I think it comes down to the icon sets needing to be downloaded as well.
