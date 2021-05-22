@@ -1,44 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lab: 0.21.0 -> 0.22.0
-Date: Sat, 22 May 2021 06:37:45 +0000
-Message-ID: <123981.patch.04cb517e7d63@nixpkgs.nixlore.dev>
-In-Reply-To: <123981@nixpkgs.nixlore.dev>
-References: <123981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fzf: 0.27.0 -> 0.27.1
+Date: Sat, 22 May 2021 06:40:17 +0000
+Message-ID: <123982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123981/commits/04cb517e7d635cd163fdc626adc8b310a8b9542d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123982
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/lab/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://github.com/junegunn/fzf/releases/tag/0.27.1
 
-diff --git a/pkgs/applications/version-management/git-and-tools/lab/default.nix b/pkgs/applications/version-management/git-and-tools/lab/default.nix
-index 856ee616efb7..a373d3dbf897 100644
---- a/pkgs/applications/version-management/git-and-tools/lab/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/lab/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "lab";
--  version = "0.21.0";
-+  version = "0.22.0";
- 
-   src = fetchFromGitHub {
-     owner = "zaquestion";
-     repo = "lab";
-     rev = "v${version}";
--    sha256 = "sha256-mkhJmrKpIISd0m0m8fQ9vKuEr6h23BBxK6yo5fB+xcA=";
-+    sha256 = "sha256-CyXEmlsc40JtwDjRYNWqN+3cuoG8K07jAQdd1rktvS8=";
-   };
- 
-   subPackages = [ "." ];
- 
--  vendorSha256 = "sha256-cf+DVnGjSNV2eZ8S/Vk+VPlykoSjngrQuPeA9IshBUg=";
-+  vendorSha256 = "sha256-PSS7OPbM+XsylqDlWc4h+oZrOua2kSWKLEuyjqo/cxM=";
- 
-   doCheck = false;
- 
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123982
+base-commit: bd62071220ca7fba84859db4b181ce9fa48a3c1a
