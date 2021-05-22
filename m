@@ -1,36 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiohomekit: 0.2.61 -> 0.2.62
-Date: Sat, 22 May 2021 23:03:49 +0000
-Message-ID: <124083@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiohomekit: 0.2.61 -> 0.2.62
+Date: Sat, 22 May 2021 23:03:50 +0000
+Message-ID: <124083.patch.6bad6bcdeb94@nixpkgs.nixlore.dev>
+In-Reply-To: <124083@nixpkgs.nixlore.dev>
+References: <124083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124083/commits/6bad6bcdeb943028589a031f84e5587180eb1c1e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.2.62
-
-Change log: https://github.com/Jc2k/aiohomekit/compare/0.2.61...0.2.62
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/50981
-- Target Home Assistant release: current (only dependency update, no code changes)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124083
-base-commit: 5b511ca6f33ac0a5b0eda435e05aa4465d1ee79c
+ pkgs/development/python-modules/aiohomekit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiohomekit/default.nix b/pkgs/development/python-modules/aiohomekit/default.nix
+index f9afbe22c917..2d76d033231d 100644
+--- a/pkgs/development/python-modules/aiohomekit/default.nix
++++ b/pkgs/development/python-modules/aiohomekit/default.nix
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiohomekit";
+-  version = "0.2.61";
++  version = "0.2.62";
+   format = "pyproject";
+   disabled = pythonAtLeast "3.9";
+ 
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "Jc2k";
+     repo = pname;
+     rev = version;
+-    sha256 = "047ql5a4i4354jgr8xr2waim8j522z58vbfi7aa62jqc9l8jzxzk";
++    sha256 = "sha256-01IzeR0iukPTkz8I7h93wZkgjz6flRAJN8unEX6d+cs=";
+   };
+ 
+   nativeBuildInputs = [ poetry ];
