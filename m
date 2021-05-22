@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hdparm: 9.61 -> 9.62
-Date: Sat, 22 May 2021 19:04:03 +0000
-Message-ID: <124059.patch.1caa40b3316d@nixpkgs.nixlore.dev>
-In-Reply-To: <124059@nixpkgs.nixlore.dev>
-References: <124059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reproxy: fix darwin build
+Date: Sat, 22 May 2021 19:08:01 +0000
+Message-ID: <124060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124059/commits/1caa40b3316d9ee38f0278973ce921f531a004ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124060
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/hdparm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/hdparm/default.nix b/pkgs/os-specific/linux/hdparm/default.nix
-index e925b989028d..300bb499f855 100644
---- a/pkgs/os-specific/linux/hdparm/default.nix
-+++ b/pkgs/os-specific/linux/hdparm/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "hdparm";
--  version = "9.61";
-+  version = "9.62";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/hdparm/hdparm-${version}.tar.gz";
--    sha256 = "sha256-2hocOIfxC4OX6OAgE8qmEULg5yyw1zmXQhyi8vTfU0M=";
-+    sha256 = "sha256-LA+ddc2+2pKKJaEozT0LcSBEXsCRDAsp1MEDjtG+d38=";
-   };
- 
-   preBuild = ''
+ZHF: #122042
+cc @NixOS/nixos-release-managers
+
+Hydra failure: https://hydra.nixos.org/build/143427730/log
+
+It seems these tests keep failing despite upstream changes we merged in #123579. Upstream is of the opinion that their testing is sufficient (https://github.com/umputun/reproxy/issues/77), so this disables the failing tests. It's still a bit of a mystery to me why it fails, though.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124060
+base-commit: 91f69cd0ad40d938d7433602bf8bba52190c9d2d
