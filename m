@@ -1,27 +1,24 @@
-From: "iagocq" <iagocq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] adguardhome: add support for platforms other than x86_64-linux
-Date: Sat, 22 May 2021 14:00:01 +0000
-Message-ID: <124026.rc637407523@nixpkgs.nixlore.dev>
-In-Reply-To: <124026.patch.1b01b72d85d7@nixpkgs.nixlore.dev>
-References: <124026@nixpkgs.nixlore.dev> <124026.patch.1b01b72d85d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi-retroarch-advanced-launchers: take `lib` arg
+Date: Sat, 22 May 2021 14:00:13 +0000
+Message-ID: <123624.rc637407544@nixpkgs.nixlore.dev>
+In-Reply-To: <123624.patch.76a63de3dc16@nixpkgs.nixlore.dev>
+References: <123624@nixpkgs.nixlore.dev> <123624.patch.76a63de3dc16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124026#discussion_r637407523
-X-GitHub-Login: iagocq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123624#discussion_r637407544
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -4169,6 +4169,16 @@
-> [...]
->    };
-> +  iagoq = {
-> +    email = "18238046+iagocq@users.noreply.github.com";
-> +    github = "iagocq";
-> +    githubId = 18238046;
-> +    name = "Iago Manoel Brito";
-> +    keys = [{
-> +      longkattributeattributeattributeeyid = "rsa4096/0x35D39F9A9A1BC8DA";
+> diff --git a/pkgs/misc/emulators/retroarch/kodi-advanced-launchers.nix b/pkgs/misc/emulators/retroarch/kodi-advanced-launchers.nix
+> @@ -1,9 +1,7 @@
+> -{ stdenv, pkgs, cores, runtimeShell }:
+> +{ stdenv, pkgs, lib, cores, runtimeShell }:
+>  
+>  assert cores != [];
+>  
+> -with pkgs.lib;
 
-I have no idea how this happened
+You are sure we do not need ``with lib;`` here anymore?
