@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jackett: 0.18.95 -> 0.18.98
-Date: Sat, 22 May 2021 05:52:55 +0000
-Message-ID: <123976.patch.4dd3f39d00f8@nixpkgs.nixlore.dev>
-In-Reply-To: <123976@nixpkgs.nixlore.dev>
-References: <123976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 1.10.2 -> 1.10.3
+Date: Sat, 22 May 2021 05:56:26 +0000
+Message-ID: <123963.merged.1621662986@nixpkgs.nixlore.dev>
+In-Reply-To: <123963@nixpkgs.nixlore.dev>
+References: <123963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123976/commits/4dd3f39d00f8845814389aa099101458a54cdaf0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123963
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jackett/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-index b9c73e602889..ed8ff19ab759 100644
---- a/pkgs/servers/jackett/default.nix
-+++ b/pkgs/servers/jackett/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jackett";
--  version = "0.18.95";
-+  version = "0.18.98";
- 
-   src = fetchurl {
-     url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.Mono.tar.gz";
--    sha256 = "sha256-8TkIixPot4V0h4MBh/+WdrWhjgsqyq9wHQyGyfxqZ6s=";
-+    sha256 = "sha256-zWbeS+pRkpLTKC50yHM1TgTzIVslVdsD4lH6sTzFI4k=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Merged into master as 4d46cb67ad21c068b28618dfa0ffa6fa1aa8b057.
