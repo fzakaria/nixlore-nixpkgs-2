@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] python3Packages.azure*: bump
-Date: Sat, 22 May 2021 14:53:26 +0000
-Message-ID: <123865.merged.1621695206@nixpkgs.nixlore.dev>
-In-Reply-To: <123865@nixpkgs.nixlore.dev>
-References: <123865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] radarr: 3.1.1.4954 -> 3.2.1.5070
+Date: Sat, 22 May 2021 14:53:42 +0000
+Message-ID: <123932.r666187977@nixpkgs.nixlore.dev>
+In-Reply-To: <123932@nixpkgs.nixlore.dev>
+References: <123932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123932#pullrequestreview-666187977
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a4e7e8f1db80aca113a47f61c09cde6a340f2494.
+Approved.
+
+diff LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
