@@ -1,29 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wlrctl: init at 0.2.1
-Date: Sat, 22 May 2021 15:13:17 +0000
-Message-ID: <123848.rc637415275@nixpkgs.nixlore.dev>
-In-Reply-To: <123848.patch.ae21c4657350@nixpkgs.nixlore.dev>
-References: <123848@nixpkgs.nixlore.dev> <123848.patch.ae21c4657350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level/release-haskell.nix: test static linking as well
+Date: Sat, 22 May 2021 15:14:20 +0000
+Message-ID: <124025.rc637415410@nixpkgs.nixlore.dev>
+In-Reply-To: <124025.rc637402215@nixpkgs.nixlore.dev>
+References: <124025@nixpkgs.nixlore.dev> <124025.rc637402215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123848#discussion_r637415275
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124025#discussion_r637415410
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/wayland/wlrctl/default.nix b/pkgs/tools/wayland/wlrctl/default.nix
-> @@ -0,0 +1,23 @@
-> +{ lib, stdenv, fetchFromSourcehut, cmake, meson, pkg-config, libxkbcommon, wayland, scdoc, ninja }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "wlrctl-${version}";
-> +  version = "0.2.1";
-> +  src = fetchFromSourcehut {
+> diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+> @@ -93,6 +96,16 @@ let
+>          writers = testPlatforms.writers;
+>        };
+>  
+> +      # test some statically linked packages to catch regressions
+> +      # and get some cache going for static compilation with GHC
+> +      pkgsStatic.haskellPackages = {
+> +        inherit (staticHaskellPackagesPlatforms)
 
-```suggestion
-  pname = "wlrctl";
-  version = "0.2.1";
-
-  src = fetchFromSourcehut {
-```
+not sure if that fits, but `pandoc` came to my mind
