@@ -1,23 +1,27 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: fix creating ./result symlink for flakes
-Date: Sat, 22 May 2021 11:43:52 +0000
-Message-ID: <123720.rc637393477@nixpkgs.nixlore.dev>
-In-Reply-To: <123720.rc637043835@nixpkgs.nixlore.dev>
-References: <123720@nixpkgs.nixlore.dev> <123720.rc637043835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.1.0 -> 3.3.0
+Date: Sat, 22 May 2021 11:44:13 +0000
+Message-ID: <123900.c846396338@nixpkgs.nixlore.dev>
+In-Reply-To: <123900@nixpkgs.nixlore.dev>
+References: <123900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123720#discussion_r637393477
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123900#issuecomment-846396338
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-> @@ -501,7 +510,7 @@ else # [ -n "$rollback" ]
->          )
->          pathToConfig="$profile"-${systemNumber}-link
->          if [ -z "$targetHost" ]; then
-> -            ln -sT "$pathToConfig" ./result
-> +            ln -sfT "$pathToConfig" ./result
+Hi Anton, welcome to nixpkgs! 🙂 
 
-Seems fine to me, but maybe do it in a separate commit?
+There's a convention here for commit messages / PR titles... in this case they should say `pulumi-bin: 3.1.0 -> 3.3.0`, can you change it please?
+
+BTW I'm getting hash mismatches on NixOS x86_64 e.g.
+
+```
+hash mismatch in fixed-output derivation '/nix/store/lgcklqyad6nwbk43fczkb6syjymdrksv-pulumi-v3.3.0-linux-x64.tar.gz':
+  wanted: sha256:0kcq7zwgbp465lx7p80l5xc50xdmydq32djzis0973hxlkgliiq6
+  got:    sha256:1n3gyhrnmg9rl0hif83cw6cmfl733rw83ghpy1m5vz42h5qcxb2q
+```
+
+Try using [nix-prefetch-url](https://nixos.org/manual/nix/unstable/command-ref/nix-prefetch-url.html) to get the correct hashes.
