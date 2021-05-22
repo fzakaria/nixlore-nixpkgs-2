@@ -1,10 +1,12 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: Add maintainer expipiplus1
-Date: Sat, 22 May 2021 05:52:21 +0000
-Message-ID: <123975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: Add maintainer expipiplus1
+Date: Sat, 22 May 2021 05:52:22 +0000
+Message-ID: <123975.patch.60aa19c76165@nixpkgs.nixlore.dev>
+In-Reply-To: <123975@nixpkgs.nixlore.dev>
+References: <123975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123975/commits/60aa19c761656d2eeed116e5ca622f802e543362
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,22 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Me and my packages. Some already have maintainers which I have left as
 is.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123975
-base-commit: 830ef6422f643d5c639fd79bca834c726787ec51
+ .../configuration-hackage2nix/main.yaml                | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index ab7648a5acb8..178a4375d54d 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -131,6 +131,16 @@ package-maintainers:
+     - pretty-simple
+     - spago
+     - termonad
++  expipiplus1:
++    - VulkanMemoryAllocator
++    - autoapply
++    - exact-real
++    - language-c
++    - orbits
++    - update-nix-fetchgit
++    - vector-sized
++    - vulkan
++    - vulkan-utils
+   Gabriel439:
+     - annah
+     - bench
