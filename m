@@ -1,39 +1,61 @@
 From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] faust2: unstable-2020-08-27 -> 2.30.5
-Date: Sat, 22 May 2021 20:47:05 +0000
-Message-ID: <124063.patch.efe166726f62@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] FaustLive: unstable-dev-2020-08-03 -> 2.5.5
+Date: Sat, 22 May 2021 20:47:06 +0000
+Message-ID: <124063.patch.63dd3bfd04fc@nixpkgs.nixlore.dev>
 In-Reply-To: <124063@nixpkgs.nixlore.dev>
 References: <124063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124063/commits/efe166726f6294663315cb914194d87f1b4acdbb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124063/commits/63dd3bfd04fc97e97c777e887dccea5c3509a97f
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/faust/faust2.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/audio/faust/faustlive.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/audio/faust/faust2.nix b/pkgs/applications/audio/faust/faust2.nix
-index 051caf120fa2..995618af4ce5 100644
---- a/pkgs/applications/audio/faust/faust2.nix
-+++ b/pkgs/applications/audio/faust/faust2.nix
-@@ -20,13 +20,13 @@ with lib.strings;
+diff --git a/pkgs/applications/audio/faust/faustlive.nix b/pkgs/applications/audio/faust/faustlive.nix
+index 20afb6fd7617..2b4602f78cfd 100644
+--- a/pkgs/applications/audio/faust/faustlive.nix
++++ b/pkgs/applications/audio/faust/faustlive.nix
+@@ -1,22 +1,24 @@
+ { lib, stdenv, fetchFromGitHub
+-, llvm, qt48Full, qrencode, libmicrohttpd_0_9_70, libjack2, alsaLib, faust, curl
+-, bc, coreutils, which, libsndfile, pkg-config
++, llvm_10, qt5, qrencode, libmicrohttpd, libjack2, alsaLib, faust, curl
++, bc, coreutils, which, libsndfile, pkg-config, libxcb
+ }:
  
- let
- 
--  version = "unstable-2020-08-27";
-+  version = "2.30.5";
- 
+ stdenv.mkDerivation rec {
+   pname = "faustlive";
+-  version = "unstable-dev-2020-08-03";
++  version = "2.5.5";
    src = fetchFromGitHub {
      owner = "grame-cncm";
-     repo = "faust";
--    rev = "c10f316fa90f338e248787ebf55e3795c3a0d70e";
--    sha256 = "068pm04ddafbsj2r8akdpqyzb0m8mp9ql0rgi83hcqs4ndr8v7sb";
+     repo = "faustlive";
+-    rev = "c16565dc1b616ac0aad7c303c1997fa9e57177ab";
+-    sha256 = "1ys661lp1xwz21vy12kwkg248jvjq1z9w433knkh0ldyy2igvmd5";
 +    rev = version;
-+    sha256 = "0cs52w4rwaj5d8pjak4cxsg02sxvx4y07592nc3ck81clqjmszmm";
++    sha256 = "0qbn05nq170ckycwalkk5fppklc4g457mapr7p7ryrhc1hwzffm9";
      fetchSubmodules = true;
    };
  
++  nativeBuildInputs = [ pkg-config qt5.wrapQtAppsHook ];
++
+   buildInputs = [
+-    llvm qt48Full qrencode libmicrohttpd_0_9_70 libjack2 alsaLib faust curl
+-    bc coreutils which libsndfile pkg-config
++    llvm_10 qt5.qtbase qrencode libmicrohttpd libjack2 alsaLib faust curl
++    bc coreutils which libsndfile libxcb
+   ];
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
+@@ -39,5 +41,6 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://faust.grame.fr/";
+     license = licenses.gpl3;
++    maintainers = with maintainers; [ magnetophon ];
+   };
+ }
