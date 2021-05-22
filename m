@@ -1,27 +1,28 @@
-From: "bhankas" <bhankas@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nyxt: Version 2 pre-release-7 -> 2.0.0
-Date: Sat, 22 May 2021 16:32:33 +0000
-Message-ID: <124024.rc637423696@nixpkgs.nixlore.dev>
-In-Reply-To: <124024.rc637416223@nixpkgs.nixlore.dev>
-References: <124024@nixpkgs.nixlore.dev> <124024.rc637416223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] staticjinja: 1.0.4 -> 2.0.0
+Date: Sat, 22 May 2021 16:35:49 +0000
+Message-ID: <124043.rc637423983@nixpkgs.nixlore.dev>
+In-Reply-To: <124043.patch.1d1efe54cfc1@nixpkgs.nixlore.dev>
+References: <124043@nixpkgs.nixlore.dev> <124043.patch.1d1efe54cfc1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124024#discussion_r637423696
-X-GitHub-Login: bhankas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124043#discussion_r637423983
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lisp-modules/lisp-packages.nix b/pkgs/development/lisp-modules/lisp-packages.nix
-> @@ -194,10 +194,10 @@ let lispPackages = rec {
-> [...]
-> -      rev = "940a5f9a19770771cf29f8fa7505e99c3a242b67";
-> -      sha256 = "sha256:0d5mawka26gwi9nb45x1n33vgskwyn46jrvfz7nzmm2jfaq4ipn6";
-> -      # Version 2 pre-release 7
-> -      # date = "2021-05-06T11:30:27Z";
-> +      rev = "${version}";
-> +      sha256 = "sha256-eSRNfzkAzGTorLjdHo1LQEKLx4ASdv3RGXIFZ5WFIXk=";
-> +      # Version 2.0.0
-> +      # date = "2021-05-20";
+> diff --git a/pkgs/development/python-modules/staticjinja/default.nix b/pkgs/development/python-modules/staticjinja/default.nix
+> @@ -13,7 +13,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "staticjinja";
+> -  version = "1.0.4";
+> +  version = "2.0.0";
+>    format = "pyproject";
+>  
+>    disabled = isPy27; # 0.4.0 drops python2 support
 
-Done!
+```suggestion
+```
+no longer needed
