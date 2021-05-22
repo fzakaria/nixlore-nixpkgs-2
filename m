@@ -1,19 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] containerd: 1.5.1 -> 1.5.2, use buildGoModule
-Date: Sat, 22 May 2021 14:04:58 +0000
-Message-ID: <123741.rc637408031@nixpkgs.nixlore.dev>
-In-Reply-To: <123741.patch.5c12a3b15e08@nixpkgs.nixlore.dev>
-References: <123741@nixpkgs.nixlore.dev> <123741.patch.5c12a3b15e08@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] comby: init at 1.5.1
+Date: Sat, 22 May 2021 14:06:25 +0000
+Message-ID: <123986.rc637408159@nixpkgs.nixlore.dev>
+In-Reply-To: <123986.rc637390474@nixpkgs.nixlore.dev>
+References: <123986@nixpkgs.nixlore.dev> <123986.rc637390474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123741#discussion_r637408031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123986#discussion_r637408159
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/docker/containerd.nix b/pkgs/applications/virtualization/docker/containerd.nix
-> @@ -0,0 +1,57 @@
-> +# this is pinned because it still uses the old buildGoPackage
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -10316,6 +10316,8 @@ in
+>  
+>    cmucl_binary = pkgsi686Linux.callPackage ../development/compilers/cmucl/binary.nix { };
+>  
+> +  comby = callPackage ../development/tools/comby.nix { };
 
-Also why do we have this file now doubled?
+```suggestion
+  comby = callPackage ../development/tools/comby { };
+```
