@@ -1,34 +1,30 @@
-From: "Rouven Czerwinski" <rouven@czerwinskis.de>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] networkmanager: disable more logging
-Date: Sat, 22 May 2021 06:19:13 +0000
-Message-ID: <123979.patch.bf216337be40@nixpkgs.nixlore.dev>
-In-Reply-To: <123979@nixpkgs.nixlore.dev>
-References: <123979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: Add maintainer expipiplus1
+Date: Sat, 22 May 2021 06:23:53 +0000
+Message-ID: <123975.c846358913@nixpkgs.nixlore.dev>
+In-Reply-To: <123975@nixpkgs.nixlore.dev>
+References: <123975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123979/commits/bf216337be40e6e95a09b1add3b3195c2d358cd6
-X-GitHub-Login: Emantor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123975#issuecomment-846358913
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NetworkManager enables more_logging by default, disable it for the
-distribution build. Also done by Arch Linux, see [1].
+Thanks!
 
-[1]: https://github.com/archlinux/svntogit-packages/blob/991cd7dbed386bf253958c78e29ef9432192855b/trunk/PKGBUILD#L71
----
- pkgs/tools/networking/networkmanager/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+On Sat, 22 May 2021, 2:02 pm Dennis Gosnell, ***@***.***>
+wrote:
 
-diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
-index 11c5462ab202..5ba5816753e7 100644
---- a/pkgs/tools/networking/networkmanager/default.nix
-+++ b/pkgs/tools/networking/networkmanager/default.nix
-@@ -51,6 +51,7 @@ in stdenv.mkDerivation rec {
-     "-Dlibaudit=yes-disabled-by-default"
-     # We don't use firewalld in NixOS
-     "-Dfirewalld_zone=false"
-+    "-Dmore_logging=false"
-   ];
- 
-   patches = [
+> Merged #123975 <https://github.com/NixOS/nixpkgs/pull/123975> into
+> haskell-updates.
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/123975#event-4782008194>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAGRJXF6VXIDGU7COEJZANLTO5CHXANCNFSM45KJU7RA>
+> .
+>
