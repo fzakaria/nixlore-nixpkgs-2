@@ -1,27 +1,34 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sublime4: init at 4107
-Date: Sat, 22 May 2021 22:32:56 +0000
-Message-ID: <124057.rc637457965@nixpkgs.nixlore.dev>
-In-Reply-To: <124057.rc637452652@nixpkgs.nixlore.dev>
-References: <124057@nixpkgs.nixlore.dev> <124057.rc637452652@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] python3Packages.pyroute2: 0.5.18 -> 0.6.1
+Date: Sat, 22 May 2021 22:33:48 +0000
+Message-ID: <124079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124057#discussion_r637457965
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124079
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/sublime/4/common.nix b/pkgs/applications/editors/sublime/4/common.nix
-> @@ -0,0 +1,148 @@
-> [...]
-> +
-> +      runHook postInstall
-> +    '';
-> +
-> +    dontWrapGApps = true; # non-standard location, need to wrap the executables manually
-> +
-> +    postFixup = ''
-> +      sed -i 's#/usr/bin/pkexec#pkexec\x00\x00\x00\x00\x00\x00\x00\x00\x00#g' "$out/${primaryBinary}"
+###### Motivation for this change
+Update to latest upstream release 0.6.1
 
-If it still tries to use `/usr/bin/pkexec`, the sed call did not work for some reason. So we should figure out why that is. Or convince upstream to fix https://github.com/sublimehq/sublime_text/issues/3502.
+Change log: https://github.com/svinota/pyroute2/blob/master/CHANGELOG.md
+Splitting: https://github.com/svinota/pyroute2/discussions/786
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124079
+base-commit: ea5726aefeb5731ff3705b33ddbc86cded976ae3
