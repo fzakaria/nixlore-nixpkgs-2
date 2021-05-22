@@ -1,26 +1,52 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdma-core: 34.0 -> 35.0
-Date: Sat, 22 May 2021 13:21:34 +0000
-Message-ID: <123675.rc637403463@nixpkgs.nixlore.dev>
-In-Reply-To: <123675.rc637403026@nixpkgs.nixlore.dev>
-References: <123675@nixpkgs.nixlore.dev> <123675.rc637403026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpxlab: fix localization
+Date: Sat, 22 May 2021 13:21:52 +0000
+Message-ID: <124012.c846407681@nixpkgs.nixlore.dev>
+In-Reply-To: <124012@nixpkgs.nixlore.dev>
+References: <124012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123675#discussion_r637403463
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124012#issuecomment-846407681
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/rdma-core/default.nix b/pkgs/os-specific/linux/rdma-core/default.nix
-> @@ -3,7 +3,7 @@
->  } :
->  
->  let
-> -  version = "34.0";
-> +  version = "35.0";
->  
->  in stdenv.mkDerivation {
->    pname = "rdma-core";
+Result of `nixpkgs-review pr 124012` at b9315402 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I think I have asked that question before: what is the motivation behind converting a perfectly valid `let` into a `rec`?
+  1 package built successfully:
+
+- gpxlab
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/misc/gpxlab/default.nix:41:5:
+```
+   |
+41 |     license = licenses.gpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 124012` at b9315402 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- gpxlab
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/misc/gpxlab/default.nix:41:5:
+```
+   |
+41 |     license = licenses.gpl3;
+   |     ^
+```
