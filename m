@@ -1,15 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/botamusique: init
-Date: Sat, 22 May 2021 22:48:35 +0000
-Message-ID: <121626.r666215439@nixpkgs.nixlore.dev>
-In-Reply-To: <121626@nixpkgs.nixlore.dev>
-References: <121626@nixpkgs.nixlore.dev>
+Date: Sat, 22 May 2021 22:59:01 +0000
+Message-ID: <121626.rc637460025@nixpkgs.nixlore.dev>
+In-Reply-To: <121626.rc637459063@nixpkgs.nixlore.dev>
+References: <121626@nixpkgs.nixlore.dev> <121626.rc637459063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121626#pullrequestreview-666215439
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121626#discussion_r637460025
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise LGTM
+> diff --git a/nixos/modules/services/audio/botamusique.nix b/nixos/modules/services/audio/botamusique.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +  format = pkgs.formats.ini {};
+> +  configFile = format.generate "botamusique.ini" cfg.settings;
+> +in
+> +{
+> +  meta.maintainers = with lib.maintainers; [ hexa ];
+> +
+> +  options.services.botamusique = {
+> +    enable = mkEnableOption "botamusique";
+
+That is redundant: https://github.com/NixOS/nixpkgs/blob/master/lib/options.nix#L92-L99
+
+Usually you just pass the service name to mkEnableOption
