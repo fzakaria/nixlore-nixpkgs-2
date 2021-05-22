@@ -1,27 +1,17 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] merge some of flake-utils into nixpkgs
-Date: Sat, 22 May 2021 17:10:01 +0000
-Message-ID: <123117.rc637427701@nixpkgs.nixlore.dev>
-In-Reply-To: <123117.rc632976493@nixpkgs.nixlore.dev>
-References: <123117@nixpkgs.nixlore.dev> <123117.rc632976493@nixpkgs.nixlore.dev>
+Subject: Re: Installation Iso dropping into grub prompt on boot
+Date: Sat, 22 May 2021 17:33:55 +0000
+Message-ID: <123376.c846440278@nixpkgs.nixlore.dev>
+In-Reply-To: <123376@nixpkgs.nixlore.dev>
+References: <123376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123117#discussion_r637427701
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123376#issuecomment-846440278
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -302,6 +302,35 @@ rec {
-> [...]
-> +  /* Builds a map from <attr>=value to <attr>.<item>=value for each item in
-> +   * the list.
-> +   *
-> +   * This is mainly useful for flake-like structures.
-> +   *
-> +   * Type:
-> +   *   mapAttrsJump ::
-> +   *     [String] -> (String -> AttrSet) -> AttrSet<String, AttrSet>
+> I have confirmed that reverting the patch in question solves the issue. If there isn't a fix we can apply from the grub project by the time we want to release 21.05 we can do that.
 
-Good idea
+Branch off is supposed to happen soon, can we get a PR going?
