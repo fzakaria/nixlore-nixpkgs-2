@@ -1,92 +1,23 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igraph,arpack: correct libblas.dylib's path on darwin, fixing python3Packages.python-igraph
-Date: Sat, 22 May 2021 21:58:31 +0000
-Message-ID: <124068.c846468508@nixpkgs.nixlore.dev>
-In-Reply-To: <124068@nixpkgs.nixlore.dev>
-References: <124068@nixpkgs.nixlore.dev>
+Subject: Re: Package Request: Runescape (3)
+Date: Sat, 22 May 2021 21:58:34 +0000
+Message-ID: <124069.c846468511@nixpkgs.nixlore.dev>
+In-Reply-To: <124069@nixpkgs.nixlore.dev>
+References: <124069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124068#issuecomment-846468508
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124069#issuecomment-846468511
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124068` at 73df171f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Ah that is an issue then. So if the game updates, does what you have downloaded no longer work? Or is it more that people (like myself) won't be able to get an initial download until the hash is up todate, and then when it's working it'll self update?
 
-  9 packages marked as broken and skipped:
+It's more that the initial download of the launcher will fail. The game will continue to self-update using the launcher you have installed. Although, if you want to keep the launcher's dependencies up-to-date you will need to rebuild the launcher package, which would also fail after running `nix-collect-garbage`.
 
-- julia
-- julia-lts
-- julia_10
-- octave-jit
-- openems
-- python38Packages.python-csxcad
-- python38Packages.python-openems
-- python39Packages.python-csxcad
-- python39Packages.python-openems
+> Thank you for your your reply, I don't quite know how to move forward. I don't claim to be a nix expert, just a user. I just hope that people don't have to sacrifice small things like runescape when they switch OS :)
+> 
+> Do you have any ideas on how this might get fixed? Is it just a case of trying to download it and then letting it self-update once I get lucky?
 
-  7 packages skipped due to time constraints:
-
-- gama
-- julia_15 (julia-stable)
-- librsb
-- minc_widgets
-- octave
-- octavePackages.audio
-- python38Packages.scikit-tda
-
-  10 packages built successfully:
-
-- arpack
-- calculix
-- hal-hardware-analyzer
-- igraph
-- python38Packages.cozy
-- python38Packages.kmapper
-- python38Packages.python-igraph
-- python39Packages.cozy
-- python39Packages.kmapper
-- python39Packages.python-igraph
-
---------
-
-Result of `nixpkgs-review pr 124068` at 73df171f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages marked as broken and skipped:
-
-- julia
-- julia-lts
-- julia_10
-- octave-jit
-- octavePackages.fem-fenics
-- octavePackages.vibes
-- octavePackages.vrml
-
-  76 packages skipped due to time constraints:
-
-- gama
-- julia_15 (julia-stable)
-- librsb
-- minc_widgets
-- octave
-- octaveFull
-- octavePackages.arduino
-- octavePackages.audio
-- octavePackages.bim
-- octavePackages.bsltl
-- ...
-
-  11 packages built successfully:
-
-- arpack
-- calculix
-- hal-hardware-analyzer
-- igraph
-- octopus
-- python38Packages.cozy
-- python38Packages.kmapper
-- python38Packages.python-igraph
-- python39Packages.cozy
-- python39Packages.kmapper
-- python39Packages.python-igraph
+Maybe we could add the source file to `propagatedUserEnvPkgs`, so it doesn't get garbage collected? I don't think there's any good solution for the initial download though since RuneScape doesn't provide a stable download source.
