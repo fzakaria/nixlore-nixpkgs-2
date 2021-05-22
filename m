@@ -1,27 +1,29 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPythonPackage: add support for conda binary packages
-Date: Sat, 22 May 2021 15:28:39 +0000
-Message-ID: <123323.rc637416947@nixpkgs.nixlore.dev>
-In-Reply-To: <123323.patch.b564cfbd9b0c@nixpkgs.nixlore.dev>
-References: <123323@nixpkgs.nixlore.dev> <123323.patch.b564cfbd9b0c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rubyPackages.ruby-libvirt: fix build with ruby 3.x
+Date: Sat, 22 May 2021 17:03:59 +0000
+Message-ID: <123445.c846436344@nixpkgs.nixlore.dev>
+In-Reply-To: <123445@nixpkgs.nixlore.dev>
+References: <123445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123323#discussion_r637416947
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123445#issuecomment-846436344
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/tests.nix b/pkgs/development/interpreters/python/tests.nix
-> @@ -121,4 +121,38 @@ let
-> [...]
->    };
->  
-> -in lib.optionalAttrs (stdenv.hostPlatform == stdenv.buildPlatform ) (environmentTests // integrationTests // overrideTests)
-> +  condaTests = let
-> +    requests = callPackage ({
-> +        autoPatchelfHook,
-> +        fetchurl,
-> +        python38,
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-The tests are executed for each Python interpreter. Therefore, here you should pass `python` in, and then disable the test for Python versions not supported. See a bit above where Python versions are limited as well.
+Result of `nixpkgs-review pr 123445` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package blacklisted:
+
+- tests.trivial
+
+4 packages built:
+
+- rubyPackages.ruby-libvirt (rubyPackages_2_7.ruby-libvirt)
+- rubyPackages_2_6.ruby-libvirt
+- rubyPackages_3_0.ruby-libvirt
+- vagrant
