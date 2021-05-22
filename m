@@ -1,24 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] comby: init at 1.5.1
-Date: Sat, 22 May 2021 14:06:25 +0000
-Message-ID: <123986.rc637408159@nixpkgs.nixlore.dev>
-In-Reply-To: <123986.rc637390474@nixpkgs.nixlore.dev>
-References: <123986@nixpkgs.nixlore.dev> <123986.rc637390474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: 0.27.0 -> 0.27.1
+Date: Sat, 22 May 2021 14:07:12 +0000
+Message-ID: <123982.merged.1621692432@nixpkgs.nixlore.dev>
+In-Reply-To: <123982@nixpkgs.nixlore.dev>
+References: <123982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123986#discussion_r637408159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123982
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -10316,6 +10316,8 @@ in
->  
->    cmucl_binary = pkgsi686Linux.callPackage ../development/compilers/cmucl/binary.nix { };
->  
-> +  comby = callPackage ../development/tools/comby.nix { };
-
-```suggestion
-  comby = callPackage ../development/tools/comby { };
-```
+Merged into master as 1fc45b39259ff8cbece41f4a726a19a30bd4e96a.
