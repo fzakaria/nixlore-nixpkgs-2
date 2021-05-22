@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] htmldoc: 1.9.11 -> 1.9.12
-Date: Sat, 22 May 2021 23:49:24 +0000
-Message-ID: <123987.merged.1621727364@nixpkgs.nixlore.dev>
-In-Reply-To: <123987@nixpkgs.nixlore.dev>
-References: <123987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: Add GNOME
+Date: Sat, 22 May 2021 23:52:29 +0000
+Message-ID: <124005.c846477734@nixpkgs.nixlore.dev>
+In-Reply-To: <124005@nixpkgs.nixlore.dev>
+References: <124005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123987
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124005#issuecomment-846477734
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 117a632169cc407aae1575210613ea985d12862e.
+Well, that's pointless then. I'll open an issue regarding the other teams.
