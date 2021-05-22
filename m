@@ -1,40 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liblinphone: 4.5.15 -> 4.5.17
-Date: Sat, 22 May 2021 23:00:31 +0000
-Message-ID: <124082.patch.1d329d33a8b9@nixpkgs.nixlore.dev>
-In-Reply-To: <124082@nixpkgs.nixlore.dev>
-References: <124082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiohomekit: 0.2.61 -> 0.2.62
+Date: Sat, 22 May 2021 23:03:49 +0000
+Message-ID: <124083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124082/commits/1d329d33a8b96892630588e6d3efa0e6a0a5bb73
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124083
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/liblinphone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.2.62
 
-diff --git a/pkgs/development/libraries/liblinphone/default.nix b/pkgs/development/libraries/liblinphone/default.nix
-index b19b6189f2d6..8a38aa36c097 100644
---- a/pkgs/development/libraries/liblinphone/default.nix
-+++ b/pkgs/development/libraries/liblinphone/default.nix
-@@ -46,7 +46,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "liblinphone";
--  version = "4.5.15";
-+  version = "4.5.17";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.linphone.org";
-@@ -54,7 +54,7 @@ stdenv.mkDerivation rec {
-     group = "BC";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-lDj2OkWuodPHpvoJ5W2GivzVIeMnprb42kAnJKfKtdg=";
-+    sha256 = "sha256-ryyT4bG3lnE72ydvCAoiT3IeHY4mZwX9nCqaTRC1wyc=";
-   };
- 
-   # Do not build static libraries
+Change log: https://github.com/Jc2k/aiohomekit/compare/0.2.61...0.2.62
+
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/50981
+- Target Home Assistant release: current (only dependency update, no code changes)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124083
+base-commit: 5b511ca6f33ac0a5b0eda435e05aa4465d1ee79c
