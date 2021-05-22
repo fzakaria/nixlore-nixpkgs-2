@@ -1,17 +1,15 @@
-From: "chvp" <chvp@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: fix creating ./result symlink for flakes
-Date: Sat, 22 May 2021 18:28:17 +0000
-Message-ID: <123720.r666202471@nixpkgs.nixlore.dev>
-In-Reply-To: <123720@nixpkgs.nixlore.dev>
-References: <123720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/matrix-synapse: protect created files
+Date: Sat, 22 May 2021 18:31:33 +0000
+Message-ID: <123941.c846446945@nixpkgs.nixlore.dev>
+In-Reply-To: <123941@nixpkgs.nixlore.dev>
+References: <123941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123720#pullrequestreview-666202471
-X-GitHub-Login: chvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123941#issuecomment-846446945
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: chvp <chvp@users.noreply.github.com>
+I've added a separate, privileged prestart command that should cover this legacy situation.
