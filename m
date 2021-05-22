@@ -1,38 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cairomm_1_16: 1.16.0 -> 1.16.1
-Date: Sat, 22 May 2021 09:36:37 +0000
-Message-ID: <123999.patch.808b33f0c6ac@nixpkgs.nixlore.dev>
-In-Reply-To: <123999@nixpkgs.nixlore.dev>
-References: <123999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoin-unlimited: 1.9.1.1 -> 1.9.2.0
+Date: Sat, 22 May 2021 09:37:44 +0000
+Message-ID: <123992.c846382597@nixpkgs.nixlore.dev>
+In-Reply-To: <123992@nixpkgs.nixlore.dev>
+References: <123992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123999/commits/808b33f0c6aca53831cc8b7091c49cfb2d356d81
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123992#issuecomment-846382597
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cairomm/1.16.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 123992` at 5f968a93 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/cairomm/1.16.nix b/pkgs/development/libraries/cairomm/1.16.nix
-index 2e936607e8e9..df9b8572ad0f 100644
---- a/pkgs/development/libraries/cairomm/1.16.nix
-+++ b/pkgs/development/libraries/cairomm/1.16.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cairomm";
--  version = "1.16.0";
-+  version = "1.16.1";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "https://www.cairographics.org/releases/${pname}-${version}.tar.xz";
--    sha256 = "1ya4y7qa000cjawqwswbqv26y5icfkmhs5iiiil4dxgrqn91923y";
-+    sha256 = "sha256-b2Bg2OmN1Lis/uIpX92904z0h8B8JqrY0ag7ub/0osY=";
-   };
- 
-   nativeBuildInputs = [
+  1 package skipped due to time constraints:
+
+- bitcoind-unlimited
+
+  1 package built successfully:
+
+- bitcoin-unlimited
+
+  2 suggestions:
+
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/applications/blockchains/bitcoin-unlimited.nix:9:3:
+```
+  |
+9 |   name = "bitcoin" + (toString (optional (!withGui) "d")) + "-unlimited-" + version;
+  |   ^
+```
+Near pkgs/applications/blockchains/bitcoin-unlimited.nix:10:3:
+```
+   |
+10 |   version = "1.9.2.0";
+   |   ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+util-linux is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/applications/blockchains/bitcoin-unlimited.nix:21:3:
+```
+   |
+21 |   buildInputs = [ openssl db48 boost zlib
+   |   ^
+```
