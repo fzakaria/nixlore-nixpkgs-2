@@ -1,17 +1,22 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: PipeWire status tracking issue
-Date: Tue, 18 May 2021 01:13:27 +0000
-Message-ID: <102547.c842748399@nixpkgs.nixlore.dev>
+Date: Sat, 22 May 2021 07:50:45 +0000
+Message-ID: <102547.c846370600@nixpkgs.nixlore.dev>
 In-Reply-To: <102547@nixpkgs.nixlore.dev>
 References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-842748399
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-846370600
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good news: Mumbles Pipewire support has been merged, it is working well for me. They have drafted another development snapshot, the last according to IRC. Then in about a month there will be a first release candidate of the 1.4 series.
+I can confirm I also have troubles with Volume Up/Down/Mute keys on latest KDE Plasma (nixos-unstable 83d907fd760). Moreover, with pulseaudio I have an "audio" icon in the systray in KDE:
 
-In the meantime I tried out an UltraStarDX bump #123416, but I am unable to get any microphone input going. I've opened an upstream issue at https://github.com/UltraStar-Deluxe/USDX/issues/581. Does microphone input work for anyone else?
+![image](https://user-images.githubusercontent.com/2164118/119218942-1655db00-bae3-11eb-9d60-0c7851128b02.png)
+
+but it is not present with Pipewire... For now my only option to change volume is to run pavucontrol. Any idea how to solve that?
+
+-- EDIT --
+Also, some people report that running these commands can work to change the volume `pactl set-sink-volume @DEFAULT_SINK@ +10%`, however `pactl` is not installed because it comes from pulseaudio package... Is there a way to emulate these commands from pipewire?
