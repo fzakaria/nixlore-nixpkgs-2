@@ -1,36 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] btrfs-progs: 5.11.1 -> 5.12.1
-Date: Sat, 22 May 2021 10:23:14 +0000
-Message-ID: <124007.patch.83bfa45eae1a@nixpkgs.nixlore.dev>
-In-Reply-To: <124007@nixpkgs.nixlore.dev>
-References: <124007@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pylitterbot: 2021.3.1 -> 2021.5.0
+Date: Sat, 22 May 2021 10:23:30 +0000
+Message-ID: <124008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124007/commits/83bfa45eae1af04a912be499691364288f8e93a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124008
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/btrfs-progs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 2021.5.0
 
-diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
-index 9a05a0d67fec..aad633f3ba46 100644
---- a/pkgs/tools/filesystems/btrfs-progs/default.nix
-+++ b/pkgs/tools/filesystems/btrfs-progs/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "btrfs-progs";
--  version = "5.11.1";
-+  version = "5.12.1";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/kernel/people/kdave/btrfs-progs/btrfs-progs-v${version}.tar.xz";
--    sha256 = "sha256-46rMxHVuxOVQLLKp+Ftn1SiWZE9MPA+IprxZjHC96/4=";
-+    sha256 = "sha256-lQhG/qRU+0scOfD6RUmDZEVy35HfXAYEezNb8tVHN1k=";
-   };
- 
-   nativeBuildInputs = [
+Change log: https://github.com/natekspencer/pylitterbot/releases/tag/2021.5.0
+
+- Target Home Assistant release: current (only dependency update, no code changes)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124008
+base-commit: 3a28f72e7b780ebe759cbc4919ea5504f5835110
