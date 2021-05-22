@@ -1,30 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sssd: 1.16.4 -> 1.16.5
-Date: Sat, 22 May 2021 11:09:18 +0000
-Message-ID: <123993.rc637390019@nixpkgs.nixlore.dev>
-In-Reply-To: <123993.patch.affda4029fdc@nixpkgs.nixlore.dev>
-References: <123993@nixpkgs.nixlore.dev> <123993.patch.affda4029fdc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] add vim plugins
+Date: Sat, 22 May 2021 11:11:01 +0000
+Message-ID: <123920.rc637390169@nixpkgs.nixlore.dev>
+In-Reply-To: <123920.rc637296190@nixpkgs.nixlore.dev>
+References: <123920@nixpkgs.nixlore.dev> <123920.rc637296190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123993#discussion_r637390019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123920#discussion_r637390169
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
-> @@ -60,6 +62,7 @@ stdenv.mkDerivation rec {
->    '';
->  
->    enableParallelBuilding = true;
-> +  nativeBuildInputs = [ autoreconfHook ];
->    buildInputs = [ augeas dnsutils c-ares curl cyrus_sasl ding-libs libnl libunistring nss
->                    samba nfs-utils doxygen python python3 popt
->                    talloc tdb tevent pkg-config ldb pam openldap pcre libkrb5
+> diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+> @@ -5661,7 +5745,7 @@ final: prev:
+>        owner = "flazz";
+>        repo = "vim-colorschemes";
+>        rev = "fd8f122cef604330c96a6a6e434682dbdfb878c9";
+> -      sha256 = "1cg8q7w0vgl73aw1b9zz0zh5vw5d2pm8pm54fhfzva4azg56f416";
+> +      sha256 = "0kpsf6j20fgblc8vhqn7ymr52v2d1h52vc7rbxmxfwdm80nvv3g5";
 
-```suggestion
-  nativeBuildInputs = [ autoreconfHook doxygen pkg-config ];
-  buildInputs = [ augeas dnsutils c-ares curl cyrus_sasl ding-libs libnl libunistring nss
-                  samba nfs-utils python python3 popt
-                  talloc tdb tevent ldb pam openldap pcre libkrb5
-```
+If ofborg is telling it is wrong it needs to be updated. Also please resolve the merge conflict.
