@@ -1,62 +1,32 @@
-From: "Joe Hermaszewski" <git@monoid.al>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.hnix: Patch to fix broken location annotations
-Date: Sat, 22 May 2021 08:29:29 +0000
-Message-ID: <123990.patch.be7b132bf5a3@nixpkgs.nixlore.dev>
-In-Reply-To: <123990@nixpkgs.nixlore.dev>
-References: <123990@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.hnix: Patch to fix broken location annotations
+Date: Sat, 22 May 2021 08:30:52 +0000
+Message-ID: <123991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123990/commits/be7b132bf5a32d874b0bf84e0b632a011eaa2444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123991
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Also reenable tests for update-nix-fetchgit
----
- .../haskell-modules/configuration-common.nix   | 18 ++++++++++++++----
- 1 file changed, 14 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 693a5b61fbc4..f293048e8179 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -203,6 +203,13 @@ self: super: {
-           sha256 = "0pqmijfkysjixg3gb4kmrqdif7s2saz8qi6k337jf15i0npzln8d";
-           revert = true;
-         })
-+        # fix broken location annotations (necessary for update-nix-fetchgit).
-+        # Can be removed on the next hnix release after
-+        # https://github.com/haskell-nix/hnix/pull/936 is merged.
-+        (pkgs.fetchpatch {
-+          url = "https://github.com/expipiplus1/hnix/commit/7cd998426ab7d930d288a1d6e266dc4e85cece3d.patch";
-+          sha256 = "19ay6vxa90ykgdd0fis2djvki2kpgfsq7z55iyqg965m583vsfr6";
-+        })
-       ] ++ (drv.patches or []);
-     }));
- 
-@@ -1405,10 +1412,7 @@ self: super: {
-         }"
-       '';
- 
--      # 2021-04-09: test failure
--      # PR pending https://github.com/expipiplus1/update-nix-fetchgit/pull/60
--      doCheck = false;
--
-+      # These can both be removed upon the release of update-nix-fetchgit-0.2.7
-       patches = [
-         # 2021-05-17 compile with hnix >= 0.13
-         # https://github.com/expipiplus1/update-nix-fetchgit/pull/64
-@@ -1416,6 +1420,12 @@ self: super: {
-           url = "https://github.com/expipiplus1/update-nix-fetchgit/commit/bc28c8b26c38093aa950574802012c0cd8447ce8.patch";
-           sha256 = "1dwd1jdsrx3ss6ql1bk2ch7ln74mkq6jy9ms8vi8kmf3gbg8l9fg";
-         })
-+        # Fix test failure
-+        # https://github.com/expipiplus1/update-nix-fetchgit/pull/60
-+        (pkgs.fetchpatch {
-+          url = "https://github.com/expipiplus1/update-nix-fetchgit/commit/4a43e1ea4e7e1c18de81e3f9fe0b86faa70865f5.patch";
-+          sha256 = "1z74c1blgwr4q37m1rhlj7534qbnp3nnxf63m8j2b7iz0ljgm0m9";
-+        })
-       ] ++ (drv.patches or []);
-     }));
- 
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123991
+base-commit: d45bcb549ec7146148ea498a93178f48b9a1cfd6
