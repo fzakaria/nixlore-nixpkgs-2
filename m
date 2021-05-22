@@ -1,19 +1,18 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 21.05 Feature Freeze
-Date: Sat, 22 May 2021 14:49:09 +0000
-Message-ID: <121972.c846418632@nixpkgs.nixlore.dev>
-In-Reply-To: <121972@nixpkgs.nixlore.dev>
-References: <121972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/botamusique: init
+Date: Sat, 22 May 2021 15:58:29 +0000
+Message-ID: <121626.c846427855@nixpkgs.nixlore.dev>
+In-Reply-To: <121626@nixpkgs.nixlore.dev>
+References: <121626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121972#issuecomment-846418632
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121626#issuecomment-846427855
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tobiasBora as explained by @jonringer above:
+Updated to the latest version, that disables fetching the changelog, when autoupdates are disabled. This allows me to drop the patch I applied to the package in the nixos test.
 
-> For clarification, the original intent of this is for large ecosystems to express anything that's imperative to have in the next release.
-
-Please don't post issues you're having with packages here, let's try to keep this focused :)
+<s>Test currently doesn't complete, due to murmur being unable to find grpc.</s>
+Fixed in #124030.
