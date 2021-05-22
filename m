@@ -1,27 +1,32 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surge: 1.8.1 -> 1.9.0
-Date: Sat, 22 May 2021 23:05:59 +0000
-Message-ID: <123937.rc637460567@nixpkgs.nixlore.dev>
-In-Reply-To: <123937.rc637412171@nixpkgs.nixlore.dev>
-References: <123937@nixpkgs.nixlore.dev> <123937.rc637412171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.angr: 9.0.6885 -> 9.0.7491
+Date: Sat, 22 May 2021 23:20:14 +0000
+Message-ID: <123838.rc637461706@nixpkgs.nixlore.dev>
+In-Reply-To: <123838.rc636555244@nixpkgs.nixlore.dev>
+References: <123838@nixpkgs.nixlore.dev> <123838.rc636555244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123937#discussion_r637460567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123838#discussion_r637461706
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/surge/default.nix b/pkgs/applications/audio/surge/default.nix
-> @@ -1,41 +1,46 @@
+> diff --git a/pkgs/development/python-modules/pysmt/default.nix b/pkgs/development/python-modules/pysmt/default.nix
+> @@ -1,28 +1,21 @@
 > [...]
-> +
->    installPhase = ''
-> -    mkdir -p $out/lib/lv2 $out/lib/vst3 $out/share/surge
-> -    cp -r surge_products/Surge.lv2 $out/lib/lv2/
-> -    cp -r surge_products/Surge.vst3 $out/lib/vst3/
-> -    cp -r ../resources/data/* $out/share/surge/
-> +    cd ..
-> +    cmake --build build --config Release --target install-everything-global
+> +, fetchPypi
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "pysmt";
+> -  version = "0.9.0";
+> +  version = "0.9.1.dev132";
+> +  format = "wheel";
 
-you can also do `makeTargets = [ "install-everything-global" ];`
+-_- sigh.
+
+Can you add a comment?
+```suggestion
+  format = "wheel"; # dev versions are only distributed as wheels
+```
