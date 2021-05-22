@@ -1,31 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "asymmetric" <asymmetric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lightworks: 14.0.0 -> 2021.2
-Date: Sat, 22 May 2021 13:58:35 +0000
-Message-ID: <121663.rc637407370@nixpkgs.nixlore.dev>
-In-Reply-To: <121663.patch.a9edf3b544ab@nixpkgs.nixlore.dev>
-References: <121663@nixpkgs.nixlore.dev> <121663.patch.a9edf3b544ab@nixpkgs.nixlore.dev>
+Subject: Re: 21.05 Feature Freeze
+Date: Sat, 22 May 2021 14:49:09 +0000
+Message-ID: <121972.c846418632@nixpkgs.nixlore.dev>
+In-Reply-To: <121972@nixpkgs.nixlore.dev>
+References: <121972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121663#discussion_r637407370
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121972#issuecomment-846418632
+X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/lightworks/default.nix b/pkgs/applications/video/lightworks/default.nix
-> @@ -11,22 +11,25 @@ let
-> [...]
->      pname = "lightworks";
->  
->      src =
->        if stdenv.hostPlatform.system == "x86_64-linux" then
->          fetchurl {
-> -          url = "http://downloads.lwks.com/v14/lwks-14.0.0-amd64.deb";
-> -          sha256 = "66eb9f9678d979db76199f1c99a71df0ddc017bb47dfda976b508849ab305033";
-> +          url = "https://cdn.lwks.com/releases/2021.2/lightworks_2021.2_r128258.deb";
+@tobiasBora as explained by @jonringer above:
 
-```suggestion
-          url = "https://cdn.lwks.com/releases/${version}/lightworks_${version}_r128258.deb";
-```
+> For clarification, the original intent of this is for large ecosystems to express anything that's imperative to have in the next release.
 
-the rXXXX part could be replaced with an update script.
+Please don't post issues you're having with packages here, let's try to keep this focused :)
