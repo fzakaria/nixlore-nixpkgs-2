@@ -1,20 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_pythonPackages.vdf:_3.3_=E2=86=92_3.4?=
-Date: Sat, 22 May 2021 18:35:39 +0000
-Message-ID: <124048.c846447382@nixpkgs.nixlore.dev>
-In-Reply-To: <124048@nixpkgs.nixlore.dev>
-References: <124048@nixpkgs.nixlore.dev>
+Subject: Re: callHackageDirect of package leads to infinite recursion
+Date: Sat, 22 May 2021 18:36:10 +0000
+Message-ID: <123913.c846447425@nixpkgs.nixlore.dev>
+In-Reply-To: <123913@nixpkgs.nixlore.dev>
+References: <123913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124048#issuecomment-846447382
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123913#issuecomment-846447425
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124048` at 388a1962 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Such issues are unavoidable: Package authors introduce circular dependencies via tests, but because we run the tests inside the main derivation we have to deal with circular dependencies cabal or stack just can ignore (because they never run tests on the dependencies they install).
 
-  2 packages built successfully:
+Theoretically we could make tests a separate derivation from the main package, but would be a long term goal to work towards and may very well have other downsides.
 
-- python38Packages.vdf
-- python39Packages.vdf
+If you have any suggestions on circular dependencies in the haskell infrastructure and improving the UX related to it, please open another issue!
