@@ -1,15 +1,32 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] influxdb: 1.8.5 -> 1.8.6
-Date: Sat, 22 May 2021 13:31:09 +0000
-Message-ID: <123973.merged.1621690269@nixpkgs.nixlore.dev>
-In-Reply-To: <123973@nixpkgs.nixlore.dev>
-References: <123973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level/release-haskell.nix: test static linking as well
+Date: Sat, 22 May 2021 13:34:24 +0000
+Message-ID: <124025.rc637404807@nixpkgs.nixlore.dev>
+In-Reply-To: <124025.patch.0fddf5bd5a3e@nixpkgs.nixlore.dev>
+References: <124025@nixpkgs.nixlore.dev> <124025.patch.0fddf5bd5a3e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123973
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124025#discussion_r637404807
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ddabfb9c353acb02a743e0df3cab6975e308886.
+> diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+> @@ -273,6 +286,17 @@ let
+> [...]
+> +      staticHaskellPackages = pkgs.releaseTools.aggregate {
+> +        name = "static-haskell-packages";
+> +        meta = {
+> +          description = "Static haskell builds using the pkgsStatic infrastructure";
+> +          maintainers = [
+> +            lib.maintainers.sternenseemann
+> +            lib.maintainers.rnhmjoj
+> +          ];
+
+```suggestion
+          maintainers = with lib.maintainers; [
+            sternenseemann
+            rnhmjoj
+          ];
+```
