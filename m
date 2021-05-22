@@ -1,31 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [20.09] matrix-synapse: protect created files
-Date: Sat, 22 May 2021 20:41:42 +0000
-Message-ID: <124061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/systemd: allow preStart with other ExecStartPre cmdlines
+Date: Sat, 22 May 2021 20:41:43 +0000
+Message-ID: <124061.patch.885dbb2835d8@nixpkgs.nixlore.dev>
+In-Reply-To: <124061@nixpkgs.nixlore.dev>
+References: <124061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124061/commits/885dbb2835d8f85eb5e6996a05889881027b3448
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport #123941, #109976
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 Declaring them as lists enables the concatenation, supporting
 lib.mkBefore, lib.mkOrder, etc.
 
@@ -33,7 +19,29 @@ This is useful when you need to extend a service with a pre-start
 script that needs to run as root.
 
 (cherry picked from commit 3936d85ec3015bd91e9d605b26767b3c47964851)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124061
-base-commit: 1f7155200fa1eb752054e2c9062bfdeb023e8098
+ nixos/modules/system/boot/systemd.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
+index a8ff5614862b..99abacf462a5 100644
+--- a/nixos/modules/system/boot/systemd.nix
++++ b/nixos/modules/system/boot/systemd.nix
+@@ -263,7 +263,7 @@ let
+         }
+         (mkIf (config.preStart != "")
+           { serviceConfig.ExecStartPre =
+-              makeJobScript "${name}-pre-start" config.preStart;
++              [ (makeJobScript "${name}-pre-start" config.preStart) ];
+           })
+         (mkIf (config.script != "")
+           { serviceConfig.ExecStart =
+@@ -271,7 +271,7 @@ let
+           })
+         (mkIf (config.postStart != "")
+           { serviceConfig.ExecStartPost =
+-              makeJobScript "${name}-post-start" config.postStart;
++              [ (makeJobScript "${name}-post-start" config.postStart) ];
+           })
+         (mkIf (config.reload != "")
+           { serviceConfig.ExecReload =
