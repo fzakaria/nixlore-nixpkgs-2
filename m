@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blflash: 0.3.2 -> 0.3.3
-Date: Sat, 22 May 2021 02:43:07 +0000
-Message-ID: <123615.r666145051@nixpkgs.nixlore.dev>
-In-Reply-To: <123615@nixpkgs.nixlore.dev>
-References: <123615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ckan: 1.30.0 -> 1.30.2
+Date: Sat, 22 May 2021 02:43:36 +0000
+Message-ID: <123952.r666145112@nixpkgs.nixlore.dev>
+In-Reply-To: <123952@nixpkgs.nixlore.dev>
+References: <123952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123615#pullrequestreview-666145051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123952#pullrequestreview-666145112
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,10 +14,13 @@ Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+shows usage
 
-Result of nixpkgs-review pr 123615 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+```
+https://github.com/NixOS/nixpkgs/pull/123952
 
-- blflash
+1 package built:
+ckan
+```
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
