@@ -1,28 +1,28 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] python3Packages.pyroute2-ethtool: init at 0.6.1
-Date: Sat, 22 May 2021 22:33:50 +0000
-Message-ID: <124079.patch.b91cfd8c3e3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] python3Packages.pyroute2-ipdb: init at 0.6.1
+Date: Sat, 22 May 2021 22:33:51 +0000
+Message-ID: <124079.patch.2ef07d23b3c0@nixpkgs.nixlore.dev>
 In-Reply-To: <124079@nixpkgs.nixlore.dev>
 References: <124079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124079/commits/b91cfd8c3e3da88dfd49f7ee565aef52d88ba436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124079/commits/2ef07d23b3c06852ae28eaeea22ac47e6b904f3b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyroute2-ethtool/default.nix              | 35 +++++++++++++++++++
+ .../python-modules/pyroute2-ipdb/default.nix  | 35 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyroute2-ethtool/default.nix
+ create mode 100644 pkgs/development/python-modules/pyroute2-ipdb/default.nix
 
-diff --git a/pkgs/development/python-modules/pyroute2-ethtool/default.nix b/pkgs/development/python-modules/pyroute2-ethtool/default.nix
+diff --git a/pkgs/development/python-modules/pyroute2-ipdb/default.nix b/pkgs/development/python-modules/pyroute2-ipdb/default.nix
 new file mode 100644
-index 000000000000..4e671b4e193f
+index 000000000000..733988f20f50
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyroute2-ethtool/default.nix
++++ b/pkgs/development/python-modules/pyroute2-ipdb/default.nix
 @@ -0,0 +1,35 @@
 +{ lib
 +, buildPythonPackage
@@ -31,13 +31,13 @@ index 000000000000..4e671b4e193f
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyroute2-ethtool";
++  pname = "pyroute2-ipdb";
 +  version = "0.6.1";
 +
 +  src = fetchPypi {
-+    pname = "pyroute2.ethtool";
++    pname = "pyroute2.ipdb";
 +    inherit version;
-+    sha256 = "1gd2vvdkjf6ppiql3znrlzc9xg8c4gsyg2jfm76c2xf329hi66n7";
++    sha256 = "0wnzvy72pjipsdcfnwxpqp0jimg2l3w6gwd3r4b3mhvhackgsvs6";
 +  };
 +
 +  propagatedBuildInputs = [
@@ -48,11 +48,11 @@ index 000000000000..4e671b4e193f
 +  doCheck = false;
 +
 +  pythonImportsCheck = [
-+    "pr2modules.ethtool"
++    "pr2modules.ipdb"
 +  ];
 +
 +  meta = with lib; {
-+    description = "Ethtool module for pyroute2";
++    description = "Ipdb module for pyroute2";
 +    homepage = "https://github.com/svinota/pyroute2";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ fab ];
@@ -60,14 +60,14 @@ index 000000000000..4e671b4e193f
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f427cbeadea9..17b9200e8a87 100644
+index 17b9200e8a87..0362cd20db71 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6164,6 +6164,8 @@ in {
+@@ -6166,6 +6166,8 @@ in {
  
-   pyroute2-core = callPackage ../development/python-modules/pyroute2-core { };
+   pyroute2-ethtool = callPackage ../development/python-modules/pyroute2-ethtool { };
  
-+  pyroute2-ethtool = callPackage ../development/python-modules/pyroute2-ethtool { };
++  pyroute2-ipdb = callPackage ../development/python-modules/pyroute2-ipdb { };
 +
    pyrr = callPackage ../development/python-modules/pyrr { };
  
