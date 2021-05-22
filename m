@@ -1,19 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-synapse: protect created files
-Date: Sat, 22 May 2021 00:57:02 +0000
-Message-ID: <123941.r666136409@nixpkgs.nixlore.dev>
-In-Reply-To: <123941@nixpkgs.nixlore.dev>
-References: <123941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ppsspp: fix build against ffmpeg 4.4
+Date: Sat, 22 May 2021 00:57:30 +0000
+Message-ID: <123843.c846324202@nixpkgs.nixlore.dev>
+In-Reply-To: <123843@nixpkgs.nixlore.dev>
+References: <123843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123941#pullrequestreview-666136409
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123843#issuecomment-846324202
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Regardless of the media situation this is already better. Tests run for me.
-
-Reviewed-by: andir <andir@users.noreply.github.com>
+Well at least this patch hasn't _necessarily_ broken it 🙃. Getting late for me but I'll see if I can get ppsspp to run over the weekend.
