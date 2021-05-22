@@ -1,27 +1,24 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] iso-image: Fix issues with UEFI installer image
-Date: Sat, 22 May 2021 23:32:35 +0000
-Message-ID: <124076.rc637462708@nixpkgs.nixlore.dev>
-In-Reply-To: <124076.rc637458789@nixpkgs.nixlore.dev>
-References: <124076@nixpkgs.nixlore.dev> <124076.rc637458789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liblinphone: 4.5.15 -> 4.5.17
+Date: Sat, 22 May 2021 23:37:13 +0000
+Message-ID: <124082.r666217299@nixpkgs.nixlore.dev>
+In-Reply-To: <124082@nixpkgs.nixlore.dev>
+References: <124082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124076#discussion_r637462708
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124082#pullrequestreview-666217299
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/installer/cd-dvd/iso-image.nix b/nixos/modules/installer/cd-dvd/iso-image.nix
-> @@ -403,7 +421,9 @@ let
->        mkdir ./boot
->        cp -p "${config.boot.kernelPackages.kernel}/${config.system.boot.loader.kernelFile}" \
->          "${config.system.build.initialRamdisk}/${config.system.boot.loader.initrdFile}" ./boot/
-> -      touch --date=@0 ./EFI ./boot
-> +
-> +      # Rewrite dates for everything in the FS
-> +      find . -exec touch --date=@$DATE '{}' ';'
+Approved.
 
-TBF a magic number is magic when used with neither name or a description :).
+LGTM
 
-But yes, much preferable this way.
+Result of nixpkgs-review pr 124082 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- liblinphone
+- linphone
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
