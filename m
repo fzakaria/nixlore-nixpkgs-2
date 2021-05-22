@@ -1,27 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.angr: 9.0.6885 -> 9.0.7491
-Date: Sat, 22 May 2021 22:55:55 +0000
-Message-ID: <123838.rc637459796@nixpkgs.nixlore.dev>
-In-Reply-To: <123838.rc636555244@nixpkgs.nixlore.dev>
-References: <123838@nixpkgs.nixlore.dev> <123838.rc636555244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] containerd: 1.5.1 -> 1.5.2, use buildGoModule
+Date: Sat, 22 May 2021 22:57:09 +0000
+Message-ID: <123741.rc637459885@nixpkgs.nixlore.dev>
+In-Reply-To: <123741.rc637407953@nixpkgs.nixlore.dev>
+References: <123741@nixpkgs.nixlore.dev> <123741.rc637407953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123838#discussion_r637459796
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123741#discussion_r637459885
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pysmt/default.nix b/pkgs/development/python-modules/pysmt/default.nix
-> @@ -1,28 +1,21 @@
+> diff --git a/pkgs/applications/virtualization/docker/containerd.nix b/pkgs/applications/virtualization/docker/containerd.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> +, fetchPypi
->  }:
->  
->  buildPythonPackage rec {
->    pname = "pysmt";
-> -  version = "0.9.0";
-> +  version = "0.9.1.dev132";
-> +  format = "wheel";
+> +  nativeBuildInputs = [ go-md2man installShellFiles util-linux ];
+> +
+> +  buildInputs = [ btrfs-progs ];
+> +
+> +  buildFlags = [ "VERSION=v${version}" "REVISION=${src.rev}" ];
+> +
+> +  BUILDTAGS = [ ]
+> +    ++ lib.optional (btrfs-progs == null) "no_btrfs";
 
-Upstream is releasing the `.devX` versions only as wheels on PyPI. `dev` releases on GitHub are not tagged.
+done
