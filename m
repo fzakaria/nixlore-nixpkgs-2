@@ -1,28 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surge: 1.8.1 -> 1.9.0
-Date: Sat, 22 May 2021 14:44:01 +0000
-Message-ID: <123937.rc637412171@nixpkgs.nixlore.dev>
-In-Reply-To: <123937.patch.de3f9557a42d@nixpkgs.nixlore.dev>
-References: <123937@nixpkgs.nixlore.dev> <123937.patch.de3f9557a42d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: fix wrong hash
+Date: Sat, 22 May 2021 14:44:02 +0000
+Message-ID: <124033.c846417944@nixpkgs.nixlore.dev>
+In-Reply-To: <124033@nixpkgs.nixlore.dev>
+References: <124033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123937#discussion_r637412171
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124033#issuecomment-846417944
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/surge/default.nix b/pkgs/applications/audio/surge/default.nix
-> @@ -1,41 +1,46 @@
-> [...]
-> +
->    installPhase = ''
-> -    mkdir -p $out/lib/lv2 $out/lib/vst3 $out/share/surge
-> -    cp -r surge_products/Surge.lv2 $out/lib/lv2/
-> -    cp -r surge_products/Surge.vst3 $out/lib/vst3/
-> -    cp -r ../resources/data/* $out/share/surge/
-> +    cd ..
-> +    cmake --build build --config Release --target install-everything-global
+Result of `nixpkgs-review pr 124033` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-```
+  1 package built:
+
+- gitlab-runner
