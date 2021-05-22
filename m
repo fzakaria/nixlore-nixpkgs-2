@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sudo-font: 0.52 -> 0.53.1
-Date: Sat, 22 May 2021 15:04:53 +0000
-Message-ID: <123852.merged.1621695893@nixpkgs.nixlore.dev>
-In-Reply-To: <123852@nixpkgs.nixlore.dev>
-References: <123852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unscd: init at 0.53
+Date: Sat, 22 May 2021 15:05:13 +0000
+Message-ID: <124019.rc637414425@nixpkgs.nixlore.dev>
+In-Reply-To: <124019.rc637405994@nixpkgs.nixlore.dev>
+References: <124019@nixpkgs.nixlore.dev> <124019.rc637405994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123852
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124019#discussion_r637414425
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f9269e241570749f5782b67409b6d1e60d61265.
+> diff --git a/pkgs/os-specific/linux/unscd/default.nix b/pkgs/os-specific/linux/unscd/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +      sha256 = "1ipwmbfwm65yisy74nig9960vxpjx683l3skgxfgssfx1jb9z2mc";
+> +    })
+> +  ];
+> +
+> +  buildInputs = [ systemd ];
+> +
+> +  buildPhase = ''
+> +    gcc -Wall \
+
+There is no (versioned) Makefile, does the default buildPhase detect .c files in the src and compile them even when there is no Makefile?
