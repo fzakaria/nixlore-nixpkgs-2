@@ -1,47 +1,46 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "Michael Raskin" <7c6f434c@mail.ru>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/systemd: allow preStart with other ExecStartPre cmdlines
-Date: Sat, 22 May 2021 20:41:43 +0000
-Message-ID: <124061.patch.885dbb2835d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/service-runner: fix evaluation
+Date: Sat, 22 May 2021 20:41:44 +0000
+Message-ID: <124061.patch.c67af61aadf5@nixpkgs.nixlore.dev>
 In-Reply-To: <124061@nixpkgs.nixlore.dev>
 References: <124061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124061/commits/885dbb2835d8f85eb5e6996a05889881027b3448
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124061/commits/c67af61aadf5dd4e4f5f6357caf3931bc93b6d93
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Declaring them as lists enables the concatenation, supporting
-lib.mkBefore, lib.mkOrder, etc.
+Follow-up to: nixos/systemd: allow preStart with other ExecStartPre cmdlines #109976
 
-This is useful when you need to extend a service with a pre-start
-script that needs to run as root.
+As the additional ExecStartPre and ExecStartPost are now lists, update
+their processing by service-runner.nix
 
-(cherry picked from commit 3936d85ec3015bd91e9d605b26767b3c47964851)
+(cherry picked from commit 9486375887757abc92b78fe961f598b41b9353c3)
 ---
- nixos/modules/system/boot/systemd.nix | 4 ++--
+ nixos/modules/testing/service-runner.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/system/boot/systemd.nix b/nixos/modules/system/boot/systemd.nix
-index a8ff5614862b..99abacf462a5 100644
---- a/nixos/modules/system/boot/systemd.nix
-+++ b/nixos/modules/system/boot/systemd.nix
-@@ -263,7 +263,7 @@ let
-         }
-         (mkIf (config.preStart != "")
-           { serviceConfig.ExecStartPre =
--              makeJobScript "${name}-pre-start" config.preStart;
-+              [ (makeJobScript "${name}-pre-start" config.preStart) ];
-           })
-         (mkIf (config.script != "")
-           { serviceConfig.ExecStart =
-@@ -271,7 +271,7 @@ let
-           })
-         (mkIf (config.postStart != "")
-           { serviceConfig.ExecStartPost =
--              makeJobScript "${name}-post-start" config.postStart;
-+              [ (makeJobScript "${name}-post-start" config.postStart) ];
-           })
-         (mkIf (config.reload != "")
-           { serviceConfig.ExecReload =
+diff --git a/nixos/modules/testing/service-runner.nix b/nixos/modules/testing/service-runner.nix
+index 99a9f979068d..76e9d4a68c41 100644
+--- a/nixos/modules/testing/service-runner.nix
++++ b/nixos/modules/testing/service-runner.nix
+@@ -52,7 +52,7 @@ let
+ 
+       # Run the ExecStartPre program.  FIXME: this could be a list.
+       my $preStart = <<END_CMD;
+-      ${service.serviceConfig.ExecStartPre or ""}
++      ${concatStringsSep "\n" (service.serviceConfig.ExecStartPre or [])}
+       END_CMD
+       if (defined $preStart && $preStart ne "\n") {
+           print STDERR "running ExecStartPre: $preStart\n";
+@@ -79,7 +79,7 @@ let
+ 
+       # Run the ExecStartPost program.
+       my $postStart = <<END_CMD;
+-      ${service.serviceConfig.ExecStartPost or ""}
++      ${concatStringsSep "\n" (service.serviceConfig.ExecStartPost or [])}
+       END_CMD
+       if (defined $postStart && $postStart ne "\n") {
+           print STDERR "running ExecStartPost: $postStart\n";
