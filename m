@@ -1,19 +1,20 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "dmivankov" <dmivankov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Since 20.09(?) Pulseaudio in KDE Plasma really hard to use with Bluetooth: need to kill pulseaudio, unmute, and since recently high fidelity output not available anymore
-Date: Sat, 22 May 2021 08:09:41 +0000
-Message-ID: <123784.c846372764@nixpkgs.nixlore.dev>
-In-Reply-To: <123784@nixpkgs.nixlore.dev>
-References: <123784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_4: 4.0.0 -> 4.1.0
+Date: Sat, 22 May 2021 08:12:36 +0000
+Message-ID: <123895.c846373083@nixpkgs.nixlore.dev>
+In-Reply-To: <123895@nixpkgs.nixlore.dev>
+References: <123895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123784#issuecomment-846372764
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123895#issuecomment-846373083
+X-GitHub-Login: dmivankov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For people interested, note that pipewire seems to solve all these issues (and is has much more bluetooth profiles, jack support is transparent... just great) :
-![image](https://user-images.githubusercontent.com/2164118/119219388-a006a800-bae5-11eb-9851-99abb812ef49.png)
-
-~~However, it's not yet perfect: the audio keys does not work anymore (so I need to use pavucontrol to change volume), and (at least in KDE) the systray volume icon is gone.~~
-EDIT: installing plasma-pa (kmix may also work) solve both of these two issues. As explained [here](https://github.com/NixOS/nixpkgs/issues/102547), `plasma-pa` is now added automatically [since today](https://github.com/NixOS/nixpkgs/pull/123211). Also, to get `pactl` commands, you can install `pavucontrol` as a package, is should not interfere with pipewire.
+Had a quick look into suggestions:
+- added pre/post hooks invocations
+- changed `grep /bin` with `grep /bin/`
+- some unused substitutions are false positive and/or about /bin/ mentioned in comments/docs
+- in bazel source code there seems to be more (/usr)/bin/ references, but hard to tell if it is an issue or changed since 3.7 or 4.0
+- especially unclear with [getconf on darwin](https://github.com/bazelbuild/bazel/blob/4.1.0/src/main/java/com/google/devtools/build/lib/sandbox/DarwinSandboxedSpawnRunner.java#L55), so let's maybe rely on tests & user tests for now
