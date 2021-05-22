@@ -1,20 +1,36 @@
-From: "dmivankov" <dmivankov@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_4: 4.0.0 -> 4.1.0
-Date: Sat, 22 May 2021 08:12:36 +0000
-Message-ID: <123895.c846373083@nixpkgs.nixlore.dev>
-In-Reply-To: <123895@nixpkgs.nixlore.dev>
-References: <123895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fzf: 0.27.0 -> 0.27.1
+Date: Sat, 22 May 2021 08:12:44 +0000
+Message-ID: <123982.c846373108@nixpkgs.nixlore.dev>
+In-Reply-To: <123982@nixpkgs.nixlore.dev>
+References: <123982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123895#issuecomment-846373083
-X-GitHub-Login: dmivankov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123982#issuecomment-846373108
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Had a quick look into suggestions:
-- added pre/post hooks invocations
-- changed `grep /bin` with `grep /bin/`
-- some unused substitutions are false positive and/or about /bin/ mentioned in comments/docs
-- in bazel source code there seems to be more (/usr)/bin/ references, but hard to tell if it is an issue or changed since 3.7 or 4.0
-- especially unclear with [getconf on darwin](https://github.com/bazelbuild/bazel/blob/4.1.0/src/main/java/com/google/devtools/build/lib/sandbox/DarwinSandboxedSpawnRunner.java#L55), so let's maybe rely on tests & user tests for now
+Result of `nixpkgs-review pr 123982` at 60dfaef8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  18 packages built successfully:
+
+- fishPlugins.forgit
+- fishPlugins.fzf-fish
+- fontpreview
+- fzf
+- fzf-zsh
+- haskellPackages.neuron
+- kakounePlugins.fzf-kak
+- navi
+- neuron-notes
+- spacevim
+- tmuxPlugins.extrakto
+- tmuxPlugins.tmux-fzf
+- unipicker
+- vimPlugins.fzf-vim
+- vimPlugins.fzfWrapper
+- xmloscopy
+- ytfzf
+- zoxide
