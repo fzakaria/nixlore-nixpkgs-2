@@ -1,15 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: Add maintainer expipiplus1
-Date: Sat, 22 May 2021 06:02:24 +0000
-Message-ID: <123975.merged.1621663344@nixpkgs.nixlore.dev>
-In-Reply-To: <123975@nixpkgs.nixlore.dev>
-References: <123975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init: octave_kernel at 0.32.0, metakernel at 0.27.5
+Date: Sat, 22 May 2021 06:04:56 +0000
+Message-ID: <123948.rc637360747@nixpkgs.nixlore.dev>
+In-Reply-To: <123948.patch.30013a617464@nixpkgs.nixlore.dev>
+References: <123948@nixpkgs.nixlore.dev> <123948.patch.30013a617464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123975
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123948#discussion_r637360747
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as d37cb254f62a9c1a32fc6aa146ce6bd192aad893.
+> diff --git a/pkgs/applications/editors/jupyter-kernels/octave/default.nix b/pkgs/applications/editors/jupyter-kernels/octave/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    argv = [
+> +      "${launcher}/bin/octave_kernel"
+> +      "-f"
+> +      "{connection_file}"
+> +    ];
+> +    language = "octave";
+> +    logo32 = ./logo-32x32.png;
+> +    logo64 = ./logo-64x64.png;
+
+are these under redistributable licenses?
