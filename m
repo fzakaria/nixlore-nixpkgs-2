@@ -1,35 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pylitterbot: 2021.3.1 -> 2021.5.0
-Date: Sat, 22 May 2021 10:23:30 +0000
-Message-ID: <124008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pylitterbot: 2021.3.1 -> 2021.5.0
+Date: Sat, 22 May 2021 10:23:31 +0000
+Message-ID: <124008.patch.20366452e43c@nixpkgs.nixlore.dev>
+In-Reply-To: <124008@nixpkgs.nixlore.dev>
+References: <124008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124008/commits/20366452e43c5fb5ae41d6642a61354e00f7049a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2021.5.0
-
-Change log: https://github.com/natekspencer/pylitterbot/releases/tag/2021.5.0
-
-- Target Home Assistant release: current (only dependency update, no code changes)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124008
-base-commit: 3a28f72e7b780ebe759cbc4919ea5504f5835110
+ pkgs/development/python-modules/pylitterbot/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pylitterbot/default.nix b/pkgs/development/python-modules/pylitterbot/default.nix
+index 7aa5bebfaa0a..9390461a2fef 100644
+--- a/pkgs/development/python-modules/pylitterbot/default.nix
++++ b/pkgs/development/python-modules/pylitterbot/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pylitterbot";
+-  version = "2021.3.1";
++  version = "2021.5.0";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "natekspencer";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-w2iyzCYoma8zQsXGIQnpgijDHNqmlvCnbeyF7PmLz9c=";
++    sha256 = "sha256-EiHdyjGYddtvciiwu2kpIBfUGvIJr38/8oJLFVzoRKE=";
+   };
+ 
+   propagatedBuildInputs = [
