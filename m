@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] moc: always use newest ffmpeg
-Date: Sat, 22 May 2021 10:51:43 +0000
-Message-ID: <123486.c846390831@nixpkgs.nixlore.dev>
+Date: Sat, 22 May 2021 11:12:49 +0000
+Message-ID: <123486.c846393015@nixpkgs.nixlore.dev>
 In-Reply-To: <123486@nixpkgs.nixlore.dev>
 References: <123486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123486#issuecomment-846390831
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123486#issuecomment-846393015
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are already 3 maintainers so I dont see the need ? (apologies to them if I shouldn't have merged).
+They don't seem very avtive.
