@@ -1,44 +1,37 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ungoogle-chromium's sandbox fails to build
-Date: Sat, 22 May 2021 08:42:05 +0000
-Message-ID: <123995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caf: 0.18.1 -> 0.18.3
+Date: Sat, 22 May 2021 08:46:16 +0000
+Message-ID: <123988.c846376529@nixpkgs.nixlore.dev>
+In-Reply-To: <123988@nixpkgs.nixlore.dev>
+References: <123988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123995
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123988#issuecomment-846376529
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Result of `nixpkgs-review pr 123988` at 15af55eb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-For `ungoogled-chromium` attribute, the build fails: https://hydra.nixos.org/build/143434434 . The log is here: https://nix-cache.s3.amazonaws.com/log/c3i89xjqcr2a6570lhw6lbywnsn1zvw1-chromium-unwrapped-90.0.4430.212.drv
+  1 package skipped due to time constraints:
 
+- zeek (python38Packages.zeek)
 
+  2 packages built successfully:
 
-**To Reproduce**
+- caf
+- python39Packages.zeek
 
-`nix-build -A ungoogled-chromium` on [current](https://github.com/NixOS/nixpkgs/commit/d42cd445dde587e9a993cd9434cb43da07c4c5de) `nixos-unstable` branch.
+--------
 
-**Expected behavior**
+Result of `nixpkgs-review pr 123988` at 15af55eb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Build doesn't fail.
+  1 package skipped due to time constraints:
 
-**Additional context**
+- python39Packages.zeek
 
-Regular chromium doesn't fail to build
+  2 packages built successfully:
 
-**Notify maintainers**
-
-@primeos @squalus 
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Maintainer information:
-```yaml
-attribute: ungoogled-chromium
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/123995
+- caf
+- zeek (python38Packages.zeek)
