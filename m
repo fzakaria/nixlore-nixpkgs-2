@@ -1,15 +1,50 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] add vim plugins
-Date: Sat, 22 May 2021 14:47:58 +0000
-Message-ID: <123920.merged.1621694878@nixpkgs.nixlore.dev>
-In-Reply-To: <123920@nixpkgs.nixlore.dev>
-References: <123920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: fix wrong hash
+Date: Sat, 22 May 2021 14:48:57 +0000
+Message-ID: <124033.c846418602@nixpkgs.nixlore.dev>
+In-Reply-To: <124033@nixpkgs.nixlore.dev>
+References: <124033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123920
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124033#issuecomment-846418602
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc3ba6bd8ba7776b4630e8cd0a6fabbd53697970.
+Result of `nixpkgs-review pr 124033` at 2642f469 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- gitlab-runner
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/tools/continuous-integration/gitlab-runner/default.nix:36:15:
+```
+   |
+36 |   patches = [ ./fix-shell-path.patch ];
+   |               ^
+```
+--------
+
+Result of `nixpkgs-review pr 124033` at 2642f469 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- gitlab-runner
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/tools/continuous-integration/gitlab-runner/default.nix:36:15:
+```
+   |
+36 |   patches = [ ./fix-shell-path.patch ];
+   |               ^
+```
