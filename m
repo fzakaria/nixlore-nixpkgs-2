@@ -1,15 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Hyzual" <Hyzual@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/cinnamon: add cinnamon-translations to systemPackages
+Subject: Re: [PATCH 0/1] dgoss: init at 0.3.16
 Date: Sat, 22 May 2021 22:23:52 +0000
-Message-ID: <124056.c846470822@nixpkgs.nixlore.dev>
-In-Reply-To: <124056@nixpkgs.nixlore.dev>
-References: <124056@nixpkgs.nixlore.dev>
+Message-ID: <124077.c846470820@nixpkgs.nixlore.dev>
+In-Reply-To: <124077@nixpkgs.nixlore.dev>
+References: <124077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124056#issuecomment-846470822
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124077#issuecomment-846470820
+X-GitHub-Login: Hyzual
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I suspect the reason adding it to `systemPackages` is not sufficient for some apps is that they are started as systemd services that do not have `/run/current-system/sw/share` in `XDG_DATA_DIRS`.
+Result of `nixpkgs-review pr 124077` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- dgoss
