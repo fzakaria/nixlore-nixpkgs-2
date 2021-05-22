@@ -1,27 +1,27 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Extend writeShellScript and friends
-Date: Sat, 22 May 2021 22:54:50 +0000
-Message-ID: <123608.rc637459706@nixpkgs.nixlore.dev>
-In-Reply-To: <123608.rc637453246@nixpkgs.nixlore.dev>
-References: <123608@nixpkgs.nixlore.dev> <123608.rc637453246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.angr: 9.0.6885 -> 9.0.7491
+Date: Sat, 22 May 2021 22:55:55 +0000
+Message-ID: <123838.rc637459796@nixpkgs.nixlore.dev>
+In-Reply-To: <123838.rc636555244@nixpkgs.nixlore.dev>
+References: <123838@nixpkgs.nixlore.dev> <123838.rc636555244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123608#discussion_r637459706
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123838#discussion_r637459796
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
-> @@ -1,5 +1,31 @@
+> diff --git a/pkgs/development/python-modules/pysmt/default.nix b/pkgs/development/python-modules/pysmt/default.nix
+> @@ -1,28 +1,21 @@
 > [...]
-> +  bash = { 
-> +    preamble = "#!${lib.getBin bash}/bin/bash"; 
-> +    checkPhase = ''
-> +      ${lib.getBin bash}/bin/bash -n $out
-> +    '';
-> +  };
-> +  zsh = { 
-> +    preamble = "#!${lib.getBin zsh}/bin/zsh";
+> +, fetchPypi
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "pysmt";
+> -  version = "0.9.0";
+> +  version = "0.9.1.dev132";
+> +  format = "wheel";
 
-Created a quick and dirty proof of concept in #124080.
+Upstream is releasing the `.devX` versions only as wheels on PyPI. `dev` releases on GitHub are not tagged.
