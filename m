@@ -1,74 +1,58 @@
 From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] abseil-cpp: 20200923.3 -> 20210324.1
-Date: Sat, 22 May 2021 14:08:27 +0000
-Message-ID: <124030.patch.fc4f549d394b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] or-tools: 8.1 -> 9.0
+Date: Sat, 22 May 2021 14:08:28 +0000
+Message-ID: <124030.patch.a6d48f9c2a8a@nixpkgs.nixlore.dev>
 In-Reply-To: <124030@nixpkgs.nixlore.dev>
 References: <124030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124030/commits/fc4f549d394b27e9ebbb5139711300d4ba586b57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124030/commits/a6d48f9c2a8ad80a576221b7e49e0d2933fb1e75
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/abseil-cpp/cmake-full-dirs.patch    | 15 +++++++++++++++
- pkgs/development/libraries/abseil-cpp/default.nix | 15 ++++++++++++---
- 2 files changed, 27 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/development/libraries/abseil-cpp/cmake-full-dirs.patch
+ .../libraries/science/math/or-tools/default.nix    | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/abseil-cpp/cmake-full-dirs.patch b/pkgs/development/libraries/abseil-cpp/cmake-full-dirs.patch
-new file mode 100644
-index 000000000000..c18420711b90
---- /dev/null
-+++ b/pkgs/development/libraries/abseil-cpp/cmake-full-dirs.patch
-@@ -0,0 +1,15 @@
-+diff --git a/CMake/AbseilHelpers.cmake b/CMake/AbseilHelpers.cmake
-+index 1a80b5b..1fa57a7 100644
-+--- a/CMake/AbseilHelpers.cmake
-++++ b/CMake/AbseilHelpers.cmake
-+@@ -171,8 +171,8 @@ function(absl_cc_library)
-+       FILE(GENERATE OUTPUT "${CMAKE_BINARY_DIR}/lib/pkgconfig/absl_${_NAME}.pc" CONTENT "\
-+ prefix=${CMAKE_INSTALL_PREFIX}\n\
-+ exec_prefix=\${prefix}\n\
-+-libdir=\${prefix}/${CMAKE_INSTALL_LIBDIR}\n\
-+-includedir=\${prefix}/${CMAKE_INSTALL_INCLUDEDIR}\n\
-++libdir=${CMAKE_INSTALL_FULL_LIBDIR}\n\
-++includedir=${CMAKE_INSTALL_FULL_INCLUDEDIR}\n\
-+ \n\
-+ Name: absl_${_NAME}\n\
-+ Description: Abseil ${_NAME} library\n\
-diff --git a/pkgs/development/libraries/abseil-cpp/default.nix b/pkgs/development/libraries/abseil-cpp/default.nix
-index 0813a965524b..a1610ce82624 100644
---- a/pkgs/development/libraries/abseil-cpp/default.nix
-+++ b/pkgs/development/libraries/abseil-cpp/default.nix
-@@ -1,16 +1,25 @@
--{ lib, stdenv, fetchFromGitHub, cmake, static ? stdenv.hostPlatform.isStatic }:
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, cmake, static ? stdenv.hostPlatform.isStatic }:
+diff --git a/pkgs/development/libraries/science/math/or-tools/default.nix b/pkgs/development/libraries/science/math/or-tools/default.nix
+index 2b6eb5705cd9..741c6f4898b6 100644
+--- a/pkgs/development/libraries/science/math/or-tools/default.nix
++++ b/pkgs/development/libraries/science/math/or-tools/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
+-, fetchpatch
+ , cmake
+ , abseil-cpp
+ , bzip2
+@@ -17,25 +16,16 @@
  
  stdenv.mkDerivation rec {
-   pname = "abseil-cpp";
--  version = "20200923.3";
-+  version = "20210324.1";
+   pname = "or-tools";
+-  version = "8.1";
++  version = "9.0";
+   disabled = python.pythonOlder "3.6";  # not supported upstream
  
    src = fetchFromGitHub {
-     owner = "abseil";
-     repo = "abseil-cpp";
-     rev = version;
--    sha256 = "1p4djhm1f011ficbjjxx3n8428p8481p20j4glpaawnpsi362hkl";
-+    sha256 = "16w63brfwgiayiyhvawsnr14xyy5hpp68k8fj0z6yk0bjzw6jvjw";
+     owner = "google";
+     repo = "or-tools";
+     rev = "v${version}";
+-    sha256 = "1zqgvkaw5vf2d8pwsa34g9jysbpiwplzxc8jyy8kdbzmj8ax3gpg";
++    sha256 = "0yihrsg8wj4b82xwg1hbn97my8zqd7xhw7dk7wm2axsyvqd6m3b3";
    };
  
-+  patches = [
-+    # Use CMAKE_INSTALL_FULL_{LIBDIR,INCLUDEDIR}
-+    # https://github.com/abseil/abseil-cpp/pull/963
-+    (fetchpatch {
-+      url = "https://github.com/abseil/abseil-cpp/commit/5bfa70c75e621c5d5ec095c8c4c0c050dcb2957e.patch";
-+      sha256 = "0nhjxqfxpi2pkfinnqvd5m4npf9l1kg39mjx9l3087ajhadaywl5";
-+    })
-+  ];
-+
-   cmakeFlags = [
-     "-DCMAKE_CXX_STANDARD=17"
-     "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}"
+-  patches = [
+-    # This patch (on master as of Feb 11, 2021) fixes or-tools failing to respect
+-    # USE_SCIP=OFF and then failing to find scip/scip.h
+-    (fetchpatch {
+-      url = "https://github.com/google/or-tools/commit/17321869832b5adaccd9864e7e5576122730a5d5.patch";
+-      sha256 = "0bi2z1hqlpdm1if3xa5dzc2zv0qlm5xi2x979brx10f8k779ghn0";
+-    })
+-  ];
+-
+   # The original build system uses cmake which does things like pull
+   # in dependencies through git and Makefile creation time. We
+   # obviously don't want to do this so instead we provide the
