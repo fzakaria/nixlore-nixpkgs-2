@@ -1,15 +1,27 @@
-From: "pschyska" <pschyska@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/atop: Add defaultText to types.package options, Fix timing-related test failures.
-Date: Sat, 22 May 2021 12:16:33 +0000
-Message-ID: <123926.c846400036@nixpkgs.nixlore.dev>
-In-Reply-To: <123926@nixpkgs.nixlore.dev>
-References: <123926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylitterbot: 2021.3.1 -> 2021.5.0
+Date: Sat, 22 May 2021 12:17:39 +0000
+Message-ID: <124008.c846400211@nixpkgs.nixlore.dev>
+In-Reply-To: <124008@nixpkgs.nixlore.dev>
+References: <124008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123926#issuecomment-846400036
-X-GitHub-Login: pschyska
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124008#issuecomment-846400211
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test atop
+Result of `nixpkgs-review pr 124008` at 20366452 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant
+
+  2 packages built successfully:
+
+- python38Packages.pylitterbot
+- python39Packages.pylitterbot
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
