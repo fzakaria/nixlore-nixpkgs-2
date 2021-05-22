@@ -1,35 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pymsteams: 0.1.14 -> 0.1.15
-Date: Sat, 22 May 2021 10:09:47 +0000
-Message-ID: <124004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pymsteams: 0.1.14 -> 0.1.15
+Date: Sat, 22 May 2021 10:09:48 +0000
+Message-ID: <124004.patch.66a78ee751b3@nixpkgs.nixlore.dev>
+In-Reply-To: <124004@nixpkgs.nixlore.dev>
+References: <124004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124004/commits/66a78ee751b324d75968b2f9ca7981e60e401a33
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.1.15
-
-Change log: https://github.com/rveachkc/pymsteams/releases/tag/0.1.15
-
-- Target Home Assistant release: current (only dependency update, no code changes)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124004
-base-commit: 3a28f72e7b780ebe759cbc4919ea5504f5835110
+ pkgs/development/python-modules/pymsteams/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymsteams/default.nix b/pkgs/development/python-modules/pymsteams/default.nix
+index a475d074efd6..b3843a566cef 100644
+--- a/pkgs/development/python-modules/pymsteams/default.nix
++++ b/pkgs/development/python-modules/pymsteams/default.nix
+@@ -6,13 +6,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "pymsteams";
+-  version = "0.1.14";
++  version = "0.1.15";
+ 
+   src = fetchFromGitHub {
+     owner = "rveachkc";
+     repo = pname;
+     rev = version;
+-    sha256 = "19gnsjzf3kwcwp2rwa30zpqjqgxb9plgcsx7fqbmxnrxgw99fyqx";
++    sha256 = "sha256-PBh6AmKqdiD3WJQnVqUj4DUVv9I0ZZJ6E0McfWQIiwQ=";
+   };
+ 
+   propagatedBuildInputs = [ requests ];
