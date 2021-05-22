@@ -1,19 +1,24 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "svavs" <svavs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Translation missing from certain Cinnamon components
-Date: Sat, 22 May 2021 18:33:13 +0000
-Message-ID: <121307.c846447116@nixpkgs.nixlore.dev>
+Date: Sat, 22 May 2021 20:27:34 +0000
+Message-ID: <121307.c846459536@nixpkgs.nixlore.dev>
 In-Reply-To: <121307@nixpkgs.nixlore.dev>
 References: <121307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121307#issuecomment-846447116
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121307#issuecomment-846459536
+X-GitHub-Login: svavs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR for fixing the locale is here https://github.com/NixOS/nixpkgs/pull/124056
+> The PR for fixing the locale is here #124056
+> 
+Thank you! 
 
-Do you mean this UI? Mine seems translated
 
-![image](https://user-images.githubusercontent.com/7735145/119237400-df141800-bb3c-11eb-8b32-49f2561ee1b5.png)
+> Do you mean this UI? Mine seems translated
+>
+Yes. The Nemo menu and the desktop icons (see Trash below) are in english too.
+This is my situation:
+![Schermata del 2021-05-22 22-10-48](https://user-images.githubusercontent.com/1369198/119239841-1807b900-bb4c-11eb-9557-e106ef8cbaf3.png)
