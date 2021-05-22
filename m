@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "uhthomas" <uhthomas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] igraph,arpack: correct libblas.dylib's path on darwin, fixing python3Packages.python-igraph
-Date: Sat, 22 May 2021 21:47:34 +0000
-Message-ID: <124068.c846467466@nixpkgs.nixlore.dev>
-In-Reply-To: <124068@nixpkgs.nixlore.dev>
-References: <124068@nixpkgs.nixlore.dev>
+Subject: Package request: calico
+Date: Sat, 22 May 2021 21:52:22 +0000
+Message-ID: <124071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124068#issuecomment-846467466
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124071
+X-GitHub-Login: uhthomas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3.pkgs.igraph
+**Project description**
+Calico is a CNI for Kubernetes. As I understand the only CNI available for NixOS is flannel. It would be great to have some options, especially as Calico is so popular and typically the default for a lot of Cloud providers.
+
+**Metadata**
+
+* homepage URL: https://github.com/projectcalico/calico
+* source URL: https://github.com/projectcalico/calico
+* license: Apache License 2.0
+* platforms: any
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/124071
