@@ -1,18 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webkitgtk: fix on darwin
-Date: Sat, 22 May 2021 18:36:11 +0000
-Message-ID: <123298.c846447427@nixpkgs.nixlore.dev>
-In-Reply-To: <123298@nixpkgs.nixlore.dev>
-References: <123298@nixpkgs.nixlore.dev>
+Subject: Re: Installation Iso dropping into grub prompt on boot
+Date: Sat, 22 May 2021 20:13:04 +0000
+Message-ID: <123376.c846457998@nixpkgs.nixlore.dev>
+In-Reply-To: <123376@nixpkgs.nixlore.dev>
+References: <123376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123298#issuecomment-846447427
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123376#issuecomment-846457998
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think, it could help to see the build log for cmake configuration with `--trace`:
-```
-nix build --expr '(import (builtins.fetchTarball { url = "https://github.com/NixOS/nixpkgs/archive/61e49ba58b487b49832028a1829f50fd2abcab06.tar.gz"; sha256 = "sha256:1zb7i12i8r97n5fir6wyz4wwcxmkm4d0r3s1qv445x1f4rv0lr3x"; }) { system = "x86_64-darwin"; }).webkitgtk.overrideAttrs (old: { cmakeFlags = old.cmakeFlags ++ [ "--trace" ]; })' --option sandbox false --option cores 4
-```
+I wonder if there's also a combination knock-on effects of failure states not being handled the same way.
+
+I don't have any *failure-inducing* hardware to test with, but my gut feeling tells me that on GRUB 2.04 failures would be much softer and things *tried* to continue, while on 2.06 it looks like (hard to tell!) that it might not really try.
