@@ -1,29 +1,32 @@
-From: "dudebout" <dudebout@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stlink: add withGUI option
-Date: Sat, 22 May 2021 14:08:25 +0000
-Message-ID: <124017.rc637408368@nixpkgs.nixlore.dev>
-In-Reply-To: <124017.rc637403979@nixpkgs.nixlore.dev>
-References: <124017@nixpkgs.nixlore.dev> <124017.rc637403979@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] abseil-cpp: 20200923.3 -> 20210324.1
+Date: Sat, 22 May 2021 14:08:26 +0000
+Message-ID: <124030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124017#discussion_r637408368
-X-GitHub-Login: dudebout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124030
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/stlink/default.nix b/pkgs/development/tools/misc/stlink/default.nix
-> @@ -1,4 +1,13 @@
-> [...]
-> +, stdenv
-> +, fetchFromGitHub
-> +, cmake
-> +, libusb1
-> +, gtk3
-> +, pkgconfig
-> +, wrapGAppsHook
-> +, withGUI ? false
+###### Motivation for this change
 
-My reasoning for the option was the following. This package is a collection of CLI tools, one of which happens to have a rudimentary GUI. Since it's easy to do with nix, it's nice to offer the GUI as an option, but there are probably cases where you do not want to pull in GTK3, just for a microcontroller programmer.
+The bear build was broken due to grpc upgrade in #123855.  Upgrading abseil seemed liked the easiest fix.
 
-I think enabling the option by default is reasonable since most users will already have GTK3 dependencies. Would that work @SuperSandro2000?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124030
+base-commit: 31aab8c980225348e154b77c0d1f591f78523f2e
