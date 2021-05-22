@@ -1,17 +1,27 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Since 20.09(?) Pulseaudio in KDE Plasma really hard to use with Bluetooth: need to kill pulseaudio, unmute, and since recently high fidelity output not available anymore
-Date: Sat, 22 May 2021 16:57:00 +0000
-Message-ID: <123784.c846435477@nixpkgs.nixlore.dev>
-In-Reply-To: <123784@nixpkgs.nixlore.dev>
-References: <123784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] powerline-mem-segment: init at 2.4.1
+Date: Sat, 22 May 2021 17:05:36 +0000
+Message-ID: <123978.rc637427241@nixpkgs.nixlore.dev>
+In-Reply-To: <123978.rc637408922@nixpkgs.nixlore.dev>
+References: <123978@nixpkgs.nixlore.dev> <123978.rc637408922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123784#issuecomment-846435477
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123978#discussion_r637427241
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For bluetooth to work somewhat decently with pulseaudio you AFAIK need a separate daemon that handles the bluetooth headphone protocol: `hardware.bluetooth.hsphfpd.enable = true;`
+> diff --git a/pkgs/development/python-modules/powerline-mem-segment/default.nix b/pkgs/development/python-modules/powerline-mem-segment/default.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  version = "2.4.1";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0507zw7g449zk7dcq56adcdp71inbqfdmp6y5yk4x4j7kkp6pii9";
+> +  };
+> +
+> +  buildInputs = [ psutil ];
 
-With pipewire this Just Works since it has the same functionality built into its pipewire-pulse module.
+Good catch, fixed
