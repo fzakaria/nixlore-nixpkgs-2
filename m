@@ -1,32 +1,51 @@
-From: "TimPut" <TimPut@users.noreply.github.com>
+From: "timput" <tim@timput.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] freecad: add openscad file support
-Date: Sat, 22 May 2021 03:15:18 +0000
-Message-ID: <123957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] freecad: add openscad file support
+Date: Sat, 22 May 2021 03:15:19 +0000
+Message-ID: <123957.patch.d0755bdb5f7e@nixpkgs.nixlore.dev>
+In-Reply-To: <123957@nixpkgs.nixlore.dev>
+References: <123957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123957/commits/d0755bdb5f7eb1b3f13da3b3ce5be3d1c57c2ce8
 X-GitHub-Login: TimPut
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-FreeCAD needs the ply python library at runtime to open openSCAD .scad files. This commit adds the library and thereby enables support for scad files.
-
-###### Things done
-add python ply library to buildDepends and inputs
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/123957
-base-commit: 7968281008dfa46f83e213a3a64eca65562086b2
+ pkgs/applications/graphics/freecad/default.nix | 2 ++
+ pkgs/top-level/all-packages.nix                | 1 +
+ 2 files changed, 3 insertions(+)
+
+diff --git a/pkgs/applications/graphics/freecad/default.nix b/pkgs/applications/graphics/freecad/default.nix
+index 25a945824312..ac4050fc8c5b 100644
+--- a/pkgs/applications/graphics/freecad/default.nix
++++ b/pkgs/applications/graphics/freecad/default.nix
+@@ -23,6 +23,7 @@
+ , opencascade-occt
+ , pivy
+ , pkg-config
++, ply
+ , pycollada
+ , pyside2
+ , pyside2-tools
+@@ -80,6 +81,7 @@ mkDerivation rec {
+     ode
+     opencascade-occt
+     pivy
++    ply # for openSCAD file support
+     pycollada
+     pyside2
+     pyside2-tools
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index edc547a7964a..9b11bc832870 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23548,6 +23548,7 @@ in
+       boost
+       matplotlib
+       pivy
++      ply
+       pycollada
+       pyside2
+       pyside2-tools
