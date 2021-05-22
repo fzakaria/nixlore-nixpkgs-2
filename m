@@ -1,15 +1,26 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 1.10.2 -> 1.10.3
-Date: Sat, 22 May 2021 05:56:26 +0000
-Message-ID: <123963.merged.1621662986@nixpkgs.nixlore.dev>
-In-Reply-To: <123963@nixpkgs.nixlore.dev>
-References: <123963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyvisa: init at 1.11.3, python3Packages.pyvisa-py: init at 0.5.1
+Date: Sat, 22 May 2021 05:58:11 +0000
+Message-ID: <123868.r666155482@nixpkgs.nixlore.dev>
+In-Reply-To: <123868@nixpkgs.nixlore.dev>
+References: <123868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123963
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123868#pullrequestreview-666155482
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d46cb67ad21c068b28618dfa0ffa6fa1aa8b057.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 123868 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+
+- python38Packages.pyvisa
+- python38Packages.pyvisa-py
+- python39Packages.pyvisa
+- python39Packages.pyvisa-py
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
