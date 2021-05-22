@@ -1,27 +1,19 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] mjolnir: init at 1.1.20, nixos/mjolnir: init, nixos/pantalaimon: init
-Date: Sat, 22 May 2021 03:06:10 +0000
-Message-ID: <123896.rc637344936@nixpkgs.nixlore.dev>
-In-Reply-To: <123896.r666146475@nixpkgs.nixlore.dev>
-References: <123896@nixpkgs.nixlore.dev> <123896.r666146475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init: octave_kernel at 0.32.0, metakernel at 0.27.5
+Date: Sat, 22 May 2021 03:08:17 +0000
+Message-ID: <123948.rc637345115@nixpkgs.nixlore.dev>
+In-Reply-To: <123948.rc637338637@nixpkgs.nixlore.dev>
+References: <123948@nixpkgs.nixlore.dev> <123948.rc637338637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123896#discussion_r637344936
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123948#discussion_r637345115
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/pantalaimon.nix b/nixos/modules/services/misc/pantalaimon.nix
-> @@ -0,0 +1,173 @@
-> [...]
-> +            description = ''
-> +              The address where the daemon will listen to client connections
-> +              for this homeserver.
-> +            '';
-> +          };
-> +
-> +          listenPort = mkOption {
-> +            type = types.int;
+> diff --git a/pkgs/development/python-modules/metakernel/default.nix b/pkgs/development/python-modules/metakernel/default.nix
+> @@ -0,0 +1,27 @@
+> +{ lib, pythonPackages }:
 
-`types.port`
+Sorry, didn't realize I was pinning. Just changed it to pass in the dependencies, how does it look now?
