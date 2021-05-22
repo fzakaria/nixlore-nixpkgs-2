@@ -1,15 +1,23 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "RonanMacF" <RonanMacF@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra: 4.1.3 -> 4.2
-Date: Sat, 22 May 2021 12:29:30 +0000
-Message-ID: <123901.c846401493@nixpkgs.nixlore.dev>
-In-Reply-To: <123901@nixpkgs.nixlore.dev>
-References: <123901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] add vim plugins
+Date: Sat, 22 May 2021 12:29:36 +0000
+Message-ID: <123920.rc637398240@nixpkgs.nixlore.dev>
+In-Reply-To: <123920.rc637296190@nixpkgs.nixlore.dev>
+References: <123920@nixpkgs.nixlore.dev> <123920.rc637296190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123901#issuecomment-846401493
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123920#discussion_r637398240
+X-GitHub-Login: RonanMacF
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's my PR :smiley:. Good idea, I added it with fetchpatch now.
+> diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+> @@ -5661,7 +5745,7 @@ final: prev:
+>        owner = "flazz";
+>        repo = "vim-colorschemes";
+>        rev = "fd8f122cef604330c96a6a6e434682dbdfb878c9";
+> -      sha256 = "1cg8q7w0vgl73aw1b9zz0zh5vw5d2pm8pm54fhfzva4azg56f416";
+> +      sha256 = "0kpsf6j20fgblc8vhqn7ymr52v2d1h52vc7rbxmxfwdm80nvv3g5";
+
+rebased and ran `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"` which succeeded
