@@ -1,27 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Sublime text 4
-Date: Sat, 22 May 2021 19:10:15 +0000
-Message-ID: <119351.rc637440264@nixpkgs.nixlore.dev>
-In-Reply-To: <119351.rc637433970@nixpkgs.nixlore.dev>
-References: <119351@nixpkgs.nixlore.dev> <119351.rc637433970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/mattermost: add preferNixConfig option, plugin support, and tests
+Date: Sat, 22 May 2021 20:56:33 +0000
+Message-ID: <119200.c846462470@nixpkgs.nixlore.dev>
+In-Reply-To: <119200@nixpkgs.nixlore.dev>
+References: <119200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119351#discussion_r637440264
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119200#issuecomment-846462470
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/sublime/4/common.nix b/pkgs/applications/editors/sublime/4/common.nix
-> @@ -0,0 +1,157 @@
-> [...]
-> +  installPhase = ''
-> +    mkdir -p "$out/bin"
-> +    makeWrapper "''$${primaryBinary}/${primaryBinary}" "$out/bin/${primaryBinary}"
-> +  '' + builtins.concatStringsSep "" (map (binaryAlias: "ln -s $out/bin/${primaryBinary} $out/bin/${binaryAlias}\n") primaryBinaryAliases) + ''
-> +    mkdir -p "$out/share/applications"
-> +    substitute "''$${primaryBinary}/${primaryBinary}.desktop" "$out/share/applications/${primaryBinary}.desktop" --replace "/opt/${primaryBinary}/${primaryBinary}" "$out/bin/${primaryBinary}"
-> +    for directory in ''$${primaryBinary}/Icon/*; do
-> +      size=$(basename $directory)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-We already iterate over `*` so that will not help, unless we use the ultra ugly `find | read` hack.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/531
