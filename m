@@ -1,63 +1,35 @@
-From: "Tom McLaughlin" <tom@codedown.io>
+From: "Tom McLaughlin" <pyro777@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] powerline-mem-segment: init at 2.4.1
-Date: Sat, 22 May 2021 06:01:11 +0000
-Message-ID: <123978.patch.3cbcc4e01d3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] Update pkgs/development/python-modules/powerline-mem-segment/default.nix
+Date: Sat, 22 May 2021 06:01:12 +0000
+Message-ID: <123978.patch.2c8241606b5c@nixpkgs.nixlore.dev>
 In-Reply-To: <123978@nixpkgs.nixlore.dev>
 References: <123978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123978/commits/3cbcc4e01d3d70961f742ed54c24caa7ed6a9d9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123978/commits/2c8241606b5c0c9b2dc3839d1ab7d71bc8bf8506
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../powerline-mem-segment/default.nix         | 24 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/python-modules/powerline-mem-segment/default.nix
+ .../python-modules/powerline-mem-segment/default.nix      | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/powerline-mem-segment/default.nix b/pkgs/development/python-modules/powerline-mem-segment/default.nix
-new file mode 100644
-index 000000000000..bdda307b023f
---- /dev/null
+index bdda307b023f..5ce84236b040 100644
+--- a/pkgs/development/python-modules/powerline-mem-segment/default.nix
 +++ b/pkgs/development/python-modules/powerline-mem-segment/default.nix
-@@ -0,0 +1,24 @@
-+{ lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  psutil
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "powerline-mem-segment";
-+  version = "2.4.1";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "0507zw7g449zk7dcq56adcdp71inbqfdmp6y5yk4x4j7kkp6pii9";
-+  };
-+
-+  buildInputs = [ psutil ];
-+
-+  meta = with lib; {
-+    description = "Segment for Powerline showing the current memory usage in percent or absolute values.";
-+    homepage = https://github.com/mKaloer/powerline_mem_segment;
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ thomasjm ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 55b29f6df926..241be308a97f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5203,6 +5203,8 @@ in {
+@@ -1,7 +1,7 @@
+-{ lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  psutil
++{ lib
++, buildPythonPackage
++, fetchPypi
++, psutil
+ }:
  
-   powerline = callPackage ../development/python-modules/powerline { };
- 
-+  powerlineMemSegment = callPackage ../development/python-modules/powerline-mem-segment { };
-+
-   pox = callPackage ../development/python-modules/pox { };
- 
-   poyo = callPackage ../development/python-modules/poyo { };
+ buildPythonPackage rec {
