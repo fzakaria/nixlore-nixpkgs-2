@@ -1,26 +1,30 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyvisa: init at 1.11.3, python3Packages.pyvisa-py: init at 0.5.1
-Date: Sat, 22 May 2021 05:58:11 +0000
-Message-ID: <123868.r666155482@nixpkgs.nixlore.dev>
-In-Reply-To: <123868@nixpkgs.nixlore.dev>
-References: <123868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bfetch: init at unstable-2021-05-21
+Date: Sat, 22 May 2021 05:58:53 +0000
+Message-ID: <123977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123868#pullrequestreview-666155482
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123977
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+###### Things done
 
-Result of nixpkgs-review pr 123868 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python38Packages.pyvisa
-- python38Packages.pyvisa-py
-- python39Packages.pyvisa
-- python39Packages.pyvisa-py
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/123977
+base-commit: b9b3420febbdf3f3973c658234040f4506345600
