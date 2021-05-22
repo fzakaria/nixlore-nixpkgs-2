@@ -1,13 +1,13 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "NorfairKing" <NorfairKing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] php.extensions.snuffleupagus: init at 0.7.0
-Date: Sat, 22 May 2021 03:29:41 +0000
-Message-ID: <120699.rc637347140@nixpkgs.nixlore.dev>
+Date: Sat, 22 May 2021 09:35:40 +0000
+Message-ID: <120699.rc637380883@nixpkgs.nixlore.dev>
 In-Reply-To: <120699.rc637036219@nixpkgs.nixlore.dev>
 References: <120699@nixpkgs.nixlore.dev> <120699.rc637036219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120699#discussion_r637347140
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120699#discussion_r637380883
+X-GitHub-Login: NorfairKing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/jvoisin/snuffleupagus";
 > +    maintainers = teams.php.members;
 
-Like a company? We have several companies which are listed as teams of maintainers, if that is what you mean. Very welcome, if so.
-
-Is that what you mean?
+@aanderse. I've added the head of the company: @zupo as the maintainer because he was already in the maintainers list.
+It's `niteoweb` that will be using this, I just packaged `snuffleupagus` for them but won't be using it personally.
