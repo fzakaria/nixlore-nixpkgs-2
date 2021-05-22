@@ -1,38 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdogs-sdl: 0.11.1 -> 0.12.0
-Date: Sat, 22 May 2021 11:52:17 +0000
-Message-ID: <124021.patch.51f861a25c2d@nixpkgs.nixlore.dev>
-In-Reply-To: <124021@nixpkgs.nixlore.dev>
-References: <124021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glibc: allow to build position-independent static executable
+Date: Sat, 22 May 2021 11:57:10 +0000
+Message-ID: <123989.rc637394881@nixpkgs.nixlore.dev>
+In-Reply-To: <123989.patch.602b5f8747e6@nixpkgs.nixlore.dev>
+References: <123989@nixpkgs.nixlore.dev> <123989.patch.602b5f8747e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124021/commits/51f861a25c2d80c955dc3139da31a3aef2f9d03b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123989#discussion_r637394881
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/cdogs-sdl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/bintools-wrapper/ld-wrapper.sh b/pkgs/build-support/bintools-wrapper/ld-wrapper.sh
+> @@ -52,6 +52,11 @@ if [[ "${NIX_ENFORCE_PURITY:-}" = 1 && -n "${NIX_STORE:-}"
+>                  # Using a dynamic linker for static binaries can lead to crashes.
+>                  # This was observed for rust binaries.
+>                  setDynamicLinker=0
+> +                if [[ "$p" = -static-pie ]]; then
+> +                    # At least glibc does not support RPATH in static binaries:
+> +                    # https://github.com/bminor/glibc/blob/49e182c7376b0fa30c18d0b7003a8e84624494c0/elf/get-dynamic-info.h#L141
+> +                    NIX_DONT_SET_RPATH_@suffixSalt@=1
 
-diff --git a/pkgs/games/cdogs-sdl/default.nix b/pkgs/games/cdogs-sdl/default.nix
-index 08af6bd74a80..30abb71a1296 100644
---- a/pkgs/games/cdogs-sdl/default.nix
-+++ b/pkgs/games/cdogs-sdl/default.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cdogs";
--  version = "0.11.1";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     repo = "cdogs-sdl";
-     owner = "cxong";
-     rev = version;
--    sha256 = "sha256-POioDqmbWj+lYATp/3v14FoKZfR9GjLQyHq3nwDOywA=";
-+    sha256 = "sha256-qbMR7otsC+uz+9mwgFaD2Z5fC6rj8ueYG3KwpPiqL98=";
-   };
- 
-   postPatch = ''
+I am still waiting for the stdenv rebuild to check if this works.
