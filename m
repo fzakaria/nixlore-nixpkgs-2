@@ -1,15 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rdma-core: 34.0 -> 35.0
-Date: Sat, 22 May 2021 22:59:10 +0000
-Message-ID: <123675.c846473535@nixpkgs.nixlore.dev>
-In-Reply-To: <123675@nixpkgs.nixlore.dev>
-References: <123675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] maubot: init at 0.1.1
+Date: Sat, 22 May 2021 23:03:03 +0000
+Message-ID: <123760.rc637460354@nixpkgs.nixlore.dev>
+In-Reply-To: <123760.rc637458561@nixpkgs.nixlore.dev>
+References: <123760@nixpkgs.nixlore.dev> <123760.rc637458561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123675#issuecomment-846473535
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123760#discussion_r637460354
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64 failure looks to be with a dependency
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -5271,6 +5271,8 @@ in {
+>  
+>    prompt_toolkit = callPackage ../development/python-modules/prompt_toolkit { };
+>  
+> +  prompt_toolkit1 = callPackage ../development/python-modules/prompt_toolkit/1.nix { };
+
+Because we already track it for the python2Packages set.
