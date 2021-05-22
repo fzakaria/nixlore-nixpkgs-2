@@ -1,21 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-generic-builder: disable static PIE
-Date: Sat, 22 May 2021 19:42:42 +0000
-Message-ID: <122586.c846454821@nixpkgs.nixlore.dev>
-In-Reply-To: <122586@nixpkgs.nixlore.dev>
-References: <122586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] webex: init at 41.5.0.18815
+Date: Sat, 22 May 2021 23:56:12 +0000
+Message-ID: <122796.rc637464516@nixpkgs.nixlore.dev>
+In-Reply-To: <122796.patch.166b6592f372@nixpkgs.nixlore.dev>
+References: <122796@nixpkgs.nixlore.dev> <122796.patch.166b6592f372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122586#issuecomment-846454821
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122796#discussion_r637464516
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How does that work pkgsMusl is very similar to pkgsStatic — except it doesn't link statically.
+> diff --git a/pkgs/applications/networking/instant-messengers/webex/default.nix b/pkgs/applications/networking/instant-messengers/webex/default.nix
+> @@ -0,0 +1,112 @@
+> [...]
+> +stdenv.mkDerivation {
+> +  pname = "webex";
+> +  version = "41.5.0.18815";
+> +
+> +  src = fetchurl {
+> +    # Official link: https://binaries.webex.com/WebexDesktop-Ubuntu-Official-Package/Webex.deb
+> +    # New versions get uploaded to same link, so lock url for this version in archive.org
+> +    url = "https://archive.org/download/webexhttpsbinaries.webex.comwebexdesktop-ubuntu-official-packagewebex.deb/Webex.deb";
 
-Correct, static linking is then enable manually. You can see an example here: https://github.com/nh2/static-haskell-nix/blob/master/default.nix
-
-> Also if musl is ever a problem, we have glibc.static by now, something to investigate as well at some point.
-
-Indeed, IIRC musl was chosen for `pkgsStatic` only because glibc was hard to statically link.
+why is that not the web.archive.org link?
