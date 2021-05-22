@@ -1,15 +1,24 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: 13.11.0 -> 13.12.0
-Date: Sat, 22 May 2021 14:17:16 +0000
-Message-ID: <123871.c846414636@nixpkgs.nixlore.dev>
-In-Reply-To: <123871@nixpkgs.nixlore.dev>
-References: <123871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init: octave_kernel at 0.32.0, metakernel at 0.27.5
+Date: Sat, 22 May 2021 14:17:18 +0000
+Message-ID: <123948.rc637409408@nixpkgs.nixlore.dev>
+In-Reply-To: <123948.patch.30013a617464@nixpkgs.nixlore.dev>
+References: <123948@nixpkgs.nixlore.dev> <123948.patch.30013a617464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123871#issuecomment-846414636
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123948#discussion_r637409408
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Weird that @r-rmcgibbo didn't see the issue. Sending a fixup PR.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12095,6 +12095,8 @@ in
+>      overridePlatforms = ["x86_64-linux" "x86_64-darwin"];
+>    };
+>  
+> +  octave_kernel = callPackage ../applications/editors/jupyter-kernels/octave { };
+
+```suggestion
+  octave-kernel = callPackage ../applications/editors/jupyter-kernels/octave { };
+```
