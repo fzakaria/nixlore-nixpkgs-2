@@ -1,32 +1,43 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Pablo Ovelleiro Corral" <github@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] drone: 1.10.0 -> 2.0.0
-Date: Sat, 22 May 2021 10:55:10 +0000
-Message-ID: <124014@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Update version number, invalidate shas
+Date: Sat, 22 May 2021 10:55:11 +0000
+Message-ID: <124014.patch.89fc4a5ea622@nixpkgs.nixlore.dev>
+In-Reply-To: <124014@nixpkgs.nixlore.dev>
+References: <124014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124014/commits/89fc4a5ea622f69e204285b78ff5d2c558535c7f
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update drone to 2.0.0. Fixes https://github.com/NixOS/nixpkgs/issues/124013
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124014
-base-commit: 0de023b4f9d4aeef16d5a46fa5c52b7e9352c881
+ .../tools/continuous-integration/drone/default.nix          | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/continuous-integration/drone/default.nix b/pkgs/development/tools/continuous-integration/drone/default.nix
+index a2bc47b6408b..6f003005c639 100644
+--- a/pkgs/development/tools/continuous-integration/drone/default.nix
++++ b/pkgs/development/tools/continuous-integration/drone/default.nix
+@@ -3,9 +3,9 @@
+ 
+ buildGoModule rec {
+   pname = "drone.io${lib.optionalString (!enableUnfree) "-oss"}";
+-  version = "1.10.0";
++  version = "2.0.0";
+ 
+-  vendorSha256 = "sha256-cKHX/GnvGELQBfoo0/1UmDQ4Z66GGnnHG7+1CzjinL0=";
++  vendorSha256 = "sha256-cKHX/GnvGELQBfoi0/1UmDQ4Z66GGnnHG7+1CzjinL0=";
+ 
+   doCheck = false;
+ 
+@@ -13,7 +13,7 @@ buildGoModule rec {
+     owner = "drone";
+     repo = "drone";
+     rev = "v${version}";
+-    sha256 = "sha256-12Jac+mXWdUX8gWvmpdO9ROv7Bi0YzvyqnNDVNJOr34=";
++    sha256 = "sha256-12Jac+mXWdUX8gWvmpde9ROv7Bi0YzvyqnNDVNJOr34=";
+   };
+ 
+   preBuild = ''
