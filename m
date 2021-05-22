@@ -1,31 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cairomm_1_16: 1.16.0 -> 1.16.1
-Date: Sat, 22 May 2021 09:58:09 +0000
-Message-ID: <123999.c846384839@nixpkgs.nixlore.dev>
-In-Reply-To: <123999@nixpkgs.nixlore.dev>
-References: <123999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] podman: add systemd to LD_LIBRARY_PATH for journald log driver
+Date: Sat, 22 May 2021 09:59:21 +0000
+Message-ID: <123997.c846384998@nixpkgs.nixlore.dev>
+In-Reply-To: <123997@nixpkgs.nixlore.dev>
+References: <123997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123999#issuecomment-846384839
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123997#issuecomment-846384998
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123999` at 808b33f0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> `systemd` is a buildInput in the package itself, does this fix the issue?
 
-  3 packages built successfully:
-
-- cairomm_1_16
-- gtkmm4
-- pangomm_2_48
-
---------
-
-Result of `nixpkgs-review pr 123999` at 808b33f0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- cairomm_1_16
-- gtkmm4
-- pangomm_2_48
+This ~~should~~ do work, too.
