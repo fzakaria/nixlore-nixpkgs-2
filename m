@@ -1,19 +1,25 @@
-From: "numkem" <numkem@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] adguardhome: add support for platforms other than x86_64-linux
-Date: Sat, 22 May 2021 15:14:44 +0000
-Message-ID: <124026.r666189501@nixpkgs.nixlore.dev>
-In-Reply-To: <124026@nixpkgs.nixlore.dev>
-References: <124026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] top-level/release-haskell.nix: test static linking as well
+Date: Sat, 22 May 2021 15:14:54 +0000
+Message-ID: <124025.rc637415502@nixpkgs.nixlore.dev>
+In-Reply-To: <124025.rc637402215@nixpkgs.nixlore.dev>
+References: <124025@nixpkgs.nixlore.dev> <124025.rc637402215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124026#pullrequestreview-666189501
-X-GitHub-Login: numkem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124025#discussion_r637415502
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/top-level/release-haskell.nix b/pkgs/top-level/release-haskell.nix
+> @@ -93,6 +96,16 @@ let
+>          writers = testPlatforms.writers;
+>        };
+>  
+> +      # test some statically linked packages to catch regressions
+> +      # and get some cache going for static compilation with GHC
+> +      pkgsStatic.haskellPackages = {
+> +        inherit (staticHaskellPackagesPlatforms)
 
-lgtm
-
-Reviewed-by: numkem <numkem@users.noreply.github.com>
+but probably not exactly a "small" tool..
