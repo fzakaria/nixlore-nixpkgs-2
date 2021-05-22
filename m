@@ -1,13 +1,13 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/botamusique: init
-Date: Sat, 22 May 2021 22:59:01 +0000
-Message-ID: <121626.rc637460025@nixpkgs.nixlore.dev>
+Date: Sat, 22 May 2021 23:02:16 +0000
+Message-ID: <121626.rc637460314@nixpkgs.nixlore.dev>
 In-Reply-To: <121626.rc637459063@nixpkgs.nixlore.dev>
 References: <121626@nixpkgs.nixlore.dev> <121626.rc637459063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121626#discussion_r637460025
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121626#discussion_r637460314
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  options.services.botamusique = {
 > +    enable = mkEnableOption "botamusique";
 
-That is redundant: https://github.com/NixOS/nixpkgs/blob/master/lib/options.nix#L92-L99
-
-Usually you just pass the service name to mkEnableOption
+Updated, thanks!
