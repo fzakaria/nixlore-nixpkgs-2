@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twitterBootstrap: 5.0.0 -> 5.0.1
-Date: Sat, 22 May 2021 12:05:36 +0000
-Message-ID: <124011.merged.1621685136@nixpkgs.nixlore.dev>
-In-Reply-To: <124011@nixpkgs.nixlore.dev>
-References: <124011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geoclue2: fix getting a location if the computer has no wifi
+Date: Sat, 22 May 2021 12:08:40 +0000
+Message-ID: <123593.c846399133@nixpkgs.nixlore.dev>
+In-Reply-To: <123593@nixpkgs.nixlore.dev>
+References: <123593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124011
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123593#issuecomment-846399133
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 957272c5ad0d0bd0035b2963a4e7383ef9924467.
+I didn't really look into the patch as I'm not familiar with geoclue. It seems to revert two commits that were fixing a leak. I don't think I can a make a reasoned call on whether this should be merged or not but I'm OK with closing it.
