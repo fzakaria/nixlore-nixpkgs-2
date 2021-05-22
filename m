@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/filesystems: condition mount-pstore.service on unmounted /sys/fs/pstore
-Date: Sat, 22 May 2021 23:53:17 +0000
-Message-ID: <123902.c846477796@nixpkgs.nixlore.dev>
-In-Reply-To: <123902@nixpkgs.nixlore.dev>
-References: <123902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] (linux_testing_)bcachefs(-tools): 5.9.0-2020.11.20 -> 5.13-2021-07-08
+Date: Sat, 22 May 2021 23:57:53 +0000
+Message-ID: <123765.rc637464651@nixpkgs.nixlore.dev>
+In-Reply-To: <123765.rc636727420@nixpkgs.nixlore.dev>
+References: <123765@nixpkgs.nixlore.dev> <123765.rc636727420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123902#issuecomment-846477796
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123765#discussion_r637464651
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+> @@ -1,24 +1,36 @@
+> [...]
+> -    rev = "6a505b63ed3003faf5000f19fd08bbd477d93fbc";
+> -    sha256 = "1rf34gzv9npafp1c3i6lymk3b0gnqp4rb0wl33pw6yrpgnsry3cc";
+> -  };
+> +  argsOverride = {
+> +    version = "${kernel.version}-${date}";
+> +    extraMeta = {
+> +      branch = "master";
+> +      hydraPlatforms = []; # Should the testing kernels ever be built on Hydra?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/532
+I think the idea behind this originally was to keep Hydra's workload low. I haven't seen anything to indicate that that rationale has changed.
