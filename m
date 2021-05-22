@@ -1,30 +1,49 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flood: set 'meta.mainProgram'
-Date: Sat, 22 May 2021 17:36:53 +0000
-Message-ID: <124054.patch.85720e0337eb@nixpkgs.nixlore.dev>
-In-Reply-To: <124054@nixpkgs.nixlore.dev>
-References: <124054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lite: fix build error
+Date: Sat, 22 May 2021 17:42:23 +0000
+Message-ID: <124046.c846441265@nixpkgs.nixlore.dev>
+In-Reply-To: <124046@nixpkgs.nixlore.dev>
+References: <124046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124054/commits/85720e0337eb61f9f0546e961efa45a589a355d2
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124046#issuecomment-846441265
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/node-packages/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 124046` at 8780e8dd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
-index 22c06e96afee..6f5223ad61c9 100644
---- a/pkgs/development/node-packages/default.nix
-+++ b/pkgs/development/node-packages/default.nix
-@@ -75,6 +75,7 @@ let
- 
-     flood = super.flood.override {
-       buildInputs = [ self.node-pre-gyp ];
-+      meta.mainProgram = "flood";
-     };
- 
-     expo-cli = super."expo-cli".override (attrs: {
+  1 package built successfully:
+
+- lite
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/editors/lite/default.nix:45:3:
+```
+   |
+45 |   installPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/applications/editors/lite/default.nix:34:3:
+```
+   |
+34 |   buildPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 124046` at 8780e8dd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- lite
