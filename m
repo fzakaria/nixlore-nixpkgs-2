@@ -1,20 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python: bump default interpreter to 3.9
-Date: Sat, 22 May 2021 17:22:42 +0000
-Message-ID: <124049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] mjolnir: init at 1.1.20, nixos/mjolnir: init, nixos/pantalaimon: init
+Date: Sat, 22 May 2021 17:23:34 +0000
+Message-ID: <123896.c846438962@nixpkgs.nixlore.dev>
+In-Reply-To: <123896@nixpkgs.nixlore.dev>
+References: <123896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124049
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123896#issuecomment-846438962
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python interpreter should be bumped to the latest stable once the ecosystem has enough time to transition over.
-
-Breaking #115272 into separate tasks.
-
-cc @fridh
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/124049
+If I set up pantalaimon in non-headless mode, and two users login, I think two pantalaimon user services will start up and attempt to open the same port. I don't see any nice solution right now.
