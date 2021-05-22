@@ -1,30 +1,46 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Gxplugins-Lv2: 0.8 -> 0.9
-Date: Sat, 22 May 2021 20:53:26 +0000
-Message-ID: <124066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Gxplugins-Lv2: 0.8 -> 0.9
+Date: Sat, 22 May 2021 20:53:27 +0000
+Message-ID: <124066.patch.a9c375563e8c@nixpkgs.nixlore.dev>
+In-Reply-To: <124066@nixpkgs.nixlore.dev>
+References: <124066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124066/commits/a9c375563e8c82a582ffeeed7dd257833109c72f
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124066
-base-commit: d706be982af01d39a22fdea6a6d3cfe067909d77
+ pkgs/applications/audio/gxplugins-lv2/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/audio/gxplugins-lv2/default.nix b/pkgs/applications/audio/gxplugins-lv2/default.nix
+index d71d40f401c4..5e8747f76566 100644
+--- a/pkgs/applications/audio/gxplugins-lv2/default.nix
++++ b/pkgs/applications/audio/gxplugins-lv2/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "GxPlugins.lv2";
+-  version = "0.8";
++  version = "0.9";
+ 
+   src = fetchFromGitHub {
+     owner = "brummer10";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "11iv7bwvvspm74pisqvcpsxpg9xi6b08hq4i8q67mri4mvy9hmal";
++    sha256 = "02fksl8wr443ygwgcd1c2zab8kp67a6ps12k71ysqx7szv4zq877";
+     fetchSubmodules = true;
+   };
+ 
+@@ -29,6 +29,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/brummer10/GxPlugins.lv2";
+     description = "A set of extra lv2 plugins from the guitarix project";
+     maintainers = [ maintainers.magnetophon ];
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+   };
+ }
