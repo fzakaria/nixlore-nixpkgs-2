@@ -1,17 +1,49 @@
-From: "uhthomas" <uhthomas@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: calico
-Date: Sun, 23 May 2021 21:44:15 +0000
-Message-ID: <124071.c846628710@nixpkgs.nixlore.dev>
-In-Reply-To: <124071@nixpkgs.nixlore.dev>
-References: <124071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elixir: 1.11.4 -> 1.12.0
+Date: Sun, 23 May 2021 21:56:08 +0000
+Message-ID: <124197.c846629922@nixpkgs.nixlore.dev>
+In-Reply-To: <124197@nixpkgs.nixlore.dev>
+References: <124197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124071#issuecomment-846628710
-X-GitHub-Login: uhthomas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124197#issuecomment-846629922
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's an option for the NixOS Kubernetes service, [services.kubernetes.kubelet.cni.packages](https://search.nixos.org/options?channel=20.09&show=services.kubernetes.kubelet.cni.packages&from=0&size=50&sort=relevance&query=kubernetes) which I presume would be the place to install CNIs such as Flannel, Calico, etc. There is no package for Calico and so this cannot be used. I'm fine with installing Calico "manually" but it seems a bit weird given there's also [services.kubernetes.kubelet.cni.config](https://search.nixos.org/options?channel=20.09&show=services.kubernetes.kubelet.cni.config&from=0&size=50&sort=relevance&query=kubernetes) and that Flannel doesn't work this way.
+Result of `nixpkgs-review pr 124197` at ef86e384 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Let me know what your thoughts are.
+  2 packages built successfully:
+
+- elixir (elixir_1_11)
+- elixir_ls
+
+--------
+
+Result of `nixpkgs-review pr 124197` at ef86e384 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- elixir (elixir_1_11)
+- elixir_ls
+- mix2nix
+
+  1 suggestion:
+
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/interpreters/elixir/generic-builder.nix:19:5:
+```
+   |
+19 |     name = "${baseName}-${version}";
+   |     ^
+```
+Near pkgs/development/interpreters/elixir/generic-builder.nix:21:12:
+```
+   |
+21 |     inherit src version;
+   |            ^
+```
