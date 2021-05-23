@@ -1,39 +1,42 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] imagemagick: 7.0.11-12 -> 7.0.11.13
-Date: Sun, 23 May 2021 14:38:36 +0000
-Message-ID: <124159.patch.cc80f271b5ee@nixpkgs.nixlore.dev>
-In-Reply-To: <124159@nixpkgs.nixlore.dev>
-References: <124159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] sublime4: Reintroduce libredirect to fix pkexec invocations
+Date: Sun, 23 May 2021 14:38:38 +0000
+Message-ID: <124160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124159/commits/cc80f271b5ee583c4130c7a65acf2d8288c3d9e2
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124160
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c2521a6b3604dfab0acc19cf630050079a0e9abd)
----
- pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### TODO
 
-diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index 64c5a31a756a..1eb2e4320d6c 100644
---- a/pkgs/applications/graphics/ImageMagick/7.0.nix
-+++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
-@@ -18,13 +18,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "7.0.11-12";
-+  version = "7.0.11-13";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = version;
--    sha256 = "sha256-vTCfpHcja0z/aplcunUDlg/90EbfrR/xQ9bzdG0n2RY=";
-+    sha256 = "sha256-6dYc636m1OeRqIPv5NFz/K8OUvl6sgEQKjfvTngR2Ms=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+* [ ] Based on top of #124157, merge that first.
+
+###### Motivation for this change
+
+https://github.com/NixOS/nixpkgs/pull/124057#pullrequestreview-666212102
+
+@jtojnar Could you try whether you still have problems introduced by the `libredirect` as mentioned on https://github.com/NixOS/nixpkgs/pull/124057#discussion_r637457922 ?
+
+> * it is inherited by children and symbol clashing occurs – this happens a lot for me with ST (crashing child `git`)
+
+I cound not find crashing `git` children, or at least git support in the sidebar seems to work fine.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124160
+base-commit: 914bb964733b32976762d4975fde48ec60075998
