@@ -1,34 +1,46 @@
 From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libredirect: Enable debug symbols
-Date: Sun, 23 May 2021 14:38:39 +0000
-Message-ID: <124160.patch.0b5b145e2a05@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] libredirect: Fix redirects not working for subprocesses
+Date: Sun, 23 May 2021 14:38:40 +0000
+Message-ID: <124160.patch.00c80aa16321@nixpkgs.nixlore.dev>
 In-Reply-To: <124160@nixpkgs.nixlore.dev>
 References: <124160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124160/commits/0b5b145e2a05cdb5e2154b5616b4d1875f515ec0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124160/commits/00c80aa16321433a2f1baf946b41fc85c7096d0c
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/libredirect/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/build-support/libredirect/libredirect.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/libredirect/default.nix b/pkgs/build-support/libredirect/default.nix
-index 70da5bf5b5fb..9f8f3327340c 100644
---- a/pkgs/build-support/libredirect/default.nix
-+++ b/pkgs/build-support/libredirect/default.nix
-@@ -23,6 +23,11 @@ stdenv.mkDerivation {
-     fi
-   '';
+diff --git a/pkgs/build-support/libredirect/libredirect.c b/pkgs/build-support/libredirect/libredirect.c
+index c8d6956a6bfe..fd3f47c4fc0e 100644
+--- a/pkgs/build-support/libredirect/libredirect.c
++++ b/pkgs/build-support/libredirect/libredirect.c
+@@ -16,15 +16,22 @@ static int nrRedirects = 0;
+ static char * from[MAX_REDIRECTS];
+ static char * to[MAX_REDIRECTS];
  
-+  # We want to retain debugging info to be able to use GDB on libredirect.so
-+  # to more easily investigate which function overrides are missing or why
-+  # existing ones do not have the intended effect.
-+  dontStrip = true;
++static int isInitialized = 0;
 +
-   installPhase = ''
-     install -vD "$libName" "$out/lib/$libName"
+ // FIXME: might run too late.
+ static void init() __attribute__((constructor));
  
+ static void init()
+ {
++    if (isInitialized) return;
++
+     char * spec = getenv("NIX_REDIRECTS");
+     if (!spec) return;
+ 
+-    unsetenv("NIX_REDIRECTS");
++    // Ensure we only run this code once.
++    // We do not do `unsetenv("NIX_REDIRECTS")` to ensure that redirects
++    // also get initialized for subprocesses.
++    isInitialized = 1;
+ 
+     char * spec2 = malloc(strlen(spec) + 1);
+     strcpy(spec2, spec);
