@@ -1,19 +1,27 @@
-From: "NomisIV" <NomisIV@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nerdfonts-patcher: init at v2.1.0
-Date: Sun, 23 May 2021 16:14:58 +0000
-Message-ID: <124042.c846587762@nixpkgs.nixlore.dev>
-In-Reply-To: <124042@nixpkgs.nixlore.dev>
-References: <124042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] harfbuzz: cross compilation
+Date: Sun, 23 May 2021 16:27:34 +0000
+Message-ID: <123712.rc637570309@nixpkgs.nixlore.dev>
+In-Reply-To: <123712.rc637400393@nixpkgs.nixlore.dev>
+References: <123712@nixpkgs.nixlore.dev> <123712.rc637400393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124042#issuecomment-846587762
-X-GitHub-Login: NomisIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123712#discussion_r637570309
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have now added support for patching otf as well, and I've split the derivation in two: nerdfonts-patcher-unwrapped for the patcher itself, and nerdfonts-patcher which is a sort of wrapper derivation for patching fonts. While trying to build the nerdfonts-patcher derivation I get an issue I don't know how to resolve:
-```
-unpacking sources
-variable $src or $srcs should point to the source
-```
+> diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
+> @@ -43,24 +57,28 @@ stdenv.mkDerivation {
+> [...]
+>  
+>    buildInputs = [ glib freetype cairo ] # recommended by upstream
+> +    ++ lib.optional (withIntrospection) gobject-introspection
+>      ++ lib.optionals withCoreText [ ApplicationServices CoreText ];
+>  
+> -  propagatedBuildInputs = []
+> +  propagatedBuildInputs = [ ]
+>      ++ optional withGraphite2 graphite2
+
+I actually kinda like this style, easier to rearrange lines later.
