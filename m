@@ -1,24 +1,19 @@
-From: "arachnist" <arachnist@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: weechat-matrix script cannot find `matrix_sso_helper` binary
-Date: Sun, 23 May 2021 19:39:42 +0000
-Message-ID: <124186.c846613844@nixpkgs.nixlore.dev>
-In-Reply-To: <124186@nixpkgs.nixlore.dev>
-References: <124186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crackle: init at unstable-2020-12-13
+Date: Sun, 23 May 2021 19:47:33 +0000
+Message-ID: <124172.c846614927@nixpkgs.nixlore.dev>
+In-Reply-To: <124172@nixpkgs.nixlore.dev>
+References: <124172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124186#issuecomment-846613844
-X-GitHub-Login: arachnist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124172#issuecomment-846614927
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I locally hacked an overlay that works by making the path to `matrix_sso_binary` static:
-```
-    (self: super: {
-      weechatScripts.weechat-matrix = super.weechatScripts.weechat-matrix.overrideAttrs (oldAttrs: rec{
-        postFixup = oldAttrs.postFixup + ''
-          sed -i "s@\"matrix_sso_helper\"@\"$out/bin/matrix_sso_helper\"@" $out/lib/*/site-packages/matrix/server.py
-        '';
-      });
-    })
-```
+Result of `nixpkgs-review pr 124172` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- crackle
