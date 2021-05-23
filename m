@@ -1,93 +1,56 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pkg-config-wrapper: mangle PKG_CONFIG_PATH{,_FOR_BUILD} correctly
-Date: Sun, 23 May 2021 12:45:37 +0000
-Message-ID: <124149.patch.771d69953d44@nixpkgs.nixlore.dev>
-In-Reply-To: <124149@nixpkgs.nixlore.dev>
-References: <124149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sublime4: init at 4107
+Date: Sun, 23 May 2021 12:52:13 +0000
+Message-ID: <124057.rc637542176@nixpkgs.nixlore.dev>
+In-Reply-To: <124057.rc637452652@nixpkgs.nixlore.dev>
+References: <124057@nixpkgs.nixlore.dev> <124057.rc637452652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124149/commits/771d69953d44ea9486d68ec67ab2e6610ec129b8
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124057#discussion_r637542176
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, mangleVarList would be used which would concatenate the
-variables using a space as a separator. Paths are however separated by
-`:` in PKG_CONFIG_PATH leading to entries being broken.
+> diff --git a/pkgs/applications/editors/sublime/4/common.nix b/pkgs/applications/editors/sublime/4/common.nix
+> @@ -0,0 +1,148 @@
+> [...]
+> +
+> +      runHook postInstall
+> +    '';
+> +
+> +    dontWrapGApps = true; # non-standard location, need to wrap the executables manually
+> +
+> +    postFixup = ''
+> +      sed -i 's#/usr/bin/pkexec#pkexec\x00\x00\x00\x00\x00\x00\x00\x00\x00#g' "$out/${primaryBinary}"
 
-This is fixed by introducing mangleVarListGeneric which allows us to
-specify the desired separator.
+I used gdb to see how the syscall is made, based on [this](https://stackoverflow.com/questions/37743596/gdb-catch-syscall-condition-and-string-comparisson), which shows how to break on syscall string argument values (the file path given to `stat()`):
 
-Reproducer for the issue prior to this change:
+```
+$ sudo gdb -p $(pgrep sublime_text)
+(gdb) catch syscall stat
+(gdb) condition 1 $_streq((char *)$rdi, "/usr/bin/pkexec")
+(gdb) continue
 
-    $ nix-shell -A pkgsLLVM.wayland
-    [nix-shell] $ pkg-config --libs expat
-    Package expat was not found in the pkg-config search path.
-    Perhaps you should add the directory containing `expat.pc'
-    to the PKG_CONFIG_PATH environment variable
-    No package 'expat' found
-    $ printf 'Host: %s\nBuild: %s' $PKG_CONFIG_PATH $PKG_CONFIG_PATH_FOR_BUILD
-    Host: /nix/store/5h308a4ab8w7prcp8iflh5pnl78mayi2-expat-2.2.10-x86_64-unknown-linux-gnu-dev/lib/pkgconfig:/nix/store/z3y9ska2h4l1map25m195iq577g7g3gz-libxml2-x86_64-unknown-linux-gnu-2.9.12-dev/lib/pkgconfig:/nix/store/lbz5m1s0r7zn0cxvl21czfspli6ribzb-zlib-1.2.11-x86_64-unknown-linux-gnu-dev/lib/pkgconfig:/nix/store/rfhvp8r8n3ygpzh8j0l34lk8hwwi3z0h-libffi-3.3-x86_64-unknown-linux-gnu-dev/lib/pkgconfig
-    Build: /nix/store/dw11ywy7qwfz53qisz0dggbgix88jah2-wayland-1.19.0-bin/lib/pkgconfig
+# pressing save now in my non-root user's Sublime on /etc/nixos/configuration.nix, which is a root-owned file
 
-strace reveals the issue:
+Thread 14 ".sublime_text-w" hit Catchpoint 1 (call to syscall stat), 0x00007f6d44152555 in __xstat64 ()
+   from /nix/store/vaf92wc23m067q9aig6zjkcnjvrg768n-glibc-2.32-46/lib/libc.so.6
 
-    stat("/nix/store/dw11ywy7qwfz53qisz0dggbgix88jah2-wayland-1.19.0-bin/lib/pkgconfig /nix/store/5h308a4ab8w7prcp8iflh5pnl78mayi2-expat-2.2.10-x86_64-unknown-linux-gnu-dev/lib/pkgconfig/expat-uninstalled.pc", 0x7fff49829fa0) = -1 ENOENT (No such file or directory)
+(gdb) backtrace
+#0  0x00007f6d44152555 in __xstat64 ()
+   from /nix/store/vaf92wc23m067q9aig6zjkcnjvrg768n-glibc-2.32-46/lib/libc.so.6
+#1  0x00007f6d44702df1 in __xstat64 ()
+   from /nix/store/f48az5jm3c6jlnzgcg526xci8y66k51m-libredirect-0/lib/libredirect.so
+#2  0x000000000063f37a in ?? ()
+#3  0x0000000000702c13 in ?? ()
+#4  0x000000000081ee7d in ?? ()
+#5  0x000000000086e0c4 in ?? ()
+#6  0x00000000004fd49f in ?? ()
+#7  0x00007f6d4422fe9e in start_thread ()
+   from /nix/store/vaf92wc23m067q9aig6zjkcnjvrg768n-glibc-2.32-46/lib/libpthread.so.0
+#8  0x00007f6d4416149f in clone ()
+   from /nix/store/vaf92wc23m067q9aig6zjkcnjvrg768n-glibc-2.32-46/lib/libc.so.6
+```
 
-In the pkg-config wrapper $PKG_CONFIG_PATH_FOR_BUILD and
-$PKG_CONFIG_PATH are concatenated with a space which leads to two paths
-being messed up. This issue likely only affects native cross
-compilation.
-
-(cherry picked from commit b11d65c8508542efbd161c5922d51b55b431fe90)
----
- pkgs/build-support/pkg-config-wrapper/add-flags.sh |  2 +-
- pkgs/build-support/wrapper-common/utils.bash       | 10 ++++++++--
- 2 files changed, 9 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/build-support/pkg-config-wrapper/add-flags.sh b/pkgs/build-support/pkg-config-wrapper/add-flags.sh
-index 35ecf62ca230..90aee712be63 100644
---- a/pkgs/build-support/pkg-config-wrapper/add-flags.sh
-+++ b/pkgs/build-support/pkg-config-wrapper/add-flags.sh
-@@ -6,7 +6,7 @@ var_templates_list=(
- accumulateRoles
- 
- for var in "${var_templates_list[@]}"; do
--    mangleVarList "$var" ${role_suffixes[@]+"${role_suffixes[@]}"}
-+    mangleVarListGeneric ":" "$var" ${role_suffixes[@]+"${role_suffixes[@]}"}
- done
- 
- export NIX_PKG_CONFIG_WRAPPER_FLAGS_SET_@suffixSalt@=1
-diff --git a/pkgs/build-support/wrapper-common/utils.bash b/pkgs/build-support/wrapper-common/utils.bash
-index 66b7c3f3e83c..f773270f7de9 100644
---- a/pkgs/build-support/wrapper-common/utils.bash
-+++ b/pkgs/build-support/wrapper-common/utils.bash
-@@ -13,7 +13,9 @@ accumulateRoles() {
-     fi
- }
- 
--mangleVarList() {
-+mangleVarListGeneric() {
-+    local sep="$1"
-+    shift
-     local var="$1"
-     shift
-     local -a role_suffixes=("$@")
-@@ -25,11 +27,15 @@ mangleVarList() {
-     for suffix in "${role_suffixes[@]}"; do
-         local inputVar="${var}${suffix}"
-         if [ -v "$inputVar" ]; then
--            export ${outputVar}+="${!outputVar:+ }${!inputVar}"
-+            export ${outputVar}+="${!outputVar:+$sep}${!inputVar}"
-         fi
-     done
- }
- 
-+mangleVarList() {
-+    mangleVarListGeneric " " "$@"
-+}
-+
- mangleVarBool() {
-     local var="$1"
-     shift
+This confirmed that indeed `__xstat64` is the one to debug.
