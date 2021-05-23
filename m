@@ -1,20 +1,20 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature request: validate kresd extraConfig syntax at build time
-Date: Sun, 23 May 2021 15:31:39 +0000
-Message-ID: <124155.c846581353@nixpkgs.nixlore.dev>
-In-Reply-To: <124155@nixpkgs.nixlore.dev>
-References: <124155@nixpkgs.nixlore.dev>
+Subject: make `-l` overridable
+Date: Sun, 23 May 2021 15:31:56 +0000
+Message-ID: <124166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124155#issuecomment-846581353
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124166
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The thing is I am currently using coroutines to load a very big bocklist with policy.rpz off the main thread (not sure if it's the right term) so I really need lua.
+**Describe the bug**
 
+The default usage of `-l` set to `cores` makes building on my system slow, as it usually has a load of 2 or 3, so `make` will not start more than one or two builds, despite the fact that there are more than 2 cores idle, as the load probably is due to IO wait.
 
-> typos in variables are often not an error)
+Therefore it would be nice to be able to deactivate `-l` without individually overriding individual derivations or disabling its usage completely in builds.
 
-well in that case some amount of checks would be even more welcome...
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/124166
