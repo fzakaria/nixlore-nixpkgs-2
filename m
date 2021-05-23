@@ -1,32 +1,30 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/servers/sql/postgresql/default.nix
-Date: Sun, 23 May 2021 19:00:38 +0000
-Message-ID: <124188.patch.f28679ed29c6@nixpkgs.nixlore.dev>
-In-Reply-To: <124188@nixpkgs.nixlore.dev>
-References: <124188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] redis: enable pie
+Date: Sun, 23 May 2021 19:01:58 +0000
+Message-ID: <124189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124188/commits/f28679ed29c662990d191287993541041b79dea9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124189
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Mario Rodas <marsam@users.noreply.github.com>
----
- pkgs/servers/sql/postgresql/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index b536bee8f1e8..67f9a93487ac 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -33,7 +33,7 @@ let
-       inherit sha256;
-     };
- 
--    hardeningEnable = [ "pie" ];
-+    hardeningEnable = lib.optionals (!stdenv.isDarwin) [ "pie" ];
- 
-     outputs = [ "out" "lib" "doc" "man" ];
-     setOutputFlags = false; # $out retains configureFlags :-/
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124189
+base-commit: ab51a2dbd6b5fcc8f6ae467075a2863ecac7c7d0
