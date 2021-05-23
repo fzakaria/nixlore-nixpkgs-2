@@ -1,30 +1,52 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdeltachat: unstable-2021-05-18 -> unstable-2021-05-22
-Date: Sun, 23 May 2021 10:12:31 +0000
-Message-ID: <124125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdeltachat: unstable-2021-05-18 -> unstable-2021-05-22
+Date: Sun, 23 May 2021 10:12:32 +0000
+Message-ID: <124125.patch.2e0561402716@nixpkgs.nixlore.dev>
+In-Reply-To: <124125@nixpkgs.nixlore.dev>
+References: <124125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124125/commits/2e056140271657e1420b33eb65d2d0ca1ce4af66
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124125
-base-commit: bda6a9c4afec1cb140f378ead96ae2df1c5a25e5
+ .../networking/instant-messengers/kdeltachat/default.nix  | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix b/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
+index d99bb5d5bb1e..cdda2fccc18e 100644
+--- a/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
++++ b/pkgs/applications/networking/instant-messengers/kdeltachat/default.nix
+@@ -8,17 +8,18 @@
+ , libdeltachat
+ , qtimageformats
+ , qtmultimedia
++, qtwebengine
+ }:
+ 
+ mkDerivation rec {
+   pname = "kdeltachat";
+-  version = "unstable-2021-05-18";
++  version = "unstable-2021-05-22";
+ 
+   src = fetchFromSourcehut {
+     owner = "~link2xt";
+     repo = "kdeltachat";
+-    rev = "837336dc93b66912d48a3b7a2e8c1991b4d3650f";
+-    sha256 = "17ms6dcfdz0y24285fqpmgvw391bxrkagsiiy4g5cyp8gfppkgaj";
++    rev = "9c22c6d6a03f620f14f289b464354159b8a76f6b";
++    sha256 = "1qmal6dng8ynp5mrkrgykz78c8zp1gbv53s479qvj0h3axrp2s8p";
+   };
+ 
+   nativeBuildInputs = [
+@@ -32,6 +33,7 @@ mkDerivation rec {
+     libdeltachat
+     qtimageformats
+     qtmultimedia
++    qtwebengine
+   ];
+ 
+   meta = with lib; {
