@@ -1,29 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wip: postfix: refactored tls certificate configuration
-Date: Sun, 23 May 2021 11:31:19 +0000
-Message-ID: <89178.rc637531395@nixpkgs.nixlore.dev>
+Date: Sun, 23 May 2021 11:46:17 +0000
+Message-ID: <89178.rc637533470@nixpkgs.nixlore.dev>
 In-Reply-To: <89178.patch.a27789287831@nixpkgs.nixlore.dev>
 References: <89178@nixpkgs.nixlore.dev> <89178.patch.a27789287831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89178#discussion_r637531395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89178#discussion_r637533470
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/mail/postfix.nix b/nixos/modules/services/mail/postfix.nix
-> @@ -466,22 +466,18 @@ in
+> @@ -771,18 +767,13 @@ in
 > [...]
-> -      };
 > -
-> -      sslKey = mkOption {
-> -        type = types.str;
-> -        default = "";
-> -        description = "SSL key to use.";
-> +      tlsChainFiles = mkOption {
-> +        type = types.nullOr (types.listOf types.str);
+> -        smtp_use_tls = true;
+> -
+> -        smtpd_tls_CAfile = cfg.sslCACert;
+> -        smtpd_tls_cert_file = cfg.sslCert;
+> -        smtpd_tls_key_file = cfg.sslKey;
+> -
+> -        smtpd_use_tls = true;
 
-```suggestion
-        type = types.nullOr (types.listOf types.path);
-```
+Maybe we should add an option to set `smtpd_tls_security_level`. Seems like a very important option that users of the module should be made aware of.
