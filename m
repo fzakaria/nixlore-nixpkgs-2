@@ -1,39 +1,38 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] jmol: 14.31.38 -> 14.31.39
-Date: Sun, 23 May 2021 02:26:20 +0000
-Message-ID: <124095.patch.9682a2a49676@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] libjpeg: 2.0.6 -> 2.1.0
+Date: Sun, 23 May 2021 02:26:21 +0000
+Message-ID: <124095.patch.65dbed73949e@nixpkgs.nixlore.dev>
 In-Reply-To: <124095@nixpkgs.nixlore.dev>
 References: <124095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/9682a2a496769dec8a051d6a5d7b35fec359c4c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/65dbed73949e4c0207e75dcc7271b29f9e457670
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/chemistry/jmol/default.nix | 4 ++--
+ pkgs/development/libraries/libjpeg-turbo/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/chemistry/jmol/default.nix b/pkgs/applications/science/chemistry/jmol/default.nix
-index d8f7bd5eb552..93ec987e2c69 100644
---- a/pkgs/applications/science/chemistry/jmol/default.nix
-+++ b/pkgs/applications/science/chemistry/jmol/default.nix
-@@ -17,14 +17,14 @@ let
-   };
- in
+diff --git a/pkgs/development/libraries/libjpeg-turbo/default.nix b/pkgs/development/libraries/libjpeg-turbo/default.nix
+index f2d4e00d1aad..bca6f50bde8c 100644
+--- a/pkgs/development/libraries/libjpeg-turbo/default.nix
++++ b/pkgs/development/libraries/libjpeg-turbo/default.nix
+@@ -8,13 +8,13 @@
  stdenv.mkDerivation rec {
--  version = "14.31.38";
-+  version = "14.31.39";
-   pname = "jmol";
  
-   src = let
-     baseVersion = "${lib.versions.major version}.${lib.versions.minor version}";
-   in fetchurl {
-     url = "mirror://sourceforge/jmol/Jmol/Version%20${baseVersion}/Jmol%20${version}/Jmol-${version}-binary.tar.gz";
--    sha256 = "sha256-yXJ1KtTH3bi24GFiVXu8zzQkreDkqbCxgm7fVoSJepg=";
-+    sha256 = "sha256-ss+QvBsmivqNdjXW45Sv9h/JXuZpryCGmRTsUgcDlRE=";
+   pname = "libjpeg-turbo";
+-  version = "2.0.6";
++  version = "2.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "libjpeg-turbo";
+     repo = "libjpeg-turbo";
+     rev = version;
+-    sha256 = "0njdxfmyk8smj8bbd6fs3lxjaq3lybivwgg16gpnbiyl984dpi9b";
++    sha256 = "sha256-Ma3Q/zMJPjsQmoaYJtVbHJOx65AfGLWJYi2iRFm3l5s=";
    };
  
-   patchPhase = ''
+   # This is needed by freeimage
