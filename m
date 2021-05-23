@@ -1,85 +1,64 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] python3Packages.sqlalchemy: 1.3.23 -> 1.4.15
-Date: Sun, 23 May 2021 02:26:22 +0000
-Message-ID: <124095.patch.9974c90a1597@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] python3Packages.marshmallow-sqlalchemy: 0.24.2 -> 0.25.0
+Date: Sun, 23 May 2021 02:26:23 +0000
+Message-ID: <124095.patch.ce09a10d5cda@nixpkgs.nixlore.dev>
 In-Reply-To: <124095@nixpkgs.nixlore.dev>
 References: <124095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/9974c90a1597a7b2b009e798374615899d57db7d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/ce09a10d5cda4dc680dc74fd5cd311a209b441f1
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sqlalchemy/default.nix     | 33 ++++++++++++-------
- 1 file changed, 21 insertions(+), 12 deletions(-)
+ .../marshmallow-sqlalchemy/default.nix               | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index 5964e382084f..0e03b17963ee 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -1,4 +1,11 @@
--{ stdenv, lib, fetchPypi, buildPythonPackage, isPy3k, isPy35, fetchpatch
-+{ stdenv
-+, lib
-+, fetchPypi
-+, buildPythonPackage
-+, isPy3k
+diff --git a/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix b/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
+index ba10c89e1405..a5483245d663 100644
+--- a/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , buildPythonPackage
 +, pythonOlder
-+, greenlet
-+, importlib-metadata
- , mock
- , pysqlite ? null
- , pytestCheckHook
-@@ -7,19 +14,17 @@
+ , fetchPypi
+ , marshmallow
+ , sqlalchemy
+@@ -9,11 +10,12 @@
  
  buildPythonPackage rec {
-   pname = "SQLAlchemy";
--  version = "1.3.23";
-+  version = "1.4.15";
+   pname = "marshmallow-sqlalchemy";
+-  version = "0.24.2";
++  version = "0.25.0";
++  disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6fca33672578666f657c131552c4ef8979c1606e494f78cd5199742dfb26918b";
-+    sha256 = "1rj9h3mcxrgh5q8qvz7m39diyil27l5mldr49mgz6xfibk3h1w8g";
+-    sha256 = "ee3ead3b83de6608c6850ff60515691b0dc556ca226680f8a82b9f785cdb71b1";
++    sha256 = "0i39ckrixh1w9fmkm0wl868gvza72j5la0x6dd0cij9shf1iyjgi";
    };
  
--  patches = [
--    # fix test_pyodbc_extra_connect_azure test failure
--    (fetchpatch {
--      url = "https://github.com/sqlalchemy/sqlalchemy/commit/7293b3dc0e9eb3dae84ffd831494b85355df8e73.patch";
--      sha256 = "1z61lzxamz74771ddlqmbxba1dcr77f016vqfcmb44dxb228w2db";
--    })
-+  propagatedBuildInputs = [
-+    greenlet
-+  ] ++ lib.optionals (pythonOlder "3.8") [
-+    importlib-metadata
+   propagatedBuildInputs = [
+@@ -21,6 +23,10 @@ buildPythonPackage rec {
+     sqlalchemy
    ];
  
++  pythonImportsCheck = [
++    "marshmallow_sqlalchemy"
++  ];
++
    checkInputs = [
-@@ -28,7 +33,9 @@ buildPythonPackage rec {
-     mock
-   ] ++ lib.optional (!isPy3k) pysqlite;
- 
--  pytestFlagsArray = [ "-n auto" ];
-+  pytestFlagsArray = [
-+    "-n auto"
-+  ];
- 
-   postInstall = ''
-     sed -e 's:--max-worker-restart=5::g' -i setup.cfg
-@@ -37,8 +44,10 @@ buildPythonPackage rec {
-   dontUseSetuptoolsCheck = true;
- 
-   # disable mem-usage tests on mac, has trouble serializing pickle files
--  disabledTests = lib.optionals isPy35 [ "exception_persistent_flush_py3k "]
--    ++ lib.optionals stdenv.isDarwin [ "MemUsageWBackendTest" "MemUsageTest" ];
-+  disabledTests = lib.optionals stdenv.isDarwin [
-+    "MemUsageWBackendTest"
-+    "MemUsageTest"
-+  ];
+     pytest-lazy-fixture
+     pytestCheckHook
+@@ -28,7 +34,7 @@ buildPythonPackage rec {
  
    meta = with lib; {
-     homepage = "http://www.sqlalchemy.org/";
+     homepage = "https://github.com/marshmallow-code/marshmallow-sqlalchemy";
+-    description = "SQLAlchemy integration with marshmallow ";
++    description = "SQLAlchemy integration with marshmallow";
+     license = licenses.mit;
+   };
+ 
