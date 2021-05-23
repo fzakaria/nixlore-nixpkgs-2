@@ -1,32 +1,50 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tellico: 3.4 -> 3.4.1
-Date: Sun, 23 May 2021 08:12:47 +0000
-Message-ID: <124109@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tellico: 3.4 -> 3.4.1
+Date: Sun, 23 May 2021 08:12:48 +0000
+Message-ID: <124109.patch.1bfabf6fbaa2@nixpkgs.nixlore.dev>
+In-Reply-To: <124109@nixpkgs.nixlore.dev>
+References: <124109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124109/commits/1bfabf6fbaa23c785e1e6cb4c483028cf008b6e3
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upstream upgrade.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124109
-base-commit: fd26001eadb620de4d08e98121ab71ff99fed066
+ pkgs/applications/misc/tellico/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/tellico/default.nix b/pkgs/applications/misc/tellico/default.nix
+index 65cd003253dc..10d8dc026141 100644
+--- a/pkgs/applications/misc/tellico/default.nix
++++ b/pkgs/applications/misc/tellico/default.nix
+@@ -24,15 +24,15 @@
+ 
+ mkDerivation rec {
+   pname = "tellico";
+-  version = "3.4";
++  version = "3.4.1";
+ 
+   src = fetchurl {
+-    # version 3.3.0 just uses 3.3 in its name
++    # version 3.3.0 just uses 3.3 in its file name
+     urls = [
+       "https://tellico-project.org/files/tellico-${version}.tar.xz"
+       "https://tellico-project.org/files/tellico-${lib.versions.majorMinor version}.tar.xz"
+     ];
+-    sha256 = "sha256-YXMJrAkfehe3ox4WZ19igyFbXwtjO5wxN3bmgP01jPs=";
++    sha256 = "sha256-+FFN6sO0mvlage8JazyrqNZk4onejz1XJPiOK3gnhWE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -63,7 +63,7 @@ mkDerivation rec {
+   meta = with lib; {
+     description = "Collection management software, free and simple";
+     homepage = "https://tellico-project.org/";
+-    license = with licenses; [ gpl2 gpl3 ];
++    license = with licenses; [ gpl2Only gpl3Only lgpl2Only ];
+     maintainers = with maintainers; [ numkem ];
+     platforms = platforms.linux;
+   };
