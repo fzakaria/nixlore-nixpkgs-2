@@ -1,56 +1,43 @@
-From: "Dusk Banks" <me@bb010g.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] betterdiscordctl: 1.7.1 -> 2.0.0
-Date: Sun, 23 May 2021 23:13:35 +0000
-Message-ID: <124211.patch.35a1e99d7a41@nixpkgs.nixlore.dev>
-In-Reply-To: <124211@nixpkgs.nixlore.dev>
-References: <124211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioambient: allow later websockets releases
+Date: Sun, 23 May 2021 23:14:36 +0000
+Message-ID: <124207.c846640076@nixpkgs.nixlore.dev>
+In-Reply-To: <124207@nixpkgs.nixlore.dev>
+References: <124207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124211/commits/35a1e99d7a41ab5da0afba91f69b49495f7c85f8
-X-GitHub-Login: bb010g
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124207#issuecomment-846640076
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/betterdiscordctl/default.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 124207` at 0685ad55 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/betterdiscordctl/default.nix b/pkgs/tools/misc/betterdiscordctl/default.nix
-index e839d9ef09ce..f75f3a6f8223 100644
---- a/pkgs/tools/misc/betterdiscordctl/default.nix
-+++ b/pkgs/tools/misc/betterdiscordctl/default.nix
-@@ -2,22 +2,28 @@
- 
- stdenv.mkDerivation rec {
-   pname = "betterdiscordctl";
--  version = "1.7.1";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "bb010g";
-     repo = "betterdiscordctl";
-     rev = "v${version}";
--    sha256 = "12c3phcfwl4p2jfh22ihm57vxw4nq5kwqirb7y4gzc91swfh5yj1";
-+    sha256 = "1wys3wbcz5hq8275ia2887kr5fzz4b3gkcp56667j9k0p3k3zfac";
-   };
- 
--  preBuild = "sed -i 's/^nix=$/&yes/g;s/^DISABLE_UPGRADE=$/&yes/g' ./betterdiscordctl";
-+  postPatch = ''
-+    substituteInPlace betterdiscordctl \
-+      --replace "DISABLE_SELF_UPGRADE=" "DISABLE_SELF_UPGRADE=yes"
-+  '';
- 
-   installPhase = ''
--    mkdir -p $out/bin
--    mkdir -p $out/share/doc/betterdiscordctl
-+    runHook preInstall
-+
-+    mkdir -p "$out/bin" "$out/share/doc/betterdiscordctl"
-     install -Dm744 betterdiscordctl $out/bin/betterdiscordctl
-     install -Dm644 README.md $out/share/doc/betterdiscordctl/README.md
-+
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
+  1 package failed to build:
+
+- home-assistant <https://gist.github.com/6107733ea76e06f56753cb0f3a0a4fec>
+
+  2 packages built successfully:
+
+- python38Packages.aioambient
+- python39Packages.aioambient
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 124207` at 0685ad55 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant <https://gist.github.com/2949db917c39997d7d9f66a688a752ec>
+
+  2 packages built successfully:
+
+- python38Packages.aioambient
+- python39Packages.aioambient
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
