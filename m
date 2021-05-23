@@ -1,19 +1,16 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Some CODEOWNDERS entries are broken
-Date: Sun, 23 May 2021 00:03:53 +0000
-Message-ID: <124085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbeans: 12.3 -> 12.4
+Date: Sun, 23 May 2021 00:04:24 +0000
+Message-ID: <124084.c846478744@nixpkgs.nixlore.dev>
+In-Reply-To: <124084@nixpkgs.nixlore.dev>
+References: <124084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124085
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124084#issuecomment-846478744
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/124005#issuecomment-846477202 and 
-#124005 in general.
-
-This affects @NixOS/podman, @NixOS/php and @NixOS/darwin-maintainers. Have you ever been notified as code owners?
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/124085
+/marvin opt-in
+/status needs_reviewer
