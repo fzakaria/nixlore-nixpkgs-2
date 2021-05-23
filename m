@@ -1,19 +1,52 @@
-From: "fusion809" <fusion809@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marvin: 21.3.0 -> 21.9.0
-Date: Sun, 23 May 2021 02:47:42 +0000
-Message-ID: <124094.r666224144@nixpkgs.nixlore.dev>
-In-Reply-To: <124094@nixpkgs.nixlore.dev>
-References: <124094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alephone-marathon: 20200904 -> 20210408
+Date: Sun, 23 May 2021 02:54:51 +0000
+Message-ID: <124092.c846493363@nixpkgs.nixlore.dev>
+In-Reply-To: <124092@nixpkgs.nixlore.dev>
+References: <124092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124094#pullrequestreview-666224144
-X-GitHub-Login: fusion809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124092#issuecomment-846493363
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 124092` at 49b89bb8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Looks good.
+  1 package built successfully:
 
-Reviewed-by: fusion809 <fusion809@users.noreply.github.com>
+- alephone-marathon
+
+  3 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/games/alephone/default.nix:87:7:
+```
+   |
+87 |       installPhase = ''
+   |       ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/games/alephone/marathon/default.nix:15:3:
+```
+   |
+15 |   meta = {
+   |   ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/games/alephone/marathon/default.nix:15:3:
+```
+   |
+15 |   meta = {
+   |   ^
+```
