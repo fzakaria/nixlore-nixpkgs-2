@@ -1,17 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.0.11-12 -> 7.0.11-13
-Date: Sun, 23 May 2021 14:02:49 +0000
-Message-ID: <123582.r666271860@nixpkgs.nixlore.dev>
-In-Reply-To: <123582@nixpkgs.nixlore.dev>
-References: <123582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unscd: init at 0.53
+Date: Sun, 23 May 2021 14:11:39 +0000
+Message-ID: <124019.rc637552899@nixpkgs.nixlore.dev>
+In-Reply-To: <124019.rc637527107@nixpkgs.nixlore.dev>
+References: <124019@nixpkgs.nixlore.dev> <124019.rc637527107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123582#pullrequestreview-666271860
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124019#discussion_r637552899
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/os-specific/linux/unscd/default.nix b/pkgs/os-specific/linux/unscd/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +      url = "https://sources.debian.org/data/main/u/${pname}/${version}-1/debian/patches/no_debug_on_invalidate";
+> +      sha256 = "0znwzb522zgikb0mm7awzpvvmy0wf5z7l3jgjlkdpgj0scxgz86w";
+> +    })
+> +    (fetchpatch {
+> +      url = "https://sources.debian.org/data/main/u/${pname}/${version}-1/debian/patches/notify_systemd_about_successful_startup";
+> +      sha256 = "1ipwmbfwm65yisy74nig9960vxpjx683l3skgxfgssfx1jb9z2mc";
+> +    })
+> +    ./remove-old-socket.diff
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+It was planning to submit this change upstream. I will add the patch header as you requested.
