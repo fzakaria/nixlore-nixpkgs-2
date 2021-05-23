@@ -1,58 +1,42 @@
-From: "Arthur Gautier" <baloo@superbaloo.net>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] rubygems: ensure temporary directories are cleaned up
-Date: Sun, 23 May 2021 02:27:02 +0000
-Message-ID: <124095.patch.7b4845412184@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] just: 0.9.1 -> 0.9.3
+Date: Sun, 23 May 2021 02:27:03 +0000
+Message-ID: <124095.patch.1005c18c5021@nixpkgs.nixlore.dev>
 In-Reply-To: <124095@nixpkgs.nixlore.dev>
 References: <124095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/7b4845412184db1e4c608ce7127a66d5fd9c1a4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/1005c18c5021deb0fb4879c0a12af6206083bad5
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see #123718
-
-Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
 ---
- pkgs/development/interpreters/ruby/default.nix          | 2 +-
- pkgs/development/interpreters/ruby/rubygems/default.nix | 8 +++++++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/tools/just/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 9179866fe9e3..9386eb75abdd 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -12,7 +12,7 @@ let
-   opString = lib.optionalString;
-   patchSet = import ./rvm-patchsets.nix { inherit fetchFromGitHub; };
-   config = import ./config.nix { inherit fetchFromSavannah; };
--  rubygems = import ./rubygems { inherit stdenv lib fetchurl; };
-+  rubygems = import ./rubygems { inherit stdenv lib fetchurl fetchpatch; };
+diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
+index 247d055f5786..a93807c939f2 100644
+--- a/pkgs/development/tools/just/default.nix
++++ b/pkgs/development/tools/just/default.nix
+@@ -2,16 +2,16 @@
  
-   # Contains the ruby version heuristics
-   rubyVersion = import ./ruby-version.nix { inherit lib; };
-diff --git a/pkgs/development/interpreters/ruby/rubygems/default.nix b/pkgs/development/interpreters/ruby/rubygems/default.nix
-index db508caae310..cf2ca1b766ea 100644
---- a/pkgs/development/interpreters/ruby/rubygems/default.nix
-+++ b/pkgs/development/interpreters/ruby/rubygems/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl }:
-+{ stdenv, lib, fetchurl, fetchpatch }:
+ rustPlatform.buildRustPackage rec {
+   pname = "just";
+-  version = "0.9.1";
++  version = "0.9.3";
  
- stdenv.mkDerivation rec {
-   name = "rubygems";
-@@ -13,6 +13,12 @@ stdenv.mkDerivation rec {
-     ./0001-add-post-extract-hook.patch
-     ./0002-binaries-with-env-shebang.patch
-     ./0003-gem-install-default-to-user.patch
-+    # Ensure tmp directory are not left behind
-+    # https://github.com/rubygems/rubygems/pull/4610
-+    (fetchpatch {
-+      url = "https://github.com/rubygems/rubygems/commit/2c2ffde6e4a9f7f571d38af687034fb8507a833d.patch";
-+      sha256 = "sha256-bs2dXALKiJvMgk7lKjMx0NzGqlEqDYBBO35UrzNifms=";
-+    })
-   ];
+   src = fetchFromGitHub {
+     owner = "casey";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-5W/5HgXjDmr2JGYGy5FPmCNIuAagmzEHnskDUg+FzjY=";
++    sha256 = "sha256-rcHS0QchUzgcSVIw01x0p1lU/q2CqC5QAwLSFuBTPtE=";
+   };
  
-   installPhase = ''
+-  cargoSha256 = "sha256-4lLWtj/MLaSZU7nC4gVn7TyhaLtO1FUSinQejocpiuY=";
++  cargoSha256 = "sha256-LZL95AFzbWhdWPGjJr7lZORtVOUdz8lno0T8xSkblHU=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
