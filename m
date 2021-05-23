@@ -1,36 +1,53 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] chromiumBeta: 90.0.4430.72 -> 90.0.4430.85
-Date: Sun, 23 May 2021 18:02:02 +0000
-Message-ID: <124183.patch.f0347f99ee1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] chromiumDev: 91.0.4472.10 -> 91.0.4472.19
+Date: Sun, 23 May 2021 18:02:03 +0000
+Message-ID: <124183.patch.4cacc4011ca8@nixpkgs.nixlore.dev>
 In-Reply-To: <124183@nixpkgs.nixlore.dev>
 References: <124183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124183/commits/f0347f99ee1ab41ef737baa84cb04b21c979ab50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124183/commits/4cacc4011ca82f107cf725d95b451f651ba27fd1
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 951e888cbda0f2c21e817ef84d62a0a2f66f4ac5)
+(cherry picked from commit 7495ee4f5fff34559c5676f373ea1b5c424ed03d)
 ---
+ pkgs/applications/networking/browsers/chromium/common.nix   | 5 -----
  .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ 2 files changed, 3 insertions(+), 8 deletions(-)
 
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 5fc5969a55d9..95e50037b0f8 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -155,11 +155,6 @@ let
+       ./patches/fix-missing-atspi2-dependency.patch
+     ++ optionals (chromiumVersionAtLeast "91") [
+       ./patches/closure_compiler-Use-the-Java-binary-from-the-system.patch
+-      (githubPatch
+-        # Revert "Reland #7 of "Force Python 3 to be used in build.""
+-        "38b6a9a8e5901766613879b6976f207aa163588a"
+-        "1lvxbd7rl6hz5j6kh6q83yb6vd9g7anlqbai8g1w1bp6wdpgwvp9"
+-      )
+     ];
+ 
+     postPatch = lib.optionalString (chromiumVersionAtLeast "91") ''
 diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index efa90451ef83..da741a754301 100644
+index da741a754301..1e265ee33a92 100644
 --- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
 +++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -18,9 +18,9 @@
+@@ -31,9 +31,9 @@
      }
    },
-   "beta": {
--    "version": "90.0.4430.72",
--    "sha256": "0hw916j55lm3qnidfp92i8w6zywdd47rhihn9pn23b7ziz58ik55",
--    "sha256bin64": "1ddj2pk4m26dpl1ja0r56fvm67c1z1hq5rq5an8px6ixy78s2760",
-+    "version": "90.0.4430.85",
-+    "sha256": "08j9shrc6p0vpa3x7av7fj8wapnkr7h6m8ag1gh6gaky9d6mki81",
-+    "sha256bin64": "0aw76phm8r9k2zlqywyggzdqa467c8naqa717m24dk3nvv2rfkg2",
+   "dev": {
+-    "version": "91.0.4472.10",
+-    "sha256": "168121aznynks5waj3mm2m036mbrlmqmp2kmnn9r4ibq2x01dpxm",
+-    "sha256bin64": "05bk6gmmfsh50jjlb6lmwqhhbs0v0hlijsmxpk9crdx2gw071rlr",
++    "version": "91.0.4472.19",
++    "sha256": "0p51cxz0dm9ss9k7b91c0nd560mgi2x4qdcpg12vdf8x24agai5x",
++    "sha256bin64": "1x1901f5782c6aj6sbj8i4hhj545vjl4pplf35i4bjbcaxq3ckli",
      "deps": {
        "gn": {
-         "version": "2021-02-09",
+         "version": "2021-04-06",
