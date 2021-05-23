@@ -1,17 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [WIP] vscode-extensions: support multiple extension registries
-Date: Sun, 23 May 2021 20:25:37 +0000
-Message-ID: <121583.c846619821@nixpkgs.nixlore.dev>
-In-Reply-To: <121583@nixpkgs.nixlore.dev>
-References: <121583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] plexamp: 3.4.4 -> 3.4.6
+Date: Sun, 23 May 2021 20:36:01 +0000
+Message-ID: <121887.c846621075@nixpkgs.nixlore.dev>
+In-Reply-To: <121887@nixpkgs.nixlore.dev>
+References: <121887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121583#issuecomment-846619821
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121887#issuecomment-846621075
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Modified `nix-prefetch-openvsx` and `nix-prefetch-vscode-mktplc` to correctly delete the temporary directory.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-The original way to handle exit in the `update_installed_exts.sh` only handles SIGINT (Ctrl-c) and successful exit, and will also delete the temporary directory used by another instance of this program.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/533
