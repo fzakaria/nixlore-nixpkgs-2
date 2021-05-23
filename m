@@ -1,58 +1,58 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] wayland-protocols: Switch to Meson
-Date: Sun, 23 May 2021 02:26:17 +0000
-Message-ID: <124095.patch.a893df3f9fd1@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] openblas: 0.3.13 -> 0.3.15
+Date: Sun, 23 May 2021 02:26:18 +0000
+Message-ID: <124095.patch.1c26edbf8daf@nixpkgs.nixlore.dev>
 In-Reply-To: <124095@nixpkgs.nixlore.dev>
 References: <124095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/a893df3f9fd1bb39a4a9f084debd19d89db35e23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/1c26edbf8daf56a319a01836c9f2596bfa26a65e
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According to diffoscope this is fine (only the Nix store path changes).
-
-Cross-compilation with doCheck=true is broken (requires pkg-config in
-nativeBuildInputs but doesn't play nicely with checkInputs).
 ---
- .../libraries/wayland/protocols.nix            | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ .../libraries/science/math/openblas/default.nix  | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/libraries/wayland/protocols.nix b/pkgs/development/libraries/wayland/protocols.nix
-index 8a2b05aa4dff..7f3ec5f3d597 100644
---- a/pkgs/development/libraries/wayland/protocols.nix
-+++ b/pkgs/development/libraries/wayland/protocols.nix
-@@ -1,15 +1,29 @@
--{ lib, stdenv, fetchurl, wayland-scanner }:
-+{ lib, stdenv, fetchurl
-+, pkg-config
-+, meson, ninja, wayland-scanner
-+, python3, wayland
-+}:
- 
+diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+index f464a755f6e4..ccb37d295bff 100644
+--- a/pkgs/development/libraries/science/math/openblas/default.nix
++++ b/pkgs/development/libraries/science/math/openblas/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, fetchpatch, perl, which
++{ lib, stdenv, fetchFromGitHub, perl, which
+ # Most packages depending on openblas expect integer width to match
+ # pointer width, but some expect to use 32-bit integers always
+ # (for compatibility with reference BLAS).
+@@ -116,7 +116,7 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "wayland-protocols";
-   version = "1.21";
+   pname = "openblas";
+-  version = "0.3.13";
++  version = "0.3.15";
  
-+  doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
-+
-   src = fetchurl {
-     url = "https://wayland.freedesktop.org/releases/${pname}-${version}.tar.xz";
-     sha256 = "1rfdlkzz67qsb955zqb8jbw3m22pl6ppvrvfq8bqiqcb5n24b6dr";
+   outputs = [ "out" "dev" ];
+ 
+@@ -124,19 +124,9 @@ stdenv.mkDerivation rec {
+     owner = "xianyi";
+     repo = "OpenBLAS";
+     rev = "v${version}";
+-    sha256 = "14jxh0v3jfbw4mfjx4mcz4dd51lyq7pqvh9k8dg94539ypzjr2lj";
++    sha256 = "1qjr02cqncv20abdp1yzr55n7smhx6h9chqvb0xbp18byynvj87w";
    };
  
--  nativeBuildInputs = [ wayland-scanner ];
-+  postPatch = lib.optionalString doCheck ''
-+    patchShebangs tests/
-+  '';
-+
-+  depsBuildBuild = [ pkg-config ];
-+  nativeBuildInputs = [ meson ninja wayland-scanner ];
-+  checkInputs = [ python3 wayland ];
-+
-+  mesonFlags = [ "-Dtests=${lib.boolToString doCheck}" ];
+-  # apply https://github.com/xianyi/OpenBLAS/pull/3060 to fix a crash on arm
+-  # remove this when updating to 0.3.14 or newer
+-  patches = [
+-    (fetchpatch {
+-      name = "label-get_cpu_ftr-as-volatile.patch";
+-      url = "https://github.com/xianyi/OpenBLAS/commit/6fe0f1fab9d6a7f46d71d37ebb210fbf56924fbc.diff";
+-      sha256 = "06gwh73k4sas1ap2fi3jvpifbjkys2vhmnbj4mzrsvj279ljsfdk";
+-    })
+-  ];
+-
+   inherit blas64;
  
-   meta = {
-     description = "Wayland protocol extensions";
+   # Some hardening features are disabled due to sporadic failures in
