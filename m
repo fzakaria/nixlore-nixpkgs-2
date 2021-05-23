@@ -1,15 +1,17 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betterlockscreen: 3.1.0 -> 3.1.1
-Date: Sun, 23 May 2021 12:27:35 +0000
-Message-ID: <124108.merged.1621772855@nixpkgs.nixlore.dev>
-In-Reply-To: <124108@nixpkgs.nixlore.dev>
-References: <124108@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/filesystems: condition mount-pstore.service on unmounted /sys/fs/pstore (once more)
+Date: Sun, 23 May 2021 12:27:39 +0000
+Message-ID: <124148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124108
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124148
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b8a57d891af9423a195e5d6ea430b8419a946ac.
+backport of #123902.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124148
+base-commit: 7375cb1c0edfdbfb9ea76f02136f24001527fdfa
