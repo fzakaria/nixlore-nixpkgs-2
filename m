@@ -1,31 +1,49 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.05] minimalIso: remove ruby2.7
-Date: Sun, 23 May 2021 17:51:09 +0000
-Message-ID: <124180@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libndctl: build docs with asciidoc instead of asciidoctor
+Date: Sun, 23 May 2021 17:51:10 +0000
+Message-ID: <124180.patch.036b557bd9fd@nixpkgs.nixlore.dev>
+In-Reply-To: <124180@nixpkgs.nixlore.dev>
+References: <124180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124180
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124180/commits/036b557bd9fd44073a68e722164ec89d327f3afb
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/123502
+Removes dependency on ruby 2.7 and isn't much slower
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 786579c0b8ee5311af04feb036d04b78efd4b5b2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124180
-base-commit: ecff4216d5c0985082a23cae1b0dca31f2bce6c9
+ pkgs/development/libraries/libndctl/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libndctl/default.nix b/pkgs/development/libraries/libndctl/default.nix
+index 91a2c378c03c..6e82191e7558 100644
+--- a/pkgs/development/libraries/libndctl/default.nix
++++ b/pkgs/development/libraries/libndctl/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, autoreconfHook
+-, asciidoctor, pkg-config, xmlto, docbook_xsl, docbook_xml_dtd_45, libxslt
++, asciidoc, pkg-config, xmlto, docbook_xsl, docbook_xml_dtd_45, libxslt
+ , json_c, kmod, which, util-linux, udev, keyutils
+ }:
+ 
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+   outputs = [ "out" "lib" "man" "dev" ];
+ 
+   nativeBuildInputs =
+-    [ autoreconfHook asciidoctor pkg-config xmlto docbook_xml_dtd_45 docbook_xsl libxslt
++    [ autoreconfHook asciidoc pkg-config xmlto docbook_xml_dtd_45 docbook_xsl libxslt
+       which
+     ];
+ 
+@@ -28,6 +28,7 @@ stdenv.mkDerivation rec {
+   configureFlags =
+     [ "--without-bash"
+       "--without-systemd"
++      "--disable-asciidoctor" # depends on ruby 2.7, use asciidoc instead
+     ];
+ 
+   patchPhase = ''
