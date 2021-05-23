@@ -1,35 +1,15 @@
-From: "Guillaume Girol" <symphorien@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Merge pull request #123902 from hyperfekt/mount-pstore-quiet
-Date: Sun, 23 May 2021 12:27:40 +0000
-Message-ID: <124148.patch.1c1e5094d95f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: condition mount-pstore.service on unmounted /sys/fs/pstore (once more)
+Date: Sun, 23 May 2021 12:27:52 +0000
+Message-ID: <124148.c846555324@nixpkgs.nixlore.dev>
 In-Reply-To: <124148@nixpkgs.nixlore.dev>
 References: <124148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124148/commits/1c1e5094d95f3525cb1ffffd38ab44b363757e8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124148#issuecomment-846555324
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos/filesystems: condition mount-pstore.service on unmounted /sys/fs/pstore
-
-(cherry picked from commit d7555732bc8bb8a2acb50fd4ecba96c825b4f21e)
-
-Reason: activation throws an error from failing to start the unit
----
- nixos/modules/tasks/filesystems.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
-index 24f71d29427f..065d6cc95d18 100644
---- a/nixos/modules/tasks/filesystems.nix
-+++ b/nixos/modules/tasks/filesystems.nix
-@@ -321,6 +321,7 @@ in
-             RemainAfterExit = true;
-           };
-           unitConfig = {
-+            ConditionPathIsMountPoint = "!/sys/fs/pstore";
-             ConditionVirtualization = "!container";
-             DefaultDependencies = false; # needed to prevent a cycle
-           };
+@symphorien Here we go.
