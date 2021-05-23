@@ -1,40 +1,40 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] kio-extras: remove kdelibs4support dependency
-Date: Sun, 23 May 2021 01:51:19 +0000
-Message-ID: <124090.patch.96133a0badbc@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] kmail: remove kdelibs4support dependency
+Date: Sun, 23 May 2021 01:51:20 +0000
+Message-ID: <124090.patch.c385abea99e5@nixpkgs.nixlore.dev>
 In-Reply-To: <124090@nixpkgs.nixlore.dev>
 References: <124090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124090/commits/96133a0badbc3bcc94c57be54d123c15599319fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124090/commits/c385abea99e5de53cb89af05b1a4e252a007e259
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/kio-extras.nix | 4 ++--
+ pkgs/applications/kde/kmail.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/kio-extras.nix b/pkgs/applications/kde/kio-extras.nix
-index fdc531d5d12d..4a41493a525c 100644
---- a/pkgs/applications/kde/kio-extras.nix
-+++ b/pkgs/applications/kde/kio-extras.nix
+diff --git a/pkgs/applications/kde/kmail.nix b/pkgs/applications/kde/kmail.nix
+index e742f566678f..c7a87e068ef5 100644
+--- a/pkgs/applications/kde/kmail.nix
++++ b/pkgs/applications/kde/kmail.nix
 @@ -2,7 +2,7 @@
-   mkDerivation, lib, extra-cmake-modules, kdoctools, shared-mime-info,
-   exiv2, kactivities, karchive, kbookmarks, kconfig, kconfigwidgets,
-   kcoreaddons, kdbusaddons, kdsoap, kguiaddons, kdnssd, kiconthemes, ki18n, kio,
--  khtml, kdelibs4support, kpty, syntax-highlighting, libmtp, libssh, openexr,
-+  khtml, kpty, syntax-highlighting, libmtp, libssh, openexr,
-   ilmbase, openslp, phonon, qtsvg, samba, solid, gperf
- }:
- 
-@@ -16,7 +16,7 @@ mkDerivation {
+   mkDerivation, lib, kdepimTeam,
+   extra-cmake-modules, kdoctools,
+   akonadi-search, kbookmarks, kcalutils, kcmutils, kcompletion, kconfig,
+-  kconfigwidgets, kcoreaddons, kdelibs4support, libkdepim,
++  kconfigwidgets, kcoreaddons, libkdepim,
+   kdepim-runtime, kguiaddons, ki18n, kiconthemes, kinit, kio, kldap,
+   kmail-account-wizard, kmailtransport, knotifications, knotifyconfig,
+   kontactinterface, kparts, kpty, kservice, ktextwidgets, ktnef, kwallet,
+@@ -19,7 +19,7 @@ mkDerivation {
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
    buildInputs = [
-     exiv2 kactivities karchive kbookmarks kconfig kconfigwidgets kcoreaddons
-     kdbusaddons kdsoap kguiaddons kdnssd kiconthemes ki18n kio khtml
--    kdelibs4support kpty syntax-highlighting libmtp libssh openexr openslp
-+    kpty syntax-highlighting libmtp libssh openexr openslp
-     phonon qtsvg samba solid gperf
-   ];
-   CXXFLAGS = [ "-I${ilmbase.dev}/include/OpenEXR" ];
+     akonadi-search kbookmarks kcalutils kcmutils kcompletion kconfig
+-    kconfigwidgets kcoreaddons kdelibs4support kguiaddons ki18n
++    kconfigwidgets kcoreaddons kguiaddons ki18n
+     kiconthemes kinit kio kldap kmail-account-wizard kmailtransport libkdepim
+     knotifications knotifyconfig kontactinterface kparts kpty kservice
+     ktextwidgets ktnef kwidgetsaddons kwindowsystem kxmlgui libgravatar
