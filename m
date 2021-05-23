@@ -1,17 +1,15 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "nagisa" <nagisa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tree-sitter: 0.19.3 -> 0.19.5
-Date: Sun, 23 May 2021 12:54:05 +0000
-Message-ID: <123874.r666265504@nixpkgs.nixlore.dev>
-In-Reply-To: <123874@nixpkgs.nixlore.dev>
-References: <123874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atk: support cross-compilation by disabling introspection
+Date: Sun, 23 May 2021 13:00:02 +0000
+Message-ID: <123923.c846559605@nixpkgs.nixlore.dev>
+In-Reply-To: <123923@nixpkgs.nixlore.dev>
+References: <123923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123874#pullrequestreview-666265504
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123923#issuecomment-846559605
+X-GitHub-Login: nagisa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ck3d <ck3d@users.noreply.github.com>
+cc @Ericson2314
