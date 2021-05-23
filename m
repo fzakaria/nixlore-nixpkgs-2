@@ -1,31 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Update pkgs/development/tools/misc/elfkickers/default.nix
-Date: Sun, 23 May 2021 17:43:13 +0000
-Message-ID: <124178.patch.c9c86723e070@nixpkgs.nixlore.dev>
-In-Reply-To: <124178@nixpkgs.nixlore.dev>
-References: <124178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: fix build
+Date: Sun, 23 May 2021 17:44:51 +0000
+Message-ID: <124175.c846599486@nixpkgs.nixlore.dev>
+In-Reply-To: <124175@nixpkgs.nixlore.dev>
+References: <124175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124178/commits/c9c86723e0707bd6ab194c81fc5baa2f8b648420
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124175#issuecomment-846599486
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/elfkickers/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/misc/elfkickers/default.nix b/pkgs/development/tools/misc/elfkickers/default.nix
-index 20be3792b32e..7220ca31443a 100644
---- a/pkgs/development/tools/misc/elfkickers/default.nix
-+++ b/pkgs/development/tools/misc/elfkickers/default.nix
-@@ -5,7 +5,7 @@ stdenv.mkDerivation rec {
-   version = "3.2";
- 
-   src = fetchurl {
--    url = "http://www.muppetlabs.com/~breadbox/pub/software/ELFkickers-${version}.tar.gz";
-+    url = "https://www.muppetlabs.com/~breadbox/pub/software/ELFkickers-${version}.tar.gz";
-     sha256 = "sha256-m4HmxT4MlPwZjZiC63NxVvNtVlFS3DIRiJfHewaiaHw=";
-   };
- 
+I don't think so. According to Hydra, `ffmpeg` wasn't updated in the time window where the build started to fail. However this also looks more like output from `diffoscope` itself. Maybe we've changed e.g. some formatting library in our python set?
