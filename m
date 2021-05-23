@@ -1,29 +1,32 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] debianutils: mark no longer broken on darwin
-Date: Sun, 23 May 2021 22:19:08 +0000
-Message-ID: <124204.patch.502fda429d98@nixpkgs.nixlore.dev>
-In-Reply-To: <124204@nixpkgs.nixlore.dev>
-References: <124204@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] squashfs-tools-ng: mark no longer broken on aarch64-darwin
+Date: Sun, 23 May 2021 22:22:15 +0000
+Message-ID: <124205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124204/commits/502fda429d98395cc72d88275860d12a1dffd05c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124205
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/debianutils/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/debianutils/default.nix b/pkgs/tools/misc/debianutils/default.nix
-index d9fc2a407124..8ea8855a100e 100644
---- a/pkgs/tools/misc/debianutils/default.nix
-+++ b/pkgs/tools/misc/debianutils/default.nix
-@@ -20,6 +20,5 @@ stdenv.mkDerivation rec {
-     license = with licenses; [ gpl2Plus publicDomain smail ];
-     maintainers = [];
-     platforms = platforms.all;
--    broken = stdenv.isDarwin;
-   };
- }
+- mark no longer broken on aarch64-darwin
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124205
+base-commit: 27f8d4c36244968bd9565bcb663ff2307beab922
