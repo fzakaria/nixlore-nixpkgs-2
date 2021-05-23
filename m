@@ -1,40 +1,40 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] dolphin-plugins: remove kdelibs4support dependency
-Date: Sun, 23 May 2021 01:51:11 +0000
-Message-ID: <124090.patch.4af3f85e6ba8@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] dolphin: remove kdelibs4support dependency
+Date: Sun, 23 May 2021 01:51:12 +0000
+Message-ID: <124090.patch.6610f4f2dcff@nixpkgs.nixlore.dev>
 In-Reply-To: <124090@nixpkgs.nixlore.dev>
 References: <124090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124090/commits/4af3f85e6ba864a6ab3cd43a21afccc910ea9284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124090/commits/6610f4f2dcff46580ba8819cd7dce500e50cdf5b
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/dolphin-plugins.nix | 4 ++--
+ pkgs/applications/kde/dolphin.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/dolphin-plugins.nix b/pkgs/applications/kde/dolphin-plugins.nix
-index 37613f86a7f7..123b6f0fc268 100644
---- a/pkgs/applications/kde/dolphin-plugins.nix
-+++ b/pkgs/applications/kde/dolphin-plugins.nix
-@@ -1,7 +1,7 @@
- {
+diff --git a/pkgs/applications/kde/dolphin.nix b/pkgs/applications/kde/dolphin.nix
+index a558ad266773..83f698b8977c 100644
+--- a/pkgs/applications/kde/dolphin.nix
++++ b/pkgs/applications/kde/dolphin.nix
+@@ -2,7 +2,7 @@
    mkDerivation, lib,
    extra-cmake-modules, kdoctools,
--  dolphin, kdelibs4support, ki18n, kio, kxmlgui
-+  dolphin, ki18n, kio, kxmlgui
- }:
- 
- mkDerivation {
-@@ -12,7 +12,7 @@ mkDerivation {
-   };
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+   baloo, baloo-widgets, kactivities, kbookmarks, kcmutils,
+-  kcompletion, kconfig, kcoreaddons, kdelibs4support, kdbusaddons,
++  kcompletion, kconfig, kcoreaddons, kdbusaddons,
+   kfilemetadata, ki18n, kiconthemes, kinit, kio, knewstuff, knotifications,
+   kparts, ktexteditor, kwindowsystem, phonon, solid,
+   wayland, qtbase, qtwayland
+@@ -19,7 +19,7 @@ mkDerivation {
+   propagatedUserEnvPkgs = [ baloo ];
    propagatedBuildInputs = [
--    dolphin kdelibs4support ki18n kio kxmlgui
-+    dolphin ki18n kio kxmlgui
-   ];
-   outputs = [ "out" "dev" ];
- }
+     baloo baloo-widgets kactivities kbookmarks kcmutils kcompletion kconfig
+-    kcoreaddons kdelibs4support kdbusaddons kfilemetadata ki18n kiconthemes
++    kcoreaddons kdbusaddons kfilemetadata ki18n kiconthemes
+     kinit kio knewstuff knotifications kparts ktexteditor kwindowsystem
+     phonon solid
+     wayland qtwayland
