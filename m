@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xjobs: init at 20200726
-Date: Sun, 23 May 2021 15:32:03 +0000
-Message-ID: <121999.r666280206@nixpkgs.nixlore.dev>
-In-Reply-To: <121999@nixpkgs.nixlore.dev>
-References: <121999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [WIP] vscode-extensions: support multiple extension registries
+Date: Sun, 23 May 2021 15:47:41 +0000
+Message-ID: <121583.rc637565356@nixpkgs.nixlore.dev>
+In-Reply-To: <121583@nixpkgs.nixlore.dev>
+References: <121583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121999#pullrequestreview-666280206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121583#discussion_r637565356
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/misc/vscode-extensions/update_installed_exts.sh b/pkgs/misc/vscode-extensions/update_installed_exts.sh
+> @@ -16,39 +16,98 @@ function clean_up() {
+> [...]
+> -    SHA=$(nix-hash --flat --base32 --type sha256 "$EXTTMP/$N.zip")
+> -
+> -    # Clean up.
+> -    rm -Rf "$EXTTMP"
+> -    # I don't like 'rm -Rf' lurking in my scripts but this seems appropriate.
+> +    USE_MS_MKTPLC="false";
+> +    local FETCHED_JSON_STRING="";
+> +    if test $# -ge 3 && test -n $3 && test $3 = "true"; then
+
+I would be happier if we use [[ instead of the old style test here.
