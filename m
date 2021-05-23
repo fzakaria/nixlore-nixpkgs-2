@@ -1,40 +1,39 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] kmix: remove kdelibs4support dependency
-Date: Sun, 23 May 2021 01:51:21 +0000
-Message-ID: <124090.patch.c078ab657269@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] knotes: remove kdelibs4support depedency
+Date: Sun, 23 May 2021 01:51:22 +0000
+Message-ID: <124090.patch.d0ff50b150d0@nixpkgs.nixlore.dev>
 In-Reply-To: <124090@nixpkgs.nixlore.dev>
 References: <124090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124090/commits/c078ab6572692a5ffb94b2d3bb4f1b11f03f807f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124090/commits/d0ff50b150d017bfb84a4ac34d5ae1620c174f0e
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/kmix.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/kde/knotes.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/kmix.nix b/pkgs/applications/kde/kmix.nix
-index 207fba8e77b5..a3ae46cf1381 100644
---- a/pkgs/applications/kde/kmix.nix
-+++ b/pkgs/applications/kde/kmix.nix
-@@ -1,7 +1,7 @@
- {
-   mkDerivation, lib,
-   extra-cmake-modules, kdoctools,
--  kglobalaccel, kxmlgui, kcoreaddons, kdelibs4support,
-+  kglobalaccel, kxmlgui, kcoreaddons,
-   plasma-framework, libpulseaudio, alsaLib, libcanberra_kde
- }:
- 
-@@ -13,7 +13,7 @@ mkDerivation {
-   };
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
-   buildInputs = [
--    alsaLib kglobalaccel kxmlgui kcoreaddons kdelibs4support
-+    alsaLib kglobalaccel kxmlgui kcoreaddons
-     libcanberra_kde libpulseaudio plasma-framework
-   ];
-   cmakeFlags = [ "-DKMIX_KF5_BUILD=1" ];
+diff --git a/pkgs/applications/kde/knotes.nix b/pkgs/applications/kde/knotes.nix
+index 75b92eb07bba..1907a8fe910b 100644
+--- a/pkgs/applications/kde/knotes.nix
++++ b/pkgs/applications/kde/knotes.nix
+@@ -5,7 +5,6 @@
+   kdbusaddons, kdnssd, kglobalaccel, kiconthemes, kitemmodels,
+   kitemviews, kcmutils, knewstuff, knotifications, knotifyconfig,
+   kparts, ktextwidgets, kwidgetsaddons, kwindowsystem,
+-  kdelibs4support,
+   grantlee, grantleetheme, qtx11extras,
+   akonadi, akonadi-notes, akonadi-search, kcalutils,
+   kontactinterface, libkdepim, kmime, pimcommon, kpimtextedit,
+@@ -19,7 +18,7 @@ mkDerivation {
+     kcompletion kconfig kconfigwidgets kcoreaddons kcrash
+     kdbusaddons kdnssd kglobalaccel kiconthemes kitemmodels kitemviews
+     kcmutils knewstuff knotifications knotifyconfig kparts ktextwidgets
+-    kwidgetsaddons kwindowsystem kdelibs4support
++    kwidgetsaddons kwindowsystem
+     grantlee grantleetheme qtx11extras
+     akonadi akonadi-notes kcalutils kontactinterface
+     libkdepim kmime pimcommon kpimtextedit
