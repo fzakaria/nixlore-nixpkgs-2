@@ -1,39 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nbren12" <nbren12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openmpt123: 0.5.8 -> 0.5.9
-Date: Sun, 23 May 2021 04:21:46 +0000
-Message-ID: <124100.patch.e65fe545ef0d@nixpkgs.nixlore.dev>
-In-Reply-To: <124100@nixpkgs.nixlore.dev>
-References: <124100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] fix jupyterlab on darwin
+Date: Sun, 23 May 2021 04:42:16 +0000
+Message-ID: <124101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124100/commits/e65fe545ef0d4d12425f64c23abb4c11a8b3a0f4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124101
+X-GitHub-Login: nbren12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/openmpt123/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/audio/openmpt123/default.nix b/pkgs/applications/audio/openmpt123/default.nix
-index a5ea91141c39..05742d911112 100644
---- a/pkgs/applications/audio/openmpt123/default.nix
-+++ b/pkgs/applications/audio/openmpt123/default.nix
-@@ -2,14 +2,14 @@
- , usePulseAudio ? config.pulseaudio or false, libpulseaudio }:
- 
- let
--  version = "0.5.8";
-+  version = "0.5.9";
- in stdenv.mkDerivation {
-   pname = "openmpt123";
-   inherit version;
- 
-   src = fetchurl {
-     url = "https://lib.openmpt.org/files/libopenmpt/src/libopenmpt-${version}+release.autotools.tar.gz";
--    sha256 = "sha256-KeLCEXS3P2fyul7naAjWLxgrEw5PcE7i2a6Cg5gtis0=";
-+    sha256 = "sha256-jYCKxglaqPGcEVGMYW07kDkBas17SbMJ2yjVayu6BkE=";
-   };
- 
-   enableParallelBuilding = true;
+The jupyterlab stack was broken on mac: https://hydra.nixos.org/build/143189378
+
+ZHF: #122042
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124101
+base-commit: 20b023b5ea63a6513a4dce7f162736a00bce5cc8
