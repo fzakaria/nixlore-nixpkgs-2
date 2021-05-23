@@ -1,31 +1,44 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.drf-jwt: 1.19.0 -> 1.19.1
-Date: Sun, 23 May 2021 08:50:39 +0000
-Message-ID: <124111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.drf-jwt: 1.19.0 -> 1.19.1
+Date: Sun, 23 May 2021 08:50:40 +0000
+Message-ID: <124111.patch.ffa6f1573c10@nixpkgs.nixlore.dev>
+In-Reply-To: <124111@nixpkgs.nixlore.dev>
+References: <124111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124111/commits/ffa6f1573c1080e390bb6252f955b6cebbd20619
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://github.com/Styria-Digital/django-rest-framework-jwt/blob/1.19.1/CHANGELOG.md
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124111
-base-commit: 5478c845c0e7568c41d10a3ee4068a0d42596cb3
+ pkgs/development/python-modules/drf-jwt/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/drf-jwt/default.nix b/pkgs/development/python-modules/drf-jwt/default.nix
+index ad3edc59246d..2cf125c8df35 100644
+--- a/pkgs/development/python-modules/drf-jwt/default.nix
++++ b/pkgs/development/python-modules/drf-jwt/default.nix
+@@ -3,18 +3,17 @@
+ , fetchFromGitHub
+ , pyjwt
+ , djangorestframework
+-, pytestCheckHook
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "drf-jwt";
+-  version = "1.19.0";
++  version = "1.19.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Styria-Digital";
+     repo = "django-rest-framework-jwt";
+     rev = version;
+-    sha256 = "012rmm25w5gvkzi4lyyhn47y1n6g68q9gasga2mkv9i6mn8n4kp7";
++    sha256 = "sha256-++8rFXVsA5WMTt+aC4di3Rpa0BAW285/qM087i9uQ0g=";
+   };
+ 
+   propagatedBuildInputs = [
