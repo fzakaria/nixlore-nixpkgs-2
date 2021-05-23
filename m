@@ -1,15 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] Merge pull request #120514 from ttuegel/kde-gear-21.04.0
-Date: Sun, 23 May 2021 01:51:40 +0000
-Message-ID: <124090.patch.f99ac85c520b@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] gradio: don't manually enableParallelBuilding
+Date: Sun, 23 May 2021 01:51:41 +0000
+Message-ID: <124090.patch.904c8024115f@nixpkgs.nixlore.dev>
 In-Reply-To: <124090@nixpkgs.nixlore.dev>
 References: <124090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124090/commits/f99ac85c520b20108a51a9cc2d8396e5c3b9334a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124090/commits/904c8024115f0de6c9bb05d571700e206a151456
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f99ac85c520b20108a51a9cc2d8396e5c3b9334a is a merge and has no patch of its own.]
+This is automatic for Meson builds.
+---
+ pkgs/applications/audio/gradio/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/applications/audio/gradio/default.nix b/pkgs/applications/audio/gradio/default.nix
+index 1e0fc40b5331..9e2187f4a8fd 100644
+--- a/pkgs/applications/audio/gradio/default.nix
++++ b/pkgs/applications/audio/gradio/default.nix
+@@ -55,7 +55,6 @@ in stdenv.mkDerivation {
+     gsettings-desktop-schemas
+   ] ++ gst_plugins;
+ 
+-  enableParallelBuilding = true;
+   postInstall = ''
+     glib-compile-schemas "$out"/share/glib-2.0/schemas
+   '';
