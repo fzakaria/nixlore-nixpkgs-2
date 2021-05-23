@@ -1,15 +1,29 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirtd: fix ovmf for aarch64
-Date: Sun, 23 May 2021 22:56:27 +0000
-Message-ID: <123583.merged.1621810587@nixpkgs.nixlore.dev>
-In-Reply-To: <123583@nixpkgs.nixlore.dev>
-References: <123583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.angr: 9.0.6885 -> 9.0.7491
+Date: Sun, 23 May 2021 23:06:12 +0000
+Message-ID: <123838.rc637613649@nixpkgs.nixlore.dev>
+In-Reply-To: <123838.rc636555244@nixpkgs.nixlore.dev>
+References: <123838@nixpkgs.nixlore.dev> <123838.rc636555244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123583
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123838#discussion_r637613649
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e445fc8661fcd0e68bcf6e9745dd0f60718c0781.
+> diff --git a/pkgs/development/python-modules/pysmt/default.nix b/pkgs/development/python-modules/pysmt/default.nix
+> @@ -1,28 +1,21 @@
+> [...]
+> +, fetchPypi
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "pysmt";
+> -  version = "0.9.0";
+> +  version = "0.9.1.dev132";
+> +  format = "wheel";
+
+Yes, I will.
+
+Request for tags: https://github.com/pysmt/pysmt/issues/693
