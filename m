@@ -1,31 +1,30 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rspamd: enable pie
-Date: Sun, 23 May 2021 19:02:13 +0000
-Message-ID: <124190.patch.0793950a1bd6@nixpkgs.nixlore.dev>
-In-Reply-To: <124190@nixpkgs.nixlore.dev>
-References: <124190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weechat: enable pie
+Date: Sun, 23 May 2021 19:02:53 +0000
+Message-ID: <124191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124190/commits/0793950a1bd6235049d63a09cb1ac0cfd9a45885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124191
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mail/rspamd/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/mail/rspamd/default.nix b/pkgs/servers/mail/rspamd/default.nix
-index 7a2eb9fd2cdf..8e95e622b830 100644
---- a/pkgs/servers/mail/rspamd/default.nix
-+++ b/pkgs/servers/mail/rspamd/default.nix
-@@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-LMLRDnKfGpApVsIvPNY2nxl+H5+qeVvwvwr3wdyyhjs=";
-   };
- 
-+  hardeningEnable = [ "pie" ];
-+
-   nativeBuildInputs = [ cmake pkg-config perl ];
-   buildInputs = [ glib openssl pcre sqlite ragel icu jemalloc libsodium ]
-     ++ lib.optional withHyperscan hyperscan
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124191
+base-commit: 41d76a33ebc4275b83fafd130c61881833ca3f43
