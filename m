@@ -1,30 +1,17 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] surge: 1.8.1 -> 1.9.0
-Date: Sun, 23 May 2021 13:02:12 +0000
-Message-ID: <123937.rc637543476@nixpkgs.nixlore.dev>
-In-Reply-To: <123937.rc637412171@nixpkgs.nixlore.dev>
-References: <123937@nixpkgs.nixlore.dev> <123937.rc637412171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.ati_drivers_x11: remove
+Date: Sun, 23 May 2021 13:28:16 +0000
+Message-ID: <123602.c846563456@nixpkgs.nixlore.dev>
+In-Reply-To: <123602@nixpkgs.nixlore.dev>
+References: <123602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123937#discussion_r637543476
-X-GitHub-Login: magnetophon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123602#issuecomment-846563456
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/surge/default.nix b/pkgs/applications/audio/surge/default.nix
-> @@ -1,41 +1,46 @@
-> [...]
-> +
->    installPhase = ''
-> -    mkdir -p $out/lib/lv2 $out/lib/vst3 $out/share/surge
-> -    cp -r surge_products/Surge.lv2 $out/lib/lv2/
-> -    cp -r surge_products/Surge.vst3 $out/lib/vst3/
-> -    cp -r ../resources/data/* $out/share/surge/
-> +    cd ..
-> +    cmake --build build --config Release --target install-everything-global
+Evaluation seems to fail here when trying to build a system with `documentation.nixos.includeAllModules = true;`. Currently investigating why.
 
-@jonringer Thanks. 
-
-I can't find the cmake equivalent.
-Is there one?
+EDIT: nvm, it's apparently related to another module I wrote, sorry for the noise!
