@@ -1,35 +1,69 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sammler: init at 20210523-259b9fc
-Date: Sun, 23 May 2021 16:31:47 +0000
-Message-ID: <124171@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sammler: init at -20210523-259b9fc
+Date: Sun, 23 May 2021 16:31:48 +0000
+Message-ID: <124171.patch.d37134ba0536@nixpkgs.nixlore.dev>
+In-Reply-To: <124171@nixpkgs.nixlore.dev>
+References: <124171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124171/commits/d37134ba0536cb16c3b208cf40ef07c8062fe717
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A tool to extract useful data from documents
-
-https://github.com/redcode-labs/Sammler
-
-Related to #81418
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124171
-base-commit: 5047c27e2aa7635aca9808dbe4b63ce36c8c3510
+ pkgs/tools/security/sammler/default.nix | 30 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/tools/security/sammler/default.nix
+
+diff --git a/pkgs/tools/security/sammler/default.nix b/pkgs/tools/security/sammler/default.nix
+new file mode 100644
+index 000000000000..f5bfab987a17
+--- /dev/null
++++ b/pkgs/tools/security/sammler/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "sammler";
++  version = "20210523-${lib.strings.substring 0 7 rev}";
++  rev = "259b9fc6155f40758e5fa480683467c35df746e7";
++
++  src = fetchFromGitHub {
++    owner = "redcode-labs";
++    repo = "Sammler";
++    inherit rev;
++    sha256 = "1gsv83sbqc9prkigbjvkhh547w12l3ynbajpnbqyf8sz4bd1nj5c";
++  };
++
++  vendorSha256 = "1510rhdac8v21kpp00q8yy6b13hgac8547d7f5q7nwrgnihg03w4";
++
++  subPackages = [ "." ];
++
++  runVend = true;
++
++  meta = with lib; {
++    description = "Tool to extract useful data from documents";
++    homepage = "https://github.com/redcode-labs/Sammler";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6cbb4e447884..ade06f865afe 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8352,6 +8352,8 @@ in
+ 
+   saml2aws = callPackage ../tools/security/saml2aws {};
+ 
++  sammler = callPackage ../tools/security/sammler {};
++
+   samplicator = callPackage ../tools/networking/samplicator { };
+ 
+   sandboxfs = callPackage ../tools/filesystems/sandboxfs { };
