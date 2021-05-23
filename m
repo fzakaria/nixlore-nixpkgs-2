@@ -1,31 +1,40 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] 21.11 is Porcupine!
-Date: Sun, 23 May 2021 01:03:16 +0000
-Message-ID: <124087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] 21.11 is Porcupine!
+Date: Sun, 23 May 2021 01:03:17 +0000
+Message-ID: <124087.patch.a98c71ae6cef@nixpkgs.nixlore.dev>
+In-Reply-To: <124087@nixpkgs.nixlore.dev>
+References: <124087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124087/commits/a98c71ae6cefc2cee29ea3f41b057b1a4b0a11fc
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Doing this to avoid direct push message :)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124087
-base-commit: 900115a4f7fdd9189e7803ca781a65be663f2c89
+ .version        | 2 +-
+ lib/trivial.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/.version b/.version
+index b9b543d4254d..835ab5d1893f 100644
+--- a/.version
++++ b/.version
+@@ -1 +1 @@
+-21.05
++21.11
+\ No newline at end of file
+diff --git a/lib/trivial.nix b/lib/trivial.nix
+index f6f5da5998ff..e1581f1e91d6 100644
+--- a/lib/trivial.nix
++++ b/lib/trivial.nix
+@@ -171,7 +171,7 @@ rec {
+      On each release the first letter is bumped and a new animal is chosen
+      starting with that new letter.
+   */
+-  codeName = "Okapi";
++  codeName = "Porcupine";
+ 
+   /* Returns the current nixpkgs version suffix as string. */
+   versionSuffix =
