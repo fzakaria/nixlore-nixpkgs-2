@@ -1,32 +1,30 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nushell: enable aarch64-darwin build
-Date: Sun, 23 May 2021 16:50:47 +0000
-Message-ID: <124174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nushell: enable aarch64-darwin build
+Date: Sun, 23 May 2021 16:50:48 +0000
+Message-ID: <124174.patch.459fbe19317b@nixpkgs.nixlore.dev>
+In-Reply-To: <124174@nixpkgs.nixlore.dev>
+References: <124174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124174/commits/459fbe19317baabd332f9000c1f0eb1a2a6bac99
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-enable aarch64-darwin build
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124174
-base-commit: ab51a2dbd6b5fcc8f6ae467075a2863ecac7c7d0
+ pkgs/shells/nushell/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/shells/nushell/default.nix b/pkgs/shells/nushell/default.nix
+index 7d4b04d3c94b..a03e3eb3df56 100644
+--- a/pkgs/shells/nushell/default.nix
++++ b/pkgs/shells/nushell/default.nix
+@@ -55,7 +55,6 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://www.nushell.sh/";
+     license = licenses.mit;
+     maintainers = with maintainers; [ Br1ght0ne johntitor marsam ];
+-    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" "aarch64-linux" ];
+     mainProgram = "nu";
+   };
+ 
