@@ -1,35 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pykeepass: 4.0.0 -> 4.0.1
-Date: Sun, 23 May 2021 10:38:39 +0000
-Message-ID: <124122.c846541208@nixpkgs.nixlore.dev>
-In-Reply-To: <124122@nixpkgs.nixlore.dev>
-References: <124122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gosh: init at 2020523-7ccb068
+Date: Sun, 23 May 2021 10:40:28 +0000
+Message-ID: <124128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124122#issuecomment-846541208
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124128
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124122` at 17baa1a9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Reverse/bind shell generator
 
-  5 packages built successfully:
+https://github.com/redcode-labs/GoSH
 
-- gnome-passwordsafe
-- passExtensions.pass-import
-- python38Packages.pykeepass
-- python39Packages.pykeepass
-- qutebrowser
+Related to #81418
 
---------
+###### Things done
 
-Result of `nixpkgs-review pr 124122` at 17baa1a9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  5 packages built successfully:
-
-- gnome-passwordsafe
-- passExtensions.pass-import
-- python38Packages.pykeepass
-- python39Packages.pykeepass
-- qutebrowser
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124128
+base-commit: ac078761cef8415cbc7666b0769434c45e1cd35d
