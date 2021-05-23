@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: 4.15.0 -> 4.16.0
-Date: Sun, 23 May 2021 16:46:01 +0000
-Message-ID: <123646.merged.1621788361@nixpkgs.nixlore.dev>
-In-Reply-To: <123646@nixpkgs.nixlore.dev>
-References: <123646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pytest-randomly: 3.6.0 -> 3.10.1
+Date: Sun, 23 May 2021 17:11:35 +0000
+Message-ID: <123573.c846595299@nixpkgs.nixlore.dev>
+In-Reply-To: <123573@nixpkgs.nixlore.dev>
+References: <123573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123646
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123573#issuecomment-846595299
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6b0f036b3b50c7be7e43b1d036c36eadcb6db75.
+@ofborg eval
