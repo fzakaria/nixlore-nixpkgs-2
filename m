@@ -1,30 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbus: enable pie
-Date: Sun, 23 May 2021 19:03:58 +0000
-Message-ID: <124192@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbus: enable pie
+Date: Sun, 23 May 2021 19:03:59 +0000
+Message-ID: <124192.patch.5bcb5de3c71b@nixpkgs.nixlore.dev>
+In-Reply-To: <124192@nixpkgs.nixlore.dev>
+References: <124192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124192
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124192/commits/5bcb5de3c71bbf4a9c35de2241bbaac86eeff819
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124192
-base-commit: ab51a2dbd6b5fcc8f6ae467075a2863ecac7c7d0
+ pkgs/development/libraries/dbus/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+index e9543fd95f93..976b588c112f 100644
+--- a/pkgs/development/libraries/dbus/default.nix
++++ b/pkgs/development/libraries/dbus/default.nix
+@@ -57,6 +57,8 @@ stdenv.mkDerivation rec {
+     xmlto
+   ];
+ 
++  hardeningEnable = [ "pie" ];
++
+   propagatedBuildInputs = [
+     expat
+   ];
