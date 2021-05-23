@@ -1,19 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-21.05] imagemagick: 7.0.11-9 -> 7.0.11.13
-Date: Sun, 23 May 2021 16:51:28 +0000
-Message-ID: <124159.r666286791@nixpkgs.nixlore.dev>
-In-Reply-To: <124159@nixpkgs.nixlore.dev>
-References: <124159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ppsspp: fix build for ffmpeg>=4.3
+Date: Sun, 23 May 2021 16:54:36 +0000
+Message-ID: <124162.rc637573732@nixpkgs.nixlore.dev>
+In-Reply-To: <124162.rc637560651@nixpkgs.nixlore.dev>
+References: <124162@nixpkgs.nixlore.dev> <124162.rc637560651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124159#pullrequestreview-666286791
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124162#discussion_r637573732
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/misc/emulators/ppsspp/default.nix b/pkgs/misc/emulators/ppsspp/default.nix
+> @@ -26,6 +27,14 @@ mkDerivation rec {
+>      sha256 = "sha256-vfp/vacIItlPP5dR7jzDT7oOUNFnjvvdR46yi79EJKU=";
+>    };
+>  
+> +  patches = [
+> +    # adds ffmpeg 4.3 compatibility, remove for ppsspp 1.12
+> +    (fetchpatch {
+> +      url = "https://patch-diff.githubusercontent.com/raw/hrydgard/ppsspp/pull/14176.patch";
 
-diff LGTM
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Thanks, tested & updated it!
