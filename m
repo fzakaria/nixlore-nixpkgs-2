@@ -1,52 +1,21 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alephone-marathon: 20200904 -> 20210408
-Date: Sun, 23 May 2021 02:54:51 +0000
-Message-ID: <124092.c846493363@nixpkgs.nixlore.dev>
-In-Reply-To: <124092@nixpkgs.nixlore.dev>
-References: <124092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] iso-image: Fix issues with UEFI installer image
+Date: Sun, 23 May 2021 03:03:09 +0000
+Message-ID: <124076.r666224713@nixpkgs.nixlore.dev>
+In-Reply-To: <124076@nixpkgs.nixlore.dev>
+References: <124076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124092#issuecomment-846493363
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124076#pullrequestreview-666224713
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124092` at 49b89bb8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built successfully:
+diff LGTM
 
-- alephone-marathon
+tests still checkout on x86, aarch64 was tested
 
-  3 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/games/alephone/default.nix:87:7:
-```
-   |
-87 |       installPhase = ''
-   |       ^
-```
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license.
-
-Near pkgs/games/alephone/marathon/default.nix:15:3:
-```
-   |
-15 |   meta = {
-   |   ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/games/alephone/marathon/default.nix:15:3:
-```
-   |
-15 |   meta = {
-   |   ^
-```
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
