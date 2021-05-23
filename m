@@ -1,36 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] dbus-glib: 0.110 -> 0.112
-Date: Sun, 23 May 2021 02:26:43 +0000
-Message-ID: <124095.patch.23d9ef391a66@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] dbus-glib: update license
+Date: Sun, 23 May 2021 02:26:44 +0000
+Message-ID: <124095.patch.ac55fe71192c@nixpkgs.nixlore.dev>
 In-Reply-To: <124095@nixpkgs.nixlore.dev>
 References: <124095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/23d9ef391a661cb6ab20bb89bdb8a91da76af6a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/ac55fe71192c8fafee9ec168cc95a5896d33ac34
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/dbus-glib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/dbus-glib/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/dbus-glib/default.nix b/pkgs/development/libraries/dbus-glib/default.nix
-index f56a1eaac245..4f22e178cf05 100644
+index 4f22e178cf05..0bab4eb1949e 100644
 --- a/pkgs/development/libraries/dbus-glib/default.nix
 +++ b/pkgs/development/libraries/dbus-glib/default.nix
-@@ -3,11 +3,11 @@
- }:
+@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
--  name = "dbus-glib-0.110";
-+  name = "dbus-glib-0.112";
- 
-   src = fetchurl {
-     url = "${meta.homepage}/releases/dbus-glib/${name}.tar.gz";
--    sha256 = "09g8swvc95bk1z6j8sw463p2v0dqmgm2zjfndf7i8sbcyq67dr3w";
-+    sha256 = "sha256-fVUNzN/NKG4ziVUBgp7Zce62XGFOc6rbSgiu73GbFDo=";
-   };
- 
-   outputs = [ "out" "dev" "devdoc" ];
+   meta = {
+     homepage = "https://dbus.freedesktop.org";
+-    license = with lib.licenses; [ afl21 gpl2 ];
++    license = with lib.licenses; [ afl21 gpl2Plus ];
+     description = "Obsolete glib bindings for D-Bus lightweight IPC mechanism";
+     maintainers = [ ];
+     platforms = lib.platforms.unix;
