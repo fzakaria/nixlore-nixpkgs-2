@@ -1,34 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] igraph: fix libblas.dylib's path on darwin
-Date: Sun, 23 May 2021 11:55:59 +0000
-Message-ID: <124145.patch.b7e6b86c7492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.05] igraph,arpack: correct libblas.dylib's path on darwin, fixing python3Packages.python-igraph
+Date: Sun, 23 May 2021 11:56:17 +0000
+Message-ID: <124145.c846551087@nixpkgs.nixlore.dev>
 In-Reply-To: <124145@nixpkgs.nixlore.dev>
 References: <124145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124145/commits/b7e6b86c7492c7f265197f48f8bf4f7a3cafa5a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124145#issuecomment-846551087
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 73df171f26f426d1e2201e04ad0a7fa556eca17b)
----
- pkgs/development/libraries/igraph/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/libraries/igraph/default.nix b/pkgs/development/libraries/igraph/default.nix
-index 29e12cc8541d..0c668525e927 100644
---- a/pkgs/development/libraries/igraph/default.nix
-+++ b/pkgs/development/libraries/igraph/default.nix
-@@ -96,6 +96,10 @@ stdenv.mkDerivation rec {
-     cp -r doc "$out/share"
-   '';
- 
-+  postFixup = lib.optionalString stdenv.isDarwin ''
-+    install_name_tool -change libblas.dylib ${blas}/lib/libblas.dylib $out/lib/libigraph.dylib
-+  '';
-+
-   meta = with lib; {
-     description = "The network analysis package";
-     homepage = "https://igraph.org/";
+@ofborg build python3.pkgs.python-igraph
