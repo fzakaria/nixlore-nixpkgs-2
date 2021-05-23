@@ -1,15 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] iso-image: Fix issues with UEFI installer image
-Date: Sun, 23 May 2021 02:17:04 +0000
-Message-ID: <124076.c846490406@nixpkgs.nixlore.dev>
-In-Reply-To: <124076@nixpkgs.nixlore.dev>
-References: <124076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [21.05] Backport staging next
+Date: Sun, 23 May 2021 02:21:23 +0000
+Message-ID: <124090.c846490729@nixpkgs.nixlore.dev>
+In-Reply-To: <124090@nixpkgs.nixlore.dev>
+References: <124090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124076#issuecomment-846490406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124090#issuecomment-846490729
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-awesome turn around. Thanks for working on this all :)
+release notes, and version for `nixos-install-tools` looks correct
