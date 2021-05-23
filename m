@@ -1,18 +1,16 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-appservice-irc, matrix-appservice-slack, mx-puppet-discord: set pname
-Date: Sun, 23 May 2021 23:39:53 +0000
-Message-ID: <124200.c846643972@nixpkgs.nixlore.dev>
-In-Reply-To: <124200@nixpkgs.nixlore.dev>
-References: <124200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.taffybar: override src until next Hackage update
+Date: Sun, 23 May 2021 23:43:31 +0000
+Message-ID: <124099.c846644608@nixpkgs.nixlore.dev>
+In-Reply-To: <124099@nixpkgs.nixlore.dev>
+References: <124099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124200#issuecomment-846643972
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124099#issuecomment-846644608
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> To be honest, I don't fully understand your motivation this, but I also can't imagine a way this may break things, so it's okay.
-
-Immediate motivation is for #114419, it needs to be able to get the right binary and node module name for appservices.
-I figure setting the right pname for packages is a positive thing either way.
+Yeah, I wasn't sure whether to add an override like this or to bump the pinned hackage version and regenerate.
+But I think the latter could cause new build errors, and then we would never get the haskell-updates PR merged.
