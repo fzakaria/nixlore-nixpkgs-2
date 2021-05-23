@@ -1,32 +1,30 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wireshark: set mainProgram
-Date: Sun, 23 May 2021 12:55:47 +0000
-Message-ID: <124151@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireshark: set mainProgram
+Date: Sun, 23 May 2021 12:55:48 +0000
+Message-ID: <124151.patch.636a67ecb4d5@nixpkgs.nixlore.dev>
+In-Reply-To: <124151@nixpkgs.nixlore.dev>
+References: <124151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124151/commits/636a67ecb4d52e5b800e0c39bf3292aeacaa9bff
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It'd try to run wireshark-qt otherwise.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+It'd try to run wireshark-qt or wireshark-cli otherwise.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124151
-base-commit: b6ce87ae530230a6a77a79f96fa70257d74aa83f
+ pkgs/applications/networking/sniffers/wireshark/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
+index 230bb2d4fe41..c5a38fd25001 100644
+--- a/pkgs/applications/networking/sniffers/wireshark/default.nix
++++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
+@@ -104,5 +104,6 @@ in stdenv.mkDerivation {
+ 
+     platforms = platforms.linux ++ platforms.darwin;
+     maintainers = with maintainers; [ bjornfor fpletz ];
++    mainProgram = if withQt then "wireshark" else "tshark";
+   };
+ }
