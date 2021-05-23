@@ -1,44 +1,56 @@
 From: "Andrew Brooks" <andrew.brooks@flightaware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] fossil: Remove unneeded TCLLIBPATH export
-Date: Sun, 23 May 2021 02:27:26 +0000
-Message-ID: <124095.patch.12315866d1e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] bwidget: Simplify bwidget package with tcl.mkTclDerivation
+Date: Sun, 23 May 2021 02:27:27 +0000
+Message-ID: <124095.patch.bf222c3835a9@nixpkgs.nixlore.dev>
 In-Reply-To: <124095@nixpkgs.nixlore.dev>
 References: <124095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/12315866d1e3a4161da705e8e00eb9ea06f62360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/bf222c3835a917ccc9d474a80f272e3a0be314c4
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The use of tcl.mkTclDerivation in tcllib ensures that it will
-already be present on TCLLIBPATH when tests are run.
 ---
- pkgs/applications/version-management/fossil/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ .../development/libraries/bwidget/default.nix | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
-index af2ed175ac87..5b15f19c673d 100644
---- a/pkgs/applications/version-management/fossil/default.nix
-+++ b/pkgs/applications/version-management/fossil/default.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-uNDJIBlt2K4pFS+nRI5ROh+nxYiHG3heP7/Ae0KgX7k=";
-   };
+diff --git a/pkgs/development/libraries/bwidget/default.nix b/pkgs/development/libraries/bwidget/default.nix
+index f3f09497a660..f289077c88bb 100644
+--- a/pkgs/development/libraries/bwidget/default.nix
++++ b/pkgs/development/libraries/bwidget/default.nix
+@@ -1,8 +1,11 @@
+-{ lib, stdenv, fetchurl, tcl }:
++{ lib, fetchurl, tcl }:
  
--  nativeBuildInputs = [ installShellFiles tcl ];
-+  nativeBuildInputs = [ installShellFiles tcl tcllib ];
+-stdenv.mkDerivation rec {
+-  pname = "bwidget";
++let
+   version = "1.9.14";
++  libPrefix = "bwidget${version}";
++in tcl.mkTclDerivation {
++  pname = "bwidget";
++  inherit version;
  
-   buildInputs = [ zlib openssl readline sqlite which ed ]
-     ++ lib.optional stdenv.isDarwin libiconv;
-@@ -36,10 +36,6 @@ stdenv.mkDerivation rec {
-   configureFlags = [ "--disable-internal-sqlite" ]
-     ++ lib.optional withJson "--json";
+   src = fetchurl {
+     url = "mirror://sourceforge/tcllib/bwidget-${version}.tar.gz";
+@@ -12,16 +15,10 @@ stdenv.mkDerivation rec {
+   dontBuild = true;
  
--  preCheck = ''
--    export TCLLIBPATH="${tcllib}/lib/tcllib${tcllib.version}"
--  '';
--
-   preBuild = ''
-     export USER=nonexistent-but-specified-user
+   installPhase = ''
+-    mkdir -p "$out/lib/${passthru.libPrefix}"
+-    cp -R *.tcl lang images "$out/lib/${passthru.libPrefix}"
++    mkdir -p "$out/lib/${libPrefix}"
++    cp -R *.tcl lang images "$out/lib/${libPrefix}"
    '';
+ 
+-  passthru = {
+-    libPrefix = "bwidget${version}";
+-  };
+-
+-  buildInputs = [ tcl ];
+-
+   meta = {
+     homepage = "https://sourceforge.net/projects/tcllib";
+     description = "High-level widget set for Tcl/Tk";
