@@ -1,19 +1,24 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-appservice-irc, matrix-appservice-slack, mx-puppet-discord: set pname
-Date: Sun, 23 May 2021 22:16:31 +0000
-Message-ID: <124200.r666309899@nixpkgs.nixlore.dev>
-In-Reply-To: <124200@nixpkgs.nixlore.dev>
-References: <124200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyppeteer: enable tests
+Date: Sun, 23 May 2021 22:16:56 +0000
+Message-ID: <124201.c846632382@nixpkgs.nixlore.dev>
+In-Reply-To: <124201@nixpkgs.nixlore.dev>
+References: <124201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124200#pullrequestreview-666309899
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124201#issuecomment-846632382
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 124201` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Looks good to me
+  6 packages built:
 
-Reviewed-by: beardhatcode <beardhatcode@users.noreply.github.com>
+- python38Packages.pyppeteer
+- python38Packages.syncer
+- python39Packages.pyppeteer
+- python39Packages.syncer
+- theharvester
+- urlwatch
