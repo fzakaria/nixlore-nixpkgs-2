@@ -1,43 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "hartwork" <hartwork@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioambient: allow later websockets releases
-Date: Sun, 23 May 2021 23:14:36 +0000
-Message-ID: <124207.c846640076@nixpkgs.nixlore.dev>
-In-Reply-To: <124207@nixpkgs.nixlore.dev>
-References: <124207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] expat: 2.2.10 -> 2.4.1 (CVE-2013-0340)
+Date: Sun, 23 May 2021 23:25:34 +0000
+Message-ID: <124212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124207#issuecomment-846640076
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124212
+X-GitHub-Login: hartwork
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124207` at 0685ad55 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- Superseds #122275
+- Targets `staging` because of @prusnak's comment https://github.com/NixOS/nixpkgs/pull/122275#issuecomment-835737257
+- Blog post about the release: https://blog.hartwork.org/posts/cve-2013-0340-billion-laughs-fixed-in-expat-2-4-0/
+- Upstream change log: https://github.com/libexpat/libexpat/blob/R_2_4_1/expat/Changes
+- If anyone wants to take over this pull request, please go ahead
 
-  1 package failed to build:
+###### Motivation for this change
+Security fixes (CVE-2013-0340)
 
-- home-assistant <https://gist.github.com/6107733ea76e06f56753cb0f3a0a4fec>
+###### Things done
 
-  2 packages built successfully:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python38Packages.aioambient
-- python39Packages.aioambient
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 124207` at 0685ad55 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- home-assistant <https://gist.github.com/2949db917c39997d7d9f66a688a752ec>
-
-  2 packages built successfully:
-
-- python38Packages.aioambient
-- python39Packages.aioambient
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124212
+base-commit: 8425f0cf1e8696dd37c4a6601885a1004df37a5b
