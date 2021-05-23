@@ -1,70 +1,32 @@
-From: "Luka Blaskovic" <lblasc@tvbeat.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustc: 1_52, use correct llvm version
-Date: Sun, 23 May 2021 09:02:58 +0000
-Message-ID: <124113.patch.8284087fa9a8@nixpkgs.nixlore.dev>
-In-Reply-To: <124113@nixpkgs.nixlore.dev>
-References: <124113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pgo-client: 4.6.2 -> 4.7.0
+Date: Sun, 23 May 2021 09:05:27 +0000
+Message-ID: <124114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124113/commits/8284087fa9a8125db88a460eaab1383c24391aff
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124114
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/rust/1_52.nix | 13 +++++++------
- pkgs/top-level/all-packages.nix          |  2 +-
- 2 files changed, 8 insertions(+), 7 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/rust/1_52.nix b/pkgs/development/compilers/rust/1_52.nix
-index 775792d06f60..822708741bda 100644
---- a/pkgs/development/compilers/rust/1_52.nix
-+++ b/pkgs/development/compilers/rust/1_52.nix
-@@ -15,21 +15,22 @@
- , CoreFoundation, Security
- , pkgsBuildTarget, pkgsBuildBuild, pkgsBuildHost
- , makeRustPlatform
--, llvmPackages_11, llvm_11
-+, llvmPackages_11
-+, llvmPackages_12, llvm_12
- } @ args:
- 
- import ./default.nix {
-   rustcVersion = "1.52.1";
-   rustcSha256 = "sha256-Om8jom0Oj4erv78yxc19qgwLcdCYar78Vrml+/vQv5g=";
- 
--  llvmSharedForBuild = pkgsBuildBuild.llvmPackages_11.libllvm.override { enableSharedLibraries = true; };
--  llvmSharedForHost = pkgsBuildHost.llvmPackages_11.libllvm.override { enableSharedLibraries = true; };
--  llvmSharedForTarget = pkgsBuildTarget.llvmPackages_11.libllvm.override { enableSharedLibraries = true; };
-+  llvmSharedForBuild = pkgsBuildBuild.llvmPackages_12.libllvm.override { enableSharedLibraries = true; };
-+  llvmSharedForHost = pkgsBuildHost.llvmPackages_12.libllvm.override { enableSharedLibraries = true; };
-+  llvmSharedForTarget = pkgsBuildTarget.llvmPackages_12.libllvm.override { enableSharedLibraries = true; };
- 
-   llvmBootstrapForDarwin = llvmPackages_11;
- 
-   # For use at runtime
--  llvmShared = llvm_11.override { enableSharedLibraries = true; };
-+  llvmShared = llvm_12.override { enableSharedLibraries = true; };
- 
-   # Note: the version MUST be one version prior to the version we're
-   # building
-@@ -55,4 +56,4 @@ import ./default.nix {
-   ];
- }
- 
--(builtins.removeAttrs args [ "fetchpatch" "pkgsBuildHost" "llvmPackages_11" "llvm_11"])
-+(builtins.removeAttrs args [ "fetchpatch" "pkgsBuildHost" "llvmPackages_11" "llvmPackages_12" "llvm_12"])
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d428aa67201a..42abd70c9acd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11597,7 +11597,7 @@ in
-   };
-   rust_1_52 = callPackage ../development/compilers/rust/1_52.nix {
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
--    llvm_11 = llvmPackages_11.libllvm;
-+    llvm_12 = llvmPackages_12.libllvm;
-   };
-   rust = rust_1_52;
- 
+Update to latest release and remove `platforms`.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124114
+base-commit: bf2d30dced0ecabce814f9eff826f881d700a2a8
