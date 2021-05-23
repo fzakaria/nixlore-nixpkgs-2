@@ -1,31 +1,30 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retroshare: init at 6.6.0
-Date: Sun, 23 May 2021 18:54:38 +0000
-Message-ID: <124177.c846608287@nixpkgs.nixlore.dev>
-In-Reply-To: <124177@nixpkgs.nixlore.dev>
-References: <124177@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix: enable pie
+Date: Sun, 23 May 2021 18:59:50 +0000
+Message-ID: <124187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124177#issuecomment-846608287
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124187
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124177` at e8bcaa22 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+###### Things done
 
-- retroshare
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- warning: unused-argument
-
-Unused argument: `opencv`.
-Near pkgs/applications/networking/p2p/retroshare/default.nix:2:54:
-```
-  |
-2 | , speex, libmicrohttpd, libxml2, libxslt, sqlcipher, opencv, rapidjson
-  |                                                      ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124187
+base-commit: ab51a2dbd6b5fcc8f6ae467075a2863ecac7c7d0
