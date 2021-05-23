@@ -1,15 +1,32 @@
-From: "colonelpanic8" <colonelpanic8@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.taffybar: override src until next Hackage update
-Date: Sun, 23 May 2021 07:50:14 +0000
-Message-ID: <124099.c846520421@nixpkgs.nixlore.dev>
-In-Reply-To: <124099@nixpkgs.nixlore.dev>
-References: <124099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tellico: 3.4 -> 3.4.1
+Date: Sun, 23 May 2021 08:12:47 +0000
+Message-ID: <124109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124099#issuecomment-846520421
-X-GitHub-Login: colonelpanic8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124109
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I see it needed to be in the relevant hackage snapshot. Okay, looks good to me!
+###### Motivation for this change
+
+Upstream upgrade.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124109
+base-commit: fd26001eadb620de4d08e98121ab71ff99fed066
