@@ -1,49 +1,43 @@
 From: "Andrew Brooks" <andrew.brooks@flightaware.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] incrtcl: Simplify package with tcl.mkTclDerivation
-Date: Sun, 23 May 2021 02:27:16 +0000
-Message-ID: <124095.patch.c247eb0bce96@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] itktcl: Simplify package with tcl.mkTclDerivation
+Date: Sun, 23 May 2021 02:27:17 +0000
+Message-ID: <124095.patch.ad0d23d5e16b@nixpkgs.nixlore.dev>
 In-Reply-To: <124095@nixpkgs.nixlore.dev>
 References: <124095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/c247eb0bce961bbd4495bed0fa6c4013465fb516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/ad0d23d5e16bd29681763a717f673109f1051650
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/incrtcl/default.nix | 8 +-------
- 1 file changed, 1 insertion(+), 7 deletions(-)
+ pkgs/development/libraries/itktcl/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/incrtcl/default.nix b/pkgs/development/libraries/incrtcl/default.nix
-index 67ae5623db12..dae01961a10c 100644
---- a/pkgs/development/libraries/incrtcl/default.nix
-+++ b/pkgs/development/libraries/incrtcl/default.nix
+diff --git a/pkgs/development/libraries/itktcl/default.nix b/pkgs/development/libraries/itktcl/default.nix
+index 570190a43c1e..66039c61b4d5 100644
+--- a/pkgs/development/libraries/itktcl/default.nix
++++ b/pkgs/development/libraries/itktcl/default.nix
 @@ -1,6 +1,6 @@
- { lib, stdenv, fetchurl, writeText, tcl }:
+ { lib, stdenv, fetchurl, tcl, tk, incrtcl }:
  
 -stdenv.mkDerivation rec {
 +tcl.mkTclDerivation rec {
-   pname = "incrtcl";
-   version = "4.2.0";
+   pname = "itk-tcl";
+   version = "4.1.0";
  
-@@ -9,18 +9,12 @@ stdenv.mkDerivation rec {
-     sha256 = "0w28v0zaraxcq1s9pa6cihqqwqvvwfgz275lks7w4gl7hxjxmasw";
+@@ -9,11 +9,10 @@ stdenv.mkDerivation rec {
+     sha256 = "1iy964jfgsfnc1agk1w6bbm44x18ily8d4wmr7cc9z9f4acn2r6s";
    };
  
--  buildInputs = [ tcl ];
--  configureFlags = [ "--with-tcl=${tcl}/lib" ];
+-  buildInputs = [ tcl tk incrtcl ];
++  buildInputs = [ tk incrtcl ];
    enableParallelBuilding = true;
  
-   patchPhase = ''
-     substituteInPlace configure --replace "\''${TCL_SRC_DIR}/generic" "${tcl}/include"
-   '';
- 
--  preConfigure = ''
--    configureFlags="--exec_prefix=$prefix $configureFlags"
--  '';
--
-   postInstall = ''
-     rmdir $out/bin
-     mv $out/lib/itcl${version}/* $out/lib
+   configureFlags = [
+-    "--with-tcl=${tcl}/lib"
+     "--with-tk=${tk}/lib"
+     "--with-itcl=${incrtcl}/lib"
+     "--with-tkinclude=${tk.dev}/include"
