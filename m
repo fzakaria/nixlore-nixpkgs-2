@@ -1,33 +1,31 @@
-From: "Pacman99" <pachum99@myrdd.info>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] mx-puppet-discord: set pname
-Date: Sun, 23 May 2021 21:56:20 +0000
-Message-ID: <124200.patch.166aabe0c7cc@nixpkgs.nixlore.dev>
-In-Reply-To: <124200@nixpkgs.nixlore.dev>
-References: <124200@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pyppeteer: enable tests
+Date: Sun, 23 May 2021 22:01:26 +0000
+Message-ID: <124201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124200/commits/166aabe0c7ccd972ea3be092ab900d3a637216ef
-X-GitHub-Login: Pacman99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124201
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mx-puppet-discord/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+###### Motivation for this change
+Enable tests
 
-diff --git a/pkgs/servers/mx-puppet-discord/default.nix b/pkgs/servers/mx-puppet-discord/default.nix
-index b3b72c2c5f2b..d2606148768d 100644
---- a/pkgs/servers/mx-puppet-discord/default.nix
-+++ b/pkgs/servers/mx-puppet-discord/default.nix
-@@ -16,7 +16,10 @@ let
-   };
- 
- in myNodePackages.package.override {
-+  pname = "mx-puppet-discord";
-+
-   inherit src;
-+
-   nativeBuildInputs = [ nodePackages.node-pre-gyp pkg-config ];
-   buildInputs = [ libjpeg pixman cairo pango ];
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124201
+base-commit: 8ab19de80deafcbf35992b35599d2c80378ae89c
