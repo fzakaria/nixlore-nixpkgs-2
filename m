@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lynis: 3.0.3 -> 3.0.4
-Date: Sun, 23 May 2021 02:44:27 +0000
-Message-ID: <124096.patch.2b993783de9f@nixpkgs.nixlore.dev>
-In-Reply-To: <124096@nixpkgs.nixlore.dev>
-References: <124096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] iso-image: Fix issues with UEFI installer image
+Date: Sun, 23 May 2021 02:44:28 +0000
+Message-ID: <124076.c846492452@nixpkgs.nixlore.dev>
+In-Reply-To: <124076@nixpkgs.nixlore.dev>
+References: <124076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124096/commits/2b993783de9f51afb102e39128cbaf48ed15cb27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124076#issuecomment-846492452
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/lynis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/security/lynis/default.nix b/pkgs/tools/security/lynis/default.nix
-index 27dc6504e8bb..b0cfe261db69 100644
---- a/pkgs/tools/security/lynis/default.nix
-+++ b/pkgs/tools/security/lynis/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lynis";
--  version = "3.0.3";
-+  version = "3.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "CISOfy";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-+RkzsBcQhHrfY8gEiJK3ptDeulJzA3IuVXiYEpyAsmk=";
-+    sha256 = "sha256-/pF1V8ZsylQOCW7K/O0R3HYYDdsdNDVmmUar21EzpcQ=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
+Verified with *[Tow-Boot](https://tow-boot.org/)* on my Pinebook A64 that it works just as well as it did.
