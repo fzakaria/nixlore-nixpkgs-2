@@ -1,27 +1,19 @@
-From: "nbren12" <nbren12@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tensorflow-bin_2: 2.2.0 -> 2.4.0
-Date: Sun, 23 May 2021 02:54:24 +0000
-Message-ID: <121998.rc637477625@nixpkgs.nixlore.dev>
-In-Reply-To: <121998.rc635521202@nixpkgs.nixlore.dev>
-References: <121998@nixpkgs.nixlore.dev> <121998.rc635521202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.qiskit: 0.25.0 -> 0.26.2
+Date: Sun, 23 May 2021 12:12:35 +0000
+Message-ID: <121606.rc637536800@nixpkgs.nixlore.dev>
+In-Reply-To: <121606.patch.2d90781e4d78@nixpkgs.nixlore.dev>
+References: <121606@nixpkgs.nixlore.dev> <121606.patch.2d90781e4d78@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121998#discussion_r637477625
-X-GitHub-Login: nbren12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121606#discussion_r637536800
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tensorflow/binary-hashes.nix b/pkgs/development/python-modules/tensorflow/binary-hashes.nix
-> @@ -1,51 +1,39 @@
-> [...]
-> +  url = "https://storage.googleapis.com/tensorflow/mac/cpu/tensorflow-2.4.0-cp37-cp37m-macosx_10_14_x86_64.whl";
-> +  sha256 = "1mgfyjgcwvx5jzawrpfnbch5sqw7kpnzp35rfxj22kwdsl28r47r";
-> +};
-> +mac_py_38_cpu = {
-> +  url = "https://storage.googleapis.com/tensorflow/mac/cpu/tensorflow-2.4.0-cp38-cp38-macosx_10_14_x86_64.whl";
-> +  sha256 = "034qh0nk786wxzma58179g086x479c3pd9vi8v8p26grs6f2fm0p";
->  };
->  }
+> diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
+> @@ -61,16 +76,10 @@ buildPythonPackage rec {
+>      pybind11
 
-Thanks! There are no 3.9 binary wheels in google's cloud bucket, so I did the latter.
+Shouldn't this be in `nativeBuildInputs`?
