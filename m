@@ -1,30 +1,19 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] move linux packages out of all-packages
-Date: Sun, 23 May 2021 20:25:50 +0000
-Message-ID: <123401.rc637597031@nixpkgs.nixlore.dev>
-In-Reply-To: <123401.rc637559400@nixpkgs.nixlore.dev>
-References: <123401@nixpkgs.nixlore.dev> <123401.rc637559400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.websockets: 8.1 -> 9.1
+Date: Sun, 23 May 2021 22:02:59 +0000
+Message-ID: <123283.c846630668@nixpkgs.nixlore.dev>
+In-Reply-To: <123283@nixpkgs.nixlore.dev>
+References: <123283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123401#discussion_r637597031
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123283#issuecomment-846630668
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20154,490 +20154,107 @@ in
-> [...]
-> +  linux_5_4 = linuxKernel.kernels.linux_5_4;
-> +  linux-rt_5_4 = linuxKernel.kernels.linux_rt_5_4;
-> +  linux_5_10 = linuxKernel.kernels.linux_5_10;
-> +  linux-rt_5_10 = linuxKernel.kernels.linux_rt_5_10;
-> +  linux_5_11 = linuxKernel.kernels.linux_5_11;
-> +  linux_5_12 = linuxKernel.kernels.linux_5_12;
-> +  linux-rt_5_11 = linuxKernel.kernels.linux_rt_5_11;
-> +  # ------
-
-Clearly written eval warnings are definitely the best way of doing this kind of thing IMO.  
-Maybe we could make these upcoming permanent renames a special kind of alias which prints a trace, similar to how nixos modues renames work.
-
-I'll have a think about that tonight and open an issue tomorrow but feel free to go ahead and create one without me.
+- python3Packages.pyppeteer: https://github.com/NixOS/nixpkgs/pull/124201
+- python3Packages.aioambient: https://github.com/NixOS/nixpkgs/pull/124207
+- Request for new amqtt release: https://github.com/Yakifo/amqtt/issues/65
+- Request for sanic-testing dependency upgrade: https://github.com/sanic-org/sanic-testing/issues/19
+- Request for sanic dependency upgrade: https://github.com/sanic-org/sanic/issues/2142
