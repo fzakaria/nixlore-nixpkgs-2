@@ -1,42 +1,60 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] just: 0.9.1 -> 0.9.3
-Date: Sun, 23 May 2021 02:27:03 +0000
-Message-ID: <124095.patch.1005c18c5021@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] openethereum: 3.2.5 -> 3.2.6
+Date: Sun, 23 May 2021 02:27:04 +0000
+Message-ID: <124095.patch.15fe3cb44956@nixpkgs.nixlore.dev>
 In-Reply-To: <124095@nixpkgs.nixlore.dev>
 References: <124095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/1005c18c5021deb0fb4879c0a12af6206083bad5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/15fe3cb44956060b4143b0a122a50f76db5d930b
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Override of LLVM is no longer requires as of rust 1.52
 ---
- pkgs/development/tools/just/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/blockchains/openethereum/default.nix | 8 ++++----
+ pkgs/top-level/all-packages.nix                        | 2 +-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
-index 247d055f5786..a93807c939f2 100644
---- a/pkgs/development/tools/just/default.nix
-+++ b/pkgs/development/tools/just/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/applications/blockchains/openethereum/default.nix b/pkgs/applications/blockchains/openethereum/default.nix
+index b4b5d13f1407..be2373941b32 100644
+--- a/pkgs/applications/blockchains/openethereum/default.nix
++++ b/pkgs/applications/blockchains/openethereum/default.nix
+@@ -10,18 +10,18 @@
+ , darwin
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "just";
--  version = "0.9.1";
-+  version = "0.9.3";
+-rustPlatform.buildRustPackage.override { stdenv = stdenv; } rec {
++rustPlatform.buildRustPackage rec {
+   pname = "openethereum";
+-  version = "3.2.5";
++  version = "3.2.6";
  
    src = fetchFromGitHub {
-     owner = "casey";
-     repo = pname;
+     owner = "openethereum";
+     repo = "openethereum";
      rev = "v${version}";
--    sha256 = "sha256-5W/5HgXjDmr2JGYGy5FPmCNIuAagmzEHnskDUg+FzjY=";
-+    sha256 = "sha256-rcHS0QchUzgcSVIw01x0p1lU/q2CqC5QAwLSFuBTPtE=";
+-    sha256 = "1g48fkznvr9fs3j9zy2d9pcwnahmyghxg2b9bsn2mxpyczmfqrki";
++    sha256 = "0lxps3cyg8dzb9qr1kg91s9jc3mnm6hxybwcbhva38pcq4yc40xc";
    };
  
--  cargoSha256 = "sha256-4lLWtj/MLaSZU7nC4gVn7TyhaLtO1FUSinQejocpiuY=";
-+  cargoSha256 = "sha256-LZL95AFzbWhdWPGjJr7lZORtVOUdz8lno0T8xSkblHU=";
+-  cargoSha256 = "02nlm5ariv4dr6b3rckzs7hw1xrl83yvhimrzb0g5l0j0sxh1nhc";
++  cargoSha256 = "08yrpls3szmw6vy2c4d6b1k907ga0809ylvyx0zb6f8mp8z7ahl2";
  
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 45863ae5dffa..669b33271362 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27860,7 +27860,7 @@ in
+ 
+   zcash = callPackage ../applications/blockchains/zcash { stdenv = llvmPackages_11.stdenv; };
+ 
+-  openethereum = callPackage ../applications/blockchains/openethereum { stdenv = llvmPackages_12.stdenv; };
++  openethereum = callPackage ../applications/blockchains/openethereum { };
+ 
+   parity-ui = callPackage ../applications/blockchains/parity-ui { };
+ 
