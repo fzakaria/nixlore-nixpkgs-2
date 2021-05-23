@@ -1,34 +1,52 @@
-From: "Andrew Brooks" <andrew.brooks@flightaware.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] tcl: update maintainers
-Date: Sun, 23 May 2021 02:27:47 +0000
-Message-ID: <124095.patch.b7b9680e665f@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] atk: support cross-compilation by disabling introspection
+Date: Sun, 23 May 2021 02:27:48 +0000
+Message-ID: <124095.patch.25c0253f00e7@nixpkgs.nixlore.dev>
 In-Reply-To: <124095@nixpkgs.nixlore.dev>
 References: <124095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/b7b9680e665fe0ec81ae52008ed93c41bb480e4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/25c0253f00e792ae631668ec00d003ccf7c0c304
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When I reached out to vrthra / Rahul Gopinath about this PR, he
-indicated that he no longer has the time to serve as tcl maintainer
-and suggested that I take on the responsibility.
 ---
- pkgs/development/interpreters/tcl/generic.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/atk/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/tcl/generic.nix b/pkgs/development/interpreters/tcl/generic.nix
-index 23a7c1eb1171..beb95d51d2c1 100644
---- a/pkgs/development/interpreters/tcl/generic.nix
-+++ b/pkgs/development/interpreters/tcl/generic.nix
-@@ -44,7 +44,7 @@ let
-         homepage = "https://www.tcl.tk/";
-         license = licenses.tcltk;
-         platforms = platforms.all;
--        maintainers = with maintainers; [ vrthra ];
-+        maintainers = with maintainers; [ agbrooks ];
-       };
+diff --git a/pkgs/development/libraries/atk/default.nix b/pkgs/development/libraries/atk/default.nix
+index 7961211dc63e..38c557316982 100644
+--- a/pkgs/development/libraries/atk/default.nix
++++ b/pkgs/development/libraries/atk/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv, fetchurl, meson, ninja, gettext, pkg-config, glib
+ , fixDarwinDylibNames, gobject-introspection, gnome
++, withIntrospection ? stdenv.buildPlatform == stdenv.hostPlatform
+ }:
  
-       passthru = rec {
+ let
+@@ -17,8 +18,9 @@ stdenv.mkDerivation rec {
+ 
+   outputs = [ "out" "dev" ];
+ 
+-  nativeBuildInputs = [ meson ninja pkg-config gettext gobject-introspection glib ]
+-    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames;
++  nativeBuildInputs = [ meson ninja pkg-config gettext glib ]
++    ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames
++    ++ lib.optional withIntrospection gobject-introspection;
+ 
+   propagatedBuildInputs = [
+     # Required by atk.pc
+@@ -31,6 +33,10 @@ stdenv.mkDerivation rec {
+     ./fix_pc.patch
+   ];
+ 
++  mesonFlags = [
++    "-Dintrospection=${lib.boolToString withIntrospection}"
++  ];
++
+   doCheck = true;
+ 
+   passthru = {
