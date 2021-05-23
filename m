@@ -1,26 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] maubot: init at 0.1.1
-Date: Sun, 23 May 2021 00:52:55 +0000
-Message-ID: <123760.rc637468752@nixpkgs.nixlore.dev>
-In-Reply-To: <123760.rc637458561@nixpkgs.nixlore.dev>
-References: <123760@nixpkgs.nixlore.dev> <123760.rc637458561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: fix creating ./result symlink for flakes
+Date: Sun, 23 May 2021 00:54:25 +0000
+Message-ID: <123720.rc637468865@nixpkgs.nixlore.dev>
+In-Reply-To: <123720.rc637043835@nixpkgs.nixlore.dev>
+References: <123720@nixpkgs.nixlore.dev> <123720.rc637043835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123760#discussion_r637468752
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123720#discussion_r637468865
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -5271,6 +5271,8 @@ in {
->  
->    prompt_toolkit = callPackage ../development/python-modules/prompt_toolkit { };
->  
-> +  prompt_toolkit1 = callPackage ../development/python-modules/prompt_toolkit/1.nix { };
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -501,7 +510,7 @@ else # [ -n "$rollback" ]
+>          )
+>          pathToConfig="$profile"-${systemNumber}-link
+>          if [ -z "$targetHost" ]; then
+> -            ln -sT "$pathToConfig" ./result
+> +            ln -sfT "$pathToConfig" ./result
 
-https://github.com/CITGuru/PyInquirer/issues/14
+The issue with `ln -f` is that it overwrites all types of files, while Nix only overwrites symlinks to make sure it doesn't delete any important data.
 
-> This introduces the pyinquirer dependency, which is a bit undermaintained and requires me to introduce the existing python2Packages.prompt_toolkit1 package into the python3 packageset.
-
-Guess the right place to report this is maubot.
+I reverted the change, maybe this can be improved in a future PR.
