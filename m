@@ -1,39 +1,31 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] korganizer: add kparts dependency
-Date: Sun, 23 May 2021 01:51:38 +0000
-Message-ID: <124090.patch.0f7f3797525b@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] kontactinterface: propagate kparts dependency
+Date: Sun, 23 May 2021 01:51:39 +0000
+Message-ID: <124090.patch.93b27100c894@nixpkgs.nixlore.dev>
 In-Reply-To: <124090@nixpkgs.nixlore.dev>
 References: <124090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124090/commits/0f7f3797525b899e0ec337095040023dd7ce4331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124090/commits/93b27100c8941f223bc046cc2b282e22acd41483
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/korganizer.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/kde/kontactinterface.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/kde/korganizer.nix b/pkgs/applications/kde/korganizer.nix
-index a6a28427772e..0f6689bb7585 100644
---- a/pkgs/applications/kde/korganizer.nix
-+++ b/pkgs/applications/kde/korganizer.nix
-@@ -7,7 +7,7 @@
-   akonadi-calendar, akonadi-contacts, akonadi-notes, akonadi-search,
-   calendarsupport, eventviews, incidenceeditor, kcalutils,
-   kholidays, kidentitymanagement, kldap, kmailtransport, kontactinterface,
--  kpimtextedit, pimcommon,
-+  kparts, kpimtextedit, pimcommon,
- }:
- 
- mkDerivation {
-@@ -24,6 +24,6 @@ mkDerivation {
-     akonadi-calendar akonadi-contacts akonadi-notes akonadi-search
-     calendarsupport eventviews incidenceeditor kcalutils
-     kholidays kidentitymanagement kldap kmailtransport kontactinterface
--    kpimtextedit pimcommon
-+    kparts kpimtextedit pimcommon
+diff --git a/pkgs/applications/kde/kontactinterface.nix b/pkgs/applications/kde/kontactinterface.nix
+index b7e033deb0a0..858addcd3ffa 100644
+--- a/pkgs/applications/kde/kontactinterface.nix
++++ b/pkgs/applications/kde/kontactinterface.nix
+@@ -12,6 +12,7 @@ mkDerivation {
+   };
+   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+   buildInputs = [
+-    kiconthemes kparts kwindowsystem kxmlgui
++    kiconthemes kwindowsystem kxmlgui
    ];
++  propagatedBuildInputs = [ kparts ];
  }
