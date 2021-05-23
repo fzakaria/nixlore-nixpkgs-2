@@ -1,64 +1,79 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] python3Packages.marshmallow-sqlalchemy: 0.24.2 -> 0.25.0
-Date: Sun, 23 May 2021 02:26:23 +0000
-Message-ID: <124095.patch.ce09a10d5cda@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python3Packages.marshmallow: 3.10.0 -> 3.11.1
+Date: Sun, 23 May 2021 02:26:24 +0000
+Message-ID: <124095.patch.e543608ad161@nixpkgs.nixlore.dev>
 In-Reply-To: <124095@nixpkgs.nixlore.dev>
 References: <124095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/ce09a10d5cda4dc680dc74fd5cd311a209b441f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/e543608ad161d1146617bc8cc288149087b7d7fa
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../marshmallow-sqlalchemy/default.nix               | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ .../python-modules/marshmallow/default.nix    | 45 ++++++++++++-------
+ 1 file changed, 29 insertions(+), 16 deletions(-)
 
-diff --git a/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix b/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
-index ba10c89e1405..a5483245d663 100644
---- a/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/marshmallow-sqlalchemy/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , buildPythonPackage
+diff --git a/pkgs/development/python-modules/marshmallow/default.nix b/pkgs/development/python-modules/marshmallow/default.nix
+index a7ca14beb942..0deeb0e53866 100644
+--- a/pkgs/development/python-modules/marshmallow/default.nix
++++ b/pkgs/development/python-modules/marshmallow/default.nix
+@@ -1,27 +1,40 @@
+-{ lib, buildPythonPackage, fetchPypi,
+-  dateutil, simplejson, isPy27
++{ lib
++, buildPythonPackage
 +, pythonOlder
- , fetchPypi
- , marshmallow
- , sqlalchemy
-@@ -9,11 +10,12 @@
++, fetchFromGitHub
++, pytestCheckHook
++, pytz
++, simplejson
+ }:
  
  buildPythonPackage rec {
-   pname = "marshmallow-sqlalchemy";
--  version = "0.24.2";
-+  version = "0.25.0";
-+  disabled = pythonOlder "3.6";
+   pname = "marshmallow";
+-  version = "3.10.0";
+-  disabled = isPy27;
++  version = "3.11.1";
++  disabled = pythonOlder "3.5";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ee3ead3b83de6608c6850ff60515691b0dc556ca226680f8a82b9f785cdb71b1";
-+    sha256 = "0i39ckrixh1w9fmkm0wl868gvza72j5la0x6dd0cij9shf1iyjgi";
-   };
- 
-   propagatedBuildInputs = [
-@@ -21,6 +23,10 @@ buildPythonPackage rec {
-     sqlalchemy
-   ];
- 
+-  meta = {
+-    homepage = "https://github.com/marshmallow-code/marshmallow";
++  src = fetchFromGitHub {
++    owner = "marshmallow-code";
++    repo = pname;
++    rev = version;
++    sha256 = "1ypm142y3giaqydc7fkigm9r057yp2sd1ng5zr2x3w3wbbj5yfm6";
++  };
++
 +  pythonImportsCheck = [
-+    "marshmallow_sqlalchemy"
++    "marshmallow"
 +  ];
 +
-   checkInputs = [
-     pytest-lazy-fixture
-     pytestCheckHook
-@@ -28,7 +34,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     homepage = "https://github.com/marshmallow-code/marshmallow-sqlalchemy";
--    description = "SQLAlchemy integration with marshmallow ";
-+    description = "SQLAlchemy integration with marshmallow";
-     license = licenses.mit;
++  checkInputs = [
++    pytestCheckHook
++    pytz
++    simplejson
++  ];
++
++  meta = with lib; {
+     description = ''
+       A lightweight library for converting complex objects to and from
+       simple Python datatypes.
+     '';
+-    license = lib.licenses.mit;
+-  };
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "4ab2fdb7f36eb61c3665da67a7ce281c8900db08d72ba6bf0e695828253581f7";
++    homepage = "https://github.com/marshmallow-code/marshmallow";
++    license = licenses.mit;
    };
- 
+-
+-  propagatedBuildInputs = [ dateutil simplejson ];
+-
+-  doCheck = false;
+ }
