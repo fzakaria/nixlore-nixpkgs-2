@@ -1,15 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.14 -> 0.0.14
-Date: Sun, 23 May 2021 20:48:34 +0000
-Message-ID: <124185.c846622505@nixpkgs.nixlore.dev>
-In-Reply-To: <124185@nixpkgs.nixlore.dev>
-References: <124185@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_qvge:_0.6.2_=E2=86=92_0.6.3?=
+Date: Sun, 23 May 2021 20:48:52 +0000
+Message-ID: <124086.merged.1621802932@nixpkgs.nixlore.dev>
+In-Reply-To: <124086@nixpkgs.nixlore.dev>
+References: <124086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124185#issuecomment-846622505
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124086
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ryantm where does @r-ryantm get the version number? Commit message and PR title seem off.
+Merged into master as f1721209f0046da0a1dd4414f62aee7d89456d5c.
