@@ -1,26 +1,32 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: Add `writeScript` function to shell package passthru
-Date: Sun, 23 May 2021 03:54:36 +0000
-Message-ID: <124080.c846497381@nixpkgs.nixlore.dev>
-In-Reply-To: <124080@nixpkgs.nixlore.dev>
-References: <124080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marvin: 21.3.0 -> 21.9.0
+Date: Sun, 23 May 2021 04:01:39 +0000
+Message-ID: <124094.c846497934@nixpkgs.nixlore.dev>
+In-Reply-To: <124094@nixpkgs.nixlore.dev>
+References: <124094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124080#issuecomment-846497381
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124094#issuecomment-846497934
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This looks helpful - the `packages` argument in particular.
+Result of `nixpkgs-review pr 124094` at cb70ce62 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-What's the use case for a non-executable `bash.writeScript`? Is that for something which would be sourced by another shell script and not run directly? If non-executable, should it have the shebang line? What would a non-executable `bash.writeScriptBin` be for?
+  1 package built successfully:
 
-I use `writeScriptBin` a lot in my config, and one thing that I always wanted is an attribute containing the path of the script itself. I use this overlay, but it would be nice to have it built in.
+- marvin
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/science/chemistry/marvin/default.nix:21:3:
 ```
-self: super: {
-  writeShellScriptBin' = name: text:
-    let drv = self.writeShellScriptBin name text;
-    in drv // { exe = "${drv}/bin/${name}"; };
-}
+   |
+21 |   installPhase = ''
+   |   ^
 ```
