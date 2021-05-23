@@ -1,15 +1,15 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/atop: Add defaultText to types.package options, Fix timing-related test failures.
-Date: Sun, 23 May 2021 16:38:02 +0000
-Message-ID: <123926.c846590908@nixpkgs.nixlore.dev>
-In-Reply-To: <123926@nixpkgs.nixlore.dev>
-References: <123926@nixpkgs.nixlore.dev>
+Subject: Re: error: ati drivers are no longer supported by any kernel >=4.1
+Date: Sun, 23 May 2021 16:41:49 +0000
+Message-ID: <123972.c846591368@nixpkgs.nixlore.dev>
+In-Reply-To: <123972@nixpkgs.nixlore.dev>
+References: <123972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123926#issuecomment-846590908
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123972#issuecomment-846591368
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is triggering an edge-case bug somewhere in r-rmcgibbo. Not fully diagnosed yet, but for your purposes about `atop`, don't worry about it.
+I apologize for the failure. Should have done more ripgrepping :(
