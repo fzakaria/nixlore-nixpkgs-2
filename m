@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/botamusique: init
-Date: Sat, 22 May 2021 23:07:54 +0000
-Message-ID: <121626.rc637460702@nixpkgs.nixlore.dev>
-In-Reply-To: <121626.rc637459063@nixpkgs.nixlore.dev>
-References: <121626@nixpkgs.nixlore.dev> <121626.rc637459063@nixpkgs.nixlore.dev>
+Date: Sun, 23 May 2021 00:02:09 +0000
+Message-ID: <121626.merged.1621728129@nixpkgs.nixlore.dev>
+In-Reply-To: <121626@nixpkgs.nixlore.dev>
+References: <121626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121626#discussion_r637460702
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121626
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/botamusique.nix b/nixos/modules/services/audio/botamusique.nix
-> @@ -0,0 +1,114 @@
-> [...]
-> +  format = pkgs.formats.ini {};
-> +  configFile = format.generate "botamusique.ini" cfg.settings;
-> +in
-> +{
-> +  meta.maintainers = with lib.maintainers; [ hexa ];
-> +
-> +  options.services.botamusique = {
-> +    enable = mkEnableOption "botamusique";
-
-Oh didn't realize that it constructed the description. sorry!
+Merged into master as 84f649f693575eed9dedd9f05fde2a32b9d1e325.
