@@ -1,31 +1,31 @@
-From: "Pacman99" <Pacman99@users.noreply.github.com>
+From: "Pacman99" <pachum99@myrdd.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] matrix-appservice-irc, matrix-appservice-slack, mx-puppet-discord: set pname
-Date: Sun, 23 May 2021 21:56:17 +0000
-Message-ID: <124200@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] matrix-appservice-irc: set pname
+Date: Sun, 23 May 2021 21:56:18 +0000
+Message-ID: <124200.patch.41e46599ea2b@nixpkgs.nixlore.dev>
+In-Reply-To: <124200@nixpkgs.nixlore.dev>
+References: <124200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124200/commits/41e46599ea2b6b947e14ccb3f1d38326bced3585
 X-GitHub-Login: Pacman99
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Since they are based on node using `lib.getName` on these packages returns `node-<name>`. So overwriting pname prevents that.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124200
-base-commit: 0b6531b9e85efa1b7def209d7ed9bd32311f94ae
+ pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
+index 808e81370bbd..ab92c29ee3dc 100644
+--- a/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
++++ b/pkgs/servers/matrix-synapse/matrix-appservice-irc/default.nix
+@@ -10,6 +10,8 @@ let
+   };
+ in
+ ourNodePackages."${packageName}".override {
++  pname = "matrix-appservice-irc";
++
+   nativeBuildInputs = [ makeWrapper nodePackages.node-gyp-build ];
+ 
+   postInstall = ''
