@@ -1,15 +1,24 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] README: point to Matrix
-Date: Sun, 23 May 2021 12:17:32 +0000
-Message-ID: <124143.merged.1621772252@nixpkgs.nixlore.dev>
-In-Reply-To: <124143@nixpkgs.nixlore.dev>
-References: <124143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firebird: 4.0.0-rc1 -> 4.0.0
+Date: Sun, 23 May 2021 12:21:45 +0000
+Message-ID: <124147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124143
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124147
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dce902b14f4fb4816e1d616bd3c865e2e9518677.
+firebird: update version from 4.0.0-rc1 to 4.0.0
+
+nixos/firebird:
+* updated package from firebirdSuper to firebird.
+* #26256: migrated /var/db/firebird to /var/lib/firebird.
+* fix security{2,3,4}.fdb path error
+
+Note: Firebird package was broken for a long period and I fixed it (on another PR only recently). So I expect there is nobody using this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124147
+base-commit: 417fa1d803b1de84e9de0e8c17d46eed06d7b363
