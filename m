@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/submitting-changes: should -> must
-Date: Sun, 23 May 2021 15:40:47 +0000
-Message-ID: <124167.r666281067@nixpkgs.nixlore.dev>
-In-Reply-To: <124167@nixpkgs.nixlore.dev>
-References: <124167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.pykeepass: 4.0.0 -> 4.0.1
+Date: Sun, 23 May 2021 15:43:33 +0000
+Message-ID: <124122.r666281312@nixpkgs.nixlore.dev>
+In-Reply-To: <124122@nixpkgs.nixlore.dev>
+References: <124122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124167#pullrequestreview-666281067
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124122#pullrequestreview-666281312
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
