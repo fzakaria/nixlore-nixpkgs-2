@@ -1,30 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "liclac" <liclac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exploitdb: init at 2021-05-22
-Date: Sun, 23 May 2021 22:53:35 +0000
-Message-ID: <124209.rc637612328@nixpkgs.nixlore.dev>
-In-Reply-To: <124209.patch.0d2a8033a953@nixpkgs.nixlore.dev>
-References: <124209@nixpkgs.nixlore.dev> <124209.patch.0d2a8033a953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] bozohttpd: init
+Date: Sun, 23 May 2021 22:54:08 +0000
+Message-ID: <124210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124209#discussion_r637612328
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124210
+X-GitHub-Login: liclac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-> @@ -0,0 +1,24 @@
-> +{stdenv, lib, fetchFromGitHub }:
-> +
-> +stdenv.mkDerivation rec {
-> +  name = "exploitdb";
-> +  version = "2021-05-22";
-> +  src = fetchFromGitHub {
+###### Motivation for this change
 
-Better readability for humans :wink: 
+I would like to be able to run the bozohttpd web server on NixOS. It's popular on netbsd, where it's developed in-tree, and is designed to run via inetd.
 
-```suggestion
-  version = "2021-05-22";
+Includes a couple of patches to make it build on non-netbsd platforms, which have been upstreamed but not yet included in a release.
 
-  src = fetchFromGitHub {
-```
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124210
+base-commit: 0b6531b9e85efa1b7def209d7ed9bd32311f94ae
