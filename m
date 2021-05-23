@@ -1,19 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crackle: init at unstable-2020-12-13
-Date: Sun, 23 May 2021 19:47:33 +0000
-Message-ID: <124172.c846614927@nixpkgs.nixlore.dev>
-In-Reply-To: <124172@nixpkgs.nixlore.dev>
-References: <124172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: enable pie
+Date: Sun, 23 May 2021 19:51:20 +0000
+Message-ID: <124189.c846615393@nixpkgs.nixlore.dev>
+In-Reply-To: <124189@nixpkgs.nixlore.dev>
+References: <124189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124172#issuecomment-846614927
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124189#issuecomment-846615393
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124172` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 124189` at c266643a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  7 packages built successfully:
 
-- crackle
+- discourse
+- python38Packages.pyres
+- python38Packages.python-redis-lock
+- python39Packages.pyres
+- python39Packages.python-redis-lock
+- redis
+- suricata
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/servers/nosql/redis/default.nix:16:3:
+```
+   |
+16 |   configurePhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 124189` at c266643a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built successfully:
+
+- discourse
+- python38Packages.pyres
+- python38Packages.python-redis-lock
+- python39Packages.pyres
+- python39Packages.python-redis-lock
+- redis
+- suricata
