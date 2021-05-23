@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] pkg-config-wrapper: mangle PKG_CONFIG_PATH{,_FOR_BUILD} correctly
-Date: Sun, 23 May 2021 12:45:36 +0000
-Message-ID: <124149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pkg-config-wrapper: mangle PKG_CONFIG_PATH{,_FOR_BUILD} correctly
+Date: Sun, 23 May 2021 12:45:37 +0000
+Message-ID: <124149.patch.771d69953d44@nixpkgs.nixlore.dev>
+In-Reply-To: <124149@nixpkgs.nixlore.dev>
+References: <124149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124149/commits/771d69953d44ea9486d68ec67ab2e6610ec129b8
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -39,24 +41,53 @@ being messed up. This issue likely only affects native cross
 compilation.
 
 (cherry picked from commit b11d65c8508542efbd161c5922d51b55b431fe90)
-
-Backport of #123415.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124149
-base-commit: ddc60bec557a59e7350bef74891a4d7b586e6cfe
+ pkgs/build-support/pkg-config-wrapper/add-flags.sh |  2 +-
+ pkgs/build-support/wrapper-common/utils.bash       | 10 ++++++++--
+ 2 files changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/build-support/pkg-config-wrapper/add-flags.sh b/pkgs/build-support/pkg-config-wrapper/add-flags.sh
+index 35ecf62ca230..90aee712be63 100644
+--- a/pkgs/build-support/pkg-config-wrapper/add-flags.sh
++++ b/pkgs/build-support/pkg-config-wrapper/add-flags.sh
+@@ -6,7 +6,7 @@ var_templates_list=(
+ accumulateRoles
+ 
+ for var in "${var_templates_list[@]}"; do
+-    mangleVarList "$var" ${role_suffixes[@]+"${role_suffixes[@]}"}
++    mangleVarListGeneric ":" "$var" ${role_suffixes[@]+"${role_suffixes[@]}"}
+ done
+ 
+ export NIX_PKG_CONFIG_WRAPPER_FLAGS_SET_@suffixSalt@=1
+diff --git a/pkgs/build-support/wrapper-common/utils.bash b/pkgs/build-support/wrapper-common/utils.bash
+index 66b7c3f3e83c..f773270f7de9 100644
+--- a/pkgs/build-support/wrapper-common/utils.bash
++++ b/pkgs/build-support/wrapper-common/utils.bash
+@@ -13,7 +13,9 @@ accumulateRoles() {
+     fi
+ }
+ 
+-mangleVarList() {
++mangleVarListGeneric() {
++    local sep="$1"
++    shift
+     local var="$1"
+     shift
+     local -a role_suffixes=("$@")
+@@ -25,11 +27,15 @@ mangleVarList() {
+     for suffix in "${role_suffixes[@]}"; do
+         local inputVar="${var}${suffix}"
+         if [ -v "$inputVar" ]; then
+-            export ${outputVar}+="${!outputVar:+ }${!inputVar}"
++            export ${outputVar}+="${!outputVar:+$sep}${!inputVar}"
+         fi
+     done
+ }
+ 
++mangleVarList() {
++    mangleVarListGeneric " " "$@"
++}
++
+ mangleVarBool() {
+     local var="$1"
+     shift
