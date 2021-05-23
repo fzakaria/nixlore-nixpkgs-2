@@ -1,17 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature request: validate kresd extraConfig syntax at build time
-Date: Sun, 23 May 2021 17:15:37 +0000
-Message-ID: <124155.c846595823@nixpkgs.nixlore.dev>
-In-Reply-To: <124155@nixpkgs.nixlore.dev>
-References: <124155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crackle: init at unstable-2020-12-13
+Date: Sun, 23 May 2021 17:15:38 +0000
+Message-ID: <124172.c846595825@nixpkgs.nixlore.dev>
+In-Reply-To: <124172@nixpkgs.nixlore.dev>
+References: <124172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124155#issuecomment-846595823
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124172#issuecomment-846595825
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The flexibility sounded nice originally, but practice has shown us that for most people the price is too high, so we (upstream) are in the process of designing a different configuration format. The plans are to use standard YAML with additional checks, so there it will be much easier and I'll certainly want it for the NixOS service. (Extra lua without checks should still be possible in some way, if people need something very specific.)
+Result of `nixpkgs-review pr 124172` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Is that something that could be considered for knot as well?
+  1 package built:
+
+- crackle
