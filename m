@@ -1,19 +1,32 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "mschuwalow" <mschuwalow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logrotate: 3.18.0 -> 3.18.1
-Date: Sun, 23 May 2021 18:13:37 +0000
-Message-ID: <124091.r666292723@nixpkgs.nixlore.dev>
-In-Reply-To: <124091@nixpkgs.nixlore.dev>
-References: <124091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jep: init at 3.9.1
+Date: Sun, 23 May 2021 18:16:49 +0000
+Message-ID: <124184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124091#pullrequestreview-666292723
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124184
+X-GitHub-Login: mschuwalow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-[Changelog](https://github.com/logrotate/logrotate/blob/master/ChangeLog.md#3181---2021-05-21) looks fine.
+Seems like nothing special is necessary to get this working. NIX_PYTHONPATH, etc. are getting picked up as is and everything seems to work.
 
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124184
+base-commit: eeb1eb9e28076a331cb17f04cb9fcd196aa4794d
