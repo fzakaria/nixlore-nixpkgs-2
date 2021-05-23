@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] arc_unpacker: 2019-01-28 -> 2021-05-17, add darwin build
-Date: Sun, 23 May 2021 15:02:28 +0000
-Message-ID: <123393.rc637559517@nixpkgs.nixlore.dev>
-In-Reply-To: <123393.patch.d78143a21496@nixpkgs.nixlore.dev>
-References: <123393@nixpkgs.nixlore.dev> <123393.patch.d78143a21496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Prefer `pname` and `version` in `mkDerivation`s instead of `name`
+Date: Sun, 23 May 2021 15:07:31 +0000
+Message-ID: <123438.merged.1621782451@nixpkgs.nixlore.dev>
+In-Reply-To: <123438@nixpkgs.nixlore.dev>
+References: <123438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123393#discussion_r637559517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123438
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/archivers/arc_unpacker/default.nix b/pkgs/tools/archivers/arc_unpacker/default.nix
-> @@ -1,29 +1,23 @@
-> [...]
-> -, openssl, libwebp, catch }:
-> +{ lib, stdenv, fetchFromGitHub, cmake, makeWrapper, boost, libpng, libiconv
-> +, libjpeg, zlib, openssl, libwebp, catch }:
->  
->  stdenv.mkDerivation rec {
->    pname = "arc_unpacker-unstable";
-> -  version = "2019-01-28";
-> +  version = "2021-05-17";
-
-```suggestion
-  version = "unstable-2021-05-17";
-```
+Merged into master as 02c595ebdb4f9767c8efc1718a1e886aba728822.
