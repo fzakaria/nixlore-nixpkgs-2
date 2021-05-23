@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Feature request: validate kresd extraConfig syntax at build time
-Date: Sun, 23 May 2021 17:31:36 +0000
-Message-ID: <124155.c846597780@nixpkgs.nixlore.dev>
-In-Reply-To: <124155@nixpkgs.nixlore.dev>
-References: <124155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffoscope: fix build
+Date: Sun, 23 May 2021 17:31:48 +0000
+Message-ID: <124175.c846597816@nixpkgs.nixlore.dev>
+In-Reply-To: <124175@nixpkgs.nixlore.dev>
+References: <124175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124155#issuecomment-846597780
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124175#issuecomment-846597816
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd rather call it extended YAML, given that you can give the same dict key multiple times and the order of keys matters AFAIK. This is the part I'm a bit saddened by.
+Has the output of the tool changed that does the mp3 diffs? I don't see anything relevant on their issue tracker, but I guess it would be good if upstream could fix this too somehow
