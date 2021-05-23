@@ -1,32 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: 4.11.2 -> 5.0.0
-Date: Sun, 23 May 2021 10:54:10 +0000
-Message-ID: <124123.r666254386@nixpkgs.nixlore.dev>
-In-Reply-To: <124123@nixpkgs.nixlore.dev>
-References: <124123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: 6.2.1 -> 6.2.3
+Date: Sun, 23 May 2021 10:54:26 +0000
+Message-ID: <124127.c846543135@nixpkgs.nixlore.dev>
+In-Reply-To: <124127@nixpkgs.nixlore.dev>
+References: <124127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124123#pullrequestreview-666254386
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124127#issuecomment-846543135
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 124127` at 4b2b2384 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/124123#issuecomment-846542903)
-- [ ] all depending packages build
-- [x] tested on x86_64
+  7 packages built successfully:
 
-```bash
-...ew/pr-124123]$ ./results/gdu/bin/gdu -h
-Pretty fast disk usage analyzer written in Go.
+- discourse
+- python38Packages.pyres
+- python38Packages.python-redis-lock
+- python39Packages.pyres
+- python39Packages.python-redis-lock
+- redis
+- suricata
 
-Gdu is intended primarily for SSD disks where it can fully utilize parallel processing.
-However HDDs work as well, but the performance gain is not so huge.
-[...]           
+--------
+
+Result of `nixpkgs-review pr 124127` at 4b2b2384 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built successfully:
+
+- discourse
+- python38Packages.pyres
+- python38Packages.python-redis-lock
+- python39Packages.pyres
+- python39Packages.python-redis-lock
+- redis
+- suricata
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/servers/nosql/redis/default.nix:16:3:
 ```
-
-Change looks good to me. TUI works.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+   |
+16 |   configurePhase = ''
+   |   ^
+```
