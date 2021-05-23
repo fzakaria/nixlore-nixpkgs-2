@@ -1,17 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] plausible: init at 1.3.0
-Date: Sun, 23 May 2021 12:08:35 +0000
-Message-ID: <124055.r666259740@nixpkgs.nixlore.dev>
-In-Reply-To: <124055@nixpkgs.nixlore.dev>
-References: <124055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flood: set 'meta.mainProgram'
+Date: Sun, 23 May 2021 12:12:34 +0000
+Message-ID: <124054.merged.1621771954@nixpkgs.nixlore.dev>
+In-Reply-To: <124054@nixpkgs.nixlore.dev>
+References: <124054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124055#pullrequestreview-666259740
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124054
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module LGTM and I approve as is, though as mentioned I think passing a few files to `EnvironmentFile` instead of the accepting situation might be beneficial... but hey that's just my opinion.
-
-I don't know anything about `elixir` packaging so maybe someone else can take a look at the package portion of this PR.
+Merged into master as d317ed3d477e1e1e4ad90eb6ed89f4d1d7a8db3f.
