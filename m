@@ -1,29 +1,33 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] etebase-server: mark no longer broken on darwin
-Date: Sun, 23 May 2021 22:26:52 +0000
-Message-ID: <124206.patch.33fccb2f00da@nixpkgs.nixlore.dev>
-In-Reply-To: <124206@nixpkgs.nixlore.dev>
-References: <124206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aioambient: allow later websockets releases
+Date: Sun, 23 May 2021 22:29:53 +0000
+Message-ID: <124207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124206/commits/33fccb2f00da7ca37331b439d151dd14c3e97f1a
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124207
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/etebase/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
+Allow later websockets releases
 
-diff --git a/pkgs/servers/etebase/default.nix b/pkgs/servers/etebase/default.nix
-index d16c6f011336..95ea71a4d3d9 100644
---- a/pkgs/servers/etebase/default.nix
-+++ b/pkgs/servers/etebase/default.nix
-@@ -52,6 +52,5 @@ buildPythonPackage rec {
-     description = "An Etebase (EteSync 2.0) server so you can run your own.";
-     license = licenses.agpl3Only;
-     maintainers = with maintainers; [ felschr ];
--    broken = stdenv.isDarwin;
-   };
- }
+Adjust tests requirement to run all tests.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124207
+base-commit: 34595fbd3974a10bc37bcfdb47b5beaedfe14b5b
