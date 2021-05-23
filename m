@@ -1,70 +1,47 @@
-From: "Luka Blaskovic" <lblasc@tvbeat.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] rustc: 1_52, use correct llvm version
-Date: Sun, 23 May 2021 02:26:30 +0000
-Message-ID: <124095.patch.ded99630e9d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] k9s: 0.24.8 -> 0.24.9
+Date: Sun, 23 May 2021 02:26:31 +0000
+Message-ID: <124095.patch.164f8530a95b@nixpkgs.nixlore.dev>
 In-Reply-To: <124095@nixpkgs.nixlore.dev>
 References: <124095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/ded99630e9d8275bc6f0759730294f71216d8a52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/164f8530a95b14a61d682e1930428e8de7e76890
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/rust/1_52.nix | 13 +++++++------
- pkgs/top-level/all-packages.nix          |  2 +-
- 2 files changed, 8 insertions(+), 7 deletions(-)
+ pkgs/applications/networking/cluster/k9s/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/compilers/rust/1_52.nix b/pkgs/development/compilers/rust/1_52.nix
-index 775792d06f60..822708741bda 100644
---- a/pkgs/development/compilers/rust/1_52.nix
-+++ b/pkgs/development/compilers/rust/1_52.nix
-@@ -15,21 +15,22 @@
- , CoreFoundation, Security
- , pkgsBuildTarget, pkgsBuildBuild, pkgsBuildHost
- , makeRustPlatform
--, llvmPackages_11, llvm_11
-+, llvmPackages_11
-+, llvmPackages_12, llvm_12
- } @ args:
+diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
+index 8d515528a026..965c50cf03b0 100644
+--- a/pkgs/applications/networking/cluster/k9s/default.nix
++++ b/pkgs/applications/networking/cluster/k9s/default.nix
+@@ -2,13 +2,13 @@
  
- import ./default.nix {
-   rustcVersion = "1.52.1";
-   rustcSha256 = "sha256-Om8jom0Oj4erv78yxc19qgwLcdCYar78Vrml+/vQv5g=";
+ buildGoModule rec {
+   pname = "k9s";
+-  version = "0.24.8";
++  version = "0.24.9";
  
--  llvmSharedForBuild = pkgsBuildBuild.llvmPackages_11.libllvm.override { enableSharedLibraries = true; };
--  llvmSharedForHost = pkgsBuildHost.llvmPackages_11.libllvm.override { enableSharedLibraries = true; };
--  llvmSharedForTarget = pkgsBuildTarget.llvmPackages_11.libllvm.override { enableSharedLibraries = true; };
-+  llvmSharedForBuild = pkgsBuildBuild.llvmPackages_12.libllvm.override { enableSharedLibraries = true; };
-+  llvmSharedForHost = pkgsBuildHost.llvmPackages_12.libllvm.override { enableSharedLibraries = true; };
-+  llvmSharedForTarget = pkgsBuildTarget.llvmPackages_12.libllvm.override { enableSharedLibraries = true; };
- 
-   llvmBootstrapForDarwin = llvmPackages_11;
- 
-   # For use at runtime
--  llvmShared = llvm_11.override { enableSharedLibraries = true; };
-+  llvmShared = llvm_12.override { enableSharedLibraries = true; };
- 
-   # Note: the version MUST be one version prior to the version we're
-   # building
-@@ -55,4 +56,4 @@ import ./default.nix {
-   ];
- }
- 
--(builtins.removeAttrs args [ "fetchpatch" "pkgsBuildHost" "llvmPackages_11" "llvm_11"])
-+(builtins.removeAttrs args [ "fetchpatch" "pkgsBuildHost" "llvmPackages_11" "llvmPackages_12" "llvm_12"])
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index caf024b835d6..f5dcba2edee2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11532,7 +11532,7 @@ in
+   src = fetchFromGitHub {
+     owner  = "derailed";
+     repo   = "k9s";
+     rev    = "v${version}";
+-    sha256 = "sha256-6RGm2uiYvsdpWdhNwDTw4z1O6uNErkWTuyOiwKIvXOY=";
++    sha256 = "sha256-9/P6OaSZDJ98EQ9DM4Oib0T1sC1K3WxUXh4IQU3qXbs=";
    };
-   rust_1_52 = callPackage ../development/compilers/rust/1_52.nix {
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
--    llvm_11 = llvmPackages_11.libllvm;
-+    llvm_12 = llvmPackages_12.libllvm;
-   };
-   rust = rust_1_52;
+ 
+   buildFlagsArray = ''
+@@ -18,7 +18,7 @@ buildGoModule rec {
+       -X github.com/derailed/k9s/cmd.commit=${src.rev}
+   '';
+ 
+-  vendorSha256 = "sha256-lzxGTubm+qQes5QKaamfmSkXs4qquHHjIhts8YmKlYI=";
++  vendorSha256 = "sha256-hqmymxP4zK8GVqOxzB6vRfFyo+VIeI1suBu64/oEVig=";
+ 
+   doCheck = false;
  
