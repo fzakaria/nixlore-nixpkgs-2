@@ -1,62 +1,85 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] numix-solarized-gtk-theme: 20200910 -> 20210522
-Date: Sun, 23 May 2021 14:40:11 +0000
-Message-ID: <124161.patch.9b743d9bbb94@nixpkgs.nixlore.dev>
-In-Reply-To: <124161@nixpkgs.nixlore.dev>
-References: <124161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openvpn: 2.5.0 -> 2.5.2, openvpn_24: 2.4.9 -> 2.4.11
+Date: Sun, 23 May 2021 14:41:07 +0000
+Message-ID: <124154.c846573857@nixpkgs.nixlore.dev>
+In-Reply-To: <124154@nixpkgs.nixlore.dev>
+References: <124154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124161/commits/9b743d9bbb9483f044b6947c456d26e3e1e4baad
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124154#issuecomment-846573857
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/numix-solarized/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 124154` at e2df9554 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/data/themes/numix-solarized/default.nix b/pkgs/data/themes/numix-solarized/default.nix
-index 0d965e8030a6..532275e5f749 100644
---- a/pkgs/data/themes/numix-solarized/default.nix
-+++ b/pkgs/data/themes/numix-solarized/default.nix
-@@ -1,14 +1,14 @@
- { lib, stdenv, fetchFromGitHub, python3, sassc, glib, gdk-pixbuf, inkscape, gtk-engine-murrine }:
- 
- stdenv.mkDerivation rec {
--  version = "20200910";
-   pname = "numix-solarized-gtk-theme";
-+  version = "20210522";
- 
-   src = fetchFromGitHub {
-     owner = "Ferdi265";
--    repo = "numix-solarized-gtk-theme";
-+    repo = pname;
-     rev = version;
--    sha256 = "05h1563sy6sfz76jadxsf730mav6bbjsk9xnadv49r16b8n8p9a9";
-+    sha256 = "0hin73fmfir4w1z0j87k5hahhf2blhcq4r7gf89gz4slnl18cvjh";
-   };
- 
-   nativeBuildInputs = [ python3 sassc glib gdk-pixbuf inkscape ];
-@@ -23,10 +23,11 @@ stdenv.mkDerivation rec {
-   buildPhase = "true";
- 
-   installPhase = ''
--    HOME="$NIX_BUILD_ROOT"  # shut up inkscape's warnings
-+    runHook preInstall
-     for theme in *.colors; do
-       make THEME="''${theme/.colors/}" install
-     done
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
-@@ -38,7 +39,7 @@ stdenv.mkDerivation rec {
-     '';
-     homepage = "https://github.com/Ferdi265/numix-solarized-gtk-theme";
-     downloadPage = "https://github.com/Ferdi265/numix-solarized-gtk-theme/releases";
--    license = licenses.gpl3;
-+    license = licenses.gpl3Only;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.offline ];
-   };
+  2 packages marked as broken and skipped:
+
+- libsForQt512.plasma-nm
+- libsForQt514.plasma-nm
+
+  1 package failed to build:
+
+- openvpn-auth-ldap <https://gist.github.com/c0e9dddbf87f5728a5d5730b363fc17e>
+
+  12 packages built successfully:
+
+- connman
+- connman-gtk
+- connman-ncurses
+- connmanFull
+- connman_dmenu
+- crowbar
+- networkmanager-openvpn (gnome.networkmanager-openvpn)
+- libsForQt5.plasma-nm (libsForQt515.plasma-nm ,plasma5Packages.plasma-nm)
+- openvpn
+- openvpn_24
+- protonvpn-cli
+- protonvpn-gui
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 124154` at e2df9554 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- libsForQt512.plasma-nm
+- libsForQt514.plasma-nm
+
+  1 package failed to build:
+
+- openvpn-auth-ldap <https://gist.github.com/e3bff05e59ba6b1a89e02e516be2b7c0>
+
+  12 packages built successfully:
+
+- connman
+- connman-gtk
+- connman-ncurses
+- connmanFull
+- connman_dmenu
+- crowbar
+- networkmanager-openvpn (gnome.networkmanager-openvpn)
+- libsForQt5.plasma-nm (libsForQt515.plasma-nm ,plasma5Packages.plasma-nm)
+- openvpn
+- openvpn_24
+- protonvpn-cli
+- protonvpn-gui
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/networking/openvpn/default.nix:72:11:
+```
+   |
+72 |           license = licenses.gpl2;
+   |           ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
