@@ -1,46 +1,58 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "Pascal Bach" <pascal.bach@nextrem.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] libredirect: Fix redirects not working for subprocesses
-Date: Sun, 23 May 2021 14:29:18 +0000
-Message-ID: <124157.patch.4961547d0537@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] libredirect: add subprocess test
+Date: Sun, 23 May 2021 14:29:19 +0000
+Message-ID: <124157.patch.fc5196c2f089@nixpkgs.nixlore.dev>
 In-Reply-To: <124157@nixpkgs.nixlore.dev>
 References: <124157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124157/commits/4961547d05376023fdc7a4664aba4d933d43e7b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124157/commits/fc5196c2f089e1483429aecd8dff56387a444e6b
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/libredirect/libredirect.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+ pkgs/build-support/libredirect/test.c | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/libredirect/libredirect.c b/pkgs/build-support/libredirect/libredirect.c
-index dfa2978e9f44..5b0ef4856708 100644
---- a/pkgs/build-support/libredirect/libredirect.c
-+++ b/pkgs/build-support/libredirect/libredirect.c
-@@ -17,15 +17,22 @@ static int nrRedirects = 0;
- static char * from[MAX_REDIRECTS];
- static char * to[MAX_REDIRECTS];
+diff --git a/pkgs/build-support/libredirect/test.c b/pkgs/build-support/libredirect/test.c
+index 722d1303771c..853f26bb5209 100644
+--- a/pkgs/build-support/libredirect/test.c
++++ b/pkgs/build-support/libredirect/test.c
+@@ -10,6 +10,7 @@
+ #include <sys/wait.h>
  
-+static int isInitialized = 0;
+ #define TESTPATH "/foo/bar/test"
++#define SUBTEST "./test sub"
+ 
+ extern char **environ;
+ 
+@@ -36,7 +37,11 @@ void test_system(void) {
+     assert(system(TESTPATH) == 0);
+ }
+ 
+-int main(void)
++void test_subprocess(void) {
++    assert(system(SUBTEST) == 0);
++}
 +
- // FIXME: might run too late.
- static void init() __attribute__((constructor));
- 
- static void init()
++int main(int argc, char *argv[])
  {
-+    if (isInitialized) return;
+     FILE *testfp;
+     int testfd;
+@@ -56,6 +61,14 @@ int main(void)
+ 
+     test_spawn();
+     test_system();
 +
-     char * spec = getenv("NIX_REDIRECTS");
-     if (!spec) return;
++    // Only run subprocess if no arguments are given
++    // as the subprocess will be called without argument
++    // otherwise we will have infinite recursion
++    if (argc == 1) {
++        test_subprocess();
++    }
++
+     test_execv();
  
--    unsetenv("NIX_REDIRECTS");
-+    // Ensure we only run this code once.
-+    // We do not do `unsetenv("NIX_REDIRECTS")` to ensure that redirects
-+    // also get initialized for subprocesses.
-+    isInitialized = 1;
- 
-     char * spec2 = malloc(strlen(spec) + 1);
-     strcpy(spec2, spec);
+     /* If all goes well, this is never reached because test_execv() replaces
