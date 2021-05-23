@@ -1,17 +1,32 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: Add `writeScript` function to shell package passthru
-Date: Sun, 23 May 2021 11:37:15 +0000
-Message-ID: <124080.c846548532@nixpkgs.nixlore.dev>
-In-Reply-To: <124080@nixpkgs.nixlore.dev>
-References: <124080@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovide: Fix build caused by llvm multi output
+Date: Sun, 23 May 2021 11:38:48 +0000
+Message-ID: <124141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124080#issuecomment-846548532
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124141
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@rvl Pushed a new version that does not include the shebang if `executable == false`. The non-executable Bash files are indeed mainly useful for things that are intended to be sourced into other files and do not make sense to execute on their own. I don't think there is any particular usecase for non-executable Bash files inside `/bin`.
+###### Motivation for this change
 
-There are many things that could be done here, just as injecting a self reference or doing the check with shellcheck, but I think it may be best to start simple.
+Same as https://github.com/NixOS/nixpkgs/pull/124140
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124141
+base-commit: dfc658fd2e6eee444c2bd7258c3770613b16f3fd
