@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: ati drivers are no longer supported by any kernel >=4.1
-Date: Sun, 23 May 2021 16:41:49 +0000
-Message-ID: <123972.c846591368@nixpkgs.nixlore.dev>
-In-Reply-To: <123972@nixpkgs.nixlore.dev>
-References: <123972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atk: support cross-compilation by disabling introspection
+Date: Sun, 23 May 2021 16:42:58 +0000
+Message-ID: <123923.c846591545@nixpkgs.nixlore.dev>
+In-Reply-To: <123923@nixpkgs.nixlore.dev>
+References: <123923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123972#issuecomment-846591368
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123923#issuecomment-846591545
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I apologize for the failure. Should have done more ripgrepping :(
+Yeah this looks good to me
