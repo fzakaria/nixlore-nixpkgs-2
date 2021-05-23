@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] fix jupyterlab on darwin
-Date: Sun, 23 May 2021 12:08:30 +0000
-Message-ID: <124101.c846552765@nixpkgs.nixlore.dev>
-In-Reply-To: <124101@nixpkgs.nixlore.dev>
-References: <124101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xplr: 0.9.1 -> 0.10.1
+Date: Sun, 23 May 2021 12:13:52 +0000
+Message-ID: <124103.c846553515@nixpkgs.nixlore.dev>
+In-Reply-To: <124103@nixpkgs.nixlore.dev>
+References: <124103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124101#issuecomment-846552765
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124103#issuecomment-846553515
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm... all of these packages are reported as working from 1672185 https://hydra.nixos.org/eval/1672185?filter=jupyterlab_server&compare=1672118&full=
+tested the binary and looked fine.
