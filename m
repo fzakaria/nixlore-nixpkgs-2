@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fusion809" <fusion809@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] iso-image: Fix issues with UEFI installer image
-Date: Sun, 23 May 2021 02:47:31 +0000
-Message-ID: <124076.c846492800@nixpkgs.nixlore.dev>
-In-Reply-To: <124076@nixpkgs.nixlore.dev>
-References: <124076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] marvin: 21.3.0 -> 21.9.0
+Date: Sun, 23 May 2021 02:47:42 +0000
+Message-ID: <124094.r666224144@nixpkgs.nixlore.dev>
+In-Reply-To: <124094@nixpkgs.nixlore.dev>
+References: <124094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124076#issuecomment-846492800
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124094#pullrequestreview-666224144
+X-GitHub-Login: fusion809
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test grub
+Approved.
+
+Looks good.
+
+Reviewed-by: fusion809 <fusion809@users.noreply.github.com>
