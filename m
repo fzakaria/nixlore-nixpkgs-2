@@ -1,27 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unscd: init at 0.53
-Date: Sun, 23 May 2021 11:11:01 +0000
-Message-ID: <124019.rc637528845@nixpkgs.nixlore.dev>
-In-Reply-To: <124019.rc637527107@nixpkgs.nixlore.dev>
-References: <124019@nixpkgs.nixlore.dev> <124019.rc637527107@nixpkgs.nixlore.dev>
+Subject: Re: callHackageDirect of package leads to infinite recursion
+Date: Sun, 23 May 2021 11:22:16 +0000
+Message-ID: <123913.c846546684@nixpkgs.nixlore.dev>
+In-Reply-To: <123913@nixpkgs.nixlore.dev>
+References: <123913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124019#discussion_r637528845
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123913#issuecomment-846546684
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/unscd/default.nix b/pkgs/os-specific/linux/unscd/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +      url = "https://sources.debian.org/data/main/u/${pname}/${version}-1/debian/patches/no_debug_on_invalidate";
-> +      sha256 = "0znwzb522zgikb0mm7awzpvvmy0wf5z7l3jgjlkdpgj0scxgz86w";
-> +    })
-> +    (fetchpatch {
-> +      url = "https://sources.debian.org/data/main/u/${pname}/${version}-1/debian/patches/notify_systemd_about_successful_startup";
-> +      sha256 = "1ipwmbfwm65yisy74nig9960vxpjx683l3skgxfgssfx1jb9z2mc";
-> +    })
-> +    ./remove-old-socket.diff
+I don't think so because a derivation doesn't know if it is requested as a leaf package or as a dependency of something else — of course we could emulate that, but it would cause many unnecessary builds and also prevent many tests we can run from being executed.
 
-No, I wrote it, because we run nscd unprivileged and it is not allowed to create this socket.
+I was thinking about using something like `drvSeqL` (as shown in [this talk](https://www.youtube.com/watch?v=5Z7IckV6gao)) to separate tests and the package into two derivations, but this would have other drawbacks and require some pretty significant changes to `cabal2nix`/`hackage2nix`.
