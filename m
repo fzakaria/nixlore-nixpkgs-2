@@ -1,22 +1,27 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgudev: support cross-compilation by disabling introspection and vala
-Date: Sun, 23 May 2021 11:56:46 +0000
-Message-ID: <123936.rc637534811@nixpkgs.nixlore.dev>
-In-Reply-To: <123936.rc637293395@nixpkgs.nixlore.dev>
-References: <123936@nixpkgs.nixlore.dev> <123936.rc637293395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] plausible: init at 1.3.0
+Date: Sun, 23 May 2021 12:01:53 +0000
+Message-ID: <124055.rc637535410@nixpkgs.nixlore.dev>
+In-Reply-To: <124055.patch.885512d693d4@nixpkgs.nixlore.dev>
+References: <124055@nixpkgs.nixlore.dev> <124055.patch.885512d693d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123936#discussion_r637534811
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124055#discussion_r637535410
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
-> @@ -6,8 +6,10 @@
->  , udev
->  , glib
->  , gobject-introspection
-> +, withIntrospection ? stdenv.buildPlatform == stdenv.hostPlatform
+> diff --git a/nixos/modules/services/web-apps/plausible.nix b/nixos/modules/services/web-apps/plausible.nix
+> @@ -0,0 +1,270 @@
+> [...]
+> +              ${pkgs.plausible}/migrate.sh
+> +              ${optionalString cfg.adminUser.activate ''
+> +                if ! ${pkgs.plausible}/init-admin.sh | grep 'already exists'; then
+> +                  psql -d plausible <<< "UPDATE users SET email_verified=true;"
+> +                fi
+> +              ''}
+> +            ''} plausible-setup";
+> +            ExecStart = "@${pkgs.writeShellScript "plausible" ''
 
-Done for libgudev. Will also change this for other libraries.
+Almost enough to make you want to simplify and use `EnvironmentFile` to back each of the secrets options...
