@@ -1,17 +1,32 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] iso-image: Fix issues with UEFI installer image
-Date: Sun, 23 May 2021 09:40:22 +0000
-Message-ID: <124076.c846534047@nixpkgs.nixlore.dev>
-In-Reply-To: <124076@nixpkgs.nixlore.dev>
-References: <124076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ytfzf: 1.1.5 -> 1.1.6
+Date: Sun, 23 May 2021 09:45:24 +0000
+Message-ID: <124119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124076#issuecomment-846534047
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124119
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This works for me, but only by accident: the `nixos-installer-image` marker file ends up on both `(hd0)` and `(hd0,msdos2)`, so whichever GRUB tries first is picked. We should make sure to use a file that's only on `(hd0)`, or use the volume label since that's already how linux finds its root.
 
-EDIT: actually, shouldn't we just move the theme files to `(hd0,msdos2)`? I'm not sure why there's even anything GRUB-related on `(hd0)` at all.
+###### Motivation for this change
+https://github.com/pystardust/ytfzf/releases/tag/v1.1.6
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124119
+base-commit: 4753aa83712b2870f091d57fbe06f823465228b5
