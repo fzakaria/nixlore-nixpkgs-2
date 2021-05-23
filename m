@@ -1,37 +1,34 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.scrapy: disable flaky test
-Date: Sun, 23 May 2021 13:31:55 +0000
-Message-ID: <124153@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.scrapy: disable flaky test
+Date: Sun, 23 May 2021 13:31:56 +0000
+Message-ID: <124153.patch.486902ac6b59@nixpkgs.nixlore.dev>
+In-Reply-To: <124153@nixpkgs.nixlore.dev>
+References: <124153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124153/commits/486902ac6b5937b0faa2e16bfb1ffedc23f02be7
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF #122042
-
-This test will fail if `/tmp/foobar` already exists owned by a different user. Technically only observed to be a problem on darwin but in theory any system not using namespaced `/tmp` for their builder could run into this.
-
-Issue opened upstream https://github.com/scrapy/scrapy/issues/5157
-
-Edit: ok, so it looks like scrapy has been broken on `master` since the branch, but the backport of this is needed for 21.05.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+this test will fail if /tmp/foobar already exists owned by a different
+user. technically only observed to be a problem on darwin but in theory
+any system not using namespaced /tmp for their builder could run into
+this.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124153
-base-commit: 3f1b917deae4efd529c7d923013f36982c93d52b
+ pkgs/development/python-modules/scrapy/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/python-modules/scrapy/default.nix b/pkgs/development/python-modules/scrapy/default.nix
+index 6887eded3bfd..08a3a5967329 100644
+--- a/pkgs/development/python-modules/scrapy/default.nix
++++ b/pkgs/development/python-modules/scrapy/default.nix
+@@ -80,6 +80,7 @@ buildPythonPackage rec {
+     "test_retry_dns_error"
+     "test_custom_asyncio_loop_enabled_true"
+     "test_custom_loop_asyncio"
++    "FileFeedStoragePreFeedOptionsTest"  # https://github.com/scrapy/scrapy/issues/5157
+   ] ++ lib.optionals stdenv.isDarwin [
+     "test_xmliter_encoding"
+     "test_download"
