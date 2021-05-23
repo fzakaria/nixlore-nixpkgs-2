@@ -1,31 +1,56 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] php74.extensions.iconv: fix error signalling
-Date: Sun, 23 May 2021 11:18:58 +0000
-Message-ID: <124136@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] php74.extensions.iconv: fix error signalling
+Date: Sun, 23 May 2021 11:18:59 +0000
+Message-ID: <124136.patch.ffb99acc066f@nixpkgs.nixlore.dev>
+In-Reply-To: <124136@nixpkgs.nixlore.dev>
+References: <124136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124136
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124136/commits/ffb99acc066f2f0148475b2192e1e2558fd6bfbd
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Port #124075 to 20.09.
+The configure script checks whether iconv supports errno. Unfortunately, on PHP < 8, the test program includes $PHP_ICONV_H_PATH, which defaults to FHS path so it fails to build:
 
-###### Things done
+	conftest.c:13:10: fatal error: /usr/include/iconv.h: No such file or directory
+	   13 | #include </usr/include/iconv.h>
+	      |          ^~~~~~~~~~~~~~~~~~~~~~
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+That causes the feature check to report a false negative, leading PHP to use a degraded code that returns PHP_ICONV_ERR_UNKNOWN when error occurs, breaking granular error handling in applications.
 
+To prevent this, let’s just include <iconv.h>.
+
+PHP 8 just uses include path so the detection works there: https://github.com/php/php-src/commit/7bd1d703411e1e4b1f663f0cb06af619eea04b42
+
+(cherry picked from commit 024243bac4612c62ef5be676818ed2465edae27f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124136
-base-commit: ac60476ed94fd5424d9f3410c438825f793a8cbb
+ pkgs/top-level/php-packages.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index e718ecde9b25..7edef7cb47af 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -1007,10 +1007,16 @@ in
+         configureFlags = [ "--with-gmp=${gmp.dev}" ]; }
+       { name = "hash"; enable = lib.versionOlder php.version "7.4"; }
+       { name = "iconv";
+-        configureFlags = if stdenv.isDarwin then
+-                           [ "--with-iconv=${libiconv}" ]
+-                         else
+-                           [ "--with-iconv" ];
++        configureFlags = [
++          "--with-iconv${lib.optionalString stdenv.isDarwin "=${libiconv}"}"
++        ];
++        patches = lib.optionals (lib.versionOlder php.version "8.0") [
++          # Header path defaults to FHS location, preventing the configure script from detecting errno support.
++          (fetchpatch {
++            url = "https://github.com/fossar/nix-phps/raw/263861a8c9bdafd7abe44db6db4ef0179643680c/pkgs/iconv-header-path.patch";
++            sha256 = "7GHnEUu+hcsQ4h3itDwk6p46ZKfib9JZ2XpWlXrdn6E=";
++          })
++        ];
+         doCheck = false; }
+       { name = "imap";
+         buildInputs = [ uwimap openssl pam pcre' ];
