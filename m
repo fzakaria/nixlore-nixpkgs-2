@@ -1,38 +1,85 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] libjpeg: 2.0.6 -> 2.1.0
-Date: Sun, 23 May 2021 02:26:21 +0000
-Message-ID: <124095.patch.65dbed73949e@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python3Packages.sqlalchemy: 1.3.23 -> 1.4.15
+Date: Sun, 23 May 2021 02:26:22 +0000
+Message-ID: <124095.patch.9974c90a1597@nixpkgs.nixlore.dev>
 In-Reply-To: <124095@nixpkgs.nixlore.dev>
 References: <124095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/65dbed73949e4c0207e75dcc7271b29f9e457670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095/commits/9974c90a1597a7b2b009e798374615899d57db7d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libjpeg-turbo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/sqlalchemy/default.nix     | 33 ++++++++++++-------
+ 1 file changed, 21 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/libraries/libjpeg-turbo/default.nix b/pkgs/development/libraries/libjpeg-turbo/default.nix
-index f2d4e00d1aad..bca6f50bde8c 100644
---- a/pkgs/development/libraries/libjpeg-turbo/default.nix
-+++ b/pkgs/development/libraries/libjpeg-turbo/default.nix
-@@ -8,13 +8,13 @@
- stdenv.mkDerivation rec {
+diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
+index 5964e382084f..0e03b17963ee 100644
+--- a/pkgs/development/python-modules/sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy/default.nix
+@@ -1,4 +1,11 @@
+-{ stdenv, lib, fetchPypi, buildPythonPackage, isPy3k, isPy35, fetchpatch
++{ stdenv
++, lib
++, fetchPypi
++, buildPythonPackage
++, isPy3k
++, pythonOlder
++, greenlet
++, importlib-metadata
+ , mock
+ , pysqlite ? null
+ , pytestCheckHook
+@@ -7,19 +14,17 @@
  
-   pname = "libjpeg-turbo";
--  version = "2.0.6";
-+  version = "2.1.0";
+ buildPythonPackage rec {
+   pname = "SQLAlchemy";
+-  version = "1.3.23";
++  version = "1.4.15";
  
-   src = fetchFromGitHub {
-     owner = "libjpeg-turbo";
-     repo = "libjpeg-turbo";
-     rev = version;
--    sha256 = "0njdxfmyk8smj8bbd6fs3lxjaq3lybivwgg16gpnbiyl984dpi9b";
-+    sha256 = "sha256-Ma3Q/zMJPjsQmoaYJtVbHJOx65AfGLWJYi2iRFm3l5s=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "6fca33672578666f657c131552c4ef8979c1606e494f78cd5199742dfb26918b";
++    sha256 = "1rj9h3mcxrgh5q8qvz7m39diyil27l5mldr49mgz6xfibk3h1w8g";
    };
  
-   # This is needed by freeimage
+-  patches = [
+-    # fix test_pyodbc_extra_connect_azure test failure
+-    (fetchpatch {
+-      url = "https://github.com/sqlalchemy/sqlalchemy/commit/7293b3dc0e9eb3dae84ffd831494b85355df8e73.patch";
+-      sha256 = "1z61lzxamz74771ddlqmbxba1dcr77f016vqfcmb44dxb228w2db";
+-    })
++  propagatedBuildInputs = [
++    greenlet
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    importlib-metadata
+   ];
+ 
+   checkInputs = [
+@@ -28,7 +33,9 @@ buildPythonPackage rec {
+     mock
+   ] ++ lib.optional (!isPy3k) pysqlite;
+ 
+-  pytestFlagsArray = [ "-n auto" ];
++  pytestFlagsArray = [
++    "-n auto"
++  ];
+ 
+   postInstall = ''
+     sed -e 's:--max-worker-restart=5::g' -i setup.cfg
+@@ -37,8 +44,10 @@ buildPythonPackage rec {
+   dontUseSetuptoolsCheck = true;
+ 
+   # disable mem-usage tests on mac, has trouble serializing pickle files
+-  disabledTests = lib.optionals isPy35 [ "exception_persistent_flush_py3k "]
+-    ++ lib.optionals stdenv.isDarwin [ "MemUsageWBackendTest" "MemUsageTest" ];
++  disabledTests = lib.optionals stdenv.isDarwin [
++    "MemUsageWBackendTest"
++    "MemUsageTest"
++  ];
+ 
+   meta = with lib; {
+     homepage = "http://www.sqlalchemy.org/";
