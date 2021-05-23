@@ -1,32 +1,75 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.05] python3Packages.cocotb: 1.5.1 -> 1.5.2
-Date: Sun, 23 May 2021 10:47:50 +0000
-Message-ID: <124130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.cocotb-bus: init at 0.1.1
+Date: Sun, 23 May 2021 10:47:51 +0000
+Message-ID: <124130.patch.fadd5dd5ae53@nixpkgs.nixlore.dev>
+In-Reply-To: <124130@nixpkgs.nixlore.dev>
+References: <124130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124130/commits/fadd5dd5ae53ee5b9b185a71a665edcdcda3d63a
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of https://github.com/NixOS/nixpkgs/pull/116168 fixing the build of cocotb
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit ff555e8f887dd0097dbddcac0915618c673b2b51)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124130
-base-commit: 075ab49dc24be2bacafef932b070cdd0973aa517
+ .../python-modules/cocotb-bus/default.nix     | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cocotb-bus/default.nix
+
+diff --git a/pkgs/development/python-modules/cocotb-bus/default.nix b/pkgs/development/python-modules/cocotb-bus/default.nix
+new file mode 100644
+index 000000000000..af740e8d298f
+--- /dev/null
++++ b/pkgs/development/python-modules/cocotb-bus/default.nix
+@@ -0,0 +1,35 @@
++{ lib
++, stdenv
++, buildPythonPackage
++, fetchPypi
++}:
++
++buildPythonPackage rec {
++  pname = "cocotb-bus";
++  version = "0.1.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "cc9b0bb00c95061a67f650caf96e3a294bb74ef437124dea456dd9e2a9431854";
++  };
++
++  postPatch = ''
++    # remove circular dependency cocotb from setup.py
++    substituteInPlace setup.py --replace '"cocotb>=1.5.0.dev,<2.0"' ""
++  '';
++
++  # tests require cocotb, disable for now to avoid circular dependency
++  doCheck = false;
++
++  # checkPhase = ''
++  #   export PATH=$out/bin:$PATH
++  #   make test
++  # '';
++
++  meta = with lib; {
++    description = "Pre-packaged testbenching tools and reusable bus interfaces for cocotb";
++    homepage = "https://github.com/cocotb/cocotb-bus";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ prusnak ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2661bef8ed57..44b336da316a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1481,6 +1481,8 @@ in {
+ 
+   cocotb = callPackage ../development/python-modules/cocotb { };
+ 
++  cocotb-bus = callPackage ../development/python-modules/cocotb-bus { };
++
+   codecov = callPackage ../development/python-modules/codecov { };
+ 
+   codespell = callPackage ../development/python-modules/codespell { };
