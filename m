@@ -1,15 +1,15 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/filesystems: condition mount-pstore.service on unmounted /sys/fs/pstore
-Date: Sun, 23 May 2021 12:18:14 +0000
-Message-ID: <123902.merged.1621772294@nixpkgs.nixlore.dev>
+Date: Sun, 23 May 2021 12:20:26 +0000
+Message-ID: <123902.c846554345@nixpkgs.nixlore.dev>
 In-Reply-To: <123902@nixpkgs.nixlore.dev>
 References: <123902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123902#issuecomment-846554345
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d7555732bc8bb8a2acb50fd4ecba96c825b4f21e.
+can you open the backport PR?
