@@ -1,15 +1,18 @@
-From: "glittershark" <glittershark@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cloudflared: init
-Date: Sun, 23 May 2021 11:34:13 +0000
-Message-ID: <123432.c846548171@nixpkgs.nixlore.dev>
-In-Reply-To: <123432@nixpkgs.nixlore.dev>
-References: <123432@nixpkgs.nixlore.dev>
+Subject: Re: Neovide: Build against amdvlk
+Date: Sun, 23 May 2021 11:41:04 +0000
+Message-ID: <123262.c846549077@nixpkgs.nixlore.dev>
+In-Reply-To: <123262@nixpkgs.nixlore.dev>
+References: <123262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123432#issuecomment-846548171
-X-GitHub-Login: glittershark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123262#issuecomment-846549077
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/marvin needs_reviewer
+Yes, it was caused by merging stage branch. I created two PRs, one for release-21.05 and one for master:
+
+- https://github.com/NixOS/nixpkgs/pull/124140
+- https://github.com/NixOS/nixpkgs/pull/124141
