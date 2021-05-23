@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] systemd: don't manually enableParallelBuilding
-Date: Sun, 23 May 2021 01:51:53 +0000
-Message-ID: <124090.patch.24e4a4e40fa9@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] fastd: don't manually enableParallelBuilding
+Date: Sun, 23 May 2021 01:51:54 +0000
+Message-ID: <124090.patch.ec170d97d952@nixpkgs.nixlore.dev>
 In-Reply-To: <124090@nixpkgs.nixlore.dev>
 References: <124090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124090/commits/24e4a4e40fa9029f9cb3d2a4883870593b54b2c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124090/commits/ec170d97d95212ae2530c1ff1d829c50435d7228
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 This is automatic for Meson builds.
 ---
- pkgs/os-specific/linux/systemd/default.nix | 2 --
+ pkgs/tools/networking/fastd/default.nix | 2 --
  1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-index b7beeb727c4d..c13f97fcde74 100644
---- a/pkgs/os-specific/linux/systemd/default.nix
-+++ b/pkgs/os-specific/linux/systemd/default.nix
-@@ -514,8 +514,6 @@ stdenv.mkDerivation {
-     rm -rf $out/share/doc
-   '';
+diff --git a/pkgs/tools/networking/fastd/default.nix b/pkgs/tools/networking/fastd/default.nix
+index af75641a5b93..493112b93ac0 100644
+--- a/pkgs/tools/networking/fastd/default.nix
++++ b/pkgs/tools/networking/fastd/default.nix
+@@ -45,8 +45,6 @@ stdenv.mkDerivation rec {
+     "-Dmac_ghash_pclmulqdq=disabled"
+   ];
  
 -  enableParallelBuilding = true;
 -
-   # The interface version prevents NixOS from switching to an
-   # incompatible systemd at runtime.  (Switching across reboots is
-   # fine, of course.)  It should be increased whenever systemd changes
+   meta = with lib; {
+     description = "Fast and Secure Tunneling Daemon";
+     homepage = "https://projects.universe-factory.net/projects/fastd/wiki";
