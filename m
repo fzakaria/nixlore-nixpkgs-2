@@ -1,30 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] postgresql: enable pie
-Date: Sun, 23 May 2021 19:00:36 +0000
-Message-ID: <124188@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] postgresql: enable pie
+Date: Sun, 23 May 2021 19:00:37 +0000
+Message-ID: <124188.patch.78a3c6aa8a59@nixpkgs.nixlore.dev>
+In-Reply-To: <124188@nixpkgs.nixlore.dev>
+References: <124188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124188/commits/78a3c6aa8a597023b78cd506579e26730b65858b
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124188
-base-commit: 26e0f79db081b2f545f9b63df164169a9f2df80d
+ pkgs/servers/sql/postgresql/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+index 63446a684b25..b536bee8f1e8 100644
+--- a/pkgs/servers/sql/postgresql/default.nix
++++ b/pkgs/servers/sql/postgresql/default.nix
+@@ -33,6 +33,8 @@ let
+       inherit sha256;
+     };
+ 
++    hardeningEnable = [ "pie" ];
++
+     outputs = [ "out" "lib" "doc" "man" ];
+     setOutputFlags = false; # $out retains configureFlags :-/
+ 
