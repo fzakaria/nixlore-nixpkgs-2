@@ -1,36 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] armadillo: 10.4.1 -> 10.5.0
-Date: Sun, 23 May 2021 14:58:00 +0000
-Message-ID: <124164.patch.43551fc19e98@nixpkgs.nixlore.dev>
-In-Reply-To: <124164@nixpkgs.nixlore.dev>
-References: <124164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libredirect: Fix redirects not working for subprocesses
+Date: Sun, 23 May 2021 15:00:40 +0000
+Message-ID: <124157.c846576738@nixpkgs.nixlore.dev>
+In-Reply-To: <124157@nixpkgs.nixlore.dev>
+References: <124157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124164/commits/43551fc19e98e210da27a397ad66efcdce9ab575
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124157#issuecomment-846576738
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/armadillo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> 1 package failed to build:
+> 
+>     * [gns3-server](https://gist.github.com/83ce4107fc421851b9ae791d74679830)
 
-diff --git a/pkgs/development/libraries/armadillo/default.nix b/pkgs/development/libraries/armadillo/default.nix
-index b286c7efbd88..ee557ba6067e 100644
---- a/pkgs/development/libraries/armadillo/default.nix
-+++ b/pkgs/development/libraries/armadillo/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "armadillo";
--  version = "10.4.1";
-+  version = "10.5.0";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/arma/armadillo-${version}.tar.xz";
--    sha256 = "sha256-5aRR4FXeX4sEhKzVyrLsXbrW3ihze1zHJRDYkuxppYA=";
-+    sha256 = "sha256-6pkMNNxtcNfJW0NU2fOwgZveJX27Z3ljSOkeGWCCy4c=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Looks unrelated:
+
+```
+ERROR: Could not find a version that satisfies the requirement py-cpuinfo==7.0.0 (from gns3-server)
+```
