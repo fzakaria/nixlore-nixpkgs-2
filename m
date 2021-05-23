@@ -1,56 +1,32 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php74.extensions.iconv: fix error signalling
-Date: Sun, 23 May 2021 11:18:59 +0000
-Message-ID: <124136.patch.ffb99acc066f@nixpkgs.nixlore.dev>
-In-Reply-To: <124136@nixpkgs.nixlore.dev>
-References: <124136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sublime4: init at 4107
+Date: Sun, 23 May 2021 11:20:36 +0000
+Message-ID: <124057.rc637529957@nixpkgs.nixlore.dev>
+In-Reply-To: <124057.rc637452652@nixpkgs.nixlore.dev>
+References: <124057@nixpkgs.nixlore.dev> <124057.rc637452652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124136/commits/ffb99acc066f2f0148475b2192e1e2558fd6bfbd
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124057#discussion_r637529957
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The configure script checks whether iconv supports errno. Unfortunately, on PHP < 8, the test program includes $PHP_ICONV_H_PATH, which defaults to FHS path so it fails to build:
+> diff --git a/pkgs/applications/editors/sublime/4/common.nix b/pkgs/applications/editors/sublime/4/common.nix
+> @@ -0,0 +1,148 @@
+> [...]
+> +
+> +      runHook postInstall
+> +    '';
+> +
+> +    dontWrapGApps = true; # non-standard location, need to wrap the executables manually
+> +
+> +    postFixup = ''
+> +      sed -i 's#/usr/bin/pkexec#pkexec\x00\x00\x00\x00\x00\x00\x00\x00\x00#g' "$out/${primaryBinary}"
 
-	conftest.c:13:10: fatal error: /usr/include/iconv.h: No such file or directory
-	   13 | #include </usr/include/iconv.h>
-	      |          ^~~~~~~~~~~~~~~~~~~~~~
+> If it still tries to use `/usr/bin/pkexec`, the sed call did not work for some reason.
 
-That causes the feature check to report a false negative, leading PHP to use a degraded code that returns PHP_ICONV_ERR_UNKNOWN when error occurs, breaking granular error handling in applications.
+@jtojnar That's not what I mean, I meant to say:
 
-To prevent this, let’s just include <iconv.h>.
-
-PHP 8 just uses include path so the detection works there: https://github.com/php/php-src/commit/7bd1d703411e1e4b1f663f0cb06af619eea04b42
-
-(cherry picked from commit 024243bac4612c62ef5be676818ed2465edae27f)
----
- pkgs/top-level/php-packages.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index e718ecde9b25..7edef7cb47af 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -1007,10 +1007,16 @@ in
-         configureFlags = [ "--with-gmp=${gmp.dev}" ]; }
-       { name = "hash"; enable = lib.versionOlder php.version "7.4"; }
-       { name = "iconv";
--        configureFlags = if stdenv.isDarwin then
--                           [ "--with-iconv=${libiconv}" ]
--                         else
--                           [ "--with-iconv" ];
-+        configureFlags = [
-+          "--with-iconv${lib.optionalString stdenv.isDarwin "=${libiconv}"}"
-+        ];
-+        patches = lib.optionals (lib.versionOlder php.version "8.0") [
-+          # Header path defaults to FHS location, preventing the configure script from detecting errno support.
-+          (fetchpatch {
-+            url = "https://github.com/fossar/nix-phps/raw/263861a8c9bdafd7abe44db6db4ef0179643680c/pkgs/iconv-header-path.patch";
-+            sha256 = "7GHnEUu+hcsQ4h3itDwk6p46ZKfib9JZ2XpWlXrdn6E=";
-+          })
-+        ];
-         doCheck = false; }
-       { name = "imap";
-         buildInputs = [ uwimap openssl pam pcre' ];
+* The `sed` call itself works, but it does not make `pkexec` work, because Sublime `stat()`s it before it opens it. And `stat("pkexec")` returns `No such file or directory` because a file `pkexec` does not exist in whatever directory the user started Sublime from.
+* If I _remove_ the `sed` call and bring back the `libredirect` approach that replaces redirects `/usr/bin/pkexec` by a NixOS specific path at runtime, then it still does `stat("/usr/bin/pkexec")` instead of using the redirected path, even though [a `stat()` redirect exists in `libredirect.c`](https://github.com/NixOS/nixpkgs/blob/dfc658fd2e6eee444c2bd7258c3770613b16f3fd/pkgs/build-support/libredirect/libredirect.c#L152).
