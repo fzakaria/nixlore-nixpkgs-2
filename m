@@ -1,157 +1,66 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix: enable pie
-Date: Sun, 23 May 2021 20:50:09 +0000
-Message-ID: <124187.c846622684@nixpkgs.nixlore.dev>
-In-Reply-To: <124187@nixpkgs.nixlore.dev>
-References: <124187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php74.extensions.iconv: fix error signalling
+Date: Sun, 23 May 2021 21:16:27 +0000
+Message-ID: <124075.c846625572@nixpkgs.nixlore.dev>
+In-Reply-To: <124075@nixpkgs.nixlore.dev>
+References: <124075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124187#issuecomment-846622684
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124075#issuecomment-846625572
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124187` at 5c2a47d5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+By the way, I also noticed `iconv supports //IGNORE... no`. Not sure if it is a problem.
 
-  1 package marked as broken and skipped:
+Isolated test:
+```nix
+with import <nixpkgs> { };
+with pkgs;
 
-- nix-exec
+let
+  # From PHP: https://github.com/php/php-src/blob/59522ba968d9e736c8c1bc80aa96c5d336b4f979/ext/iconv/config.m4#L128-L143
+  testSrc = writeText "test.c" ''
+    /* confdefs.h */
+    #define PACKAGE_NAME ""
+    #define PACKAGE_TARNAME ""
+    #define PACKAGE_VERSION ""
+    #define PACKAGE_STRING ""
+    #define PACKAGE_BUGREPORT ""
+    #define PACKAGE_URL ""
+    #define HAVE_ICONV 1
+    #define HAVE_GLIBC_ICONV 1
+    #define PHP_ICONV_IMPL "glibc"
+    #define ICONV_SUPPORTS_ERRNO 1
+    /* end confdefs.h.  */
 
-  1 package failed to build:
+    #include <iconv.h>
+    #include <stdlib.h>
 
-- nixos-install-tools
+    int main() {
+      iconv_t cd = iconv_open( "UTF-8//IGNORE", "UTF-8" );
+      char *in_p = "\xC3\xC3\xC3\xB8";
+      size_t in_left = 4, out_left = 4096;
+      char *out = malloc(out_left);
+      char *out_p = out;
+      size_t result = iconv(cd, (char **) &in_p, &in_left, (char **) &out_p, &out_left);
+      if(result == (size_t)-1) {
+        return 1;
+      }
+      return 0;
+    }
 
-  1 package skipped due to time constraints:
+  '';
+in runCommand "iconv-errno" {
+    buildInputs = [ gcc ];
+  } ''
+    cc \
+      ${testSrc} -o test
 
-- tests.trivial
+    ./test
 
-  56 packages built successfully:
-
-- bundix
-- cabal2nix
-- cachix
-- common-updater-scripts
-- crate2nix
-- crystal2nix
-- dep2nix
-- dydisnix
-- fusionInventory
-- go2nix
-- haskellPackages.cachix
-- haskellPackages.hercules-ci-agent
-- haskellPackages.hercules-ci-cnix-expr
-- haskellPackages.hercules-ci-cnix-store
-- haskellPackages.nix-paths
-- haskellPackages.update-nix-fetchgit
-- hercules-ci-agent
-- hydra-unstable
-- libnixxml
-- lispPackages.quicklisp-to-nix
-- lispPackages.quicklisp-to-nix-system-info
-- nix (nixStable)
-- nix-bundle
-- nix-direnv
-- nix-doc
-- nix-du
-- nix-index
-- nix-pin
-- nix-plugins
-- nix-prefetch
-- nix-prefetch-bzr
-- nix-prefetch-cvs
-- nix-prefetch-docker
-- nix-prefetch-git
-- nix-prefetch-hg
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-serve
-- nix-update
-- nix-update-source
-- nixStatic
-- nixUnstable
-- nixos-generators
-- nixos-rebuild
-- nixos-shell
-- nixpkgs-review
-- nixui
-- python38Packages.nix-kernel
-- python38Packages.nixpkgs
-- python38Packages.pythonix
-- python39Packages.nix-kernel
-- python39Packages.nixpkgs
-- python39Packages.pythonix
-- update-nix-fetchgit
-- vgo2nix
-- vulnix
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 124187` at 5c2a47d5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- nix-exec
-- nixui
-
-  1 package failed to build:
-
-- nixos-install-tools
-
-  49 packages built successfully:
-
-- bundix
-- cabal2nix
-- cachix
-- crate2nix
-- dep2nix
-- dydisnix
-- fusionInventory
-- go2nix
-- haskellPackages.cachix
-- haskellPackages.hercules-ci-agent
-- haskellPackages.hercules-ci-cnix-expr
-- haskellPackages.hercules-ci-cnix-store
-- haskellPackages.nix-paths
-- haskellPackages.update-nix-fetchgit
-- hercules-ci-agent
-- hydra-unstable
-- libnixxml
-- nix (nixStable)
-- nix-bundle
-- nix-direnv
-- nix-doc
-- nix-du
-- nix-index
-- nix-pin
-- nix-plugins
-- nix-prefetch-bzr
-- nix-prefetch-cvs
-- nix-prefetch-docker
-- nix-prefetch-git
-- nix-prefetch-hg
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-serve
-- nix-update
-- nix-update-source
-- nixStatic
-- nixUnstable
-- nixos-generators
-- nixos-shell
-- nixpkgs-review
-- python38Packages.nix-kernel
-- python38Packages.nixpkgs
-- python38Packages.pythonix
-- python39Packages.nix-kernel
-- python39Packages.nixpkgs
-- python39Packages.pythonix
-- update-nix-fetchgit
-- vgo2nix
-- vulnix
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+    echo status=$?
+    touch $out
+  ''
+```
