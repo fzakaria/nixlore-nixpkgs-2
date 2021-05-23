@@ -1,40 +1,40 @@
 From: "Thomas Tuegel" <ttuegel@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] khelpcenter: remove kdelibs4support dependency
-Date: Sun, 23 May 2021 01:51:18 +0000
-Message-ID: <124090.patch.6f755c1e58b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] kio-extras: remove kdelibs4support dependency
+Date: Sun, 23 May 2021 01:51:19 +0000
+Message-ID: <124090.patch.96133a0badbc@nixpkgs.nixlore.dev>
 In-Reply-To: <124090@nixpkgs.nixlore.dev>
 References: <124090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124090/commits/6f755c1e58b2cb3fb673fc2ec76bffe53f4ddc2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124090/commits/96133a0badbc3bcc94c57be54d123c15599319fd
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/kde/khelpcenter.nix | 4 ++--
+ pkgs/applications/kde/kio-extras.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/kde/khelpcenter.nix b/pkgs/applications/kde/khelpcenter.nix
-index 77f30d8e69b6..0270118fc55f 100644
---- a/pkgs/applications/kde/khelpcenter.nix
-+++ b/pkgs/applications/kde/khelpcenter.nix
-@@ -1,7 +1,7 @@
- {
-   mkDerivation,
-   extra-cmake-modules, kdoctools,
--  grantlee, kcmutils, kconfig, kcoreaddons, kdbusaddons, kdelibs4support, ki18n,
-+  grantlee, kcmutils, kconfig, kcoreaddons, kdbusaddons, ki18n,
-   kinit, khtml, kservice, xapian
+diff --git a/pkgs/applications/kde/kio-extras.nix b/pkgs/applications/kde/kio-extras.nix
+index fdc531d5d12d..4a41493a525c 100644
+--- a/pkgs/applications/kde/kio-extras.nix
++++ b/pkgs/applications/kde/kio-extras.nix
+@@ -2,7 +2,7 @@
+   mkDerivation, lib, extra-cmake-modules, kdoctools, shared-mime-info,
+   exiv2, kactivities, karchive, kbookmarks, kconfig, kconfigwidgets,
+   kcoreaddons, kdbusaddons, kdsoap, kguiaddons, kdnssd, kiconthemes, ki18n, kio,
+-  khtml, kdelibs4support, kpty, syntax-highlighting, libmtp, libssh, openexr,
++  khtml, kpty, syntax-highlighting, libmtp, libssh, openexr,
+   ilmbase, openslp, phonon, qtsvg, samba, solid, gperf
  }:
  
-@@ -9,7 +9,7 @@ mkDerivation {
-   pname = "khelpcenter";
-   nativeBuildInputs = [ extra-cmake-modules kdoctools ];
+@@ -16,7 +16,7 @@ mkDerivation {
    buildInputs = [
--    grantlee kcmutils kconfig kcoreaddons kdbusaddons kdelibs4support khtml
-+    grantlee kcmutils kconfig kcoreaddons kdbusaddons khtml
-     ki18n kinit kservice xapian
+     exiv2 kactivities karchive kbookmarks kconfig kconfigwidgets kcoreaddons
+     kdbusaddons kdsoap kguiaddons kdnssd kiconthemes ki18n kio khtml
+-    kdelibs4support kpty syntax-highlighting libmtp libssh openexr openslp
++    kpty syntax-highlighting libmtp libssh openexr openslp
+     phonon qtsvg samba solid gperf
    ];
- }
+   CXXFLAGS = [ "-I${ilmbase.dev}/include/OpenEXR" ];
