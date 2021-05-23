@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flood: set 'meta.mainProgram'
-Date: Sun, 23 May 2021 12:12:34 +0000
-Message-ID: <124054.merged.1621771954@nixpkgs.nixlore.dev>
-In-Reply-To: <124054@nixpkgs.nixlore.dev>
-References: <124054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: condition mount-pstore.service on unmounted /sys/fs/pstore
+Date: Sun, 23 May 2021 12:18:14 +0000
+Message-ID: <123902.merged.1621772294@nixpkgs.nixlore.dev>
+In-Reply-To: <123902@nixpkgs.nixlore.dev>
+References: <123902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124054
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123902
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d317ed3d477e1e1e4ad90eb6ed89f4d1d7a8db3f.
+Merged into master as d7555732bc8bb8a2acb50fd4ecba96c825b4f21e.
