@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/mattermost: add preferNixConfig option, plugin support, and tests
-Date: Sat, 22 May 2021 20:56:33 +0000
-Message-ID: <119200.c846462470@nixpkgs.nixlore.dev>
-In-Reply-To: <119200@nixpkgs.nixlore.dev>
-References: <119200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Sublime text 4
+Date: Sun, 23 May 2021 05:10:32 +0000
+Message-ID: <119351.closed.1621746632@nixpkgs.nixlore.dev>
+In-Reply-To: <119351@nixpkgs.nixlore.dev>
+References: <119351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119200#issuecomment-846462470
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119351
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/531
+Closed without merging.
