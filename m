@@ -1,23 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "yshym" <yshym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glibc: allow to build position-independent static executable
-Date: Sun, 23 May 2021 18:21:36 +0000
-Message-ID: <123989.rc637583191@nixpkgs.nixlore.dev>
-In-Reply-To: <123989.rc637395054@nixpkgs.nixlore.dev>
-References: <123989@nixpkgs.nixlore.dev> <123989.rc637395054@nixpkgs.nixlore.dev>
+Subject: Re: NixOS on Raspberry Pi 4 Model B | bluetoothctl issue: No default controller available
+Date: Sun, 23 May 2021 18:22:56 +0000
+Message-ID: <123725.c846604464@nixpkgs.nixlore.dev>
+In-Reply-To: <123725@nixpkgs.nixlore.dev>
+References: <123725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123989#discussion_r637583191
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123725#issuecomment-846604464
+X-GitHub-Login: yshym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-> @@ -153,6 +153,8 @@ stdenv.mkDerivation ({
->        "--enable-add-ons"
->        "--sysconfdir=/etc"
->        "--enable-stackguard-randomization"
-> +      "--enable-static-pie"
-> +      "--enable-bind-now"
-
-It looks like our hardening had `bindnow` and `relro` enabled anyway for most binaries.
+[A bit newer release](https://github.com/raspberrypi/linux/releases/tag/raspberrypi-kernel_1.20210430-1) doesn't fix the problem. Latest revisions from both [rpi-5.11.y](https://github.com/raspberrypi/linux/tree/rpi-5.11.y) and [rpi-5.12.y](https://github.com/raspberrypi/linux/tree/rpi-5.12.y) have compilation issues
