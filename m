@@ -1,32 +1,76 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] safe-rm: 0.12 -> 1.1.0
-Date: Sun, 23 May 2021 19:38:46 +0000
-Message-ID: <124194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] safe-rm: 0.12 -> 1.1.0
+Date: Sun, 23 May 2021 19:38:47 +0000
+Message-ID: <124194.patch.8cc310c77c9e@nixpkgs.nixlore.dev>
+In-Reply-To: <124194@nixpkgs.nixlore.dev>
+References: <124194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124194/commits/8cc310c77c9e122ef1a6f14b4d4ca31354c43a10
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removing koral because he did the last change on this package in 2014.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124194
-base-commit: 3118dc79941efbf819ec9ecdb88070ea88134e9d
+ pkgs/tools/system/safe-rm/default.nix | 33 +++++++++++++--------------
+ 1 file changed, 16 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/tools/system/safe-rm/default.nix b/pkgs/tools/system/safe-rm/default.nix
+index c81eea889023..bac9bb356024 100644
+--- a/pkgs/tools/system/safe-rm/default.nix
++++ b/pkgs/tools/system/safe-rm/default.nix
+@@ -1,37 +1,36 @@
+-{ lib, stdenv, fetchgit, perl, coreutils }:
++{ lib, rustPlatform, fetchgit, coreutils, installShellFiles }:
+ 
+-stdenv.mkDerivation rec {
++rustPlatform.buildRustPackage rec {
+   pname = "safe-rm";
+-  version = "0.12";
++  version = "1.1.0";
+ 
+   src = fetchgit {
+     url = "https://git.launchpad.net/safe-rm";
+     rev = "refs/tags/${pname}-${version}";
+-    sha256 = "0zkmwxyl1870ar6jr9h537vmqgkckqs9jd1yv6m4qqzdsmg5gdbq";
++    sha256 = "sha256-7+4XwsjzLBCQmHDYNwhlN4Yg3eL43GUEbq8ROtuP2Kw=";
+   };
+ 
+-  # pod2man
+-  nativeBuildInputs = [ perl ];
++  cargoSha256 = "sha256-durb4RTzEun7HPeYfvDJpvO+6L7tNFmAxdIwINbwZrg=";
+ 
+-  propagatedBuildInputs = [ coreutils perl ];
+-
+-  postFixup = ''
+-    sed -e 's@/bin/rm@${coreutils}/bin/rm@' -i $out/bin/safe-rm
++  postPatch = ''
++    substituteInPlace src/main.rs \
++      --replace "/bin/rm" "${coreutils}/bin/rm"
+   '';
+ 
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp safe-rm $out/bin
++  nativeBuildInputs = [ installShellFiles ];
++
++  # uses lots of absolute paths outside of the sandbox
++  doCheck = false;
+ 
+-    mkdir -p $out/share/man/man1
+-    pod2man safe-rm > $out/share/man/man1/safe-rm.1
++  postInstall = ''
++    installManPage safe-rm.1
+   '';
+ 
+   meta = with lib; {
+     description = "Tool intended to prevent the accidental deletion of important files";
+     homepage = "https://launchpad.net/safe-rm";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Plus;
+     platforms = platforms.all;
+-    maintainers = [ maintainers.koral ];
++    maintainers = with maintainers; [ SuperSandro2000 ];
+   };
+ }
