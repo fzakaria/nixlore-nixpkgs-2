@@ -1,76 +1,71 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] firebird: 4.0.0rc1 -> 4.0.0
-Date: Sun, 23 May 2021 12:21:46 +0000
-Message-ID: <124147.patch.69ccec4c725d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/firebird: updated firebird package
+Date: Sun, 23 May 2021 12:21:47 +0000
+Message-ID: <124147.patch.97d9e7849be9@nixpkgs.nixlore.dev>
 In-Reply-To: <124147@nixpkgs.nixlore.dev>
 References: <124147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124147/commits/69ccec4c725d014f573a451b5cae44f8950caca5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124147/commits/97d9e7849be92601eccbdb8e8820a89ee0802c80
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/firebird/default.nix | 11 ++++++-----
- pkgs/top-level/all-packages.nix   |  3 +--
- 2 files changed, 7 insertions(+), 7 deletions(-)
+ nixos/modules/services/databases/firebird.nix | 26 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/servers/firebird/default.nix b/pkgs/servers/firebird/default.nix
-index fa3a8d022983..074481f35187 100644
---- a/pkgs/servers/firebird/default.nix
-+++ b/pkgs/servers/firebird/default.nix
-@@ -9,7 +9,7 @@ let base = {
-     changelog = "https://github.com/FirebirdSQL/firebird/blob/master/CHANGELOG.md";
-     license = [ "IDPL" "Interbase-1.0" ];
-     platforms = platforms.linux;
--    maintainers = with maintainers; [ marcweber ];
-+    maintainers = with maintainers; [ marcweber superherointj ];
-   };
+diff --git a/nixos/modules/services/databases/firebird.nix b/nixos/modules/services/databases/firebird.nix
+index ed47f647edd3..0815487d4a1f 100644
+--- a/nixos/modules/services/databases/firebird.nix
++++ b/nixos/modules/services/databases/firebird.nix
+@@ -43,17 +43,15 @@ in
+       enable = mkEnableOption "the Firebird super server";
  
-   nativeBuildInputs = [ autoreconfHook ];
-@@ -29,7 +29,7 @@ let base = {
-     runHook postInstall
-   '';
+       package = mkOption {
+-        default = pkgs.firebirdSuper;
+-        defaultText = "pkgs.firebirdSuper";
++        default = pkgs.firebird;
++        defaultText = "pkgs.firebird";
+         type = types.package;
+-        /*
+-          Example: <code>package = pkgs.firebirdSuper.override { icu =
+-            pkgs.icu; };</code> which is not recommended for compatibility
+-            reasons. See comments at the firebirdSuper derivation
+-        */
+-
++        example = ''
++          <code>package = pkgs.firebird_3;</code>
++        '';
+         description = ''
+-          Which firebird derivation to use.
++          Which Firebird package to be installed: <code>pkgs.firebird_3</code>
++          For SuperServer use override: <code>pkgs.firebird_3.override { superServer = true; };</code>
+         '';
+       };
  
--}; in {
-+}; in rec {
+@@ -74,7 +72,7 @@ in
+       };
  
-   firebird_2_5 = stdenv.mkDerivation (base // rec {
-     version = "2.5.9";
-@@ -69,16 +69,17 @@ let base = {
-   });
+       baseDir = mkOption {
+-        default = "/var/db/firebird"; # ubuntu is using /var/lib/firebird/2.1/data/.. ?
++        default = "/var/lib/firebird";
+         type = types.str;
+         description = ''
+           Location containing data/ and system/ directories.
+@@ -111,6 +109,14 @@ in
+                 cp ${firebird}/security2.fdb "${systemDir}"
+             fi
  
-   firebird_4 = stdenv.mkDerivation (base // rec {
--    version = "4.0.0-rc1";
-+    version = "4.0.0";
- 
-     src = fetchFromGitHub {
-       owner = "FirebirdSQL";
-       repo = "firebird";
--      rev = "T4_0_0_RC1";
--      sha256 = "sha256-FLaRePosF5dtJ+fmrfvzkE6wawC9Z9YLhT/ZWkwWXb4=";
-+      rev = "v${version}";
-+      sha256 = "sha256-a4ex19FMfiJsUEhWUYd2YXKgJ24Jnpoab2t6x9sUuyQ=";
-     };
- 
-     buildInputs = base.buildInputs ++ [ zlib unzip libtommath libtomcrypt ];
-   });
- 
-+  firebird = firebird_4;
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 6cbb4e447884..9ba5b09adc23 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18980,8 +18980,7 @@ in
- 
-   fingerd_bsd = callPackage ../servers/fingerd/bsd-fingerd { };
- 
--  inherit (callPackages ../servers/firebird { }) firebird_4 firebird_3 firebird_2_5;
--  firebird = firebird_3;
-+  inherit (callPackages ../servers/firebird { }) firebird_4 firebird_3 firebird_2_5 firebird;
- 
-   freeradius = callPackage ../servers/freeradius { };
++            if ! test -e "${systemDir}/security3.fdb"; then
++                cp ${firebird}/security3.fdb "${systemDir}"
++            fi
++
++            if ! test -e "${systemDir}/security4.fdb"; then
++                cp ${firebird}/security4.fdb "${systemDir}"
++            fi
++
+             chmod -R 700         "${dataDir}" "${systemDir}" /var/log/firebird
+           '';
  
