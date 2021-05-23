@@ -1,32 +1,56 @@
-From: "bb010g" <bb010g@users.noreply.github.com>
+From: "Dusk Banks" <me@bb010g.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] betterdiscordctl: 1.7.1 -> 2.0.0
-Date: Sun, 23 May 2021 23:13:34 +0000
-Message-ID: <124211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] betterdiscordctl: 1.7.1 -> 2.0.0
+Date: Sun, 23 May 2021 23:13:35 +0000
+Message-ID: <124211.patch.35a1e99d7a41@nixpkgs.nixlore.dev>
+In-Reply-To: <124211@nixpkgs.nixlore.dev>
+References: <124211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124211/commits/35a1e99d7a41ab5da0afba91f69b49495f7c85f8
 X-GitHub-Login: bb010g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release. Should be backported to `release-21.05`, as v1.7.1 was broken by Discord.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [X] Added a release notes entry if the change is major or breaking
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124211
-base-commit: 8d7d6f8c16dd0f57501cff553a5542e76e2b75ae
+ pkgs/tools/misc/betterdiscordctl/default.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/misc/betterdiscordctl/default.nix b/pkgs/tools/misc/betterdiscordctl/default.nix
+index e839d9ef09ce..f75f3a6f8223 100644
+--- a/pkgs/tools/misc/betterdiscordctl/default.nix
++++ b/pkgs/tools/misc/betterdiscordctl/default.nix
+@@ -2,22 +2,28 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "betterdiscordctl";
+-  version = "1.7.1";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bb010g";
+     repo = "betterdiscordctl";
+     rev = "v${version}";
+-    sha256 = "12c3phcfwl4p2jfh22ihm57vxw4nq5kwqirb7y4gzc91swfh5yj1";
++    sha256 = "1wys3wbcz5hq8275ia2887kr5fzz4b3gkcp56667j9k0p3k3zfac";
+   };
+ 
+-  preBuild = "sed -i 's/^nix=$/&yes/g;s/^DISABLE_UPGRADE=$/&yes/g' ./betterdiscordctl";
++  postPatch = ''
++    substituteInPlace betterdiscordctl \
++      --replace "DISABLE_SELF_UPGRADE=" "DISABLE_SELF_UPGRADE=yes"
++  '';
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    mkdir -p $out/share/doc/betterdiscordctl
++    runHook preInstall
++
++    mkdir -p "$out/bin" "$out/share/doc/betterdiscordctl"
+     install -Dm744 betterdiscordctl $out/bin/betterdiscordctl
+     install -Dm644 README.md $out/share/doc/betterdiscordctl/README.md
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
