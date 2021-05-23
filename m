@@ -1,42 +1,31 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_qvge:_0.6.2_=E2=86=92_0.6.3?=
-Date: Sun, 23 May 2021 00:39:32 +0000
-Message-ID: <124086.patch.740c34ac9fd4@nixpkgs.nixlore.dev>
-In-Reply-To: <124086@nixpkgs.nixlore.dev>
-References: <124086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] 21.11 is Porcupine!
+Date: Sun, 23 May 2021 01:03:16 +0000
+Message-ID: <124087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124086/commits/740c34ac9fd4e53640d15afb07c35452792987fc
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124087
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/qvge/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Doing this to avoid direct push message :)
 
-diff --git a/pkgs/applications/graphics/qvge/default.nix b/pkgs/applications/graphics/qvge/default.nix
-index ba7e94521426..f50e87d1eddb 100644
---- a/pkgs/applications/graphics/qvge/default.nix
-+++ b/pkgs/applications/graphics/qvge/default.nix
-@@ -9,16 +9,16 @@
- 
- mkDerivation rec {
-   pname = "qvge";
--  version = "0.6.2";
-+  version = "0.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "ArsMasiuk";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0qy73dngl1xm6mr2306ddzbbrzk6yszp3y15phs861bfxynzkqjz";
-+    sha256 = "sha256-rtbUAp3l0VZsu+D9HCHM3q0UkDLflw50rYRq/LP4Wu4=";
-   };
- 
--  prePatch = "cd src";
-+  sourceRoot = "${src.name}/src";
- 
-   patches = (substituteAll {
-     src = ./set-graphviz-path.patch;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124087
+base-commit: 900115a4f7fdd9189e7803ca781a65be663f2c89
