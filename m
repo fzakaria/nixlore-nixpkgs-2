@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "nbren12" <nbren12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] pkg-config-wrapper: mangle PKG_CONFIG_PATH{,_FOR_BUILD} correctly
-Date: Sun, 23 May 2021 16:41:39 +0000
-Message-ID: <124149.merged.1621788099@nixpkgs.nixlore.dev>
-In-Reply-To: <124149@nixpkgs.nixlore.dev>
-References: <124149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fix jupyterlab on darwin
+Date: Sun, 23 May 2021 16:43:10 +0000
+Message-ID: <124101.c846591569@nixpkgs.nixlore.dev>
+In-Reply-To: <124101@nixpkgs.nixlore.dev>
+References: <124101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124149
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124101#issuecomment-846591569
+X-GitHub-Login: nbren12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.05 as 62f3f8954ca126f0678cd27704a3d8fc9ffe2d27.
+Those are all for Linux. The darwin builds are broken.
