@@ -1,59 +1,52 @@
-From: "arachnist" <arachnist@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: weechat-matrix script cannot find `matrix_sso_helper` binary
-Date: Sun, 23 May 2021 18:41:02 +0000
-Message-ID: <124186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jep: init at 3.9.1
+Date: Sun, 23 May 2021 18:44:12 +0000
+Message-ID: <124184.c846607108@nixpkgs.nixlore.dev>
+In-Reply-To: <124184@nixpkgs.nixlore.dev>
+References: <124184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124186
-X-GitHub-Login: arachnist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124184#issuecomment-846607108
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-weechat-matrix script cannot find the `matrix_sso_helper` helper binary that's used when logging in to matrix homeservers that require sso
+Result of `nixpkgs-review pr 124184` at 81523029 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**To Reproduce**
-1. Add an override to weechat to add `weechat-matrix` weechat script
+  2 packages built successfully:
+
+- python38Packages.jep
+- python39Packages.jep
+
+--------
+
+Result of `nixpkgs-review pr 124184` at 81523029 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.jep
+- python39Packages.jep
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/jep/default.nix:11:3:
 ```
-    (self: super: {
-      weechat = super.weechat.override {
-        configure = { availablePlugins, ... }: {
-          scripts = with super.weechatScripts; [ weechat-otr weechat-matrix multiline ];
-        };
-      };
-    })
+   |
+11 |   buildInputs = [ jre ];
+   |   ^
 ```
-2. Try logging in to a homeserver that requires SSO
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
 
-**Actual results**
-Weechat prints a message:
+Package is missing a license.
+
+Near pkgs/development/python-modules/jep/default.nix:11:3:
 ```
-203055     weechat     │ stderr: Error with command 'matrix_sso_helper'
+   |
+11 |   buildInputs = [ jre ];
+   |   ^
 ```
-
-**Expected behavior**
-weechat-matrix should print a link that user's supposed to click in browser
-
-**Notify maintainers**
-@tilpner @emilazy 
-@lovek323 @lheckemann
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.37, NixOS, 21.05pre291486.900115a4f7f (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.11`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: weechat weechatScripts.weechat-matrix
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/124186
