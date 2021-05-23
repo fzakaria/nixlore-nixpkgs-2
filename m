@@ -1,32 +1,62 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] numix-solarized-gtk-theme: 20200910 -> 20210522
-Date: Sun, 23 May 2021 14:40:10 +0000
-Message-ID: <124161@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] numix-solarized-gtk-theme: 20200910 -> 20210522
+Date: Sun, 23 May 2021 14:40:11 +0000
+Message-ID: <124161.patch.9b743d9bbb94@nixpkgs.nixlore.dev>
+In-Reply-To: <124161@nixpkgs.nixlore.dev>
+References: <124161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124161/commits/9b743d9bbb9483f044b6947c456d26e3e1e4baad
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to version [20210522](https://github.com/Ferdi265/numix-solarized-gtk-theme/releases/tag/20210522)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124161
-base-commit: bacd5a971cc29ed43588412a9f141ef061260dab
+ pkgs/data/themes/numix-solarized/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/data/themes/numix-solarized/default.nix b/pkgs/data/themes/numix-solarized/default.nix
+index 0d965e8030a6..532275e5f749 100644
+--- a/pkgs/data/themes/numix-solarized/default.nix
++++ b/pkgs/data/themes/numix-solarized/default.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchFromGitHub, python3, sassc, glib, gdk-pixbuf, inkscape, gtk-engine-murrine }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "20200910";
+   pname = "numix-solarized-gtk-theme";
++  version = "20210522";
+ 
+   src = fetchFromGitHub {
+     owner = "Ferdi265";
+-    repo = "numix-solarized-gtk-theme";
++    repo = pname;
+     rev = version;
+-    sha256 = "05h1563sy6sfz76jadxsf730mav6bbjsk9xnadv49r16b8n8p9a9";
++    sha256 = "0hin73fmfir4w1z0j87k5hahhf2blhcq4r7gf89gz4slnl18cvjh";
+   };
+ 
+   nativeBuildInputs = [ python3 sassc glib gdk-pixbuf inkscape ];
+@@ -23,10 +23,11 @@ stdenv.mkDerivation rec {
+   buildPhase = "true";
+ 
+   installPhase = ''
+-    HOME="$NIX_BUILD_ROOT"  # shut up inkscape's warnings
++    runHook preInstall
+     for theme in *.colors; do
+       make THEME="''${theme/.colors/}" install
+     done
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+@@ -38,7 +39,7 @@ stdenv.mkDerivation rec {
+     '';
+     homepage = "https://github.com/Ferdi265/numix-solarized-gtk-theme";
+     downloadPage = "https://github.com/Ferdi265/numix-solarized-gtk-theme/releases";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Only;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.offline ];
+   };
