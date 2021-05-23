@@ -1,35 +1,23 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "jthulhu" <jthulhu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Feature request: validate kresd extraConfig syntax at build time
-Date: Sun, 23 May 2021 14:01:50 +0000
-Message-ID: <124155@nixpkgs.nixlore.dev>
+Subject: Add package gxkb
+Date: Sun, 23 May 2021 14:09:25 +0000
+Message-ID: <124156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124155
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124156
+X-GitHub-Login: jthulhu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+**Project description**
+A keyboard layout indicator for X11.
 
-I'm unfamiliar with lua and mistakenly used `#` to introduced comments, rebuilt and lost dns access. It's a bit annoying. Maybe the syntax could be checked for obvious mistakes at build time instead?
+**Metadata**
 
-
-### Steps to reproduce
-
-```nix
-{
-services.kresd = {
-enable = true;
-extraConfig = "# this is not a comment";
-};
-}
-```
-
-
-## Technical details
-
-cc @vcunat as maintainer
+* source URL: [zen-tools/gxkb](https://github.com/zen-tools/gxkb)
+* license: gpl2
+* platforms: Linux
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/124155
+GitHub: https://github.com/NixOS/nixpkgs/issues/124156
