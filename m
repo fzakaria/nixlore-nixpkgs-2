@@ -1,30 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix: enable pie
-Date: Sun, 23 May 2021 18:59:50 +0000
-Message-ID: <124187@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix: enable pie
+Date: Sun, 23 May 2021 18:59:51 +0000
+Message-ID: <124187.patch.5c2a47d5c7de@nixpkgs.nixlore.dev>
+In-Reply-To: <124187@nixpkgs.nixlore.dev>
+References: <124187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124187/commits/5c2a47d5c7deed77ebd6f09721279ba07f1f8e03
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124187
-base-commit: ab51a2dbd6b5fcc8f6ae467075a2863ecac7c7d0
+ pkgs/tools/package-management/nix/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+index 159fc5b39c12..4a1d6c741f2c 100644
+--- a/pkgs/tools/package-management/nix/default.nix
++++ b/pkgs/tools/package-management/nix/default.nix
+@@ -38,6 +38,8 @@ common =
+ 
+       outputs = [ "out" "dev" "man" "doc" ];
+ 
++      hardeningEnable = [ "pie" ];
++
+       nativeBuildInputs =
+         [ pkg-config ]
+         ++ lib.optionals stdenv.isLinux [ util-linuxMinimal ]
