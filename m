@@ -1,38 +1,36 @@
 From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] luajit_2_0: 2.0.5-2020-12-28 -> 2.0.5-2021-05-17
-Date: Sun, 23 May 2021 08:32:43 +0000
-Message-ID: <124110.patch.e0b048da92b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] luajit_2_1: 2.1.0-2020-12-28 -> 2.1.0-2021-05-22
+Date: Sun, 23 May 2021 08:32:44 +0000
+Message-ID: <124110.patch.e7a2af956ab4@nixpkgs.nixlore.dev>
 In-Reply-To: <124110@nixpkgs.nixlore.dev>
 References: <124110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124110/commits/e0b048da92b619303c97f9cf2f7c2f045d1b2743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124110/commits/e7a2af956ab48ca729730ab8cf59693d4f700d59
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes since last update:
-https://github.com/LuaJIT/LuaJIT/compare/56c04accf975bff2519c34721dccbbdb7b8e6963...44684fa71d8af6fa8b3051c7d763bbfdcf7915d7
+https://github.com/LuaJIT/LuaJIT/compare/65378759f38bb946e40f31799992434effd01bba...5783ba1bf73c53ca56e64ed0c462c62224f0393c
 ---
- pkgs/development/interpreters/luajit/2.0.nix | 6 +++---
+ pkgs/development/interpreters/luajit/2.1.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/luajit/2.0.nix b/pkgs/development/interpreters/luajit/2.0.nix
-index ffc406a2a7a3..c0be721701cb 100644
---- a/pkgs/development/interpreters/luajit/2.0.nix
-+++ b/pkgs/development/interpreters/luajit/2.0.nix
-@@ -1,10 +1,10 @@
- { self, callPackage, lib }:
+diff --git a/pkgs/development/interpreters/luajit/2.1.nix b/pkgs/development/interpreters/luajit/2.1.nix
+index 7335ecd656ac..8be8aa82b08c 100644
+--- a/pkgs/development/interpreters/luajit/2.1.nix
++++ b/pkgs/development/interpreters/luajit/2.1.nix
+@@ -1,8 +1,8 @@
+ { self, callPackage }:
  callPackage ./default.nix {
    inherit self;
--  version = "2.0.5-2020-12-28";
--  rev = "56c04accf975bff2519c34721dccbbdb7b8e6963";
-+  version = "2.0.5-2021-05-17";
-+  rev = "44684fa71d8af6fa8b3051c7d763bbfdcf7915d7";
-   isStable = true;
--  sha256 = "0mmx7dy843iqdpyxxdfks860np0311gg58gi4zczx10h62y6jacm";
-+  sha256 = "049d3l0miv4n0cnm35ml8flrb9vs12zvbda2743vypckymidliqp";
-   extraMeta = { # this isn't precise but it at least stops the useless Hydra build
-     platforms = with lib; filter (p: p != "aarch64-linux")
-       (platforms.linux ++ platforms.darwin);
+-  version = "2.1.0-2020-12-28";
+-  rev = "65378759f38bb946e40f31799992434effd01bba";
++  version = "2.1.0-2021-05-22";
++  rev = "5783ba1bf73c53ca56e64ed0c462c62224f0393c";
+   isStable = false;
+-  sha256 = "1h78gydlrmvkdrql4ra5a3xr78iiq12bfmny6kiq65v1jbk8f19g";
++  sha256 = "1j25xnbradks58lwsqnxcc7k29wsk2hnky0b1vjzpadrj0sxxc42";
+ }
