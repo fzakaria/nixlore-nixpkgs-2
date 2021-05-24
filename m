@@ -1,61 +1,30 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.lightgbm: fix for darwin
-Date: Mon, 24 May 2021 23:30:15 +0000
-Message-ID: <124316.patch.1b7c85043775@nixpkgs.nixlore.dev>
-In-Reply-To: <124316@nixpkgs.nixlore.dev>
-References: <124316@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers.hydra: 0.1.0 -> 0.1.1
+Date: Mon, 24 May 2021 23:44:18 +0000
+Message-ID: <124317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124316/commits/1b7c85043775856d6b7ca664c81cee6cc6c04c45
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124317
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-package appears to have its own openmp library detection now and doesn't
-need the hacks. also add pythonImportsCheck.
----
- .../python-modules/lightgbm/default.nix         | 17 ++---------------
- 1 file changed, 2 insertions(+), 15 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/lightgbm/default.nix b/pkgs/development/python-modules/lightgbm/default.nix
-index a887c3ec8af2..fbe9e04b6438 100644
---- a/pkgs/development/python-modules/lightgbm/default.nix
-+++ b/pkgs/development/python-modules/lightgbm/default.nix
-@@ -23,19 +23,7 @@ buildPythonPackage rec {
- 
-   dontUseCmakeConfigure = true;
- 
--  # we never actually explicitly call the install command so this is the only way
--  # to inject these options to it - however, openmp-library doesn't appear to have
--  # any effect, so we have to inject it into NIX_LDFLAGS manually below
--  postPatch = lib.optionalString stdenv.cc.isClang ''
--    cat >> setup.cfg <<EOF
--
--    [install]
--    openmp-include-dir=${llvmPackages.openmp}/include
--    openmp-library=${llvmPackages.openmp}/lib/libomp.dylib
--
--    EOF
--  '';
--
-+  buildInputs = lib.optional stdenv.cc.isClang [ llvmPackages.openmp ];
-   propagatedBuildInputs = [
-     numpy
-     scipy
-@@ -44,14 +32,13 @@ buildPythonPackage rec {
- 
-   postConfigure = ''
-     export HOME=$(mktemp -d)
--  '' + lib.optionalString stdenv.cc.isClang ''
--    export NIX_LDFLAGS="$NIX_LDFLAGS -L${llvmPackages.openmp}/lib -lomp"
-   '';
- 
-   # The pypi package doesn't distribute the tests from the GitHub
-   # repository. It contains c++ tests which don't seem to wired up to
-   # `make check`.
-   doCheck = false;
-+  pythonImportsCheck = [ "lightgbm" ];
- 
-   meta = with lib; {
-     description = "A fast, distributed, high performance gradient boosting (GBDT, GBRT, GBM or MART) framework";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124317
+base-commit: 7cb8324a9124b0ee38c97d690e90d1ac571d8c69
