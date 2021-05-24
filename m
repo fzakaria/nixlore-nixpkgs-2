@@ -1,55 +1,39 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.dom: fix build
-Date: Mon, 24 May 2021 07:31:22 +0000
-Message-ID: <124231.patch.2bffd5fef9dd@nixpkgs.nixlore.dev>
-In-Reply-To: <124231@nixpkgs.nixlore.dev>
-References: <124231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] redis: 6.2.1 -> 6.2.3
+Date: Mon, 24 May 2021 07:38:16 +0000
+Message-ID: <124229.c846838145@nixpkgs.nixlore.dev>
+In-Reply-To: <124229@nixpkgs.nixlore.dev>
+References: <124229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124231/commits/2bffd5fef9dde067696c0c1768ab10684ba89fde
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124229#issuecomment-846838145
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF #122042
+Result of `nixpkgs-review pr 124229` at 35f63161 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit 53951c0c1444e500585205e8b2510270b2ad188f)
----
- pkgs/top-level/php-packages.nix | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+  7 packages built successfully:
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index af47529f3640..0f61402bb05e 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -235,7 +235,7 @@ lib.makeScope pkgs.newScope (self: with self; {
-           (dep: "mkdir -p ext; ln -s ${dep.dev}/include ext/${dep.extensionName}")
-           internalDeps}
-       '';
--      checkPhase = "echo n | make test";
-+      checkPhase = "runHook preCheck; echo n | make test; runHook postCheck";
-       outputs = [ "out" "dev" ];
-       installPhase = ''
-         mkdir -p $out/lib/php/extensions
-@@ -270,6 +270,20 @@ lib.makeScope pkgs.newScope (self: with self; {
-       { name = "dba"; }
-       { name = "dom";
-         buildInputs = [ libxml2 ];
-+        patches = [
-+          # https://github.com/php/php-src/pull/7030
-+          (fetchpatch {
-+            url = "https://github.com/php/php-src/commit/4cc261aa6afca2190b1b74de39c3caa462ec6f0b.patch";
-+            sha256 = "11qsdiwj1zmpfc2pgh6nr0sn7qa1nyjg4jwf69cgwnd57qfjcy4k";
-+            excludes = [ "ext/dom/tests/bug43364.phpt" "ext/dom/tests/bug80268.phpt" ];
-+          })
-+        ];
-+        # For some reason `patch` fails to remove these files correctly.
-+        # Since `postPatch` is already used in `mkExtension`, we have to make it here.
-+        preCheck = ''
-+          rm tests/bug43364.phpt
-+          rm tests/bug80268.phpt
-+        '';
-         configureFlags = [ "--enable-dom" ]
-           # Required to build on darwin.
-           ++ lib.optionals (lib.versionOlder php.version "7.4") [ "--with-libxml-dir=${libxml2.dev}" ]; }
+- discourse
+- python38Packages.pyres
+- python38Packages.python-redis-lock
+- python39Packages.pyres
+- python39Packages.python-redis-lock
+- redis
+- suricata
+
+--------
+
+Result of `nixpkgs-review pr 124229` at 35f63161 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built successfully:
+
+- discourse
+- python38Packages.pyres
+- python38Packages.python-redis-lock
+- python39Packages.pyres
+- python39Packages.python-redis-lock
+- redis
+- suricata
