@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.scikit-learn: unbreak darwin
-Date: Mon, 24 May 2021 22:42:57 +0000
-Message-ID: <124255.rc638336161@nixpkgs.nixlore.dev>
-In-Reply-To: <124255.patch.4af47234fabf@nixpkgs.nixlore.dev>
-References: <124255@nixpkgs.nixlore.dev> <124255.patch.4af47234fabf@nixpkgs.nixlore.dev>
+Date: Mon, 24 May 2021 22:44:04 +0000
+Message-ID: <124255.rc638336564@nixpkgs.nixlore.dev>
+In-Reply-To: <124255.rc638336161@nixpkgs.nixlore.dev>
+References: <124255@nixpkgs.nixlore.dev> <124255.rc638336161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124255#discussion_r638336161
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124255#discussion_r638336564
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Since we are overriding '-k' we need to include the 'disabledTests' from above manually.
 > +    "-k" "'not (NuSVC and memmap) ${toString (lib.forEach disabledTests (t: "and not ${t}"))}'"
 
-Why can't we add "NuSVC" "memmap" to disabledTests?
+We tried that. It's because disabledTests concatenates the elements with "or", I think. This is sort of matching multiple tests that each contain both of these two sub-strings.
