@@ -1,18 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] GIS: random bumps
-Date: Mon, 24 May 2021 22:51:31 +0000
-Message-ID: <124299.c847402806@nixpkgs.nixlore.dev>
-In-Reply-To: <124299@nixpkgs.nixlore.dev>
-References: <124299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] nixos/manual: document how to install over a serial port
+Date: Mon, 24 May 2021 22:52:18 +0000
+Message-ID: <124312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299#issuecomment-847402806
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124312
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `python*Packages.cartopy` is also broken by this update and would need `proj7` I guess, but I am not sure how viable a cohabitation with libraries that dependent on `proj-8.x.x` will be within the same python interpreter, I’ll have to check.
+(cherry picked from commit 81e04717e8f30496ec9ec9edb6b0588deca41ee2)
 
-It shouldn't create a Python-related problem, but I don't know if some internal data format is incompatible or whatever.
-EDIT: In particular, cartopy now uses PROJ 7 but depends on owslib, which depends on pyproj, which uses PROJ 8.
+Backported from https://github.com/NixOS/nixpkgs/pull/118993
+
+###### Motivation for this change
+This will allow 21.05 users to find docs on how to install via serial port.
+
+###### Things done
+
+I followed https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes .
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124312
+base-commit: b7f77e07b21e03be88838d9069e8f9cc0f66d7be
