@@ -1,162 +1,53 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/32] Revert "signal-desktop: Add a Python wrapper to re-encrypt DBs"
-Date: Mon, 24 May 2021 22:48:56 +0000
-Message-ID: <124311.patch.13e13349bd96@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/32] qtwebengine: only set -webengine-webrtc-pipewire with qt >= 5.15
+Date: Mon, 24 May 2021 22:48:57 +0000
+Message-ID: <124311.patch.075ab49dc24b@nixpkgs.nixlore.dev>
 In-Reply-To: <124311@nixpkgs.nixlore.dev>
 References: <124311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124311/commits/13e13349bd961fcb85b79bd25a642fe85001178f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124311/commits/075ab49dc24be2bacafef932b070cdd0973aa517
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 45bd7b39a444c904986324b5f7c46ba867612575.
+This fails the build of qt514.qtwebengine otherwise:
 
-The database for users on NixOS 20.09 is still encrypted so we don't
-need this wrapper for users that upgrade from NixOS 20.09 to 21.05.
+```
+QMAKEPATH=/nix/store/29n056mi3pji6si51b128pa67b1qr7wq-qtbase-5.14.2-dev:/nix/store/g7wady1f1r23wlmy4q1f3b8j2fj5q2sq-qtdeclarative-dev:/nix/store/xfqnh2pma99915d4gsanls68z1jikcpx-qtsvg-dev:/nix/store/zlnsjdj5yv1ivi1miq49j9gp382byl35-qtlocation-dev:/nix/store/lb7cidi60cabpa7swv51xnss9045vqzi-qtmultimedia-dev:/nix/store/jrk6bcqihxwsszwy6rwy2vnfc2sb4rv9-qtwebchannel-dev
+qmake PREFIX=/nix/store/pa3jhipp59f6ykh9k8l8z8jf88k52bz8-qtwebengine NIX_OUTPUT_OUT=/nix/store/pa3jhipp59f6ykh9k8l8z8jf88k52bz8-qtwebengine NIX_OUTPUT_DEV=/nix/store/jngs3qilw9iiv97rawb9sb9sd6qdbp2s-qtwebengine-dev NIX_OUTPUT_BIN=/nix/store/91hqv88qvg2wb91lv1h1pd4d8wwrkd5d-qtwebengine-bin NIX_OUTPUT_DOC=/nix/store/jngs3qilw9iiv97rawb9sb9sd6qdbp2s-qtwebengine-dev/share/doc/qt-5.14.2 NIX_OUTPUT_QML=/nix/store/91hqv88qvg2wb91lv1h1pd4d8wwrkd5d-qtwebengine-bin/lib/qt-5.14.2/qml NIX_OUTPUT_PLUGIN=/nix/store/91hqv88qvg2wb91lv1h1pd4d8wwrkd5d-qtwebengine-bin/lib/qt-5.14.2/plugins CONFIG+=release -- -system-ffmpeg -webengine-webrtc-pipewire -proprietary-codecs
+Info: creating stash file /build/qtwebengine-everywhere-src-5.14.2/.qmake.stash
+Info: creating cache file /build/qtwebengine-everywhere-src-5.14.2/.qmake.cache
+ERROR: Unknown command line option '-webengine-webrtc-pipewire'.
+builder for '/nix/store/g6dvr7789sswmahlxc6zs5pr8k2g5pgy-qtwebengine.drv' failed with exit code 3
+```
+
+Also, only bring in pipewire_0_2 if we enable pipewire support.
+
+(cherry picked from commit 4cbb20402a88abee9a68b53a8786df5af87b4101)
 ---
- .../signal-desktop/db-reencryption-wrapper.py | 92 -------------------
- .../signal-desktop/default.nix                | 15 +--
- 2 files changed, 1 insertion(+), 106 deletions(-)
- delete mode 100755 pkgs/applications/networking/instant-messengers/signal-desktop/db-reencryption-wrapper.py
+ pkgs/development/libraries/qt-5/modules/qtwebengine.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/db-reencryption-wrapper.py b/pkgs/applications/networking/instant-messengers/signal-desktop/db-reencryption-wrapper.py
-deleted file mode 100755
-index 8556ee1e4d73..000000000000
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/db-reencryption-wrapper.py
-+++ /dev/null
-@@ -1,92 +0,0 @@
--#!@PYTHON@
--
--import json
--import os
--import re
--import shlex
--import sqlite3
--import subprocess
--import sys
--
--
--DB_PATH = os.path.join(os.environ['HOME'], '.config/Signal/sql/db.sqlite')
--DB_COPY = os.path.join(os.environ['HOME'], '.config/Signal/sql/db.tmp')
--CONFIG_PATH = os.path.join(os.environ['HOME'], '.config/Signal/config.json')
--
--
--def zenity_askyesno(title, text):
--    args = [
--        '@ZENITY@',
--        '--question',
--        '--title',
--        shlex.quote(title),
--        '--text',
--        shlex.quote(text)
--    ]
--    return subprocess.run(args).returncode == 0
--
--
--def start_signal():
--    os.execvp('@SIGNAL-DESKTOP@', ['@SIGNAL-DESKTOP@'] + sys.argv[1:])
--
--
--def copy_pragma(name):
--    result = subprocess.run([
--        '@SQLCIPHER@',
--        DB_PATH,
--        f"PRAGMA {name};"
--    ], check=True, capture_output=True).stdout
--    result = re.search(r'[0-9]+', result.decode()).group(0)
--    subprocess.run([
--        '@SQLCIPHER@',
--        DB_COPY,
--        f"PRAGMA key = \"x'{key}'\"; PRAGMA {name} = {result};"
--    ], check=True, capture_output=True)
--
--
--try:
--    # Test if DB is encrypted:
--    con = sqlite3.connect(f'file:{DB_PATH}?mode=ro', uri=True)
--    cursor = con.cursor()
--    cursor.execute("SELECT name FROM sqlite_master WHERE type='table';")
--    con.close()
--except:
--    # DB is encrypted, everything ok:
--    start_signal()
--
--
--# DB is unencrypted!
--answer = zenity_askyesno(
--        "Error: Signal-Desktop database is not encrypted",
--        "Should we try to fix this automatically?"
--        + "You likely want to backup ~/.config/Signal/ first."
--)
--if not answer:
--    answer = zenity_askyesno(
--            "Launch Signal-Desktop",
--            "DB is unencrypted, should we still launch Signal-Desktop?"
--            + "Warning: This could result in data loss!"
--    )
--    if not answer:
--        print('Aborted')
--        sys.exit(0)
--    start_signal()
--
--# Re-encrypt the DB:
--with open(CONFIG_PATH) as json_file:
--    key = json.load(json_file)['key']
--result = subprocess.run([
--    '@SQLCIPHER@',
--    DB_PATH,
--    f" ATTACH DATABASE '{DB_COPY}' AS signal_db KEY \"x'{key}'\";"
--    + " SELECT sqlcipher_export('signal_db');"
--    + " DETACH DATABASE signal_db;"
--]).returncode
--if result != 0:
--    print('DB encryption failed')
--    sys.exit(1)
--# Need to copy user_version and schema_version manually:
--copy_pragma('user_version')
--copy_pragma('schema_version')
--os.rename(DB_COPY, DB_PATH)
--start_signal()
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index 0f95d1639e14..ac035335b240 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -10,9 +10,6 @@
- , hunspellDicts, spellcheckerLanguage ? null # E.g. "de_DE"
- # For a full list of available languages:
- # $ cat pkgs/development/libraries/hunspell/dictionaries.nix | grep "dictFileName =" | awk '{ print $3 }'
--, python3
--, gnome
--, sqlcipher
- }:
- 
- let
-@@ -115,7 +112,7 @@ in stdenv.mkDerivation rec {
- 
-     # Symlink to bin
-     mkdir -p $out/bin
--    ln -s $out/lib/Signal/signal-desktop $out/bin/signal-desktop-unwrapped
-+    ln -s $out/lib/Signal/signal-desktop $out/bin/signal-desktop
- 
-     runHook postInstall
-   '';
-@@ -140,16 +137,6 @@ in stdenv.mkDerivation rec {
-     patchelf --add-needed ${libpulseaudio}/lib/libpulse.so $out/lib/Signal/resources/app.asar.unpacked/node_modules/ringrtc/build/linux/libringrtc.node
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+index 0229d92d9a21..13ab7e35c5a4 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+@@ -134,7 +134,7 @@ qtModule {
    '';
  
--  postFixup = ''
--    # This hack is temporarily required to avoid data-loss for users:
--    cp ${./db-reencryption-wrapper.py} $out/bin/signal-desktop
--    substituteInPlace $out/bin/signal-desktop \
--      --replace '@PYTHON@' '${python3}/bin/python3' \
--      --replace '@ZENITY@' '${gnome.zenity}/bin/zenity' \
--      --replace '@SQLCIPHER@' '${sqlcipher}/bin/sqlcipher' \
--      --replace '@SIGNAL-DESKTOP@' "$out/bin/signal-desktop-unwrapped"
--  '';
--
-   # Tests if the application launches and waits for "Link your phone to Signal Desktop":
-   passthru.tests.application-launch = nixosTests.signal-desktop;
+   qmakeFlags = [ "--" "-system-ffmpeg" ]
+-    ++ optional stdenv.isLinux "-webengine-webrtc-pipewire"
++    ++ optional (stdenv.isLinux && (lib.versionAtLeast qtCompatVersion "5.15")) "-webengine-webrtc-pipewire"
+     ++ optional enableProprietaryCodecs "-proprietary-codecs";
  
+   propagatedBuildInputs = [
+@@ -168,6 +168,7 @@ qtModule {
+     xorg.xrandr libXScrnSaver libXcursor libXrandr xorg.libpciaccess libXtst
+     xorg.libXcomposite xorg.libXdamage libdrm
+ 
++  ] ++ optionals (stdenv.isLinux && (lib.versionAtLeast qtCompatVersion "5.15")) [
+     # Pipewire
+     pipewire_0_2
+   ]
