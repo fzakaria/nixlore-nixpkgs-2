@@ -1,27 +1,15 @@
-From: "necessarily-equal" <necessarily-equal@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unvanquished: init at 0.52.0
-Date: Mon, 24 May 2021 12:31:25 +0000
-Message-ID: <118921.rc637910789@nixpkgs.nixlore.dev>
-In-Reply-To: <118921.rc637436363@nixpkgs.nixlore.dev>
-References: <118921@nixpkgs.nixlore.dev> <118921.rc637436363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: make sslCertificate and sslCertificateKey nullable
+Date: Mon, 24 May 2021 14:38:36 +0000
+Message-ID: <119039.closed.1621867116@nixpkgs.nixlore.dev>
+In-Reply-To: <119039@nixpkgs.nixlore.dev>
+References: <119039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118921#discussion_r637910789
-X-GitHub-Login: necessarily-equal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119039
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/unvanquished/default.nix b/pkgs/games/unvanquished/default.nix
-> @@ -0,0 +1,189 @@
-> [...]
-> +  '';
-> +  meta = {
-> +    platform = "x86_64-linux";
-> +    homepage = https://unvanquished.net/;
-> +    downloadPage = https://unvanquished.net/download/;
-> +    description = "A fast paced, first person strategy game";
-> +    maintainers = with lib.maintainers; [ afontain ];
-> +    license = with lib.licenses; [ mit gpl3Only zlib cc-by-sa-25 ];
-
-oh, that's why. Good catch!
+Closed without merging.
