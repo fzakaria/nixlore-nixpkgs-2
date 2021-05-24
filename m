@@ -1,31 +1,27 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/podman: Add docker socket support
-Date: Mon, 24 May 2021 10:32:02 +0000
-Message-ID: <123841.rc637849164@nixpkgs.nixlore.dev>
-In-Reply-To: <123841.patch.db31d8354d9c@nixpkgs.nixlore.dev>
-References: <123841@nixpkgs.nixlore.dev> <123841.patch.db31d8354d9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] plausible: init at 1.3.0
+Date: Mon, 24 May 2021 10:53:26 +0000
+Message-ID: <124055.rc637860303@nixpkgs.nixlore.dev>
+In-Reply-To: <124055.rc637467257@nixpkgs.nixlore.dev>
+References: <124055@nixpkgs.nixlore.dev> <124055.rc637467257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123841#discussion_r637849164
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124055#discussion_r637860303
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/podman.nix b/nixos/tests/podman.nix
-> @@ -105,6 +118,26 @@ import ./make-test-python.nix (
+> diff --git a/pkgs/servers/web-apps/plausible/default.nix b/pkgs/servers/web-apps/plausible/default.nix
+> @@ -0,0 +1,85 @@
 > [...]
-> +          podman.succeed("podman ps | grep sleeping")
-> +          podman.succeed("docker stop sleeping")
-> +          podman.succeed("docker rm sleeping")
+> +    runHook preBuild
 > +
-> +      with subtest("A podman non-member can not use the docker cli"):
-> +          podman.fail(su_cmd("docker version", user="mallory"))
+> +    mkdir -p $out
+> +    ln -sf ${yarnDeps}/node_modules assets/node_modules
+> +    mix deps.compile --path $out --no-deps-check
+> +    mix compile --no-deps-check --path $out
 > +
-> +      # TODO (roberth): add docker-compose or arion test (using docker-compose)
+> +    npm run deploy --prefix ./assets
 
-```suggestion
-      # TODO: add docker-compose test
-```
-
-👍 for a `docker-compose` test but I'm not in favour adding an `arion` test to this file, like `ghostunnel` I think it should be tested separately.
+you need to run it with the `--no-deps-check` flag. Let me know if you still have a problem and I'll take a look.
