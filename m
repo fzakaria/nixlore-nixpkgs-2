@@ -1,15 +1,22 @@
-From: "cidkidnix" <cidkidnix@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: nixos-rebuild fails with memory allocation for gzip -d
-Date: Mon, 24 May 2021 05:50:03 +0000
-Message-ID: <124215.c846762260@nixpkgs.nixlore.dev>
-In-Reply-To: <124215@nixpkgs.nixlore.dev>
-References: <124215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresql: enable pie
+Date: Mon, 24 May 2021 06:00:30 +0000
+Message-ID: <124188.rc637707311@nixpkgs.nixlore.dev>
+In-Reply-To: <124188.rc637626842@nixpkgs.nixlore.dev>
+References: <124188@nixpkgs.nixlore.dev> <124188.rc637626842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124215#issuecomment-846762260
-X-GitHub-Login: cidkidnix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124188#discussion_r637707311
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`documentation.info.enable = false;` Fixes the current issue but that means that GNU Texinfo is broken in nixpkgs at the moment and probably needs to be fixed and pushed ASAP
+> diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
+> @@ -33,6 +33,8 @@ let
+>        inherit sha256;
+>      };
+>  
+> +    hardeningEnable = [ "pie" ];
+
+Is `pie` not support on darwin by default?
