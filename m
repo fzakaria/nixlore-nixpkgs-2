@@ -1,27 +1,33 @@
-From: "pmenke-de" <pmenke-de@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrplay: init at 3.07.1
-Date: Mon, 24 May 2021 17:02:49 +0000
-Message-ID: <124181.rc638126087@nixpkgs.nixlore.dev>
-In-Reply-To: <124181.rc638111925@nixpkgs.nixlore.dev>
-References: <124181@nixpkgs.nixlore.dev> <124181.rc638111925@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] element: 1.7.28 -> 1.7.29
+Date: Mon, 24 May 2021 17:04:56 +0000
+Message-ID: <124276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124181#discussion_r638126087
-X-GitHub-Login: pmenke-de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124276
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/sdrplay/default.nix b/pkgs/applications/radio/sdrplay/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "SDRplay API";
-> +    longDescription = ''
-> +      Proprietary library and api service for working with SDRplay devices. For documentation and licensing details see
-> +      https://www.sdrplay.com/docs/SDRplay_API_Specification_v${lib.concatStringsSep "." (lib.take 2 (builtins.splitVersion version))}.pdf
-> +    '';
-> +    homepage = "https://www.sdrplay.com/downloads/";
-> +    license = licenses.unfree;
+###### Motivation for this change
 
-Now that you mention it. That license looks rather different compared to the one that ships in the `.run` binary. I should have checked that more carefully. I posted the shipped one in a [gist](https://gist.github.com/pmenke-de/48009d91317a449042867f4def544e46) as it seems you otherwise need to download and extract that binary to obtain it.
+https://github.com/vector-im/element-web/blob/v1.7.29/CHANGELOG.md
+https://github.com/vector-im/element-desktop/blob/v1.7.29/CHANGELOG.md
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124276
+base-commit: 17f061226736b76bcb4b807cf32f22fd61d81464
