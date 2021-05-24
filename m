@@ -1,29 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element: 1.7.28 -> 1.7.29
-Date: Mon, 24 May 2021 21:57:04 +0000
-Message-ID: <124276.rc638309221@nixpkgs.nixlore.dev>
-In-Reply-To: <124276.rc638162082@nixpkgs.nixlore.dev>
-References: <124276@nixpkgs.nixlore.dev> <124276.rc638162082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] chaos: init at 0.1.9
+Date: Mon, 24 May 2021 21:57:13 +0000
+Message-ID: <124306.c847363404@nixpkgs.nixlore.dev>
+In-Reply-To: <124306@nixpkgs.nixlore.dev>
+References: <124306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124276#discussion_r638309221
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124306#issuecomment-847363404
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-> @@ -8,12 +8,12 @@
-> [...]
-> -  version = "1.7.28";
-> +  version = "1.7.29";
->    src = fetchFromGitHub {
->      owner = "vector-im";
->      repo = "element-desktop";
->      rev = "v${version}";
-> -    sha256 = "0p88gw1y37q35qqf94w3qlb84s2shm41n1pw5fgx0c0ymlzpl636";
-> +    sha256 = "sha256-nCtgVVOdjZ/OK8gMInBbNeuJadchDYUO2UQxEmcOm4s=";
+Result of `nixpkgs-review pr 124306` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`nix to-base32 sha256-...`.
+  1 package built:
 
-That said I don't see a real need to it since the minimum Nix version we now have in `nixpkgs` is 2.2 which supports these SRI-style hashes already
+- chaos
