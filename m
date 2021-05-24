@@ -1,19 +1,15 @@
-From: "DianaOlympos" <DianaOlympos@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rebar3: 3.16.0 -> 3.16.1
-Date: Mon, 24 May 2021 20:00:46 +0000
-Message-ID: <124268.r667125630@nixpkgs.nixlore.dev>
-In-Reply-To: <124268@nixpkgs.nixlore.dev>
-References: <124268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fix jupyterlab on darwin
+Date: Mon, 24 May 2021 20:01:12 +0000
+Message-ID: <124101.c847298375@nixpkgs.nixlore.dev>
+In-Reply-To: <124101@nixpkgs.nixlore.dev>
+References: <124101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124268#pullrequestreview-667125630
-X-GitHub-Login: DianaOlympos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124101#issuecomment-847298375
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Let's merge this ASAP
-
-Reviewed-by: DianaOlympos <DianaOlympos@users.noreply.github.com>
+Ok - I've got to the bottom of my issue - turns out I need to restart my nix daemon one last time at the end of my macos bringup script to get the sandbox-enabling setting to take effect. It does indeed fail now. Let me run a proper test for this now...
