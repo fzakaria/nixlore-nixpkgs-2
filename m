@@ -1,22 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "paulreimer" <paulreimer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/doc: add md-to-db.sh, convert some sections to CommonMark, add 21.11 release notes stub
-Date: Sun, 23 May 2021 02:00:32 +0000
-Message-ID: <107444.rc637473701@nixpkgs.nixlore.dev>
-In-Reply-To: <107444.rc637473614@nixpkgs.nixlore.dev>
-References: <107444@nixpkgs.nixlore.dev> <107444.rc637473614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/mysql: replace initialDatabases, ensureDatabases, and ensureUsers options with activationScripts option
+Date: Mon, 24 May 2021 21:52:24 +0000
+Message-ID: <107342.c847359833@nixpkgs.nixlore.dev>
+In-Reply-To: <107342@nixpkgs.nixlore.dev>
+References: <107342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107444#discussion_r637473701
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107342#issuecomment-847359833
+X-GitHub-Login: paulreimer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/nixos-manual.yml b/.github/workflows/nixos-manual.yml
-> @@ -0,0 +1,20 @@
-> +name: NixOS manual checks
-> +
-> +on:
-> +  pull_request:
-
-ah, great point.
+I'm curious how the deprecated options lead to a not-reproducible system? (I'm still new to nix principles, was about to use them for a postgres for matrix-synapse)
