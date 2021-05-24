@@ -1,83 +1,76 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] spatialite_tools: 4.1.1 -> 5.0.0
-Date: Mon, 24 May 2021 20:36:58 +0000
-Message-ID: <124299.patch.1b4dc54d4011@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] proj: build using CMake
+Date: Mon, 24 May 2021 20:36:59 +0000
+Message-ID: <124299.patch.1ec7d100efd2@nixpkgs.nixlore.dev>
 In-Reply-To: <124299@nixpkgs.nixlore.dev>
 References: <124299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299/commits/1b4dc54d4011a1920effc11a6116bf2ac539ed37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299/commits/1ec7d100efd29b6e7dc1b953c115c5a98eda7c6d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+QMapShack relies on PROJ providing a CMake configuration.
 ---
- .../libraries/spatialite-tools/default.nix    | 42 +++++++++++++++----
- 1 file changed, 34 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/proj/default.nix | 32 ++++++++++++++++++---
+ 1 file changed, 28 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/spatialite-tools/default.nix b/pkgs/development/libraries/spatialite-tools/default.nix
-index ffded04510b4..ee6d05247dc6 100644
---- a/pkgs/development/libraries/spatialite-tools/default.nix
-+++ b/pkgs/development/libraries/spatialite-tools/default.nix
-@@ -1,15 +1,40 @@
--{ lib, stdenv, fetchurl, pkg-config, sqlite, expat, zlib, proj, geos, libspatialite, readosm }:
+diff --git a/pkgs/development/libraries/proj/default.nix b/pkgs/development/libraries/proj/default.nix
+index 92119a8788d7..3bbc4c6da33a 100644
+--- a/pkgs/development/libraries/proj/default.nix
++++ b/pkgs/development/libraries/proj/default.nix
+@@ -1,4 +1,13 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, sqlite, autoreconfHook, libtiff, curl }:
 +{ lib
 +, stdenv
-+, fetchurl
++, fetchFromGitHub
++, cmake
 +, pkg-config
-+, geos
-+, expat
-+, librttopo
-+, libspatialite
-+, libxml2
-+, minizip
-+, proj
-+, readosm
 +, sqlite
++, libtiff
++, curl
++, gtest
 +}:
  
  stdenv.mkDerivation rec {
--  name = "spatialite-tools-4.1.1";
-+  pname = "spatialite-tools";
-+  version = "5.0.0";
- 
-   src = fetchurl {
--    url = "https://www.gaia-gis.it/gaia-sins/spatialite-tools-sources/${name}.tar.gz";
--    sha256 = "14aqmhvab63ydbb82fglsbig7jw1wmci8jjvci07aavdhvh1pyrv";
-+    url = "https://www.gaia-gis.it/gaia-sins/spatialite-tools-sources/${pname}-${version}.tar.gz";
-+    sha256 = "0ckddgdpxhy6vkpr9q2hnx5qmanrd8g4pqnifbrq1i5jrj82s2dd";
+   pname = "proj";
+@@ -11,19 +20,34 @@ stdenv.mkDerivation rec {
+     sha256 = "0mymvfvs8xggl4axvlj7kc1ksd9g94kaz6w1vdv0x2y5mqk93gx9";
    };
  
-   nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ sqlite expat zlib proj geos libspatialite readosm ];
++  postPatch = lib.optionalString (version == "7.2.1") ''
++    substituteInPlace CMakeLists.txt \
++      --replace "MAJOR 7 MINOR 2 PATCH 0" "MAJOR 7 MINOR 2 PATCH 1"
++  '';
 +
-+  buildInputs = [
-+    expat
-+    geos
-+    librttopo
-+    libspatialite
-+    libxml2
-+    minizip
-+    proj
-+    readosm
-+    sqlite
+   outputs = [ "out" "dev"];
+ 
+-  nativeBuildInputs = [ pkg-config autoreconfHook ];
++  nativeBuildInputs = [ cmake pkg-config ];
+ 
+   buildInputs = [ sqlite libtiff curl ];
+ 
++  checkInputs = [ gtest ];
++
++  cmakeFlags = [
++    "-DUSE_EXTERNAL_GTEST=ON"
 +  ];
++
+   doCheck = stdenv.is64bit;
  
-   configureFlags = [ "--disable-freexl" ];
- 
-@@ -17,10 +42,11 @@ stdenv.mkDerivation rec {
- 
-   NIX_LDFLAGS = "-lsqlite3";
- 
--  meta = {
-+  meta = with lib; {
-     description = "A complete sqlite3-compatible CLI front-end for libspatialite";
-     homepage = "https://www.gaia-gis.it/fossil/spatialite-tools";
--    license = with lib.licenses; [ mpl11 gpl2Plus lgpl21Plus ];
--    platforms = lib.platforms.linux;
-+    license = with licenses; [ mpl11 gpl2Plus lgpl21Plus ];
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ dotlambda ];
++  preCheck = ''
++    export HOME=$TMPDIR
++  '';
++
+   meta = with lib; {
+     description = "Cartographic Projections Library";
+     homepage = "https://proj4.org";
+     license = licenses.mit;
+-    platforms = platforms.linux ++ platforms.darwin;
+-    maintainers = with maintainers; [ vbgl ];
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ vbgl dotlambda ];
    };
  }
