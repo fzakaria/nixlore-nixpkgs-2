@@ -1,30 +1,38 @@
 From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/matrix-synapse: Add a defaultText
-Date: Mon, 24 May 2021 14:10:11 +0000
-Message-ID: <124261.patch.4c5e7bde3e60@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos-functions: Set system.stateVersion
+Date: Mon, 24 May 2021 14:10:12 +0000
+Message-ID: <124261.patch.0329256fd82a@nixpkgs.nixlore.dev>
 In-Reply-To: <124261@nixpkgs.nixlore.dev>
 References: <124261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124261/commits/4c5e7bde3e6056376e70448ee56a9baa7cc49dae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124261/commits/0329256fd82af1a100e1b724efd9f735a5bec81d
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/matrix/matrix-synapse.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/test/nixos-functions/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/matrix/matrix-synapse.nix b/nixos/modules/services/matrix/matrix-synapse.nix
-index a498aff7a55b..87a977f8e1ef 100644
---- a/nixos/modules/services/matrix/matrix-synapse.nix
-+++ b/nixos/modules/services/matrix/matrix-synapse.nix
-@@ -296,6 +296,7 @@ in {
-               default = if lib.versionAtLeast config.system.stateVersion "22.05"
-                 then "${cfg.dataDir}/media_store"
-                 else "${cfg.dataDir}/media";
-+              defaultText = "${cfg.dataDir}/media_store for when system.stateVersion is at least 22.05, ${cfg.dataDir}/media when lower than 22.05";
-               description = ''
-                 Directory where uploaded images and attachments are stored.
-               '';
+diff --git a/pkgs/test/nixos-functions/default.nix b/pkgs/test/nixos-functions/default.nix
+index f2914455246c..5e9857134de5 100644
+--- a/pkgs/test/nixos-functions/default.nix
++++ b/pkgs/test/nixos-functions/default.nix
+@@ -24,6 +24,7 @@ in lib.optionalAttrs stdenv.hostPlatform.isLinux (
+       system.nixos = dummyVersioning;
+       boot.loader.grub.enable = false;
+       fileSystems."/".device = "/dev/null";
++      system.stateVersion = lib.trivial.release;
+     }).toplevel;
+ 
+     nixosTest-test = pkgs.nixosTest ({ lib, pkgs, figlet, ... }: {
+@@ -31,6 +32,7 @@ in lib.optionalAttrs stdenv.hostPlatform.isLinux (
+       nodes.machine = { pkgs, ... }: {
+         system.nixos = dummyVersioning;
+         environment.systemPackages = [ pkgs.hello figlet ];
++        system.stateVersion = lib.trivial.release;
+       };
+       testScript = ''
+         machine.succeed("hello | figlet >/dev/console")
