@@ -1,40 +1,130 @@
-From: "Trolli Schmittlauch" <t.schmittlauch+nixos@orlives.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poppler: build with nss by default for signature support
-Date: Mon, 24 May 2021 19:57:06 +0000
-Message-ID: <124294.patch.5f9862d524ee@nixpkgs.nixlore.dev>
-In-Reply-To: <124294@nixpkgs.nixlore.dev>
-References: <124294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exempi: disable tests for i686
+Date: Mon, 24 May 2021 19:59:45 +0000
+Message-ID: <124288.c847297520@nixpkgs.nixlore.dev>
+In-Reply-To: <124288@nixpkgs.nixlore.dev>
+References: <124288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124294/commits/5f9862d524ee0ec1edcaa450fff4f54f4f5cc68e
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124288#issuecomment-847297520
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 21.01, poppler supports PDF signing. As applications like okular
-start to make use of that feature, nss support for poppler is enabled by
-default to avoid unnecessary package duplication.
-When building a `minimal` version of poppler, nss is disabled as well.
+Result of `nixpkgs-review pr 124288` at d194bbe2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-closes #120928
----
- pkgs/development/libraries/poppler/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+  1 package marked as broken and skipped:
 
-diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-index 0146d80221bf..8a5c6e132a71 100644
---- a/pkgs/development/libraries/poppler/default.nix
-+++ b/pkgs/development/libraries/poppler/default.nix
-@@ -65,10 +65,9 @@ stdenv.mkDerivation rec {
-     cairo
-     lcms
-     curl
-+    nss
-   ] ++ lib.optionals qt5Support [
-     qtbase
--  ] ++ lib.optionals utils [
--    nss
-   ] ++ lib.optionals introspectionSupport [
-     gobject-introspection
-   ];
+- gnome.gnome-documents
+
+  34 packages built successfully:
+
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-screensaver
+- cinnamon.nemo
+- exempi
+- gnome-photos (gnome.gnome-photos)
+- gnome.eog
+- gnome.file-roller
+- gnome.gnome-books
+- gnome.gnome-boxes
+- gnome.gnome-control-center (gnome.gnome_control_center)
+- gnome.gnome-terminal (gnome.gnome_terminal)
+- gnome.gnome-user-share
+- gnome.nautilus
+- gnome.nautilus-python
+- tracker-miners (gnome.tracker-miners)
+- img2pdf (python38Packages.img2pdf)
+- kgx
+- mate.atril
+- mate.caja
+- mate.caja-extensions
+- mate.engrampa
+- mate.eom
+- mate.mate-user-share
+- mate.python-caja
+- ocrmypdf
+- pantheon.extra-elementary-contracts
+- pdfarranger
+- phosh
+- python38Packages.pikepdf
+- python38Packages.python-xmp-toolkit
+- python39Packages.img2pdf
+- python39Packages.pikepdf
+- python39Packages.python-xmp-toolkit
+- tellico
+
+--------
+
+Result of `nixpkgs-review pr 124288` at d194bbe2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- gnome.gnome-documents
+
+  2 packages skipped due to time constraints:
+
+- dropbox-cli
+- mate.caja-dropbox
+
+  36 packages built successfully:
+
+- cinnamon.cinnamon-common
+- cinnamon.cinnamon-gsettings-overrides
+- cinnamon.cinnamon-screensaver
+- cinnamon.nemo
+- exempi
+- gnome-photos (gnome.gnome-photos)
+- gnome.eog
+- gnome.file-roller
+- gnome.gnome-books
+- gnome.gnome-boxes
+- gnome.gnome-control-center (gnome.gnome_control_center)
+- gnome.gnome-terminal (gnome.gnome_terminal)
+- gnome.gnome-user-share
+- gnome.nautilus
+- gnome.nautilus-python
+- tracker-miners (gnome.tracker-miners)
+- img2pdf (python38Packages.img2pdf)
+- kgx
+- mate.atril
+- mate.caja
+- mate.caja-extensions
+- mate.caja-with-extensions
+- mate.engrampa
+- mate.eom
+- mate.mate-user-share
+- mate.python-caja
+- ocrmypdf
+- pantheon.extra-elementary-contracts
+- pdfarranger
+- phosh
+- python38Packages.pikepdf
+- python38Packages.python-xmp-toolkit
+- python39Packages.img2pdf
+- python39Packages.pikepdf
+- python39Packages.python-xmp-toolkit
+- tellico
+
+  2 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/development/libraries/exempi/default.nix:1:26:
+```
+  |
+1 | { lib, stdenv, fetchurl, fetchpatch, expat, zlib, boost, libiconv, darwin }:
+  |                          ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/libraries/exempi/default.nix:22:3:
+```
+   |
+22 |   meta = with lib; {
+   |   ^
+```
