@@ -1,17 +1,15 @@
-From: "solson" <solson@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.drumstick: 2.1.1 -> 2.2.0
-Date: Sun, 23 May 2021 22:36:43 +0000
-Message-ID: <122570.r666311300@nixpkgs.nixlore.dev>
-In-Reply-To: <122570@nixpkgs.nixlore.dev>
-References: <122570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dpdk: 20.05 -> 21.02
+Date: Mon, 24 May 2021 06:33:54 +0000
+Message-ID: <122588.c846791267@nixpkgs.nixlore.dev>
+In-Reply-To: <122588@nixpkgs.nixlore.dev>
+References: <122588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122570#pullrequestreview-666311300
-X-GitHub-Login: solson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122588#issuecomment-846791267
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: solson <solson@users.noreply.github.com>
+fixed spdk build.
