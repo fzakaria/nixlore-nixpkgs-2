@@ -1,19 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chaos: init at 0.1.9
-Date: Mon, 24 May 2021 21:57:13 +0000
-Message-ID: <124306.c847363404@nixpkgs.nixlore.dev>
-In-Reply-To: <124306@nixpkgs.nixlore.dev>
-References: <124306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] poppler: build with nss by default for signature support
+Date: Mon, 24 May 2021 21:58:17 +0000
+Message-ID: <124294.c847365406@nixpkgs.nixlore.dev>
+In-Reply-To: <124294@nixpkgs.nixlore.dev>
+References: <124294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124306#issuecomment-847363404
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124294#issuecomment-847365406
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124306` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The `mat2` failure is caused by a test failing, but that test is related to video format color representation, thus unlikely to be cause by poppler.
 
-  1 package built:
+```console
+$ hydra-check mat2
+Build Status for nixpkgs.mat2.x86_64-linux on unstable
+✖ (Dependency failed) mat2-0.12.1 from 2021-05-23 - https://hydra.nixos.org/build/143803553
+```
 
-- chaos
+`metadata-cleaner` fails due to depending on `mat2`.
