@@ -1,17 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "gytis-ivaskevicius" <gytis-ivaskevicius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/podman: Add docker socket support
-Date: Mon, 24 May 2021 11:10:28 +0000
-Message-ID: <123841.r666607379@nixpkgs.nixlore.dev>
-In-Reply-To: <123841@nixpkgs.nixlore.dev>
-References: <123841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Revert nixExperimental / nixFlakes changes and deprecate nixFlakes attribute
+Date: Mon, 24 May 2021 11:14:10 +0000
+Message-ID: <123898.c846971979@nixpkgs.nixlore.dev>
+In-Reply-To: <123898@nixpkgs.nixlore.dev>
+References: <123898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123841#pullrequestreview-666607379
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123898#issuecomment-846971979
+X-GitHub-Login: gytis-ivaskevicius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Couple of nits but otherwise this looks okay, thanks for making the changes. I would like to wait a couple of days before we merge to allow the other podman maintainers a chance to comment.
+Can we please have something along the lines of `pkgs.nixExperimentalFlakes`? Just to simplify the life of peeps that do use flakes (which is probably a majority of the community at this point)
 
-Also, could you please clean up the history on this branch before this is merged? With this spread over eleven commits it's adding a bit of unnecessary noise to these files.
+I very much liked this changeset and I truly believe that it is a great addition to nixpkgs
+
+@edolstra
