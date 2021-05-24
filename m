@@ -1,39 +1,40 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] python3Packages.pyproj: 3.0.1 -> 3.1.0
-Date: Mon, 24 May 2021 20:37:00 +0000
-Message-ID: <124299.patch.d4aa09175b1f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] qgis: 3.16.6 -> 3.16.7
+Date: Mon, 24 May 2021 20:37:01 +0000
+Message-ID: <124299.patch.93f419b7a843@nixpkgs.nixlore.dev>
 In-Reply-To: <124299@nixpkgs.nixlore.dev>
 References: <124299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299/commits/d4aa09175b1f1fcd0d1e5649e8b6faeac582d239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299/commits/93f419b7a843f7239977fb974d48331ac6ab34dd
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyproj/default.nix | 4 ++--
+ pkgs/applications/gis/qgis/unwrapped.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyproj/default.nix b/pkgs/development/python-modules/pyproj/default.nix
-index 2f4f26f03b43..98e3e802c6ee 100644
---- a/pkgs/development/python-modules/pyproj/default.nix
-+++ b/pkgs/development/python-modules/pyproj/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/applications/gis/qgis/unwrapped.nix b/pkgs/applications/gis/qgis/unwrapped.nix
+index 3669cf0771b1..5b972ae5017f 100644
+--- a/pkgs/applications/gis/qgis/unwrapped.nix
++++ b/pkgs/applications/gis/qgis/unwrapped.nix
+@@ -24,7 +24,7 @@ let
+     six
+   ];
+ in mkDerivation rec {
+-  version = "3.16.6";
++  version = "3.16.7";
+   pname = "qgis";
+   name = "${pname}-unwrapped-${version}";
  
- buildPythonPackage rec {
-   pname = "pyproj";
--  version = "3.0.1";
-+  version = "3.1.0";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "pyproj4";
-     repo = "pyproj";
-     rev = version;
--    sha256 = "1q1i1235cp3k32dpb11r7krx5rpqwszb89mrx85rflc1z5acaj58";
-+    sha256 = "sha256-UN8cJk5Lgd+d2tKmFuF6QvKr36w1435RKovzGfMXi1E=";
+@@ -32,7 +32,7 @@ in mkDerivation rec {
+     owner = "qgis";
+     repo = "QGIS";
+     rev = "final-${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    sha256 = "1vnz5kiyjircmhn4vq3fa5j2kvkxpwcsry7jc6nxl0w0dqx1zay1";
++    sha256 = "0yvb2w83dplh0my72xljglq9a4a7qkfliwslav26lw4yqxr8mr0p";
    };
  
-   # force pyproj to use ${proj}
+   passthru = {
