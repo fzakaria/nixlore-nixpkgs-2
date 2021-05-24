@@ -1,17 +1,15 @@
-From: "liclac" <liclac@users.noreply.github.com>
+From: "sayanarijit" <sayanarijit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] bozohttpd: init
-Date: Mon, 24 May 2021 10:42:03 +0000
-Message-ID: <124210.c846954061@nixpkgs.nixlore.dev>
-In-Reply-To: <124210@nixpkgs.nixlore.dev>
-References: <124210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xplr: 0.10.1 -> 0.11.0
+Date: Mon, 24 May 2021 10:42:50 +0000
+Message-ID: <124245.closed.1621852970@nixpkgs.nixlore.dev>
+In-Reply-To: <124245@nixpkgs.nixlore.dev>
+References: <124245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124210#issuecomment-846954061
-X-GitHub-Login: liclac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124245
+X-GitHub-Login: sayanarijit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I actually used `fetchpatch` at first, but I couldn't find a way to not make the CVS headers clash other than by pulling down the patches and editing out those hunks.
-
-It works, but it's a bit dirty, and I'd love to not do this, if anyone could tell me how.
+Closed without merging.
