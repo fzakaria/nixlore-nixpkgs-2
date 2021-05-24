@@ -1,19 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/version: Warn about using the default of system.stateVersion
-Date: Mon, 24 May 2021 21:28:28 +0000
-Message-ID: <124261.r667203263@nixpkgs.nixlore.dev>
-In-Reply-To: <124261@nixpkgs.nixlore.dev>
-References: <124261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.scikit-learn: unbreak darwin
+Date: Mon, 24 May 2021 21:31:11 +0000
+Message-ID: <124255.c847349840@nixpkgs.nixlore.dev>
+In-Reply-To: <124255@nixpkgs.nixlore.dev>
+References: <124255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124261#pullrequestreview-667203263
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124255#issuecomment-847349840
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Good change, reducing the amount of footguns in NixOS
-
-Reviewed-by: Synthetica9 <Synthetica9@users.noreply.github.com>
+Package itself certainly builds for me now, macos 10.15, sandbox enabled.
