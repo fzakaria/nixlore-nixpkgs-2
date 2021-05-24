@@ -1,38 +1,31 @@
-From: "Lancelot SIX" <lsix@lancelotsix.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] postgis: 3.1.1 -> 3.1.2
-Date: Mon, 24 May 2021 20:37:02 +0000
-Message-ID: <124299.patch.187b6cd41f4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] python3Packages.python-mapnik: add pythonImportsCheck
+Date: Mon, 24 May 2021 20:37:03 +0000
+Message-ID: <124299.patch.90a8fbf146cb@nixpkgs.nixlore.dev>
 In-Reply-To: <124299@nixpkgs.nixlore.dev>
 References: <124299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299/commits/187b6cd41f4d17a76b5afe23d81ad014d0d62f52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299/commits/90a8fbf146cbba06e631bc7fe26ac32f2ade9198
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/postgis.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/python-mapnik/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
-index f3f7a4a69114..81f3f4fee254 100644
---- a/pkgs/servers/sql/postgresql/ext/postgis.nix
-+++ b/pkgs/servers/sql/postgresql/ext/postgis.nix
-@@ -15,13 +15,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "postgis";
--  version = "3.1.1";
-+  version = "3.1.2";
+diff --git a/pkgs/development/python-modules/python-mapnik/default.nix b/pkgs/development/python-modules/python-mapnik/default.nix
+index b1b0c70d8602..228e0d74ebc2 100644
+--- a/pkgs/development/python-modules/python-mapnik/default.nix
++++ b/pkgs/development/python-modules/python-mapnik/default.nix
+@@ -63,6 +63,8 @@ in buildPythonPackage rec {
+   ]);
+   propagatedBuildInputs = [ pillow pycairo ];
  
-   outputs = [ "out" "doc" ];
- 
-   src = fetchurl {
-     url = "https://download.osgeo.org/postgis/source/postgis-${version}.tar.gz";
--    sha256 = "0z9a39243fv37mansbbjq5mmxpnhr7xzn8pv92fr7dkdb3psz5hf";
-+    sha256 = "0ch7gry8a1i9114mlhklxryn7ja3flsz6pxj9r5p09k92xh3gp9c";
-   };
- 
-   buildInputs = [ libxml2 postgresql geos proj gdal json_c protobufc ]
++  pythonImportsCheck = [ "mapnik" ] ;
++
+   meta = with lib; {
+     description = "Python bindings for Mapnik";
+     homepage = "https://mapnik.org";
