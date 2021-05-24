@@ -1,68 +1,32 @@
-From: "Patrick Hilhorst" <git@hilhorst.be>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscod{e,ium}: set passthru.updateScript
-Date: Mon, 24 May 2021 19:35:09 +0000
-Message-ID: <124291.patch.9674711a5731@nixpkgs.nixlore.dev>
-In-Reply-To: <124291@nixpkgs.nixlore.dev>
-References: <124291@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gitlab: 13.11.2 -> 13.12.0
+Date: Mon, 24 May 2021 19:35:52 +0000
+Message-ID: <124292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124291/commits/9674711a573144ba5c533bef38460449296ffec9
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124292
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/generic.nix  | 4 ++--
- pkgs/applications/editors/vscode/vscode.nix   | 2 ++
- pkgs/applications/editors/vscode/vscodium.nix | 2 ++
- 3 files changed, 6 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-index 8bdfc64d8571..56a81f21febb 100644
---- a/pkgs/applications/editors/vscode/generic.nix
-+++ b/pkgs/applications/editors/vscode/generic.nix
-@@ -9,7 +9,7 @@
- 
- # Attributes inherit from specific versions
- , version, src, meta, sourceRoot
--, executableName, longName, shortName, pname
-+, executableName, longName, shortName, pname, updateScript
- }:
- 
- let
-@@ -19,7 +19,7 @@ let
-     inherit pname version src sourceRoot;
- 
-     passthru = {
--      inherit executableName tests;
-+      inherit executableName tests updateScript;
-       fhs = fhs {};
-       fhsWithPackages = f: fhs { additionalPkgs = f; };
-     };
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index 672b1aaf096e..fd1cb7153ebf 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -37,6 +37,8 @@ in
- 
-     sourceRoot = "";
- 
-+    updateScript = ./update-vscodium.sh;
-+
-     meta = with lib; {
-       description = ''
-         Open source source code editor developed by Microsoft for Windows,
-diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
-index f542557c384e..7dadd02a4476 100644
---- a/pkgs/applications/editors/vscode/vscodium.nix
-+++ b/pkgs/applications/editors/vscode/vscodium.nix
-@@ -45,6 +45,8 @@ in
- 
-     tests = nixosTests.vscodium;
- 
-+    updateScript = ./update-vscodium.sh;
-+
-     meta = with lib; {
-       description = ''
-         Open source source code editor developed by Microsoft for Windows,
+Did some basic manual testing: created a repository, added a file, made a commit in the web ui
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124292
+base-commit: db3199f8c31386a3b4e5958656e2eacdee3cce18
