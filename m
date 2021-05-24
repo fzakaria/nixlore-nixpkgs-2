@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "nbren12" <nbren12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dpdk: 20.05 -> 21.02
-Date: Mon, 24 May 2021 07:19:31 +0000
-Message-ID: <122588.c846824843@nixpkgs.nixlore.dev>
-In-Reply-To: <122588@nixpkgs.nixlore.dev>
-References: <122588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.scikitlearn: disable flaky test
+Date: Mon, 24 May 2021 08:53:39 +0000
+Message-ID: <122687.c846891678@nixpkgs.nixlore.dev>
+In-Reply-To: <122687@nixpkgs.nixlore.dev>
+References: <122687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122588#issuecomment-846824843
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122687#issuecomment-846891678
+X-GitHub-Login: nbren12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backported to 21.05
+Thanks for the offer @DavHau. I'm closing.
