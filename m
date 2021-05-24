@@ -1,46 +1,71 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] fetchFromGitea: init
-Date: Mon, 24 May 2021 20:36:55 +0000
-Message-ID: <124299.patch.f96cff58df74@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] librttopo: init at 1.1.0
+Date: Mon, 24 May 2021 20:36:56 +0000
+Message-ID: <124299.patch.0492987aea85@nixpkgs.nixlore.dev>
 In-Reply-To: <124299@nixpkgs.nixlore.dev>
 References: <124299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299/commits/f96cff58df74ba4e0e6b50d9cd2cfb8cf863b421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299/commits/0492987aea856d55f9c798c45935b69b97992faa
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/fetchgitea/default.nix | 7 +++++++
- pkgs/top-level/all-packages.nix           | 2 ++
- 2 files changed, 9 insertions(+)
- create mode 100644 pkgs/build-support/fetchgitea/default.nix
+ .../libraries/librttopo/default.nix           | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/libraries/librttopo/default.nix
 
-diff --git a/pkgs/build-support/fetchgitea/default.nix b/pkgs/build-support/fetchgitea/default.nix
+diff --git a/pkgs/development/libraries/librttopo/default.nix b/pkgs/development/libraries/librttopo/default.nix
 new file mode 100644
-index 000000000000..79804588cfe5
+index 000000000000..d349278d5f5d
 --- /dev/null
-+++ b/pkgs/build-support/fetchgitea/default.nix
-@@ -0,0 +1,7 @@
-+# Gitea's URLs are compatible with GitHub
++++ b/pkgs/development/libraries/librttopo/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, stdenv
++, fetchFromGitea
++, autoreconfHook
++, geos
++}:
 +
-+{ lib, fetchFromGitHub }:
++stdenv.mkDerivation rec {
++  pname = "librttopo";
++  version = "1.1.0";
 +
-+{ domain, ... }@args:
++  outputs = [ "out" "dev" ];
 +
-+fetchFromGitHub ((removeAttrs args [ "domain" ]) // { githubBase = domain; })
++  src = fetchFromGitea {
++    domain = "git.osgeo.org/gitea";
++    owner = "rttopo";
++    repo = "librttopo";
++    rev = "librttopo-${version}";
++    sha256 = "0h7lzlkn9g4xky6h81ndy0aa6dxz8wb6rnl8v3987jy1i6pr072p";
++  };
++
++  nativeBuildInputs = [ autoreconfHook ];
++
++  buildInputs = [ geos ];
++
++  meta = with lib; {
++    description = "RT Topology Library";
++    homepage = "https://git.osgeo.org/gitea/rttopo/librttopo";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 34540ed59b1e..4c5c0b454db4 100644
+index 4c5c0b454db4..55971887b2a5 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -556,6 +556,8 @@ in
+@@ -16564,6 +16564,8 @@ in
  
-   fetchCrate = callPackage ../build-support/rust/fetchcrate.nix { };
+   librsync_0_9 = callPackage ../development/libraries/librsync/0.9.nix { };
  
-+  fetchFromGitea = callPackage ../build-support/fetchgitea { };
++  librttopo = callPackage ../development/libraries/librttopo { };
 +
-   fetchFromGitHub = callPackage ../build-support/fetchgithub {};
+   libs3 = callPackage ../development/libraries/libs3 { };
  
-   fetchFromBitbucket = callPackage ../build-support/fetchbitbucket {};
+   libschrift = callPackage ../development/libraries/libschrift { };
