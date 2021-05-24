@@ -1,32 +1,17 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: ati drivers are no longer supported by any kernel >=4.1
-Date: Mon, 24 May 2021 12:16:31 +0000
-Message-ID: <123972.c847003110@nixpkgs.nixlore.dev>
-In-Reply-To: <123972@nixpkgs.nixlore.dev>
-References: <123972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] staticjinja: 1.0.4 -> 2.0.0
+Date: Mon, 24 May 2021 12:18:45 +0000
+Message-ID: <124043.c847004169@nixpkgs.nixlore.dev>
+In-Reply-To: <124043@nixpkgs.nixlore.dev>
+References: <124043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123972#issuecomment-847003110
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124043#issuecomment-847004169
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mudrii Just took a look at your config, the workaround isn't working because it isn't applied to the unstable channel that is imported here: https://github.com/mudrii/nixlenovodot/blob/master/configuration.nix#L9 .
-It should look like this:
-```nix
-let
-  unstable = import <unstable> {
-    config.allowUnfree = true;
-    overlays = [
-      (_: prev: {
+I also did
 
-        prev.linuxPackagesFor = kernel:
-          (prev.linuxPackagesFor kernel).extend (_: _: { ati_drivers_x11 = null; });
-
-      })
-    ];
-  };
-in
-```
-Alos can you post the output of `nix-shell -p nix-info --run "nix-info -m"` again (after updating yout channels), would be good to know what nixpkgs revision this happens on.
+> * [x] Added a release notes entry if the change is major or breaking
