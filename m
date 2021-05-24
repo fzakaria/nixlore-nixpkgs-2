@@ -1,15 +1,15 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "DaveWM" <DaveWM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitkraken: 7.6.0 -> 7.6.1
-Date: Mon, 24 May 2021 09:41:57 +0000
-Message-ID: <124039.c846920609@nixpkgs.nixlore.dev>
-In-Reply-To: <124039@nixpkgs.nixlore.dev>
-References: <124039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] 1config: init at 0.21.0
+Date: Mon, 24 May 2021 09:46:22 +0000
+Message-ID: <123716.c846923070@nixpkgs.nixlore.dev>
+In-Reply-To: <123716@nixpkgs.nixlore.dev>
+References: <123716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124039#issuecomment-846920609
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123716#issuecomment-846923070
+X-GitHub-Login: DaveWM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds and works fine :+1:
+Sorry @SuperSandro2000, I messed up when I was splitting up my commit and accidentally pushed some (broken) changes I'd made to try and build the binaries from source. I've fixed it now, apologies for that!
