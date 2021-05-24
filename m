@@ -1,32 +1,53 @@
-From: "sophrosyne97" <sophrosyne97@users.noreply.github.com>
+From: "sophrosyne97" <joshuaortiz@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dpdk: 20.05 -> 21.05
-Date: Mon, 24 May 2021 00:51:50 +0000
-Message-ID: <124216@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dpdk: 20.05 -> 21.05
+Date: Mon, 24 May 2021 00:51:51 +0000
+Message-ID: <124216.patch.8ad77f3566c2@nixpkgs.nixlore.dev>
+In-Reply-To: <124216@nixpkgs.nixlore.dev>
+References: <124216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124216
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124216/commits/8ad77f3566c229a1d022a69bc43af423f6a1a265
 X-GitHub-Login: sophrosyne97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-Needed to add pyelftools to deal with new errors asking for elftools coming from the new version.
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124216
-base-commit: db9dd99b6c11c0017e8de6859f44ce5a867161ce
+ pkgs/os-specific/linux/dpdk/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/dpdk/default.nix b/pkgs/os-specific/linux/dpdk/default.nix
+index 38dac78b3fec..84b31d52e4d0 100644
+--- a/pkgs/os-specific/linux/dpdk/default.nix
++++ b/pkgs/os-specific/linux/dpdk/default.nix
+@@ -3,7 +3,7 @@
+ , fetchurl
+ , pkg-config, meson, ninja
+ , libbsd, numactl, libbpf, zlib, libelf, jansson, openssl, libpcap
+-, doxygen, python3
++, doxygen, python3, python39Packages
+ , shared ? false }:
+ 
+ let
+@@ -11,11 +11,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   name = "dpdk-${version}" + lib.optionalString mod "-${kernel.version}";
+-  version = "20.05";
++  version = "21.05";
+ 
+   src = fetchurl {
+     url = "https://fast.dpdk.org/rel/dpdk-${version}.tar.xz";
+-    sha256 = "0h0xv2zwb91b9n29afg5ihn06a8q28in64hag2f112kc19f79jj8";
++    sha256 = "02rgq7pb1vzjbqn3r2cjy1ydzkdylr71izp5hdybbkaz9jdlj4hy";
+   };
+ 
+   nativeBuildInputs = [
+@@ -25,6 +25,7 @@ in stdenv.mkDerivation rec {
+     pkg-config
+     python3
+     python3.pkgs.sphinx
++    python39Packages.pyelftools
+   ];
+   buildInputs = [
+     jansson
