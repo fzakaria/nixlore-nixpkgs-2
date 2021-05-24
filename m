@@ -1,12 +1,12 @@
 From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] gnomeExtensions.timepp: Remove manual packaging
-Date: Mon, 24 May 2021 23:07:58 +0000
-Message-ID: <124315.patch.c5aa58a0156a@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] gnomeExtensions.noannoyance: Remove manual packaging
+Date: Mon, 24 May 2021 23:07:59 +0000
+Message-ID: <124315.patch.33cf6530fef7@nixpkgs.nixlore.dev>
 In-Reply-To: <124315@nixpkgs.nixlore.dev>
 References: <124315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315/commits/c5aa58a0156a7474b93197f5c4565a7311dd6c05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315/commits/33cf6530fef7481a6d77c82ac7193cbe38f32c17
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,53 +14,56 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../gnome/extensions/manuallyPackaged.nix     |  1 -
- .../gnome/extensions/timepp/default.nix       | 28 -------------------
- 2 files changed, 29 deletions(-)
- delete mode 100644 pkgs/desktops/gnome/extensions/timepp/default.nix
+ .../gnome/extensions/noannoyance/default.nix  | 31 -------------------
+ 2 files changed, 32 deletions(-)
+ delete mode 100644 pkgs/desktops/gnome/extensions/noannoyance/default.nix
 
 diff --git a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-index 98841b73ddef..487048be821e 100644
+index 487048be821e..70b2e3d8da9a 100644
 --- a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
 +++ b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-@@ -30,7 +30,6 @@
-   "system-monitor@paradoxxx.zero.gmail.com" = callPackage ./system-monitor { };
-   "taskwhisperer-extension@infinicode.de" = callPackage ./taskwhisperer { };
-   "tilingnome@rliang.github.com" = callPackage ./tilingnome { };
--  "timepp@zagortenay333" = callPackage ./timepp { };
-   "TopIcons@phocean.net" = callPackage ./topicons-plus { };
-   "unite@hardpixel.eu" = callPackage ./unite { };
-   "window-corner-preview@fabiomereu.it" = callPackage ./window-corner-preview { };
-diff --git a/pkgs/desktops/gnome/extensions/timepp/default.nix b/pkgs/desktops/gnome/extensions/timepp/default.nix
+@@ -22,7 +22,6 @@
+   "material-shell@papyelgringo" = callPackage ./material-shell { };
+   "mprisindicatorbutton@JasonLG1979.github.io" = callPackage ./mpris-indicator-button { };
+   "nightthemeswitcher@romainvigier.fr" = callPackage ./night-theme-switcher { };
+-  "noannoyance@daase.net" = callPackage ./noannoyance { };
+   "no-title-bar@jonaspoehler.de" = callPackage ./no-title-bar { };
+   "paperwm@hedning:matrix.org" = callPackage ./paperwm { };
+   "pidgin@muffinmad" = callPackage ./pidgin-im-integration { };
+diff --git a/pkgs/desktops/gnome/extensions/noannoyance/default.nix b/pkgs/desktops/gnome/extensions/noannoyance/default.nix
 deleted file mode 100644
-index cb4234a2513c..000000000000
---- a/pkgs/desktops/gnome/extensions/timepp/default.nix
+index 1a53e6abd550..000000000000
+--- a/pkgs/desktops/gnome/extensions/noannoyance/default.nix
 +++ /dev/null
-@@ -1,28 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, gnome }:
+@@ -1,31 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchFromGitHub }:
 -
 -stdenv.mkDerivation rec {
--  pname = "gnome-shell-extension-timepp";
--  version = "unstable-2020-03-15";
+-  pname = "gnome-shell-extension-noannoyance";
+-  version = "unstable-2021-01-17";
 -
 -  src = fetchFromGitHub {
--    owner = "zagortenay333";
--    repo = "timepp__gnome";
--    rev = "34ae477a51267cc1e85992a80cf85a1a7b7005c1";
--    sha256 = "1v0xbrp0x5dwizscxh7h984pax4n92bj8iyw3qvjk27ynpxq8ag1";
+-    owner = "BjoernDaase";
+-    repo = "noannoyance";
+-    rev = "f6e76916336aee2f7c4141796f3c40c870d2b347";
+-    sha256 = "1iy3nif8rjjcwf83fg9ds93fi7vmhliynmlwqnx036s3msmxvgs3";
 -  };
 -
--  uuid = "timepp@zagortenay333";
+-  uuid = "noannoyance@daase.net";
+-
+-  dontBuild = true;
+-
 -  installPhase = ''
--    runHook preInstall
 -    mkdir -p $out/share/gnome-shell/extensions/${uuid}
--    cp -r . $out/share/gnome-shell/extensions/${uuid}
--    runHook postInstall
+-    cp metadata.json extension.js $out/share/gnome-shell/extensions/${uuid}
 -  '';
 -
 -  meta = with lib; {
--    description = "A todo.txt manager, time tracker, timer, stopwatch, pomodoro, and alarms gnome-shell extension.";
--    homepage = "https://github.com/zagortenay333/timepp__gnome";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ svsdep ];
+-    description = "Removes the 'Window is ready' notification and puts the window into focus";
+-    homepage = "https://github.com/BjoernDaase/noannoyance";
+-    license = licenses.gpl2Only;
+-    maintainers = with maintainers; [ tu-maurice ];
 -  };
 -}
