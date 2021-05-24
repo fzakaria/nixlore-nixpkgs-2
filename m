@@ -1,15 +1,663 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redis: enable pie
-Date: Mon, 24 May 2021 11:21:31 +0000
-Message-ID: <124189.merged.1621855291@nixpkgs.nixlore.dev>
-In-Reply-To: <124189@nixpkgs.nixlore.dev>
-References: <124189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite: 3.35.2 -> 3.35.5
+Date: Mon, 24 May 2021 11:22:29 +0000
+Message-ID: <124242.c846976546@nixpkgs.nixlore.dev>
+In-Reply-To: <124242@nixpkgs.nixlore.dev>
+References: <124242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124189
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124242#issuecomment-846976546
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d59217b5f88511d3b051c5f3f041d7bd13207ccc.
+Result of `nixpkgs-review pr 124242` at 33fe2e96 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1613 packages marked as broken and skipped:
+
+- Literate
+- OVMF-CSM
+- acl2
+- adoptopenjdk-hotspot-bin-13
+- adoptopenjdk-hotspot-bin-14
+- adoptopenjdk-jre-hotspot-bin-13
+- adoptopenjdk-jre-hotspot-bin-14
+- agdaPackages.iowa-stdlib
+- airtame
+- aldor
+- ...
+
+  24484 packages skipped due to time constraints:
+
+- AusweisApp2
+- CHOWTapeModel
+- DisnixWebService
+- EBTKS
+- EmptyEpsilon
+- Fabric (python38Packages.Fabric)
+- LAStools
+- LASzip
+- LASzip2
+- MACS2
+- ...
+
+  277 packages built successfully:
+
+- asciidoc
+- cacert
+- dav1d
+- docbook2x
+- docutils (python38Packages.docutils)
+- fpp
+- fribidi
+- giflib
+- gnu-efi
+- python3 (gnuradioPackages.python ,python38 ,python38Packages.python ,sourcehut.python)
+- itstool
+- jpylyzer (python38Packages.jpylyzer)
+- kmod
+- libapparmor
+- libevdev
+- libglvnd
+- libsysprof-capture
+- libvdpau
+- meson
+- mobile-broadband-provider-info
+- mpvScripts.sponsorblock
+- ninja
+- opensp
+- pciutils
+- python38Packages.Babel
+- python38Packages.Mako
+- python38Packages.alabaster
+- python38Packages.apipkg
+- python38Packages.appdirs
+- python38Packages.async-timeout
+- python38Packages.async_generator
+- python38Packages.atomicwrites
+- python38Packages.attrs
+- python38Packages.automat
+- python38Packages.backcall
+- python38Packages.backports-entry-points-selectable
+- python38Packages.blinker
+- python38Packages.brotli
+- python38Packages.certifi
+- python38Packages.click
+- python38Packages.cloudpickle
+- python38Packages.colorama
+- python38Packages.constantly
+- python38Packages.cookies
+- python38Packages.coverage
+- python38Packages.cppy
+- python38Packages.cycler
+- python38Packages.dateutil (python38Packages.python-dateutil)
+- python38Packages.decorator
+- python38Packages.distlib
+- python38Packages.django (python38Packages.django_2)
+- python38Packages.ecdsa
+- python38Packages.eradicate
+- python38Packages.execnet
+- python38Packages.extras
+- python38Packages.filelock
+- python38Packages.flake8
+- python38Packages.flaky
+- python38Packages.flit-core
+- python38Packages.freezegun
+- python38Packages.greenlet
+- python38Packages.gunicorn
+- python38Packages.gyp
+- python38Packages.hyperlink
+- python38Packages.idna
+- python38Packages.imagesize
+- python38Packages.importlib-metadata
+- python38Packages.incremental
+- python38Packages.iniconfig
+- python38Packages.intreehooks
+- python38Packages.ipython_genutils
+- python38Packages.iso8601
+- python38Packages.itsdangerous
+- python38Packages.jdcal
+- python38Packages.jinja2
+- python38Packages.jupyterlab-pygments
+- python38Packages.lazy-object-proxy
+- python38Packages.libevdev
+- python38Packages.libselinux
+- python38Packages.libxml2
+- python38Packages.libxslt
+- python38Packages.linecache2
+- python38Packages.m2r
+- python38Packages.markupsafe
+- python38Packages.mccabe
+- python38Packages.mistune (python38Packages.mistune_0_8)
+- python38Packages.mock
+- python38Packages.more-itertools
+- python38Packages.nest-asyncio
+- python38Packages.nose
+- python38Packages.olefile
+- python38Packages.ordereddict
+- python38Packages.outcome
+- python38Packages.packaging
+- python38Packages.pandocfilters
+- python38Packages.pbr
+- python38Packages.pep517
+- python38Packages.pexpect
+- python38Packages.pip
+- python38Packages.pkgconfig
+- python38Packages.pluggy
+- python38Packages.pretend
+- python38Packages.prometheus_client
+- python38Packages.psutil
+- python38Packages.ptyprocess
+- python38Packages.py
+- python38Packages.pyasn1
+- python38Packages.pycodestyle
+- python38Packages.pycparser
+- python38Packages.pyflakes
+- python38Packages.pygments
+- python38Packages.pyhamcrest
+- python38Packages.pyparsing
+- python38Packages.pyperf
+- python38Packages.pysocks
+- python38Packages.pytest (python38Packages.pytest_6)
+- python38Packages.pytest-asyncio
+- python38Packages.pytestcov (python38Packages.pytest-cov)
+- python38Packages.pytest-expect
+- python38Packages.pytest-flake8
+- python38Packages.pytest-forked
+- python38Packages.pytest-freezegun
+- python38Packages.pytest-mock
+- python38Packages.pytestrunner (python38Packages.pytest-runner)
+- python38Packages.pytest-subtests
+- python38Packages.python_mimeparse
+- python38Packages.pytoml
+- python38Packages.pytz
+- python38Packages.ruamel-base (python38Packages.ruamel_base)
+- python38Packages.semantic-version
+- python38Packages.setuptools
+- python38Packages.setuptools-rust
+- python38Packages.setuptools-scm (python38Packages.setuptools_scm)
+- python38Packages.simplejson
+- python38Packages.six
+- python38Packages.smartypants
+- python38Packages.sortedcontainers
+- python38Packages.soupsieve
+- python38Packages.sphinxcontrib-applehelp
+- python38Packages.sphinxcontrib-devhelp
+- python38Packages.sphinxcontrib-htmlhelp
+- python38Packages.sphinxcontrib-jsmath
+- python38Packages.sphinxcontrib-qthelp
+- python38Packages.sphinxcontrib-serializinghtml
+- python38Packages.sphinxcontrib-websupport
+- python38Packages.sqlparse
+- python38Packages.tappy
+- python38Packages.testpath
+- python38Packages.text-unidecode
+- python38Packages.toml
+- python38Packages.tomlkit
+- python38Packages.tornado
+- python38Packages.traceback2
+- python38Packages.typing-extensions
+- python38Packages.typogrify
+- python38Packages.u-msgpack-python
+- python38Packages.ukpostcodeparser
+- python38Packages.unittest2
+- python38Packages.urllib3
+- python38Packages.vcversioner
+- python38Packages.wcwidth
+- python38Packages.webencodings
+- python38Packages.wheel
+- python38Packages.wrapt
+- python38Packages.xlwt
+- python38Packages.zipp
+- python38Packages.zope_event
+- python38Packages.zope_interface
+- python39 (python39Packages.python)
+- python39Packages.alabaster
+- python39Packages.appdirs
+- python39Packages.async-timeout
+- python39Packages.atomicwrites
+- python39Packages.attrs
+- python39Packages.automat
+- python39Packages.certifi
+- python39Packages.colorama
+- python39Packages.constantly
+- python39Packages.coverage
+- python39Packages.dateutil (python39Packages.python-dateutil)
+- python39Packages.distlib
+- python39Packages.docutils
+- python39Packages.eradicate
+- python39Packages.extras
+- python39Packages.filelock
+- python39Packages.greenlet
+- python39Packages.imagesize
+- python39Packages.importlib-metadata
+- python39Packages.incremental
+- python39Packages.iniconfig
+- python39Packages.itsdangerous
+- python39Packages.linecache2
+- python39Packages.m2r
+- python39Packages.markupsafe
+- python39Packages.mistune (python39Packages.mistune_0_8)
+- python39Packages.mock
+- python39Packages.more-itertools
+- python39Packages.nose
+- python39Packages.olefile
+- python39Packages.outcome
+- python39Packages.packaging
+- python39Packages.pbr
+- python39Packages.pexpect
+- python39Packages.pip
+- python39Packages.pkgconfig
+- python39Packages.pluggy
+- python39Packages.pretend
+- python39Packages.psutil
+- python39Packages.ptyprocess
+- python39Packages.py
+- python39Packages.pyasn1
+- python39Packages.pycodestyle
+- python39Packages.pycparser
+- python39Packages.pyflakes
+- python39Packages.pygments
+- python39Packages.pyparsing
+- python39Packages.pyperf
+- python39Packages.pysocks
+- python39Packages.python_mimeparse
+- python39Packages.pytz
+- python39Packages.ruamel-base (python39Packages.ruamel_base)
+- python39Packages.semantic-version
+- python39Packages.setuptools
+- python39Packages.setuptools-rust
+- python39Packages.setuptools-scm (python39Packages.setuptools_scm)
+- python39Packages.six
+- python39Packages.sortedcontainers
+- python39Packages.soupsieve
+- python39Packages.sphinxcontrib-applehelp
+- python39Packages.sphinxcontrib-devhelp
+- python39Packages.sphinxcontrib-htmlhelp
+- python39Packages.sphinxcontrib-jsmath
+- python39Packages.sphinxcontrib-qthelp
+- python39Packages.sphinxcontrib-serializinghtml
+- python39Packages.sphinxcontrib-websupport
+- python39Packages.testpath
+- python39Packages.toml
+- python39Packages.tornado
+- python39Packages.traceback2
+- python39Packages.typing-extensions
+- python39Packages.u-msgpack-python
+- python39Packages.ukpostcodeparser
+- python39Packages.unittest2
+- python39Packages.vcversioner
+- python39Packages.wcwidth
+- python39Packages.wheel
+- python39Packages.zipp
+- python39Packages.zope_event
+- python39Packages.zope_interface
+- sqlite
+- subdl
+- waf
+- xhtml1
+- xkeyboard_config (xorg.xkeyboardconfig)
+- xmlto
+- xorg.libICE
+- xorg.libX11
+- xorg.libXau
+- xorg.libXcomposite
+- xorg.libXcursor
+- xorg.libXdmcp
+- xorg.libXext
+- xorg.libXfixes
+- xorg.libXi
+- xorg.libXinerama
+- xorg.libXrandr
+- xorg.libXrender
+- xorg.libXtst
+- xorg.libXxf86vm
+- xorg.libxcb
+- xorg.xcbproto
+- xorg.xcbutil
+- xorg.xcbutilimage
+- xorg.xcbutilkeysyms
+- xorg.xcbutilrenderutil
+- xorg.xcbutilwm
+- xorg.xorgproto
+
+--------
+
+Result of `nixpkgs-review pr 124242` at 33fe2e96 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1476 packages marked as broken and skipped:
+
+- adobe-reader
+- adoptopenjdk-hotspot-bin-13
+- adoptopenjdk-hotspot-bin-14
+- adoptopenjdk-jre-hotspot-bin-13
+- adoptopenjdk-jre-hotspot-bin-14
+- adoptopenjdk-jre-openj9-bin-13
+- adoptopenjdk-jre-openj9-bin-14
+- adoptopenjdk-openj9-bin-13
+- adoptopenjdk-openj9-bin-14
+- agdaPackages.iowa-stdlib
+- ...
+
+  27460 packages skipped due to time constraints:
+
+- AusweisApp2
+- CHOWTapeModel
+- DisnixWebService
+- EBTKS
+- EmptyEpsilon
+- Fabric (python38Packages.Fabric)
+- LAStools
+- LASzip
+- LASzip2
+- Literate
+- ...
+
+  283 packages built successfully:
+
+- asciidoc
+- cacert
+- dav1d
+- docbook2x
+- docutils (python38Packages.docutils)
+- fribidi
+- giflib
+- gnu-efi
+- python3 (gnuradioPackages.python ,python38 ,python38Packages.python ,sourcehut.python)
+- itstool
+- jpylyzer (python38Packages.jpylyzer)
+- kmod
+- libGL
+- libapparmor
+- libevdev
+- libglvnd
+- libsysprof-capture
+- libvdpau
+- meson
+- mobile-broadband-provider-info
+- ninja
+- opensp
+- pciutils
+- python38Packages.Babel
+- python38Packages.Mako
+- python38Packages.alabaster
+- python38Packages.apipkg
+- python38Packages.appdirs
+- python38Packages.async-timeout
+- python38Packages.async_generator
+- python38Packages.atomicwrites
+- python38Packages.attrs
+- python38Packages.automat
+- python38Packages.backports-entry-points-selectable
+- python38Packages.blinker
+- python38Packages.bootstrapped-pip
+- python38Packages.brotli
+- python38Packages.certifi
+- python38Packages.click
+- python38Packages.cloudpickle
+- python38Packages.colorama
+- python38Packages.constantly
+- python38Packages.cookies
+- python38Packages.coverage
+- python38Packages.cppy
+- python38Packages.cycler
+- python38Packages.dateutil (python38Packages.python-dateutil)
+- python38Packages.decorator
+- python38Packages.distlib
+- python38Packages.django (python38Packages.django_2)
+- python38Packages.eradicate
+- python38Packages.execnet
+- python38Packages.extras
+- python38Packages.filelock
+- python38Packages.flake8
+- python38Packages.flaky
+- python38Packages.flit-core
+- python38Packages.freezegun
+- python38Packages.greenlet
+- python38Packages.gunicorn
+- python38Packages.gyp
+- python38Packages.hyperlink
+- python38Packages.idna
+- python38Packages.imagesize
+- python38Packages.importlib-metadata
+- python38Packages.incremental
+- python38Packages.iniconfig
+- python38Packages.intreehooks
+- python38Packages.iso8601
+- python38Packages.itsdangerous
+- python38Packages.jinja2
+- python38Packages.lazy-object-proxy
+- python38Packages.libevdev
+- python38Packages.libselinux
+- python38Packages.libxml2
+- python38Packages.libxslt
+- python38Packages.linecache2
+- python38Packages.m2r
+- python38Packages.markupsafe
+- python38Packages.mccabe
+- python38Packages.mistune (python38Packages.mistune_0_8)
+- python38Packages.mock
+- python38Packages.mongoengine
+- python38Packages.more-itertools
+- python38Packages.nose
+- python38Packages.olefile
+- python38Packages.outcome
+- python38Packages.packaging
+- python38Packages.pbr
+- python38Packages.pep517
+- python38Packages.pexpect
+- python38Packages.pip
+- python38Packages.pipBuildHook
+- python38Packages.pipInstallHook
+- python38Packages.pkgconfig
+- python38Packages.pluggy
+- python38Packages.pretend
+- python38Packages.psutil
+- python38Packages.ptyprocess
+- python38Packages.py
+- python38Packages.pyasn1
+- python38Packages.pycodestyle
+- python38Packages.pycparser
+- python38Packages.pyflakes
+- python38Packages.pygments
+- python38Packages.pyhamcrest
+- python38Packages.pymongo
+- python38Packages.pyparsing
+- python38Packages.pysocks
+- python38Packages.pytest (python38Packages.pytest_6)
+- python38Packages.pytest-asyncio
+- python38Packages.pytestcov (python38Packages.pytest-cov)
+- python38Packages.pytest-expect
+- python38Packages.pytest-forked
+- python38Packages.pytest-freezegun
+- python38Packages.pytest-mock
+- python38Packages.pytestrunner (python38Packages.pytest-runner)
+- python38Packages.pytest-subtests
+- python38Packages.pytestCheckHook
+- python38Packages.pythonCatchConflictsHook
+- python38Packages.pythonImportsCheckHook
+- python38Packages.pythonRecompileBytecodeHook
+- python38Packages.python_mimeparse
+- python38Packages.pytoml
+- python38Packages.pytz
+- python38Packages.recursivePthLoader
+- python38Packages.rednose
+- python38Packages.ruamel-base (python38Packages.ruamel_base)
+- python38Packages.semantic-version
+- python38Packages.setuptools
+- python38Packages.setuptools-rust
+- python38Packages.setuptools-scm (python38Packages.setuptools_scm)
+- python38Packages.setuptoolsBuildHook
+- python38Packages.setuptoolsCheckHook
+- python38Packages.simplejson
+- python38Packages.six
+- python38Packages.smartypants
+- python38Packages.sortedcontainers
+- python38Packages.soupsieve
+- python38Packages.sphinxcontrib-applehelp
+- python38Packages.sphinxcontrib-devhelp
+- python38Packages.sphinxcontrib-htmlhelp
+- python38Packages.sphinxcontrib-jsmath
+- python38Packages.sphinxcontrib-qthelp
+- python38Packages.sphinxcontrib-serializinghtml
+- python38Packages.sphinxcontrib-websupport
+- python38Packages.sqlparse
+- python38Packages.tappy
+- python38Packages.termstyle
+- python38Packages.testpath
+- python38Packages.text-unidecode
+- python38Packages.toml
+- python38Packages.tomlkit
+- python38Packages.tornado
+- python38Packages.traceback2
+- python38Packages.typing-extensions
+- python38Packages.typogrify
+- python38Packages.u-msgpack-python
+- python38Packages.ukpostcodeparser
+- python38Packages.unittest2
+- python38Packages.urllib3
+- python38Packages.wcwidth
+- python38Packages.webencodings
+- python38Packages.wheel
+- python38Packages.wheelUnpackHook
+- python38Packages.wrapPython
+- python38Packages.wrapt
+- python38Packages.zipp
+- python38Packages.zope_event
+- python38Packages.zope_interface
+- python39 (python39Packages.python)
+- python39Packages.alabaster
+- python39Packages.appdirs
+- python39Packages.async-timeout
+- python39Packages.atomicwrites
+- python39Packages.attrs
+- python39Packages.bootstrapped-pip
+- python39Packages.certifi
+- python39Packages.colorama
+- python39Packages.constantly
+- python39Packages.coverage
+- python39Packages.dateutil (python39Packages.python-dateutil)
+- python39Packages.distlib
+- python39Packages.docutils
+- python39Packages.eggInstallHook
+- python39Packages.eradicate
+- python39Packages.extras
+- python39Packages.filelock
+- python39Packages.greenlet
+- python39Packages.imagesize
+- python39Packages.importlib-metadata
+- python39Packages.incremental
+- python39Packages.iniconfig
+- python39Packages.itsdangerous
+- python39Packages.linecache2
+- python39Packages.markupsafe
+- python39Packages.mock
+- python39Packages.more-itertools
+- python39Packages.nose
+- python39Packages.olefile
+- python39Packages.outcome
+- python39Packages.packaging
+- python39Packages.pbr
+- python39Packages.pexpect
+- python39Packages.pip
+- python39Packages.pipBuildHook
+- python39Packages.pipInstallHook
+- python39Packages.pkgconfig
+- python39Packages.pluggy
+- python39Packages.pretend
+- python39Packages.psutil
+- python39Packages.ptyprocess
+- python39Packages.py
+- python39Packages.pyasn1
+- python39Packages.pycodestyle
+- python39Packages.pycparser
+- python39Packages.pyflakes
+- python39Packages.pygments
+- python39Packages.pyparsing
+- python39Packages.pysocks
+- python39Packages.pythonCatchConflictsHook
+- python39Packages.pythonImportsCheckHook
+- python39Packages.python_mimeparse
+- python39Packages.pytz
+- python39Packages.ruamel-base (python39Packages.ruamel_base)
+- python39Packages.semantic-version
+- python39Packages.setuptools
+- python39Packages.setuptools-rust
+- python39Packages.setuptools-scm (python39Packages.setuptools_scm)
+- python39Packages.setuptoolsBuildHook
+- python39Packages.setuptoolsCheckHook
+- python39Packages.six
+- python39Packages.sortedcontainers
+- python39Packages.soupsieve
+- python39Packages.sphinxcontrib-devhelp
+- python39Packages.sphinxcontrib-htmlhelp
+- python39Packages.sphinxcontrib-jsmath
+- python39Packages.sphinxcontrib-qthelp
+- python39Packages.sphinxcontrib-serializinghtml
+- python39Packages.sphinxcontrib-websupport
+- python39Packages.testpath
+- python39Packages.toml
+- python39Packages.tornado
+- python39Packages.traceback2
+- python39Packages.typing-extensions
+- python39Packages.u-msgpack-python
+- python39Packages.unittest2
+- python39Packages.wcwidth
+- python39Packages.wheel
+- python39Packages.wheelUnpackHook
+- python39Packages.wrapPython
+- python39Packages.zipp
+- python39Packages.zope_event
+- sqlite
+- waf
+- wafHook
+- woof
+- xhtml1
+- xkeyboard_config (xorg.xkeyboardconfig)
+- xmlto
+- xorg.libICE
+- xorg.libX11
+- xorg.libXau
+- xorg.libXcomposite
+- xorg.libXcursor
+- xorg.libXdmcp
+- xorg.libXext
+- xorg.libXfixes
+- xorg.libXi
+- xorg.libXinerama
+- xorg.libXrandr
+- xorg.libXrender
+- xorg.libXtst
+- xorg.libXv
+- xorg.libXxf86vm
+- xorg.libxcb
+- xorg.xcbproto
+- xorg.xcbutil
+- xorg.xcbutilimage
+- xorg.xcbutilkeysyms
+- xorg.xcbutilrenderutil
+- xorg.xcbutilwm
+- xorg.xorgproto
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/libraries/sqlite/tools.nix:19:5:
+```
+   |
+19 |     installPhase = "install -Dt $out/bin ${makeTarget}";
+   |     ^
+```
+- warning: no-uri-literals <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-uri-literals.md>
+
+URI literals are deprecated.
+Near pkgs/development/libraries/sqlite/tools.nix:23:22:
+```
+   |
+23 |       downloadPage = http://sqlite.org/download.html;
+   |                      ^
+```
