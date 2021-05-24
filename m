@@ -1,83 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rosegayming" <rosegayming@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scikit-learn: unbreak darwin
-Date: Mon, 24 May 2021 14:21:49 +0000
-Message-ID: <124255.c847076647@nixpkgs.nixlore.dev>
-In-Reply-To: <124255@nixpkgs.nixlore.dev>
-References: <124255@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] thelounge: update publicity config
+Date: Mon, 24 May 2021 14:26:46 +0000
+Message-ID: <124262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124255#issuecomment-847076647
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124262
+X-GitHub-Login: rosegayming
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124255` at 4af47234 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+The Lounge now uses the public key to set instance publicity.
 
-  23 packages marked as broken and skipped:
+###### Motivation for this change
+Private config option no longer affects instance publicity status. Updated to use new option, public
 
-- python38Packages.cnvkit
-- python38Packages.dask-ml
-- python38Packages.dask-xgboost
-- python38Packages.dftfit
-- python38Packages.ignite
-- python38Packages.mlxtend
-- python38Packages.optuna
-- python38Packages.osmnx
-- python38Packages.pygbm
-- python38Packages.shap
-- ...
+###### Things done
 
-  3 packages failed to build:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python38Packages.scikit-bio <https://gist.github.com/c54d961196909293e953d722e9c03afa>
-- python39Packages.qiskit-ignis <https://gist.github.com/51e3fba2fba697c2701a33e101e9c1ac>
-- python39Packages.scikit-bio <https://gist.github.com/a5f34d9309ab7ec39f008b511c235ae3>
-
-  22 packages skipped due to time constraints:
-
-- python38Packages.dask-glm
-- python38Packages.graspologic
-- python38Packages.hdbscan
-- python38Packages.hyppo
-- python38Packages.nilearn
-- python38Packages.pytorch-metric-learning
-- python38Packages.qiskit
-- python38Packages.qiskit-aqua
-- python38Packages.qiskit-ignis
-- python38Packages.scikit-optimize
-- ...
-
-  28 packages built successfully:
-
-- python38Packages.batchgenerators
-- python38Packages.bayesian-optimization
-- python38Packages.hmmlearn
-- python38Packages.imbalanced-learn
-- python38Packages.kmapper
-- python38Packages.librosa
-- python38Packages.lightgbm
-- python38Packages.mlrose
-- python38Packages.persim
-- python38Packages.ppscore
-- python38Packages.pynndescent
-- python38Packages.ripser
-- python38Packages.scikitlearn (python38Packages.scikit-learn)
-- python38Packages.seqeval
-- python38Packages.word2vec
-- python39Packages.batchgenerators
-- python39Packages.bayesian-optimization
-- python39Packages.hmmlearn
-- python39Packages.imbalanced-learn
-- python39Packages.kmapper
-- python39Packages.lightgbm
-- python39Packages.mlrose
-- python39Packages.persim
-- python39Packages.ppscore
-- python39Packages.ripser
-- python39Packages.scikitlearn (python39Packages.scikit-learn)
-- python39Packages.seqeval
-- python39Packages.word2vec
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124262
+base-commit: 05d9b4d61965f51e9740644a3ffc6b6a0c0b2eb8
