@@ -1,19 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element: 1.7.28 -> 1.7.29
-Date: Mon, 24 May 2021 18:29:51 +0000
-Message-ID: <124276.r667050318@nixpkgs.nixlore.dev>
-In-Reply-To: <124276@nixpkgs.nixlore.dev>
-References: <124276@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages_latest: update to 5.12
+Date: Mon, 24 May 2021 18:29:55 +0000
+Message-ID: <124281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124276#pullrequestreview-667050318
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124281
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Since the branch off of 21.05 happened, this can go directly to master.
 
-Tested the web package on a 20.09 machine, works for me.
+###### Things done
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124281
+base-commit: f0fa05742058fef85c49e132c2851940915698ef
