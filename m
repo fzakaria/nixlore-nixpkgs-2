@@ -1,27 +1,60 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element: 1.7.28 -> 1.7.29
-Date: Mon, 24 May 2021 21:54:25 +0000
-Message-ID: <124276.rc638306507@nixpkgs.nixlore.dev>
-In-Reply-To: <124276.rc638162082@nixpkgs.nixlore.dev>
-References: <124276@nixpkgs.nixlore.dev> <124276.rc638162082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdbook: 0.4.7 -> 0.4.8
+Date: Mon, 24 May 2021 21:54:29 +0000
+Message-ID: <124301.c847360724@nixpkgs.nixlore.dev>
+In-Reply-To: <124301@nixpkgs.nixlore.dev>
+References: <124301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124276#discussion_r638306507
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124301#issuecomment-847360724
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-> @@ -8,12 +8,12 @@
-> [...]
-> -  version = "1.7.28";
-> +  version = "1.7.29";
->    src = fetchFromGitHub {
->      owner = "vector-im";
->      repo = "element-desktop";
->      rev = "v${version}";
-> -    sha256 = "0p88gw1y37q35qqf94w3qlb84s2shm41n1pw5fgx0c0ymlzpl636";
-> +    sha256 = "sha256-nCtgVVOdjZ/OK8gMInBbNeuJadchDYUO2UQxEmcOm4s=";
+Result of `nixpkgs-review pr 124301` at 238cfab5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-How do you actually generate a sha256 of the old format? When I download the files and run `sha256sum` on them, I get a longer string.
+  6 packages built successfully:
+
+- hydra-unstable
+- mdbook
+- nix-direnv
+- nix-update
+- nixUnstable
+- nixpkgs-review
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `darwin`.
+Near pkgs/tools/text/mdbook/default.nix:1:61:
+```
+  |
+1 | { lib, stdenv, fetchFromGitHub, rustPlatform, CoreServices, darwin }:
+  |                                                             ^
+```
+--------
+
+Result of `nixpkgs-review pr 124301` at 238cfab5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built successfully:
+
+- hydra-unstable
+- mdbook
+- nix-direnv
+- nix-update
+- nixUnstable
+- nixpkgs-review
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `darwin`.
+Near pkgs/tools/text/mdbook/default.nix:1:61:
+```
+  |
+1 | { lib, stdenv, fetchFromGitHub, rustPlatform, CoreServices, darwin }:
+  |                                                             ^
+```
