@@ -1,54 +1,30 @@
 From: "netcrns" <jason.wing@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] postgresqlPackages.pg_rational: specify `platforms` and change formatting
-Date: Mon, 24 May 2021 12:41:28 +0000
-Message-ID: <124257.patch.227ebed78fa7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] postgresqlPackages.pg_rational: remove `pg_rational` alias
+Date: Mon, 24 May 2021 12:41:29 +0000
+Message-ID: <124257.patch.6dc30e1a1070@nixpkgs.nixlore.dev>
 In-Reply-To: <124257@nixpkgs.nixlore.dev>
 References: <124257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124257/commits/227ebed78fa7dead766c69beecce0a55080f687b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124257/commits/6dc30e1a1070608ca777d8208b04aa8785765b44
 X-GitHub-Login: netcrns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/pg_rational.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/top-level/aliases.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_rational.nix b/pkgs/servers/sql/postgresql/ext/pg_rational.nix
-index 68113a4ad75d..5cfd6240990f 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_rational.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_rational.nix
-@@ -9,15 +9,13 @@ stdenv.mkDerivation rec {
-   version = "0.0.2";
- 
-   src = fetchFromGitHub {
--    owner = "begriffs";
--    repo = "pg_rational";
--    rev = "v${version}";
-+    owner  = "begriffs";
-+    repo   = "pg_rational";
-+    rev    = "v${version}";
-     sha256 = "sha256-Sp5wuX2nP3KGyWw7MFa11rI1CPIKIWBt8nvBSsASIEw=";
-   };
- 
--  buildInputs = [
--    postgresql
--  ];
-+  buildInputs = [ postgresql ];
- 
-   installPhase = ''
-     runHook preInstall
-@@ -33,8 +31,9 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Precise fractional arithmetic for PostgreSQL";
--    homepage = "https://github.com/begriffs/pg_rational";
-+    homepage    = "https://github.com/begriffs/pg_rational";
-     maintainers = with maintainers; [ netcrns ];
--    license = licenses.mit;
-+    platforms   = postgresql.meta.platforms;
-+    license     = licenses.mit;
-   };
- }
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 13be1e3aca25..8c5a5b01c3f4 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -603,7 +603,6 @@ mapAliases ({
+   cstore_fdw = postgresqlPackages.cstore_fdw;
+   pg_hll = postgresqlPackages.pg_hll;
+   pg_cron = postgresqlPackages.pg_cron;
+-  pg_rational = postgresqlPackages.pg_rational;
+   pg_topn = postgresqlPackages.pg_topn;
+   pinentry_curses = pinentry-curses; # added 2019-10-14
+   pinentry_emacs = pinentry-emacs; # added 2019-10-14
