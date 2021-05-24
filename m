@@ -1,20 +1,27 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: fix wrong hash
-Date: Mon, 24 May 2021 17:07:29 +0000
-Message-ID: <124033.c847199293@nixpkgs.nixlore.dev>
-In-Reply-To: <124033@nixpkgs.nixlore.dev>
-References: <124033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unscd: init at 0.53
+Date: Mon, 24 May 2021 17:50:08 +0000
+Message-ID: <124019.rc638152928@nixpkgs.nixlore.dev>
+In-Reply-To: <124019.rc637527107@nixpkgs.nixlore.dev>
+References: <124019@nixpkgs.nixlore.dev> <124019.rc637527107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124033#issuecomment-847199293
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124019#discussion_r638152928
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm only getting that hash:
-```console
-$ GITLAB_RUNNER_VERSION=13.12.0; nix-prefetch-url --unpack https://gitlab.com/gitlab-org/gitlab-runner/-/archive/v$GITLAB_RUNNER_VERSION/gitlab-runner-v$GITLAB_RUNNER_VERSION.tar.gz
-path is '/nix/store/0z1r3w6wwja6hazbv8y3ws0clk92chy5-gitlab-runner-v13.12.0.tar.gz'
-01ajl7zka5fnph5zcnp3z6ir8xr81wzkam69gxazwjb3nbs642an
-```
+> diff --git a/pkgs/os-specific/linux/unscd/default.nix b/pkgs/os-specific/linux/unscd/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +      url = "https://sources.debian.org/data/main/u/${pname}/${version}-1/debian/patches/no_debug_on_invalidate";
+> +      sha256 = "0znwzb522zgikb0mm7awzpvvmy0wf5z7l3jgjlkdpgj0scxgz86w";
+> +    })
+> +    (fetchpatch {
+> +      url = "https://sources.debian.org/data/main/u/${pname}/${version}-1/debian/patches/notify_systemd_about_successful_startup";
+> +      sha256 = "1ipwmbfwm65yisy74nig9960vxpjx683l3skgxfgssfx1jb9z2mc";
+> +    })
+> +    ./remove-old-socket.diff
+
+I don't think there is any proper upstream mailing list I could link to. I sent a patch to the author's personal email address.
