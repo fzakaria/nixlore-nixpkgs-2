@@ -1,15 +1,16 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.drumstick: 2.1.1 -> 2.2.0
-Date: Mon, 24 May 2021 13:45:27 +0000
-Message-ID: <122570.merged.1621863927@nixpkgs.nixlore.dev>
-In-Reply-To: <122570@nixpkgs.nixlore.dev>
-References: <122570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] update linux_latest, add release notes
+Date: Mon, 24 May 2021 18:37:13 +0000
+Message-ID: <122598.c847248869@nixpkgs.nixlore.dev>
+In-Reply-To: <122598@nixpkgs.nixlore.dev>
+References: <122598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122570
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122598#issuecomment-847248869
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 05d9b4d61965f51e9740644a3ffc6b6a0c0b2eb8.
+Ok, branch off already happened right? So I opened https://github.com/NixOS/nixpkgs/pull/124281 against master.
+I can reopen this pr against the release-21.05 branch if this is desired, or we could wait and hope that zfs will see a stable release soon (https://github.com/openzfs/zfs/pull/12009 was merged a few days ago)?
