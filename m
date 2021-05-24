@@ -1,15 +1,16 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stellar-core: 0.5.1 -> 17.0.0
-Date: Mon, 24 May 2021 05:11:16 +0000
-Message-ID: <123294.c846742084@nixpkgs.nixlore.dev>
-In-Reply-To: <123294@nixpkgs.nixlore.dev>
-References: <123294@nixpkgs.nixlore.dev>
+Subject: Re: Neovide: Build against amdvlk
+Date: Mon, 24 May 2021 06:15:38 +0000
+Message-ID: <123262.c846778627@nixpkgs.nixlore.dev>
+In-Reply-To: <123262@nixpkgs.nixlore.dev>
+References: <123262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123294#issuecomment-846742084
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123262#issuecomment-846778627
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At this point everything seems fine (it builds with a reliable hash, it runs), except the version `stellar-core` thinks it is at is wrong, probably due to the removal of `.git` (which is where the hash failures came from). It tells you it's at version 0.1. Looking for a workaround now.
+radv is the default driver which I also use. I tried amdvlk and had also no issues.
+Does the application vkcube from package vulkan-tools run on your system?
