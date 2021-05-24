@@ -1,19 +1,27 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glibc: allow to build position-independent static executable
-Date: Mon, 24 May 2021 06:29:09 +0000
-Message-ID: <123989.r666432710@nixpkgs.nixlore.dev>
-In-Reply-To: <123989@nixpkgs.nixlore.dev>
-References: <123989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdfonts-patcher: init at v2.1.0
+Date: Mon, 24 May 2021 06:29:46 +0000
+Message-ID: <124042.rc637718482@nixpkgs.nixlore.dev>
+In-Reply-To: <124042.patch.62c44350f3ce@nixpkgs.nixlore.dev>
+References: <124042@nixpkgs.nixlore.dev> <124042.patch.62c44350f3ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123989#pullrequestreview-666432710
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124042#discussion_r637718482
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/data/fonts/nerdfonts-patcher/wrapper.nix b/pkgs/data/fonts/nerdfonts-patcher/wrapper.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +, fontName ? null
+> +, glyphFlags ? "-c"
+> +}:
+> +
+> +# assert fontPackage != null;
+> +# assert fontName != null;
+> +
+> +stdenv.mkDerivation rec {
 
-I think something like my comment would make it easier to understand, but that aside LGTM.
-
-Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>
+Use runCommand instead of mkDerivation.
