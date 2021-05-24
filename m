@@ -1,31 +1,38 @@
-From: "sophrosyne97" <sophrosyne97@users.noreply.github.com>
+From: "sophrosyne97" <joshuaortiz@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pinball: fix build error
-Date: Mon, 24 May 2021 21:43:43 +0000
-Message-ID: <124304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pinball: fix build error
+Date: Mon, 24 May 2021 21:43:44 +0000
+Message-ID: <124304.patch.02dd95d8dfcb@nixpkgs.nixlore.dev>
+In-Reply-To: <124304@nixpkgs.nixlore.dev>
+References: <124304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124304/commits/02dd95d8dfcb45ae6892689e431ed6d4d4380c8a
 X-GitHub-Login: sophrosyne97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124304
-base-commit: 5ba789eeca29a85144d1b611e52d09b132bedd91
+ pkgs/games/pinball/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/pinball/default.nix b/pkgs/games/pinball/default.nix
+index b7abf1dac8cb..a6b4b6c435c8 100644
+--- a/pkgs/games/pinball/default.nix
++++ b/pkgs/games/pinball/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, autoreconfHook, pkg-config
+-, libglvnd, SDL, SDL_image, SDL_mixer, xorg
++, libglvnd, SDL, SDL_image, SDL_mixer, xorg, automake
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+     sed -i 's/^AUTOMAKE_OPTIONS = gnu$/AUTOMAKE_OPTIONS = foreign/' Makefile.am
+   '';
+ 
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
++  nativeBuildInputs = [ automake autoreconfHook pkg-config ];
+   buildInputs = [ libglvnd SDL SDL_image SDL_mixer xorg.libSM ];
+   strictDeps = true;
+ 
