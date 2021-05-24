@@ -1,19 +1,17 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "codygman" <codygman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kooha: 1.1.3 -> 1.2.1
-Date: Mon, 24 May 2021 04:01:27 +0000
-Message-ID: <124222.c846715197@nixpkgs.nixlore.dev>
-In-Reply-To: <124222@nixpkgs.nixlore.dev>
-References: <124222@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: nixos-rebuild fails with memory allocation for gzip -d
+Date: Mon, 24 May 2021 04:11:42 +0000
+Message-ID: <124215.c846718345@nixpkgs.nixlore.dev>
+In-Reply-To: <124215@nixpkgs.nixlore.dev>
+References: <124215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124222#issuecomment-846715197
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124215#issuecomment-846718345
+X-GitHub-Login: codygman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124222` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I'm having this issue after updating my flake inputs recently. The computer I'm having this issue on also uses 32GB of RAM.
 
-  1 package built:
-
-- kooha
+I have another computer using the same flake that builds it fine and has 16GB of RAM.
