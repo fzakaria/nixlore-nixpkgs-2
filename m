@@ -1,19 +1,31 @@
-From: "gytis-ivaskevicius" <gytis-ivaskevicius@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Revert nixExperimental / nixFlakes changes and deprecate nixFlakes attribute
-Date: Mon, 24 May 2021 11:14:10 +0000
-Message-ID: <123898.c846971979@nixpkgs.nixlore.dev>
-In-Reply-To: <123898@nixpkgs.nixlore.dev>
-References: <123898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] containerd: 1.5.1 -> 1.5.2, use buildGoModule
+Date: Mon, 24 May 2021 11:28:42 +0000
+Message-ID: <123741.rc637878268@nixpkgs.nixlore.dev>
+In-Reply-To: <123741.patch.93894a0e2ced@nixpkgs.nixlore.dev>
+References: <123741@nixpkgs.nixlore.dev> <123741.patch.93894a0e2ced@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123898#issuecomment-846971979
-X-GitHub-Login: gytis-ivaskevicius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123741#discussion_r637878268
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can we please have something along the lines of `pkgs.nixExperimentalFlakes`? Just to simplify the life of peeps that do use flakes (which is probably a majority of the community at this point)
+> diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
+> @@ -1,38 +1,38 @@
+> [...]
+> -    sha256 = "sha256-1u+H/gJaQhltf/pq7uaAPEUlQ5R6ZByall2neNkon8s=";
+> +    sha256 = "sha256-RDLAmPBjDHCx9al+gstUTrvKc/L0vAm8IEd/mvX5Als=";
+>    };
+>  
+> -  goPackagePath = "github.com/containerd/containerd";
+> -  outputs = [ "out" "man" ];
+> +  vendorSha256 = "sha256-f+53pRifaYXjUxrN3YVg8JHGbIUsqZSehPxGTSxS6/s=";
+> +  deleteVendor = true;
 
-I very much liked this changeset and I truly believe that it is a great addition to nixpkgs
+This builds for for me with `null`? 
 
-@edolstra
+```suggestion
+  vendorSha256 = null;
+```
