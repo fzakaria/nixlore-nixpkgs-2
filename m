@@ -1,31 +1,38 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rPackages.lwgeom: fix build
-Date: Mon, 24 May 2021 17:28:56 +0000
-Message-ID: <124279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rPackages.lwgeom: fix build
+Date: Mon, 24 May 2021 17:28:57 +0000
+Message-ID: <124279.patch.8bf4f7e2f3ac@nixpkgs.nixlore.dev>
+In-Reply-To: <124279@nixpkgs.nixlore.dev>
+References: <124279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124279/commits/8bf4f7e2f3ac9232e7e198296f4904c634848216
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix the build of the lwgeom R package/module, which is often referred as a (transitive) dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124279
-base-commit: 17f061226736b76bcb4b807cf32f22fd61d81464
+ pkgs/development/r-modules/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+index 067db74663e2..f16a6d0bb4aa 100644
+--- a/pkgs/development/r-modules/default.nix
++++ b/pkgs/development/r-modules/default.nix
+@@ -276,6 +276,7 @@ let
+     jqr = [ pkgs.jq.dev ];
+     KFKSDS = [ pkgs.gsl_1 ];
+     kza = [ pkgs.fftw.dev ];
++    lwgeom = [ pkgs.gdal pkgs.geos pkgs.proj ];
+     magick = [ pkgs.imagemagick.dev ];
+     ModelMetrics = lib.optional stdenv.isDarwin pkgs.llvmPackages.openmp;
+     mvabund = [ pkgs.gsl_1 ];
+@@ -406,6 +407,7 @@ let
+     gdtools = [ pkgs.pkg-config ];
+     jqr = [ pkgs.jq.lib ];
+     kza = [ pkgs.pkg-config ];
++    lwgeom = [ pkgs.pkg-config pkgs.proj.dev pkgs.sqlite.dev ];
+     magick = [ pkgs.pkg-config ];
+     mwaved = [ pkgs.pkg-config ];
+     odbc = [ pkgs.pkg-config ];
