@@ -1,66 +1,17 @@
-From: "Gabriel Ebner" <gebner@gebner.org>
+From: "liclac" <liclac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ccls: fix libc++ header path
-Date: Mon, 24 May 2021 10:40:55 +0000
-Message-ID: <124246.patch.eef236e8efdf@nixpkgs.nixlore.dev>
-In-Reply-To: <124246@nixpkgs.nixlore.dev>
-References: <124246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bozohttpd: init
+Date: Mon, 24 May 2021 10:42:03 +0000
+Message-ID: <124210.c846954061@nixpkgs.nixlore.dev>
+In-Reply-To: <124210@nixpkgs.nixlore.dev>
+References: <124210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124246/commits/eef236e8efdf99e4e4d61815aa9889e5b64e6bc3
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124210#issuecomment-846954061
+X-GitHub-Login: liclac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/ccls/default.nix | 12 +++---------
- pkgs/development/tools/misc/ccls/wrapper     | 13 +++++--------
- 2 files changed, 8 insertions(+), 17 deletions(-)
+Yeah, I actually used `fetchpatch` at first, but I couldn't find a way to not make the CVS headers clash other than by pulling down the patches and editing out those hunks.
 
-diff --git a/pkgs/development/tools/misc/ccls/default.nix b/pkgs/development/tools/misc/ccls/default.nix
-index 986363b83ef3..bd753016fc8b 100644
---- a/pkgs/development/tools/misc/ccls/default.nix
-+++ b/pkgs/development/tools/misc/ccls/default.nix
-@@ -21,17 +21,11 @@ stdenv.mkDerivation rec {
-     cmakeFlagsArray+=(-DCMAKE_CXX_FLAGS="-fvisibility=hidden -fno-rtti")
-   '';
- 
-+  clang = llvmPackages.clang;
-   shell = runtimeShell;
--  postFixup = ''
--    # We need to tell ccls where to find the standard library headers.
--
--    standard_library_includes="\\\"-isystem\\\", \\\"${lib.getDev stdenv.cc.libc}/include\\\""
--    standard_library_includes+=", \\\"-isystem\\\", \\\"${llvmPackages.libcxx}/include/c++/v1\\\""
--    export standard_library_includes
--
--    wrapped=".ccls-wrapped"
--    export wrapped
- 
-+  postFixup = ''
-+    export wrapped=".ccls-wrapped"
-     mv $out/bin/ccls $out/bin/$wrapped
-     substituteAll ${./wrapper} $out/bin/ccls
-     chmod --reference=$out/bin/$wrapped $out/bin/ccls
-diff --git a/pkgs/development/tools/misc/ccls/wrapper b/pkgs/development/tools/misc/ccls/wrapper
-index 155e6d4f6474..c92bc6b40d1a 100644
---- a/pkgs/development/tools/misc/ccls/wrapper
-+++ b/pkgs/development/tools/misc/ccls/wrapper
-@@ -1,12 +1,9 @@
- #! @shell@ -e
- 
--initString="--init={\"clang\":{\"extraArgs\": [@standard_library_includes@"
--
--if [ "${NIX_CFLAGS_COMPILE}" != "" ]; then
--  read -a cflags_array <<< ${NIX_CFLAGS_COMPILE}
--  initString+=$(printf ', \"%s\"' "${cflags_array[@]}")
--fi
--
--initString+="]}}"
-+printf -v extraArgs ',\"%s\"' \
-+  $(cat @clang@/nix-support/libc-cflags \
-+        @clang@/nix-support/libcxx-cxxflags) \
-+  ${NIX_CFLAGS_COMPILE}
-+initString="--init={\"clang\":{\"extraArgs\":[${extraArgs:1}]}}"
- 
- exec -a "$0" "@out@/bin/@wrapped@" "${initString}" "$@"
+It works, but it's a bit dirty, and I'd love to not do this, if anyone could tell me how.
