@@ -1,34 +1,34 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/32] arpack: fix libblas.dylib's path on darwin
-Date: Mon, 24 May 2021 22:48:59 +0000
-Message-ID: <124311.patch.6514fc8f6b61@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/32] igraph: fix libblas.dylib's path on darwin
+Date: Mon, 24 May 2021 22:49:00 +0000
+Message-ID: <124311.patch.b7e6b86c7492@nixpkgs.nixlore.dev>
 In-Reply-To: <124311@nixpkgs.nixlore.dev>
 References: <124311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124311/commits/6514fc8f6b61bffba68c9e41b7bde3f9dc1eff0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124311/commits/b7e6b86c7492c7f265197f48f8bf4f7a3cafa5a4
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1241d9fae3451b824506277174b6053a379f4db7)
+(cherry picked from commit 73df171f26f426d1e2201e04ad0a7fa556eca17b)
 ---
- pkgs/development/libraries/science/math/arpack/default.nix | 4 ++++
+ pkgs/development/libraries/igraph/default.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/development/libraries/science/math/arpack/default.nix b/pkgs/development/libraries/science/math/arpack/default.nix
-index 23e44bf28b06..a26a3bb6d8d9 100644
---- a/pkgs/development/libraries/science/math/arpack/default.nix
-+++ b/pkgs/development/libraries/science/math/arpack/default.nix
-@@ -46,6 +46,10 @@ stdenv.mkDerivation rec {
-     export OMP_NUM_THREADS=2
+diff --git a/pkgs/development/libraries/igraph/default.nix b/pkgs/development/libraries/igraph/default.nix
+index 29e12cc8541d..0c668525e927 100644
+--- a/pkgs/development/libraries/igraph/default.nix
++++ b/pkgs/development/libraries/igraph/default.nix
+@@ -96,6 +96,10 @@ stdenv.mkDerivation rec {
+     cp -r doc "$out/share"
    '';
  
 +  postFixup = lib.optionalString stdenv.isDarwin ''
-+    install_name_tool -change libblas.dylib ${blas}/lib/libblas.dylib $out/lib/libarpack.dylib
++    install_name_tool -change libblas.dylib ${blas}/lib/libblas.dylib $out/lib/libigraph.dylib
 +  '';
 +
-   meta = {
-     homepage = "https://github.com/opencollab/arpack-ng";
-     description = ''
+   meta = with lib; {
+     description = "The network analysis package";
+     homepage = "https://igraph.org/";
