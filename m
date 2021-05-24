@@ -1,13 +1,13 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] dnsname-cni: init at 1.1.1
-Date: Mon, 24 May 2021 14:11:12 +0000
-Message-ID: <124251.rc637974186@nixpkgs.nixlore.dev>
-In-Reply-To: <124251.patch.16b6e6fcb3e4@nixpkgs.nixlore.dev>
-References: <124251@nixpkgs.nixlore.dev> <124251.patch.16b6e6fcb3e4@nixpkgs.nixlore.dev>
+Date: Mon, 24 May 2021 14:13:25 +0000
+Message-ID: <124251.rc637975726@nixpkgs.nixlore.dev>
+In-Reply-To: <124251.rc637974186@nixpkgs.nixlore.dev>
+References: <124251@nixpkgs.nixlore.dev> <124251.rc637974186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124251#discussion_r637974186
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124251#discussion_r637975726
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    }];
 > +  };
 
-Will this not clash with the other PR https://github.com/NixOS/nixpkgs/pull/124248?
+It will. If one of these two get merged, I'll rebase.
