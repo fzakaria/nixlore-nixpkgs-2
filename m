@@ -1,34 +1,45 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] betterdiscordctl: 1.7.1 -> 2.0.0
-Date: Mon, 24 May 2021 00:23:55 +0000
-Message-ID: <124214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] betterdiscordctl: 1.7.1 -> 2.0.0
+Date: Mon, 24 May 2021 00:23:56 +0000
+Message-ID: <124214.patch.bb35dc9bb1b9@nixpkgs.nixlore.dev>
+In-Reply-To: <124214@nixpkgs.nixlore.dev>
+References: <124214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124214/commits/bb35dc9bb1b97a4a1ce89649d55ac3b6cb5f832d
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-`betterdiscordctl` got broken a while ago with an security update on Discord's side, this new update fixes that! This change should be backported, as the application was not functional beforehand.
-
-See https://github.com/bb010g/betterdiscordctl/releases/v2.0.0 for more details, such as the `nix=yes` option now not being required anymore :)
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124214
-base-commit: 8fe39d98e4f3f431c5fc2821d859947f0f7a114a
+ pkgs/tools/misc/betterdiscordctl/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/misc/betterdiscordctl/default.nix b/pkgs/tools/misc/betterdiscordctl/default.nix
+index e839d9ef09ce..03d9afbb7997 100644
+--- a/pkgs/tools/misc/betterdiscordctl/default.nix
++++ b/pkgs/tools/misc/betterdiscordctl/default.nix
+@@ -2,16 +2,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "betterdiscordctl";
+-  version = "1.7.1";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "bb010g";
+     repo = "betterdiscordctl";
+     rev = "v${version}";
+-    sha256 = "12c3phcfwl4p2jfh22ihm57vxw4nq5kwqirb7y4gzc91swfh5yj1";
++    sha256 = "1wys3wbcz5hq8275ia2887kr5fzz4b3gkcp56667j9k0p3k3zfac";
+   };
+ 
+-  preBuild = "sed -i 's/^nix=$/&yes/g;s/^DISABLE_UPGRADE=$/&yes/g' ./betterdiscordctl";
++  prePatch = ''
++    substituteInPlace betterdiscordctl --replace \
++      "DISABLE_SELF_UPGRADE=" "DISABLE_SELF_UPGRADE=yes"
++  '';
+ 
+   installPhase = ''
+     mkdir -p $out/bin
