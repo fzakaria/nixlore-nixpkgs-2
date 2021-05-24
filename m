@@ -1,22 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocaml csvtool: init at 2.4
-Date: Mon, 24 May 2021 13:40:57 +0000
-Message-ID: <122855.rc637953068@nixpkgs.nixlore.dev>
-In-Reply-To: <122855.rc637051885@nixpkgs.nixlore.dev>
-References: <122855@nixpkgs.nixlore.dev> <122855.rc637051885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsForQt5.drumstick: 2.1.1 -> 2.2.0
+Date: Mon, 24 May 2021 13:45:27 +0000
+Message-ID: <122570.merged.1621863927@nixpkgs.nixlore.dev>
+In-Reply-To: <122570@nixpkgs.nixlore.dev>
+References: <122570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122855#discussion_r637953068
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122570
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -230,6 +230,8 @@ let
->  
->      csv-lwt = callPackage ../development/ocaml-modules/csv/lwt.nix { };
->  
-> +    csvtool = callPackage ../development/ocaml-modules/csv/csvtool.nix { };
-
-What about removing `csvtool` from `ocamlPackages`?
+Merged into master as 05d9b4d61965f51e9740644a3ffc6b6a0c0b2eb8.
