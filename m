@@ -1,17 +1,19 @@
-From: "DianaOlympos" <DianaOlympos@users.noreply.github.com>
+From: "emanueleperuffo" <emanueleperuffo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam-packages: drop erlang R18 R19 R20
-Date: Mon, 24 May 2021 12:39:54 +0000
-Message-ID: <123333.c847014751@nixpkgs.nixlore.dev>
-In-Reply-To: <123333@nixpkgs.nixlore.dev>
-References: <123333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions.topicons-plus: enable GNOME 40 compatibility
+Date: Mon, 24 May 2021 12:52:04 +0000
+Message-ID: <123392.c847021305@nixpkgs.nixlore.dev>
+In-Reply-To: <123392@nixpkgs.nixlore.dev>
+References: <123392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123333#issuecomment-847014751
-X-GitHub-Login: DianaOlympos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123392#issuecomment-847021305
+X-GitHub-Login: emanueleperuffo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I dropped cuter, it was just an example anyway. I added a note in the release notes.
+Hi. I'm the maintainer listed in this package, but I haven't been using it since a long time because the author of this extension decided to not support it anymore (source: README in repo).
 
-This will need to be backported to the 21.05 right @jonringer ?
+I can't properly test it or promise to maintain it in the future. Feel free to change the maintainer and put your name there.
+
+The fix looks good to me, but I'm not sure what's the NixOS policy on fetching patches from PRs that haven't been merged to the main repos.
