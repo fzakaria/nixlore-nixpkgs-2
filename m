@@ -1,15 +1,16 @@
-From: "mudrii" <mudrii@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: ati drivers are no longer supported by any kernel >=4.1
-Date: Mon, 24 May 2021 13:27:55 +0000
-Message-ID: <123972.c847042471@nixpkgs.nixlore.dev>
-In-Reply-To: <123972@nixpkgs.nixlore.dev>
-References: <123972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: fix creating ./result symlink for flakes
+Date: Mon, 24 May 2021 13:28:36 +0000
+Message-ID: <123720.c847042898@nixpkgs.nixlore.dev>
+In-Reply-To: <123720@nixpkgs.nixlore.dev>
+References: <123720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123972#issuecomment-847042471
-X-GitHub-Login: mudrii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123720#issuecomment-847042898
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thx @samuelgrf   I tried all combinations and same results :(
+/marvin opt-in
+/status needs_reviewer
