@@ -1,15 +1,15 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwinfo: 21.73 -> 21.74
-Date: Mon, 24 May 2021 16:47:04 +0000
-Message-ID: <124052.c847187265@nixpkgs.nixlore.dev>
-In-Reply-To: <124052@nixpkgs.nixlore.dev>
-References: <124052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.1.0 -> 3.3.0
+Date: Mon, 24 May 2021 16:51:53 +0000
+Message-ID: <123900.c847190219@nixpkgs.nixlore.dev>
+In-Reply-To: <123900@nixpkgs.nixlore.dev>
+References: <123900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124052#issuecomment-847187265
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123900#issuecomment-847190219
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds and it works :+1:
+Interesting, yeah I got the same `0kcq7zwgbp465lx7p80l5xc50xdmydq32djzis0973hxlkgliiq6` hash between multiple computers and even on corporate VPN.
