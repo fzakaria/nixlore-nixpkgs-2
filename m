@@ -1,34 +1,46 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] GIS: random bumps
-Date: Mon, 24 May 2021 20:36:54 +0000
-Message-ID: <124299@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] fetchFromGitea: init
+Date: Mon, 24 May 2021 20:36:55 +0000
+Message-ID: <124299.patch.f96cff58df74@nixpkgs.nixlore.dev>
+In-Reply-To: <124299@nixpkgs.nixlore.dev>
+References: <124299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299/commits/f96cff58df74ba4e0e6b50d9cd2cfb8cf863b421
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-The PROJ bump breaks many packages. Maybe I should only make it use CMake for now and wait a little longer until I update it?
-
-cc @mpickering @johannesloetzsch @tollb
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124299
-base-commit: a48d4bf159076106895df685e879aff235bcbff3
+ pkgs/build-support/fetchgitea/default.nix | 7 +++++++
+ pkgs/top-level/all-packages.nix           | 2 ++
+ 2 files changed, 9 insertions(+)
+ create mode 100644 pkgs/build-support/fetchgitea/default.nix
+
+diff --git a/pkgs/build-support/fetchgitea/default.nix b/pkgs/build-support/fetchgitea/default.nix
+new file mode 100644
+index 000000000000..79804588cfe5
+--- /dev/null
++++ b/pkgs/build-support/fetchgitea/default.nix
+@@ -0,0 +1,7 @@
++# Gitea's URLs are compatible with GitHub
++
++{ lib, fetchFromGitHub }:
++
++{ domain, ... }@args:
++
++fetchFromGitHub ((removeAttrs args [ "domain" ]) // { githubBase = domain; })
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 34540ed59b1e..4c5c0b454db4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -556,6 +556,8 @@ in
+ 
+   fetchCrate = callPackage ../build-support/rust/fetchcrate.nix { };
+ 
++  fetchFromGitea = callPackage ../build-support/fetchgitea { };
++
+   fetchFromGitHub = callPackage ../build-support/fetchgithub {};
+ 
+   fetchFromBitbucket = callPackage ../build-support/fetchbitbucket {};
