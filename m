@@ -1,23 +1,40 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "euank" <euank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: fix build
-Date: Mon, 24 May 2021 09:17:51 +0000
-Message-ID: <124175.rc637806602@nixpkgs.nixlore.dev>
-In-Reply-To: <124175.rc637642610@nixpkgs.nixlore.dev>
-References: <124175@nixpkgs.nixlore.dev> <124175.rc637642610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/nix-daemon: fix sandbox-paths option"
+Date: Mon, 24 May 2021 09:18:52 +0000
+Message-ID: <124237.c846907539@nixpkgs.nixlore.dev>
+In-Reply-To: <124237@nixpkgs.nixlore.dev>
+References: <124237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124175#discussion_r637806602
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124237#issuecomment-846907539
+X-GitHub-Login: euank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-> @@ -35,6 +35,8 @@ python3Packages.buildPythonApplication rec {
->  
->      # When generating manpage, use the installed version
->      substituteInPlace doc/Makefile --replace "../bin" "$out/bin"
-> +
-> +    sed -e 's/  Stream/Stream/g' -i tests/data/mp3_expected_diff
+I had a commit for this in parallel, and I'll duplicate over the commit message from it, since it gives a little more background on why I think this is the right change:
+```
+nixos/nix-daemon: always use 'extra-sandbox-paths'
 
-Fixed!
+Using the 'cfg.sandboxPaths' option with 'sandbox-paths' doesn't
+actually seem like a good idea.
+
+The docs suggest putting things like '/dev/$x' in there, but doing so
+will break nix because it will override the default '/bin/sh=...' path,
+which is important for quite a few things.
+
+This change makes it so when a user wants to add a sandbox path,
+we always use the 'extra-' mechanism to ensure they don't lose nix's
+baked in default '/bin/sh'.
+
+This also gives consistent behavior between nix 2.3 and 2.4 for that
+setting I believe.
+
+This is motivated by a recently merged commit
+(https://github.com/NixOS/nixpkgs/pull/123970) causing a regression for
+me, where after a nixos rebuild I was unable to build derivations due to
+missing a working /bin/sh in my nix sandbox.
+```
+> Do we also need to bump nixUnstable
+
+`nixUnstable` already contains the referenced commit ("Fix appending to Setting<StringSet>"), so I don't think we have to?
