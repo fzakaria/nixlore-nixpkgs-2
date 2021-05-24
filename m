@@ -1,15 +1,15 @@
-From: "leifhelm" <leifhelm@users.noreply.github.com>
+From: "cidkidnix" <cidkidnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Neovim-qt-unwrapped is not compiling
-Date: Mon, 24 May 2021 05:34:50 +0000
-Message-ID: <124198.c846754171@nixpkgs.nixlore.dev>
-In-Reply-To: <124198@nixpkgs.nixlore.dev>
-References: <124198@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: nixos-rebuild fails with memory allocation for gzip -d
+Date: Mon, 24 May 2021 05:40:23 +0000
+Message-ID: <124215.c846756972@nixpkgs.nixlore.dev>
+In-Reply-To: <124215@nixpkgs.nixlore.dev>
+References: <124215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124198#issuecomment-846754171
-X-GitHub-Login: leifhelm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124215#issuecomment-846756972
+X-GitHub-Login: cidkidnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same problem with another CMake project on a nixos machine with flakes. CMake does work fine in the nix shell environment. It seems like that `/bin/sh` was not patched in the CMake test scripts or it is now unavailable in the build environment.
+Right I'm running a `doas nix-store --verify --check-contents` right now to see if any paths are messed up, repairing the store path that fails for me with `doas nix store repair /nix/store/path` doesn't actually do anything
