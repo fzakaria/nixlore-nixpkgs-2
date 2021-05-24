@@ -1,33 +1,53 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/version: Warn about using the default of system.stateVersion
-Date: Mon, 24 May 2021 14:10:09 +0000
-Message-ID: <124261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/version: Warn about using the default of system.stateVersion
+Date: Mon, 24 May 2021 14:10:10 +0000
+Message-ID: <124261.patch.e2703d269756@nixpkgs.nixlore.dev>
+In-Reply-To: <124261@nixpkgs.nixlore.dev>
+References: <124261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124261/commits/e2703d269756d27cff92ecb61c6da9d68ad8fdf8
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Using the default which switches every release is dangerous and potentially breaking when upgrading to a new release.
-This should be required in the future but it will only be a warning for now.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124261
-base-commit: c01480f0a32d8584e60f128b9c7fc6cb98d64ede
+ nixos/modules/misc/version.nix                 | 9 +++++++++
+ nixos/modules/testing/test-instrumentation.nix | 3 +++
+ 2 files changed, 12 insertions(+)
+
+diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+index 931201ade293..010acdb72f67 100644
+--- a/nixos/modules/misc/version.nix
++++ b/nixos/modules/misc/version.nix
+@@ -146,6 +146,15 @@ in
+       "/etc/os-release".source = initrdRelease;
+       "/etc/initrd-release".source = initrdRelease;
+     };
++
++    # We have to use `warnings` because when warning in the default of the option
++    # the warning would also be shown when building the manual since the manual
++    # has to evaluate the default.
++    #
++    # TODO Remove this and drop the default of the option so people are forced to set it.
++    # Doing this also means fixing the comment in nixos/modules/testing/test-instrumentation.nix
++    warnings = lib.optional (options.system.stateVersion.highestPrio == (lib.mkOptionDefault { }).priority)
++      "system.stateVersion is not set, defaulting to ${config.system.stateVersion}. Read why this matters on https://nixos.org/manual/nixos/stable/options.html#opt-system.stateVersion.";
+   };
+ 
+   # uses version info nixpkgs, which requires a full nixpkgs path
+diff --git a/nixos/modules/testing/test-instrumentation.nix b/nixos/modules/testing/test-instrumentation.nix
+index 81541477b9e0..4ab2578eb81e 100644
+--- a/nixos/modules/testing/test-instrumentation.nix
++++ b/nixos/modules/testing/test-instrumentation.nix
+@@ -129,6 +129,9 @@ in
+     # Make sure we use the Guest Agent from the QEMU package for testing
+     # to reduce the closure size required for the tests.
+     services.qemuGuest.package = pkgs.qemu_test.ga;
++
++    # Squelch warning about unset system.stateVersion
++    system.stateVersion = lib.mkDefault lib.trivial.release;
+   };
+ 
+ }
