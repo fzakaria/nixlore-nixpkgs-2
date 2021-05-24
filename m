@@ -1,15 +1,22 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: make `-l` overridable
-Date: Mon, 24 May 2021 09:43:53 +0000
-Message-ID: <124166.c846921706@nixpkgs.nixlore.dev>
-In-Reply-To: <124166@nixpkgs.nixlore.dev>
-References: <124166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubeone: init at 1.2.1
+Date: Mon, 24 May 2021 09:48:58 +0000
+Message-ID: <124238.c846924647@nixpkgs.nixlore.dev>
+In-Reply-To: <124238@nixpkgs.nixlore.dev>
+References: <124238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124166#issuecomment-846921706
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124238#issuecomment-846924647
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm aware of `max-jobs`, though that doesn't really help. In general all nix related builds are basically serialized due to the usage of `-l`. Just throwing a bigger `max-jobs` won't help with that, as regardless of number of jobs that nix tries to run in parallel, `make` will now do more, just because the system load is above the threshold that is dictated by `cores`.
+Result of `nixpkgs-review pr 124238` at 0efd25af run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- kubeone <https://gist.github.com/d8491d471ecb3d536fe85b1aaa0f002b>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
