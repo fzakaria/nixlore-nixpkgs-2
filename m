@@ -1,19 +1,28 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "netcrns" <netcrns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sn0int: 0.20.1 -> 0.21.1
-Date: Mon, 24 May 2021 12:39:39 +0000
-Message-ID: <124139.c847014629@nixpkgs.nixlore.dev>
-In-Reply-To: <124139@nixpkgs.nixlore.dev>
-References: <124139@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] postgresqlPackages.pg_rational: init at 0.0.2
+Date: Mon, 24 May 2021 12:41:26 +0000
+Message-ID: <124257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124139#issuecomment-847014629
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124257
+X-GitHub-Login: netcrns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124139` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-  1 package built:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- sn0int
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124257
+base-commit: 4f51b501fe6c6bd19fdefae272a42f16820f3cdd
