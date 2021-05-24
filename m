@@ -1,15 +1,16 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xh: add shell completion, xhs symlink
-Date: Mon, 24 May 2021 02:10:03 +0000
-Message-ID: <123738.c846683537@nixpkgs.nixlore.dev>
-In-Reply-To: <123738@nixpkgs.nixlore.dev>
-References: <123738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mixRelease: integrate mix2nix
+Date: Mon, 24 May 2021 02:23:42 +0000
+Message-ID: <123606.c846687229@nixpkgs.nixlore.dev>
+In-Reply-To: <123606@nixpkgs.nixlore.dev>
+References: <123606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123738#issuecomment-846683537
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123606#issuecomment-846687229
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changing the scope of this since https://github.com/NixOS/nixpkgs/pull/124034 was merged.
+One more information.
+I'm not using mixNixDeps for elixir-ls, because it has some git dependencies and as of now, mix2nix doesn't support those.
