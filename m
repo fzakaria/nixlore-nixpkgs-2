@@ -1,32 +1,66 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "Gabriel Ebner" <gebner@gebner.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ccls: fix libc++ header path
-Date: Mon, 24 May 2021 10:40:54 +0000
-Message-ID: <124246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ccls: fix libc++ header path
+Date: Mon, 24 May 2021 10:40:55 +0000
+Message-ID: <124246.patch.eef236e8efdf@nixpkgs.nixlore.dev>
+In-Reply-To: <124246@nixpkgs.nixlore.dev>
+References: <124246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124246/commits/eef236e8efdf99e4e4d61815aa9889e5b64e6bc3
 X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ccls couldn't find the `<algorithm>` header (or anything else from the C++ standard library).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124246
-base-commit: 4f51b501fe6c6bd19fdefae272a42f16820f3cdd
+ pkgs/development/tools/misc/ccls/default.nix | 12 +++---------
+ pkgs/development/tools/misc/ccls/wrapper     | 13 +++++--------
+ 2 files changed, 8 insertions(+), 17 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/ccls/default.nix b/pkgs/development/tools/misc/ccls/default.nix
+index 986363b83ef3..bd753016fc8b 100644
+--- a/pkgs/development/tools/misc/ccls/default.nix
++++ b/pkgs/development/tools/misc/ccls/default.nix
+@@ -21,17 +21,11 @@ stdenv.mkDerivation rec {
+     cmakeFlagsArray+=(-DCMAKE_CXX_FLAGS="-fvisibility=hidden -fno-rtti")
+   '';
+ 
++  clang = llvmPackages.clang;
+   shell = runtimeShell;
+-  postFixup = ''
+-    # We need to tell ccls where to find the standard library headers.
+-
+-    standard_library_includes="\\\"-isystem\\\", \\\"${lib.getDev stdenv.cc.libc}/include\\\""
+-    standard_library_includes+=", \\\"-isystem\\\", \\\"${llvmPackages.libcxx}/include/c++/v1\\\""
+-    export standard_library_includes
+-
+-    wrapped=".ccls-wrapped"
+-    export wrapped
+ 
++  postFixup = ''
++    export wrapped=".ccls-wrapped"
+     mv $out/bin/ccls $out/bin/$wrapped
+     substituteAll ${./wrapper} $out/bin/ccls
+     chmod --reference=$out/bin/$wrapped $out/bin/ccls
+diff --git a/pkgs/development/tools/misc/ccls/wrapper b/pkgs/development/tools/misc/ccls/wrapper
+index 155e6d4f6474..c92bc6b40d1a 100644
+--- a/pkgs/development/tools/misc/ccls/wrapper
++++ b/pkgs/development/tools/misc/ccls/wrapper
+@@ -1,12 +1,9 @@
+ #! @shell@ -e
+ 
+-initString="--init={\"clang\":{\"extraArgs\": [@standard_library_includes@"
+-
+-if [ "${NIX_CFLAGS_COMPILE}" != "" ]; then
+-  read -a cflags_array <<< ${NIX_CFLAGS_COMPILE}
+-  initString+=$(printf ', \"%s\"' "${cflags_array[@]}")
+-fi
+-
+-initString+="]}}"
++printf -v extraArgs ',\"%s\"' \
++  $(cat @clang@/nix-support/libc-cflags \
++        @clang@/nix-support/libcxx-cxxflags) \
++  ${NIX_CFLAGS_COMPILE}
++initString="--init={\"clang\":{\"extraArgs\":[${extraArgs:1}]}}"
+ 
+ exec -a "$0" "@out@/bin/@wrapped@" "${initString}" "$@"
