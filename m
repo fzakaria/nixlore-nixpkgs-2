@@ -1,27 +1,20 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlangR22: 22.3.4.17 -> 22.3.4.19
-Date: Mon, 24 May 2021 08:00:43 +0000
-Message-ID: <124230.c846854411@nixpkgs.nixlore.dev>
-In-Reply-To: <124230@nixpkgs.nixlore.dev>
-References: <124230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bozohttpd: init
+Date: Mon, 24 May 2021 08:31:03 +0000
+Message-ID: <124210.c846877817@nixpkgs.nixlore.dev>
+In-Reply-To: <124210@nixpkgs.nixlore.dev>
+References: <124210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124230#issuecomment-846854411
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124210#issuecomment-846877817
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124230` at 6e616cb3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I think sterni mentioned we have `fetchNetBSD` for the NetBSD stuff, does it make sense to expose it so it can be used here?
 
-  1 package failed to build:
+I don't think so, since there are release tarballs.
 
-- couchdb3 <https://gist.github.com/014c2bd6490a4428daa031ab8cb61a2c>
-
-  2 packages built successfully:
-
-- asls
-- erlangR22
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+(I'd actually like fetchNetBSD to go away completely in favour of the
+NetBSD release tarballs, but I didn't get to that yet.)
