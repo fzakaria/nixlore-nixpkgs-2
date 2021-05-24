@@ -1,21 +1,22 @@
-From: "ivan" <ivan@users.noreply.github.com>
+From: "Ivan Kozik" <ivan@ludios.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/bitwarden_rs: fix startup on 32 thread machines
-Date: Mon, 24 May 2021 04:39:58 +0000
-Message-ID: <124225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/bitwarden_rs: fix startup on 32 thread machines
+Date: Mon, 24 May 2021 04:39:59 +0000
+Message-ID: <124225.patch.d95960e2755c@nixpkgs.nixlore.dev>
+In-Reply-To: <124225@nixpkgs.nixlore.dev>
+References: <124225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124225/commits/d95960e2755c1c2a8913cc27d0daada84c0c560c
 X-GitHub-Login: ivan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 LimitNPROC=64 is too low for bitwarden_rs to start on a 32 thread machine.
 Remove the limit.
 
 This fixes:
+
 ```
 bitwarden_rs[38701]: /--------------------------------------------------------------------\
 bitwarden_rs[38701]: |                       Starting Bitwarden_RS                        |
@@ -59,21 +60,19 @@ bitwarden_rs[38701]:    9: std::rt::lang_start::{{closure}}
 bitwarden_rs[38701]:   10: std::rt::lang_start_internal
 bitwarden_rs[38701]:   11: main
 ```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc maintainer @msteen
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124225
-base-commit: fd26001eadb620de4d08e98121ab71ff99fed066
+ nixos/modules/services/security/bitwarden_rs/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/modules/services/security/bitwarden_rs/default.nix b/nixos/modules/services/security/bitwarden_rs/default.nix
+index a04bc883bf0f..bed59dbf821f 100644
+--- a/nixos/modules/services/security/bitwarden_rs/default.nix
++++ b/nixos/modules/services/security/bitwarden_rs/default.nix
+@@ -121,7 +121,6 @@ in {
+         EnvironmentFile = [ configFile ] ++ optional (cfg.environmentFile != null) cfg.environmentFile;
+         ExecStart = "${bitwarden_rs}/bin/bitwarden_rs";
+         LimitNOFILE = "1048576";
+-        LimitNPROC = "64";
+         PrivateTmp = "true";
+         PrivateDevices = "true";
+         ProtectHome = "true";
