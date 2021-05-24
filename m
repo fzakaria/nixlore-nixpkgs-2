@@ -1,39 +1,22 @@
-From: "Robert Gerus" <ar@is-a.cat>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weechatScripts.weechat-matrix: fix matrix_sso_helper path
-Date: Mon, 24 May 2021 14:48:50 +0000
-Message-ID: <124265.patch.f7ccc5f35d0e@nixpkgs.nixlore.dev>
-In-Reply-To: <124265@nixpkgs.nixlore.dev>
-References: <124265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] CODEOWNERS: merge the neovim lines as they are not additive
+Date: Mon, 24 May 2021 14:48:55 +0000
+Message-ID: <124266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124265/commits/f7ccc5f35d0e1fe11a7e01e3dddd1ff28566ba1d
-X-GitHub-Login: arachnist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124266
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-server.py tries to launch a matrix_sso_helper binary when connecting to
-a homeserver that uses some SSO mechanism instead of plain login and
-password, but doesn't have $out/bin in $PATH.
+###### Motivation for this change
 
-Using substituteInPlace to patch server.py so that the helper process is
-started by using its actual filesystem location instead of relying on
-$PATH.
+CODEOWNERS files always take that *last* match for a specific match.
+Having two lines for the same path will only ever result in the last
+line being used. The intention here was that both of these individuals
+are owners of the neovim space and not just one.
 
-Fixes: https://github.com/NixOS/nixpkgs/issues/124186
 ---
- .../networking/irc/weechat/scripts/weechat-matrix/default.nix    | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix/default.nix b/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix/default.nix
-index c42fe55169ea..c82fb9ca7395 100644
---- a/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/scripts/weechat-matrix/default.nix
-@@ -73,6 +73,7 @@ in buildPythonPackage {
-   postFixup = ''
-     addToSearchPath program_PYTHONPATH $out/${python.sitePackages}
-     patchPythonScript $out/share/matrix.py
-+    substituteInPlace $out/${python.sitePackages}/matrix/server.py --replace \"matrix_sso_helper\" \"$out/bin/matrix_sso_helper\"
-   '';
- 
-   meta = with lib; {
+GitHub: https://github.com/NixOS/nixpkgs/pull/124266
+base-commit: 27f8d4c36244968bd9565bcb663ff2307beab922
