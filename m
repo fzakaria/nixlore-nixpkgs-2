@@ -1,29 +1,18 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/podman: Add docker socket support
-Date: Mon, 24 May 2021 06:47:34 +0000
-Message-ID: <123841.rc637725701@nixpkgs.nixlore.dev>
+Date: Mon, 24 May 2021 06:50:09 +0000
+Message-ID: <123841.c846802989@nixpkgs.nixlore.dev>
 In-Reply-To: <123841@nixpkgs.nixlore.dev>
 References: <123841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123841#discussion_r637725701
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123841#issuecomment-846802989
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/podman-compat.nix b/nixos/tests/podman-compat.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +    };
-> +
-> +    nodes = {
-> +      podman =
-> +        { pkgs, ... }:
-> +        {
-> +          virtualisation.podman.enable = true;
-> +          virtualisation.podman.dockerSocket.enable = true;
 
-Apologies if I was unclear but I would like this moved into `nixos/tests/podman.nix`.
+>  if the `networkSocket.server` `enum` option defaults to `null` so that `ghostunnel` needs to be explicitly selected, 
 
-I don't think testing just the local socket needs a separate test.
+Done, but the default is unset rather than `null`. This has the same effect, but won't let people set `null`, because that is not a server.
