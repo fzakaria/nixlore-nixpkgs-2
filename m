@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] [20.09] chromiumBeta: Backport patches to fix the build
-Date: Mon, 24 May 2021 12:52:23 +0000
-Message-ID: <124183.merged.1621860743@nixpkgs.nixlore.dev>
-In-Reply-To: <124183@nixpkgs.nixlore.dev>
-References: <124183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.async-upnp-client: 0.17.0 -> 0.18.0
+Date: Mon, 24 May 2021 12:59:35 +0000
+Message-ID: <124256.c847025189@nixpkgs.nixlore.dev>
+In-Reply-To: <124256@nixpkgs.nixlore.dev>
+References: <124256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124183
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124256#issuecomment-847025189
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as b8f96258307d2f38df2c3674ea89eb10b7d6c4c5.
+@GrahamcOfBorg test home-assistant
