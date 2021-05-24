@@ -1,60 +1,34 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "srid" <srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] papi: 5.6.0 -> 6.0.0.1
-Date: Mon, 24 May 2021 04:31:53 +0000
-Message-ID: <124223.patch.1421309df479@nixpkgs.nixlore.dev>
-In-Reply-To: <124223@nixpkgs.nixlore.dev>
-References: <124223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Fix ap-normalize on macOS
+Date: Mon, 24 May 2021 04:37:16 +0000
+Message-ID: <124224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124223/commits/1421309df4793bc69e722c2f7a6910da062382b6
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124224
+X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/benchmark/papi/default.nix         | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/science/benchmark/papi/default.nix b/pkgs/development/libraries/science/benchmark/papi/default.nix
-index c265f24c182b..d4610d60415b 100644
---- a/pkgs/development/libraries/science/benchmark/papi/default.nix
-+++ b/pkgs/development/libraries/science/benchmark/papi/default.nix
-@@ -2,19 +2,17 @@
- , fetchurl
- }:
- 
--stdenv.mkDerivation {
--  version = "5.6.0";
-+stdenv.mkDerivation rec {
-+  version = "6.0.0.1";
-   pname = "papi";
- 
-   src = fetchurl {
--    url = "https://bitbucket.org/icl/papi/get/papi-5-6-0-t.tar.gz";
--    sha256 = "13mngf9kl0y2wfxqvkad0smdaag7k8fvw82b4312gx62nwhc1i6r";
-+    url = "https://bitbucket.org/icl/papi/get/papi-${lib.replaceStrings ["."] ["-"] version}-t.tar.gz";
-+    sha256 = "1jd67yadyffzxwsqlylsi0bx8ishb0cgj2ziz1wdslaz6ylvyf9j";
-   };
- 
--  NIX_CFLAGS_COMPILE = "-Wno-error=format-truncation";
--
--  preConfigure = ''
--    cd src
-+  setSourceRoot = ''
-+    sourceRoot=$(echo */src)
-   '';
- 
-   doCheck = true;
-@@ -22,9 +20,9 @@ stdenv.mkDerivation {
- 
-   meta = with lib; {
-     homepage = "https://icl.utk.edu/papi/";
--    description = "PAPI provides the tool designer and application engineer with a consistent interface and methodology for use of the performance counter hardware found in most major microprocessors";
-+    description = "Library providing access to various hardware performance counters";
-     license = licenses.bsdOriginal;
-     platforms = platforms.linux;
--    maintainers = [ maintainers.costrouc ];
-+    maintainers = with maintainers; [ costrouc zhaofengli ];
-   };
- }
+Haskell package `ap-normalize` (used by other packages) is broken on macOS due to failing tests. They work on Linux; just not on macOS.
+
+Reproducible using tree https://github.com/srid/emanote/commit/e1a8e59acfd361da403aedfb695dc6d6117ddbcd (nix run)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124224
+base-commit: fd26001eadb620de4d08e98121ab71ff99fed066
