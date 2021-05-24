@@ -1,15 +1,27 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/nix-daemon: fix sandbox-paths option"
-Date: Mon, 24 May 2021 08:54:56 +0000
-Message-ID: <124237.c846892537@nixpkgs.nixlore.dev>
-In-Reply-To: <124237@nixpkgs.nixlore.dev>
-References: <124237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bozohttpd: init
+Date: Mon, 24 May 2021 08:57:57 +0000
+Message-ID: <124210.rc637795055@nixpkgs.nixlore.dev>
+In-Reply-To: <124210.patch.a75c0a7f8702@nixpkgs.nixlore.dev>
+References: <124210@nixpkgs.nixlore.dev> <124210.patch.a75c0a7f8702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124237#issuecomment-846892537
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124210#discussion_r637795055
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do we also need to bump nixUnstable?
+> diff --git a/pkgs/servers/http/bozohttpd/default.nix b/pkgs/servers/http/bozohttpd/default.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +  _LDADD = [ "-lcrypt" "-lm" ]
+> +    ++ optional (luaSupport) "-llua"
+> +    ++ optionals (sslSupport) [ "-lssl" "-lcrypto" ];
+> +  makeFlags = [ "LDADD=$(_LDADD)" ];
+> +
+> +  doCheck = true;
+> +  checkInputs = [ inetutils wget ];
+> +  checkFlags = [ "-dx" "VERBOSE=yes" ] ++ optional (!cgiSupport) "CGITESTS=";
+
+`-dx ` and `VERBOSE=yes` can probably be removed, right?
