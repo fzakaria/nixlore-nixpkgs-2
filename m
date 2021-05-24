@@ -1,23 +1,30 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "sayanarijit" <sayanarijit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ccls: fix libc++ header path
-Date: Mon, 24 May 2021 11:15:12 +0000
-Message-ID: <124246.rc637871477@nixpkgs.nixlore.dev>
-In-Reply-To: <124246.patch.eef236e8efdf@nixpkgs.nixlore.dev>
-References: <124246@nixpkgs.nixlore.dev> <124246.patch.eef236e8efdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xplr: 0.10.1 -> 0.11.1
+Date: Mon, 24 May 2021 11:16:42 +0000
+Message-ID: <124249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124246#discussion_r637871477
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124249
+X-GitHub-Login: sayanarijit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/ccls/default.nix b/pkgs/development/tools/misc/ccls/default.nix
-> @@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
->      # We need to tell ccls where to find the standard library headers.
->  
->      standard_library_includes="\\\"-isystem\\\", \\\"${lib.getDev stdenv.cc.libc}/include\\\""
-> -    standard_library_includes+=", \\\"-isystem\\\", \\\"${llvmPackages.libcxx}/include/c++/v1\\\""
-> +    standard_library_includes+=", \\\"-isystem\\\", \\\"${lib.getDev llvmPackages.libcxx}/include/c++/v1\\\""
+###### Motivation for this change
 
-I think this approach would be more correct: https://github.com/NixOS/nixpkgs/pull/120229/files
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124249
+base-commit: b6ce87ae530230a6a77a79f96fa70257d74aa83f
