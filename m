@@ -1,24 +1,33 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] harfbuzz: cross compilation
-Date: Mon, 24 May 2021 04:48:25 +0000
-Message-ID: <123712.rc637684912@nixpkgs.nixlore.dev>
-In-Reply-To: <123712.rc637570664@nixpkgs.nixlore.dev>
-References: <123712@nixpkgs.nixlore.dev> <123712.rc637570664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Revert nixExperimental / nixFlakes changes and deprecate nixFlakes attribute
+Date: Mon, 24 May 2021 05:07:46 +0000
+Message-ID: <123898.c846740538@nixpkgs.nixlore.dev>
+In-Reply-To: <123898@nixpkgs.nixlore.dev>
+References: <123898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123712#discussion_r637684912
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123898#issuecomment-846740538
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-> @@ -58,9 +74,10 @@ stdenv.mkDerivation {
->    ];
->  
->    buildInputs = [ glib freetype cairo ] # recommended by upstream
-> -    ++ lib.optionals withCoreText [ ApplicationServices CoreText ];
-> +    ++ lib.optionals withCoreText [ ApplicationServices CoreText ]
-> +    ++ lib.optionals (stdenv.buildPlatform == stdenv.hostPlatform) [ gobject-introspection ];
+> upstream
 
-@jtojnar says let bind it rather than make it a parameter. I don't care strongly about that either way; I just want a variable to be somehow bound (let or parameter) with a descriptive name, rather than repeating the cross check which isn't inherently related to introspection.
+Same community,
+
+> `ungoogled-chromium`
+
+other community.
+
+If we can't work with our own, we have a much bigger problem. I don't believe that's the case.
+
+> > Process can be discussed elsewhere.
+
+> it should be legitimate to have a discussion about it.
+
+I did not imply that. You are free to do so, but this thread is not a good platform. Matrix or discourse may be better suited.
+
+> could also have been solved for example by
+
+Let's not repeat the same discussion. The root of the problem is not release management or packaging, but the fact that flakes aren't ready for a non-experimental release. If you want to accelerate the arrival of flakes, you could contribute to the project.
