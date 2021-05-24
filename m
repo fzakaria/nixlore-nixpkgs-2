@@ -1,30 +1,32 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] .github/workflows/nixos-manual.yml: add repository_owner condition
-Date: Mon, 24 May 2021 22:39:08 +0000
-Message-ID: <124310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] .github/workflows/nixos-manual.yml: add repository_owner condition
+Date: Mon, 24 May 2021 22:39:09 +0000
+Message-ID: <124310.patch.8cb51f8c7424@nixpkgs.nixlore.dev>
+In-Reply-To: <124310@nixpkgs.nixlore.dev>
+References: <124310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124310/commits/8cb51f8c7424aaa1293e68e3b58680df1b831ec2
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+We have this set in the other actions, it prevents the action from
+running in PRs made against forks.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124310
-base-commit: f55c3e2f21073be564fed477847ad5bd649c9fb9
+ .github/workflows/nixos-manual.yml | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/.github/workflows/nixos-manual.yml b/.github/workflows/nixos-manual.yml
+index 101cd3906bef..80ffc9c12be4 100644
+--- a/.github/workflows/nixos-manual.yml
++++ b/.github/workflows/nixos-manual.yml
+@@ -11,6 +11,7 @@ on:
+ jobs:
+   tests:
+     runs-on: ubuntu-latest
++    if: github.repository_owner == 'NixOS'
+     steps:
+     - uses: actions/checkout@v2
+     - uses: cachix/install-nix-action@v12
