@@ -1,21 +1,17 @@
-From: "enderger" <enderger@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Neovide: Build against amdvlk
-Date: Mon, 24 May 2021 19:08:31 +0000
-Message-ID: <123262.c847270176@nixpkgs.nixlore.dev>
-In-Reply-To: <123262@nixpkgs.nixlore.dev>
-References: <123262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnomeExtensions.topicons-plus: enable GNOME 40 compatibility
+Date: Mon, 24 May 2021 19:33:56 +0000
+Message-ID: <123392.c847283517@nixpkgs.nixlore.dev>
+In-Reply-To: <123392@nixpkgs.nixlore.dev>
+References: <123392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123262#issuecomment-847270176
-X-GitHub-Login: enderger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123392#issuecomment-847283517
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's my NixOS box's `vulkaninfo` output:
-```                                                                                                             
-$  vulkaninfo | rg "GPU id :"
-WARNING: lavapipe is not a conformant vulkan implementation, testing use only.
-GPU id : 0 (AMD RADV POLARIS12 (ACO)):
-GPU id : 1 (llvmpipe (LLVM 11.1.0, 256 bits)):
-```
+> I can't properly test it or promise to maintain it in the future. Feel free to change the maintainer and put your name there.
+
+Done, I set myself as maintainer.
