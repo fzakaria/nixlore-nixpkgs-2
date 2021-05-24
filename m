@@ -1,15 +1,15 @@
-From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.scikit-learn: unbreak darwin
-Date: Mon, 24 May 2021 22:29:07 +0000
-Message-ID: <124255.c847392725@nixpkgs.nixlore.dev>
-In-Reply-To: <124255@nixpkgs.nixlore.dev>
-References: <124255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uivonim: init at 20210524
+Date: Mon, 24 May 2021 22:31:16 +0000
+Message-ID: <124270.c847393524@nixpkgs.nixlore.dev>
+In-Reply-To: <124270@nixpkgs.nixlore.dev>
+References: <124270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124255#issuecomment-847392725
-X-GitHub-Login: rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124270#issuecomment-847393524
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd love to get this one merged, and then we can see if hydra likes it (fingers crossed!) and fix the downstream builds that are broken before the release. Thanks so much to @nbren12  and @DavHau for all the hard work -- this was not an easy PR.
+hell yeah first neovide then uivonim I am happy. cc @smolck the maintainer since I asked him recently if there was a nix package.
