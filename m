@@ -1,23 +1,27 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "necessarily-equal" <necessarily-equal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/manual: document how to install over a serial port
-Date: Mon, 24 May 2021 07:30:02 +0000
-Message-ID: <118993.rc637745948@nixpkgs.nixlore.dev>
-In-Reply-To: <118993.rc619391781@nixpkgs.nixlore.dev>
-References: <118993@nixpkgs.nixlore.dev> <118993.rc619391781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unvanquished: init at 0.52.0
+Date: Mon, 24 May 2021 12:31:25 +0000
+Message-ID: <118921.rc637910789@nixpkgs.nixlore.dev>
+In-Reply-To: <118921.rc637436363@nixpkgs.nixlore.dev>
+References: <118921@nixpkgs.nixlore.dev> <118921.rc637436363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118993#discussion_r637745948
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118921#discussion_r637910789
+X-GitHub-Login: necessarily-equal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-> @@ -46,6 +46,12 @@
->     to increase the font size.
->    </para>
-> 
-> +  <para>
-> +    To install over a <link xlink:href="https://en.wikipedia.org/wiki/Serial_port">serial port</link>
+> diff --git a/pkgs/games/unvanquished/default.nix b/pkgs/games/unvanquished/default.nix
+> @@ -0,0 +1,189 @@
+> [...]
+> +  '';
+> +  meta = {
+> +    platform = "x86_64-linux";
+> +    homepage = https://unvanquished.net/;
+> +    downloadPage = https://unvanquished.net/download/;
+> +    description = "A fast paced, first person strategy game";
+> +    maintainers = with lib.maintainers; [ afontain ];
+> +    license = with lib.licenses; [ mit gpl3Only zlib cc-by-sa-25 ];
 
-I have removed this link.
+oh, that's why. Good catch!
