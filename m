@@ -1,15 +1,20 @@
-From: "codygman" <codygman@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: nixos-rebuild fails with memory allocation for gzip -d
-Date: Mon, 24 May 2021 05:12:07 +0000
-Message-ID: <124215.c846742458@nixpkgs.nixlore.dev>
-In-Reply-To: <124215@nixpkgs.nixlore.dev>
-References: <124215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winetricks: 20201206 -> 20210206
+Date: Mon, 24 May 2021 05:18:16 +0000
+Message-ID: <124226.c846745350@nixpkgs.nixlore.dev>
+In-Reply-To: <124226@nixpkgs.nixlore.dev>
+References: <124226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124215#issuecomment-846742458
-X-GitHub-Login: codygman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124226#issuecomment-846745350
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sumnerevans I got the error as far back as a73020b2a150322c9832b50baeb0296ba3b13dd7 which is 1 month ago. That makes me think that my nix store or something has been put in a bad state by the recent nixpkgs update?
+Result of `nixpkgs-review pr 124226` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- protontricks
+- winetricks
