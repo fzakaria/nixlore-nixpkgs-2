@@ -1,13 +1,13 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixos/podman: Add docker socket support
-Date: Mon, 24 May 2021 07:20:06 +0000
-Message-ID: <123841.rc637740887@nixpkgs.nixlore.dev>
-In-Reply-To: <123841@nixpkgs.nixlore.dev>
-References: <123841@nixpkgs.nixlore.dev>
+Date: Mon, 24 May 2021 07:22:21 +0000
+Message-ID: <123841.rc637742047@nixpkgs.nixlore.dev>
+In-Reply-To: <123841.rc637740887@nixpkgs.nixlore.dev>
+References: <123841@nixpkgs.nixlore.dev> <123841.rc637740887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123841#discussion_r637740887
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123841#discussion_r637742047
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      client = { ... }: {
 
-The `client` node isn't used in this test.
+Done while merging this test into the `podman` test.
