@@ -1,26 +1,15 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "gebner" <gebner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add backporting action
-Date: Mon, 24 May 2021 16:46:31 +0000
-Message-ID: <124273.rc638116147@nixpkgs.nixlore.dev>
-In-Reply-To: <124273.rc638115428@nixpkgs.nixlore.dev>
-References: <124273@nixpkgs.nixlore.dev> <124273.rc638115428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] ccls: fix libc++ header path
+Date: Mon, 24 May 2021 16:47:29 +0000
+Message-ID: <124272.merged.1621874849@nixpkgs.nixlore.dev>
+In-Reply-To: <124272@nixpkgs.nixlore.dev>
+References: <124272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124273#discussion_r638116147
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124272
+X-GitHub-Login: gebner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-> @@ -0,0 +1,20 @@
-> +name: Backport
-> +on:
-> +  pull_request:
-> +    types: [closed]
-> +jobs:
-> +  backport:
-> +    name: Create backport PRs
-> +    if: github.event.pull_request.merged == true
-
-I think the backport action handles that
+Merged into release-21.05 as b7f77e07b21e03be88838d9069e8f9cc0f66d7be.
