@@ -1,47 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-ptb: 0.0.23 -> 0.0.25
-Date: Mon, 24 May 2021 07:55:14 +0000
-Message-ID: <124233.patch.182d874d5495@nixpkgs.nixlore.dev>
-In-Reply-To: <124233@nixpkgs.nixlore.dev>
-References: <124233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlangR22: 22.3.4.17 -> 22.3.4.19
+Date: Mon, 24 May 2021 08:00:43 +0000
+Message-ID: <124230.c846854411@nixpkgs.nixlore.dev>
+In-Reply-To: <124230@nixpkgs.nixlore.dev>
+References: <124230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124233/commits/182d874d5495576f9a9a082efd8d7a0cbd81f757
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124230#issuecomment-846854411
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix     | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 124230` at 6e616cb3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 4a0bc23be2f8..e9fc76a82055 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -17,20 +17,20 @@ in {
-     pname = "discord-ptb";
-     binaryName = "DiscordPTB";
-     desktopName = "Discord PTB";
--    version = "0.0.23";
-+    version = "0.0.25";
-     src = fetchurl {
-       url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
--      sha256 = "0vxz68vldrbmmw1alpwl7blfcy6byd6zg9m0851dm0p0ldyhsp5j";
-+      sha256 = "082ygmsycicddpkv5s03vw3rjkrk4lgprq29z8b1hdjifvw93b21";
-     };
-   };
-   canary = callPackage ./base.nix rec {
-     pname = "discord-canary";
-     binaryName = "DiscordCanary";
-     desktopName = "Discord Canary";
--    version = "0.0.122";
-+    version = "0.0.123";
-     src = fetchurl {
-       url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--      sha256 = "0ph7gp77wzjpr7nhv13fg64j97dxjwmivshr56ly3kjhmvvanj7k";
-+      sha256 = "0bijwfsd9s4awqkgxd9c2cxh7y5r06vix98qjp0dkv63r6jig8ch";
-     };
-   };
- }.${branch}
+  1 package failed to build:
+
+- couchdb3 <https://gist.github.com/014c2bd6490a4428daa031ab8cb61a2c>
+
+  2 packages built successfully:
+
+- asls
+- erlangR22
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
