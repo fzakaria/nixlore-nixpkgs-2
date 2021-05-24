@@ -1,62 +1,38 @@
-From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Steam startup fails on missing `libpipewire-0.3.so.0` library
-Date: Mon, 24 May 2021 22:00:06 +0000
-Message-ID: <124308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediastreamer: 4.5.1 -> 4.5.15
+Date: Mon, 24 May 2021 22:01:47 +0000
+Message-ID: <124305.c847371907@nixpkgs.nixlore.dev>
+In-Reply-To: <124305@nixpkgs.nixlore.dev>
+References: <124305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124308
-X-GitHub-Login: matthew-piziak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124305#issuecomment-847371907
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have `pkgs.steam` installed, and as of 24-05-2021 it fails with the following output:
+Result of `nixpkgs-review pr 124305` at 1035a94a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-Running Steam on nixos 20.09.4169.ac60476ed94 64-bit
-STEAM_RUNTIME has been set by the user to: /steamrt
-Error: You are missing the following 32-bit libraries, and Steam may not run:
-libpipewire-0.3.so.0
-Can't find 'steam-runtime-check-requirements', continuing anyway
-…
-[elided for brevity]
-…
-Failed to load steamui.so - dlerror(): libpipewire-0.3.so.0: cannot open shared object file: No such file or directory
-[2021-05-24 17:47:57] Shutdown
-```
+  2 packages marked as broken and skipped:
 
-**To Reproduce**
+- liblinphone
+- linphone
 
-1. install `pkgs.steam` on stable channel 21.05
-2. execute `steam`
+  3 packages built successfully:
 
-**Notes and findings**
+- mediastreamer
+- mediastreamer-openh264
+- msilbc
 
-- I do not use pipewire. This bug seems to happen regardless.
-- This bug seems fresh. See [a corresponding discussion](https://forum.manjaro.org/t/steam-beta-client-fails-to-start-since-today-32-bit-pipewire-support-missing/67780/2) on the Manjaro forums.
-- As far as I can tell, `libpipewire-0.3.so.0` is not available in nixpkgs.
-- This may be fixed in the new Steam runtime. 
+--------
 
-**Notify maintainers**
+Result of `nixpkgs-review pr 124305` at 1035a94a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@jagajaga. Thank you!
+  5 packages built successfully:
 
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.119, NixOS, 20.09.4169.ac60476ed94 (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.11`
- - channels(root): `"nixpkgs-20.09.4169.ac60476ed94"`
- - channels(matt): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: pkgs.steam
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/124308
+- liblinphone
+- linphone
+- mediastreamer
+- mediastreamer-openh264
+- msilbc
