@@ -1,15 +1,19 @@
-From: "enderger" <enderger@users.noreply.github.com>
+From: "ryneeverett" <ryneeverett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Neovide: Build against amdvlk
-Date: Mon, 24 May 2021 19:01:23 +0000
-Message-ID: <123262.c847265999@nixpkgs.nixlore.dev>
-In-Reply-To: <123262@nixpkgs.nixlore.dev>
-References: <123262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetube: 0.12.0 -> 0.13.0
+Date: Mon, 24 May 2021 19:06:21 +0000
+Message-ID: <123517.r667090274@nixpkgs.nixlore.dev>
+In-Reply-To: <123517@nixpkgs.nixlore.dev>
+References: <123517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123262#issuecomment-847265999
-X-GitHub-Login: enderger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123517#pullrequestreview-667090274
+X-GitHub-Login: ryneeverett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, your fix worked on the Fedora machine. However, the NixOS box wouldn't be affected by this. I think that Neovide issue [#459](https://github.com/Kethku/neovide/issues/459) is the culprit for it's issue.
+Approved.
+
+Built and ran application.
+
+Reviewed-by: ryneeverett <ryneeverett@users.noreply.github.com>
