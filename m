@@ -1,31 +1,38 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghc_filesystem: 1.5.4 -> 1.5.6
-Date: Mon, 24 May 2021 15:03:39 +0000
-Message-ID: <124269@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghc_filesystem: 1.5.4 -> 1.5.6
+Date: Mon, 24 May 2021 15:03:40 +0000
+Message-ID: <124269.patch.1024bdd7ee9b@nixpkgs.nixlore.dev>
+In-Reply-To: <124269@nixpkgs.nixlore.dev>
+References: <124269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124269
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124269/commits/1024bdd7ee9b11978ac03da2d5e9fdb538c3dce8
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Changelog](https://github.com/gulrak/filesystem/releases/tag/v1.5.6)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124269
-base-commit: 0f08ac19244f786153ead4530a39ecb1dbe8969d
+ pkgs/development/libraries/ghc_filesystem/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/ghc_filesystem/default.nix b/pkgs/development/libraries/ghc_filesystem/default.nix
+index 76cfc4fbce6b..0ffad301a493 100644
+--- a/pkgs/development/libraries/ghc_filesystem/default.nix
++++ b/pkgs/development/libraries/ghc_filesystem/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "filesystem";
+-  version = "1.5.4";
++  version = "1.5.6";
+ 
+   src = fetchFromGitHub {
+     owner = "gulrak";
+     repo = "filesystem";
+     rev = "v${version}";
+-    hash = "sha256-SvNUzKoNiSIM0no+A0NUT6hmeUH9SzgLQLrC5XOC0Ho=";
++    hash = "sha256-qnBZ9aCrCPOgxymjbzrRs0gssijo8MJOMiy7QWWMb5c=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
