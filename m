@@ -1,53 +1,56 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/32] qtwebengine: only set -webengine-webrtc-pipewire with qt >= 5.15
-Date: Mon, 24 May 2021 22:48:57 +0000
-Message-ID: <124311.patch.075ab49dc24b@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/32] php74.extensions.iconv: fix error signalling
+Date: Mon, 24 May 2021 22:48:58 +0000
+Message-ID: <124311.patch.b39ac7cf2ba2@nixpkgs.nixlore.dev>
 In-Reply-To: <124311@nixpkgs.nixlore.dev>
 References: <124311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124311/commits/075ab49dc24be2bacafef932b070cdd0973aa517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124311/commits/b39ac7cf2ba28adf742c427bf93043f3e772213a
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fails the build of qt514.qtwebengine otherwise:
+The configure script checks whether iconv supports errno. Unfortunately, on PHP < 8, the test program includes $PHP_ICONV_H_PATH, which defaults to FHS path so it fails to build:
 
-```
-QMAKEPATH=/nix/store/29n056mi3pji6si51b128pa67b1qr7wq-qtbase-5.14.2-dev:/nix/store/g7wady1f1r23wlmy4q1f3b8j2fj5q2sq-qtdeclarative-dev:/nix/store/xfqnh2pma99915d4gsanls68z1jikcpx-qtsvg-dev:/nix/store/zlnsjdj5yv1ivi1miq49j9gp382byl35-qtlocation-dev:/nix/store/lb7cidi60cabpa7swv51xnss9045vqzi-qtmultimedia-dev:/nix/store/jrk6bcqihxwsszwy6rwy2vnfc2sb4rv9-qtwebchannel-dev
-qmake PREFIX=/nix/store/pa3jhipp59f6ykh9k8l8z8jf88k52bz8-qtwebengine NIX_OUTPUT_OUT=/nix/store/pa3jhipp59f6ykh9k8l8z8jf88k52bz8-qtwebengine NIX_OUTPUT_DEV=/nix/store/jngs3qilw9iiv97rawb9sb9sd6qdbp2s-qtwebengine-dev NIX_OUTPUT_BIN=/nix/store/91hqv88qvg2wb91lv1h1pd4d8wwrkd5d-qtwebengine-bin NIX_OUTPUT_DOC=/nix/store/jngs3qilw9iiv97rawb9sb9sd6qdbp2s-qtwebengine-dev/share/doc/qt-5.14.2 NIX_OUTPUT_QML=/nix/store/91hqv88qvg2wb91lv1h1pd4d8wwrkd5d-qtwebengine-bin/lib/qt-5.14.2/qml NIX_OUTPUT_PLUGIN=/nix/store/91hqv88qvg2wb91lv1h1pd4d8wwrkd5d-qtwebengine-bin/lib/qt-5.14.2/plugins CONFIG+=release -- -system-ffmpeg -webengine-webrtc-pipewire -proprietary-codecs
-Info: creating stash file /build/qtwebengine-everywhere-src-5.14.2/.qmake.stash
-Info: creating cache file /build/qtwebengine-everywhere-src-5.14.2/.qmake.cache
-ERROR: Unknown command line option '-webengine-webrtc-pipewire'.
-builder for '/nix/store/g6dvr7789sswmahlxc6zs5pr8k2g5pgy-qtwebengine.drv' failed with exit code 3
-```
+	conftest.c:13:10: fatal error: /usr/include/iconv.h: No such file or directory
+	   13 | #include </usr/include/iconv.h>
+	      |          ^~~~~~~~~~~~~~~~~~~~~~
 
-Also, only bring in pipewire_0_2 if we enable pipewire support.
+That causes the feature check to report a false negative, leading PHP to use a degraded code that returns PHP_ICONV_ERR_UNKNOWN when error occurs, breaking granular error handling in applications.
 
-(cherry picked from commit 4cbb20402a88abee9a68b53a8786df5af87b4101)
+To prevent this, let’s just include <iconv.h>.
+
+PHP 8 just uses include path so the detection works there: https://github.com/php/php-src/commit/7bd1d703411e1e4b1f663f0cb06af619eea04b42
+
+(cherry picked from commit 024243bac4612c62ef5be676818ed2465edae27f)
 ---
- pkgs/development/libraries/qt-5/modules/qtwebengine.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/top-level/php-packages.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-index 0229d92d9a21..13ab7e35c5a4 100644
---- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-@@ -134,7 +134,7 @@ qtModule {
-   '';
- 
-   qmakeFlags = [ "--" "-system-ffmpeg" ]
--    ++ optional stdenv.isLinux "-webengine-webrtc-pipewire"
-+    ++ optional (stdenv.isLinux && (lib.versionAtLeast qtCompatVersion "5.15")) "-webengine-webrtc-pipewire"
-     ++ optional enableProprietaryCodecs "-proprietary-codecs";
- 
-   propagatedBuildInputs = [
-@@ -168,6 +168,7 @@ qtModule {
-     xorg.xrandr libXScrnSaver libXcursor libXrandr xorg.libpciaccess libXtst
-     xorg.libXcomposite xorg.libXdamage libdrm
- 
-+  ] ++ optionals (stdenv.isLinux && (lib.versionAtLeast qtCompatVersion "5.15")) [
-     # Pipewire
-     pipewire_0_2
-   ]
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index 6aa23a22713a..af47529f3640 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -322,10 +322,16 @@ lib.makeScope pkgs.newScope (self: with self; {
+         configureFlags = [ "--with-gmp=${gmp.dev}" ]; }
+       { name = "hash"; enable = lib.versionOlder php.version "7.4"; }
+       { name = "iconv";
+-        configureFlags = if stdenv.isDarwin then
+-                           [ "--with-iconv=${libiconv}" ]
+-                         else
+-                           [ "--with-iconv" ];
++        configureFlags = [
++          "--with-iconv${lib.optionalString stdenv.isDarwin "=${libiconv}"}"
++        ];
++        patches = lib.optionals (lib.versionOlder php.version "8.0") [
++          # Header path defaults to FHS location, preventing the configure script from detecting errno support.
++          (fetchpatch {
++            url = "https://github.com/fossar/nix-phps/raw/263861a8c9bdafd7abe44db6db4ef0179643680c/pkgs/iconv-header-path.patch";
++            sha256 = "7GHnEUu+hcsQ4h3itDwk6p46ZKfib9JZ2XpWlXrdn6E=";
++          })
++        ];
+         doCheck = false; }
+       { name = "imap";
+         buildInputs = [ uwimap openssl pam pcre' ];
