@@ -1,79 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NomisIV" <NomisIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.watchdog: 2.1.1 -> 2.1.2
-Date: Mon, 24 May 2021 19:58:45 +0000
-Message-ID: <123731.c847297002@nixpkgs.nixlore.dev>
-In-Reply-To: <123731@nixpkgs.nixlore.dev>
-References: <123731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerdfonts-patcher: init at v2.1.0
+Date: Mon, 24 May 2021 20:22:36 +0000
+Message-ID: <124042.rc638248731@nixpkgs.nixlore.dev>
+In-Reply-To: <124042.rc637717914@nixpkgs.nixlore.dev>
+References: <124042@nixpkgs.nixlore.dev> <124042.rc637717914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123731#issuecomment-847297002
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124042#discussion_r638248731
+X-GitHub-Login: NomisIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123731` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/data/fonts/nerdfonts-patcher/default.nix b/pkgs/data/fonts/nerdfonts-patcher/default.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  # The fork mentioned in the issue could be used, but I don't know how updated it is and will be.
+> +  src = fetchFromGitHub {
+> +    owner = "ryanoasis";
+> +    repo = "nerd-fonts";
+> +    rev = version;
+> +    sha256 = "sha256-j0cLZHOLyoItdvLOQVQVurY3ARtndv0FZTynaYJPR9E=";
+> +  };
+> +
 
-  31 packages failed to build:
-
-- datasette (python38Packages.datasette)
-- devpi-client
-- devpi-server
-- home-assistant
-- python38Packages.Nikola
-- python38Packages.cornice
-- python38Packages.deform
-- python38Packages.hupper
-- python38Packages.pypugjs
-- python38Packages.pyramid
-- python38Packages.pyramid_beaker
-- python38Packages.pyramid_chameleon
-- python38Packages.pyramid_exclog
-- python38Packages.pyramid_hawkauth
-- python38Packages.pyramid_jinja2
-- python38Packages.pyramid_mako
-- python38Packages.pyramid_multiauth
-- python39Packages.Nikola
-- python39Packages.cornice
-- python39Packages.datasette
-- python39Packages.deform
-- python39Packages.hupper
-- python39Packages.pypugjs
-- python39Packages.pyramid
-- python39Packages.pyramid_beaker
-- python39Packages.pyramid_chameleon
-- python39Packages.pyramid_exclog
-- python39Packages.pyramid_hawkauth
-- python39Packages.pyramid_jinja2
-- python39Packages.pyramid_mako
-- python39Packages.pyramid_multiauth
-
-  27 packages built:
-
-- aws-sam-cli
-- coconut (python38Packages.coconut)
-- hovercraft
-- maestral (python38Packages.maestral)
-- maestral-gui
-- markdown-pp
-- octoprint
-- pympress
-- python38Packages.bpython
-- python38Packages.easywatch
-- python38Packages.lektor
-- python38Packages.ndjson
-- python38Packages.pytest-watch
-- spyder (python38Packages.spyder)
-- staticjinja (python38Packages.staticjinja)
-- python38Packages.watchdog
-- python39Packages.bpython
-- python39Packages.coconut
-- python39Packages.easywatch
-- python39Packages.lektor
-- python39Packages.maestral
-- python39Packages.ndjson
-- python39Packages.pytest-watch
-- python39Packages.staticjinja
-- python39Packages.watchdog
-- streamlit
-- topydo
+I noticed that youtube-dl uses buildPythonPackage. Is there a difference between them?
