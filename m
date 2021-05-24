@@ -1,32 +1,47 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscod{e,ium}: allow nixpkgs-update to run
-Date: Mon, 24 May 2021 19:35:07 +0000
-Message-ID: <124291@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscod{e,ium}: allow nixpkgs-update to run
+Date: Mon, 24 May 2021 19:35:08 +0000
+Message-ID: <124291.patch.e04a574cff8d@nixpkgs.nixlore.dev>
+In-Reply-To: <124291@nixpkgs.nixlore.dev>
+References: <124291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124291/commits/e04a574cff8d3c9a4e75fc9e66fb14043f121385
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 nixpkgs-update didn't run the updatescript before, causing issues. This has since been fixed.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124291
-base-commit: db3199f8c31386a3b4e5958656e2eacdee3cce18
+ pkgs/applications/editors/vscode/vscode.nix   | 3 ---
+ pkgs/applications/editors/vscode/vscodium.nix | 2 --
+ 2 files changed, 5 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+index 6ae837105a92..672b1aaf096e 100644
+--- a/pkgs/applications/editors/vscode/vscode.nix
++++ b/pkgs/applications/editors/vscode/vscode.nix
+@@ -20,9 +20,6 @@ let
+   }.${system};
+ in
+   callPackage ./generic.nix rec {
+-    # The update script doesn't correctly change the hash for darwin, so please:
+-    # nixpkgs-update: no auto update
+-
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
+     version = "1.56.2";
+diff --git a/pkgs/applications/editors/vscode/vscodium.nix b/pkgs/applications/editors/vscode/vscodium.nix
+index da29daa63599..f542557c384e 100644
+--- a/pkgs/applications/editors/vscode/vscodium.nix
++++ b/pkgs/applications/editors/vscode/vscodium.nix
+@@ -28,8 +28,6 @@ let
+ in
+   callPackage ./generic.nix rec {
+     inherit sourceRoot;
+-    # The update script doesn't correctly change the hash for darwin, so please:
+-    # nixpkgs-update: no auto update
+ 
+     # Please backport all compatible updates to the stable release.
+     # This is important for the extension ecosystem.
