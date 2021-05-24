@@ -1,27 +1,31 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] [WIP] vscode-extensions: support multiple extension registries
-Date: Mon, 24 May 2021 07:02:56 +0000
-Message-ID: <121583.rc637732600@nixpkgs.nixlore.dev>
-In-Reply-To: <121583.rc637565715@nixpkgs.nixlore.dev>
-References: <121583@nixpkgs.nixlore.dev> <121583.rc637565715@nixpkgs.nixlore.dev>
+Date: Mon, 24 May 2021 07:23:24 +0000
+Message-ID: <121583.c846827658@nixpkgs.nixlore.dev>
+In-Reply-To: <121583@nixpkgs.nixlore.dev>
+References: <121583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121583#discussion_r637732600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121583#issuecomment-846827658
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/vscode-extensions/nix-prefetch-openvsx/nix-prefetch-openvsx b/pkgs/misc/vscode-extensions/nix-prefetch-openvsx/nix-prefetch-openvsx
-> @@ -0,0 +1,97 @@
-> [...]
-> +Options:
-> +  -h, --help    Print this help and exit
-> +END_HELP
-> +
-> +            exit 0
-> +            ;;
-> +        *)
-> +            if test "$#" -lt 2; then
+@SuperSandro2000 
+It would be preferable to merge #113280 first and I'll then integrate with it.
 
-Applied.
+1. `update_installed_exts.sh`
+    *   #113280 changes the way argument lists are processed.
+    *   This pr changes the way extensions are fetched. 
+    *   The script needs integration.
+2.  Documentation
+    *   #113280 adds the documentation about VSCode and extensions.
+    *   The changes in this PR needs to be documented, and the sha256 values of the examples need to be changed.
+    *   Extra stuff to document will include:
+        *   Sources of extensions (Open VSX Registry / official Marketplace)
+        *   Two new prefetch scripts for extensions (`nix-prefetch-openvsx` and `nix-prefetch-vscode-mktplc`)
+
+3.  Backward compatibility
+    *   #113280 is ~~totally backward compatible~~ backward incompatible on the update script, and user-defined extensions won't be influenced.
+    *   This PR changes the default source of the extensions, and may affect the sha256 values of the extensions locally fetched by users.
