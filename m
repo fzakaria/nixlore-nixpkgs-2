@@ -1,49 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "raspher" <raspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] redis: 6.0.11 -> 6.0.13
-Date: Mon, 24 May 2021 12:09:35 +0000
-Message-ID: <124252.c846999837@nixpkgs.nixlore.dev>
-In-Reply-To: <124252@nixpkgs.nixlore.dev>
-References: <124252@nixpkgs.nixlore.dev>
+Subject: Package request: BiglyBT, Vuze continuation
+Date: Mon, 24 May 2021 12:14:02 +0000
+Message-ID: <124253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124252#issuecomment-846999837
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124253
+X-GitHub-Login: raspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124252` at 764838a4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+A torrent downloader written in Java, with support for almost all things related to torrent (i2p, tor, dht, mainline dht, etc. _see homepage_)
 
-  1 package marked as broken and skipped:
+Vuze development stopped 4 years ago, BiglyBT is continuation of Vuze.
 
-- python27Packages.remotecv
+**Metadata**
+* homepage URL: https://www.biglybt.com/
+* source URL: https://github.com/BiglySoftware/BiglyBT
+* license: GPL-2.0
+* platforms: it's java - Windows, Linux, MacOS (legacy too), BSD, Android ... _(it should probably work even on haiku)
 
-  8 packages built successfully:
-
-- python27Packages.pyres
-- python27Packages.python-redis-lock
-- python37Packages.pyres
-- python37Packages.python-redis-lock
-- python38Packages.pyres
-- python38Packages.python-redis-lock
-- redis
-- suricata
-
---------
-
-Result of `nixpkgs-review pr 124252` at 764838a4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- python27Packages.remotecv
-
-  8 packages built successfully:
-
-- python27Packages.pyres
-- python27Packages.python-redis-lock
-- python37Packages.pyres
-- python37Packages.python-redis-lock
-- python38Packages.pyres
-- python38Packages.python-redis-lock
-- redis
-- suricata
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/124253
