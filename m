@@ -1,25 +1,15 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: ati drivers are no longer supported by any kernel >=4.1
-Date: Mon, 24 May 2021 07:27:07 +0000
-Message-ID: <123972.c846830299@nixpkgs.nixlore.dev>
-In-Reply-To: <123972@nixpkgs.nixlore.dev>
-References: <123972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.ppsspp: update to v1.11 and fix build againt ffmpeg 4.4
+Date: Mon, 24 May 2021 08:15:56 +0000
+Message-ID: <123842.c846866663@nixpkgs.nixlore.dev>
+In-Reply-To: <123842@nixpkgs.nixlore.dev>
+References: <123842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123972#issuecomment-846830299
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123842#issuecomment-846866663
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW this is the workaround I had in my configuration before https://github.com/NixOS/nixpkgs/pull/123904 , updating the channel should already fix the issue though:
-```nix
-nixpkgs.overlays = [
-  (_: prev: {
-
-    prev.linuxPackagesFor = kernel:
-      (prev.linuxPackagesFor kernel).extend (_: _: { ati_drivers_x11 = null; });
-
-  })
-];
-```
+I guess this should be backported to 21.05?
