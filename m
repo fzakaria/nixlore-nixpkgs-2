@@ -1,23 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] GIS: random bumps
-Date: Mon, 24 May 2021 22:44:48 +0000
-Message-ID: <124299.rc638336810@nixpkgs.nixlore.dev>
-In-Reply-To: <124299@nixpkgs.nixlore.dev>
-References: <124299@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/32] [21.05] nixos/manual: document how to install over a serial port
+Date: Mon, 24 May 2021 22:48:47 +0000
+Message-ID: <124311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299#discussion_r638336810
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124311
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/misc/gplates/default.nix b/pkgs/applications/science/misc/gplates/default.nix
-> @@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
->  
->    nativeBuildInputs = [ cmake ];
->    buildInputs = [
-> -    qt4 qwt6_qt4 libGLU libGL glew gdal cgal proj python2
-> +    qt4 qwt6_qt4 libGLU libGL glew gdal cgal proj7 python2
+###### Motivation for this change
+Backport https://github.com/NixOS/nixpkgs/pull/118993
 
-This means GPlates is using PROJ 7, but also using GDAL which in turn uses PROJ 8. Should we use `gdal.override { proj = proj7 }` instead?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124311
+base-commit: 7cb8324a9124b0ee38c97d690e90d1ac571d8c69
