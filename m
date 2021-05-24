@@ -1,67 +1,135 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/32] Revert "nixos/doc: add 21.11 release notes stub"
-Date: Mon, 24 May 2021 22:48:50 +0000
-Message-ID: <124311.patch.c294c2fb403e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/32] Revert "nixos/doc: convert "Contributing to this manual" to CommonMark"
+Date: Mon, 24 May 2021 22:48:51 +0000
+Message-ID: <124311.patch.4a974e669569@nixpkgs.nixlore.dev>
 In-Reply-To: <124311@nixpkgs.nixlore.dev>
 References: <124311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124311/commits/c294c2fb403e209047a9a5bdf814e6117e55d31a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124311/commits/4a974e669569a104d389d547bee267aad2661194
 X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 6543c61311c0397775253dd3d7f1f41154fc6189.
+This reverts commit 7501467903faa3de62f6a45d5ee2fda35154b8a2.
 ---
- .../from_md/release-notes/rl-2111.section.xml     | 15 ---------------
- nixos/doc/manual/release-notes/release-notes.xml  |  1 -
- nixos/doc/manual/release-notes/rl-2111.section.md |  5 -----
- 3 files changed, 21 deletions(-)
- delete mode 100644 nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
- delete mode 100644 nixos/doc/manual/release-notes/rl-2111.section.md
+ .../contributing-to-this-manual.chapter.md    | 13 -----------
+ .../manual/contributing-to-this-manual.xml    | 22 +++++++++++++++++++
+ .../contributing-to-this-manual.chapter.xml   | 22 -------------------
+ nixos/doc/manual/manual.xml                   |  2 +-
+ nixos/doc/manual/md-to-db.sh                  |  3 +--
+ 5 files changed, 24 insertions(+), 38 deletions(-)
+ delete mode 100644 nixos/doc/manual/contributing-to-this-manual.chapter.md
+ create mode 100644 nixos/doc/manual/contributing-to-this-manual.xml
+ delete mode 100644 nixos/doc/manual/from_md/contributing-to-this-manual.chapter.xml
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+diff --git a/nixos/doc/manual/contributing-to-this-manual.chapter.md b/nixos/doc/manual/contributing-to-this-manual.chapter.md
 deleted file mode 100644
-index abcf3406aa34..000000000000
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
+index 26813d1042d6..000000000000
+--- a/nixos/doc/manual/contributing-to-this-manual.chapter.md
 +++ /dev/null
-@@ -1,15 +0,0 @@
--<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="release-21.11">
--  <title>Release 21.11 (<quote>?</quote>, 2021.11/??)</title>
+@@ -1,13 +0,0 @@
+-# Contributing to this manual {#chap-contributing}
+-
+-The DocBook and CommonMark sources of NixOS' manual are in the [nixos/doc/manual](https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual) subdirectory of the [Nixpkgs](https://github.com/NixOS/nixpkgs) repository.
+-
+-You can quickly check your edits with the following:
+-
+-```ShellSession
+-$ cd /path/to/nixpkgs
+-$ ./nixos/doc/manual/md-to-db.sh
+-$ nix-build nixos/release.nix -A manual.x86_64-linux
+-```
+-
+-If the build succeeds, the manual will be in `./result/share/doc/nixos/index.html`.
+diff --git a/nixos/doc/manual/contributing-to-this-manual.xml b/nixos/doc/manual/contributing-to-this-manual.xml
+new file mode 100644
+index 000000000000..137e04bb313b
+--- /dev/null
++++ b/nixos/doc/manual/contributing-to-this-manual.xml
+@@ -0,0 +1,22 @@
++<chapter xmlns="http://docbook.org/ns/docbook"
++         xmlns:xlink="http://www.w3.org/1999/xlink"
++         xml:id="chap-contributing">
++ <title>Contributing to this manual</title>
++ <para>
++  The DocBook sources of NixOS' manual are in the <filename
++xlink:href="https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual">
++nixos/doc/manual</filename> subdirectory of the <link
++xlink:href="https://github.com/NixOS/nixpkgs">Nixpkgs</link> repository.
++ </para>
++ <para>
++  You can quickly check your edits with the following:
++ </para>
++<screen>
++<prompt>$ </prompt>cd /path/to/nixpkgs
++<prompt>$ </prompt>nix-build nixos/release.nix -A manual.x86_64-linux
++</screen>
++ <para>
++  If the build succeeds, the manual will be in
++  <filename>./result/share/doc/nixos/index.html</filename>.
++ </para>
++</chapter>
+diff --git a/nixos/doc/manual/from_md/contributing-to-this-manual.chapter.xml b/nixos/doc/manual/from_md/contributing-to-this-manual.chapter.xml
+deleted file mode 100644
+index a9b0c6a5eefa..000000000000
+--- a/nixos/doc/manual/from_md/contributing-to-this-manual.chapter.xml
++++ /dev/null
+@@ -1,22 +0,0 @@
+-<chapter xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="chap-contributing">
+-  <title>Contributing to this manual</title>
 -  <para>
--    In addition to numerous new and upgraded packages, this release has
--    the following highlights:
+-    The DocBook and CommonMark sources of NixOS’ manual are in the
+-    <link xlink:href="https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual">nixos/doc/manual</link>
+-    subdirectory of the
+-    <link xlink:href="https://github.com/NixOS/nixpkgs">Nixpkgs</link>
+-    repository.
 -  </para>
--  <itemizedlist spacing="compact">
--    <listitem>
--      <para>
--        Support is planned until the end of April 2022, handing over to
--        22.05.
--      </para>
--    </listitem>
--  </itemizedlist>
--</section>
-diff --git a/nixos/doc/manual/release-notes/release-notes.xml b/nixos/doc/manual/release-notes/release-notes.xml
-index 6d7899f6dcdb..e083d51406c7 100644
---- a/nixos/doc/manual/release-notes/release-notes.xml
-+++ b/nixos/doc/manual/release-notes/release-notes.xml
-@@ -8,7 +8,6 @@
-   This section lists the release notes for each stable version of NixOS and
-   current unstable revision.
-  </para>
-- <xi:include href="../from_md/release-notes/rl-2111.section.xml" />
-  <xi:include href="rl-2105.xml" />
-  <xi:include href="rl-2009.xml" />
-  <xi:include href="rl-2003.xml" />
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-deleted file mode 100644
-index 1499249148fb..000000000000
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ /dev/null
-@@ -1,5 +0,0 @@
--# Release 21.11 (“?”, 2021.11/??) {#release-21.11}
--
--In addition to numerous new and upgraded packages, this release has the following highlights:
--
--* Support is planned until the end of April 2022, handing over to 22.05.
+-  <para>
+-    You can quickly check your edits with the following:
+-  </para>
+-  <programlisting>
+-$ cd /path/to/nixpkgs
+-$ ./nixos/doc/manual/md-to-db.sh
+-$ nix-build nixos/release.nix -A manual.x86_64-linux
+-</programlisting>
+-  <para>
+-    If the build succeeds, the manual will be in
+-    <literal>./result/share/doc/nixos/index.html</literal>.
+-  </para>
+-</chapter>
+diff --git a/nixos/doc/manual/manual.xml b/nixos/doc/manual/manual.xml
+index 158b3507a58e..db9e7313831d 100644
+--- a/nixos/doc/manual/manual.xml
++++ b/nixos/doc/manual/manual.xml
+@@ -19,6 +19,6 @@
+   <xi:include href="./generated/options-db.xml"
+                 xpointer="configuration-variable-list" />
+  </appendix>
+- <xi:include href="./from_md/contributing-to-this-manual.chapter.xml" />
++ <xi:include href="contributing-to-this-manual.xml" />
+  <xi:include href="release-notes/release-notes.xml" />
+ </book>
+diff --git a/nixos/doc/manual/md-to-db.sh b/nixos/doc/manual/md-to-db.sh
+index fc4be7da22ba..a29d981d4571 100755
+--- a/nixos/doc/manual/md-to-db.sh
++++ b/nixos/doc/manual/md-to-db.sh
+@@ -12,8 +12,8 @@ OUT="$DIR/from_md"
+ mapfile -t MD_FILES < <(find . -type f -regex '.*\.md$')
+ 
+ for mf in ${MD_FILES[*]}; do
++  mkdir -p $(dirname "$OUT/$mf")
+   if [ "${mf: -11}" == ".section.md" ]; then
+-    mkdir -p $(dirname "$OUT/$mf")
+     pandoc "$mf" -t docbook \
+       --extract-media=media \
+       -f markdown+smart \
+@@ -21,7 +21,6 @@ for mf in ${MD_FILES[*]}; do
+   fi
+ 
+   if [ "${mf: -11}" == ".chapter.md" ]; then
+-    mkdir -p $(dirname "$OUT/$mf")
+     pandoc "$mf" -t docbook \
+       --top-level-division=chapter \
+       --extract-media=media \
