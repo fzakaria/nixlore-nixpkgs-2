@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyppeteer: enable tests
-Date: Mon, 24 May 2021 02:01:22 +0000
-Message-ID: <124201.rc637643205@nixpkgs.nixlore.dev>
-In-Reply-To: <124201.patch.b62d2a5eca05@nixpkgs.nixlore.dev>
-References: <124201@nixpkgs.nixlore.dev> <124201.patch.b62d2a5eca05@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bozohttpd: init
+Date: Mon, 24 May 2021 02:01:57 +0000
+Message-ID: <124210.rc637643374@nixpkgs.nixlore.dev>
+In-Reply-To: <124210.rc637642370@nixpkgs.nixlore.dev>
+References: <124210@nixpkgs.nixlore.dev> <124210.rc637642370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124201#discussion_r637643205
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124210#discussion_r637643374
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyppeteer/default.nix b/pkgs/development/python-modules/pyppeteer/default.nix
-> @@ -1,25 +1,93 @@
+> diff --git a/pkgs/servers/http/bozohttpd/default.nix b/pkgs/servers/http/bozohttpd/default.nix
+> @@ -0,0 +1,91 @@
 > [...]
-> +    "tests/test_input.py"
-> +    "tests/test_launcher.py"
-> +    "tests/test_network.py"
-> +    "tests/test_page.py"
-> +    "tests/test_pyppeteer.py"
-> +    "tests/test_target.py"
-> +    "tests/test_tracing.py"
-> +    "tests/test_worker.py"
+> +  pname = "bozohttpd";
+> +  version = "20210227";
+> +
+> +  # bozohttpd is developed in-tree in pkgsrc, canonical hashes can be found at:
+> +  # http://cvsweb.netbsd.org/bsdweb.cgi/pkgsrc/www/bozohttpd/distinfo
+> +  src = fetchurl {
+> +    url = "http://www.eterna.com.au/${pname}/${pname}-${version}.tar.bz2";
+> +    sha512 = "b838498626ffb7f7e84f31611e0e99aaa3af64bd9376e1a13ec16313c182eebfd9ea2c2d03904497239af723bf34a3d2202dac1f2d3e55f9fd076f6d45ccfa33";
 
-Please add a comment why you disabled those tests.
+> canonical hashes can be found at: http://cvsweb.netbsd.org/bsdweb.cgi/pkgsrc/www/bozohttpd/distinfo
+
+There is value in using upstream checksums as is.
