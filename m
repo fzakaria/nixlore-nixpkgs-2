@@ -1,12 +1,12 @@
 From: "piegames" <git@piegames.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/16] gnomeExtensions.mpris-indicator-button: Remove manual packaging
-Date: Mon, 24 May 2021 23:08:00 +0000
-Message-ID: <124315.patch.ee5b47ecc29e@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/16] gnomeExtensions.material-shell: Remove manual packaging
+Date: Mon, 24 May 2021 23:08:01 +0000
+Message-ID: <124315.patch.9dcb9aecc1ee@nixpkgs.nixlore.dev>
 In-Reply-To: <124315@nixpkgs.nixlore.dev>
 References: <124315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315/commits/ee5b47ecc29ead14fdc359699b94ca41fcf449b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315/commits/9dcb9aecc1eeb1315c128efd7fc681b2c5a34838
 X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,67 +14,60 @@ Content-Transfer-Encoding: 8bit
 
 ---
  .../gnome/extensions/manuallyPackaged.nix     |  1 -
- .../mpris-indicator-button/default.nix        | 42 -------------------
- 2 files changed, 43 deletions(-)
- delete mode 100644 pkgs/desktops/gnome/extensions/mpris-indicator-button/default.nix
+ .../extensions/material-shell/default.nix     | 35 -------------------
+ 2 files changed, 36 deletions(-)
+ delete mode 100644 pkgs/desktops/gnome/extensions/material-shell/default.nix
 
 diff --git a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-index 70b2e3d8da9a..832e25461f56 100644
+index 832e25461f56..3af27180bd1f 100644
 --- a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
 +++ b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
-@@ -20,7 +20,6 @@
+@@ -19,7 +19,6 @@
+   "hotedge@jonathan.jdoda.ca" = callPackage ./hot-edge { };
    "icon-hider@kalnitsky.org" = callPackage ./icon-hider { };
    "impatience@gfxmonk.net" = callPackage ./impatience { };
-   "material-shell@papyelgringo" = callPackage ./material-shell { };
--  "mprisindicatorbutton@JasonLG1979.github.io" = callPackage ./mpris-indicator-button { };
+-  "material-shell@papyelgringo" = callPackage ./material-shell { };
    "nightthemeswitcher@romainvigier.fr" = callPackage ./night-theme-switcher { };
    "no-title-bar@jonaspoehler.de" = callPackage ./no-title-bar { };
    "paperwm@hedning:matrix.org" = callPackage ./paperwm { };
-diff --git a/pkgs/desktops/gnome/extensions/mpris-indicator-button/default.nix b/pkgs/desktops/gnome/extensions/mpris-indicator-button/default.nix
+diff --git a/pkgs/desktops/gnome/extensions/material-shell/default.nix b/pkgs/desktops/gnome/extensions/material-shell/default.nix
 deleted file mode 100644
-index 8d9faaa89add..000000000000
---- a/pkgs/desktops/gnome/extensions/mpris-indicator-button/default.nix
+index 9b683c1af6b5..000000000000
+--- a/pkgs/desktops/gnome/extensions/material-shell/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
--{ lib, stdenv
--, fetchFromGitHub
--, nix-update-script
--, gnome
--}:
+@@ -1,35 +0,0 @@
+-{ stdenv, lib, fetchFromGitHub, gnome }:
 -
 -stdenv.mkDerivation rec {
--  pname = "gnome-shell-extension-mpris-indicator-button-unstable";
--  version = "2020-03-21";
+-  pname = "gnome-shell-extension-material-shell";
+-  version = "12";
 -
 -  src = fetchFromGitHub {
--    owner = "JasonLG1979";
--    repo = "gnome-shell-extension-mpris-indicator-button";
--    rev = "de54160e7d905b8c48c0fe30a437f7c51efc1aa3";
--    sha256 = "0n5qlx51fxjq1nn10zhdwfy905j20sv7pwh2jc6fns757ac4pwwk";
+-    owner = "material-shell";
+-    repo = "material-shell";
+-    rev = version;
+-    sha256 = "0ikrh70drwr0pqjcdz7l1ky8xllpnk7myprjd4s61nqkx9j2iz44";
 -  };
 -
--  uuid = "mprisindicatorbutton@JasonLG1979.github.io";
+-  # This package has a Makefile, but it's used for building a zip for
+-  # publication to extensions.gnome.org. Disable the build phase so
+-  # installing doesn't build an unnecessary release.
+-  dontBuild = true;
 -
 -  installPhase = ''
 -    runHook preInstall
--    mkdir -p $out/share/gnome-shell/extensions
--    cp -r ${uuid} $out/share/gnome-shell/extensions
+-    mkdir -p $out/share/gnome-shell/extensions/${uuid}
+-    cp -r * $out/share/gnome-shell/extensions/${uuid}/
 -    runHook postInstall
 -  '';
 -
--  passthru = {
--    updateScript = nix-update-script {
--      attrPath = "gnomeExtensions.${pname}";
--    };
--  };
--
+-  uuid = "material-shell@papyelgringo";
 -
 -  meta = with lib; {
--    description = "A simple MPRIS indicator button for GNOME Shell";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ ];
+-    description = "A modern desktop interface for Linux";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ benley ];
+-    homepage = "https://github.com/material-shell/material-shell";
 -    platforms = gnome.gnome-shell.meta.platforms;
--    homepage = "https://github.com/JasonLG1979/gnome-shell-extension-mpris-indicator-button";
--    broken = versionOlder gnome.gnome-shell.version "3.34";
 -  };
 -}
