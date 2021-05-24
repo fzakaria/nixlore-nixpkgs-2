@@ -1,15 +1,15 @@
-From: "cidkidnix" <cidkidnix@users.noreply.github.com>
+From: "leifhelm" <leifhelm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: nixos-rebuild fails with memory allocation for gzip -d
-Date: Mon, 24 May 2021 05:34:47 +0000
-Message-ID: <124215.c846754144@nixpkgs.nixlore.dev>
-In-Reply-To: <124215@nixpkgs.nixlore.dev>
-References: <124215@nixpkgs.nixlore.dev>
+Subject: Re: Neovim-qt-unwrapped is not compiling
+Date: Mon, 24 May 2021 05:34:50 +0000
+Message-ID: <124198.c846754171@nixpkgs.nixlore.dev>
+In-Reply-To: <124198@nixpkgs.nixlore.dev>
+References: <124198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124215#issuecomment-846754144
-X-GitHub-Login: cidkidnix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124198#issuecomment-846754171
+X-GitHub-Login: leifhelm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Assuming that it is an issue with the nix store being corrupted or borked, we probably should use this as a tracking issue as this is probably caused by something else.
+I have the same problem with another CMake project on a nixos machine with flakes. CMake does work fine in the nix shell environment. It seems like that `/bin/sh` was not patched in the CMake test scripts or it is now unavailable in the build environment.
