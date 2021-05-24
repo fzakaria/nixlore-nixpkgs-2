@@ -1,10 +1,12 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin/make-bootstrap-tools: move "lib" from install name to rpath
-Date: Mon, 24 May 2021 06:19:22 +0000
-Message-ID: <124228@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin/make-bootstrap-tools: move "lib" from install name to rpath
+Date: Mon, 24 May 2021 06:19:23 +0000
+Message-ID: <124228.patch.38207735f425@nixpkgs.nixlore.dev>
+In-Reply-To: <124228@nixpkgs.nixlore.dev>
+References: <124228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124228/commits/38207735f425a06563482c726b25a0967bc9011d
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,28 +24,31 @@ component (ie, libc++ refers to libc++abi with
 [1] https://logs.nix.samueldr.com/nix-darwin/2021-05-18#4993282
 
 Test failure observed on Hydra: https://hydra.nixos.org/build/143130126
-
-###### Motivation for this change
-
-Fix channel blocking bootstrap tools test.
-
-Tested the `test` attribute of bootstrap tools, but not the resulting full stdenv rebuild.
-
-cc @toonn
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124228
-base-commit: b15dddd9e1101fb8e2eae3a68faabf8a73dc6d5b
+ pkgs/stdenv/darwin/make-bootstrap-tools.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+index a42499eebce7..3af444a2e52c 100644
+--- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+@@ -136,9 +136,7 @@ in rec {
+         local libs=$(${stdenv.cc.targetPrefix}otool -L "$1" | tail -n +2 | grep -o "$NIX_STORE.*-\S*") || true
+         local newlib
+         for lib in $libs; do
+-          newlib=''${lib:${toString (storePrefixLen + 1)}}
+-          newlib=''${newlib#*/}
+-          ${stdenv.cc.targetPrefix}install_name_tool -change $lib "@rpath/$newlib" "$1"
++          ${stdenv.cc.targetPrefix}install_name_tool -change $lib "@rpath/$(basename "$lib")" "$1"
+         done
+       }
+ 
+@@ -160,7 +158,7 @@ in rec {
+       for i in $out/bin/*; do
+         if test -x "$i" -a ! -L "$i" -a "$(basename $i)" != codesign; then
+           echo "Adding @executable_path to rpath in $i"
+-          ${stdenv.cc.targetPrefix}install_name_tool -add_rpath '@executable_path/..' $i
++          ${stdenv.cc.targetPrefix}install_name_tool -add_rpath '@executable_path/../lib' $i
+         fi
+       done
+ 
