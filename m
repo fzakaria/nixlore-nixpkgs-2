@@ -1,33 +1,43 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-21.05] libxml2: Work around lxml API misuse
-Date: Tue, 25 May 2021 06:52:49 +0000
-Message-ID: <124339@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxml2: Work around lxml API misuse
+Date: Tue, 25 May 2021 06:52:50 +0000
+Message-ID: <124339.patch.1d65299b84ad@nixpkgs.nixlore.dev>
+In-Reply-To: <124339@nixpkgs.nixlore.dev>
+References: <124339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124339
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124339/commits/1d65299b84ad23161a0f36bd582e3df2c9d73b0f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Trying to backport anything from the past few days
-
-I think this the only PR which hadn't been backported yet.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 7099f24c4a1788e074c4851d68fc7d56d7c8e3a7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124339
-base-commit: 76e136bb5eeb79de8a00a43f8c8dc6eef11934df
+ pkgs/development/libraries/libxml2/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index ca3cbc4a1884..1b58b4539e46 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl
++{ stdenv, lib, fetchurl, fetchpatch
+ , zlib, xz, libintl, python, gettext, ncurses, findXMLCatalogs
+ , pythonSupport ? enableShared && stdenv.buildPlatform == stdenv.hostPlatform
+ , icuSupport ? false, icu ? null
+@@ -27,6 +27,13 @@ stdenv.mkDerivation rec {
+     #   https://github.com/NixOS/nixpkgs/pull/63174
+     #   https://github.com/NixOS/nixpkgs/pull/72342
+     ./utf8-xmlErrorFuncHandler.patch
++
++    # Work around lxml API misuse.
++    # https://gitlab.gnome.org/GNOME/libxml2/issues/255
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/libxml2/commit/85b1792e37b131e7a51af98a37f92472e8de5f3f.patch";
++      sha256 = "epqlNs2S0Zczox3KyCB6R2aJKh87lXydlZ0x6tLHweE=";
++    })
+   ];
+ 
+   outputs = [ "bin" "dev" "out" "man" "doc" ]
