@@ -1,70 +1,43 @@
-From: "Luka Blaskovic" <lblasc@tvbeat.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] rustc: 1_52, use correct llvm version
-Date: Tue, 25 May 2021 07:00:50 +0000
-Message-ID: <124341.patch.76e136bb5eeb@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] libxml2: Work around lxml API misuse
+Date: Tue, 25 May 2021 07:00:51 +0000
+Message-ID: <124341.patch.1b1608a7b8a7@nixpkgs.nixlore.dev>
 In-Reply-To: <124341@nixpkgs.nixlore.dev>
 References: <124341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124341/commits/76e136bb5eeb79de8a00a43f8c8dc6eef11934df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124341/commits/1b1608a7b8a7f17afc2273c285dae67e6d85385c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 7099f24c4a1788e074c4851d68fc7d56d7c8e3a7)
 ---
- pkgs/development/compilers/rust/1_52.nix | 13 +++++++------
- pkgs/top-level/all-packages.nix          |  2 +-
- 2 files changed, 8 insertions(+), 7 deletions(-)
+ pkgs/development/libraries/libxml2/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/rust/1_52.nix b/pkgs/development/compilers/rust/1_52.nix
-index 775792d06f60..822708741bda 100644
---- a/pkgs/development/compilers/rust/1_52.nix
-+++ b/pkgs/development/compilers/rust/1_52.nix
-@@ -15,21 +15,22 @@
- , CoreFoundation, Security
- , pkgsBuildTarget, pkgsBuildBuild, pkgsBuildHost
- , makeRustPlatform
--, llvmPackages_11, llvm_11
-+, llvmPackages_11
-+, llvmPackages_12, llvm_12
- } @ args:
- 
- import ./default.nix {
-   rustcVersion = "1.52.1";
-   rustcSha256 = "sha256-Om8jom0Oj4erv78yxc19qgwLcdCYar78Vrml+/vQv5g=";
- 
--  llvmSharedForBuild = pkgsBuildBuild.llvmPackages_11.libllvm.override { enableSharedLibraries = true; };
--  llvmSharedForHost = pkgsBuildHost.llvmPackages_11.libllvm.override { enableSharedLibraries = true; };
--  llvmSharedForTarget = pkgsBuildTarget.llvmPackages_11.libllvm.override { enableSharedLibraries = true; };
-+  llvmSharedForBuild = pkgsBuildBuild.llvmPackages_12.libllvm.override { enableSharedLibraries = true; };
-+  llvmSharedForHost = pkgsBuildHost.llvmPackages_12.libllvm.override { enableSharedLibraries = true; };
-+  llvmSharedForTarget = pkgsBuildTarget.llvmPackages_12.libllvm.override { enableSharedLibraries = true; };
- 
-   llvmBootstrapForDarwin = llvmPackages_11;
- 
-   # For use at runtime
--  llvmShared = llvm_11.override { enableSharedLibraries = true; };
-+  llvmShared = llvm_12.override { enableSharedLibraries = true; };
- 
-   # Note: the version MUST be one version prior to the version we're
-   # building
-@@ -55,4 +56,4 @@ import ./default.nix {
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index ca3cbc4a1884..1b58b4539e46 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl
++{ stdenv, lib, fetchurl, fetchpatch
+ , zlib, xz, libintl, python, gettext, ncurses, findXMLCatalogs
+ , pythonSupport ? enableShared && stdenv.buildPlatform == stdenv.hostPlatform
+ , icuSupport ? false, icu ? null
+@@ -27,6 +27,13 @@ stdenv.mkDerivation rec {
+     #   https://github.com/NixOS/nixpkgs/pull/63174
+     #   https://github.com/NixOS/nixpkgs/pull/72342
+     ./utf8-xmlErrorFuncHandler.patch
++
++    # Work around lxml API misuse.
++    # https://gitlab.gnome.org/GNOME/libxml2/issues/255
++    (fetchpatch {
++      url = "https://gitlab.gnome.org/GNOME/libxml2/commit/85b1792e37b131e7a51af98a37f92472e8de5f3f.patch";
++      sha256 = "epqlNs2S0Zczox3KyCB6R2aJKh87lXydlZ0x6tLHweE=";
++    })
    ];
- }
  
--(builtins.removeAttrs args [ "fetchpatch" "pkgsBuildHost" "llvmPackages_11" "llvm_11"])
-+(builtins.removeAttrs args [ "fetchpatch" "pkgsBuildHost" "llvmPackages_11" "llvmPackages_12" "llvm_12"])
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d428aa67201a..42abd70c9acd 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -11597,7 +11597,7 @@ in
-   };
-   rust_1_52 = callPackage ../development/compilers/rust/1_52.nix {
-     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
--    llvm_11 = llvmPackages_11.libllvm;
-+    llvm_12 = llvmPackages_12.libllvm;
-   };
-   rust = rust_1_52;
- 
+   outputs = [ "bin" "dev" "out" "man" "doc" ]
