@@ -1,69 +1,57 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] nginx: Fix off-by-one in DNS resolver heap write
-Date: Tue, 25 May 2021 22:17:16 +0000
-Message-ID: <124433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginx: Fix off-by-one in DNS resolver heap write
+Date: Tue, 25 May 2021 22:17:17 +0000
+Message-ID: <124433.patch.039c2ab9a747@nixpkgs.nixlore.dev>
+In-Reply-To: <124433@nixpkgs.nixlore.dev>
+References: <124433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124433/commits/039c2ab9a7476ff37c7cb348ce1eac2bdfbbbed1
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Quoting from oss-security:
 
-Fixes CVE-2021-23027
+An off-by-one error in ngx_resolver_copy() while processing DNS
+responses allows a network attacker to write a dot character ('.', 0x2E)
+ out of bounds in a heap allocated buffer. The vulnerability can be
+triggered by a DNS response in reply to a DNS request from nginx when
+the resolver primitive is configured. A specially crafted packet allows
+overwriting the least significant byte of next heap chunk metadata with
+0x2E. A network attacker capable of providing DNS responses to a nginx
+server can achieve Denial-of-Service and likely remote code execution.
+Due to the lack of DNS spoofing mitigations in nginx and the fact that
+the vulnerable function is called before checking the DNS Transaction
+ID, remote attackers might be able to exploit this vulnerability by
+flooding the victim server with poisoned DNS responses in a feasible
+amount of time.
 
 https://www.openwall.com/lists/oss-security/2021/05/25/5
+https://mailman.nginx.org/pipermail/nginx-announce/2021/000300.html
 
-I originally tried applying https://nginx.org/download/patch.2021.resolver.txt, but that patch for some reason didn't find the src file.
-```sh
-❯ nix-build -A nginx
-these derivations will be built:
-  /nix/store/vf7sgcpb59jkk60l8aykkmsb1z9aijii-nginx-1.18.0.drv
-building '/nix/store/vf7sgcpb59jkk60l8aykkmsb1z9aijii-nginx-1.18.0.drv' on 'ssh://hexa@phoibe.cysec.de'...
-unpacking sources
-unpacking source archive /nix/store/hxa3gqx34w019jgdjp756pdfwnlq5nry-nginx-1.18.0.tar.gz
-source root is nginx-1.18.0
-setting SOURCE_DATE_EPOCH to timestamp 1587478146 of file nginx-1.18.0/CHANGES
-patching sources
-# prePatch ls works!
-src/core/ngx_resolver.c
-applying patch /nix/store/sc131zdz663kid2crlba7axarykyjirx-nix-etag-1.15.4.patch
-patching file src/http/ngx_http_core_module.c
-Hunk #1 succeeded at 1657 (offset 74 lines).
-Hunk #2 succeeded at 1674 (offset 74 lines).
-applying patch /nix/store/zwz37yd9whxjj8inym5vg21b5plp1k0x-nix-skip-check-logs-path.patch
-patching file auto/install
-applying patch /nix/store/6ib35bgpv3c943csgwhhckzfl3pnr4za-CVE-2021-23017.patch
-can't find file to patch at input line 3
-Perhaps you used the wrong -p or --strip option?
-The text leading up to this was:
---------------------------
-|--- src/core/ngx_resolver.c
-|+++ src/core/ngx_resolver.c
---------------------------
-File to patch:
-Skip this patch? [y]
-Skipping patch.
-1 out of 1 hunk ignored
-
-```
-Related: #124400
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fixes: CVE-2021-23017
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124433
-base-commit: 1d7bb8d42555983a1ba441e689e4fe479d21b748
+ pkgs/servers/http/nginx/generic.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+index 6ec5b0a78510..dc5092a46147 100644
+--- a/pkgs/servers/http/nginx/generic.nix
++++ b/pkgs/servers/http/nginx/generic.nix
+@@ -116,6 +116,14 @@ stdenv.mkDerivation {
+       '';
+     })
+     ./nix-skip-check-logs-path.patch
++    (fetchpatch {
++      # http://mailman.nginx.org/pipermail/nginx-announce/2021/000300.html
++      # https://www.openwall.com/lists/oss-security/2021/05/25/5
++      name = "CVE-2021-23017.patch";
++      url = "https://nginx.org/download/patch.2021.resolver.txt";
++      sha256 = "1npdjifgqxkd57iqhf96jiq4lw83nxpb1dk4h5iniawbx4s2ddpc";
++      extraPrefix = "";
++    })
+   ] ++ optionals (stdenv.hostPlatform != stdenv.buildPlatform) [
+     (fetchpatch {
+       url = "https://raw.githubusercontent.com/openwrt/packages/master/net/nginx/patches/102-sizeof_test_fix.patch";
