@@ -1,17 +1,33 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] discord: 0.0.14 -> 0.0.15
-Date: Tue, 25 May 2021 12:17:51 +0000
-Message-ID: <124369.r667752092@nixpkgs.nixlore.dev>
-In-Reply-To: <124369@nixpkgs.nixlore.dev>
-References: <124369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dulwich: 0.20.21 -> 0.20.23
+Date: Tue, 25 May 2021 12:18:44 +0000
+Message-ID: <124373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124369#pullrequestreview-667752092
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124373
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update to latest upstream release 0.20.23
 
-Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>
+Change log: https://www.dulwich.io/docs/#changelog
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124373
+base-commit: 80672e6f5080e9628af8305444f74e4876c6052f
