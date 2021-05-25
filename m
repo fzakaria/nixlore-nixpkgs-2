@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pywemo: disable failing test
-Date: Tue, 25 May 2021 14:50:05 +0000
-Message-ID: <124388.c847935205@nixpkgs.nixlore.dev>
+Date: Tue, 25 May 2021 14:50:06 +0000
+Message-ID: <124388.closed.1621954206@nixpkgs.nixlore.dev>
 In-Reply-To: <124388@nixpkgs.nixlore.dev>
 References: <124388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124388#issuecomment-847935205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124388
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #124385
+Closed without merging.
