@@ -1,33 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.dulwich: 0.20.21 -> 0.20.23
-Date: Tue, 25 May 2021 12:18:44 +0000
-Message-ID: <124373@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.dulwich: 0.20.21 -> 0.20.23
+Date: Tue, 25 May 2021 12:18:45 +0000
+Message-ID: <124373.patch.376f8578ee9a@nixpkgs.nixlore.dev>
+In-Reply-To: <124373@nixpkgs.nixlore.dev>
+References: <124373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124373
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124373/commits/376f8578ee9add68e69f23daefd011aee7825750
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.20.23
-
-Change log: https://www.dulwich.io/docs/#changelog
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124373
-base-commit: 80672e6f5080e9628af8305444f74e4876c6052f
+ .../python-modules/dulwich/default.nix        | 25 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/dulwich/default.nix b/pkgs/development/python-modules/dulwich/default.nix
+index 9c7f62edf11a..a9af41c499d7 100644
+--- a/pkgs/development/python-modules/dulwich/default.nix
++++ b/pkgs/development/python-modules/dulwich/default.nix
+@@ -8,25 +8,38 @@
+ , geventhttpclient
+ , git
+ , glibcLocales
++, gpgme
+ , mock
++, pkgs
+ , urllib3
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "0.20.21";
++  version = "0.20.23";
+   pname = "dulwich";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-rHZMmpuA+mGv40BNUnDFBgqlf38IexGpU5XTt287cf0=";
++    sha256 = "sha256-QC5WtcB/BAR50RiOXC9AbiwAaqOUMIAVXUxtBeX8qGU=";
+   };
+ 
+   LC_ALL = "en_US.UTF-8";
+ 
+-  propagatedBuildInputs = [ urllib3 certifi ];
+-
+-  # Only test dependencies
+-  checkInputs = [ git glibcLocales gevent geventhttpclient mock fastimport ];
++  propagatedBuildInputs = [
++    certifi
++    urllib3
++  ];
++
++  checkInputs = [
++    fastimport
++    gevent
++    geventhttpclient
++    git
++    glibcLocales
++    gpgme
++    pkgs.gnupg
++    mock
++  ];
+ 
+   doCheck = !stdenv.isDarwin;
+ 
