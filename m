@@ -1,15 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allow Firefox telemetry
-Date: Mon, 24 May 2021 22:18:43 +0000
-Message-ID: <121826.c847388583@nixpkgs.nixlore.dev>
-In-Reply-To: <121826@nixpkgs.nixlore.dev>
-References: <121826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tsukae: init at unstable-2021-04-19
+Date: Tue, 25 May 2021 00:29:18 +0000
+Message-ID: <122020.merged.1621902558@nixpkgs.nixlore.dev>
+In-Reply-To: <122020@nixpkgs.nixlore.dev>
+References: <122020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121826#issuecomment-847388583
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122020
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yep, that works. All that is needed is the MOZILLA_OFFICIAL variable.
+Merged into master as f2f00af5b8e04a848c2b9ab8dcaf3e1c22a90dfb.
