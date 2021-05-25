@@ -1,28 +1,31 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.mxnet: import check
-Date: Tue, 25 May 2021 03:11:38 +0000
-Message-ID: <124329.patch.af9c1b92c271@nixpkgs.nixlore.dev>
-In-Reply-To: <124329@nixpkgs.nixlore.dev>
-References: <124329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lightspark: ffmpeg_3 -> ffmpeg
+Date: Tue, 25 May 2021 03:16:10 +0000
+Message-ID: <124330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124329/commits/af9c1b92c2711690defe6ad7b3585907a27fe293
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124330
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mxnet/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+#120705
 
-diff --git a/pkgs/development/python-modules/mxnet/default.nix b/pkgs/development/python-modules/mxnet/default.nix
-index 47f4d80ad927..3bbc791187d8 100644
---- a/pkgs/development/python-modules/mxnet/default.nix
-+++ b/pkgs/development/python-modules/mxnet/default.nix
-@@ -32,4 +32,5 @@ buildPythonPackage {
-     ln -s ${pkgs.mxnet}/lib/libmxnet.so $out/${python.sitePackages}/mxnet
-   '';
- 
-+  pythonImportsCheck = [ "mxnet" ];
- }
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124330
+base-commit: 85662edbfd9829a8182dc9641c2941d44d4a7488
