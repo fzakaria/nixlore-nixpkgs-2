@@ -1,15 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.frozenlist: init at 1.1.1, python3Packages.aiosignal: init at 1.1.1
-Date: Tue, 25 May 2021 17:06:15 +0000
-Message-ID: <124397.merged.1621962375@nixpkgs.nixlore.dev>
-In-Reply-To: <124397@nixpkgs.nixlore.dev>
-References: <124397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] gnomeExtensions: Some more cleanup
+Date: Tue, 25 May 2021 17:07:19 +0000
+Message-ID: <124315.rc638996981@nixpkgs.nixlore.dev>
+In-Reply-To: <124315.rc638361661@nixpkgs.nixlore.dev>
+References: <124315@nixpkgs.nixlore.dev> <124315.rc638361661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124397
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315#discussion_r638996981
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ffd68b1033ec9986953fad4adc5f524a43643311.
+> diff --git a/pkgs/desktops/gnome/extensions/no-title-bar-forked/default.nix b/pkgs/desktops/gnome/extensions/no-title-bar-forked/default.nix
+> @@ -1,7 +1,7 @@
+>  { lib, stdenv, fetchFromGitHub, substituteAll, glib, gettext, xorg }:
+>  
+>  stdenv.mkDerivation rec {
+> -  pname = "gnome-shell-extension-no-title-bar";
+> +  pname = "gnome-shell-extension-no-title-bar-forked";
+
+`pname` is what Repology uses so we should keep it somewhat canonical and reasonable.
+
+I would say the easiest would be adding a section for changing bad slugs in `extensionRenames.nix`. But adding detection of duplicates based on UUID would be useful when people add a new manually packaged extension so that they choose a correct name.
