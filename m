@@ -1,27 +1,23 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discord can't find shared libraries (on master)
-Date: Tue, 25 May 2021 14:34:43 +0000
-Message-ID: <124368.c847922920@nixpkgs.nixlore.dev>
-In-Reply-To: <124368@nixpkgs.nixlore.dev>
-References: <124368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/version: Warn about using the default of system.stateVersion
+Date: Tue, 25 May 2021 14:38:33 +0000
+Message-ID: <124261.rc638851779@nixpkgs.nixlore.dev>
+In-Reply-To: <124261.rc638780189@nixpkgs.nixlore.dev>
+References: <124261@nixpkgs.nixlore.dev> <124261.rc638780189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124368#issuecomment-847922920
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124261#discussion_r638851779
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-try moving or removing `~/.config/discord` removing it will remove your fav gifs so back them up first
+> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+> @@ -52,7 +52,7 @@ in
+>  
+>      stateVersion = mkOption {
+>        type = types.str;
+> -      default = cfg.release;
+> +      default = warn "system.stateVersion is not set, defaulting to ${cfg.release}. Read why this matters on https://nixos.org/manual/nixos/stable/options.html#opt-system.stateVersion." cfg.release;
 
-```
-to save discord fav gifs
-ctrl shift i
-application tab
-local storage > https://discord.com
-put GIFFavoritesStore in the filter search
-copy the value and put it into a file
-
-to restore
-do the same as above but paste the old value
-```
+I could create a warning when `options.system.stateVersion.highestPrio` is equal to `1500`, what about that?
