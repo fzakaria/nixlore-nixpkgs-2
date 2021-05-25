@@ -1,33 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyftdi: 0.52.9 -> 0.53.1
-Date: Tue, 25 May 2021 13:36:51 +0000
-Message-ID: <124379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyftdi: 0.52.9 -> 0.53.1
+Date: Tue, 25 May 2021 13:36:52 +0000
+Message-ID: <124379.patch.4ca44017c17f@nixpkgs.nixlore.dev>
+In-Reply-To: <124379@nixpkgs.nixlore.dev>
+References: <124379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124379/commits/4ca44017c17fe04696d312e655fdd6865ddb0761
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.53.1
-
-Change log: https://github.com/eblot/pyftdi/compare/v0.52.9...v0.53.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124379
-base-commit: 563c5037c94cfb5d6e89aff7221ddbffb069eac0
+ pkgs/development/python-modules/pyftdi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyftdi/default.nix b/pkgs/development/python-modules/pyftdi/default.nix
+index 2b46a4ce6825..eb7d9a623d4f 100644
+--- a/pkgs/development/python-modules/pyftdi/default.nix
++++ b/pkgs/development/python-modules/pyftdi/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyftdi";
+-  version = "0.52.9";
++  version = "0.53.1";
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "eblot";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "07q9wmpl97a6laxfbcjqhv373msbsjppsyf5i77h0f6ccil0q1i6";
++    sha256 = "sha256-lpNe+8DhyfVuClGcjWIA6pnfh+NwdlBGffjRH62K4uw=";
+   };
+ 
+   propagatedBuildInputs = [ pyusb pyserial ];
