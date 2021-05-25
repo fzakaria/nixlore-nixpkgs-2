@@ -1,27 +1,33 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add backporting action
-Date: Tue, 25 May 2021 07:41:04 +0000
-Message-ID: <124273.rc638534618@nixpkgs.nixlore.dev>
-In-Reply-To: <124273.rc638330171@nixpkgs.nixlore.dev>
-References: <124273@nixpkgs.nixlore.dev> <124273.rc638330171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.mxu11x0: mark broken for kernel>=5.4
+Date: Tue, 25 May 2021 07:45:07 +0000
+Message-ID: <124345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124273#discussion_r638534618
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124345
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-> @@ -0,0 +1,20 @@
-> [...]
-> +    types: [closed]
-> +jobs:
-> +  backport:
-> +    name: Create backport PRs
-> +    if: github.event.pull_request.merged == true
-> +    runs-on: ubuntu-latest
-> +    steps:
-> +      - uses: actions/checkout@v2.3.4
+###### Motivation for this change
+Largely broken for more recent kernels:
 
-Didn't know about that, thanks!
+https://hydra.nixos.org/eval/1672757?filter=mxu11x0&compare=1672648&full=#tabs-still-fail
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124345
+base-commit: 528a33727ff3db9712e79b21b6d120afb0e4221a
