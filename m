@@ -1,17 +1,27 @@
 From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Add backporting action
-Date: Tue, 25 May 2021 07:37:43 +0000
-Message-ID: <124273.c847628273@nixpkgs.nixlore.dev>
-In-Reply-To: <124273@nixpkgs.nixlore.dev>
-References: <124273@nixpkgs.nixlore.dev>
+Date: Tue, 25 May 2021 07:41:04 +0000
+Message-ID: <124273.rc638534618@nixpkgs.nixlore.dev>
+In-Reply-To: <124273.rc638330171@nixpkgs.nixlore.dev>
+References: <124273@nixpkgs.nixlore.dev> <124273.rc638330171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124273#issuecomment-847628273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124273#discussion_r638534618
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note we also have the `9.needs: port to stable` label already. Of course, there is the ambiguity here when we have two stable branches.
+> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+> @@ -0,0 +1,20 @@
+> [...]
+> +    types: [closed]
+> +jobs:
+> +  backport:
+> +    name: Create backport PRs
+> +    if: github.event.pull_request.merged == true
+> +    runs-on: ubuntu-latest
+> +    steps:
+> +      - uses: actions/checkout@v2.3.4
 
-The action [doesn't yet support customizable label naming](https://github.com/zeebe-io/backport-action/issues/36) so for now we'll have to live with some duplication in labels.
+Didn't know about that, thanks!
