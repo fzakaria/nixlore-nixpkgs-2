@@ -1,33 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.mxu11x0: mark broken for kernel>=5.4
-Date: Tue, 25 May 2021 07:45:07 +0000
-Message-ID: <124345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.mxu11x0: mark broken for kernel>=5.4
+Date: Tue, 25 May 2021 07:45:08 +0000
+Message-ID: <124345.patch.873fa488248b@nixpkgs.nixlore.dev>
+In-Reply-To: <124345@nixpkgs.nixlore.dev>
+References: <124345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124345/commits/873fa488248ba6871fbff4b3823517f0c38abdbe
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Largely broken for more recent kernels:
-
-https://hydra.nixos.org/eval/1672757?filter=mxu11x0&compare=1672648&full=#tabs-still-fail
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124345
-base-commit: 528a33727ff3db9712e79b21b6d120afb0e4221a
+ pkgs/os-specific/linux/mxu11x0/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/os-specific/linux/mxu11x0/default.nix b/pkgs/os-specific/linux/mxu11x0/default.nix
+index ac9f27e2e6bd..3498625be757 100644
+--- a/pkgs/os-specific/linux/mxu11x0/default.nix
++++ b/pkgs/os-specific/linux/mxu11x0/default.nix
+@@ -32,5 +32,6 @@ stdenv.mkDerivation {
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ uralbash ];
+     platforms = platforms.linux;
++    broken = kernel.kernelAtLeast "5.4";
+   };
+ }
