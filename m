@@ -1,22 +1,21 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] nginx: Fix off-by-one in DNS resolver heap write
-Date: Tue, 25 May 2021 22:38:44 +0000
-Message-ID: <124433.rc639253625@nixpkgs.nixlore.dev>
-In-Reply-To: <124433.rc639252380@nixpkgs.nixlore.dev>
-References: <124433@nixpkgs.nixlore.dev> <124433.rc639252380@nixpkgs.nixlore.dev>
+Subject: Re: stdenv-linux/setup: ./configure: /bin/sh: bad interpreter: No such file or directory
+Date: Tue, 25 May 2021 22:42:08 +0000
+Message-ID: <124372.c848316215@nixpkgs.nixlore.dev>
+In-Reply-To: <124372@nixpkgs.nixlore.dev>
+References: <124372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124433#discussion_r639253625
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124372#issuecomment-848316215
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-> @@ -116,6 +116,14 @@ stdenv.mkDerivation {
->        '';
->      })
->      ./nix-skip-check-logs-path.patch
-> +    (fetchpatch {
-
-Oh! D'oh!
+Rollback if you can with:
+`sudo nix-env --list-generations --profile /nix/var/nix/profiles/system`
+choose a working generation version
+```bash
+sudo nix-env --switch-generation xxxxxxx /nix/var/nix/profiles/system
+sudo /nix/var/nix/profiles/system/bin/switch-to-configuration switch
+```
