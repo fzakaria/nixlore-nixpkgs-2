@@ -1,35 +1,35 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Phillip Seeber" <phillip.seeber@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainer-list: add sheepforce (me)
-Date: Tue, 25 May 2021 12:06:13 +0000
-Message-ID: <124370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainer-list: add sheepforce (me)
+Date: Tue, 25 May 2021 12:06:14 +0000
+Message-ID: <124370.patch.44595a679b23@nixpkgs.nixlore.dev>
+In-Reply-To: <124370@nixpkgs.nixlore.dev>
+References: <124370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124370/commits/44595a679b2345ddad993c73bbd26fff9d19031c
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I am working on the [NixOS-QChem overlay](https://github.com/markuskowa/NixOS-QChem) with @markuskowa (scientific software) and we plan to merge packages, that become/became suitable for NixPkgs. I would like to take contribute some of those and take care of them. See also https://github.com/markuskowa/NixOS-QChem/issues/56
-
-cc @markuskowa 
-
-###### Things done
-
-Added myself to the `maintainer-list.nix`.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124370
-base-commit: 80672e6f5080e9628af8305444f74e4876c6052f
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index a032f3017869..0130499a993d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9161,6 +9161,12 @@
+     githubId = 1443459;
+     name = "Sheena Artrip";
+   };
++  sheepforce = {
++    email = "phillip.seeber@googlemail.com";
++    github = "sheepforce";
++    githubId = 16844216;
++    name = "Phillip Seeber";
++  };
+   sheganinans = {
+     email = "sheganinans@gmail.com";
+     github = "sheganinans";
