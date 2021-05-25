@@ -1,30 +1,30 @@
-From: "Enrico Tassi" <Enrico.Tassi@Inria.fr>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] coq-elpi: clarify license
-Date: Tue, 25 May 2021 08:40:03 +0000
-Message-ID: <124350.patch.87597f325bf4@nixpkgs.nixlore.dev>
-In-Reply-To: <124350@nixpkgs.nixlore.dev>
-References: <124350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sacad: 2.3.4 -> 2.4.0
+Date: Tue, 25 May 2021 08:42:24 +0000
+Message-ID: <124351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124350/commits/87597f325bf4cf44df12d6cf8e901344bf7e9fac
-X-GitHub-Login: gares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124351
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/coq-elpi/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/coq-modules/coq-elpi/default.nix b/pkgs/development/coq-modules/coq-elpi/default.nix
-index da8f9fdc5581..5bf0cd8f8351 100644
---- a/pkgs/development/coq-modules/coq-elpi/default.nix
-+++ b/pkgs/development/coq-modules/coq-elpi/default.nix
-@@ -47,6 +47,6 @@ in mkCoqDerivation {
-   meta = {
-     description = "Coq plugin embedding ELPI.";
-     maintainers = [ maintainers.cohencyril ];
--    license = licenses.lgpl21;
-+    license = licenses.lgpl21Plus;
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124351
+base-commit: 528a33727ff3db9712e79b21b6d120afb0e4221a
