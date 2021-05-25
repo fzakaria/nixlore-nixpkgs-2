@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] exploitdb: init at 2021-05-22
-Date: Tue, 25 May 2021 18:30:04 +0000
-Message-ID: <124209.c848112525@nixpkgs.nixlore.dev>
-In-Reply-To: <124209@nixpkgs.nixlore.dev>
-References: <124209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lispPackages: fix darwin builds
+Date: Tue, 25 May 2021 18:31:12 +0000
+Message-ID: <124402.c848113345@nixpkgs.nixlore.dev>
+In-Reply-To: <124402@nixpkgs.nixlore.dev>
+References: <124402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124209#issuecomment-848112525
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124402#issuecomment-848113345
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124209` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+cl-fuse / cl-fuse-meta-fs / query-fs makes perfect sense (no upstream support for macOS — as an upstream author I can confirm I will surely gratefully accept macOS patches, but as I do not use macOS ever, I won't ever write them)
 
-  1 package built:
-
-- exploitdb
+The rest also seems FFI-needing. Looks like Hydra only builds `lispPackages` on Linux, so cannot easily compare with `master`, but seems natural that these could break.
