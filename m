@@ -1,53 +1,33 @@
-From: "krgn" <krgn@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ath11k_pci broken on 5.11.21
-Date: Tue, 25 May 2021 06:58:08 +0000
-Message-ID: <124340@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/16] [21.05] Staging next
+Date: Tue, 25 May 2021 07:00:39 +0000
+Message-ID: <124341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124340
-X-GitHub-Login: krgn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124341
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+Staging PRs which should be backported. I believe I got all the major ones. Thanks to people who were pro-active about getting them backported.
 
-The `ath11k_pci` module does not detect and initiailize the hardware correctly. This bug is also tracked elsewhere:
+Jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-21.05
 
-https://bugzilla.redhat.com/show_bug.cgi?id=1960564
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. boot
-2. observe that Qualcomm hardware is present wtih `lspci`
-3. observe that the interface is not present with `ip`
-
-**Expected behavior**
-
-`ath11_pci` should detect the wifi hardware. Wifi should work.
-
-**Additional context**
-```
- [ins] ★ ➜ uname -a
-Linux xps15 5.11.21 #1-NixOS SMP Fri May 14 08:50:20 UTC 2021 x86_64 GNU/Linux
-```
-```
-6d:00.0 Network controller [0280]: Qualcomm QCA6390 Wireless Network Adapter [AX500-DBS (2x2)] [17cb:1101] (rev 01)
-```
-**Notify maintainers**
-
-**Metadata**
-```
- [ins] ★ ➜ nix-shell -p nix-info  --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.11.21, NixOS, 21.05pre291486.900115a4f7f (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.11`
- - channels(root): `"nixos-21.05pre291486.900115a4f7f, nixos-stable-20.09.4154.33824cdf8e4, nixos-unstable-21.05pre289526.7a1fbc38a4b, nixpkgs-unstable"`
- - channels(k): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos/nixpkgs`
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/124340
+GitHub: https://github.com/NixOS/nixpkgs/pull/124341
+base-commit: 0c2e856ea094735e97b10909913832d5368cd62a
