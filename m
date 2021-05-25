@@ -1,17 +1,23 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] GIS: random bumps
-Date: Tue, 25 May 2021 16:46:36 +0000
-Message-ID: <124299.c848041926@nixpkgs.nixlore.dev>
-In-Reply-To: <124299@nixpkgs.nixlore.dev>
-References: <124299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] gnomeExtensions: Some more cleanup
+Date: Tue, 25 May 2021 16:47:06 +0000
+Message-ID: <124315.rc638981857@nixpkgs.nixlore.dev>
+In-Reply-To: <124315.rc638361661@nixpkgs.nixlore.dev>
+References: <124315@nixpkgs.nixlore.dev> <124315.rc638361661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299#issuecomment-848041926
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315#discussion_r638981857
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I also have added the nixpkgs bump in your branch, but since it is not strictly required for the `proj-8` update, it could also go in a dedicated branch, depending on your preference.
+> diff --git a/pkgs/desktops/gnome/extensions/no-title-bar-forked/default.nix b/pkgs/desktops/gnome/extensions/no-title-bar-forked/default.nix
+> @@ -1,7 +1,7 @@
+>  { lib, stdenv, fetchFromGitHub, substituteAll, glib, gettext, xorg }:
+>  
+>  stdenv.mkDerivation rec {
+> -  pname = "gnome-shell-extension-no-title-bar";
+> +  pname = "gnome-shell-extension-no-title-bar-forked";
 
-It can stay here, I don't mind.
+Could we do it in the other direction – rename the automatically packaged extension instead? Since the names are arbitrary, we might as well use ones that make sense.
