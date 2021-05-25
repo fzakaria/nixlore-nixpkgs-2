@@ -1,37 +1,83 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] synapse: 1.34.0 -> 1.35.0
-Date: Tue, 25 May 2021 18:19:25 +0000
-Message-ID: <124407@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] synapse: 1.34.0 -> 1.35.0
+Date: Tue, 25 May 2021 18:19:26 +0000
+Message-ID: <124407.patch.c6a546e996d7@nixpkgs.nixlore.dev>
+In-Reply-To: <124407@nixpkgs.nixlore.dev>
+References: <124407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124407
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124407/commits/c6a546e996d7dce5a688a6718ee7baeca694ddde
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Tracking PR for Synapse 1.35.0.
-
-https://github.com/matrix-org/synapse/blob/develop/CHANGES.md#synapse-1350rc1-2021-05-25
-https://github.com/matrix-org/synapse/blob/v1.35.0rc2/CHANGES.md#synapse-1350rc2-2021-05-27
-https://github.com/matrix-org/synapse/releases/tag/v1.35.0rc3
-https://github.com/matrix-org/synapse/releases/tag/v1.35.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124407
-base-commit: aab0384e92f7c3e1af5602814b5b1bf08345ef2a
+ pkgs/servers/matrix-synapse/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index c1444ecb6b3f..0141d6eb7a27 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -12,11 +12,11 @@ let
+ in
+ buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.34.0";
++  version = "1.35.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-lXVJfhcH9lKOCHn5f4Lc/OjgEYa5IpauKRhBsFXNWLw=";
++    sha256 = "sha256-McgLJoOS8h8C7mcbLaF0hiMkfthpDRUKyB5Effzk2ds=";
+   };
+ 
+   patches = [
+@@ -27,12 +27,13 @@ buildPythonApplication rec {
+   buildInputs = [ openssl ];
+ 
+   propagatedBuildInputs = [
+-    setuptools
++    authlib
+     bcrypt
+     bleach
+     canonicaljson
+     daemonize
+     frozendict
++    ijson
+     jinja2
+     jsonschema
+     lxml
+@@ -44,20 +45,20 @@ buildPythonApplication rec {
+     psutil
+     psycopg2
+     pyasn1
++    pyjwt
+     pymacaroons
+     pynacl
+     pyopenssl
+     pysaml2
+     pyyaml
+     requests
++    setuptools
+     signedjson
+     sortedcontainers
+     treq
+     twisted
+-    unpaddedbase64
+     typing-extensions
+-    authlib
+-    pyjwt
++    unpaddedbase64
+   ] ++ lib.optional enableSystemd systemd
+     ++ lib.optional enableRedis hiredis;
+ 
+@@ -66,7 +67,6 @@ buildPythonApplication rec {
+   doCheck = !stdenv.isDarwin;
+ 
+   checkPhase = ''
+-    ${lib.optionalString (!enableRedis) "rm -r tests/replication # these tests need the optional dependency 'hiredis'"}
+     PYTHONPATH=".:$PYTHONPATH" ${python3.interpreter} -m twisted.trial tests
+   '';
+ 
