@@ -1,21 +1,37 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nichtsfrei" <nichtsfrei@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.Nikola: disable failing test
-Date: Tue, 25 May 2021 20:33:27 +0000
-Message-ID: <124320.c848240918@nixpkgs.nixlore.dev>
-In-Reply-To: <124320@nixpkgs.nixlore.dev>
-References: <124320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cgreen: init at 1.4.0
+Date: Tue, 25 May 2021 20:34:35 +0000
+Message-ID: <124426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124320#issuecomment-848240918
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124426
+X-GitHub-Login: nichtsfrei
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> you'll need to remove `broken = stdenv.isDarwin;` from meta
+Cgreen is a modern unit test and mocking framework for C and C++.
 
-I tried that but removed the commit doing so again. As @risicle mentioned watchdog doesn't build on Darwin so there's no point in trying.
+To make it easy to write C in a test driven fashion with proper output
+and relatively easy integration Cgreen is usually a good choice. To make
+it easy to write C programs on nixos it would be great to have this
+library available.
 
-> Should we be running round disabling loads of tests rather than fixing the apparently buggy libxml2 2.9.12?
+###### Motivation for this change
 
-Is that still an option for 21.05?
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124426
+base-commit: 5d3f6739e5abbd1c32dc44fa782297fda70aac00
