@@ -1,51 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mxnet: 1.6.0 -> 1.8.0
-Date: Tue, 25 May 2021 05:00:37 +0000
-Message-ID: <124329.c847531084@nixpkgs.nixlore.dev>
-In-Reply-To: <124329@nixpkgs.nixlore.dev>
-References: <124329@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sublime-merge: Allow disabling libredirect
+Date: Tue, 25 May 2021 05:08:21 +0000
+Message-ID: <124334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124329#issuecomment-847531084
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124334
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124329` at 8e0a186f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+When using Sublime on systems with software linked against a different libc version, the programs executed as child processes tend to crash.
 
-  2 packages marked as broken and skipped:
+This is especially annoying when using SM on Ubuntu since git fails to start, preventing any interactive actions from succeeding.
 
-- python38Packages.optuna
-- python39Packages.optuna
+Until https://github.com/NixOS/nixpkgs/issues/73077 is fixed, let’s add an option for disabling the feature for people who do not intend to edit files of different users.
 
-  2 packages skipped due to time constraints:
+cc @nh2
 
-- python38Packages.mxnet
-- python39Packages.mxnet
+###### Things done
 
-  1 package built successfully:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- mxnet
-
-  2 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `bash`.
-Near pkgs/applications/science/math/mxnet/default.nix:5:3:
-```
-  |
-5 | , bash
-  |   ^
-```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/applications/science/math/mxnet/default.nix:58:0:
-```
-   |
-58 |     description = "Lightweight, Portable, Flexible Distributed/Mobile Deep Learning with Dynamic, Mutation-aware Dataflow Dep Scheduler";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124334
+base-commit: 3973a5644052ba2145f08820719fda72a36a26c7
