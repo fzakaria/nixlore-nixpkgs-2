@@ -1,20 +1,17 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Investigate Throth for dependency resolution
-Date: Tue, 25 May 2021 07:32:49 +0000
-Message-ID: <124344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add backporting action
+Date: Tue, 25 May 2021 07:37:43 +0000
+Message-ID: <124273.c847628273@nixpkgs.nixlore.dev>
+In-Reply-To: <124273@nixpkgs.nixlore.dev>
+References: <124273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124344
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124273#issuecomment-847628273
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Locking all Python packages used in our package set using for example poetry or pipenv is near impossible because of conflicts. Throth is a new, smarter, resolver allowing also for pinning/overriding.
+> Note we also have the `9.needs: port to stable` label already. Of course, there is the ambiguity here when we have two stable branches.
 
-https://discuss.python.org/t/thoth-an-enhanced-server-side-resolution-offered-to-the-python-community/8883
-
-cc @adisbladis @DavHau @jonringer
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/124344
+The action [doesn't yet support customizable label naming](https://github.com/zeebe-io/backport-action/issues/36) so for now we'll have to live with some duplication in labels.
