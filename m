@@ -1,47 +1,50 @@
-From: "Ilan Joselevich" <personal@ilanjoselevich.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] jitsi-meet-electron: 2.8.8 -> 2.8.9
-Date: Tue, 25 May 2021 13:21:19 +0000
-Message-ID: <124377.patch.a995595c5244@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] rpiboot-unstable: unstable-2020-10-20 -> 2021.07.01
+Date: Tue, 25 May 2021 13:21:20 +0000
+Message-ID: <124377.patch.79bb3ad90479@nixpkgs.nixlore.dev>
 In-Reply-To: <124377@nixpkgs.nixlore.dev>
 References: <124377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124377/commits/a995595c5244d389e03b544e26212271879e47c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124377/commits/79bb3ad9047901e121669ac95172546bafbca543
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/jitsi-meet-electron/default.nix    | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/misc/rpiboot/unstable.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix b/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
-index b932e699ac61..a80e65482f0d 100644
---- a/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
-@@ -2,20 +2,20 @@
- , fetchurl
- , appimageTools
- , makeWrapper
--, electron_12
-+, electron_13
- , xorg
- }:
+diff --git a/pkgs/development/misc/rpiboot/unstable.nix b/pkgs/development/misc/rpiboot/unstable.nix
+index d0cb663fb74b..941c7ce904ef 100644
+--- a/pkgs/development/misc/rpiboot/unstable.nix
++++ b/pkgs/development/misc/rpiboot/unstable.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchFromGitHub, libusb1 }:
  
- let
--  electron = electron_12;
-+  electron = electron_13;
- in
- stdenv.mkDerivation rec {
-   pname = "jitsi-meet-electron";
--  version = "2.8.8";
-+  version = "2.8.9";
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "rpiboot";
+-  version = "unstable-2020-10-20";
++  version = "2021.07.01";
  
-   src = fetchurl {
-     url = "https://github.com/jitsi/jitsi-meet-electron/releases/download/v${version}/jitsi-meet-x86_64.AppImage";
--    sha256 = "sha256-ORj0xSFzdyOVuybaDyTrawsVkJymKEHLbFxGUgzXNWY=";
-+    sha256 = "sha256-PsMP0bDxlXAkRu3BgaUWcqnTfUKOGB81oHT94Xi8t8E=";
-     name = "${pname}-${version}.AppImage";
+   src = fetchFromGitHub {
+     owner = "raspberrypi";
+     repo = "usbboot";
+-    rev = "d3760e119385a179765f43a50a8e051a44127c25";
+-    sha256 = "0vygzh2h27xplqp1x4isj6kgrgmvmvc1mr3ghmsi98kzp91w772r";
++    rev = "v${version}";
++    sha256 = "sha256-BkNyYCrasfiRs7CbJa7tCo2k70TLGcXkOX+zGPyZGGE=";
    };
  
+   nativeBuildInputs = [ libusb1 ];
+@@ -26,7 +26,7 @@ stdenv.mkDerivation {
+ 
+   meta = with lib; {
+     homepage = "https://github.com/raspberrypi/usbboot";
+-    description = "Utility to boot a Raspberry Pi CM/CM3/Zero over USB";
++    description = "Utility to boot a Raspberry Pi CM/CM3/CM4/Zero over USB";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ cartr ];
+     platforms = [ "aarch64-linux" "armv7l-linux" "armv6l-linux" "x86_64-linux" ];
