@@ -1,39 +1,64 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] bibletime: 3.0 -> 3.0.1
-Date: Tue, 25 May 2021 13:22:11 +0000
-Message-ID: <124377.patch.3b3ef3b8653e@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] notmuch: 0.32.1 -> 0.32.2; clarify license
+Date: Tue, 25 May 2021 13:22:12 +0000
+Message-ID: <124377.patch.15eec2111fc0@nixpkgs.nixlore.dev>
 In-Reply-To: <124377@nixpkgs.nixlore.dev>
 References: <124377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124377/commits/3b3ef3b8653eaddeb4e61fad0e4880dbd921894f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124377/commits/15eec2111fc06cca2b0abd7b3de1b6922fabf21e
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also fix an incorrect (but apparently harmless) use of lib.optional.
 ---
- pkgs/applications/misc/bibletime/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/mailreaders/notmuch/default.nix      | 13 ++++++-------
+ 1 file changed, 6 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/misc/bibletime/default.nix b/pkgs/applications/misc/bibletime/default.nix
-index aae4a960a371..30088f52436c 100644
---- a/pkgs/applications/misc/bibletime/default.nix
-+++ b/pkgs/applications/misc/bibletime/default.nix
-@@ -4,14 +4,14 @@
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+index dceb9c92deb8..71cb68d0debe 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+@@ -12,7 +12,7 @@
+ with lib;
  
- mkDerivation rec {
+ stdenv.mkDerivation rec {
+-  version = "0.32.1";
++  version = "0.32.2";
+   pname = "notmuch";
  
--  version = "3.0";
-+  version = "3.0.1";
- 
-   pname = "bibletime";
- 
-   src = fetchurl {
-     url =
-       "https://github.com/bibletime/bibletime/releases/download/v${version}/${pname}-${version}.tar.xz";
--    sha256 = "08i6nb9a7z0jpsq76q0kr62hw6ph9chqjpjcvkimbcj4mmifzgnn";
-+    sha256 = "sha256-ay4o8mfgj/m3BBoBMXVgw0NTlaFgJQvLlNYvEZRXSiA=";
+   passthru = {
+@@ -20,10 +20,9 @@ stdenv.mkDerivation rec {
+     inherit version;
    };
  
-   nativeBuildInputs = [ cmake pkg-config docbook_xml_dtd_45 ];
+-  src = fetchgit {
+-    url = "https://git.notmuchmail.org/git/notmuch";
+-    sha256 = "sha256:06r0hdz8mxnzag74md62a9m6c2zm0fxn45n4n1c26j5cmrys7j16";
+-    rev = version;
++  src = fetchurl {
++    url = "https://notmuchmail.org/releases/notmuch-${version}.tar.xz";
++    sha256 = "1myylb19hj5nb1vriqng252vfjwwkgbi3gxj93pi2q1fzyw7w2lf";
+   };
+ 
+   nativeBuildInputs = [
+@@ -31,7 +30,7 @@ stdenv.mkDerivation rec {
+     doxygen                   # (optional) api docs
+     pythonPackages.sphinx     # (optional) documentation -> doc/INSTALL
+     texinfo                   # (optional) documentation -> doc/INSTALL
+-  ] ++ optional withEmacs [ emacs ];
++  ] ++ optional withEmacs emacs;
+ 
+   buildInputs = [
+     gnupg                     # undefined dependencies
+@@ -103,7 +102,7 @@ stdenv.mkDerivation rec {
+   meta = {
+     description = "Mail indexer";
+     homepage    = "https://notmuchmail.org/";
+-    license     = licenses.gpl3;
++    license     = licenses.gpl3Plus;
+     maintainers = with maintainers; [ flokli puckipedia ];
+     platforms   = platforms.unix;
+   };
