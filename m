@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nginx: some http3 module fixes
-Date: Tue, 25 May 2021 22:52:32 +0000
-Message-ID: <121880.c848320359@nixpkgs.nixlore.dev>
-In-Reply-To: <121880@nixpkgs.nixlore.dev>
-References: <121880@nixpkgs.nixlore.dev>
+Subject: Re: Allow Firefox telemetry
+Date: Tue, 25 May 2021 23:16:02 +0000
+Message-ID: <121826.c848331887@nixpkgs.nixlore.dev>
+In-Reply-To: <121826@nixpkgs.nixlore.dev>
+References: <121826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121880#issuecomment-848320359
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121826#issuecomment-848331887
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not really in favor of just disabling reuseport. AFAIR, you can only specify it once in the config, but that means it will just be enabled. So basically, it just needs to be specified in the first http3 listening directive.
+Yeah, so since the from-source nature of nixpkgs can extend all the way into the browser extensions, it seems like MOZ_REQUIRE_SIGNING is incompatible with that, unless I'm missing something. All the builds run in a sandbox and cannot reach the internet to get signed or anything.
