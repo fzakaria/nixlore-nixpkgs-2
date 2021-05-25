@@ -1,22 +1,21 @@
-From: "nrdxp" <nrdxp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: nixos-rebuild fails with memory allocation for gzip -d
-Date: Tue, 25 May 2021 16:21:47 +0000
-Message-ID: <124215.c848020856@nixpkgs.nixlore.dev>
-In-Reply-To: <124215@nixpkgs.nixlore.dev>
-References: <124215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.zwave-js-server-python: 0.24.0 -> 0.25.0
+Date: Tue, 25 May 2021 16:22:56 +0000
+Message-ID: <124390.c848021666@nixpkgs.nixlore.dev>
+In-Reply-To: <124390@nixpkgs.nixlore.dev>
+References: <124390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124215#issuecomment-848020856
-X-GitHub-Login: nrdxp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124390#issuecomment-848021666
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> An even easier workaround is to just roll back your NixOS version to one without broken nix-daemon.
+Result of `nixpkgs-review pr 124390` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Only reason I didn't do that is because I deleted my previous generations yesterday :sweat_smile:
+  3 packages built:
 
-> I'm getting a ./configure: /bin/sh: bad interpreter: No such file or directory even when running with --option extra-sandbox-paths ... for different derivations (currently lucidatypewriter)
-
-hmm, so that's the exact error that I got _before_ I used the `extra-sandbox-paths` option. Does your `<bash-derivaton>` contain a full path to `sh` living in the nix/store? For example, mine was:
-`"/bin/sh=/nix/store/fgbzvd4c6nly9m4dpczrxybdpkm8mnk3-bash-interactive-4.4-p23/bin/sh"`
+- home-assistant
+- python38Packages.zwave-js-server-python
+- python39Packages.zwave-js-server-python
