@@ -1,31 +1,30 @@
 From: "Marcel Novotny" <marceln@xcroco.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/24] Renamed TrustedFirmware to new one
-Date: Tue, 25 May 2021 23:58:16 +0000
-Message-ID: <124440.patch.423b33b4b584@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/24] Added armTrustedFirmwareAllwinnerH616
+Date: Tue, 25 May 2021 23:58:17 +0000
+Message-ID: <124440.patch.e4153a623004@nixpkgs.nixlore.dev>
 In-Reply-To: <124440@nixpkgs.nixlore.dev>
 References: <124440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124440/commits/423b33b4b5846753cd4d68bcf6719412e97dd0d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124440/commits/e4153a62300415d3cb83a6b88452634710143914
 X-GitHub-Login: novmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/uboot/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 5896be7a5025..dae027c84a25 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -274,7 +274,7 @@ in {
-   ubootOrangePiZero2 = buildUBoot {
-     defconfig = "orangepi_zero2_defconfig";
-     extraMeta.platforms = ["aarch64-linux"];
--    BL31 = "${armTrustedFirmwareAllwinner}/bl31.bin";
-+    BL31 = "${armTrustedFirmwareAllwinnerH616}/bl31.bin";
-     filesToInstall = ["u-boot-sunxi-with-spl.bin"];
-   };
- 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 24f632918c92..91670ae29c48 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20057,6 +20057,7 @@ in
+     buildArmTrustedFirmware
+     armTrustedFirmwareTools
+     armTrustedFirmwareAllwinner
++    armTrustedFirmwareAllwinnerH616
+     armTrustedFirmwareQemu
+     armTrustedFirmwareRK3328
+     armTrustedFirmwareRK3399
