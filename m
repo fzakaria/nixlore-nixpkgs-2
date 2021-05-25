@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "meithecatte" <meithecatte@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] taler-exchange, taler-merchant: init at 0.8.1, 0.8.0
-Date: Sun, 23 May 2021 17:50:46 +0000
-Message-ID: <115292.c846600243@nixpkgs.nixlore.dev>
-In-Reply-To: <115292@nixpkgs.nixlore.dev>
-References: <115292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] isabelle: 2020 -> 2021
+Date: Tue, 25 May 2021 10:53:37 +0000
+Message-ID: <115339.c847766791@nixpkgs.nixlore.dev>
+In-Reply-To: <115339@nixpkgs.nixlore.dev>
+References: <115339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115292#issuecomment-846600243
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115339#issuecomment-847766791
+X-GitHub-Login: meithecatte
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yay, into blockchain-less future
+Sorry, it's been a while, but I've been busy. I've rebased this branch and modified it to use `openjdk16`. Everything seems to work fine.
