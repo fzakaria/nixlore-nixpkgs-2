@@ -1,49 +1,15 @@
-From: "Marcel Novotny" <marceln@xcroco.com>
+From: "novmar" <novmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/24] Added ubootOrangePiZero2: init
-Date: Tue, 25 May 2021 23:58:07 +0000
-Message-ID: <124440.patch.1d01f5aafbe1@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/24] Merge branch 'master' into novmar/orange_pi_zero2_support
+Date: Tue, 25 May 2021 23:58:08 +0000
+Message-ID: <124440.patch.b5f103a0edac@nixpkgs.nixlore.dev>
 In-Reply-To: <124440@nixpkgs.nixlore.dev>
 References: <124440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124440/commits/1d01f5aafbe1ef5b39bf372821f11110e0b5f8b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124440/commits/b5f103a0edacc6f9697e4eee7a835b49d888e9c2
 X-GitHub-Login: novmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/uboot/default.nix     | 7 +++++++
- pkgs/top-level/all-packages.nix | 1 +
- 2 files changed, 8 insertions(+)
-
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index cd401907125b..cea406667d60 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -277,6 +277,13 @@ in {
-     filesToInstall = ["u-boot-sunxi-with-spl.bin"];
-   };
- 
-+  ubootOrangePiZero2 = buildUBoot {
-+    defconfig = "orangepi_zero2_defconfig";
-+    extraMeta.platforms = ["aarch64-linux"];
-+    BL31 = "${armTrustedFirmwareAllwinnerH616}/bl31.bin";
-+    filesToInstall = ["u-boot-sunxi-with-spl.bin"];
-+  };
-+
-   ubootPcduino3Nano = buildUBoot {
-     defconfig = "Linksprite_pcDuino3_Nano_defconfig";
-     extraMeta.platforms = ["armv7l-linux"];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 13ae272911ad..91670ae29c48 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21455,6 +21455,7 @@ in
-     ubootOrangePiPc
-     ubootOrangePiZeroPlus2H5
-     ubootOrangePiZero
-+    ubootOrangePiZero2
-     ubootPcduino3Nano
-     ubootPine64
-     ubootPine64LTS
+[nixlore: commit b5f103a0edacc6f9697e4eee7a835b49d888e9c2 is a merge and has no patch of its own.]
