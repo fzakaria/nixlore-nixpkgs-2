@@ -1,15 +1,20 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] Kernels 2021-05-26
-Date: Tue, 25 May 2021 11:02:55 +0000
-Message-ID: <123657.c847772677@nixpkgs.nixlore.dev>
-In-Reply-To: <123657@nixpkgs.nixlore.dev>
-References: <123657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix-daemon: fix sandbox-paths option
+Date: Tue, 25 May 2021 11:22:53 +0000
+Message-ID: <123970.c847785981@nixpkgs.nixlore.dev>
+In-Reply-To: <123970@nixpkgs.nixlore.dev>
+References: <123970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123657#issuecomment-847772677
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123970#issuecomment-847785981
+X-GitHub-Login: vikanezrimaya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test kernel-latest kernel-lts latestKernel.login latestKernel.hardened
+I know why it broke everything. Because I rushed the first part of the fix and forgot the second part, which was buried inside of my configuration that restored the default value of `sandbox-paths`. I am very sorry for that, but I'm glad the disaster was averted (or more like re-verted! :wink:)
+
+By the way, here's a one-liner that should've been included there to fix the aforementioned problem:
+```nix
+{...}: { nix.sandboxPaths = ["/bin/sh=${pkgs.busybox-sandbox-shell}/bin/busybox"]; }
+```
