@@ -1,15 +1,31 @@
-From: "1000101" <1000101@users.noreply.github.com>
+From: "davidtwco" <davidtwco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] nixos/dokuwiki: add caddy webserver support
-Date: Tue, 25 May 2021 13:39:34 +0000
-Message-ID: <124377.c847879090@nixpkgs.nixlore.dev>
-In-Reply-To: <124377@nixpkgs.nixlore.dev>
-References: <124377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] wooting-udev-rules: add Lekker Edition rules
+Date: Tue, 25 May 2021 13:39:38 +0000
+Message-ID: <124380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124377#issuecomment-847879090
-X-GitHub-Login: 1000101
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124380
+X-GitHub-Login: davidtwco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@onny have a look at https://github.com/NixOS/nixpkgs/pull/124377/checks?check_run_id=2665805387
+###### Motivation for this change
+Vendored udev rules from hardware manufacturer were updated to support new models of keyboard.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124380
+base-commit: 563c5037c94cfb5d6e89aff7221ddbffb069eac0
