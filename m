@@ -1,15 +1,19 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] agi: 1.1.0-dev-20210517 -> 1.1.0-dev-20210521
-Date: Tue, 25 May 2021 18:27:45 +0000
-Message-ID: <124104.merged.1621967265@nixpkgs.nixlore.dev>
-In-Reply-To: <124104@nixpkgs.nixlore.dev>
-References: <124104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exploitdb: init at 2021-05-22
+Date: Tue, 25 May 2021 18:30:04 +0000
+Message-ID: <124209.c848112525@nixpkgs.nixlore.dev>
+In-Reply-To: <124209@nixpkgs.nixlore.dev>
+References: <124209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124104
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124209#issuecomment-848112525
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c0828e4ce9828596fa7fa8dfe7f345636929c71.
+Result of `nixpkgs-review pr 124209` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- exploitdb
