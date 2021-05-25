@@ -1,30 +1,36 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sacad: 2.3.4 -> 2.4.0
-Date: Tue, 25 May 2021 08:42:24 +0000
-Message-ID: <124351@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sacad: 2.3.4 -> 2.4.0
+Date: Tue, 25 May 2021 08:42:25 +0000
+Message-ID: <124351.patch.753452f8084a@nixpkgs.nixlore.dev>
+In-Reply-To: <124351@nixpkgs.nixlore.dev>
+References: <124351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124351/commits/753452f8084a9e151d8c2118d11f327cbd42b315
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124351
-base-commit: 528a33727ff3db9712e79b21b6d120afb0e4221a
+ pkgs/tools/misc/sacad/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/sacad/default.nix b/pkgs/tools/misc/sacad/default.nix
+index c5c48c271db7..50599fbbabd7 100644
+--- a/pkgs/tools/misc/sacad/default.nix
++++ b/pkgs/tools/misc/sacad/default.nix
+@@ -2,11 +2,11 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "sacad";
+-  version = "2.3.4";
++  version = "2.4.0";
+ 
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "1qv2mrz6vy2sl7zhrj9vw016pjd7hmjr2ls0w8bbv1hgrddicn9r";
++    sha256 = "sha256-KLVkyiXjpqskM67W9uPl9aPKc3pYMu0nAfwI0OpOniE=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
