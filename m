@@ -1,30 +1,42 @@
-From: "dguibert" <dguibert@users.noreply.github.com>
+From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Update step certificates and cli
-Date: Tue, 25 May 2021 07:52:04 +0000
-Message-ID: <124347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] step-ca: 0.15.11 -> 0.15.15
+Date: Tue, 25 May 2021 07:52:05 +0000
+Message-ID: <124347.patch.f9eedc34577b@nixpkgs.nixlore.dev>
+In-Reply-To: <124347@nixpkgs.nixlore.dev>
+References: <124347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124347/commits/f9eedc34577b5484307e30efa81c6f0521427919
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124347
-base-commit: 11e02bd01d0a9991ac82c2adf77d4bff6e1bce1f
+ pkgs/tools/security/step-ca/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/security/step-ca/default.nix b/pkgs/tools/security/step-ca/default.nix
+index 84fe06e6c19c..f72f3c978ffe 100644
+--- a/pkgs/tools/security/step-ca/default.nix
++++ b/pkgs/tools/security/step-ca/default.nix
+@@ -11,16 +11,16 @@
+ 
+ buildGoModule rec {
+   pname = "step-ca";
+-  version = "0.15.11";
++  version = "0.15.15";
+ 
+   src = fetchFromGitHub {
+     owner = "smallstep";
+     repo = "certificates";
+     rev = "v${version}";
+-    sha256 = "wFRs3n6V0z2keNVtqFw1q5jpA6BvNK5EftsNhichfsY=";
++    sha256 = "sha256-YYYpMHEis/zoRsdwW70X8zn0FMsW+2vMYdlWxr3qqzY==";
+   };
+ 
+-  vendorSha256 = "f1NdszqYYx6X1HqwqG26jjfjXq1gDXLOrh64ccKRQ90=";
++  vendorSha256 = "sha256-mjj+70/ioqcchB3X5vZPb0Oa7lA/qKh5zEpidT0jrEs=";
+ 
+   nativeBuildInputs = lib.optionals hsmSupport [ pkg-config ];
+ 
