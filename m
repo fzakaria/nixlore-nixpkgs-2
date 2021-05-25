@@ -1,33 +1,15 @@
 From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] nixos/dokuwiki: add caddy webserver support
-Date: Tue, 25 May 2021 13:21:01 +0000
-Message-ID: <124377@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] Merge pull request #132100 from lopsided98/armv7l-disable-lpae
+Date: Tue, 25 May 2021 13:21:02 +0000
+Message-ID: <124377.patch.ca5d520a0fa8@nixpkgs.nixlore.dev>
+In-Reply-To: <124377@nixpkgs.nixlore.dev>
+References: <124377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124377/commits/ca5d520a0fa87e80c871a105d21dff3e9af3e57d
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-To be able to combine DokuWiki with other modules that are using Caddy. This concept is unfluenced by [this pull request](https://github.com/NixOS/nixpkgs/pull/84446).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
-- [ ] Ensured that relevant documentation is up to date
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/124377
-base-commit: 563c5037c94cfb5d6e89aff7221ddbffb069eac0
+[nixlore: commit ca5d520a0fa87e80c871a105d21dff3e9af3e57d is a merge and has no patch of its own.]
