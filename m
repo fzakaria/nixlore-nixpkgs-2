@@ -1,95 +1,157 @@
 From: "Jordan Justen" <jljusten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lib2geom: update 2020-03-12 -> 1.1
-Date: Tue, 25 May 2021 04:42:12 +0000
-Message-ID: <124333.patch.ff8752a60361@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] inkscape: 1.0.2 -> 1.1
+Date: Tue, 25 May 2021 04:42:13 +0000
+Message-ID: <124333.patch.413d9271507d@nixpkgs.nixlore.dev>
 In-Reply-To: <124333@nixpkgs.nixlore.dev>
 References: <124333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124333/commits/ff8752a60361623bdb01f3534f12d503cc854c8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124333/commits/413d9271507d041606645d745c999c2e1c880fb8
 X-GitHub-Login: jljusten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Reworks:
- * lgpl21 => lgpl21Only (jtojnar)
- * stdenv.lib => lib (jtojnar)
- * Use 1.1 tagged version rather than sha1 from inkscape 1.1 (jtojnar)
- * BUILD_SHARED_LIBS => 2GEOM_BUILD_SHARED (jtojnar)
- * Drop cmakeBuildType (jtojnar)
+ * Remove fetchpatch
+ * Remove gdl (jtojnar)
+ * gtkspell -> gspell (jtojnar)
+ * Add pillow to fix jpg export (jtojnar)
+ * Remove double-conversion, add substituteInPlace (jtojnar)
 ---
- .../libraries/lib2geom/default.nix            | 28 ++++++-------------
- 1 file changed, 8 insertions(+), 20 deletions(-)
+ .../graphics/inkscape/default.nix             | 27 ++++++++-----------
+ .../graphics/inkscape/fix-python-paths.patch  | 22 ++++++++-------
+ 2 files changed, 23 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/development/libraries/lib2geom/default.nix b/pkgs/development/libraries/lib2geom/default.nix
-index ce494e4b68ad..755ed6b814e6 100644
---- a/pkgs/development/libraries/lib2geom/default.nix
-+++ b/pkgs/development/libraries/lib2geom/default.nix
-@@ -1,6 +1,5 @@
- { stdenv
- , fetchFromGitLab
--, fetchpatch
- , cmake
- , ninja
- , pkg-config
-@@ -10,31 +9,22 @@
+diff --git a/pkgs/applications/graphics/inkscape/default.nix b/pkgs/applications/graphics/inkscape/default.nix
+index bea288e29586..813db0984751 100644
+--- a/pkgs/applications/graphics/inkscape/default.nix
++++ b/pkgs/applications/graphics/inkscape/default.nix
+@@ -3,22 +3,20 @@
+ , boost
  , cairo
- , double-conversion
- , gtest
-+, lib
- }:
- 
+ , cmake
+-, double-conversion
+ , fetchurl
+-, fetchpatch
+ , gettext
+-, gdl
+ , ghostscript
+ , glib
+ , glib-networking
+ , glibmm
+ , gsl
++, gspell
+ , gtk-mac-integration
+ , gtkmm3
+-, gtkspell3
+ , gdk-pixbuf
+ , imagemagick
+ , lcms
++, lib2geom
+ , libcdr
+ , libexif
+ , libpng
+@@ -47,16 +45,17 @@ let
+     (ps: with ps; [
+       numpy
+       lxml
++      pillow
+       scour
+     ]);
+ in
  stdenv.mkDerivation rec {
--  pname = "lib2geom-unstable";
--  version = "2020-03-12";
-+  pname = "lib2geom";
+   pname = "inkscape";
+-  version = "1.0.2";
 +  version = "1.1";
  
-   outputs = [ "out" "dev" ];
- 
-   src = fetchFromGitLab {
-     owner = "inkscape";
-     repo = "lib2geom";
--    rev = "226eb8c60f2af639d74a0229c0ba90e649e6451d";
--    sha256 = "BSuqasBfig6HiKY/xtJm7CjbSaV8cW45ip59iEO5Es4=";
-+    rev = "refs/tags/${version}";
-+    sha256 = "sha256-u9pbpwVzAXzrM2/tQnd1B6Jo9Fzg6UZBr9AtUsNMfQ0=";
+   src = fetchurl {
+     url = "https://media.inkscape.org/dl/resources/file/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-2j4jBRGgjL8h6GcQ0WFFhZT+qHhn6RV7Z+0BoE6ieYo=";
++    sha256 = "sha256-cebozj/fcC9Z28SidmZeuYLreCKwKbvb7O0t9DAXleY=";
    };
  
--  patches = [
--    # Re-enable assertions for tests to work
--    # https://gitlab.com/inkscape/lib2geom/issues/5
--    # https://gitlab.com/inkscape/lib2geom/merge_requests/17
+   # Inkscape hits the ARGMAX when linking on macOS. It appears to be
+@@ -72,13 +71,6 @@ stdenv.mkDerivation rec {
+       # e.g., those from the "Effects" menu.
+       python3 = "${python3Env}/bin/python";
+     })
+-
+-    # Fix build with glib 2.68
+-    # https://gitlab.com/inkscape/inkscape/-/merge_requests/2790
 -    (fetchpatch {
--      url = "https://gitlab.com/inkscape/lib2geom/commit/4aa78f52232682b353eb15c219171e466987bac7.patch";
--      sha256 = "XsX8SPft0RwDemJujc8lierBe4s3iw8YkW4CSlY5LsY=";
+-      url = "https://gitlab.com/inkscape/inkscape/-/commit/eb24388f1730918edd9565d9e5d09340ec0b3b08.patch";
+-      sha256 = "d2FHRWcOzi0Vsr6t0MuLu3rWpvhFKuuvoXd4/NKUSJI=";
 -    })
--  ];
--
+   ];
+ 
+   postPatch = ''
+@@ -91,6 +83,10 @@ stdenv.mkDerivation rec {
+       --replace "call('ps2pdf'" "call('${ghostscript}/bin/ps2pdf'"
+     patchShebangs share/templates
+     patchShebangs man/fix-roff-punct
++
++    # double-conversion is a dependency of 2geom
++    substituteInPlace CMakeScripts/DefineDependsandFlags.cmake \
++      --replace 'find_package(DoubleConversion REQUIRED)' ""
+   '';
+ 
    nativeBuildInputs = [
-     cmake
-     ninja
-@@ -53,19 +43,17 @@ stdenv.mkDerivation rec {
-     gtest
-   ];
- 
--  cmakeBuildType = "RelWithDebugInfo"; # needed to keep assertions for tests working
--
-   cmakeFlags = [
-     "-DCMAKE_SKIP_BUILD_RPATH=OFF" # for tests
--    "-DBUILD_SHARED_LIBS=ON"
-+    "-D2GEOM_BUILD_SHARED=ON"
-   ];
- 
-   doCheck = true;
- 
--  meta = with stdenv.lib; {
-+  meta = with lib; {
-     description = "Easy to use 2D geometry library in C++";
-     homepage = "https://gitlab.com/inkscape/lib2geom";
--    license = [ licenses.lgpl21 licenses.mpl11 ];
-+    license = [ licenses.lgpl21Only licenses.mpl11 ];
-     maintainers = with maintainers; [ jtojnar ];
-     platforms = platforms.unix;
-   };
+@@ -109,8 +105,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     boehmgc
+     boost
+-    double-conversion
+-    gdl
+     gettext
+     glib
+     glib-networking
+@@ -119,6 +113,7 @@ stdenv.mkDerivation rec {
+     gtkmm3
+     imagemagick
+     lcms
++    lib2geom
+     libcdr
+     libexif
+     libpng
+@@ -138,7 +133,7 @@ stdenv.mkDerivation rec {
+     python3Env
+     zlib
+   ] ++ lib.optionals (!stdenv.isDarwin) [
+-    gtkspell3
++    gspell
+   ] ++ lib.optionals stdenv.isDarwin [
+     cairo
+     gtk-mac-integration
+diff --git a/pkgs/applications/graphics/inkscape/fix-python-paths.patch b/pkgs/applications/graphics/inkscape/fix-python-paths.patch
+index 9428ade88630..9634be50497f 100644
+--- a/pkgs/applications/graphics/inkscape/fix-python-paths.patch
++++ b/pkgs/applications/graphics/inkscape/fix-python-paths.patch
+@@ -1,15 +1,17 @@
++diff --git a/src/extension/implementation/script.cpp b/src/extension/implementation/script.cpp
++index bc6c0ed845..181467834d 100644
+ --- a/src/extension/implementation/script.cpp
+ +++ b/src/extension/implementation/script.cpp
+-@@ -77,10 +77,10 @@ const std::map<std::string, Script::inte
+-         { "python",  {"python-interpreter",  {"pythonw"           }}},
++@@ -82,10 +82,10 @@ const std::map<std::string, Script::interpreter_t> Script::interpreterTab = {
++     { "python",  {"python-interpreter",  {"pythonw"           }}},
+  #elif defined __APPLE__
+-         { "perl",    {"perl-interpreter",    {"perl"              }}},
+--        { "python",  {"python-interpreter",  {"python3"           }}},
+-+        { "python",  {"python-interpreter",  {"@python3@"         }}},
++     { "perl",    {"perl-interpreter",    {"perl"              }}},
++-    { "python",  {"python-interpreter",  {"python3"           }}},
+++    { "python",  {"python-interpreter",  {"@python3@"         }}},
+  #else
+-         { "perl",    {"perl-interpreter",    {"perl"              }}},
+--        { "python",  {"python-interpreter",  {"python3", "python" }}},
+-+        { "python",  {"python-interpreter",  {"@python3@"         }}},
++     { "perl",    {"perl-interpreter",    {"perl"              }}},
++-    { "python",  {"python-interpreter",  {"python3", "python" }}},
+++    { "python",  {"python-interpreter",  {"@python3@"         }}},
+  #endif
+-         { "python2", {"python2-interpreter", {"python2", "python" }}},
+-         { "ruby",    {"ruby-interpreter",    {"ruby"    }}},
++     { "python2", {"python2-interpreter", {"python2", "python" }}},
++     { "ruby",    {"ruby-interpreter",    {"ruby"    }}},
