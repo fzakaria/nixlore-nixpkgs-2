@@ -1,20 +1,17 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] augustus: 2.0.1 -> 3.0.1
-Date: Tue, 25 May 2021 16:17:28 +0000
-Message-ID: <123427.c848017971@nixpkgs.nixlore.dev>
-In-Reply-To: <123427@nixpkgs.nixlore.dev>
-References: <123427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] brscan5: init at 1.2.6-0
+Date: Tue, 25 May 2021 17:59:29 +0000
+Message-ID: <123426.c848092498@nixpkgs.nixlore.dev>
+In-Reply-To: <123426@nixpkgs.nixlore.dev>
+References: <123426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123427#issuecomment-848017971
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123426#issuecomment-848092498
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123427` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  2 packages built:
-
-- augustus
-- tests.trivial
+https://discourse.nixos.org/t/prs-already-reviewed/2617/383
