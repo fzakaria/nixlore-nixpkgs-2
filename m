@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: 90.0.4430.212 -> 91.0.4472.77
-Date: Tue, 25 May 2021 20:01:11 +0000
-Message-ID: <124421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: 90.0.4430.212 -> 91.0.4472.77
+Date: Tue, 25 May 2021 20:01:12 +0000
+Message-ID: <124421.patch.e522464f9afb@nixpkgs.nixlore.dev>
+In-Reply-To: <124421@nixpkgs.nixlore.dev>
+References: <124421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124421/commits/e522464f9afb7b1fda4c02117e6fa27ef1ade396
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,22 +23,41 @@ CVE-2021-30529 CVE-2021-30530 CVE-2021-30531 CVE-2021-30532
 CVE-2021-30533 CVE-2021-30534 CVE-2021-30535 CVE-2021-21212
 CVE-2021-30536 CVE-2021-30537 CVE-2021-30538 CVE-2021-30539
 CVE-2021-30540
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124421
-base-commit: abe9683e5ba32533dabf0756a98779bfe8ef3361
+ .../browsers/chromium/upstream-info.json       | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 22f5059d25a4..caca98c0ce0f 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -1,20 +1,20 @@
+ {
+   "stable": {
+-    "version": "90.0.4430.212",
+-    "sha256": "17nmhrkl81qqvzbh861k2mmifncx4wg1mv1fmn52f8gzn461vqdb",
+-    "sha256bin64": "1y33c5829s22yfj0qmsj8fpcxnjhcm3fsxz7744csfsa9cy4fjr7",
++    "version": "91.0.4472.77",
++    "sha256": "0c8vj3gq3nmb7ssiwj6875g0a8hcprss1a4gqw9h7llqywza9ma5",
++    "sha256bin64": "0caf47xam5igdnbhipal1iyicnxxvadhi61k199rwysrvyv5sdad",
+     "deps": {
+       "gn": {
+-        "version": "2021-02-09",
++        "version": "2021-04-06",
+         "url": "https://gn.googlesource.com/gn",
+-        "rev": "dfcbc6fed0a8352696f92d67ccad54048ad182b3",
+-        "sha256": "1941bzg37c4dpsk3sh6ga3696gpq6vjzpcw9rsnf6kdr9mcgdxvn"
++        "rev": "dba01723a441c358d843a575cb7720d54ddcdf92",
++        "sha256": "199xkks67qrn0xa5fhp24waq2vk8qb78a96cb3kdd8v1hgacgb8x"
+       }
+     },
+     "chromedriver": {
+-      "version": "90.0.4430.24",
+-      "sha256_linux": "0byibxrs4ggid8qn5h72mmnw8l4y8xya2q1jbc6z74pmw8r9hkj7",
+-      "sha256_darwin": "0psll7vahj43jkj1wqq7mygf18l7ivp56ckc8wv4w5bnfmqv660k"
++      "version": "91.0.4472.19",
++      "sha256_linux": "0pg9y55644i87qxa0983lvfizbmfiak9bg9249xhifl5kykghrb2",
++      "sha256_darwin": "07v5k07100vrzsbm6r59xg8j80ffzs3gnnf2kcfgqrzprx284gf2"
+     }
+   },
+   "beta": {
