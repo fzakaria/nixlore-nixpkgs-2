@@ -1,25 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jraygauthier" <jraygauthier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbsd: 9.1 -> 9.2
-Date: Tue, 25 May 2021 20:35:15 +0000
-Message-ID: <123082.c848241954@nixpkgs.nixlore.dev>
-In-Reply-To: <123082@nixpkgs.nixlore.dev>
-References: <123082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] brscan5: init at 1.2.6-0
+Date: Tue, 25 May 2021 22:50:08 +0000
+Message-ID: <123426.r668435142@nixpkgs.nixlore.dev>
+In-Reply-To: <123426@nixpkgs.nixlore.dev>
+References: <123426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123082#issuecomment-848241954
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123426#pullrequestreview-668435142
+X-GitHub-Login: jraygauthier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Everything used in unixtools still builds on darwin:
+Approved.
 
-```console
-$ nix-build -A netbsd.getent -A netbsd.column -A netbsd.getconf -A netbsd.locale --keep-going
-/nix/store/wa6lwkxzr3fifnrlnqj2bny4kcv20g24-getent-netbsd-9.2
-/nix/store/sfvgg9979jxvsml68dapdiphadknz703-column-netbsd-9.2
-/nix/store/aalcbss14c83vj90chly65dcal0pyixv-getconf-netbsd-9.2
-/nix/store/x87sryn46dwyyl9ay2sv2z9bffp8h6bb-locale-netbsd-9.2
-```
+This last commit seems fine as well. I might attempt to run the thing on my computater and see if I am able to at least run the tests and attempt to register my scanner with brscan5, see what happens.
 
-The failures are like before on darwin: libterminfo doesn't build and neither does uudecode.
+Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
