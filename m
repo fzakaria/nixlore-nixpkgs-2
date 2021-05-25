@@ -1,36 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] logseq: 0.0.16 -> 0.1.0
-Date: Tue, 25 May 2021 22:35:10 +0000
-Message-ID: <124434.patch.ff1564d1b5ab@nixpkgs.nixlore.dev>
-In-Reply-To: <124434@nixpkgs.nixlore.dev>
-References: <124434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] GIS: random bumps
+Date: Tue, 25 May 2021 22:35:36 +0000
+Message-ID: <124299.c848313643@nixpkgs.nixlore.dev>
+In-Reply-To: <124299@nixpkgs.nixlore.dev>
+References: <124299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124434/commits/ff1564d1b5ab60c01837de6e3505bbbb63a4b52f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299#issuecomment-848313643
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/logseq/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
-index e8e69cd787b2..606ea8f89e0b 100644
---- a/pkgs/applications/misc/logseq/default.nix
-+++ b/pkgs/applications/misc/logseq/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "logseq";
--  version = "0.0.16";
-+  version = "0.1.0";
- 
-   src = fetchurl {
-     url = "https://github.com/logseq/logseq/releases/download/${version}/logseq-linux-x64-${version}.AppImage";
--    sha256 = "dmgwFHJRy5qE71naRJKX0HCrVG0qQBOIM9TvCh4j/lY=";
-+    sha256 = "3IWwwj6W95iqpnyM+0DF2RP9eOE9lNm8eJWL1mJogwg=";
-     name = "${pname}-${version}.AppImage";
-   };
- 
+QMapShack fails with
+```
+-- Found Threads: TRUE
+-- Found GDAL: /nix/store/fjry6cwbjh69d7wqyybkzldznx31vzjs-gdal-3.2.2/lib/libgdal.so (found version "3.2.2")
+-- Found JPEG: /nix/store/0byg8crnnyg1wki90c9r9ffcv423q5f4-libjpeg-turbo-2.0.6/lib/libjpeg.so (found version "62")
+-- Found ROUTINO: /nix/store/yfm1npjxfwkf60fv4dwhhhikfwsljzy8-routino-3.3.3/lib/libroutino.so
+-- Found ROUTINO: /nix/store/yfm1npjxfwkf60fv4dwhhhikfwsljzy8-routino-3.3.3/include
+-- Found ROUTINO: /nix/store/yfm1npjxfwkf60fv4dwhhhikfwsljzy8-routino-3.3.3/share/routino
+-- Found ZLIB: /nix/store/65ys3k6gn2s27apky0a0la7wryg3az9q-zlib-1.2.11/lib/libz.so (found version "1.2.11")
+-- Could not find ALGLIB using internal code.
+CMake Error at CMakeLists.txt:166 (message):
+  You need at least PROJ 7.2.1 or newer.
+```
+which cofuses me a lot.
