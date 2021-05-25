@@ -1,23 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubei: 1.0.11 -> 1.0.12
-Date: Tue, 25 May 2021 20:38:50 +0000
-Message-ID: <124412.r668347822@nixpkgs.nixlore.dev>
-In-Reply-To: <124412@nixpkgs.nixlore.dev>
-References: <124412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xpra: Add NVENC support
+Date: Tue, 25 May 2021 20:46:55 +0000
+Message-ID: <124335.c848248701@nixpkgs.nixlore.dev>
+In-Reply-To: <124335@nixpkgs.nixlore.dev>
+References: <124335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124412#pullrequestreview-668347822
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124335#issuecomment-848248701
+X-GitHub-Login: mvnetbiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 124412 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- kubei
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Awesome, I have an nvidia card I will test this today with.
