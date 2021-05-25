@@ -1,17 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] bozohttpd: init
-Date: Tue, 25 May 2021 01:58:50 +0000
-Message-ID: <124210.c847472718@nixpkgs.nixlore.dev>
-In-Reply-To: <124210@nixpkgs.nixlore.dev>
-References: <124210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] babashka: 0.4.1 -> 0.4.3
+Date: Tue, 25 May 2021 02:05:30 +0000
+Message-ID: <124325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124210#issuecomment-847472718
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124325
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We can't generally use fetchpatch with CVS-based
+###### Motivation for this change
 
-Oh, I thought this is git. Sometimes I forget that there are other version control systems that are actually used somewhere.
+New release. Adding myself as maintainer too.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124325
+base-commit: f9b26b91a44df64e8e6c03ed2236c7f7b6a56d35
