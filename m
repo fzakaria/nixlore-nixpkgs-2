@@ -1,15 +1,15 @@
-From: "zyansheep" <zyansheep@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: nixos-rebuild fails with memory allocation for gzip -d
-Date: Tue, 25 May 2021 15:16:52 +0000
-Message-ID: <124215.c847958372@nixpkgs.nixlore.dev>
-In-Reply-To: <124215@nixpkgs.nixlore.dev>
-References: <124215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kresd: tell resolveconf to use local resolver
+Date: Tue, 25 May 2021 15:19:03 +0000
+Message-ID: <124391.c847960130@nixpkgs.nixlore.dev>
+In-Reply-To: <124391@nixpkgs.nixlore.dev>
+References: <124391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124215#issuecomment-847958372
-X-GitHub-Login: zyansheep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124391#issuecomment-847960130
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting a `./configure: /bin/sh: bad interpreter: No such file or directory` even when running with `--option extra-sandbox-paths ...` for different derivations (currently lucidatypewriter)
+@phdoerfler @Infinisil After this PR is merged, https://gitlab.com/simple-nixos-mailserver/nixos-mailserver/-/blob/master/mail-server/kresd.nix should be simplified.
