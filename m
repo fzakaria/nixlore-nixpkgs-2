@@ -1,38 +1,15 @@
-From: "Ulrik Strid" <ulrik.strid@outlook.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.uri:_4.0.0_=E2=86=92_4.2.0?=
-Date: Tue, 25 May 2021 07:03:28 +0000
-Message-ID: <124342.patch.b69138f54157@nixpkgs.nixlore.dev>
-In-Reply-To: <124342@nixpkgs.nixlore.dev>
-References: <124342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] GIS: random bumps
+Date: Tue, 25 May 2021 07:05:53 +0000
+Message-ID: <124299.c847605020@nixpkgs.nixlore.dev>
+In-Reply-To: <124299@nixpkgs.nixlore.dev>
+References: <124299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124342/commits/b69138f54157d0532988d074f12f7c4f2721dc9a
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299#issuecomment-847605020
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/uri/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/ocaml-modules/uri/default.nix b/pkgs/development/ocaml-modules/uri/default.nix
-index 7933b3bd8d42..f669a98c4def 100644
---- a/pkgs/development/ocaml-modules/uri/default.nix
-+++ b/pkgs/development/ocaml-modules/uri/default.nix
-@@ -5,13 +5,13 @@
- buildDunePackage rec {
-   minimumOCamlVersion = "4.03";
-   pname = "uri";
--  version = "4.0.0";
-+  version = "4.2.0";
- 
-   useDune2 = true;
- 
-   src = fetchurl {
-     url = "https://github.com/mirage/ocaml-${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
--    sha256 = "13r9nkgym9z3dqxkyf0yyaqlrk5r3pjdw0kfzvrc90bmhwl9j380";
-+    sha256 = "0szifda6yism5vn5jdizkha3ad0xk6zw4xgfl8g77dnv83ci7h65";
-   };
- 
-   checkInputs = [ ounit ];
+@dotlambda I’ll have a look asap
