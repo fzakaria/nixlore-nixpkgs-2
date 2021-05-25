@@ -1,15 +1,31 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "239" <239@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add backporting action
-Date: Tue, 25 May 2021 09:15:02 +0000
-Message-ID: <124273.c847700231@nixpkgs.nixlore.dev>
-In-Reply-To: <124273@nixpkgs.nixlore.dev>
-References: <124273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pcloud: 1.9.1 -> 1.9.2
+Date: Tue, 25 May 2021 09:15:07 +0000
+Message-ID: <124357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124273#issuecomment-847700231
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124357
+X-GitHub-Login: 239
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should wait with merging this until upstream allows for configurable branch names, personally. It seems like they are very responsive in the linked issue, so this shouldn't take too long it seems.
+###### Motivation for this change
+Version bump
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124357
+base-commit: 528a33727ff3db9712e79b21b6d120afb0e4221a
