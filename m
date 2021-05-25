@@ -1,34 +1,47 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: =?utf-8?q?Bastien_Rivi=C3=A8re?= <babathriviere@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lispPackages: fix darwin builds
-Date: Tue, 25 May 2021 17:19:18 +0000
-Message-ID: <124402@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lispPackages: fix darwin builds
+Date: Tue, 25 May 2021 17:19:19 +0000
+Message-ID: <124402.patch.5937dcdf36c5@nixpkgs.nixlore.dev>
+In-Reply-To: <124402@nixpkgs.nixlore.dev>
+References: <124402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124402/commits/5937dcdf36c5e9838af724ee15da561e8d810a50
 X-GitHub-Login: babariviere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Some packages don't compile on darwin since they require library finishing with `.dylib` extension.
-
-Example: `cl-ffi-gtk-gdk` doesn't compile without this PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124402
-base-commit: d0e7e8a9ac562613826fbe56c6f15c8684e9ba6f
+ pkgs/development/lisp-modules/clwrapper/setup-hook.sh | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/lisp-modules/clwrapper/setup-hook.sh b/pkgs/development/lisp-modules/clwrapper/setup-hook.sh
+index abbbdc3e77a6..5149d69a0d61 100644
+--- a/pkgs/development/lisp-modules/clwrapper/setup-hook.sh
++++ b/pkgs/development/lisp-modules/clwrapper/setup-hook.sh
+@@ -9,7 +9,7 @@ addASDFPaths () {
+ }
+ 
+ setLisp () {
+-    if [ -z "${NIX_LISP_COMMAND:-}" ]; then 
++    if [ -z "${NIX_LISP_COMMAND:-}" ]; then
+       for j in "$1"/bin/*; do
+           case "$(basename "$j")" in
+               sbcl) NIX_LISP_COMMAND="$j" ;;
+@@ -20,13 +20,13 @@ setLisp () {
+           esac
+       done
+     fi
+-    if [ -n "${NIX_LISP_COMMAND:-}" ] && [ -z "${NIX_LISP:-}" ]; then 
++    if [ -n "${NIX_LISP_COMMAND:-}" ] && [ -z "${NIX_LISP:-}" ]; then
+         NIX_LISP="${NIX_LISP_COMMAND##*/}"
+     fi
+ }
+ 
+ collectNixLispLDLP () {
+-     if echo "$1/lib"/lib*.so* | grep . > /dev/null; then
++     if echo "$1/lib"/lib*.{so,dylib}* | grep . > /dev/null; then
+ 	 export NIX_LISP_LD_LIBRARY_PATH="${NIX_LISP_LD_LIBRARY_PATH-}${NIX_LISP_LD_LIBRARY_PATH:+:}$1/lib"
+      fi
+ }
