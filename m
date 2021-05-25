@@ -1,31 +1,16 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "yokodake" <yokodake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kresd: tell resolveconf to use local resolver
-Date: Tue, 25 May 2021 14:55:58 +0000
-Message-ID: <124391.patch.140828ce3843@nixpkgs.nixlore.dev>
-In-Reply-To: <124391@nixpkgs.nixlore.dev>
-References: <124391@nixpkgs.nixlore.dev>
+Subject: Re: Discord can't find shared libraries (on master)
+Date: Tue, 25 May 2021 15:03:44 +0000
+Message-ID: <124368.c847946500@nixpkgs.nixlore.dev>
+In-Reply-To: <124368@nixpkgs.nixlore.dev>
+References: <124368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124391/commits/140828ce3843444a8536db884147ed5c4b941259
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124368#issuecomment-847946500
+X-GitHub-Login: yokodake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/kresd.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/nixos/modules/services/networking/kresd.nix b/nixos/modules/services/networking/kresd.nix
-index 9b94c390e985..6882a315f616 100644
---- a/nixos/modules/services/networking/kresd.nix
-+++ b/nixos/modules/services/networking/kresd.nix
-@@ -115,6 +115,8 @@ in {
-   config = mkIf cfg.enable {
-     environment.etc."knot-resolver/kresd.conf".source = configFile; # not required
- 
-+    networking.resolvconf.useLocalResolver = mkDefault true;
-+
-     users.users.knot-resolver =
-       { isSystemUser = true;
-         group = "knot-resolver";
+that didn't work.
+I just did a work around by retrieving the dependencies' (mesa and libdrm) location from the .drv and set them in `LD_LIBRARY_PATH`
