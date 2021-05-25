@@ -1,17 +1,27 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: add sysctl to the PATH of tailscaled
-Date: Tue, 25 May 2021 21:16:25 +0000
-Message-ID: <124429.c848269942@nixpkgs.nixlore.dev>
-In-Reply-To: <124429@nixpkgs.nixlore.dev>
-References: <124429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runelite: 2.0.0 -> 2.1.5
+Date: Tue, 25 May 2021 21:17:10 +0000
+Message-ID: <124427.rc639210509@nixpkgs.nixlore.dev>
+In-Reply-To: <124427.patch.0ea6b9ba2960@nixpkgs.nixlore.dev>
+References: <124427@nixpkgs.nixlore.dev> <124427.patch.0ea6b9ba2960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124429#issuecomment-848269942
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124427#discussion_r639210509
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also this code section might also be affected if somehow `/proc/sys/net/ipv4/ip_forward` and `/proc/sys/net/ipv6/conf/all/forwarding` cannot be read:
+> diff --git a/pkgs/games/runelite/default.nix b/pkgs/games/runelite/default.nix
+> @@ -1,53 +1,65 @@
+> [...]
+> -    icon = icon;
+> -    comment = "Open source Old School RuneScape client";
+> -    terminal = "false";
+> -    desktopName = "RuneLite";
+> -    genericName = "Oldschool Runescape";
+> -    categories = "Game";
+> -    startupNotify = null;
+> +  # The `.so` files provided by these two jars aren't detected by RuneLite for some reason, so we have to provide them manually
 
-https://github.com/tailscale/tailscale/blob/25df067dd0c854eebcd2841b82ad92ebb1d77165/control/controlclient/direct.go#L1113-L1153
+Are these distributed as JARs? what could be happening is that nix isn't aware of them, and will "filter them out" as part of the fixup phases
