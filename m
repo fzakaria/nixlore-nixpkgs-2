@@ -1,31 +1,23 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linuxPackages.ati_drivers_x11: remove, causing docs to fail
-Date: Tue, 25 May 2021 21:59:56 +0000
-Message-ID: <124432.patch.2a5cd921e2cc@nixpkgs.nixlore.dev>
-In-Reply-To: <124432@nixpkgs.nixlore.dev>
-References: <124432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.async-upnp-client: 0.17.0 -> 0.18.0
+Date: Tue, 25 May 2021 22:00:09 +0000
+Message-ID: <124256.c848296740@nixpkgs.nixlore.dev>
+In-Reply-To: <124256@nixpkgs.nixlore.dev>
+References: <124256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124432/commits/2a5cd921e2cc298f9689cf33718f332cefba2b1f
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124256#issuecomment-848296740
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 2 --
- 1 file changed, 2 deletions(-)
+Result of `nixpkgs-review pr 124256` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 41a948d9190c..6337e532dea8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17823,8 +17823,6 @@ in
- 
-     bbswitch = callPackage ../os-specific/linux/bbswitch {};
- 
--    ati_drivers_x11 = throw "ati drivers are no longer supported by any kernel >=4.1"; # added 2021-05-18
--
-     chipsec = callPackage ../tools/security/chipsec {
-       inherit kernel;
-       withDriver = true;
+  5 packages built:
+
+- home-assistant
+- python38Packages.async-upnp-client
+- python38Packages.openhomedevice
+- python39Packages.async-upnp-client
+- python39Packages.openhomedevice
