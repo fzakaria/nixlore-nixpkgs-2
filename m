@@ -1,23 +1,34 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/version: Warn about using the default of system.stateVersion
-Date: Tue, 25 May 2021 14:38:33 +0000
-Message-ID: <124261.rc638851779@nixpkgs.nixlore.dev>
-In-Reply-To: <124261.rc638780189@nixpkgs.nixlore.dev>
-References: <124261@nixpkgs.nixlore.dev> <124261.rc638780189@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pywemo: disable failing test
+Date: Tue, 25 May 2021 14:38:37 +0000
+Message-ID: <124388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124261#discussion_r638851779
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124388
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
-> @@ -52,7 +52,7 @@ in
->  
->      stateVersion = mkOption {
->        type = types.str;
-> -      default = cfg.release;
-> +      default = warn "system.stateVersion is not set, defaulting to ${cfg.release}. Read why this matters on https://nixos.org/manual/nixos/stable/options.html#opt-system.stateVersion." cfg.release;
+###### Motivation for this change
+Test fails with libxml2 2.9.12
 
-I could create a warning when `options.system.stateVersion.highestPrio` is equal to `1500`, what about that?
+- https://github.com/NixOS/nixpkgs/issues/124165
+- https://github.com/pywemo/pywemo/issues/268
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124388
+base-commit: a143b7f3ce16322cbdcdf3f560e07e3d93412726
