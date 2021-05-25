@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] GIS: random bumps
-Date: Tue, 25 May 2021 18:08:58 +0000
-Message-ID: <124299.c848098540@nixpkgs.nixlore.dev>
-In-Reply-To: <124299@nixpkgs.nixlore.dev>
-References: <124299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginx: security update
+Date: Tue, 25 May 2021 18:10:12 +0000
+Message-ID: <124400.c848099275@nixpkgs.nixlore.dev>
+In-Reply-To: <124400@nixpkgs.nixlore.dev>
+References: <124400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299#issuecomment-848098540
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124400#issuecomment-848099275
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@tollb Do you think it's an option to switch to an unreleased version of mapnik or ask upstream to make a new release?
+http://mailman.nginx.org/pipermail/nginx-announce/2021/000300.html
