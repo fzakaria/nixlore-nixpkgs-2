@@ -1,15 +1,27 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/nix-daemon: fix sandbox-paths option"
-Date: Tue, 25 May 2021 22:44:31 +0000
-Message-ID: <124237.c848317168@nixpkgs.nixlore.dev>
-In-Reply-To: <124237@nixpkgs.nixlore.dev>
-References: <124237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-vendor: init at 1.2.0
+Date: Tue, 25 May 2021 22:44:35 +0000
+Message-ID: <124422.rc639255852@nixpkgs.nixlore.dev>
+In-Reply-To: <124422.patch.6b304b4a113e@nixpkgs.nixlore.dev>
+References: <124422@nixpkgs.nixlore.dev> <124422.patch.6b304b4a113e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124237#issuecomment-848317168
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124422#discussion_r639255852
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like the bug got into nixos-unstable (EDIT). Would this have been prevented if the CI would use it's build result to test build itself (so two consecutive rebuilds) because it seems like this doesn't happen from a clean state.
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-vendor/default.nix b/pkgs/applications/version-management/git-and-tools/git-vendor/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  meta = {
+> +    description = "A git command for managing vendored dependencies";
+> +    longDescription = ''
+> +      git-vendor is a wrapper around git-subtree commands for checking out and updating vendored dependencies.
+> +
+> +      By default git-vendor conforms to the pattern used for vendoring golang dependencies:
+> +
+> +          Dependencies are stored under vendor/ directory in the repo.
+
+The list bullets didn't quite make it.
