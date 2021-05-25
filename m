@@ -1,15 +1,31 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix ap-normalize on macOS
-Date: Tue, 25 May 2021 15:31:08 +0000
-Message-ID: <124224.c847972998@nixpkgs.nixlore.dev>
-In-Reply-To: <124224@nixpkgs.nixlore.dev>
-References: <124224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cowsay: 3.03+dfsg2 -> 3.0.4
+Date: Tue, 25 May 2021 15:31:34 +0000
+Message-ID: <124394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124224#issuecomment-847972998
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124394
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped version in d1f97a0dfb208ec20f982860c5740cd08dd35ef2.
+###### Motivation for this change
+This is needed for another PR that I'll soon open:tm: 
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124394
+base-commit: 005702524adc100172a77bd9ac902f1575c9ae01
