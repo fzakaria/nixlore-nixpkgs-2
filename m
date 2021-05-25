@@ -1,27 +1,34 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "mjlbach" <mjlbach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add backporting action
-Date: Tue, 25 May 2021 05:14:51 +0000
-Message-ID: <124273.rc638459636@nixpkgs.nixlore.dev>
-In-Reply-To: <124273.rc638330171@nixpkgs.nixlore.dev>
-References: <124273@nixpkgs.nixlore.dev> <124273.rc638330171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] girara: fix build on darwin
+Date: Tue, 25 May 2021 05:29:56 +0000
+Message-ID: <124337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124273#discussion_r638459636
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124337
+X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-> @@ -0,0 +1,20 @@
-> [...]
-> +    types: [closed]
-> +jobs:
-> +  backport:
-> +    name: Create backport PRs
-> +    if: github.event.pull_request.merged == true
-> +    runs-on: ubuntu-latest
-> +    steps:
-> +      - uses: actions/checkout@v2.3.4
+###### Motivation for this change
 
-Shouldn't we update the other actions then?
+Girara currently fails to build on darwin due to `xvfb-run` which is a native build input. `xvfb-run` was correctly marked as linux only in https://github.com/NixOS/nixpkgs/pull/123097
+
+This fixes also zathura, which depends on girara.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124337
+base-commit: 501e54080dfc82c41011d371677a7390eab61586
