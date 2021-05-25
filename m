@@ -1,32 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bowtie2: 2.4.3 -> 2.4.4
-Date: Tue, 25 May 2021 01:53:14 +0000
-Message-ID: <124324.c847470927@nixpkgs.nixlore.dev>
-In-Reply-To: <124324@nixpkgs.nixlore.dev>
-References: <124324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bozohttpd: init
+Date: Tue, 25 May 2021 01:55:10 +0000
+Message-ID: <124210.rc638399379@nixpkgs.nixlore.dev>
+In-Reply-To: <124210.rc637642422@nixpkgs.nixlore.dev>
+References: <124210@nixpkgs.nixlore.dev> <124210.rc637642422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124324#issuecomment-847470927
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124210#discussion_r638399379
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124324` at 2301b649 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/http/bozohttpd/default.nix b/pkgs/servers/http/bozohttpd/default.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +, userSupport ? true
+> +, cgiSupport ? true
+> +, dirIndexSupport ? true
+> +, dynamicContentSupport ? true
+> +, sslSupport ? true
+> +, luaSupport ? true
+> +, lua
+> +, htpasswdSupport ? true
 
-  1 package built successfully:
-
-- bowtie2
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/science/biology/bowtie2/default.nix:20:5:
-```
-   |
-20 |     license = licenses.gpl3;
-   |     ^
-```
+We usually do not do this and just enable all features most people will use by default.
