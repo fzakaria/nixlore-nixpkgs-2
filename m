@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] marwaita: 9.2.1 -> 9.2.2
-Date: Tue, 25 May 2021 12:46:36 +0000
-Message-ID: <124367.merged.1621946796@nixpkgs.nixlore.dev>
-In-Reply-To: <124367@nixpkgs.nixlore.dev>
-References: <124367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcloud: 1.9.1 -> 1.9.2
+Date: Tue, 25 May 2021 12:47:17 +0000
+Message-ID: <124357.merged.1621946837@nixpkgs.nixlore.dev>
+In-Reply-To: <124357@nixpkgs.nixlore.dev>
+References: <124357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124357
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a99fe40d140807ef19f8bad0451c870bea7680e.
+Merged into master as 4da4f159137b3799b138e6401a0439d90addae3e.
