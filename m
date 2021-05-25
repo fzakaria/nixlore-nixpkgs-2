@@ -1,22 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "matthew-piziak" <matthew-piziak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cpython: enable conservative performance improvement that doesn't harm reproducibility
-Date: Tue, 25 May 2021 22:01:58 +0000
-Message-ID: <124416.c848297606@nixpkgs.nixlore.dev>
-In-Reply-To: <124416@nixpkgs.nixlore.dev>
-References: <124416@nixpkgs.nixlore.dev>
+Subject: Re: Steam startup fails on missing `libpipewire-0.3.so.0` library
+Date: Tue, 25 May 2021 22:07:36 +0000
+Message-ID: <124308.c848302044@nixpkgs.nixlore.dev>
+In-Reply-To: <124308@nixpkgs.nixlore.dev>
+References: <124308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124416#issuecomment-848297606
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124308#issuecomment-848302044
+X-GitHub-Login: matthew-piziak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+After reindexing, I see the Nix reference:
 ```
-❯ nom-build -A python3 --check
-/nix/store/5hdg7s35lgvndaii8jigi1b2mjhrwl11-python3-3.8.9
-❯ nix-hash /nix/store/5hdg7s35lgvndaii8jigi1b2mjhrwl11-python3-3.8.9
-879718710e16b22c4f2f0974e5f17cf1
+pipewire.lib                                          0 s /nix/store/5aq52sjy6lvjymwjqcjplsx4c7fdcd35-pipewire-0.3.7-lib/lib/libpipewire-0.3.so.0
 ```
 
-built on an E5-4640v0, checked on an i7-8700K.
+Users who want to use the beta could presumably use the following override, though I have not tested it on my machine:
+
+```
+nixpkgs.config.packageOverrides = pkgs: { steam = pkgs.steam.override { extraPkgs = pkgs: [ pipewire.lib ]; }; };
+```
