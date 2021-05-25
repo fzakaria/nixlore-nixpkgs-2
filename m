@@ -1,32 +1,49 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] babashka: 0.4.1 -> 0.4.3
-Date: Tue, 25 May 2021 02:05:30 +0000
-Message-ID: <124325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] babashka: 0.4.1 -> 0.4.3
+Date: Tue, 25 May 2021 02:05:31 +0000
+Message-ID: <124325.patch.113fc7d71c17@nixpkgs.nixlore.dev>
+In-Reply-To: <124325@nixpkgs.nixlore.dev>
+References: <124325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124325/commits/113fc7d71c1797983b4f3c40cf470befacb7fc04
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release. Adding myself as maintainer too.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124325
-base-commit: f9b26b91a44df64e8e6c03ed2236c7f7b6a56d35
+ pkgs/development/interpreters/clojure/babashka.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/clojure/babashka.nix b/pkgs/development/interpreters/clojure/babashka.nix
+index 543f443a796f..b07221a3088e 100644
+--- a/pkgs/development/interpreters/clojure/babashka.nix
++++ b/pkgs/development/interpreters/clojure/babashka.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "babashka";
+-  version = "0.4.1";
++  version = "0.4.3";
+ 
+   reflectionJson = fetchurl {
+     name = "reflection.json";
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://github.com/babashka/${pname}/releases/download/v${version}/${pname}-${version}-standalone.jar";
+-    sha256 = "sha256-tKMxi0umMmM99NusSSE9tT95TBcfXm1lfo95fQRUBrs=";
++    sha256 = "sha256-teZKAwSv9wliVFKdT76yQjMC5g7SGPAqcq/jZ07sYjQ=";
+   };
+ 
+   dontUnpack = true;
+@@ -110,7 +110,7 @@ stdenv.mkDerivation rec {
+     - Batteries included (tools.cli, cheshire, ...)
+     - Library support via popular tools like the clojure CLI
+     '';
+-    homepage = "https://github.com/borkdude/babashka";
++    homepage = "https://github.com/babashka/babashka";
+     license = licenses.epl10;
+     platforms = graalvm11-ce.meta.platforms;
+     maintainers = with maintainers; [ bandresen bhougland DerGuteMoritz jlesquembre ];
