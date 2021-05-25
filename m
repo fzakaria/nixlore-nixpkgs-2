@@ -1,27 +1,32 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "novmar" <novmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cowsay: 3.03+dfsg2 -> 3.0.4
-Date: Tue, 25 May 2021 23:48:02 +0000
-Message-ID: <124394.rc639299953@nixpkgs.nixlore.dev>
-In-Reply-To: <124394.patch.472dad9d2e03@nixpkgs.nixlore.dev>
-References: <124394@nixpkgs.nixlore.dev> <124394.patch.472dad9d2e03@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/24] Added support to create uboot for orangepi zero2
+Date: Tue, 25 May 2021 23:58:01 +0000
+Message-ID: <124440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124394#discussion_r639299953
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124440
+X-GitHub-Login: novmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/cowsay/default.nix b/pkgs/tools/misc/cowsay/default.nix
-> @@ -1,34 +1,44 @@
-> [...]
-> -    install -m644 cowsay.1 $out/man/man1/cowsay.1
-> -    ln -s cowsay.1 $out/man/man1/cowthink.1
-> -    install -m644 cows/* -t $out/share/cows/
-> +    runHook preInstall
-> +    install -Dm755 cowsay $out/bin/cowsay
-> +    ln -s $out/bin/cowsay $out/bin/cowthink
-> +    ln -s cowsay.1 cowthink.1
-> +    installManPage cowsay.1 cowthink.1
+###### Motivation for this change
+This is support to create u- boot for orange pi zero2. Created with assistence of samueldr
 
-This is the the wrong way round. We should create a symlink in `$out` to reduce closure size.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+- [ ] Tested on orange pi zero 2
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124440
+base-commit: c11aaff283211929bc1f990f55350be9656e6a8f
