@@ -1,15 +1,23 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.Nikola: disable failing test
-Date: Tue, 25 May 2021 20:58:22 +0000
-Message-ID: <124320.c848259611@nixpkgs.nixlore.dev>
-In-Reply-To: <124320@nixpkgs.nixlore.dev>
-References: <124320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urlwatch: 2.21 -> 2.23
+Date: Tue, 25 May 2021 20:59:31 +0000
+Message-ID: <124419.r668363506@nixpkgs.nixlore.dev>
+In-Reply-To: <124419@nixpkgs.nixlore.dev>
+References: <124419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124320#issuecomment-848259611
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124419#pullrequestreview-668363506
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't imagine we can ship 21.05 _with_ the glaring libxml2 bug.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 124419 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- urlwatch
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
