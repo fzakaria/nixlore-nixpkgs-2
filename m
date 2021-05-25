@@ -1,45 +1,15 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] yabasic: 2.89.1 -> 2.90.1
-Date: Tue, 25 May 2021 13:21:38 +0000
-Message-ID: <124377.patch.f5b0f06a5da4@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] Merge pull request #132187 from r-ryantm/auto-update/i3status-rust
+Date: Tue, 25 May 2021 13:21:39 +0000
+Message-ID: <124377.patch.5f2e6ec041de@nixpkgs.nixlore.dev>
 In-Reply-To: <124377@nixpkgs.nixlore.dev>
 References: <124377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124377/commits/f5b0f06a5da43e7ff72a4b4a01c13a89fc67912b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124377/commits/5f2e6ec041de0e6c10174198984e0c1940ab53fd
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/yabasic/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/interpreters/yabasic/default.nix b/pkgs/development/interpreters/yabasic/default.nix
-index 414171082e30..02d3dbeb9fd1 100644
---- a/pkgs/development/interpreters/yabasic/default.nix
-+++ b/pkgs/development/interpreters/yabasic/default.nix
-@@ -10,11 +10,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "yabasic";
--  version = "2.89.1";
-+  version = "2.90.1";
- 
-   src = fetchurl {
-     url = "http://www.yabasic.de/download/${pname}-${version}.tar.gz";
--    hash = "sha256-k8QmQCpszLyotEiWDrG878RM2wqSq7I4W9j6Z2Ub3Yg=";
-+    hash = "sha256-9LqiwS3Udql3YZoufo3spVpE46me3McI8L08TpNJpJo=";
-   };
- 
-   buildInputs = [
-@@ -26,7 +26,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   meta = with lib; {
--    homepage = "http://www.yabasic.de/";
-+    homepage = "http://2484.de/yabasic/";
-     description = "Yet another BASIC";
-     longDescription = ''
-       Yabasic is a traditional basic-interpreter. It comes with goto and various
+[nixlore: commit 5f2e6ec041de0e6c10174198984e0c1940ab53fd is a merge and has no patch of its own.]
