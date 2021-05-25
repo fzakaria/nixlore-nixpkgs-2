@@ -1,36 +1,36 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pywemo: disable failing test
-Date: Tue, 25 May 2021 13:55:07 +0000
-Message-ID: <124385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pywemo: disable failing test
+Date: Tue, 25 May 2021 13:55:08 +0000
+Message-ID: <124385.patch.a0160c0ae804@nixpkgs.nixlore.dev>
+In-Reply-To: <124385@nixpkgs.nixlore.dev>
+References: <124385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124385/commits/a0160c0ae804fa12a98f7020e786fc2565b81974
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 With libxml2 2.9.12 this test started failing, it was reported upstream
 at https://github.com/pywemo/pywemo/issues/268.
-
-Needs to be ported to 21.05.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124385
-base-commit: 563c5037c94cfb5d6e89aff7221ddbffb069eac0
+ pkgs/development/python-modules/pywemo/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/development/python-modules/pywemo/default.nix b/pkgs/development/python-modules/pywemo/default.nix
+index ceb190fe753a..7448f1f7f2c7 100644
+--- a/pkgs/development/python-modules/pywemo/default.nix
++++ b/pkgs/development/python-modules/pywemo/default.nix
+@@ -47,6 +47,11 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  disabledTests = [
++    # https://github.com/NixOS/nixpkgs/issues/124165
++    "test_bridge_getdevicestatus"
++  ];
++
+   pythonImportsCheck = [ "pywemo" ];
+ 
+   meta = with lib; {
