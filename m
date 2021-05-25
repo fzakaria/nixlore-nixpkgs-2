@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [20.09] nginx: Fix off-by-one in DNS resolver heap write
-Date: Tue, 25 May 2021 22:37:25 +0000
-Message-ID: <124433.rc639253072@nixpkgs.nixlore.dev>
+Date: Tue, 25 May 2021 22:38:44 +0000
+Message-ID: <124433.rc639253625@nixpkgs.nixlore.dev>
 In-Reply-To: <124433.rc639252380@nixpkgs.nixlore.dev>
 References: <124433@nixpkgs.nixlore.dev> <124433.rc639252380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124433#discussion_r639253072
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124433#discussion_r639253625
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >      ./nix-skip-check-logs-path.patch
 > +    (fetchpatch {
 
-Because it needs the `extraPrefix` special casing, that is only in `fetchpatch`.
+Oh! D'oh!
