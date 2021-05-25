@@ -1,29 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.hydra: 0.1.0 -> 0.1.1
-Date: Tue, 25 May 2021 00:00:12 +0000
-Message-ID: <124317.c847429929@nixpkgs.nixlore.dev>
-In-Reply-To: <124317@nixpkgs.nixlore.dev>
-References: <124317@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.Nikola: disable failing test
+Date: Tue, 25 May 2021 00:01:04 +0000
+Message-ID: <124320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124317#issuecomment-847429929
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124320
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124317` at ae05891c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+ZHF: #122042
 
-  2 packages built successfully:
+###### Things done
 
-- terraform-full
-- terraform-providers.hydra
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
---------
+cc @NixOS/nixos-release-managers
 
-Result of `nixpkgs-review pr 124317` at ae05891c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@ofborg build python3.pkgs.Nikola
 
-  2 packages built successfully:
-
-- terraform-full
-- terraform-providers.hydra
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124320
+base-commit: d0f5ac34fcb7bb2d88cfb6b6c3a6098e9dab7c99
