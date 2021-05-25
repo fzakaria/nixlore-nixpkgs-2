@@ -1,36 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.yeelight: 0.6.2 -> 0.6.3
-Date: Tue, 25 May 2021 14:43:51 +0000
-Message-ID: <124389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.yeelight: 0.6.2 -> 0.6.3
+Date: Tue, 25 May 2021 14:43:52 +0000
+Message-ID: <124389.patch.623ab42a4719@nixpkgs.nixlore.dev>
+In-Reply-To: <124389@nixpkgs.nixlore.dev>
+References: <124389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124389/commits/623ab42a47197d4f9b78a1aedddebbc26edbf4f2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.6.3
-
-Change log: https://gitlab.com/stavros/python-yeelight/-/blob/master/CHANGELOG.md
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/51065
-- Target Home Assistant release: current (only dependency update, no code changes)
--
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124389
-base-commit: a143b7f3ce16322cbdcdf3f560e07e3d93412726
+ pkgs/development/python-modules/yeelight/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/yeelight/default.nix b/pkgs/development/python-modules/yeelight/default.nix
+index 41ad75c59883..888708e799c7 100644
+--- a/pkgs/development/python-modules/yeelight/default.nix
++++ b/pkgs/development/python-modules/yeelight/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "yeelight";
+-  version = "0.6.2";
++  version = "0.6.3";
+   disabled = pythonOlder "3.4";
+ 
+   src = fetchFromGitLab {
+     owner = "stavros";
+     repo = "python-yeelight";
+     rev = "v${version}";
+-    sha256 = "0v0i0s8d5z6b63f2sy42wf85drdzrzswlm1hknzr7v6lfr52pwwm";
++    sha256 = "sha256-71ncPGcqTRSldWVhJ2uZ2AEgkv1KO2i6UtAUTcJcru8=";
+   };
+ 
+   propagatedBuildInputs = [
