@@ -1,64 +1,114 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv-linux/setup: ./configure: /bin/sh: bad interpreter: No such file or directory
+Subject: [PATCH 028/100] buildbot: 3.1.1 -> 3.2.0
 Date: Tue, 25 May 2021 13:21:29 +0000
-Message-ID: <124372.c847865159@nixpkgs.nixlore.dev>
-In-Reply-To: <124372@nixpkgs.nixlore.dev>
-References: <124372@nixpkgs.nixlore.dev>
+Message-ID: <124377.patch.906997c95bf1@nixpkgs.nixlore.dev>
+In-Reply-To: <124377@nixpkgs.nixlore.dev>
+References: <124377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124372#issuecomment-847865159
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124377/commits/906997c95bf1cc9a3330234ed5c46b79964f0de4
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have similar issue:
-```sh
-ymatsiuk in nixps in nixos on  xps13/9310/sway [⇡] took 7s ❯ nix flake update
-warning: updating lock file '/etc/nixos/flake.lock':
-* Updated 'nixpkgs': 'github:nixos/nixpkgs/900115a4f7fdd9189e7803ca781a65be663f2c89' -> 'github:nixos/nixpkgs/ea7d4aa9b8225abd6147339f0d56675d6f1f0fd1'
-warning: Git tree '/etc/nixos' is dirty
-ymatsiuk in nixps in nixos on  xps13/9310/sway [!⇡] took 9s ❯ sudo nixos-rebuild switch --flake .
-warning: Git tree '/etc/nixos' is dirty
-building the system configuration...
-warning: Git tree '/etc/nixos' is dirty
-error: builder for '/nix/store/qnfz0dpcmgjvl1hmzz5jrf37yr269skv-font-bh-100dpi-1.0.3.drv' failed with exit code 126;
-       last 8 log lines:
-       > unpacking sources
-       > unpacking source archive /nix/store/530vs01d6ig2yvzay2fn1c9jklpj9bfc-font-bh-100dpi-1.0.3.tar.bz2
-       > source root is font-bh-100dpi-1.0.3
-       > setting SOURCE_DATE_EPOCH to timestamp 1289851218 of file font-bh-100dpi-1.0.3/INSTALL
-       > patching sources
-       > configuring
-       > configure flags: --disable-dependency-tracking --prefix=/nix/store/wnq6nzlg2zixlfiz7yw3vncdrvp530g4-font-bh-100dpi-1.0.3 --with-fontrootdir=\$\(out\)/lib/X11/fonts
-       > /nix/store/qg8qhrxiab3r87xmaxbq565g1g8bnl57-stdenv-linux/setup: ./configure: /bin/sh: bad interpreter: No such file or directory
-       For full logs, run 'nix log /nix/store/qnfz0dpcmgjvl1hmzz5jrf37yr269skv-font-bh-100dpi-1.0.3.drv'.
-error: builder for '/nix/store/zaksdvslqssn7qlbif5qgvpq0h1f111x-font-bh-lucidatypewriter-100dpi-1.0.3.drv' failed with exit code 126;
-       last 8 log lines:
-       > unpacking sources
-       > unpacking source archive /nix/store/w1hzp0nsyskhgzbipx3l8r3ncxg6dkpb-font-bh-lucidatypewriter-100dpi-1.0.3.tar.bz2
-       > source root is font-bh-lucidatypewriter-100dpi-1.0.3
-       > setting SOURCE_DATE_EPOCH to timestamp 1289851816 of file font-bh-lucidatypewriter-100dpi-1.0.3/INSTALL
-       > patching sources
-       > configuring
-       > configure flags: --disable-dependency-tracking --prefix=/nix/store/j12wlka8vvl4f60ilvzly23scq6qpxa7-font-bh-lucidatypewriter-100dpi-1.0.3 --with-fontrootdir=\$\(out\)/lib/X11/fonts
-       > /nix/store/qg8qhrxiab3r87xmaxbq565g1g8bnl57-stdenv-linux/setup: ./configure: /bin/sh: bad interpreter: No such file or directory
-       For full logs, run 'nix log /nix/store/zaksdvslqssn7qlbif5qgvpq0h1f111x-font-bh-lucidatypewriter-100dpi-1.0.3.drv'.
-error: builder for '/nix/store/wj3pkqjfal6sspim5j517jqidxzmrzbc-font-bh-lucidatypewriter-75dpi-1.0.3.drv' failed with exit code 126;
-       last 8 log lines:
-       > unpacking sources
-       > unpacking source archive /nix/store/l5fd412r7zbp1d2z9hvhmnbxqqgl9vc5-font-bh-lucidatypewriter-75dpi-1.0.3.tar.bz2
-       > source root is font-bh-lucidatypewriter-75dpi-1.0.3
-       > setting SOURCE_DATE_EPOCH to timestamp 1289852089 of file font-bh-lucidatypewriter-75dpi-1.0.3/INSTALL
-       > patching sources
-       > configuring
-       > configure flags: --disable-dependency-tracking --prefix=/nix/store/gx05ah22spi3wmnfdv0h9qhlv37p9nhw-font-bh-lucidatypewriter-75dpi-1.0.3 --with-fontrootdir=\$\(out\)/lib/X11/fonts
-       > /nix/store/qg8qhrxiab3r87xmaxbq565g1g8bnl57-stdenv-linux/setup: ./configure: /bin/sh: bad interpreter: No such file or directory
-       For full logs, run 'nix log /nix/store/wj3pkqjfal6sspim5j517jqidxzmrzbc-font-bh-lucidatypewriter-75dpi-1.0.3.drv'.
-error: 1 dependencies of derivation '/nix/store/r16psjb5714k8q7hd7i9d367lj5p6gg0-X11-fonts.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/4wrba2hm0azr2rinm4mjcbwnvmla07z1-fc-00-nixos-cache.conf.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/rjanhdqqdp3r6zr0wnnjrbn09cy7zvjr-fontconfig-conf.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/q4gd0h0v1j2zgaw52hd889prqjqy4193-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/p0gnbm7vzx705kgvnh2nj277y1rb7f9p-nixos-system-nixps-21.11.20210524.ea7d4aa.drv' failed to build
-error: getting status of '/tmp/nixos-rebuild.qKxFGB/result': No such file or directory
-```
+---
+ pkgs/development/python-modules/buildbot/default.nix |  4 ++--
+ pkgs/development/python-modules/buildbot/pkg.nix     |  2 +-
+ pkgs/development/python-modules/buildbot/plugins.nix | 10 +++++-----
+ pkgs/development/python-modules/buildbot/worker.nix  |  2 +-
+ 4 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/buildbot/default.nix b/pkgs/development/python-modules/buildbot/default.nix
+index c242a2eaaa8a..f6405e1b68db 100644
+--- a/pkgs/development/python-modules/buildbot/default.nix
++++ b/pkgs/development/python-modules/buildbot/default.nix
+@@ -26,11 +26,11 @@ let
+ 
+   package = buildPythonPackage rec {
+     pname = "buildbot";
+-    version = "3.1.1";
++    version = "3.2.0";
+ 
+     src = fetchPypi {
+       inherit pname version;
+-      sha256 = "0vh2v1qs65kwcj1x8r1wj2g456kflspyz7mjara9ph9qs7j97y74";
++      sha256 = "sha256-Ji/1anphYaGoP0kaOpArKDKPe9YUFTU1Zd9O4g6V9OA=";
+     };
+ 
+     propagatedBuildInputs = [
+diff --git a/pkgs/development/python-modules/buildbot/pkg.nix b/pkgs/development/python-modules/buildbot/pkg.nix
+index b00a2ece5684..94cca457b9c8 100644
+--- a/pkgs/development/python-modules/buildbot/pkg.nix
++++ b/pkgs/development/python-modules/buildbot/pkg.nix
+@@ -6,7 +6,7 @@ buildPythonPackage rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "13bcshfas3r7hl205il9fzdjfhd18jf0lxrr5wd8r6qzdrl6i1y6";
++    sha256 = "sha256-6PpR/zDy1ZZWFN2qzIeNWk9kmDpecZH40IEMoqyprnk=";
+   };
+ 
+   postPatch = ''
+diff --git a/pkgs/development/python-modules/buildbot/plugins.nix b/pkgs/development/python-modules/buildbot/plugins.nix
+index 62f32a00fb45..f01967337a1d 100644
+--- a/pkgs/development/python-modules/buildbot/plugins.nix
++++ b/pkgs/development/python-modules/buildbot/plugins.nix
+@@ -7,7 +7,7 @@
+ 
+     src = fetchPypi {
+       inherit pname version;
+-      sha256 = "1qb82s72mrm39123kwkypa2nhdsks6v9nkpw4vvscnq4p9xbzw2c";
++      sha256 = "sha256-6dG8yCHmysQELodaPXOrI8J8Uc1/7YHwplnvYZyeuo0=";
+     };
+ 
+     # Remove unneccessary circular dependency on buildbot
+@@ -34,7 +34,7 @@
+ 
+     src = fetchPypi {
+       inherit pname version;
+-      sha256 = "0kwzj28dmhkcr44nf39s82xjc9y5p27w4ywxfpm55cim3hwxbcb1";
++      sha256 = "sha256-bjDVA5478pHtBXIVPSZJURRqU9EVFVXG/933oDQZCpk=";
+     };
+ 
+     buildInputs = [ buildbot-pkg ];
+@@ -56,7 +56,7 @@
+ 
+     src = fetchPypi {
+       inherit pname version;
+-      sha256 = "0vvp6z0d0qf5i5kykzph28hr3g9wgzrmmbbzdnm94yk4wsqq7w86";
++      sha256 = "sha256-I31sryOUW6JVsWpkgvQe9ICyoDZUVewRPtG0JdIVJo8=";
+     };
+ 
+     buildInputs = [ buildbot-pkg ];
+@@ -78,7 +78,7 @@
+ 
+     src = fetchPypi {
+       inherit pname version;
+-      sha256 = "0y839swv9vdkwi4i1hjiyrjbj1bs74sbkpr5f58ivkjlf5alb56b";
++      sha256 = "sha256-FWi67S3wXuISLP0f4VzXisEWXN60xlgU4I946QkX9Eo=";
+     };
+ 
+     buildInputs = [ buildbot-pkg ];
+@@ -100,7 +100,7 @@
+ 
+     src = fetchPypi {
+       inherit pname version;
+-      sha256 = "1zsh1bvrl3byx0ycz5jnhijzifxglm8w7kcxp79k7frw7i02fpvy";
++      sha256 = "sha256-6kXB+hu75V59KMo7tIHbE2Wvig6raTbPc7vYVVl/1y0=";
+     };
+ 
+     buildInputs = [ buildbot-pkg ];
+diff --git a/pkgs/development/python-modules/buildbot/worker.nix b/pkgs/development/python-modules/buildbot/worker.nix
+index 4313d16d0b77..f873eeee98a9 100644
+--- a/pkgs/development/python-modules/buildbot/worker.nix
++++ b/pkgs/development/python-modules/buildbot/worker.nix
+@@ -7,7 +7,7 @@ buildPythonPackage (rec {
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "0q16vgvlhiybq5rhva9kcj5v2mhfpdb5czm2vng4rrfqqiqq918m";
++    sha256 = "sha256-pIXdqahCWJGRiXKDyih2UjGYdyzwhxnYgMwCzdQfYUo=";
+   };
+ 
+   propagatedBuildInputs = [ twisted future ];
