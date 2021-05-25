@@ -1,36 +1,22 @@
-From: "fortuneteller2k" <lythe1107@gmail.com>
+From: "frogamic" <frogamic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sacad: 2.3.4 -> 2.4.0
-Date: Tue, 25 May 2021 08:42:25 +0000
-Message-ID: <124351.patch.753452f8084a@nixpkgs.nixlore.dev>
-In-Reply-To: <124351@nixpkgs.nixlore.dev>
-References: <124351@nixpkgs.nixlore.dev>
+Subject: Package Request: Quintom Cursor Theme
+Date: Tue, 25 May 2021 08:42:41 +0000
+Message-ID: <124352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124351/commits/753452f8084a9e151d8c2118d11f327cbd42b315
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124352
+X-GitHub-Login: frogamic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/sacad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Project description**
+This is an [x-]cursor theme designed to look decent. Includes light and dark cursors
 
-diff --git a/pkgs/tools/misc/sacad/default.nix b/pkgs/tools/misc/sacad/default.nix
-index c5c48c271db7..50599fbbabd7 100644
---- a/pkgs/tools/misc/sacad/default.nix
-+++ b/pkgs/tools/misc/sacad/default.nix
-@@ -2,11 +2,11 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "sacad";
--  version = "2.3.4";
-+  version = "2.4.0";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "1qv2mrz6vy2sl7zhrj9vw016pjd7hmjr2ls0w8bbv1hgrddicn9r";
-+    sha256 = "sha256-KLVkyiXjpqskM67W9uPl9aPKc3pYMu0nAfwI0OpOniE=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+**Metadata**
+* homepage URL: https://gitlab.com/Burning_Cube/quintom-cursor-theme
+* license: GPL3 + CC BY-SA 4.0)
+* platforms: unix? linux?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/124352
