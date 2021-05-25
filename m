@@ -1,12 +1,12 @@
 From: "liclac" <liclac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] bozohttpd: init
-Date: Tue, 25 May 2021 11:34:05 +0000
-Message-ID: <124210.rc638704193@nixpkgs.nixlore.dev>
+Date: Tue, 25 May 2021 11:37:36 +0000
+Message-ID: <124210.rc638706324@nixpkgs.nixlore.dev>
 In-Reply-To: <124210.rc637642221@nixpkgs.nixlore.dev>
 References: <124210@nixpkgs.nixlore.dev> <124210.rc637642221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124210#discussion_r638704193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124210#discussion_r638706324
 X-GitHub-Login: liclac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = licenses.bsd2;
 > +    maintainers = [ maintainers.embr ];
 
-It is my display name on github, and also my name.
+And when all else fails, you can always check the maintainer list: https://github.com/NixOS/nixpkgs/blob/f2f00af5b8e04a848c2b9ab8dcaf3e1c22a90dfb/maintainers/maintainer-list.nix#L2796-L2801
