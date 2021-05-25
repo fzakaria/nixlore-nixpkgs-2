@@ -1,23 +1,36 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plocate: init at 1.1.7
-Date: Tue, 25 May 2021 14:43:14 +0000
-Message-ID: <124259.rc638856030@nixpkgs.nixlore.dev>
-In-Reply-To: <124259.rc638043415@nixpkgs.nixlore.dev>
-References: <124259@nixpkgs.nixlore.dev> <124259.rc638043415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.yeelight: 0.6.2 -> 0.6.3
+Date: Tue, 25 May 2021 14:43:51 +0000
+Message-ID: <124389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124259#discussion_r638856030
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124389
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -25356,6 +25356,8 @@ in
->  
->    mlocate = callPackage ../tools/misc/mlocate { };
->  
-> +  plocate = callPackage ../tools/misc/plocate { };
+###### Motivation for this change
+Update to latest upstream release 0.6.3
 
-I'm aware which is why I gave the two suggestions, one not involving moving it alphabetically.
-Or you can leave it as is :shrug:
+Change log: https://gitlab.com/stavros/python-yeelight/-/blob/master/CHANGELOG.md
+
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/51065
+- Target Home Assistant release: current (only dependency update, no code changes)
+-
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124389
+base-commit: a143b7f3ce16322cbdcdf3f560e07e3d93412726
