@@ -1,30 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.05] gitlab: 13.11.2 -> 13.12.0
-Date: Tue, 25 May 2021 12:21:45 +0000
-Message-ID: <124374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitlab: add Gemfile fix to update script
+Date: Tue, 25 May 2021 12:21:46 +0000
+Message-ID: <124374.patch.ec73a11abec1@nixpkgs.nixlore.dev>
+In-Reply-To: <124374@nixpkgs.nixlore.dev>
+References: <124374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124374/commits/ec73a11abec1314681639522eb0f89a846f9a687
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Since some GitLab versions, we need to remove the mail-smtp-pool
+dependency from the Gemfile, or do other modifications.
+Let's add those changes, that will probably be needed in the next
+version as well, to the update script.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 0c8f5b7b4494316b75e54a9ce1471c142748468d)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124374
-base-commit: bc71efad3eac3c6d15c2fc68ac9acef919d0fa73
+ pkgs/applications/version-management/gitlab/update.py | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitlab/update.py b/pkgs/applications/version-management/gitlab/update.py
+index 993dad08ec6e..301589c532f3 100755
+--- a/pkgs/applications/version-management/gitlab/update.py
++++ b/pkgs/applications/version-management/gitlab/update.py
+@@ -131,9 +131,11 @@ def update_rubyenv():
+     data = _get_data_json()
+     rev = data['rev']
+ 
+-    for fn in ['Gemfile.lock', 'Gemfile']:
+-        with open(rubyenv_dir / fn, 'w') as f:
+-            f.write(repo.get_file(fn, rev))
++    with open(rubyenv_dir / 'Gemfile.lock', 'w') as f:
++        f.write(repo.get_file('Gemfile.lock', rev))
++    with open(rubyenv_dir / 'Gemfile', 'w') as f:
++        original = repo.get_file('Gemfile', rev)
++        f.write(re.sub(r".*mail-smtp_pool.*", "", original))
+ 
+     subprocess.check_output(['bundle', 'lock'], cwd=rubyenv_dir)
+     subprocess.check_output(['bundix'], cwd=rubyenv_dir)
