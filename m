@@ -1,32 +1,60 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xpra: Add NVENC support
-Date: Tue, 25 May 2021 05:09:28 +0000
-Message-ID: <124335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nv-codec-headers-10: init at 10.0.26.2
+Date: Tue, 25 May 2021 05:09:29 +0000
+Message-ID: <124335.patch.13f114593bb7@nixpkgs.nixlore.dev>
+In-Reply-To: <124335@nixpkgs.nixlore.dev>
+References: <124335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124335/commits/13f114593bb7796010fccaffbdb0686852a1de27
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR adds a variant of Xpra (`xpraWithNvenc`) with the NVENC encoder which requires proprietary NVIDIA drivers. Tested with the Tesla M40 card with [a workaround patch](https://github.com/Xpra-org/xpra/issues/3136) (not included). Upstream documentations are available [here](https://github.com/Xpra-org/xpra/blob/master/docs/Usage/NVENC.md).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124335
-base-commit: cb80b67993d6ba195c3329606aab5fb981d8323c
+ .../libraries/nv-codec-headers/10_x.nix       | 22 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 23 insertions(+)
+ create mode 100644 pkgs/development/libraries/nv-codec-headers/10_x.nix
+
+diff --git a/pkgs/development/libraries/nv-codec-headers/10_x.nix b/pkgs/development/libraries/nv-codec-headers/10_x.nix
+new file mode 100644
+index 000000000000..b1fe1611301f
+--- /dev/null
++++ b/pkgs/development/libraries/nv-codec-headers/10_x.nix
+@@ -0,0 +1,22 @@
++{ lib, stdenv, fetchgit }:
++
++stdenv.mkDerivation rec {
++  pname = "nv-codec-headers";
++  version = "10.0.26.2";
++
++  src = fetchgit {
++    url = "https://git.videolan.org/git/ffmpeg/nv-codec-headers.git";
++    rev = "n${version}";
++    sha256 = "0n5jlwjfv5irx1if1g0n52m279bw7ab6bd3jz2v4vwg9cdzbxx85";
++  };
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  meta = {
++    description = "FFmpeg version of headers for NVENC";
++    homepage = "https://ffmpeg.org/";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.MP2E ];
++    platforms = lib.platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 34540ed59b1e..e49421cbf38f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17164,6 +17164,7 @@ in
+   nuspellWithDicts = dicts: callPackage ../development/libraries/nuspell/wrapper.nix { inherit dicts; };
+ 
+   nv-codec-headers = callPackage ../development/libraries/nv-codec-headers { };
++  nv-codec-headers-10 = callPackage ../development/libraries/nv-codec-headers/10_x.nix { };
+ 
+   mkNvidiaContainerPkg = { name, containerRuntimePath, configTemplate, additionalPaths ? [] }:
+     let
