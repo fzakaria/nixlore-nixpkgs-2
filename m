@@ -1,48 +1,31 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "ali-abrar" <ali-abrar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spotdl: 3.5.2 -> 3.6.1
-Date: Tue, 25 May 2021 13:41:27 +0000
-Message-ID: <124381.patch.7683afc895f2@nixpkgs.nixlore.dev>
-In-Reply-To: <124381@nixpkgs.nixlore.dev>
-References: <124381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux: 5.12.4 -> 5.12.6
+Date: Tue, 25 May 2021 13:41:42 +0000
+Message-ID: <124382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124381/commits/7683afc895f2e27b76ce73954b75b573cf2dbb3c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124382
+X-GitHub-Login: ali-abrar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/spotDL/spotify-downloader/releases/tag/v3.6.0
-https://github.com/spotDL/spotify-downloader/releases/tag/v3.6.1
----
- pkgs/tools/audio/spotdl/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update kernel 5.12 to the latest released version.
 
-diff --git a/pkgs/tools/audio/spotdl/default.nix b/pkgs/tools/audio/spotdl/default.nix
-index 9306c516af51..38f69b4d2b77 100644
---- a/pkgs/tools/audio/spotdl/default.nix
-+++ b/pkgs/tools/audio/spotdl/default.nix
-@@ -6,13 +6,13 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "spotdl";
--  version = "3.5.2";
-+  version = "3.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "spotDL";
-     repo = "spotify-downloader";
-     rev = "v${version}";
--    sha256 = "sha256-V9jIA+ULjZRj+uVy4Yh55PapPiqFy9I9ZVln1nt/bJw=";
-+    sha256 = "sha256-F3bP8f1LtcFZL7qahYkCUvhtc27fcL8WBnmyLcS9lCY=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
-@@ -25,6 +25,7 @@ python3.pkgs.buildPythonApplication rec {
-     tqdm
-     beautifulsoup4
-     requests
-+    unidecode
-   ];
- 
-   checkInputs = with python3.pkgs; [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124382
+base-commit: 563c5037c94cfb5d6e89aff7221ddbffb069eac0
