@@ -1,15 +1,25 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskell-updates: pretty-simple static cross build broken
-Date: Tue, 25 May 2021 06:35:30 +0000
-Message-ID: <124284.c847584133@nixpkgs.nixlore.dev>
-In-Reply-To: <124284@nixpkgs.nixlore.dev>
-References: <124284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.14 -> 0.0.15
+Date: Tue, 25 May 2021 06:37:48 +0000
+Message-ID: <124336.r667439716@nixpkgs.nixlore.dev>
+In-Reply-To: <124336@nixpkgs.nixlore.dev>
+References: <124336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124284#issuecomment-847584133
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124336#pullrequestreview-667439716
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uhm, in ghci this error seems to happen when importing a module that is not loaded, not sure what it means in this context. If I had to guess, it has something to do with TemplateHaskell, which is not working in pkgsStatic (see https://github.com/NixOS/nixpkgs/issues/61575).
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 124336 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+
+- discord
+- discord-canary
+- discord-ptb
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
