@@ -1,41 +1,15 @@
-From: "Gabriel Volpe" <volpegabriel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dconf2nix: 0.0.7 -> 0.0.8
-Date: Tue, 25 May 2021 16:07:24 +0000
-Message-ID: <124398.patch.4ea29081fbbf@nixpkgs.nixlore.dev>
-In-Reply-To: <124398@nixpkgs.nixlore.dev>
-References: <124398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kresd: tell resolveconf to use local resolver
+Date: Tue, 25 May 2021 16:10:24 +0000
+Message-ID: <124391.merged.1621959024@nixpkgs.nixlore.dev>
+In-Reply-To: <124391@nixpkgs.nixlore.dev>
+References: <124391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124398/commits/4ea29081fbbf601b3b626f3de74a14b7e8718fa9
-X-GitHub-Login: gvolpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124391
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix b/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix
-index b857b910f0a5..3ebbc9b03396 100644
---- a/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix
-+++ b/pkgs/development/tools/haskell/dconf2nix/dconf2nix.nix
-@@ -1,13 +1,13 @@
--{ mkDerivation, base, containers, fetchgit, hedgehog
--, optparse-applicative, parsec, lib, template-haskell, text
-+{ mkDerivation, base, containers, fetchgit, hedgehog, lib
-+, optparse-applicative, parsec, template-haskell, text
- }:
- mkDerivation {
-   pname = "dconf2nix";
--  version = "0.0.7";
-+  version = "0.0.8";
-   src = fetchgit {
-     url = "https://github.com/gvolpe/dconf2nix.git";
--    sha256 = "04p8di1ckv5fkfa61pjg5xp8vcw091lz1kw39lh4w8ks2zjwaha1";
--    rev = "34c523e920b79208c3b4c0ad371900b0948799f7";
-+    sha256 = "19jk3p0ys3lbqk21lm37a7alkg2vhnmkvcffjqfxrw8p4737hxid";
-+    rev = "6bf3d7d4ca9f553a9e1ba4a70a65640114d230b2";
-     fetchSubmodules = true;
-   };
-   isLibrary = true;
+Merged into master as 2dc9fce8f79fd0ede1b8ea8d198353a94572950d.
