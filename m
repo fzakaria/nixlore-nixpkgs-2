@@ -1,72 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-common: 0.5.5 -> 0.5.11
-Date: Tue, 25 May 2021 08:53:10 +0000
-Message-ID: <124348.c847683753@nixpkgs.nixlore.dev>
-In-Reply-To: <124348@nixpkgs.nixlore.dev>
-References: <124348@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib.types.enum: Improve description for lengths 0 and 1
+Date: Tue, 25 May 2021 08:55:00 +0000
+Message-ID: <124353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124348#issuecomment-847683753
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124353
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124348` at e2a388b3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages marked as broken and skipped:
+`enum` should provide a readable description when the number of values to choose from is 0 or 1.
 
-- nix-exec
-- nixui
+Length 0 or 1 enums may occur in a design pattern with type merging
+where an "interface" module declares an empty enum and other modules
+provide implementations, each extending the enum with their own
+identifier.
 
-  50 packages skipped due to time constraints:
+For an example, see `virtualisation.podman.networkSocket.server` in #123841
 
-- aws-sdk-cpp
-- bundix
-- cabal2nix
-- cachix
-- crate2nix
-- dep2nix
-- dydisnix
-- fusionInventory
-- go2nix
-- haskellPackages.cachix
-- ...
+###### Things done
 
-  5 packages built successfully:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- aws-c-cal
-- aws-c-common
-- aws-c-event-stream
-- aws-c-io
-- aws-checksums
-
---------
-
-Result of `nixpkgs-review pr 124348` at e2a388b3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- nix-exec
-
-  58 packages skipped due to time constraints:
-
-- aws-sdk-cpp
-- bundix
-- cabal2nix
-- cachix
-- common-updater-scripts
-- crate2nix
-- crystal2nix
-- dep2nix
-- dydisnix
-- fusionInventory
-- ...
-
-  5 packages built successfully:
-
-- aws-c-cal
-- aws-c-common
-- aws-c-event-stream
-- aws-c-io
-- aws-checksums
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124353
+base-commit: 528a33727ff3db9712e79b21b6d120afb0e4221a
