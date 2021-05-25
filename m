@@ -1,42 +1,33 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubei: 1.0.11 -> 1.0.12
-Date: Tue, 25 May 2021 18:46:52 +0000
-Message-ID: <124412.patch.43e14b8c30f3@nixpkgs.nixlore.dev>
-In-Reply-To: <124412@nixpkgs.nixlore.dev>
-References: <124412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] python3Packages.lightgbm: fix for darwin
+Date: Tue, 25 May 2021 18:47:53 +0000
+Message-ID: <124413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124412/commits/43e14b8c30f36bce7b7967afc1a6025ee07c011b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124413
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kubei/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+ZHF #122042
 
-diff --git a/pkgs/tools/security/kubei/default.nix b/pkgs/tools/security/kubei/default.nix
-index 1b1a8003b094..840b4f69fc0a 100644
---- a/pkgs/tools/security/kubei/default.nix
-+++ b/pkgs/tools/security/kubei/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "kubei";
--  version = "1.0.11";
-+  version = "1.0.12";
- 
-   src = fetchFromGitHub {
-     owner = "Portshift";
-     repo = pname;
-     rev = version;
--    sha256 = "0n9kzlw7wlzkc3yhq68jgjhnvig817kz0q81ydkjxp4snwc1kvw8";
-+    sha256 = "sha256-QUPRw8fQ6ahBLZox6m4+feYIrcgDnCTe72nMF8iAV+Y=";
-   };
- 
--  vendorSha256 = "0q0vkajn5n1aqb8wwdkvg8jv6j98l70g4hb399ickamhnirk69g4";
-+  vendorSha256 = "sha256-uWDQf0zcTTPBthK60bmGJBP/m+yUu5PvYAbwyd0dcWE=";
- 
-   meta = with lib; {
-     description = "Kubernetes runtime scanner";
+Backport of #124316
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124413
+base-commit: 92e46f3619fb63ea24bda6acf2dcb9bb1924a4c8
