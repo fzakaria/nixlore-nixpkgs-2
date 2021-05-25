@@ -1,22 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] nginx: Fix off-by-one in DNS resolver heap write
-Date: Tue, 25 May 2021 23:21:05 +0000
-Message-ID: <124433.rc639270928@nixpkgs.nixlore.dev>
-In-Reply-To: <124433.rc639252380@nixpkgs.nixlore.dev>
-References: <124433@nixpkgs.nixlore.dev> <124433.rc639252380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Conduit
+Date: Tue, 25 May 2021 23:21:56 +0000
+Message-ID: <124435.r668441885@nixpkgs.nixlore.dev>
+In-Reply-To: <124435@nixpkgs.nixlore.dev>
+References: <124435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124433#discussion_r639270928
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#pullrequestreview-668441885
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
-> @@ -116,6 +116,14 @@ stdenv.mkDerivation {
->        '';
->      })
->      ./nix-skip-check-logs-path.patch
-> +    (fetchpatch {
+Changes requested.
 
-Yep.
+Thank you for the pull request. I hope you don't mind my review though it is still flagged as WIP :)
+
+One major thing though is the name of the module. I asked upstream some time ago for this exact purpose and `matrix-conduit` is the correct way to go, on almost all levels.
