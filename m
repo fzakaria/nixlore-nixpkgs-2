@@ -1,34 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "hyperfekt" <git@hyperfekt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/filesystems: mount-pstore.service improvements
-Date: Tue, 25 May 2021 21:57:53 +0000
-Message-ID: <124431@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/filesystems: condition mount-pstore.service on pstore module
+Date: Tue, 25 May 2021 21:57:54 +0000
+Message-ID: <124431.patch.92cbe52e19c4@nixpkgs.nixlore.dev>
+In-Reply-To: <124431@nixpkgs.nixlore.dev>
+References: <124431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124431
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124431/commits/92cbe52e19c42ba606b040bee5933dd35b0e8267
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The previous implementation was not functioning correctly for configurations other than `CONFIG_PSTORE m` (the NixOS default). This replaces the `modprobe@.service` dependency with a script (for `n`) and waits for the backend to be registered even if the persistent storage is already mounted (for `y`).
-
-See also https://github.com/NixOS/nixpkgs/pull/123902#issuecomment-848270120.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+systemd's modprobe@.service does not require success so mount-pstore
+executed despite a non-present pstore module, leading to an error about
+the /sys/fs/pstore mountpoint not existing on CONFIG_PSTORE=n systems.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124431
-base-commit: ada45ac3aee664265759611d09443d549250bd70
+ nixos/modules/tasks/filesystems.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/tasks/filesystems.nix b/nixos/modules/tasks/filesystems.nix
+index 065d6cc95d18..330facdca637 100644
+--- a/nixos/modules/tasks/filesystems.nix
++++ b/nixos/modules/tasks/filesystems.nix
+@@ -309,6 +309,8 @@ in
+         "mount-pstore" = {
+           serviceConfig = {
+             Type = "oneshot";
++            # skip on kernels without the pstore module
++            ExecCondition = "${pkgs.kmod}/bin/modprobe -b pstore";
+             ExecStart = "${pkgs.util-linux}/bin/mount -t pstore -o nosuid,noexec,nodev pstore /sys/fs/pstore";
+             ExecStartPost = pkgs.writeShellScript "wait-for-pstore.sh" ''
+               set -eu
+@@ -325,8 +327,6 @@ in
+             ConditionVirtualization = "!container";
+             DefaultDependencies = false; # needed to prevent a cycle
+           };
+-          after = [ "modprobe@pstore.service" ];
+-          requires = [ "modprobe@pstore.service" ];
+           before = [ "systemd-pstore.service" ];
+           wantedBy = [ "systemd-pstore.service" ];
+         };
