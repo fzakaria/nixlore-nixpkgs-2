@@ -1,15 +1,70 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/16] Merge pull request #124180 from Atemu/backport/minimalIso-remove-ruby2.7
-Date: Tue, 25 May 2021 07:00:49 +0000
-Message-ID: <124341.patch.0ef2fe6f772a@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/16] rustc: 1_52, use correct llvm version
+Date: Tue, 25 May 2021 07:00:50 +0000
+Message-ID: <124341.patch.76e136bb5eeb@nixpkgs.nixlore.dev>
 In-Reply-To: <124341@nixpkgs.nixlore.dev>
 References: <124341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124341/commits/0ef2fe6f772a4beb1e3816ba6c1333d2c9be4820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124341/commits/76e136bb5eeb79de8a00a43f8c8dc6eef11934df
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 0ef2fe6f772a4beb1e3816ba6c1333d2c9be4820 is a merge and has no patch of its own.]
+---
+ pkgs/development/compilers/rust/1_52.nix | 13 +++++++------
+ pkgs/top-level/all-packages.nix          |  2 +-
+ 2 files changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/compilers/rust/1_52.nix b/pkgs/development/compilers/rust/1_52.nix
+index 775792d06f60..822708741bda 100644
+--- a/pkgs/development/compilers/rust/1_52.nix
++++ b/pkgs/development/compilers/rust/1_52.nix
+@@ -15,21 +15,22 @@
+ , CoreFoundation, Security
+ , pkgsBuildTarget, pkgsBuildBuild, pkgsBuildHost
+ , makeRustPlatform
+-, llvmPackages_11, llvm_11
++, llvmPackages_11
++, llvmPackages_12, llvm_12
+ } @ args:
+ 
+ import ./default.nix {
+   rustcVersion = "1.52.1";
+   rustcSha256 = "sha256-Om8jom0Oj4erv78yxc19qgwLcdCYar78Vrml+/vQv5g=";
+ 
+-  llvmSharedForBuild = pkgsBuildBuild.llvmPackages_11.libllvm.override { enableSharedLibraries = true; };
+-  llvmSharedForHost = pkgsBuildHost.llvmPackages_11.libllvm.override { enableSharedLibraries = true; };
+-  llvmSharedForTarget = pkgsBuildTarget.llvmPackages_11.libllvm.override { enableSharedLibraries = true; };
++  llvmSharedForBuild = pkgsBuildBuild.llvmPackages_12.libllvm.override { enableSharedLibraries = true; };
++  llvmSharedForHost = pkgsBuildHost.llvmPackages_12.libllvm.override { enableSharedLibraries = true; };
++  llvmSharedForTarget = pkgsBuildTarget.llvmPackages_12.libllvm.override { enableSharedLibraries = true; };
+ 
+   llvmBootstrapForDarwin = llvmPackages_11;
+ 
+   # For use at runtime
+-  llvmShared = llvm_11.override { enableSharedLibraries = true; };
++  llvmShared = llvm_12.override { enableSharedLibraries = true; };
+ 
+   # Note: the version MUST be one version prior to the version we're
+   # building
+@@ -55,4 +56,4 @@ import ./default.nix {
+   ];
+ }
+ 
+-(builtins.removeAttrs args [ "fetchpatch" "pkgsBuildHost" "llvmPackages_11" "llvm_11"])
++(builtins.removeAttrs args [ "fetchpatch" "pkgsBuildHost" "llvmPackages_11" "llvmPackages_12" "llvm_12"])
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d428aa67201a..42abd70c9acd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11597,7 +11597,7 @@ in
+   };
+   rust_1_52 = callPackage ../development/compilers/rust/1_52.nix {
+     inherit (darwin.apple_sdk.frameworks) CoreFoundation Security;
+-    llvm_11 = llvmPackages_11.libllvm;
++    llvm_12 = llvmPackages_12.libllvm;
+   };
+   rust = rust_1_52;
+ 
