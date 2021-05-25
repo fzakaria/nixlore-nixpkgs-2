@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.yeelight: 0.6.2 -> 0.6.3
-Date: Tue, 25 May 2021 19:01:54 +0000
-Message-ID: <124389.c848184086@nixpkgs.nixlore.dev>
-In-Reply-To: <124389@nixpkgs.nixlore.dev>
-References: <124389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages_latest: update to 5.12
+Date: Tue, 25 May 2021 19:02:01 +0000
+Message-ID: <124281.c848184156@nixpkgs.nixlore.dev>
+In-Reply-To: <124281@nixpkgs.nixlore.dev>
+References: <124281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124389#issuecomment-848184086
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124281#issuecomment-848184156
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test home-assistant
+Duplicate of #122598
+
+EDIT: Oh, you reopened without the documentation changes; not sure which should be merged but marking it just so whoever merges either one can close the other.
