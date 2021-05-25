@@ -1,34 +1,111 @@
-From: "jljusten" <jljusten@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] inkscape: 1.0.2 -> 1.1
-Date: Tue, 25 May 2021 04:42:10 +0000
-Message-ID: <124333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib2geom: init at 1.0.0
+Date: Tue, 25 May 2021 04:42:11 +0000
+Message-ID: <124333.patch.9baeb63482c9@nixpkgs.nixlore.dev>
+In-Reply-To: <124333@nixpkgs.nixlore.dev>
+References: <124333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124333/commits/9baeb63482c91e7ee1ff5d5be86deea1c14fab34
 X-GitHub-Login: jljusten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream update.
-
-https://inkscape.org/news/2021/05/24/welcome-inkscape-11/
-https://media.inkscape.org/media/doc/release_notes/1.1/Inkscape_1.1.html
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124333
-base-commit: dcc98455bb572f44e06630082e9de3c0fc45103e
+ .../libraries/lib2geom/default.nix            | 72 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 74 insertions(+)
+ create mode 100644 pkgs/development/libraries/lib2geom/default.nix
+
+diff --git a/pkgs/development/libraries/lib2geom/default.nix b/pkgs/development/libraries/lib2geom/default.nix
+new file mode 100644
+index 000000000000..ce494e4b68ad
+--- /dev/null
++++ b/pkgs/development/libraries/lib2geom/default.nix
+@@ -0,0 +1,72 @@
++{ stdenv
++, fetchFromGitLab
++, fetchpatch
++, cmake
++, ninja
++, pkg-config
++, boost
++, glib
++, gsl
++, cairo
++, double-conversion
++, gtest
++}:
++
++stdenv.mkDerivation rec {
++  pname = "lib2geom-unstable";
++  version = "2020-03-12";
++
++  outputs = [ "out" "dev" ];
++
++  src = fetchFromGitLab {
++    owner = "inkscape";
++    repo = "lib2geom";
++    rev = "226eb8c60f2af639d74a0229c0ba90e649e6451d";
++    sha256 = "BSuqasBfig6HiKY/xtJm7CjbSaV8cW45ip59iEO5Es4=";
++  };
++
++  patches = [
++    # Re-enable assertions for tests to work
++    # https://gitlab.com/inkscape/lib2geom/issues/5
++    # https://gitlab.com/inkscape/lib2geom/merge_requests/17
++    (fetchpatch {
++      url = "https://gitlab.com/inkscape/lib2geom/commit/4aa78f52232682b353eb15c219171e466987bac7.patch";
++      sha256 = "XsX8SPft0RwDemJujc8lierBe4s3iw8YkW4CSlY5LsY=";
++    })
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    boost
++    glib
++    gsl
++    cairo
++    double-conversion
++  ];
++
++  checkInputs = [
++    gtest
++  ];
++
++  cmakeBuildType = "RelWithDebugInfo"; # needed to keep assertions for tests working
++
++  cmakeFlags = [
++    "-DCMAKE_SKIP_BUILD_RPATH=OFF" # for tests
++    "-DBUILD_SHARED_LIBS=ON"
++  ];
++
++  doCheck = true;
++
++  meta = with stdenv.lib; {
++    description = "Easy to use 2D geometry library in C++";
++    homepage = "https://gitlab.com/inkscape/lib2geom";
++    license = [ licenses.lgpl21 licenses.mpl11 ];
++    maintainers = with maintainers; [ jtojnar ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e4f1a3d25583..dbf22e2deccd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15635,6 +15635,8 @@ in
+ 
+   leptonica = callPackage ../development/libraries/leptonica { };
+ 
++  lib2geom = callPackage ../development/libraries/lib2geom { };
++
+   lib3ds = callPackage ../development/libraries/lib3ds { };
+ 
+   lib3mf = callPackage ../development/libraries/lib3mf { };
