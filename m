@@ -1,30 +1,32 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pythonPackages.matplotlib: add licenses
-Date: Tue, 25 May 2021 23:38:34 +0000
-Message-ID: <124439.patch.7672576a0d11@nixpkgs.nixlore.dev>
-In-Reply-To: <124439@nixpkgs.nixlore.dev>
-References: <124439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runelite: 2.0.0 -> 2.1.5
+Date: Tue, 25 May 2021 23:40:18 +0000
+Message-ID: <124427.c848340334@nixpkgs.nixlore.dev>
+In-Reply-To: <124427@nixpkgs.nixlore.dev>
+References: <124427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124439/commits/7672576a0d1127dd11308ae3b34898c092eda242
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124427#issuecomment-848340334
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/matplotlib/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 124427` at 7f4b2e2c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index 4fc9e0c2208d..12ef896117ab 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -83,6 +83,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python plotting library, making publication quality plots";
-     homepage    = "https://matplotlib.org/";
-+    license     = with licenses; [ psfl bsd0 ];
-     maintainers = with maintainers; [ lovek323 veprbl ];
-   };
- 
+  1 package built successfully:
+
+- runelite
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/games/runelite/default.nix:29:3:
+```
+   |
+29 |   installPhase = ''
+   |   ^
+```
