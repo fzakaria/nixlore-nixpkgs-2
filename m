@@ -1,17 +1,18 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "yokodake" <yokodake@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Update step certificates and cli
-Date: Tue, 25 May 2021 14:13:47 +0000
-Message-ID: <124347.r667883837@nixpkgs.nixlore.dev>
-In-Reply-To: <124347@nixpkgs.nixlore.dev>
-References: <124347@nixpkgs.nixlore.dev>
+Subject: Re: Discord can't find shared libraries (on master)
+Date: Tue, 25 May 2021 14:14:44 +0000
+Message-ID: <124368.c847906961@nixpkgs.nixlore.dev>
+In-Reply-To: <124368@nixpkgs.nixlore.dev>
+References: <124368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124347#pullrequestreview-667883837
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124368#issuecomment-847906961
+X-GitHub-Login: yokodake
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+So the problem might come from my machine, something unrelated?
+Indeed reinstalling discord-0.0.14 from nixpkgs-unstable exhibits the same problem...
 
-Reviewed-by: sugar700 <sugar700@users.noreply.github.com>
+I don't really see anything particular I did that might cause this.
