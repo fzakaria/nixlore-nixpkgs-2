@@ -1,15 +1,31 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "frogamic" <frogamic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add backporting action
-Date: Tue, 25 May 2021 09:38:29 +0000
-Message-ID: <124273.merged.1621935509@nixpkgs.nixlore.dev>
-In-Reply-To: <124273@nixpkgs.nixlore.dev>
-References: <124273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] quintom-cursor-theme: init at 2019-10-24
+Date: Tue, 25 May 2021 09:39:10 +0000
+Message-ID: <124360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124273
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124360
+X-GitHub-Login: frogamic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d71078f4f403c749dad94552be2b9b51c378879e.
+###### Motivation for this change
+Fixes #124352
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124360
+base-commit: 58240d3c2177ec082640073f8dcfca5f299e0a70
