@@ -1,35 +1,21 @@
-From: "adrian-gierakowski" <adrian-gierakowski@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pkgs.dockertools.buildLayeredImage: customisable layering strategy
-Date: Tue, 25 May 2021 16:34:22 +0000
-Message-ID: <122608.c848032680@nixpkgs.nixlore.dev>
-In-Reply-To: <122608@nixpkgs.nixlore.dev>
-References: <122608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: prioritize safer auth methods over fingerprints
+Date: Tue, 25 May 2021 19:46:52 +0000
+Message-ID: <122674.c848212573@nixpkgs.nixlore.dev>
+In-Reply-To: <122674@nixpkgs.nixlore.dev>
+References: <122674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122608#issuecomment-848032680
-X-GitHub-Login: adrian-gierakowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122674#issuecomment-848212573
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth 
+**Reminder: Please review!**
 
-apologies for the delay
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
 
-Regarding:
+---
 
-```
-nix-build --expr 'with import ./. {}; dockerMakeLayers { baseJson = writeText "json" "{}"; contentsList = [ hello figlet cowsay ]; pipeline = [ ["split_paths" [ hello ] ] ["split_paths" [ figlet ] ] ]; }'
-```
-
-I believe what you are trying to achieve could be done with:
-
-```nix
-pipeline = [
-  ["split_paths" [ hello ] ]
-  ["flatten"]
-  ["map" ["split_paths" [ figlet ] ] ] 
-]
-```
-
-We could make a version of `pipe` which would give the same result without user having to add `flatten` and `map` manually. Not sure if that should be the default for the top level `pipeline`. I actually had it working this way initially, but as you notice it can make it difficult to apply operations like `popularity_contest` to only one specific layer. In some cases the layers where not ordered in the way I'd like them to (which matters if you want to apply `limit_layers` to the final result). Anyway adding the auto-flattening version of `pipe` should be straightforward. Hope to be able to do it later this week.
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
