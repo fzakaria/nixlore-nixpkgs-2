@@ -1,49 +1,35 @@
 From: "Marcel Novotny" <marceln@xcroco.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/24] ubootOrangePiZero2: init
-Date: Tue, 25 May 2021 23:58:13 +0000
-Message-ID: <124440.patch.b5fd6551a1e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/24] armTrustedFirmwareAllwinnerH616: init
+Date: Tue, 25 May 2021 23:58:14 +0000
+Message-ID: <124440.patch.bb97462c4aa4@nixpkgs.nixlore.dev>
 In-Reply-To: <124440@nixpkgs.nixlore.dev>
 References: <124440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124440/commits/b5fd6551a1e42ac7fbce944cc3a8c6220ada20a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124440/commits/bb97462c4aa4dc331509021c3820d2fda28fbb5a
 X-GitHub-Login: novmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/uboot/default.nix     | 7 +++++++
- pkgs/top-level/all-packages.nix | 1 +
- 2 files changed, 8 insertions(+)
+ pkgs/misc/arm-trusted-firmware/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index cd401907125b..cea406667d60 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -277,6 +277,13 @@ in {
-     filesToInstall = ["u-boot-sunxi-with-spl.bin"];
+diff --git a/pkgs/misc/arm-trusted-firmware/default.nix b/pkgs/misc/arm-trusted-firmware/default.nix
+index b79a523203a5..6f27efa3dcde 100644
+--- a/pkgs/misc/arm-trusted-firmware/default.nix
++++ b/pkgs/misc/arm-trusted-firmware/default.nix
+@@ -86,6 +86,12 @@ in {
+     filesToInstall = ["build/${platform}/release/bl31.bin"];
    };
  
-+  ubootOrangePiZero2 = buildUBoot {
-+    defconfig = "orangepi_zero2_defconfig";
++  armTrustedFirmwareAllwinnerH616 = buildArmTrustedFirmware rec {
++    platform = "sun50i_h616";
 +    extraMeta.platforms = ["aarch64-linux"];
-+    BL31 = "${armTrustedFirmwareAllwinnerH616}/bl31.bin";
-+    filesToInstall = ["u-boot-sunxi-with-spl.bin"];
++    filesToInstall = ["build/${platform}/release/bl31.bin"];
 +  };
 +
-   ubootPcduino3Nano = buildUBoot {
-     defconfig = "Linksprite_pcDuino3_Nano_defconfig";
-     extraMeta.platforms = ["armv7l-linux"];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 13ae272911ad..91670ae29c48 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21455,6 +21455,7 @@ in
-     ubootOrangePiPc
-     ubootOrangePiZeroPlus2H5
-     ubootOrangePiZero
-+    ubootOrangePiZero2
-     ubootPcduino3Nano
-     ubootPine64
-     ubootPine64LTS
+   armTrustedFirmwareQemu = buildArmTrustedFirmware rec {
+     platform = "qemu";
+     extraMeta.platforms = ["aarch64-linux"];
