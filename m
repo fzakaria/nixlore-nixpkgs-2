@@ -1,49 +1,90 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xpra: Add NVENC support
-Date: Tue, 25 May 2021 05:37:59 +0000
-Message-ID: <124335.c847549421@nixpkgs.nixlore.dev>
-In-Reply-To: <124335@nixpkgs.nixlore.dev>
-References: <124335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] inkscape: 1.0.2 -> 1.1
+Date: Tue, 25 May 2021 05:42:13 +0000
+Message-ID: <124333.c847551494@nixpkgs.nixlore.dev>
+In-Reply-To: <124333@nixpkgs.nixlore.dev>
+References: <124333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124335#issuecomment-847549421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124333#issuecomment-847551494
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124335` at f7e92497 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 124333` at a327d40b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  3 packages marked as broken and skipped:
 
-- ib-controller <https://gist.github.com/c7208f0eea39c75d30a4e0b58598dfa0>
+- gnome.gnome-documents
+- spring
+- springLobby
 
-  3 packages built successfully:
+  47 packages skipped due to time constraints:
 
-- nv-codec-headers-10
-- run-scaled
-- xpra
+- adapta-gtk-theme
+- arc-theme
+- arx-libertatis
+- asciidoc-full
+- asciidoc-full-with-plugins
+- bibata-cursors
+- bibata-cursors-translucent
+- bibata-extra-cursors
+- btrbk
+- capitaine-cursors
+- ...
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+  1 package built successfully:
 
+- inkscape
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/applications/graphics/inkscape/default.nix:8:3:
+```
+  |
+8 | , fetchpatch
+  |   ^
+```
 --------
 
-Result of `nixpkgs-review pr 124335` at f7e92497 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 124333` at a327d40b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  3 packages marked as broken and skipped:
 
-- ib-controller <https://gist.github.com/4edd8408c3bac462ca373ad93ebadea4>
+- gnome.gnome-documents
+- spring
+- springLobby
 
-  1 package skipped due to time constraints:
+  41 packages skipped due to time constraints:
 
-- xpraWithNvenc
+- adapta-gtk-theme
+- arc-theme
+- arx-libertatis
+- asciidoc-full
+- asciidoc-full-with-plugins
+- bibata-cursors
+- bibata-cursors-translucent
+- bibata-extra-cursors
+- btrbk
+- capitaine-cursors
+- ...
 
-  3 packages built successfully:
+  1 package built successfully:
 
-- nv-codec-headers-10
-- run-scaled
-- xpra
+- inkscape
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/applications/graphics/inkscape/default.nix:8:3:
+```
+  |
+8 | , fetchpatch
+  |   ^
+```
