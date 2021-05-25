@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux: 5.12.4 -> 5.12.6
-Date: Tue, 25 May 2021 19:00:15 +0000
-Message-ID: <124382.c848182884@nixpkgs.nixlore.dev>
-In-Reply-To: <124382@nixpkgs.nixlore.dev>
-References: <124382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.Nikola: disable failing test
+Date: Tue, 25 May 2021 19:00:53 +0000
+Message-ID: <124320.r668242829@nixpkgs.nixlore.dev>
+In-Reply-To: <124320@nixpkgs.nixlore.dev>
+References: <124320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124382#issuecomment-848182884
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124320#pullrequestreview-668242829
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #123657
+you'll need to remove `broken = stdenv.isDarwin;` from meta
