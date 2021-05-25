@@ -1,17 +1,29 @@
-From: "uhthomas" <uhthomas@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.kubernetes does not allow other runtimes than docker
-Date: Thu, 20 May 2021 09:56:00 +0000
-Message-ID: <114247.c844934662@nixpkgs.nixlore.dev>
-In-Reply-To: <114247@nixpkgs.nixlore.dev>
-References: <114247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Universal module for matrix appservices/bridges
+Date: Tue, 25 May 2021 07:57:12 +0000
+Message-ID: <114419.rc638546339@nixpkgs.nixlore.dev>
+In-Reply-To: <114419.rc615410443@nixpkgs.nixlore.dev>
+References: <114419@nixpkgs.nixlore.dev> <114419.rc615410443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114247#issuecomment-844934662
-X-GitHub-Login: uhthomas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114419#discussion_r638546339
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Great, thank you both. Glad to see progress being made on NixOS Kubernetes.
+> diff --git a/nixos/modules/services/misc/matrix-appservices/default.nix b/nixos/modules/services/misc/matrix-appservices/default.nix
+> @@ -0,0 +1,150 @@
+> [...]
+> +
+> +        ProtectSystem = "strict";
+> +        ProtectHome = true;
+> +        ProtectKernelTunables = true;
+> +        ProtectKernelModules = true;
+> +        ProtectControlGroups = true;
+> +
+> +        User = "matrix-appservice";
 
-Are there any examples of how to use a CRI other than containerd? Is it possible for Kubernetes to not pull in containerd if it's unused?
+I suppose that could work, but it just seems more complicated and error prone (what if we don't cover all the used paths). 
+
+I think that the simplest solution is just to have a directory writable (perhaps with `BindPaths`) by the bridges and readable by synapse, having the bridges put the registrations in there and chown them to synapse (or a relevent group).
