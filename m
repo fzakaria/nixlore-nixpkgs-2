@@ -1,15 +1,17 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc/releases: Do not tag the release
-Date: Tue, 25 May 2021 12:13:07 +0000
-Message-ID: <124364.c847816662@nixpkgs.nixlore.dev>
-In-Reply-To: <124364@nixpkgs.nixlore.dev>
-References: <124364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quintom-cursor-theme: init at 2019-10-24
+Date: Tue, 25 May 2021 12:14:04 +0000
+Message-ID: <124360.c847817237@nixpkgs.nixlore.dev>
+In-Reply-To: <124360@nixpkgs.nixlore.dev>
+References: <124360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124364#issuecomment-847816662
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124360#issuecomment-847817237
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also find it confusing that the tags point to an essentially random revision (and might have made the same mistake as your customer).  I don't think we use this tag anywhere either; even the ISO downloads are made from the release-* branch.
+> Just wondering should I switch to `stdenvNoCC` since the derivation only requires bash?
+
+Go ahead.
