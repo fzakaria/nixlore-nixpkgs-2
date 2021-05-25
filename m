@@ -1,36 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pywemo: disable failing test
-Date: Tue, 25 May 2021 13:55:08 +0000
-Message-ID: <124385.patch.a0160c0ae804@nixpkgs.nixlore.dev>
-In-Reply-To: <124385@nixpkgs.nixlore.dev>
-References: <124385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element: 1.7.28 -> 1.7.29 (backport to 20.09)
+Date: Tue, 25 May 2021 14:05:42 +0000
+Message-ID: <124327.merged.1621951542@nixpkgs.nixlore.dev>
+In-Reply-To: <124327@nixpkgs.nixlore.dev>
+References: <124327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124385/commits/a0160c0ae804fa12a98f7020e786fc2565b81974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124327
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With libxml2 2.9.12 this test started failing, it was reported upstream
-at https://github.com/pywemo/pywemo/issues/268.
----
- pkgs/development/python-modules/pywemo/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/development/python-modules/pywemo/default.nix b/pkgs/development/python-modules/pywemo/default.nix
-index ceb190fe753a..7448f1f7f2c7 100644
---- a/pkgs/development/python-modules/pywemo/default.nix
-+++ b/pkgs/development/python-modules/pywemo/default.nix
-@@ -47,6 +47,11 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTests = [
-+    # https://github.com/NixOS/nixpkgs/issues/124165
-+    "test_bridge_getdevicestatus"
-+  ];
-+
-   pythonImportsCheck = [ "pywemo" ];
- 
-   meta = with lib; {
+Merged into release-20.09 as 296198c15331cf234b5e8a735ccfe5e6039ae542.
