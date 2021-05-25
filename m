@@ -1,27 +1,22 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Conduit
-Date: Tue, 25 May 2021 23:11:35 +0000
-Message-ID: <124435.rc639267723@nixpkgs.nixlore.dev>
-In-Reply-To: <124435.r668441885@nixpkgs.nixlore.dev>
-References: <124435@nixpkgs.nixlore.dev> <124435.r668441885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] nginx: Fix off-by-one in DNS resolver heap write
+Date: Tue, 25 May 2021 23:12:04 +0000
+Message-ID: <124433.rc639267880@nixpkgs.nixlore.dev>
+In-Reply-To: <124433.rc639252380@nixpkgs.nixlore.dev>
+References: <124433@nixpkgs.nixlore.dev> <124433.rc639252380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r639267723
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124433#discussion_r639267880
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/conduit.nix b/nixos/modules/services/misc/conduit.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +
-> +
-> +    config = mkIf cfg.enable {
-> +      services.conduit.settings = {
-> +        database_path = "/var/lib/conduit/conduit.db";
-> +        port = mkDefault 6167;
-> +        max_request_size = mkDefault 20000000;
-> +        allow_registration = mkDefault false;
+> diff --git a/pkgs/servers/http/nginx/generic.nix b/pkgs/servers/http/nginx/generic.nix
+> @@ -116,6 +116,14 @@ stdenv.mkDerivation {
+>        '';
+>      })
+>      ./nix-skip-check-logs-path.patch
+> +    (fetchpatch {
 
-These settings are optional, so is there a value for providing a downstream default? If you are diverging from the upstream defaults (I didn't check), please add a comment, why.
+Isn't it needed to prefix the paths in this case?
