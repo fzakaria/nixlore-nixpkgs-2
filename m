@@ -1,15 +1,50 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] Merge pull request #131102 from helsinki-systems/feat/rework-etc-2
-Date: Tue, 25 May 2021 13:21:27 +0000
-Message-ID: <124377.patch.4dba1b99ec54@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] builbot: add updateScript
+Date: Tue, 25 May 2021 13:21:28 +0000
+Message-ID: <124377.patch.876513113b42@nixpkgs.nixlore.dev>
 In-Reply-To: <124377@nixpkgs.nixlore.dev>
 References: <124377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124377/commits/4dba1b99ec5443a2ce6765d382f47138d5844215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124377/commits/876513113b420f7134b1a3d07463bd343576eb8c
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 4dba1b99ec5443a2ce6765d382f47138d5844215 is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/buildbot/default.nix |  1 +
+ pkgs/development/python-modules/buildbot/update.sh   | 12 ++++++++++++
+ 2 files changed, 13 insertions(+)
+ create mode 100755 pkgs/development/python-modules/buildbot/update.sh
+
+diff --git a/pkgs/development/python-modules/buildbot/default.nix b/pkgs/development/python-modules/buildbot/default.nix
+index 8d8e5ec00dc4..c242a2eaaa8a 100644
+--- a/pkgs/development/python-modules/buildbot/default.nix
++++ b/pkgs/development/python-modules/buildbot/default.nix
+@@ -97,6 +97,7 @@ let
+     passthru = {
+       inherit withPlugins;
+       tests.buildbot = nixosTests.buildbot;
++      updateScript = ./update.sh;
+     };
+ 
+     meta = with lib; {
+diff --git a/pkgs/development/python-modules/buildbot/update.sh b/pkgs/development/python-modules/buildbot/update.sh
+new file mode 100755
+index 000000000000..3406f05db3e8
+--- /dev/null
++++ b/pkgs/development/python-modules/buildbot/update.sh
+@@ -0,0 +1,12 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p nix-update
++set -eu -o pipefail
++
++nix-update python3Packages.buildbot
++nix-update --version=skip python3Packages.buildbot-worker
++nix-update --version=skip python3Packages.buildbot-pkg
++nix-update --version=skip python3Packages.buildbot-plugins.www
++nix-update --version=skip python3Packages.buildbot-plugins.console-view
++nix-update --version=skip python3Packages.buildbot-plugins.waterfall-view
++nix-update --version=skip python3Packages.buildbot-plugins.grid-view
++nix-update --version=skip python3Packages.buildbot-plugins.wsgi-dashboards
