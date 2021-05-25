@@ -1,21 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "sayanarijit" <sayanarijit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.types.enum: Improve description for lengths 0 and 1
-Date: Tue, 25 May 2021 09:19:04 +0000
-Message-ID: <124353.c847703710@nixpkgs.nixlore.dev>
-In-Reply-To: <124353@nixpkgs.nixlore.dev>
-References: <124353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xplr: 0.10.1 -> 0.11.1
+Date: Tue, 25 May 2021 09:19:21 +0000
+Message-ID: <124249.closed.1621934361@nixpkgs.nixlore.dev>
+In-Reply-To: <124249@nixpkgs.nixlore.dev>
+References: <124249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124353#issuecomment-847703710
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124249
+X-GitHub-Login: sayanarijit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 124353` at [2856323](https://github.com/NixOS/nixpkgs/commit/285632320dda85775699eba6b7eedcc47188bd3a) run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-> 
-> 1 package failed to build:
-> Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-> Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
-https://github.com/Mic92/nixpkgs-review/issues/200
+Closed without merging.
