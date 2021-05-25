@@ -1,23 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nrdxp" <nrdxp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/version: Warn about using the default of system.stateVersion
-Date: Tue, 25 May 2021 14:44:37 +0000
-Message-ID: <124261.rc638857294@nixpkgs.nixlore.dev>
-In-Reply-To: <124261.rc638780189@nixpkgs.nixlore.dev>
-References: <124261@nixpkgs.nixlore.dev> <124261.rc638780189@nixpkgs.nixlore.dev>
+Subject: Re: NixOS: nixos-rebuild fails with memory allocation for gzip -d
+Date: Tue, 25 May 2021 14:44:56 +0000
+Message-ID: <124215.c847930953@nixpkgs.nixlore.dev>
+In-Reply-To: <124215@nixpkgs.nixlore.dev>
+References: <124215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124261#discussion_r638857294
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124215#issuecomment-847930953
+X-GitHub-Login: nrdxp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
-> @@ -52,7 +52,7 @@ in
->  
->      stateVersion = mkOption {
->        type = types.str;
-> -      default = cfg.release;
-> +      default = warn "system.stateVersion is not set, defaulting to ${cfg.release}. Read why this matters on https://nixos.org/manual/nixos/stable/options.html#opt-system.stateVersion." cfg.release;
+> It didn't work for me [in devos](https://github.com/divnix/devos/issues/296#issuecomment-847013609), but I think that's an issue with my lack of knowledge
 
-Sounds good to me! But please document the reasoning in a comment.
+so first go ahead and update the nixos input @codygman, but since this issue is messing up your existing nix.conf, you'll also need to call `nixos-rebuild` with an extra option: `--option extra-sandbox-paths "/bin/sh=/nix/store/<bash-derivation>/bin/sh"`, this should update your system to a revision that includes the fix
