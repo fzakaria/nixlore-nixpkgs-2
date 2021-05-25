@@ -1,16 +1,30 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add backporting action
-Date: Tue, 25 May 2021 09:26:17 +0000
-Message-ID: <124273.c847709573@nixpkgs.nixlore.dev>
-In-Reply-To: <124273@nixpkgs.nixlore.dev>
-References: <124273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.fiona: 1.8.18 -> 1.8.19
+Date: Tue, 25 May 2021 09:26:29 +0000
+Message-ID: <124359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124273#issuecomment-847709573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124359
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If we merge it now and change the label names later, that will create a big problem for existing PRs.
-EDIT: label names, not branch names
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124359
+base-commit: 1ab8b02359093d1cbd6c2993149f635ee9015589
