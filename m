@@ -1,42 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cowsay: 3.03+dfsg2 -> 3.0.4
-Date: Tue, 25 May 2021 17:11:17 +0000
-Message-ID: <124394.c848058366@nixpkgs.nixlore.dev>
-In-Reply-To: <124394@nixpkgs.nixlore.dev>
-References: <124394@nixpkgs.nixlore.dev>
+Subject: glibc should be patched to look for /etc/protocols in /nix/store
+Date: Tue, 25 May 2021 17:15:20 +0000
+Message-ID: <124401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124394#issuecomment-848058366
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124401
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124394` at ed0534b6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+Certain functions in glibc look for files present in **/etc** such as [getprotobyname](https://ftp.gnu.org/old-gnu/Manuals/glibc-2.2.3/html_node/libc_313.html) which reads `/etc/protocols`.
+If you are using Nix over a Linux installation, this file may not be present, and therefore it will cause errors.
 
-  1 package built successfully:
+Nix should strive to be as reproducible and hermetic as possible.
+Rather than looking for the files at **/etc**, _glibc_ should be patched to look for these files in the _/nix/store_; very similar to how Nix does LOCAL_ARCHIVE.
 
-- cowsay
+Right now the guidance is to use **libredirect** (https://nixos.wiki/wiki/Packaging/Quirks_and_Caveats#Test_cannot_access_.2Fetc.2Fprotocols.2C_.2Fetc.2Fservices_or_expects_a_special_.2Fetc.2Fpasswd_when_building_in_sandbox) which seems unfortunate and annoying to users.
 
-  2 suggestions:
+Useful links:
+https://github.com/bminor/glibc/blob/595c22ecd8e87a27fd19270ed30fdbae9ad25426/resolv/netdb.h#L47
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-`gpl1` is a deprecated license, please check if project uses `gpl1Plus` or `gpl1Only` and change `meta.license` accordingly.
+**Notify maintainers**
+I did not see any explicit maintainers, so tagged a few from the history of the file.
 
-Near pkgs/tools/misc/cowsay/default.nix:32:5:
-```
-   |
-32 |     license = licenses.gpl1;
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+@thefloweringash 
+@Mic92 
+@vcunat
+@edolstra 
+@ma27
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/misc/cowsay/default.nix:21:3:
-```
-   |
-21 |   installPhase = ''
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/124401
