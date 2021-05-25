@@ -1,22 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] python3Packages.pywemo: disable failing test
-Date: Tue, 25 May 2021 18:57:07 +0000
-Message-ID: <124395.c848179798@nixpkgs.nixlore.dev>
-In-Reply-To: <124395@nixpkgs.nixlore.dev>
-References: <124395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.hydra: 0.1.1 -> 0.1.2
+Date: Tue, 25 May 2021 18:57:33 +0000
+Message-ID: <124410.c848180794@nixpkgs.nixlore.dev>
+In-Reply-To: <124410@nixpkgs.nixlore.dev>
+References: <124410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124395#issuecomment-848179798
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124410#issuecomment-848180794
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This builds on `staging-next-21.05`, where the libxml2 patch was applied
+Result of `nixpkgs-review pr 124410` at 0c1318e8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-[11:56:41] jon@nixos ~/projects/nixpkgs (staging-next-21.05)
-$ nix-build -A python3Packages.pywemo
-/nix/store/v3c8dy23556p8d5mx503sk6gwmy2zahk-python3.8-pywemo-0.6.4
-[11:56:44] jon@nixos ~/projects/nixpkgs (staging-next-21.05)
-```
+  2 packages built successfully:
+
+- terraform-full
+- terraform-providers.hydra
+
+--------
+
+Result of `nixpkgs-review pr 124410` at 0c1318e8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- terraform-full
+- terraform-providers.hydra
