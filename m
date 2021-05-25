@@ -1,19 +1,15 @@
-From: "sayanarijit" <sayanarijit@users.noreply.github.com>
+From: "frogamic" <frogamic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xplr: 0.10.1 -> 0.12.0
-Date: Tue, 25 May 2021 09:52:23 +0000
-Message-ID: <124361.c847727178@nixpkgs.nixlore.dev>
-In-Reply-To: <124361@nixpkgs.nixlore.dev>
-References: <124361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quintom-cursor-theme: init at 2019-10-24
+Date: Tue, 25 May 2021 09:52:32 +0000
+Message-ID: <124360.c847727297@nixpkgs.nixlore.dev>
+In-Reply-To: <124360@nixpkgs.nixlore.dev>
+References: <124360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124361#issuecomment-847727178
-X-GitHub-Login: sayanarijit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124360#issuecomment-847727297
+X-GitHub-Login: frogamic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124361` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- xplr
+Unsure who to put for maintainer, the original author of the theme is on gitlab but not github and only has this 1 project.
