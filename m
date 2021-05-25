@@ -1,64 +1,42 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] notmuch: 0.32.1 -> 0.32.2; clarify license
-Date: Tue, 25 May 2021 13:22:12 +0000
-Message-ID: <124377.patch.15eec2111fc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] cargo-watch: 7.8.1 -> 8.0.0
+Date: Tue, 25 May 2021 13:22:13 +0000
+Message-ID: <124377.patch.c5b20238a32a@nixpkgs.nixlore.dev>
 In-Reply-To: <124377@nixpkgs.nixlore.dev>
 References: <124377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124377/commits/15eec2111fc06cca2b0abd7b3de1b6922fabf21e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124377/commits/c5b20238a32a4de07a787a138dff31fa315452b3
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also fix an incorrect (but apparently harmless) use of lib.optional.
 ---
- .../networking/mailreaders/notmuch/default.nix      | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/development/tools/rust/cargo-watch/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-index dceb9c92deb8..71cb68d0debe 100644
---- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
-+++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-@@ -12,7 +12,7 @@
- with lib;
+diff --git a/pkgs/development/tools/rust/cargo-watch/default.nix b/pkgs/development/tools/rust/cargo-watch/default.nix
+index c7cdf92dcd83..f2d5793f767e 100644
+--- a/pkgs/development/tools/rust/cargo-watch/default.nix
++++ b/pkgs/development/tools/rust/cargo-watch/default.nix
+@@ -2,16 +2,16 @@
  
- stdenv.mkDerivation rec {
--  version = "0.32.1";
-+  version = "0.32.2";
-   pname = "notmuch";
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-watch";
+-  version = "7.8.1";
++  version = "8.0.0";
  
-   passthru = {
-@@ -20,10 +20,9 @@ stdenv.mkDerivation rec {
-     inherit version;
+   src = fetchFromGitHub {
+     owner = "passcod";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-g6k/7jo8pvTn5snU05uSGzprNMt8/x+bJsLb/y0jHRg=";
++    sha256 = "sha256-3IgzMUCkcKUkhTb/ZNRONdvB6Ci0OBB1dcjtc65U8xE=";
    };
  
--  src = fetchgit {
--    url = "https://git.notmuchmail.org/git/notmuch";
--    sha256 = "sha256:06r0hdz8mxnzag74md62a9m6c2zm0fxn45n4n1c26j5cmrys7j16";
--    rev = version;
-+  src = fetchurl {
-+    url = "https://notmuchmail.org/releases/notmuch-${version}.tar.xz";
-+    sha256 = "1myylb19hj5nb1vriqng252vfjwwkgbi3gxj93pi2q1fzyw7w2lf";
-   };
+-  cargoSha256 = "sha256-pfjWTkDw4D7eMADkPX01vapka8I6o0ZvkNjQt5X2pUk=";
++  cargoSha256 = "sha256-Xp/pxPKs41TXO/EUY5x8Bha7NUioMabbb73///fFr6U=";
  
-   nativeBuildInputs = [
-@@ -31,7 +30,7 @@ stdenv.mkDerivation rec {
-     doxygen                   # (optional) api docs
-     pythonPackages.sphinx     # (optional) documentation -> doc/INSTALL
-     texinfo                   # (optional) documentation -> doc/INSTALL
--  ] ++ optional withEmacs [ emacs ];
-+  ] ++ optional withEmacs emacs;
+   buildInputs = lib.optionals stdenv.isDarwin [ CoreServices libiconv ];
  
-   buildInputs = [
-     gnupg                     # undefined dependencies
-@@ -103,7 +102,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Mail indexer";
-     homepage    = "https://notmuchmail.org/";
--    license     = licenses.gpl3;
-+    license     = licenses.gpl3Plus;
-     maintainers = with maintainers; [ flokli puckipedia ];
-     platforms   = platforms.unix;
-   };
