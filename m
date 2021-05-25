@@ -1,32 +1,35 @@
-From: "babariviere" <babariviere@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lispPackages: fix darwin builds
-Date: Tue, 25 May 2021 18:33:01 +0000
-Message-ID: <124402.c848116529@nixpkgs.nixlore.dev>
-In-Reply-To: <124402@nixpkgs.nixlore.dev>
-References: <124402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] exploitdb: init at 2021-05-22
+Date: Tue, 25 May 2021 18:33:49 +0000
+Message-ID: <124209.rc639084576@nixpkgs.nixlore.dev>
+In-Reply-To: <124209.patch.0d2a8033a953@nixpkgs.nixlore.dev>
+References: <124209@nixpkgs.nixlore.dev> <124209.patch.0d2a8033a953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124402#issuecomment-848116529
-X-GitHub-Login: babariviere
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124209#discussion_r639084576
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's left to fix:
+> diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    mkdir -p $out/bin
+> +    cp --recursive ./* $out/bin
+> +    cp ./.searchsploit_rc $out/bin
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/offensive-security/exploitdb";
+> +    description = "Archive of public exploits and corresponding vulnerable software, developed for use by penetration testers and vulnerability researchers.";
 
-- cl-fuse: gcc is not available + libfuse.dylib not found
-- cl-mysql: libmysqlclient.dylib not found (it's in a subfolder, but I can't make it work)
-- cl-webkit: webkit does not compile
-- cl-cffi-gtk-glib: strange error 
+Ups, I missed that one. There should be no period at the [end](https://nixos.org/manual/nixpkgs/stable/#sec-standard-meta-attributes).
 
+Perhaps we can make the `description` a bit shorter.
+
+```suggestion
+    description = "Archive of public exploits and corresponding vulnerable software";
 ```
-*** Terminating app due to uncaught exception 'NSInternalInconsistencyException', reason: 'Critical error: required built-in appearance SystemAppearance not found'
 
-*** First throw call stack:
-(
-)
-libc++abi: terminating with uncaught exception of type NSException
-fatal error encountered in SBCL pid 50224 pthread 0x13dbfe00
-```
-
-For now, I can't fix those, so any help is welcome.
+`longDescription` could be used more details.
