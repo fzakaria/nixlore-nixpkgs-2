@@ -1,17 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "liclac" <liclac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] libretro.ppsspp: backport update and fix build against ffmpeg 4.4
-Date: Tue, 25 May 2021 11:39:00 +0000
-Message-ID: <124275.r667717668@nixpkgs.nixlore.dev>
-In-Reply-To: <124275@nixpkgs.nixlore.dev>
-References: <124275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bozohttpd: init
+Date: Tue, 25 May 2021 11:45:33 +0000
+Message-ID: <124210.rc638711454@nixpkgs.nixlore.dev>
+In-Reply-To: <124210.rc637642422@nixpkgs.nixlore.dev>
+References: <124210@nixpkgs.nixlore.dev> <124210.rc637642422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124275#pullrequestreview-667717668
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124210#discussion_r638711454
+X-GitHub-Login: liclac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/servers/http/bozohttpd/default.nix b/pkgs/servers/http/bozohttpd/default.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +, userSupport ? true
+> +, cgiSupport ? true
+> +, dirIndexSupport ? true
+> +, dynamicContentSupport ? true
+> +, sslSupport ? true
+> +, luaSupport ? true
+> +, lua
+> +, htpasswdSupport ? true
 
-Please use `git cherry-pick -x a5a5088eae8955bc781f240af54880fa78232a2f`.
+I feel like if these flags are there upstream, there's probably someone who uses them, especially as most of them are "opt-outs" rather than "opt-ins" - eg. lua support is enabled by default, but you can explicitly disable it. Especially in a web server, I can see why you'd would want to disable functionality that you're not using, and reduce its attack surface.
+
+Is there a reason why you'd like to see them removed?
