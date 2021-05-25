@@ -1,20 +1,27 @@
-From: "zyansheep" <zyansheep@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS: nixos-rebuild fails with memory allocation for gzip -d
-Date: Tue, 25 May 2021 16:54:25 +0000
-Message-ID: <124215.c848047137@nixpkgs.nixlore.dev>
-In-Reply-To: <124215@nixpkgs.nixlore.dev>
-References: <124215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] inkscape: 1.0.2 -> 1.1
+Date: Tue, 25 May 2021 16:56:14 +0000
+Message-ID: <124333.rc638988828@nixpkgs.nixlore.dev>
+In-Reply-To: <124333.patch.ff8752a60361@nixpkgs.nixlore.dev>
+References: <124333@nixpkgs.nixlore.dev> <124333.patch.ff8752a60361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124215#issuecomment-848047137
-X-GitHub-Login: zyansheep
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124333#discussion_r638988828
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm pretty sure it did... I just decided to give up and rebuild nixos through a live usb. I should've thought ahead to make a custom flake usb because flakes are kinda annoying to enable...
+> diff --git a/pkgs/development/libraries/lib2geom/default.nix b/pkgs/development/libraries/lib2geom/default.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +, cairo
+> +, double-conversion
+> +, gtest
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "lib2geom-unstable";
+> +  version = "2021-01-07";
 
-Now I am back in and it was able to rebuild one time, but then when I tried to change the config, it immediately went back to `install-info: Cannot allocate memory for gzip -d`
-
-Edit: it didn't work when I didn't run it with doas and extra-sandbox-paths, but with doas it works fine... I am confused...
-Edit: seems to be working normally now... thanks for the help!
+Asked upstream to create a tag: https://gitlab.com/inkscape/lib2geom/-/merge_requests/48#note_584705175
