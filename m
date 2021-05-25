@@ -1,39 +1,85 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.frozenlist: init at 1.1.1, python3Packages.aiosignal: init at 1.1.1
-Date: Tue, 25 May 2021 15:40:42 +0000
-Message-ID: <124397@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.frozenlist: init at 1.1.1
+Date: Tue, 25 May 2021 15:40:43 +0000
+Message-ID: <124397.patch.4a1c0cdba8b5@nixpkgs.nixlore.dev>
+In-Reply-To: <124397@nixpkgs.nixlore.dev>
+References: <124397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124397
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124397/commits/4a1c0cdba8b5ad8e9b87e5ecfecc816a3ad30658
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python list of registered asynchronous callbacks.
-
-https://github.com/aio-libs/aiosignal
-
-FrozenList is a list-like structure which implements collections.abc.MutableSequence, and which can be made immutable.
-
-https://github.com/aio-libs/frozenlist
-
-This will become a new dependency for `aiohttp` > 4.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124397
-base-commit: b0798e7d4b6838eab3f858765b337f1bb2ef3a72
+ .../python-modules/frozenlist/default.nix     | 46 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/frozenlist/default.nix
+
+diff --git a/pkgs/development/python-modules/frozenlist/default.nix b/pkgs/development/python-modules/frozenlist/default.nix
+new file mode 100644
+index 000000000000..e3def747f03b
+--- /dev/null
++++ b/pkgs/development/python-modules/frozenlist/default.nix
+@@ -0,0 +1,46 @@
++{ lib
++, buildPythonPackage
++, cython
++, fetchFromGitHub
++, pytestCheckHook
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "frozenlist";
++  version = "1.1.1";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "aio-libs";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "07z33vid7s8fjwvybyn8357yvs0f6nlhizv1l3qj1bczi3jbdkbh";
++  };
++
++  nativeBuildInputs = [
++    cython
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  postPatch = ''
++    substituteInPlace pytest.ini \
++      --replace "--cov=frozenlist" ""
++  '';
++
++  preBuild = ''
++    cython frozenlist/_frozenlist.pyx
++  '';
++
++  pythonImportsCheck = [ "frozenlist" ];
++
++  meta = with lib; {
++    description = "Python module for list-like structure";
++    homepage = "https://github.com/aio-libs/frozenlist";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 38ab293c872d..13a477b8490e 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2619,6 +2619,8 @@ in {
+ 
+   frozendict = callPackage ../development/python-modules/frozendict { };
+ 
++  frozenlist = callPackage ../development/python-modules/frozenlist { };
++
+   fs = callPackage ../development/python-modules/fs { };
+ 
+   fs-s3fs = callPackage ../development/python-modules/fs-s3fs { };
