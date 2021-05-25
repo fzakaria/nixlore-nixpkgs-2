@@ -1,53 +1,30 @@
 From: "David Guibert" <david.guibert@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] step-cli: 0.15.3-22 -> 0.15.16
-Date: Tue, 25 May 2021 07:52:06 +0000
-Message-ID: <124347.patch.1270b7977172@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] step-ca: use latest buildGoModule
+Date: Tue, 25 May 2021 07:52:07 +0000
+Message-ID: <124347.patch.acf134771c79@nixpkgs.nixlore.dev>
 In-Reply-To: <124347@nixpkgs.nixlore.dev>
 References: <124347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124347/commits/1270b7977172de534ec12236b8a7a62904a8f317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124347/commits/acf134771c79171ce183aa85aec162e03763bc30
 X-GitHub-Login: dguibert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/step-cli/default.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ pkgs/top-level/all-packages.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/tools/security/step-cli/default.nix b/pkgs/tools/security/step-cli/default.nix
-index 2b6ec57bbf2b..a13eec71eb84 100644
---- a/pkgs/tools/security/step-cli/default.nix
-+++ b/pkgs/tools/security/step-cli/default.nix
-@@ -1,26 +1,24 @@
- { lib
- , buildGoModule
- , fetchFromGitHub
--, fetchpatch
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a8f24ecbd561..100bbcf6a98a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3125,7 +3125,6 @@ in
  
- buildGoModule rec {
-   pname = "step-cli";
--  version = "0.15.3-22-g3ddc5aa";
-+  version = "0.15.16";
- 
--  # 0.15.3 isn't enough, because we need https://github.com/smallstep/cli/pull/394
-   src = fetchFromGitHub {
-     owner = "smallstep";
-     repo = "cli";
--    rev = "3ddc5aaafccb23ba9a20abfa70109a2923f298e3";
--    sha256 = "1kd04hi764xa3f9p6aw6k9f6wa4y6xsmzby5jxvvkhim4w78brw0";
-+    rev = "v${version}";
-+    sha256 = "sha256-/HqCG3LscwogLXvZlL2CVo2Pj1hVRnOMPCmG1hxrG/I=";
+   step-ca = callPackage ../tools/security/step-ca {
+     inherit (darwin.apple_sdk.frameworks) PCSC;
+-    buildGoModule = buildGo115Module;
    };
  
-   preCheck = ''
-     # Tries to connect to smallstep.com
-     rm command/certificate/remote_test.go
-   '';
--  vendorSha256 = "04hckq78g1p04b2q0rq4xw6d880hqhkabbx1pc3pf8r1m6jxwz10";
-+  vendorSha256 = "sha256-plQgIqs6QUbzndn8C0ByKceGtz/JxZ1Rx0fXWHNJ0kM=";
- 
-   meta = with lib; {
-     description = "A zero trust swiss army knife for working with X509, OAuth, JWT, OATH OTP, etc";
+   step-cli = callPackage ../tools/security/step-cli { };
