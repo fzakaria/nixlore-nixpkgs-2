@@ -1,34 +1,34 @@
-From: "mjlbach" <mjlbach@users.noreply.github.com>
+From: "Michael Lingelbach" <m.j.lbach@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] girara: fix build on darwin
-Date: Tue, 25 May 2021 05:29:56 +0000
-Message-ID: <124337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] girara: fix build on darwin
+Date: Tue, 25 May 2021 05:29:57 +0000
+Message-ID: <124337.patch.bf9b83075f32@nixpkgs.nixlore.dev>
+In-Reply-To: <124337@nixpkgs.nixlore.dev>
+References: <124337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124337/commits/bf9b83075f320cf401eda7a7968ddeaea47fb37f
 X-GitHub-Login: mjlbach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Girara currently fails to build on darwin due to `xvfb-run` which is a native build input. `xvfb-run` was correctly marked as linux only in https://github.com/NixOS/nixpkgs/pull/123097
-
-This fixes also zathura, which depends on girara.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124337
-base-commit: 501e54080dfc82c41011d371677a7390eab61586
+ pkgs/applications/misc/girara/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/misc/girara/default.nix b/pkgs/applications/misc/girara/default.nix
+index cc13ad59332b..6fde2c8fac8b 100644
+--- a/pkgs/applications/misc/girara/default.nix
++++ b/pkgs/applications/misc/girara/default.nix
+@@ -12,9 +12,10 @@ stdenv.mkDerivation rec {
+     sha256 = "1n3i960b458172mc3pkq7m9dn5qxry6fms3c3k06v27cjp5whsyf";
+   };
+ 
+-  nativeBuildInputs = [ meson ninja pkg-config gettext check dbus xvfb-run ];
++  nativeBuildInputs = [ meson ninja pkg-config gettext check dbus ];
+   buildInputs = [ libintl libiconv json_c ];
+   propagatedBuildInputs = [ glib gtk ];
++  checkInputs = [ xvfb-run ];
+ 
+   doCheck = !stdenv.isDarwin;
+ 
