@@ -1,35 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pywemo: disable failing test
-Date: Tue, 25 May 2021 14:38:38 +0000
-Message-ID: <124388.patch.66b5b4191f0f@nixpkgs.nixlore.dev>
-In-Reply-To: <124388@nixpkgs.nixlore.dev>
-References: <124388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywemo: disable failing test
+Date: Tue, 25 May 2021 14:40:04 +0000
+Message-ID: <124385.c847927058@nixpkgs.nixlore.dev>
+In-Reply-To: <124385@nixpkgs.nixlore.dev>
+References: <124385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124388/commits/66b5b4191f0f2169ed845364ed01a1edd3befa4a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124385#issuecomment-847927058
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pywemo/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Result of `nixpkgs-review pr 124385` at a0160c0a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/pywemo/default.nix b/pkgs/development/python-modules/pywemo/default.nix
-index ceb190fe753a..2f6d92d70728 100644
---- a/pkgs/development/python-modules/pywemo/default.nix
-+++ b/pkgs/development/python-modules/pywemo/default.nix
-@@ -47,6 +47,12 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
-+  disabledTests = [
-+    # Test fails with libxml2 2.9.12
-+    # https://github.com/pywemo/pywemo/issues/268, https://github.com/NixOS/nixpkgs/issues/124165
-+    "test_bridge_getdevicestatus"
-+  ];
-+
-   pythonImportsCheck = [ "pywemo" ];
- 
-   meta = with lib; {
+  1 package failed to build:
+
+- home-assistant <https://gist.github.com/3263c3910fc2169958ead0d041333c13>
+
+  2 packages built successfully:
+
+- python38Packages.pywemo
+- python39Packages.pywemo
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
