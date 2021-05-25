@@ -1,49 +1,47 @@
-From: "Ivan Malison" <IvanMalison@gmail.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] yubikey-manager: 4.0.3 -> 4.0.5
-Date: Tue, 25 May 2021 13:21:18 +0000
-Message-ID: <124377.patch.fea6f5cd1907@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] jitsi-meet-electron: 2.8.8 -> 2.8.9
+Date: Tue, 25 May 2021 13:21:19 +0000
+Message-ID: <124377.patch.a995595c5244@nixpkgs.nixlore.dev>
 In-Reply-To: <124377@nixpkgs.nixlore.dev>
 References: <124377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124377/commits/fea6f5cd190790dbc2c77f65582e4b0e3385178a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124377/commits/a995595c5244d389e03b544e26212271879e47c1
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/yubikey-manager/default.nix | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ .../instant-messengers/jitsi-meet-electron/default.nix    | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/misc/yubikey-manager/default.nix b/pkgs/tools/misc/yubikey-manager/default.nix
-index ed4f76fa6270..cf2226cad54c 100644
---- a/pkgs/tools/misc/yubikey-manager/default.nix
-+++ b/pkgs/tools/misc/yubikey-manager/default.nix
-@@ -1,15 +1,20 @@
--{ python3Packages, fetchurl, lib,
--  yubikey-personalization, libu2f-host, libusb1 }:
-+{ python3Packages, fetchFromGitHub, lib, yubikey-personalization, libu2f-host, libusb1 }:
+diff --git a/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix b/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
+index b932e699ac61..a80e65482f0d 100644
+--- a/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
++++ b/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
+@@ -2,20 +2,20 @@
+ , fetchurl
+ , appimageTools
+ , makeWrapper
+-, electron_12
++, electron_13
+ , xorg
+ }:
  
- python3Packages.buildPythonPackage rec {
-   pname = "yubikey-manager";
--  version = "4.0.3";
-+  version = "4.0.5";
+ let
+-  electron = electron_12;
++  electron = electron_13;
+ in
+ stdenv.mkDerivation rec {
+   pname = "jitsi-meet-electron";
+-  version = "2.8.8";
++  version = "2.8.9";
  
--  srcs = fetchurl {
--    url = "https://developers.yubico.com/${pname}/Releases/${pname}-${version}.tar.gz";
--    hash = "sha256-p7tv/bj6PMCnCU5j8Vhi60LxLiPmR1Cuf8xVdDVtZvQ=";
-+  src = fetchFromGitHub {
-+    repo = "yubikey-manager";
-+    rev = version;
-+    owner = "Yubico";
-+    sha256 = "sha256:0ycp7k6lkxzqwkc16fifhyqaqi7hl3351pwddsn18r5l83jnzdn2";
+   src = fetchurl {
+     url = "https://github.com/jitsi/jitsi-meet-electron/releases/download/v${version}/jitsi-meet-x86_64.AppImage";
+-    sha256 = "sha256-ORj0xSFzdyOVuybaDyTrawsVkJymKEHLbFxGUgzXNWY=";
++    sha256 = "sha256-PsMP0bDxlXAkRu3BgaUWcqnTfUKOGB81oHT94Xi8t8E=";
+     name = "${pname}-${version}.AppImage";
    };
  
-+  format = "pyproject";
-+
-+  nativeBuildInputs = with python3Packages; [ poetry-core ];
-+
-   propagatedBuildInputs =
-     with python3Packages; [
-       click
