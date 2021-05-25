@@ -1,39 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.yeelight: 0.6.2 -> 0.6.3
-Date: Tue, 25 May 2021 14:43:52 +0000
-Message-ID: <124389.patch.623ab42a4719@nixpkgs.nixlore.dev>
-In-Reply-To: <124389@nixpkgs.nixlore.dev>
-References: <124389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/version: Warn about using the default of system.stateVersion
+Date: Tue, 25 May 2021 14:44:37 +0000
+Message-ID: <124261.rc638857294@nixpkgs.nixlore.dev>
+In-Reply-To: <124261.rc638780189@nixpkgs.nixlore.dev>
+References: <124261@nixpkgs.nixlore.dev> <124261.rc638780189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124389/commits/623ab42a47197d4f9b78a1aedddebbc26edbf4f2
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124261#discussion_r638857294
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/yeelight/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+> @@ -52,7 +52,7 @@ in
+>  
+>      stateVersion = mkOption {
+>        type = types.str;
+> -      default = cfg.release;
+> +      default = warn "system.stateVersion is not set, defaulting to ${cfg.release}. Read why this matters on https://nixos.org/manual/nixos/stable/options.html#opt-system.stateVersion." cfg.release;
 
-diff --git a/pkgs/development/python-modules/yeelight/default.nix b/pkgs/development/python-modules/yeelight/default.nix
-index 41ad75c59883..888708e799c7 100644
---- a/pkgs/development/python-modules/yeelight/default.nix
-+++ b/pkgs/development/python-modules/yeelight/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "yeelight";
--  version = "0.6.2";
-+  version = "0.6.3";
-   disabled = pythonOlder "3.4";
- 
-   src = fetchFromGitLab {
-     owner = "stavros";
-     repo = "python-yeelight";
-     rev = "v${version}";
--    sha256 = "0v0i0s8d5z6b63f2sy42wf85drdzrzswlm1hknzr7v6lfr52pwwm";
-+    sha256 = "sha256-71ncPGcqTRSldWVhJ2uZ2AEgkv1KO2i6UtAUTcJcru8=";
-   };
- 
-   propagatedBuildInputs = [
+Sounds good to me! But please document the reasoning in a comment.
