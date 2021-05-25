@@ -1,44 +1,33 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Coq elpi 1.10.1
-Date: Tue, 25 May 2021 09:10:02 +0000
-Message-ID: <124350.c847696427@nixpkgs.nixlore.dev>
-In-Reply-To: <124350@nixpkgs.nixlore.dev>
-References: <124350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.enum: Improve description for lengths 0 and 1
+Date: Tue, 25 May 2021 09:13:03 +0000
+Message-ID: <124353.c847698768@nixpkgs.nixlore.dev>
+In-Reply-To: <124353@nixpkgs.nixlore.dev>
+References: <124353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124350#issuecomment-847696427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124353#issuecomment-847698768
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124350` at ec2e9166 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 124353` at 28563232 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built successfully:
+  1 package failed to build:
 
-- coqPackages.coq-elpi
-- coqPackages.hierarchy-builder
-- coqPackages.mathcomp-analysis
+- nixos-install-tools
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
 
 --------
 
-Result of `nixpkgs-review pr 124350` at ec2e9166 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 124353` at 28563232 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built successfully:
+  1 package failed to build:
 
-- coqPackages.coq-elpi
-- coqPackages.hierarchy-builder
-- coqPackages.mathcomp-analysis
+- nixos-install-tools
 
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
-
-Near pkgs/development/coq-modules/coq-elpi/default.nix:50:5:
-```
-   |
-50 |     license = licenses.lgpl21;
-   |     ^
-```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
