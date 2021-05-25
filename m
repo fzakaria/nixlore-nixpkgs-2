@@ -1,42 +1,41 @@
-From: "happysalada" <raphael@megzari.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] wrangler: 1.18.0 -> 1.19.0
-Date: Tue, 25 May 2021 13:22:09 +0000
-Message-ID: <124377.patch.d55bba14daa2@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] Revert "notmuch: skip T568-lib-thread"
+Date: Tue, 25 May 2021 13:22:10 +0000
+Message-ID: <124377.patch.e721776cbbae@nixpkgs.nixlore.dev>
 In-Reply-To: <124377@nixpkgs.nixlore.dev>
 References: <124377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124377/commits/d55bba14daa28dc4df9014a1f2774cab998b82a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124377/commits/e721776cbbaeedf7d7da434fba5845f2d81685b4
 X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/wrangler/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This reverts commit a4380866507afa5899cf0f1e05f0a7179145d3cf.
 
-diff --git a/pkgs/development/tools/wrangler/default.nix b/pkgs/development/tools/wrangler/default.nix
-index b26d5a8a9dba..55c2d3139e93 100644
---- a/pkgs/development/tools/wrangler/default.nix
-+++ b/pkgs/development/tools/wrangler/default.nix
-@@ -2,16 +2,16 @@
+> This should be fixed in commit a37d5f5, which was part of Notmuch
+> 0.31.4.
+
+https://nmbug.notmuchmail.org/nmweb/show/878s1o54c1.fsf%40tethera.net
+---
+ .../applications/networking/mailreaders/notmuch/default.nix | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+index dceb9c92deb8..e1a235c8309e 100644
+--- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
++++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
+@@ -86,12 +86,6 @@ stdenv.mkDerivation rec {
+     gdb man emacs
+   ];
  
- rustPlatform.buildRustPackage rec {
-   pname = "wrangler";
--  version = "1.18.0";
-+  version = "1.19.0";
+-  # Expects there to always be a thread with ID
+-  # thread:0000000000000009, but notmuch new is non-deterministic so
+-  # this isn't always the case.  Upstream bug report:
+-  # https://nmbug.notmuchmail.org/nmweb/show/871reno6g7.fsf%40alyssa.is
+-  NOTMUCH_SKIP_TESTS = "lib-thread";
+-
+   installTargets = [ "install" "install-man" "install-info" ];
  
-   src = fetchFromGitHub {
-     owner = "cloudflare";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Ue9HCAYqv8DXiEZEuGRFPywNegakxBpb66RELP1Y+cg=";
-+    sha256 = "sha256-z6fL2uvv8E6NDBbbQKZ2Xhc6PI+e0Zl6mUvxIRhduH0=";
-   };
- 
--  cargoSha256 = "sha256-HCsJG//RnlcmRSrBdf7iZTUOiQabMV2rICPLKvuE4AI=";
-+  cargoSha256 = "sha256-xGoOVp0Pt6cpCBK8IkyFCIcBNucDo98o3f7T3TQQhZY=";
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+   postInstall = lib.optionalString withEmacs ''
