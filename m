@@ -1,15 +1,15 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-tools: 2020.2.4 -> 2021.1
-Date: Wed, 26 May 2021 08:34:27 +0000
-Message-ID: <124458.merged.1622018067@nixpkgs.nixlore.dev>
-In-Reply-To: <124458@nixpkgs.nixlore.dev>
-References: <124458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.Nikola: disable failing test
+Date: Wed, 26 May 2021 08:37:59 +0000
+Message-ID: <124320.closed.1622018279@nixpkgs.nixlore.dev>
+In-Reply-To: <124320@nixpkgs.nixlore.dev>
+References: <124320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124458
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124320
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 13d9616e2d82726a45eedfda76db7786ad2635e8.
+Closed without merging.
