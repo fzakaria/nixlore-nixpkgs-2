@@ -1,42 +1,32 @@
-From: "Trolli Schmittlauch" <t.schmittlauch+nixos@orlives.de>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poppler: build with nss by default for signature support
-Date: Wed, 26 May 2021 22:03:43 +0000
-Message-ID: <124550.patch.48b8d6f2fffa@nixpkgs.nixlore.dev>
-In-Reply-To: <124550@nixpkgs.nixlore.dev>
-References: <124550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] stellar-core: 0.5.1 -> 17.0.0 (#123294)
+Date: Wed, 26 May 2021 22:04:14 +0000
+Message-ID: <124551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124550/commits/48b8d6f2fffae8910886887ca8d66dfaad70c2ff
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124551
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since 21.01, poppler supports PDF signing. As applications like okular
-start to make use of that feature, nss support for poppler is enabled by
-default to avoid unnecessary package duplication.
-When building a `minimal` version of poppler, nss is disabled as well.
+(cherry picked from commit 2a6db4c056b66006804ec39d4185363d1d5f9658)
 
-closes #120928
+###### Motivation for this change
 
-(cherry picked from commit 5f9862d524ee0ec1edcaa450fff4f54f4f5cc68e)
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/poppler/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/poppler/default.nix b/pkgs/development/libraries/poppler/default.nix
-index 0146d80221bf..8a5c6e132a71 100644
---- a/pkgs/development/libraries/poppler/default.nix
-+++ b/pkgs/development/libraries/poppler/default.nix
-@@ -65,10 +65,9 @@ stdenv.mkDerivation rec {
-     cairo
-     lcms
-     curl
-+    nss
-   ] ++ lib.optionals qt5Support [
-     qtbase
--  ] ++ lib.optionals utils [
--    nss
-   ] ++ lib.optionals introspectionSupport [
-     gobject-introspection
-   ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/124551
+base-commit: 95f6c0b7e06ae41cbf5f1c1d754953d96a5b3072
