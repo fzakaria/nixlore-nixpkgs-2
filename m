@@ -1,54 +1,42 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/20] ocamlPackages.csv: run phase hooks
-Date: Wed, 26 May 2021 14:48:02 +0000
-Message-ID: <124504.patch.42753e8d6fd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/20] ocamlPackages.ocaml_data_notation: run phase hooks
+Date: Wed, 26 May 2021 14:48:03 +0000
+Message-ID: <124504.patch.ddceffa46e02@nixpkgs.nixlore.dev>
 In-Reply-To: <124504@nixpkgs.nixlore.dev>
 References: <124504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124504/commits/42753e8d6fd7dbef749da5b3fbfb16f07449c127
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124504/commits/ddceffa46e029ed48097eca8023dfb202d1ee5f6
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/csv/1.5.nix | 28 +++++++++++++++++-----
- 1 file changed, 22 insertions(+), 6 deletions(-)
+ pkgs/development/ocaml-modules/odn/default.nix | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/csv/1.5.nix b/pkgs/development/ocaml-modules/csv/1.5.nix
-index 6fdf20308611..85a706db9e2b 100644
---- a/pkgs/development/ocaml-modules/csv/1.5.nix
-+++ b/pkgs/development/ocaml-modules/csv/1.5.nix
-@@ -13,14 +13,30 @@ stdenv.mkDerivation {
+diff --git a/pkgs/development/ocaml-modules/odn/default.nix b/pkgs/development/ocaml-modules/odn/default.nix
+index edf7d8649551..7701128061f8 100644
+--- a/pkgs/development/ocaml-modules/odn/default.nix
++++ b/pkgs/development/ocaml-modules/odn/default.nix
+@@ -16,9 +16,21 @@ stdenv.mkDerivation {
  
    createFindlibDestdir = true;
  
--  configurePhase = "ocaml setup.ml -configure --prefix $out --enable-tests";
--
--  buildPhase = "ocaml setup.ml -build";
+-  configurePhase = "ocaml setup.ml -configure";
+-  buildPhase     = "ocaml setup.ml -build";
+-  installPhase   = "ocaml setup.ml -install";
 +  configurePhase = ''
 +    runHook preConfigure
-+    ocaml setup.ml -configure --prefix $out --enable-tests
++    ocaml setup.ml -configure
 +    runHook postConfigure
 +  '';
-+
 +  buildPhase = ''
 +    runHook preBuild
 +    ocaml setup.ml -build
 +    runHook postBuild
 +  '';
- 
-   doCheck = true;
--  checkPhase = "ocaml setup.ml -test";
--
--  installPhase = "ocaml setup.ml -install";
-+  checkPhase = ''
-+    runHook preCheck
-+    ocaml setup.ml -test
-+    runHook postCheck
-+  '';
-+
 +  installPhase = ''
 +    runHook preInstall
 +    ocaml setup.ml -install
@@ -56,4 +44,4 @@ index 6fdf20308611..85a706db9e2b 100644
 +  '';
  
    meta = with lib; {
-     description = "A pure OCaml library to read and write CSV files";
+     description = "Store data using OCaml notation";
