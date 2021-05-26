@@ -1,42 +1,31 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Tobias Bergkvist" <tobias@bergkv.ist>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/49] Improve explenations for wrap*Program
-Date: Wed, 26 May 2021 23:50:32 +0000
-Message-ID: <124556.patch.6517e5b10f90@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/49] Set strictDeps = true in makeGoldenTest
+Date: Wed, 26 May 2021 23:50:33 +0000
+Message-ID: <124556.patch.7cca19a46a18@nixpkgs.nixlore.dev>
 In-Reply-To: <124556@nixpkgs.nixlore.dev>
 References: <124556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556/commits/6517e5b10f901fb4e41fbf8a5a8b2456ae03c3bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556/commits/7cca19a46a1803320df1a8d43ca669dcf9e87e84
 X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
 ---
- doc/stdenv/stdenv.chapter.md | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/test/make-binary-wrapper/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-index 55e9ae48fb16..031880fbc687 100644
---- a/doc/stdenv/stdenv.chapter.md
-+++ b/doc/stdenv/stdenv.chapter.md
-@@ -871,15 +871,15 @@ someVar=$(stripHash $name)
- 
- ### `wrapProgram` \<executable\> \<makeWrapperArgs\> {#fun-wrapProgram}
- 
--Convenience function for `makeWrapper` that automatically creates a sane wrapper file. It takes all the same arguments as `makeWrapper`, except for `--argv0`.
-+Convenience function for `makeWrapper` that replaces `<\executable\>` with a wrapper that executes the original program. It takes all the same arguments as `makeWrapper`, except for `--argv0`.
- 
--It cannot be applied multiple times, since it will overwrite the wrapper file and you will end up with double wrapping.
-+If you will apply it multiple times, it will overwrite the wrapper file and you will end up with double wrapping, which should be avoided.
- 
- ### `wrapProgramBinary` \<executable\> \<makeBinaryWrapperArgs\> {#fun-wrapProgramBinary}
- 
--Convenience function for `makeWrapperBinary` that automatically creates a sane wrapper file. It takes all the same arguments as `makeBinaryWrapper`, except for `--argv0`.
-+Convenience function for `makeBinaryWrapper` that replaces `<\executable\>` with a wrapper that executes the original program. It takes all the same arguments as `makeBinaryWrapper`, except for `--argv0`.
- 
--It cannot be applied multiple times, since it will overwrite the wrapper file and you will end up with double wrapping.
-+If you will apply it multiple times, it will overwrite the wrapper file and you will end up with double wrapping, which should be avoided.
- 
- ## Package setup hooks {#ssec-setup-hooks}
- 
+diff --git a/pkgs/test/make-binary-wrapper/default.nix b/pkgs/test/make-binary-wrapper/default.nix
+index 0b9f7e5abea2..c30d430d3aba 100644
+--- a/pkgs/test/make-binary-wrapper/default.nix
++++ b/pkgs/test/make-binary-wrapper/default.nix
+@@ -4,6 +4,7 @@ let
+   makeGoldenTest = { name, filename }: stdenv.mkDerivation {
+     name = name;
+     dontUnpack = true;
++    strictDeps = true;
+     buildInputs = [ makeBinaryWrapper ];
+     phases = [ "installPhase" ];
+     installPhase = ''
