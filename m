@@ -1,15 +1,15 @@
-From: "critbase" <critbase@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kotlin-language-server: init at 1.1.1
-Date: Tue, 25 May 2021 19:47:35 +0000
-Message-ID: <118348.closed.1621972055@nixpkgs.nixlore.dev>
-In-Reply-To: <118348@nixpkgs.nixlore.dev>
-References: <118348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/luksroot: add bypassWorkqueues
+Date: Wed, 26 May 2021 13:43:38 +0000
+Message-ID: <118114.merged.1622036618@nixpkgs.nixlore.dev>
+In-Reply-To: <118114@nixpkgs.nixlore.dev>
+References: <118114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118348
-X-GitHub-Login: critbase
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118114
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a6788be01a3f942b10566e30fa5c7be380f20898.
