@@ -1,37 +1,32 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.connect-box: 0.2.8 -> 0.3.0
-Date: Wed, 26 May 2021 13:43:07 +0000
-Message-ID: <124496.patch.4b6ff1c9876e@nixpkgs.nixlore.dev>
-In-Reply-To: <124496@nixpkgs.nixlore.dev>
-References: <124496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bmake: fix build on darwin
+Date: Wed, 26 May 2021 13:43:58 +0000
+Message-ID: <124497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124496/commits/4b6ff1c9876e23a1ccc3a7f1398d54af5fead600
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124497
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/connect_box/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/connect_box/default.nix b/pkgs/development/python-modules/connect_box/default.nix
-index 6c92ac025d8d..cfcb1d946824 100644
---- a/pkgs/development/python-modules/connect_box/default.nix
-+++ b/pkgs/development/python-modules/connect_box/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "connect-box";
--  version = "0.2.8";
-+  version = "0.3.0";
- 
-   src = fetchPypi {
-     pname = "connect_box";
-     inherit version;
--    sha256 = "1lvz7g2f0a9ifnjczmbavn105miirdgyayr4sixhzgdgadcdhz3l";
-+    sha256 = "sha256-d1KqVKaHlZDm2o1GJ7r8KoONwfd1lxXexJxavCvjfW8=";
-   };
- 
-   propagatedBuildInputs = [
+Fix build on darwin, noticed by @sternenseemann.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS (aarch64-linux)
+   - [x] macOS (x86_64-darwin, aarch64-darwin)
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124497
+base-commit: a6788be01a3f942b10566e30fa5c7be380f20898
