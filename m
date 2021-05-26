@@ -1,17 +1,17 @@
-From: "asymmetric" <asymmetric@users.noreply.github.com>
+From: "dpausp" <dpausp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkadot: 0.9.2 -> 0.9.3
-Date: Wed, 26 May 2021 22:42:18 +0000
-Message-ID: <124508.r669602970@nixpkgs.nixlore.dev>
-In-Reply-To: <124508@nixpkgs.nixlore.dev>
-References: <124508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] discourse: 2.6.5 -> 2.7.0
+Date: Wed, 26 May 2021 22:51:35 +0000
+Message-ID: <124505.r669607164@nixpkgs.nixlore.dev>
+In-Reply-To: <124505@nixpkgs.nixlore.dev>
+References: <124505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124508#pullrequestreview-669602970
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124505#pullrequestreview-669607164
+X-GitHub-Login: dpausp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: asymmetric <asymmetric@users.noreply.github.com>
+Reviewed-by: dpausp <dpausp@users.noreply.github.com>
