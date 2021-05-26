@@ -1,101 +1,34 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] openconnect-head: init at 2021-05-05
-Date: Wed, 26 May 2021 18:31:08 +0000
-Message-ID: <124529.patch.fc8280a67c05@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openconnect: fix license information
+Date: Wed, 26 May 2021 18:31:09 +0000
+Message-ID: <124529.patch.b6f4ae45b794@nixpkgs.nixlore.dev>
 In-Reply-To: <124529@nixpkgs.nixlore.dev>
 References: <124529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124529/commits/fc8280a67c054980d4e4e253a48dcff1627d7fce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124529/commits/b6f4ae45b794149bdd7748aad2c8f9b42c8bf306
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2d1090a0588f8130f7b49582b552f4402b39bc23)
+The project seems to be licensed under LGPL 2.1 *only*.
+
+(cherry picked from commit 61f556a60b2aa171fd90c8edc0f7857df4492512)
 ---
- pkgs/tools/networking/openconnect/default.nix | 43 ++++++++++++++-----
- pkgs/top-level/all-packages.nix               |  5 +++
- 2 files changed, 37 insertions(+), 11 deletions(-)
+ pkgs/tools/networking/openconnect/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/tools/networking/openconnect/default.nix b/pkgs/tools/networking/openconnect/default.nix
-index da4dab4980c0..c2300c819025 100644
+index c2300c819025..8afe546c4593 100644
 --- a/pkgs/tools/networking/openconnect/default.nix
 +++ b/pkgs/tools/networking/openconnect/default.nix
-@@ -1,4 +1,19 @@
--{ lib, stdenv, fetchurl, pkg-config, openssl ? null, gnutls ? null, gmp, libxml2, stoken, zlib, fetchgit, darwin } :
-+{ lib
-+, stdenv
-+, fetchurl
-+, pkg-config
-+, openssl ? null
-+, gnutls ? null
-+, gmp
-+, libxml2
-+, stoken
-+, zlib
-+, fetchgit
-+, darwin
-+, head ? false
-+  , fetchFromGitLab
-+  , autoreconfHook
-+}:
- 
- assert (openssl != null) == (gnutls == null);
- 
-@@ -9,15 +24,20 @@ let vpnc = fetchgit {
- };
- 
- in stdenv.mkDerivation rec {
--  pname = "openconnect";
--  version = "8.10";
--
--  src = fetchurl {
--    urls = [
--      "ftp://ftp.infradead.org/pub/openconnect/${pname}-${version}.tar.gz"
--    ];
--    sha256 = "1cdsx4nsrwawbsisfkldfc9i4qn60g03vxb13nzppr2br9p4rrih";
--  };
-+  pname = "openconnect${lib.optionalString head "-head"}";
-+  version = if head then "2021-05-05" else "8.10";
-+
-+  src =
-+    if head then fetchFromGitLab {
-+      owner = "openconnect";
-+      repo = "openconnect";
-+      rev = "684f6db1aef78e61e01f511c728bf658c30b9114";
-+      sha256 = "0waclawcymgd8sq9xbkn2q8mnqp4pd0gpyv5wrnb7i0nsv860wz8";
-+    }
-+    else fetchurl {
-+      url = "ftp://ftp.infradead.org/pub/openconnect/${pname}-${version}.tar.gz";
-+      sha256 = "1cdsx4nsrwawbsisfkldfc9i4qn60g03vxb13nzppr2br9p4rrih";
-+    };
- 
-   outputs = [ "out" "dev" ];
- 
-@@ -29,7 +49,8 @@ in stdenv.mkDerivation rec {
- 
-   buildInputs = [ openssl gnutls gmp libxml2 stoken zlib ]
-     ++ lib.optional stdenv.isDarwin darwin.apple_sdk.frameworks.PCSC;
--  nativeBuildInputs = [ pkg-config ];
-+  nativeBuildInputs = [ pkg-config ]
-+    ++ lib.optional head autoreconfHook;
- 
+@@ -55,7 +55,7 @@ in stdenv.mkDerivation rec {
    meta = with lib; {
      description = "VPN Client for Cisco's AnyConnect SSL VPN";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ab07e5847756..eb8c27d94e79 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9429,6 +9429,11 @@ in
-     openssl = null;
+     homepage = "http://www.infradead.org/openconnect/";
+-    license = licenses.lgpl21;
++    license = licenses.lgpl21Only;
+     maintainers = with maintainers; [ pradeepchhetri tricktron ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
    };
- 
-+  openconnect_head = callPackage ../tools/networking/openconnect {
-+    head = true;
-+    openssl = null;
-+  };
-+
-   ding-libs = callPackage ../tools/misc/ding-libs { };
- 
-   sssd = callPackage ../os-specific/linux/sssd {
