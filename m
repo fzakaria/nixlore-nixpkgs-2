@@ -1,32 +1,19 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/misc/vim-plugins/overrides.nix
-Date: Wed, 26 May 2021 16:04:00 +0000
-Message-ID: <124512.patch.2d87e241970f@nixpkgs.nixlore.dev>
-In-Reply-To: <124512@nixpkgs.nixlore.dev>
-References: <124512@nixpkgs.nixlore.dev>
+Subject: Re: glibc should be patched to look for /etc/protocols in /nix/store
+Date: Wed, 26 May 2021 16:05:26 +0000
+Message-ID: <124401.c848901579@nixpkgs.nixlore.dev>
+In-Reply-To: <124401@nixpkgs.nixlore.dev>
+References: <124401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124512/commits/2d87e241970f1cc987b6b8a2f30b99de86f62db3
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124401#issuecomment-848901579
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/overrides.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+I guess rather than hardcode, I am advocating for something similar to make an environment variable override.
+It's just a bummer than out-of-the-box on Debian, Nix can cause failures since glibc does not find these files.
+Maybe a fallback to an entry in the /nix/store ?
 
-diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
-index fb36118141ed..8618d2c506f5 100644
---- a/pkgs/misc/vim-plugins/overrides.nix
-+++ b/pkgs/misc/vim-plugins/overrides.nix
-@@ -288,8 +288,8 @@ self: super: {
-   });
- 
-   himalaya-vim = buildVimPluginFrom2Nix {
--    inherit (himalaya) src version;
-     pname = "himalaya-vim";
-+    inherit (himalaya) src version;
-     configurePhase = "cd vim/";
-     dependencies = with self; [ himalaya ];
-     preFixup = ''
+I'll read the pivot link thanks.
