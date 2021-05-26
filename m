@@ -1,41 +1,40 @@
-From: "Harrison Houghton" <hora.rhino@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pinball: fix
-Date: Wed, 26 May 2021 13:31:30 +0000
-Message-ID: <124493.patch.43765113bb6b@nixpkgs.nixlore.dev>
-In-Reply-To: <124493@nixpkgs.nixlore.dev>
-References: <124493@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dockerTools: Allow omitting all store paths
+Date: Wed, 26 May 2021 13:33:51 +0000
+Message-ID: <124494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124493/commits/43765113bb6b8dbf1c186e7c57e68d4382088c54
-X-GitHub-Login: hrhino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124494
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There was an override of autoconfHook to use automake 1.15.x; I'm not
-sure what changed since this package was added but it explicitly needs
-1.16.1 or greater for the submodule libltdl.
+###### Motivation for this change
 
-Anyhow, just remove the override.
+This odd "feature" is part of an improvement for docker-based docker-based tooling that takes advantage of the host nix store; primarily [arion](https://github.com/hercules-ci/arion).
 
-(cherry picked from commit 3e4aeea693d3473427d7a7a4b028c3a6a1a8908e)
+Not having to write store paths speeds up build and deployment significantly, when an appropriate nix store is provided in an alternative way, such as a bind mount.
+
+###### Context
+
+Previously arion used a custom base image when this optimization was enabled, but that broke when the customization layer or the config had significant differences.
+Because with cgroupsv2 we can't run systemd in docker anymore, we need to use podman as a backend instead, if you want to run NixOS-based containers. Podman _does_ officially support systemd inside its runtime, but it requires a `Cmd` to be `/usr/sbin/init`. Otherwise its cgroupsv2/systemd compatibility logic does not trigger, breaking the container.
+Considering how important the `useHostStore` optimization is for arion, the change in this PR matters a lot.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/top-level/all-packages.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
-
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d428aa67201a..ab07e5847756 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28490,10 +28490,7 @@ in
-     boost = boost166;
-   };
- 
--  pinball = callPackage ../games/pinball {
--    autoreconfHook = with buildPackages;
--      autoreconfHook.override { automake = automake115x; };
--  };
-+  pinball = callPackage ../games/pinball { };
- 
-   pingus = callPackage ../games/pingus {};
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/124494
+base-commit: 11e02bd01d0a9991ac82c2adf77d4bff6e1bce1f
