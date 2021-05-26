@@ -1,35 +1,31 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/20] nix-template-rpm: mark as broken
-Date: Wed, 26 May 2021 14:48:08 +0000
-Message-ID: <124504.patch.a104a150b6d6@nixpkgs.nixlore.dev>
-In-Reply-To: <124504@nixpkgs.nixlore.dev>
-References: <124504@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] discourse: 2.6.5 -> 2.7.0
+Date: Wed, 26 May 2021 14:48:24 +0000
+Message-ID: <124505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124504/commits/a104a150b6d6339294c9d8adac04377cfa283d1f
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124505
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`rpm` is no longer supported for Python 2.7 anymore. The script does not
-work with Python 3 as-is. Since this hasn't been touched since 2018, I'm
-assuming it is abandoned and won't invest any extra time into getting it
-working again.
----
- pkgs/build-support/templaterpm/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+###### Motivation for this change
+Update Discourse to the latest version.
 
-diff --git a/pkgs/build-support/templaterpm/default.nix b/pkgs/build-support/templaterpm/default.nix
-index efe70efe6c44..fb047234ece8 100644
---- a/pkgs/build-support/templaterpm/default.nix
-+++ b/pkgs/build-support/templaterpm/default.nix
-@@ -17,6 +17,8 @@ stdenv.mkDerivation {
-     '';
- 
-   meta = with lib; {
-+    # Needs to be ported to python3 since rpm doesn't work with 2.7 anymore.
-+    broken = true;
-     description = "Create templates of nix expressions from RPM .spec files";
-     maintainers = with maintainers; [ tstrobel ];
-     platforms = platforms.unix;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124505
+base-commit: 18583884a539daf9e7ea0b7974fde5dba4d39f1b
