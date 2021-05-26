@@ -1,49 +1,15 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lean: substitute release commit sha1
-Date: Wed, 26 May 2021 15:02:30 +0000
-Message-ID: <124507.patch.cbaf78cdaa4c@nixpkgs.nixlore.dev>
-In-Reply-To: <124507@nixpkgs.nixlore.dev>
-References: <124507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] GIS: random bumps
+Date: Wed, 26 May 2021 15:06:35 +0000
+Message-ID: <124299.c848849042@nixpkgs.nixlore.dev>
+In-Reply-To: <124299@nixpkgs.nixlore.dev>
+References: <124299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124507/commits/cbaf78cdaa4c213fb1c8b11f8ca51ef8d7908c45
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299#issuecomment-848849042
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/logic/lean/default.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/science/logic/lean/default.nix b/pkgs/applications/science/logic/lean/default.nix
-index aa7fe5ab9147..214f4e218fd3 100644
---- a/pkgs/applications/science/logic/lean/default.nix
-+++ b/pkgs/applications/science/logic/lean/default.nix
-@@ -7,7 +7,11 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner  = "leanprover-community";
-     repo   = "lean";
--    rev    = "v${version}";
-+    # lean's version string contains the commit sha1 it was built
-+    # from. this is then used to check whether an olean file should be
-+    # rebuilt. don't use a tag as rev because this will get replaced into
-+    # src/githash.h.in in preConfigure.
-+    rev    = "a5822ea47ebc52eec6323d8f1b60f6ec025daf99";
-     sha256 = "sha256-gJhbkl19iilNyfCt2TfPmghYA3yCjg6kS+yk/x/k14Y=";
-   };
- 
-@@ -20,6 +24,13 @@ stdenv.mkDerivation rec {
-   # library.
-   doCheck = true;
- 
-+  preConfigure = assert builtins.stringLength src.rev == 40; ''
-+     substituteInPlace src/githash.h.in \
-+       --subst-var-by GIT_SHA1 "${src.rev}"
-+     substituteInPlace library/init/version.lean.in \
-+       --subst-var-by GIT_SHA1 "${src.rev}"
-+  '';
-+
-   postPatch = "patchShebangs .";
- 
-   postInstall = lib.optionalString stdenv.isDarwin ''
+Alright, I seem to have solved the problem on Darwin. I'll build all depending packages and then this should be good to go.
