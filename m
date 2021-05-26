@@ -1,29 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acoustics: fix
-Date: Wed, 26 May 2021 21:52:56 +0000
-Message-ID: <124547.c849145738@nixpkgs.nixlore.dev>
-In-Reply-To: <124547@nixpkgs.nixlore.dev>
-References: <124547@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pysonos: 0.0.49 -> 0.0.50
+Date: Wed, 26 May 2021 21:53:38 +0000
+Message-ID: <124549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124547#issuecomment-849145738
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124549
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124547` at dbc085cb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 0.0.50
 
-  2 packages built successfully:
+Change log: https://github.com/amelchio/pysonos/releases/tag/v0.0.50
 
-- python38Packages.acoustics
-- python39Packages.acoustics
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/51125
+- Target Home Assistant release: 2021.6.0
 
---------
+###### Things done
 
-Result of `nixpkgs-review pr 124547` at dbc085cb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 packages built successfully:
-
-- python38Packages.acoustics
-- python39Packages.acoustics
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124549
+base-commit: 2a6db4c056b66006804ec39d4185363d1d5f9658
