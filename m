@@ -1,88 +1,32 @@
-From: "Phillip Seeber" <phillip.seeber@googlemail.com>
+From: "Synthetica9" <Synthetica9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcmsolver: init at 1.3.0
-Date: Wed, 26 May 2021 16:53:49 +0000
-Message-ID: <124519.patch.3f1fc1731e4a@nixpkgs.nixlore.dev>
-In-Reply-To: <124519@nixpkgs.nixlore.dev>
-References: <124519@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stdenv/mkDerivation: derive pname and version when not given
+Date: Wed, 26 May 2021 16:55:15 +0000
+Message-ID: <124520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124519/commits/3f1fc1731e4aa10d1f3957caf04cfece6705f21b
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124520
+X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-formatting
+###### Motivation for this change
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-formatting
+Add `pname` and `version` to all packages automatically when not already given.
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- .../libraries/pcmsolver/default.nix           | 43 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/libraries/pcmsolver/default.nix
-
-diff --git a/pkgs/development/libraries/pcmsolver/default.nix b/pkgs/development/libraries/pcmsolver/default.nix
-new file mode 100644
-index 000000000000..8cd4b318cc5a
---- /dev/null
-+++ b/pkgs/development/libraries/pcmsolver/default.nix
-@@ -0,0 +1,43 @@
-+{ lib, stdenv, fetchFromGitHub, cmake, perl, gfortran, python
-+, boost, eigen, zlib
-+} :
-+
-+stdenv.mkDerivation rec {
-+  pname = "pcmsolver";
-+  version = "1.3.0";
-+
-+  src = fetchFromGitHub  {
-+    owner = "PCMSolver";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256= "0jrxr8z21hjy7ik999hna9rdqy221kbkl3qkb06xw7g80rc9x9yr";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    gfortran
-+    perl
-+    python
-+  ];
-+
-+  buildInputs = [
-+    boost
-+    eigen
-+    zlib
-+  ];
-+
-+  cmakeFlags = [ "-DENABLE_OPENMP=ON" ];
-+
-+  hardeningDisable = [ "format" ];
-+
-+  # Requires files, that are not installed.
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "An API for the Polarizable Continuum Model";
-+    homepage = "https://pcmsolver.readthedocs.io/en/stable/";
-+    license = licenses.lgpl3Only;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.sheepforce ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 974595bb1192..efc96dae1b1b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7156,6 +7156,8 @@ in
- 
-   pasystray = callPackage ../tools/audio/pasystray { };
- 
-+  pcmsolver = callPackage ../development/libraries/pcmsolver { };
-+
-   phash = callPackage ../development/libraries/phash { };
- 
-   pnmixer = callPackage ../tools/audio/pnmixer { };
+GitHub: https://github.com/NixOS/nixpkgs/pull/124520
+base-commit: f8a73160e3af93283cf353a4adec70b3f2438bf1
