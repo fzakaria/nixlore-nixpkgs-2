@@ -1,15 +1,30 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pkgsMusl.ocamlPackages.ocaml: Disable pie hardening on musl
-Date: Wed, 26 May 2021 14:39:09 +0000
-Message-ID: <124498.c848825626@nixpkgs.nixlore.dev>
-In-Reply-To: <124498@nixpkgs.nixlore.dev>
-References: <124498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qcengine: init at 0.19.0
+Date: Wed, 26 May 2021 14:41:56 +0000
+Message-ID: <124501.rc639795068@nixpkgs.nixlore.dev>
+In-Reply-To: <124501.patch.c10ae3382c55@nixpkgs.nixlore.dev>
+References: <124501@nixpkgs.nixlore.dev> <124501.patch.c10ae3382c55@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124498#issuecomment-848825626
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124501#discussion_r639795068
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm, this might not be good enough; it seems that now other ocaml packages fails to build. Maybe this needs to be disabled for ocaml on musl in more central way.
+> diff --git a/pkgs/development/python-modules/qcengine/default.nix b/pkgs/development/python-modules/qcengine/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  doCheck = true;
+> +
+> +  meta = with lib; {
+> +    description = "Quantum chemistry program executor and IO standardizer (QCSchema) for quantum chemistry";
+> +    homepage = "http://docs.qcarchive.molssi.org/projects/qcelemental/en/latest/";
+> +    license = licenses.bsd3;
+> +    platforms = platforms.linux;
+
+```suggestion
+    platforms = [ "x86_64-linux" ];
+```
+Ofborg fails to build it on "aarch64-linux"
