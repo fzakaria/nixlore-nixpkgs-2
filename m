@@ -1,73 +1,59 @@
 From: "Tobias Bergkvist" <tobias@bergkv.ist>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/49] Add argument --inherit-argv0 to replace use case `--argv0 '$0'`. Fix wrapProgramBinary by using this new argument
-Date: Wed, 26 May 2021 23:50:42 +0000
-Message-ID: <124556.patch.a47286f0a048@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/49] Add new argument: --chdir DIR (alternative to --run "cd DIR" in makeWrapper)
+Date: Wed, 26 May 2021 23:50:43 +0000
+Message-ID: <124556.patch.64da82731d44@nixpkgs.nixlore.dev>
 In-Reply-To: <124556@nixpkgs.nixlore.dev>
 References: <124556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556/commits/a47286f0a048f22d7f40bd1fc912914962d05e91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556/commits/64da82731d44371a88625af875848482b3b436bc
 X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../setup-hooks/make-binary-wrapper.sh              | 13 ++++++++++---
- 1 file changed, 10 insertions(+), 3 deletions(-)
+ .../setup-hooks/make-binary-wrapper.sh           | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
 diff --git a/pkgs/build-support/setup-hooks/make-binary-wrapper.sh b/pkgs/build-support/setup-hooks/make-binary-wrapper.sh
-index 2a05dfaf4e69..7642a2398642 100644
+index 7642a2398642..fa02d59ef46a 100644
 --- a/pkgs/build-support/setup-hooks/make-binary-wrapper.sh
 +++ b/pkgs/build-support/setup-hooks/make-binary-wrapper.sh
-@@ -14,6 +14,8 @@ assertExecutable() {
- # ARGS:
- # --argv0       NAME    : set name of executed process to NAME
- #                         (otherwise it’s called …-wrapped)
-+# --inherit-argv0       : the executable inherits argv0 from the wrapper.
-+#                         (use instead of --argv0 '$0')
- # --set         VAR VAL : add VAR with value VAL to the executable’s
- #                         environment
+@@ -21,6 +21,7 @@ assertExecutable() {
  # --set-default VAR VAL : like --set, but only adds VAR if not already set in
-@@ -45,7 +47,7 @@ wrapProgramBinary() {
-     mv "$prog" "$hidden"
-     # Silence warning about unexpanded $0:
-     # shellcheck disable=SC2016
--    makeBinaryWrapper "$hidden" "$prog" --argv0 '$0' "${@:2}"
-+    makeBinaryWrapper "$hidden" "$prog" --inherit-argv0 "${@:2}"
+ #                         the environment
+ # --unset       VAR     : remove VAR from the environment
++# --chdir       DIR     : change working directory (use instead of --run "cd DIR")
+ # --add-flags   FLAGS   : add FLAGS to invocation of executable
+ 
+ # --prefix          ENV SEP VAL   : suffix/prefix ENV with VAL, separated by SEP
+@@ -117,6 +118,14 @@ makeCWrapper() {
+                 n=$((n + 3))
+                 [ $n -ge "$length" ] && main="$main    #error makeCWrapper: $p takes 3 arguments"$'\n'
+             ;;
++            --chdir)
++                cmd=$(changeDir "${params[n + 1]}")
++                main="$main    $cmd"$'\n'
++                uses_stdio=1
++                uses_assert_success=1
++                n=$((n + 1))
++                [ $n -ge "$length" ] && main="$main    #error makeCWrapper: $p takes 1 argument"$'\n'
++            ;;
+             --add-flags)
+                 flags="${params[n + 1]}"
+                 flagsBefore="$flagsBefore $flags"
+@@ -176,6 +185,13 @@ addFlags() {
+     printf '    %s\n' "argv = $var;"
  }
  
- # Generate source code for the wrapper in such a way that the wrapper source code
-@@ -63,7 +65,7 @@ makeDocumentedCWrapper() {
- # makeCWrapper EXECUTABLE ARGS
- # ARGS: same as makeBinaryWrapper
- makeCWrapper() {
--    local argv0 n params cmd main flagsBefore flags executable params length
-+    local argv0 inherit_argv0 n params cmd main flagsBefore flags executable params length
-     local uses_prefix uses_suffix uses_assert uses_assert_success uses_stdio uses_asprintf
-     executable=$(escapeStringLiteral "$1")
-     params=("$@")
-@@ -124,9 +126,14 @@ makeCWrapper() {
-             ;;
-             --argv0)
-                 argv0=$(escapeStringLiteral "${params[n + 1]}")
-+                inherit_argv0=
-                 n=$((n + 1))
-                 [ $n -ge "$length" ] && main="$main    #error makeCWrapper: $p takes 1 argument"$'\n'
-             ;;
-+            --inherit-argv0)
-+                # Whichever comes last of --argv0 and --inherit-argv0 wins
-+                inherit_argv0=1
-+            ;;
-             *) # Using an error macro, we will make sure the compiler gives an understandable error message
-                 main="$main    #error makeCWrapper: Uknown argument ${p}"$'\n'
-             ;;
-@@ -134,7 +141,7 @@ makeCWrapper() {
-     done
-     # shellcheck disable=SC2086
-     [ -z "$flagsBefore" ] || main="$main"${main:+$'\n'}$(addFlags $flagsBefore)$'\n'$'\n'
--    main="$main    argv[0] = \"${argv0:-${executable}}\";"$'\n'
-+    [ -z "$inherit_argv0" ] && main="$main    argv[0] = \"${argv0:-${executable}}\";"$'\n'
-     main="$main    return execv(\"${executable}\", argv);"$'\n'
- 
-     [ -z "$uses_asprintf" ] || printf '%s\n' "#define _GNU_SOURCE         /* See feature_test_macros(7) */"
++# chdir DIR
++changeDir() {
++    local dir
++    dir=$(escapeStringLiteral "$1")
++    printf '%s' "assert_success(chdir(\"$dir\"));"
++}
++
+ # prefix ENV SEP VAL
+ setEnvPrefix() {
+     local env sep val
