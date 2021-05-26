@@ -1,17 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bmake: fix build on darwin
-Date: Wed, 26 May 2021 14:04:16 +0000
-Message-ID: <124497.r669065201@nixpkgs.nixlore.dev>
-In-Reply-To: <124497@nixpkgs.nixlore.dev>
-References: <124497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] GIS: random bumps
+Date: Wed, 26 May 2021 14:05:40 +0000
+Message-ID: <124299.c848798633@nixpkgs.nixlore.dev>
+In-Reply-To: <124299@nixpkgs.nixlore.dev>
+References: <124299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124497#pullrequestreview-669065201
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299#issuecomment-848798633
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
+@ofborg build proj
