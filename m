@@ -1,32 +1,54 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bmake: fix build on darwin
-Date: Wed, 26 May 2021 13:43:58 +0000
-Message-ID: <124497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bmake: fix build on darwin
+Date: Wed, 26 May 2021 13:43:59 +0000
+Message-ID: <124497.patch.f9d5755d35d7@nixpkgs.nixlore.dev>
+In-Reply-To: <124497@nixpkgs.nixlore.dev>
+References: <124497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124497/commits/f9d5755d35d727e26a370fe8e425ed5e97d45cfe
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix build on darwin, noticed by @sternenseemann.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS (aarch64-linux)
-   - [x] macOS (x86_64-darwin, aarch64-darwin)
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124497
-base-commit: a6788be01a3f942b10566e30fa5c7be380f20898
+ .../tools/build-managers/bmake/default.nix    | 25 +++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/pkgs/development/tools/build-managers/bmake/default.nix b/pkgs/development/tools/build-managers/bmake/default.nix
+index e79e06a71f4e..d2b0e5a45dba 100644
+--- a/pkgs/development/tools/build-managers/bmake/default.nix
++++ b/pkgs/development/tools/build-managers/bmake/default.nix
+@@ -18,6 +18,31 @@ stdenv.mkDerivation rec {
+     ./fix-unexport-env-test.patch
+   ];
+ 
++  # The generated makefile is a small wrapper for calling ./boot-strap
++  # with a given op. On a case-insensitive filesystem this generated
++  # makefile clobbers a distinct, shipped, Makefile and causes
++  # infinite recursion during tests which eventually fail with
++  # "fork: Resource temporarily unavailable"
++  configureFlags = [
++    "--without-makefile"
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    ./boot-strap --prefix=$out -o . op=build
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    ./boot-strap --prefix=$out -o . op=install
++
++    runHook postInstall
++  '';
++
+   setupHook = ./setup-hook.sh;
+ 
+   meta = with lib; {
