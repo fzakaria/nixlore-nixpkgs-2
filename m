@@ -1,50 +1,24 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "minimal" <minimal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 5.2.1 -> 5.3.0
-Date: Wed, 26 May 2021 16:15:12 +0000
-Message-ID: <124515.patch.8eb8032b1d94@nixpkgs.nixlore.dev>
-In-Reply-To: <124515@nixpkgs.nixlore.dev>
-References: <124515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure: 1.10.3.839 -> 1.10.3.849
+Date: Wed, 26 May 2021 16:16:39 +0000
+Message-ID: <124487.c848909687@nixpkgs.nixlore.dev>
+In-Reply-To: <124487@nixpkgs.nixlore.dev>
+References: <124487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124515/commits/8eb8032b1d942e154346c320f2dee7ed7c518370
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124487#issuecomment-848909687
+X-GitHub-Login: minimal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5be62dca8cf20107e8c14723aad18eee103e3ff2)
----
- .../instant-messengers/signal-desktop/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`clj` has been broken since https://github.com/NixOS/nixpkgs/pull/123673 due to https://github.com/clojure/brew-install/commit/ee47d6939ca18f7eca5ce4e4d1d161b0fcb86f5a#diff-d1ce012e761120e29991dbbb23dc2b32697297c8cd238f921acb537e5e526230
+```
+$ clj
+rlwrap: error: Cannot execute BINDIR/clojure: No such file or directory
+```
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index ac035335b240..0f0e5f062dca 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -25,7 +25,7 @@ let
-       else "");
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.2.1"; # Please backport all updates to the stable channel.
-+  version = "5.3.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "0hkl8h49565kncvczv5fv4gak55lycygwb8i8igkgc4my0ykzs2z";
-+    sha256 = "15lclxw3njih90zlh2n90v8ljg0wnglw5w8jrpa7rbd789yagvq7";
-   };
- 
-   nativeBuildInputs = [
-@@ -134,7 +134,7 @@ in stdenv.mkDerivation rec {
-       --replace /opt/Signal/signal-desktop $out/bin/signal-desktop
- 
-     autoPatchelf --no-recurse -- $out/lib/Signal/
--    patchelf --add-needed ${libpulseaudio}/lib/libpulse.so $out/lib/Signal/resources/app.asar.unpacked/node_modules/ringrtc/build/linux/libringrtc.node
-+    patchelf --add-needed ${libpulseaudio}/lib/libpulse.so $out/lib/Signal/resources/app.asar.unpacked/node_modules/ringrtc/build/linux/libringrtc-x64.node
-   '';
- 
-   # Tests if the application launches and waits for "Link your phone to Signal Desktop":
+Is fixed by adding this after line 36
+```
+ substituteInPlace clj --replace BINDIR $bin_dir
+```
