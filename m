@@ -1,22 +1,22 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: disable flaky test in prometheus component
-Date: Wed, 26 May 2021 01:08:50 +0000
-Message-ID: <124444.rc639333179@nixpkgs.nixlore.dev>
-In-Reply-To: <124444.patch.df1bf616aea4@nixpkgs.nixlore.dev>
-References: <124444@nixpkgs.nixlore.dev> <124444.patch.df1bf616aea4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] runelite: 2.0.0 -> 2.1.5
+Date: Wed, 26 May 2021 01:10:13 +0000
+Message-ID: <124427.rc639333596@nixpkgs.nixlore.dev>
+In-Reply-To: <124427.patch.0ea6b9ba2960@nixpkgs.nixlore.dev>
+References: <124427@nixpkgs.nixlore.dev> <124427.patch.0ea6b9ba2960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124444#discussion_r639333179
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124427#discussion_r639333596
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-> @@ -678,6 +678,8 @@ in with py.pkgs; buildPythonApplication rec {
->      "--deselect tests/components/shelly/test_config_flow.py::test_zeroconf_sleeping_device_error"
->      "--deselect tests/components/shelly/test_config_flow.py::test_zeroconf_sleeping_device_error"
->      "--deselect tests/components/shelly/test_config_flow.py::test_zeroconf_require_auth"
-> +    # prometheus/test_init.py: Flaky test case
+> diff --git a/pkgs/games/runelite/default.nix b/pkgs/games/runelite/default.nix
+> @@ -1,53 +1,65 @@
+> -{ stdenv, fetchurl, makeWrapper, jre, makeDesktopItem, lib }:
+> +{ stdenv, lib, pkgs, ... }:
 
-what is the error message? Might be worth including here.
+```suggestion
+{ stdenv, lib, pkgs }:
+```
