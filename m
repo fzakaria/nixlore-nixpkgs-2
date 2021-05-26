@@ -1,27 +1,15 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Conduit
-Date: Wed, 26 May 2021 19:53:29 +0000
-Message-ID: <124435.rc640076701@nixpkgs.nixlore.dev>
-In-Reply-To: <124435.patch.2aeea08ccb44@nixpkgs.nixlore.dev>
-References: <124435@nixpkgs.nixlore.dev> <124435.patch.2aeea08ccb44@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luajit_2_0: 2.0.5-2020-12-28 -> 2.0.5-2021-05-17, luajit_2_1: 2.1.0-2020-12-28 -> 2.1.0-2021-05-22
+Date: Wed, 26 May 2021 19:54:23 +0000
+Message-ID: <124110.merged.1622058863@nixpkgs.nixlore.dev>
+In-Reply-To: <124110@nixpkgs.nixlore.dev>
+References: <124110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r640076701
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124110
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-conduit.nix b/nixos/modules/services/misc/matrix-conduit.nix
-> @@ -0,0 +1,220 @@
-> [...]
-> +        documentation = [ "https://gitlab.com/famedly/conduit/" ];
-> +        wantedBy = [ "multi-user.target" ];
-> +        environment = lib.mkMerge ([
-> +          { CONDUIT_CONFIG = configFile; }
-> +          cfg.extraEnvironment
-> +        ]);
-> +        serviceConfig = {
-> +          DynamicUser = true;
-
-Can you add a `User=conduit` line here? This will only change the display user name and not actually create/use a user of that name. This is helpful for debugging.
+Merged into master as ce2e9f91241fe1a173a6d6571ab1ecbfb8f384ae.
