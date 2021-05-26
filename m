@@ -1,25 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "korthout" <korthout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylutron-caseta: 0.9.0 -> 0.10.0
-Date: Wed, 26 May 2021 07:45:04 +0000
-Message-ID: <124203.r668695711@nixpkgs.nixlore.dev>
-In-Reply-To: <124203@nixpkgs.nixlore.dev>
-References: <124203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Add backporting action
+Date: Wed, 26 May 2021 07:49:42 +0000
+Message-ID: <124273.c848549532@nixpkgs.nixlore.dev>
+In-Reply-To: <124273@nixpkgs.nixlore.dev>
+References: <124273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124203#pullrequestreview-668695711
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124273#issuecomment-848549532
+X-GitHub-Login: korthout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> This also doesn't work for rebased (or probably squashed) commits either.
 
-LGTM
-
-Result of nixpkgs-review pr 124203 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- home-assistant
-- python38Packages.pylutron-caseta
-- python39Packages.pylutron-caseta
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+I've opened an issue for this topic https://github.com/zeebe-io/backport-action/issues/46
