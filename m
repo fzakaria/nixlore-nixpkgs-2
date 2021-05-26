@@ -1,16 +1,16 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/release-notes: fix `slaptest` command for openldap section
-Date: Wed, 26 May 2021 18:52:09 +0000
-Message-ID: <124530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/release-notes: fix `slaptest` command for openldap section
+Date: Wed, 26 May 2021 18:52:10 +0000
+Message-ID: <124530.patch.b5a12b4b61fc@nixpkgs.nixlore.dev>
+In-Reply-To: <124530@nixpkgs.nixlore.dev>
+References: <124530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124530/commits/b5a12b4b61fca35c7ca94de0338a7e16841888f4
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 When running - as suggested - `slaptest -f slapd.conf $TMPDIR` I get the
 following result:
@@ -22,20 +22,20 @@ following result:
     1
 
 Adding a `-F` option fixes the issue.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124530
-base-commit: d4b7485fb66b727f822a1b94129c2af57166eab0
+ nixos/doc/manual/release-notes/rl-2105.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
+index 07b28147d696..7364151ef666 100644
+--- a/nixos/doc/manual/release-notes/rl-2105.xml
++++ b/nixos/doc/manual/release-notes/rl-2105.xml
+@@ -436,7 +436,7 @@
+     </para>
+     <programlisting>
+       TMPDIR=$(mktemp -d)
+-      slaptest -f /path/to/slapd.conf $TMPDIR
++      slaptest -f /path/to/slapd.conf -F $TMPDIR
+       slapcat -F $TMPDIR -n0 -H 'ldap:///???(!(objectClass=olcSchemaConfig))'
+     </programlisting>
+     <para>
