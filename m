@@ -1,22 +1,22 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgvector: 0.1.4 -> 0.1.5
-Date: Wed, 26 May 2021 10:02:42 +0000
-Message-ID: <124467.c848640910@nixpkgs.nixlore.dev>
-In-Reply-To: <124467@nixpkgs.nixlore.dev>
-References: <124467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pgroonga: 2.2.9 -> 2.3.0
+Date: Wed, 26 May 2021 10:03:21 +0000
+Message-ID: <124469.c848641375@nixpkgs.nixlore.dev>
+In-Reply-To: <124469@nixpkgs.nixlore.dev>
+References: <124469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124467#issuecomment-848640910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124469#issuecomment-848641375
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124467` at 66ca6d0b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 124469` at 4c85f2cf run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   1 package built successfully:
 
-- postgresqlPackages.pgvector (postgresql11Packages.pgvector)
+- postgresqlPackages.pgroonga (postgresql11Packages.pgroonga)
 
   1 suggestion:
 
@@ -24,9 +24,9 @@ Result of `nixpkgs-review pr 124467` at 66ca6d0b run on x86_64-linux [1](https:/
 
 `installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/servers/sql/postgresql/ext/pgvector.nix:16:3:
+Near pkgs/servers/sql/postgresql/ext/pgroonga.nix:17:3:
 ```
    |
-16 |   installPhase = ''
+17 |   installPhase = ''
    |   ^
 ```
