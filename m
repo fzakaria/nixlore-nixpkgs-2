@@ -1,15 +1,23 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler: build with nss by default for signature support
-Date: Wed, 26 May 2021 19:57:38 +0000
-Message-ID: <124294.merged.1622059058@nixpkgs.nixlore.dev>
-In-Reply-To: <124294@nixpkgs.nixlore.dev>
-References: <124294@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rpi-imager: 1.6 -> 1.6.2
+Date: Wed, 26 May 2021 19:58:38 +0000
+Message-ID: <124538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124294
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124538
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84aa23742f6c72501f9cc209f29c438766f5352d.
+rpi-imager: 1.6 -> 1.6.2
+
+- [x] Tested using sandboxing
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124538
+base-commit: 83820adde4830e19a1c46b99e8df9dd2cfd94466
