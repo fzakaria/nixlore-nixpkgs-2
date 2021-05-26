@@ -1,21 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymazda: 0.1.5 -> 0.1.6
-Date: Wed, 26 May 2021 11:40:30 +0000
-Message-ID: <124475.c848698185@nixpkgs.nixlore.dev>
-In-Reply-To: <124475@nixpkgs.nixlore.dev>
-References: <124475@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] discord: update packages
+Date: Wed, 26 May 2021 11:46:53 +0000
+Message-ID: <124485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124475#issuecomment-848698185
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124485
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124475` at 9fa8d245 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+ - discord: 0.0.14 -> 0.0.15
+ - discord-ptb: 0.0.23 -> 0.0.25
+ - discord-canary: 0.0.122 -> 0.0.123
 
-  3 packages built successfully:
+###### Motivation for this change
 
-- home-assistant
-- python38Packages.pymazda
-- python39Packages.pymazda
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124485
+base-commit: 11e02bd01d0a9991ac82c2adf77d4bff6e1bce1f
