@@ -1,29 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "alarixnia" <alarixnia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xkcdpass: 1.17.6 -> 1.19.2
-Date: Wed, 26 May 2021 18:26:49 +0000
-Message-ID: <124525.c849018006@nixpkgs.nixlore.dev>
-In-Reply-To: <124525@nixpkgs.nixlore.dev>
-References: <124525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bozohttpd: init
+Date: Wed, 26 May 2021 18:27:33 +0000
+Message-ID: <124210.c849018563@nixpkgs.nixlore.dev>
+In-Reply-To: <124210@nixpkgs.nixlore.dev>
+References: <124210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124525#issuecomment-849018006
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124210#issuecomment-849018563
+X-GitHub-Login: alarixnia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124525` at f6c24c5d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I suspect some of the `-D` flags we pass are also unnecessary for non-glibc, but they don't hurt either probably.
 
-  2 packages built successfully:
-
-- xkcdpass (python38Packages.xkcdpass)
-- python39Packages.xkcdpass
-
---------
-
-Result of `nixpkgs-review pr 124525` at f6c24c5d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- xkcdpass (python38Packages.xkcdpass)
-- python39Packages.xkcdpass
+Are you sure about this patch? libm and libcrypt aren't glibc-exclusive, they're also needed on BSD systems. It would be better to have a portable test somewhere. Or just limit it to non-Darwin for now. @sternenseemann
