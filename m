@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdk4: init at unstable-2021-04-27
-Date: Wed, 26 May 2021 07:05:45 +0000
-Message-ID: <124354.c848522793@nixpkgs.nixlore.dev>
-In-Reply-To: <124354@nixpkgs.nixlore.dev>
-References: <124354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechat: enable pie
+Date: Wed, 26 May 2021 07:06:01 +0000
+Message-ID: <124191.merged.1622012761@nixpkgs.nixlore.dev>
+In-Reply-To: <124191@nixpkgs.nixlore.dev>
+References: <124191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124354#issuecomment-848522793
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124191
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124354` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mdk4
+Merged into master as 8cebe042706a5b700791176e7d92e95d62287a8e.
