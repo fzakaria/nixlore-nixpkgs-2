@@ -1,15 +1,33 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdk4: init at unstable-2021-04-27
-Date: Wed, 26 May 2021 02:52:46 +0000
-Message-ID: <124354.c848415530@nixpkgs.nixlore.dev>
-In-Reply-To: <124354@nixpkgs.nixlore.dev>
-References: <124354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] home-assistant: disable flaky test in prometheus component
+Date: Wed, 26 May 2021 02:55:27 +0000
+Message-ID: <124448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124354#issuecomment-848415530
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124448
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moved to mdk4, had to use the latest commit on master since the Makefile of the released version was giving me some trouble.
+
+###### Motivation for this change
+
+Backport #124444
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124448
+base-commit: 65d4fff84db61743e29c46baa182fa9823316352
