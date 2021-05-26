@@ -1,43 +1,29 @@
-From: "Harrison Houghton" <hora.rhino@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] acoustics: fix
-Date: Wed, 26 May 2021 23:39:09 +0000
-Message-ID: <124555.patch.5369265a53ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] acoustics: fix
+Date: Wed, 26 May 2021 23:57:27 +0000
+Message-ID: <124555.c849196520@nixpkgs.nixlore.dev>
 In-Reply-To: <124555@nixpkgs.nixlore.dev>
 References: <124555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124555/commits/5369265a53ea26bb3e00db50cd996d0701601c1d
-X-GitHub-Login: hrhino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124555#issuecomment-849196520
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a bit of LaTeX math code in a comment in a test file:
+Result of `nixpkgs-review pr 124555` at 5369265a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-    .. math:: L = 10 \cdot \\log_{10}{\\left(\\frac{MS}{p_r^2} \\right)}
-```
+  2 packages built successfully:
 
-which of course should be `\\cdot`.
+- python38Packages.acoustics
+- python39Packages.acoustics
 
-I could patch it, but I think skipping deprecation warnings in tests is
-probably ok... (If nothing else it's easier.)
+--------
 
-(cherry picked from commit dbc085cb44b90e4d533b6a24b7c9ca3c2c93d5e1)
----
- pkgs/development/python-modules/acoustics/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 124555` at 5369265a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/acoustics/default.nix b/pkgs/development/python-modules/acoustics/default.nix
-index 7b62c6791cb1..b652c28c6293 100644
---- a/pkgs/development/python-modules/acoustics/default.nix
-+++ b/pkgs/development/python-modules/acoustics/default.nix
-@@ -15,7 +15,7 @@ buildPythonPackage rec {
- 
-   checkPhase = ''
-     pushd tests
--    py.test ./.
-+    py.test -Wignore::DeprecationWarning ./.
-     popd
-   '';
- 
+  2 packages built successfully:
+
+- python38Packages.acoustics
+- python39Packages.acoustics
