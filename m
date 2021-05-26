@@ -1,37 +1,15 @@
-From: "Cole Helbling" <cole.e.helbling@outlook.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.hydra: 0.1.1 -> 0.1.2
-Date: Wed, 26 May 2021 19:23:36 +0000
-Message-ID: <124533.patch.573cdf2df25a@nixpkgs.nixlore.dev>
-In-Reply-To: <124533@nixpkgs.nixlore.dev>
-References: <124533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fly: 7.2.0 -> 7.3.0
+Date: Wed, 26 May 2021 19:23:43 +0000
+Message-ID: <124456.merged.1622057023@nixpkgs.nixlore.dev>
+In-Reply-To: <124456@nixpkgs.nixlore.dev>
+References: <124456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124533/commits/573cdf2df25af483e4524caa767241aada177753
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124456
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4c7cf79b3605e51ce9d757f963ce6bfca047e9ca)
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 994b212d9df6..a3d8a98b77f5 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -440,10 +440,10 @@
-     "owner": "DeterminateSystems",
-     "provider-source-address": "registry.terraform.io/DeterminateSystems/hydra",
-     "repo": "terraform-provider-hydra",
--    "rev": "v0.1.1",
--    "sha256": "093al7crxgjimy4nnxvb1xy9p7yc0c7gf2rgvql7y3y3n8bz5q1b",
-+    "rev": "v0.1.2",
-+    "sha256": "1a1ah5pzng9ik8f18kqx87fdh1c5wqbn2bsbhqrzd1nb8fc5xl03",
-     "vendorSha256": null,
--    "version": "0.1.1"
-+    "version": "0.1.2"
-   },
-   "ibm": {
-     "owner": "IBM-Cloud",
+Merged into master as ff5aa118274d1c9e9dc4e1010fb1eafdeeddc4d1.
