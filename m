@@ -1,17 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] plocate: init at 1.1.7
-Date: Wed, 26 May 2021 12:40:45 +0000
-Message-ID: <124259.c848735786@nixpkgs.nixlore.dev>
-In-Reply-To: <124259@nixpkgs.nixlore.dev>
-References: <124259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [21.05] pythonPackages.matplotlib: fix headless detection
+Date: Wed, 26 May 2021 12:48:31 +0000
+Message-ID: <124488.merged.1622033311@nixpkgs.nixlore.dev>
+In-Reply-To: <124488@nixpkgs.nixlore.dev>
+References: <124488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124259#issuecomment-848735786
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124488
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-I get that, but then the "no empty line when the packages are sort of related" isn't really a rule either, so no matter
-what we don't really gain anything.
+Merged into release-21.05 as 677fab12a9186eb5ba7a8ccd1b6ac367ec29d060.
