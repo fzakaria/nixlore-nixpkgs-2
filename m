@@ -1,24 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] charge-lnd: init at 0.1.2
-Date: Wed, 26 May 2021 00:57:54 +0000
-Message-ID: <124436.rc639329868@nixpkgs.nixlore.dev>
-In-Reply-To: <124436.patch.43031a05d2e2@nixpkgs.nixlore.dev>
-References: <124436@nixpkgs.nixlore.dev> <124436.patch.43031a05d2e2@nixpkgs.nixlore.dev>
+Date: Wed, 26 May 2021 00:58:03 +0000
+Message-ID: <124436.rc639329904@nixpkgs.nixlore.dev>
+In-Reply-To: <124436.r668514215@nixpkgs.nixlore.dev>
+References: <124436@nixpkgs.nixlore.dev> <124436.r668514215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124436#discussion_r639329868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124436#discussion_r639329904
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -27831,6 +27831,8 @@ in
->  
->    btcpayserver = callPackage ../applications/blockchains/btcpayserver { };
->  
-> +  charge-lnd = callPackage ../applications/blockchains/charge-lnd.nix { };
+> diff --git a/pkgs/applications/blockchains/charge-lnd.nix b/pkgs/applications/blockchains/charge-lnd.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  # there are no tests and running the binary needs config
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
+> +    description = "Simple policy-based fee manager for lightning network daemon";
+> +    homepage = "https://github.com/accumulator/charge-lnd";
+> +    license = licenses.gpl2;
 
-```suggestion
-  charge-lnd = callPackage ../applications/blockchains/charge-lnd { };
-```
+gpl2Only or gpl2Plus?
