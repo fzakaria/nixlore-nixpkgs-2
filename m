@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goaccess: 1.4.6 -> 1.5
-Date: Wed, 26 May 2021 21:33:10 +0000
-Message-ID: <124543.c849135089@nixpkgs.nixlore.dev>
-In-Reply-To: <124543@nixpkgs.nixlore.dev>
-References: <124543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] containerd: fix checksum
+Date: Wed, 26 May 2021 21:33:48 +0000
+Message-ID: <124546.merged.1622064828@nixpkgs.nixlore.dev>
+In-Reply-To: <124546@nixpkgs.nixlore.dev>
+References: <124546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124543#issuecomment-849135089
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124546
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124543` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- goaccess
+Merged into master as 7c0dacb0bd2f838c30b4680b08be75d2992d5467.
