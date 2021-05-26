@@ -1,42 +1,39 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xgboost: fix tests for darwin
-Date: Wed, 26 May 2021 18:25:32 +0000
-Message-ID: <124527.patch.8ac5876aac95@nixpkgs.nixlore.dev>
-In-Reply-To: <124527@nixpkgs.nixlore.dev>
-References: <124527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zthrottle: init
+Date: Wed, 26 May 2021 18:25:58 +0000
+Message-ID: <124523.c849017466@nixpkgs.nixlore.dev>
+In-Reply-To: <124523@nixpkgs.nixlore.dev>
+References: <124523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124527/commits/8ac5876aac95dbe4d04dbcb6ac4296d877e58015
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124523#issuecomment-849017466
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ef1d33c7c9c154c1ba60718e8805150380d9f36)
----
- pkgs/development/python-modules/xgboost/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 124523` at af4d20a6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/xgboost/default.nix b/pkgs/development/python-modules/xgboost/default.nix
-index 4f02d72c9a18..1045b86a4441 100644
---- a/pkgs/development/python-modules/xgboost/default.nix
-+++ b/pkgs/development/python-modules/xgboost/default.nix
-@@ -1,4 +1,5 @@
--{ buildPythonPackage
-+{ lib
-+, buildPythonPackage
- , pytestCheckHook
- , cmake
- , scipy
-@@ -56,6 +57,11 @@ buildPythonPackage {
-   disabledTests = [
-     "test_cli_binary_classification"
-     "test_model_compatibility"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    # fails to connect to the com.apple.fonts daemon in sandboxed mode
-+    "test_plotting"
-+    "test_sklearn_plotting"
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
- }
+  1 package built successfully:
+
+- zthrottle
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/misc/zthrottle/default.nix:16:3:
+```
+   |
+16 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 124523` at af4d20a6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- zthrottle
