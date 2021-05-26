@@ -1,35 +1,71 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pynacl: switch to pytestCheckHook
-Date: Wed, 26 May 2021 18:28:19 +0000
-Message-ID: <124528@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pynacl: switch to pytestCheckHook
+Date: Wed, 26 May 2021 18:28:20 +0000
+Message-ID: <124528.patch.6874b7001e4b@nixpkgs.nixlore.dev>
+In-Reply-To: <124528@nixpkgs.nixlore.dev>
+References: <124528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124528/commits/6874b7001e4ba9e3176e0e49bad01a72bdf80251
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Switch to `pytestCheckHook`
-
-- Disable on older Python releases
-- Remove no longer needed dependency
-- Add `pythonImportsCheck`
--
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124528
-base-commit: d4b7485fb66b727f822a1b94129c2af57166eab0
+ .../python-modules/pynacl/default.nix         | 24 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pynacl/default.nix b/pkgs/development/python-modules/pynacl/default.nix
+index 37cf0a9ef10a..ebd6aeb0fee3 100644
+--- a/pkgs/development/python-modules/pynacl/default.nix
++++ b/pkgs/development/python-modules/pynacl/default.nix
+@@ -1,16 +1,17 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, pytest
++, pytestCheckHook
++, pythonOlder
+ , libsodium
+ , cffi
+-, six
+ , hypothesis
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pynacl";
+   version = "1.4.0";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit version;
+@@ -18,15 +19,22 @@ buildPythonPackage rec {
+     sha256 = "01b56hxrbif3hx8l6rwz5kljrgvlbj7shmmd2rjh0hn7974a5sal";
+   };
+ 
+-  checkInputs = [ pytest hypothesis ];
+-  buildInputs = [ libsodium ];
+-  propagatedBuildInputs = [ cffi six ];
++  buildInputs = [
++    libsodium
++  ];
++
++  propagatedBuildInputs = [
++    cffi
++  ];
++
++  checkInputs = [
++    hypothesis
++    pytestCheckHook
++  ];
+ 
+   SODIUM_INSTALL = "system";
+ 
+-  checkPhase = ''
+-    py.test
+-  '';
++  pythonImportsCheck = [ "nacl" ];
+ 
+   meta = with lib; {
+     maintainers = with maintainers; [ va1entin ];
