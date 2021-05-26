@@ -1,39 +1,48 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] netbsdCross.ld_elf_so: use same stage's libc
-Date: Wed, 26 May 2021 14:01:19 +0000
-Message-ID: <124499.patch.2eafbf6553a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] bintools: fix dynamic linker for NetBSD cross
+Date: Wed, 26 May 2021 14:01:20 +0000
+Message-ID: <124499.patch.72a2e3085b24@nixpkgs.nixlore.dev>
 In-Reply-To: <124499@nixpkgs.nixlore.dev>
 References: <124499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124499/commits/2eafbf6553a96950471750b684fbb5ecce677ed6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124499/commits/72a2e3085b245a473d4f088827d6ce2ab744c668
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We need netbsdCross.ld_elf_so to be the dynamic linker in cross
-netbsd's bintools, but netbsdCross doesn't have a libc in stdenv.  So
-instead, use netbsdCross.libc for netbsdCross.ld_elf_so.
+This will fail with an assertion error on native NetBSD, but it
+wouldn't have worked anyway.  We can fix that later.
 ---
- pkgs/os-specific/bsd/netbsd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/build-support/bintools-wrapper/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index 7aad67e777ec..9e0b734c8174 100644
---- a/pkgs/os-specific/bsd/netbsd/default.nix
-+++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -753,11 +753,11 @@ in lib.makeScopeWithSplicing
-     version = "9.1";
-     sha256 = "0ia9mqzdljly0vqfwflm5mzz55k7qsr4rw2bzhivky6k30vgirqa";
-     meta.platforms = lib.platforms.netbsd;
--    LIBC_PIC = "${stdenv.cc.libc}/lib/libc_pic.a";
-+    LIBC_PIC = "${self.libc}/lib/libc_pic.a";
-     # Hack to prevent a symlink being installed here for compatibility.
-     SHLINKINSTALLDIR = "/usr/libexec";
-     USE_FORT = "yes";
--    makeFlags = [ "CLIBOBJ=${stdenv.cc.libc}/lib" ];
-+    makeFlags = [ "BINDIR=$(out)/libexec" "CLIBOBJ=${self.libc}/lib" ];
-     extraPaths = with self; [ libc.src ] ++ libc.extraPaths;
-   };
+diff --git a/pkgs/build-support/bintools-wrapper/default.nix b/pkgs/build-support/bintools-wrapper/default.nix
+index 74681aaedcca..bf81d00e5ea7 100644
+--- a/pkgs/build-support/bintools-wrapper/default.nix
++++ b/pkgs/build-support/bintools-wrapper/default.nix
+@@ -9,11 +9,22 @@
+ , lib
+ , stdenvNoCC
+ , bintools ? null, libc ? null, coreutils ? null, shell ? stdenvNoCC.shell, gnugrep ? null
+-, sharedLibraryLoader ? if libc == null then null else lib.getLib libc
++, netbsd ? null, netbsdCross ? null
++, sharedLibraryLoader ?
++  if libc == null then
++    null
++  else if stdenvNoCC.targetPlatform.isNetBSD then
++    if libc != targetPackages.netbsdCross.headers then
++      targetPackages.netbsdCross.ld_elf_so
++    else
++      null
++  else
++    lib.getLib libc
+ , nativeTools, noLibc ? false, nativeLibc, nativePrefix ? ""
+ , propagateDoc ? bintools != null && bintools ? man
+ , extraPackages ? [], extraBuildCommands ? ""
+ , buildPackages ? {}
++, targetPackages ? {}
+ , useMacosReexportHack ? false
  
+ # Darwin code signing support utilities
