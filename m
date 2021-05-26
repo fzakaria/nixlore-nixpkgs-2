@@ -1,98 +1,31 @@
 From: "Tobias Bergkvist" <tobias@bergkv.ist>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/49] Add make-c-wrapper.sh for creating binary executable wrappers
-Date: Wed, 26 May 2021 23:50:13 +0000
-Message-ID: <124556.patch.de1f53b84d5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/49] make-c-wrapper: Fix typo in generated code documentation
+Date: Wed, 26 May 2021 23:50:14 +0000
+Message-ID: <124556.patch.eef4fa82c169@nixpkgs.nixlore.dev>
 In-Reply-To: <124556@nixpkgs.nixlore.dev>
 References: <124556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556/commits/de1f53b84d5f9549730693aa1e33f69069477395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556/commits/eef4fa82c169d00b0b05f1c3ac2b1081b968c9e7
 X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../setup-hooks/make-c-wrapper.sh             | 73 +++++++++++++++++++
- 1 file changed, 73 insertions(+)
- create mode 100644 pkgs/build-support/setup-hooks/make-c-wrapper.sh
+ pkgs/build-support/setup-hooks/make-c-wrapper.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/build-support/setup-hooks/make-c-wrapper.sh b/pkgs/build-support/setup-hooks/make-c-wrapper.sh
-new file mode 100644
-index 000000000000..2c67d9ab16e6
---- /dev/null
+index 2c67d9ab16e6..6f024b3356c3 100644
+--- a/pkgs/build-support/setup-hooks/make-c-wrapper.sh
 +++ b/pkgs/build-support/setup-hooks/make-c-wrapper.sh
-@@ -0,0 +1,73 @@
-+#!/bin/bash
-+# make-c-wrapper.sh EXECUTABLE ARGS
-+#
-+# ARGS:
-+# --argv0       NAME    : set name of executed process to NAME
-+#                         (defaults to EXECUTABLE)
-+# --set         VAR VAL : add VAR with value VAL to the executable’s
-+#                         environment
-+# --set-default VAR VAL : like --set, but only adds VAR if not already set in
-+#                         the environment
-+# --unset       VAR     : remove VAR from the environment
-+#
-+# To debug a binary wrapper after you compiled it, use the `strings` command
-+
-+escape_string_literal() {
-+    # We need to make sure that special characters are escaped 
-+    # before trying to create C string literals
-+    result=${1//$'\\'/$'\\\\'}
-+    result=${result//\"/'\"'}
-+    result=${result//$'\n'/"\n"}
-+    result=${result//$'\r'/"\r"}
-+}
-+
-+escape_string_literal "$1"
-+executable="${result}"
-+args=("$@")
-+
-+printf "%s\n" "#include <unistd.h>"
-+printf "%s\n" "#include <stdlib.h>"
-+printf "\n%s\n" "int main(int argc, char **argv) {"
-+for ((n = 1; n < ${#args[*]}; n += 1)); do
-+    p="${args[$n]}"
-+    if [[ "$p" == "--set" ]]; then
-+        escape_string_literal "${args[$((n + 1))]}"
-+        key="${result}"
-+        escape_string_literal "${args[$((n + 2))]}"
-+        value="${result}"
-+        n=$((n + 2))
-+        printf "%s\n" "    putenv(\"${key}=${value}\");"
-+        docs="${docs:+$docs$'\n'}putenv(\"${key}=${value}\");"
-+    elif [[ "$p" == "--set-default" ]]; then
-+        escape_string_literal "${args[$((n + 1))]}"
-+        key="${result}"
-+        escape_string_literal "${args[$((n + 2))]}"
-+        value="${result}"
-+        n=$((n + 2))
-+        printf "%s\n" "    setenv(\"${key}\", \"${value}\", 0);"
-+        docs="${docs:+$docs$'\n'}setenv(\"${key}=${value}\", 0);"
-+    elif [[ "$p" == "--unset" ]]; then
-+        escape_string_literal "${args[$((n + 1))]}"
-+        key="${result}"
-+        printf "%s\n" "    unsetenv(\"$key\");"
-+        docs="${docs:+$docs$'\n'}unsetenv(\"${key}=${value}\", 0);"
-+        n=$((n + 1))
-+    elif [[ "$p" == "--argv0" ]]; then
-+        escape_string_literal "${args[$((n + 1))]}"
-+        argv0="${result}"
-+        n=$((n + 1))
-+    else
-+        # Using an error macro, we will make sure the compiler gives an understandable error message
-+        printf "%s\n" "    #error make-c-wrapper.sh did not understand argument ${p}"
-+    fi
-+done
-+printf "%s\n" "    argv[0] = \"${argv0:-${executable}}\";"
-+printf "%s\n" "    return execv(\"${executable}\", argv);"
-+printf "%s\n" "}"
-+
-+docs="${docs:+$docs$'\n'}argv[0] = \"${argv0:-${executable}}\";"
-+docs="${docs:+$docs$'\n'}execv(\"${executable}\", argv);"
-+docs="----------"$'\n'"This binary wrapper (created from generated C-code) is configured with the following settings:${docs:+$'\n'$docs}"
-+escape_string_literal "$docs"
-+docs=$result
-+printf "\n%s\n" "const char* DOCS = \"$docs\";"
+@@ -50,7 +50,7 @@ for ((n = 1; n < ${#args[*]}; n += 1)); do
+         escape_string_literal "${args[$((n + 1))]}"
+         key="${result}"
+         printf "%s\n" "    unsetenv(\"$key\");"
+-        docs="${docs:+$docs$'\n'}unsetenv(\"${key}=${value}\", 0);"
++        docs="${docs:+$docs$'\n'}unsetenv(\"${key}=${value}\");"
+         n=$((n + 1))
+     elif [[ "$p" == "--argv0" ]]; then
+         escape_string_literal "${args[$((n + 1))]}"
