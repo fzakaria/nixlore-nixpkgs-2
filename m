@@ -1,31 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.adb-shell: 0.3.2 -> 0.3.3
-Date: Wed, 26 May 2021 08:12:43 +0000
-Message-ID: <124466@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.adb-shell: 0.3.2 -> 0.3.3
+Date: Wed, 26 May 2021 08:12:44 +0000
+Message-ID: <124466.patch.704060a8d5b8@nixpkgs.nixlore.dev>
+In-Reply-To: <124466@nixpkgs.nixlore.dev>
+References: <124466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124466/commits/704060a8d5b8e450c29db90b21c523f087219ab6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.3.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124466
-base-commit: 05ef940b94fe76e7ac06ea45a625adc8e4be96f9
+ pkgs/development/python-modules/adb-shell/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/adb-shell/default.nix b/pkgs/development/python-modules/adb-shell/default.nix
+index 6cbbe7c5d802..24ee4ee7ea44 100644
+--- a/pkgs/development/python-modules/adb-shell/default.nix
++++ b/pkgs/development/python-modules/adb-shell/default.nix
+@@ -14,7 +14,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "adb-shell";
+-  version = "0.3.2";
++  version = "0.3.3";
+ 
+   disabled = !isPy3k;
+ 
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "JeffLIrion";
+     repo = "adb_shell";
+     rev = "v${version}";
+-    sha256 = "sha256-+K4fV8dlRpOZC5B7cvkfPRVK/2OBkH9qOmAnOwsm7kQ=";
++    sha256 = "sha256-QVSPQk/QNnIjTgKGuIg0e58qCH91wn7e4TwgWSmOJEk=";
+   };
+ 
+   propagatedBuildInputs = [
