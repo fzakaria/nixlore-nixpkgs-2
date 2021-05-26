@@ -1,18 +1,27 @@
-From: "Zhen-hao" <Zhen-hao@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: possible bug in jitsi-meet (missing countries-enGB.json file)
-Date: Wed, 26 May 2021 11:33:37 +0000
-Message-ID: <123903.c848694404@nixpkgs.nixlore.dev>
-In-Reply-To: <123903@nixpkgs.nixlore.dev>
-References: <123903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] (linux_testing_)bcachefs(-tools): 5.9.0-2020.11.20 -> 5.13-2021-07-08
+Date: Wed, 26 May 2021 11:53:35 +0000
+Message-ID: <123765.rc639652829@nixpkgs.nixlore.dev>
+In-Reply-To: <123765.rc635740631@nixpkgs.nixlore.dev>
+References: <123765@nixpkgs.nixlore.dev> <123765.rc635740631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123903#issuecomment-848694404
-X-GitHub-Login: Zhen-hao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123765#discussion_r639652829
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@petabyteboy
-sorry for the late response. You are right. the errors logs might be results of attacks, as my jitsi domain is public.
-However, restarting prosody doesn't resolve this issue. 
-What's the best to find useful logs on the server side?
+> diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+> @@ -1,18 +1,29 @@
+> [...]
+> +      name = "bcachefs-${commit}";
+> +      patch = fetchpatch {
+> +        name = "bcachefs-${commit}.diff";
+> +        url = "https://evilpiepirate.org/git/bcachefs.git/rawdiff/?id=${commit}&id2=v${lib.versions.major kernel.version}.${lib.versions.minor kernel.version}";
+> +        sha256 = diffHash;
+> +      };
+> +      extraConfig = "BCACHEFS_FS m";
+> +    }; in [ bcachefs-patch ] ++ lib.remove bcachefs-patch kernelPatches;
+
+Maybe its not that tricky after all. It appears that `override` can also take a function (passing the original arguments). Not sure why its not documented. Can you try if https://github.com/NixOS/nixpkgs/pull/124486 does the trick?
