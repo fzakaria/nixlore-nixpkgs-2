@@ -1,25 +1,34 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioshelly: 0.6.3 -> 0.6.4
+Subject: [PATCH 0/1] kubernetes-helmPlugins.helm-secrets: 3.6.1 -> 3.7.0
 Date: Wed, 26 May 2021 15:45:12 +0000
-Message-ID: <124463.r669202063@nixpkgs.nixlore.dev>
-In-Reply-To: <124463@nixpkgs.nixlore.dev>
-References: <124463@nixpkgs.nixlore.dev>
+Message-ID: <124510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124463#pullrequestreview-669202063
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124510
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-LGTM
+Update to latest release.
 
-Result of nixpkgs-review pr 124463 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+https://github.com/jkroepke/helm-secrets/blob/v3.7.0/CHANGELOG.md
 
-- home-assistant
-- python38Packages.aioshelly
-- python39Packages.aioshelly
+###### Things done
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124510
+base-commit: f43e46e6dee9ff15523877344ba6ad3d9e8e8dfa
