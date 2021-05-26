@@ -1,47 +1,32 @@
-From: "Jacek Galowicz" <jacek@galowicz.de>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/49] make-binary-wrapper: Add sanitizer default option
-Date: Wed, 26 May 2021 23:50:58 +0000
-Message-ID: <124556.patch.bdaa0e2930b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/49] Small rephrase of wrapProgram documentation
+Date: Wed, 26 May 2021 23:50:59 +0000
+Message-ID: <124556.patch.ceffea674d8d@nixpkgs.nixlore.dev>
 In-Reply-To: <124556@nixpkgs.nixlore.dev>
 References: <124556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556/commits/bdaa0e2930b71c80ea34fe09ff4f1b1ea8f7ca34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124556/commits/ceffea674d8dbe774f451a12fe472a30cc06254f
 X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Julian Stecklina <js@alien8.de>
 ---
- pkgs/top-level/all-packages.nix | 17 ++++++++++++-----
- 1 file changed, 12 insertions(+), 5 deletions(-)
+ doc/stdenv/stdenv.chapter.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1f291fd6c5b9..ce6d8feb0d8e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -607,12 +607,19 @@ in
-                               ../build-support/setup-hooks/make-wrapper.sh;
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index 29987e3d3081..79ae4b2b34aa 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -865,7 +865,7 @@ someVar=$(stripHash $name)
  
-   makeBinaryWrapper = let
--    script = runCommand "make-binary-wrapper.sh" {} ''
--      substitute ${../build-support/setup-hooks/make-binary-wrapper.sh} $out \
--        --replace " @CC@ " " ${gcc}/bin/cc "
--    '';
-+    f = { cc, sanitizers }: let
-+      san = lib.concatMapStringsSep " " (s: "-fsanitize=${s}") sanitizers;
-+      script = runCommand "make-binary-wrapper.sh" {} ''
-+        substitute ${../build-support/setup-hooks/make-binary-wrapper.sh} $out \
-+          --replace " @CC@ " " ${cc}/bin/cc ${san} "
-+      '';
-+    in
-+      makeSetupHook { deps = [ dieHook ]; } script;
-   in
--    makeSetupHook { deps = [ dieHook ]; } script;
-+    lib.makeOverridable f {
-+      cc = gcc;
-+      sanitizers = [ "undefined" "address" ];
-+    };
+ ### `wrapProgram` \<executable\> \<makeWrapperArgs\> {#fun-wrapProgram}
  
-   makeModulesClosure = { kernel, firmware, rootModules, allowMissing ? false }:
-     callPackage ../build-support/kernel/modules-closure.nix {
+-Convenience function for `makeWrapper` that replaces `<\executable\>` with a wrapper that executes the original program. It takes all the same arguments as `makeWrapper`, except for `--inherit-argv0` (used by the `makeBinaryWrapper` implementation and `--argv0` (used by both `makeWrapper` and `makeBinaryWrapper` wrapper implementations).
++Convenience function for `makeWrapper` that replaces `<\executable\>` with a wrapper that executes the original program. It takes all the same arguments as `makeWrapper`, except for `--inherit-argv0` (used by the `makeBinaryWrapper` implementation) and `--argv0` (used by both `makeWrapper` and `makeBinaryWrapper` wrapper implementations).
+ 
+ If you will apply it multiple times, it will overwrite the wrapper file and you will end up with double wrapping, which should be avoided.
+ 
