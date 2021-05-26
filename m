@@ -1,64 +1,21 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mubeng: init at 0.4.5
-Date: Wed, 26 May 2021 17:32:55 +0000
-Message-ID: <124521.patch.45f20b85679f@nixpkgs.nixlore.dev>
-In-Reply-To: <124521@nixpkgs.nixlore.dev>
-References: <124521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hatasmota: 0.2.13 -> 0.2.14
+Date: Wed, 26 May 2021 17:33:08 +0000
+Message-ID: <124511.c848974568@nixpkgs.nixlore.dev>
+In-Reply-To: <124511@nixpkgs.nixlore.dev>
+References: <124511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124521/commits/45f20b85679f1b99f3c06d3bd76b5cda2e4010f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124511#issuecomment-848974568
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/mubeng/default.nix | 25 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/networking/mubeng/default.nix
+Result of `nixpkgs-review pr 124511` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/mubeng/default.nix b/pkgs/tools/networking/mubeng/default.nix
-new file mode 100644
-index 000000000000..11ebe338c90b
---- /dev/null
-+++ b/pkgs/tools/networking/mubeng/default.nix
-@@ -0,0 +1,25 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "mubeng";
-+  version = "0.4.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "kitabisa";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "03hm4wqlvsbi06g0ijrhvbk9i2ahmd1m8l80wbcijznhbdl5msl8";
-+  };
-+
-+  vendorSha256 = "1qcxix6724ly0klsr8bw3nv6pxn0wixqiqcgqkcp6sia4dxbbg14";
-+
-+  meta = with lib; {
-+    description = "Proxy checker and IP rotator";
-+    homepage = "https://github.com/kitabisa/mubeng";
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e4f1a3d25583..220d88a74445 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6914,6 +6914,8 @@ in
- 
-   mt-st = callPackage ../tools/backup/mt-st {};
- 
-+  mubeng = callPackage ../tools/networking/mubeng { };
-+
-   multitime = callPackage ../tools/misc/multitime { };
- 
-   sta = callPackage ../tools/misc/sta {};
+  3 packages built:
+
+- home-assistant
+- python38Packages.hatasmota
+- python39Packages.hatasmota
