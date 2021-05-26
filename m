@@ -1,42 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] httpx: 1.0.6 -> 1.0.7
-Date: Wed, 26 May 2021 08:06:25 +0000
-Message-ID: <124465.patch.88325edab91e@nixpkgs.nixlore.dev>
-In-Reply-To: <124465@nixpkgs.nixlore.dev>
-References: <124465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.adb-shell: 0.3.2 -> 0.3.3
+Date: Wed, 26 May 2021 08:12:43 +0000
+Message-ID: <124466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124465/commits/88325edab91e724ef408e8bc9bcfa52787cfab89
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124466
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/httpx/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.3.3
 
-diff --git a/pkgs/tools/security/httpx/default.nix b/pkgs/tools/security/httpx/default.nix
-index def3a953a045..851cdbe0a1a4 100644
---- a/pkgs/tools/security/httpx/default.nix
-+++ b/pkgs/tools/security/httpx/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "httpx";
--  version = "1.0.6";
-+  version = "1.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "httpx";
-     rev = "v${version}";
--    sha256 = "sha256-zwQDPOpctnAj6J6mQ4N7O1KJiAIu6osB/IlnM0D/hZA=";
-+    sha256 = "sha256-UrukkBY4kxAh9V4V1VoHMfBGx9rH6A+kZI0BtkT0ito=";
-   };
- 
--  vendorSha256 = "sha256-Cb7RomQ/+O9xgUlCudoj7zLd2vrs58d00/vk/EboJ6Q=";
-+  vendorSha256 = "sha256-yk94jD8gwgmEroxg7vzfaISVakMv3+tUoq+Auas751w=";
- 
-   meta = with lib; {
-     description = "Fast and multi-purpose HTTP toolkit";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124466
+base-commit: 05ef940b94fe76e7ac06ea45a625adc8e4be96f9
