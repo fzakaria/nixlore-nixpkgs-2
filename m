@@ -1,240 +1,127 @@
 From: "Frank Doepper" <woffs@woffs.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/frr: init
-Date: Wed, 26 May 2021 14:59:28 +0000
-Message-ID: <124506.patch.02d217085c62@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/frr: init
+Date: Wed, 26 May 2021 14:59:29 +0000
+Message-ID: <124506.patch.1a479a1fd105@nixpkgs.nixlore.dev>
 In-Reply-To: <124506@nixpkgs.nixlore.dev>
 References: <124506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124506/commits/02d217085c626ba8a37ff3eda29e6962826df05e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124506/commits/1a479a1fd105dd3c6506e922caa4a5b8d0897a60
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- old quagga service and test adapted to frr
 ---
- nixos/modules/module-list.nix             |   1 +
- nixos/modules/services/networking/frr.nix | 201 ++++++++++++++++++++++
- 2 files changed, 202 insertions(+)
- create mode 100644 nixos/modules/services/networking/frr.nix
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/frr.nix       | 89 +++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 90 insertions(+)
+ create mode 100644 nixos/tests/frr.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 06f9a05cf666..042c4c7c7ef5 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -692,6 +692,7 @@
-   ./services/networking/flannel.nix
-   ./services/networking/freenet.nix
-   ./services/networking/freeradius.nix
-+  ./services/networking/frr.nix
-   ./services/networking/gateone.nix
-   ./services/networking/gdomap.nix
-   ./services/networking/ghostunnel.nix
-diff --git a/nixos/modules/services/networking/frr.nix b/nixos/modules/services/networking/frr.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index d8fcbde6bc0c..dd9ffe90c5b6 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -133,6 +133,7 @@ in
+   fluentd = handleTest ./fluentd.nix {};
+   fontconfig-default-fonts = handleTest ./fontconfig-default-fonts.nix {};
+   freeswitch = handleTest ./freeswitch.nix {};
++  frr = handleTest ./frr.nix {};
+   fsck = handleTest ./fsck.nix {};
+   ft2-clone = handleTest ./ft2-clone.nix {};
+   gerrit = handleTest ./gerrit.nix {};
+diff --git a/nixos/tests/frr.nix b/nixos/tests/frr.nix
 new file mode 100644
-index 000000000000..bc1f8d471e50
+index 000000000000..49116e4997e2
 --- /dev/null
-+++ b/nixos/modules/services/networking/frr.nix
-@@ -0,0 +1,201 @@
-+{ config, lib, pkgs, ... }:
++++ b/nixos/tests/frr.nix
+@@ -0,0 +1,89 @@
++# This test runs FRR and checks if OSPF routing works.
++#
++# Network topology:
++#   [ client ]--net1--[ router1 ]--net2--[ router2 ]--net3--[ server ]
++#
++# All interfaces are in OSPF Area 0.
 +
-+with lib;
++import ./make-test-python.nix ({ pkgs, ... }:
++  let
 +
-+let
++    ifAddr = node: iface: (pkgs.lib.head node.config.networking.interfaces.${iface}.ipv4.addresses).address;
 +
-+  cfg = config.services.frr;
++    ospfConf = ''
++      interface eth2
++        ip ospf hello-interval 1
++        ip ospf dead-interval 5
++      !
++      router ospf
++        network 192.168.0.0/16 area 0
++    '';
 +
-+  services = [
-+    "static"
-+    "bgp"
-+    "ospf"
-+    "ospf6"
-+    "rip"
-+    "ripng"
-+    "isis"
-+    "pim"
-+    "ldp"
-+    "nhrp"
-+    "eigrp"
-+    "babel"
-+    "sharp"
-+    "pbr"
-+    "bfd"
-+    "fabric"
-+  ];
-+
-+  allServices = services ++ [ "zebra" ];
-+
-+  isEnabled = service: cfg.${service}.enable;
-+
-+  daemonName = service: if service == "zebra" then service else "${service}d";
-+
-+  configFile = service:
-+    let
-+      scfg = cfg.${service};
-+    in
-+      if scfg.configFile != null then scfg.configFile
-+      else pkgs.writeText "${daemonName service}.conf"
-+        ''
-+          ! FRR ${daemonName service} configuration
-+          !
-+          hostname ${config.networking.hostName}
-+          log syslog
-+          service password-encryption
-+          !
-+          ${scfg.config}
-+          !
-+          end
-+        '';
-+
-+  serviceOptions = service:
++  in
 +    {
-+      enable = mkEnableOption "the FRR ${toUpper service} routing protocol";
++      name = "frr";
 +
-+      configFile = mkOption {
-+        type = types.nullOr types.path;
-+        default = null;
-+        example = "/etc/frr/${daemonName service}.conf";
-+        description = ''
-+          Configuration file to use for FRR ${daemonName service}.
-+          By default the NixOS generated files are used.
-+        '';
++      meta = with pkgs.lib.maintainers; {
++        maintainers = [ ];
 +      };
 +
-+      config = mkOption {
-+        type = types.lines;
-+        default = "";
-+        example =
-+          let
-+            examples = {
-+              rip = ''
-+                router rip
-+                  network 10.0.0.0/8
-+              '';
++      nodes = {
 +
-+              ospf = ''
-+                router ospf
-+                  network 10.0.0.0/8 area 0
-+              '';
-+
-+              bgp = ''
-+                router bgp 65001
-+                  neighbor 10.0.0.1 remote-as 65001
-+              '';
-+            };
-+          in
-+            examples.${service} or "";
-+        description = ''
-+          ${daemonName service} configuration statements.
-+        '';
-+      };
-+
-+      vtyListenAddress = mkOption {
-+        type = types.str;
-+        default = "127.0.0.1";
-+        description = ''
-+          Address to bind to for the VTY interface.
-+        '';
-+      };
-+
-+      vtyListenPort = mkOption {
-+        type = types.nullOr types.int;
-+        default = null;
-+        description = ''
-+          TCP Port to bind to for the VTY interface.
-+        '';
-+      };
-+    };
-+
-+in
-+
-+{
-+
-+  ###### interface
-+  imports = [
-+    {
-+      options.services.frr = {
-+        zebra = (serviceOptions "zebra") // {
-+          enable = mkOption {
-+            type = types.bool;
-+            default = any isEnabled services;
-+            description = ''
-+              Whether to enable the Zebra routing manager.
-+
-+              The Zebra routing manager is automatically enabled
-+              if any routing protocols are configured.
-+            '';
++        client =
++          { nodes, ... }:
++          {
++            virtualisation.vlans = [ 1 ];
++            networking.defaultGateway = ifAddr nodes.router1 "eth1";
 +          };
-+        };
++
++        router1 =
++          { ... }:
++          {
++            virtualisation.vlans = [ 1 2 ];
++            boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
++            networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p ospf -j ACCEPT";
++            services.frr.ospf = {
++              enable = true;
++              config = ospfConf;
++            };
++          };
++
++        router2 =
++          { ... }:
++          {
++            virtualisation.vlans = [ 3 2 ];
++            boot.kernel.sysctl."net.ipv4.ip_forward" = "1";
++            networking.firewall.extraCommands = "iptables -A nixos-fw -i eth2 -p ospf -j ACCEPT";
++            services.frr.ospf = {
++              enable = true;
++              config = ospfConf;
++            };
++          };
++
++        server =
++          { nodes, ... }:
++          {
++            virtualisation.vlans = [ 3 ];
++            networking.defaultGateway = ifAddr nodes.router2 "eth1";
++          };
 +      };
-+    }
-+    { options.services.frr = (genAttrs services serviceOptions); }
-+  ];
 +
-+  ###### implementation
++      testScript =
++        { ... }:
++        ''
++          start_all()
 +
-+  config = mkIf (any isEnabled allServices) {
++          # Wait for the networking to start on all machines
++          for machine in client, router1, router2, server:
++              machine.wait_for_unit("network.target")
 +
-+    environment.systemPackages = [
-+      pkgs.frr # for the vtysh tool
-+    ];
++          with subtest("Wait for OSPF to form adjacencies"):
++              for gw in router1, router2:
++                  gw.wait_for_unit("ospfd")
++                  gw.wait_until_succeeds("vtysh -c 'show ip ospf neighbor' | grep Full")
++                  gw.wait_until_succeeds("vtysh -c 'show ip route' | grep '^O>'")
 +
-+    users.users.frr = {
-+      description = "FRR daemon user";
-+      isSystemUser = true;
-+      group = "frr";
-+    };
-+
-+    users.groups = {
-+      frr = {};
-+      # Members of the frrvty group can use vtysh to inspect the FRR daemons
-+      frrvty = { members = [ "frr" ]; };
-+    };
-+
-+    systemd.services =
-+      let
-+        frrService = service:
-+          let
-+            scfg = cfg.${service};
-+            daemon = daemonName service;
-+          in
-+            nameValuePair daemon ({
-+              wantedBy = [ "multi-user.target" ];
-+              after = [ "network-pre.target" "systemd-sysctl.service" ];
-+              wants = [ "network.target" ];
-+
-+              serviceConfig = {
-+                Type = "forking";
-+                PIDFile = "/run/frr/${daemon}.pid";
-+                ExecStart = "@${pkgs.frr}/libexec/frr/${daemon} ${daemon} -d -f ${configFile service}"
-+                  + optionalString (scfg.vtyListenAddress != "") " -A ${scfg.vtyListenAddress}"
-+                  + optionalString (scfg.vtyListenPort != null) " -P ${toString scfg.vtyListenPort}";
-+                ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-+                Restart = "on-abnormal";
-+              };
-+            } // (
-+              if service == "zebra" then
-+                {
-+                  description = "FRR Zebra routing manager";
-+                  unitConfig.Documentation = "man:zebra(8)";
-+                  preStart = ''
-+                    install -m 0755 -o frr -g frr -d /run/frr
-+                  '';
-+                }
-+              else
-+                {
-+                  description = "FRR ${toUpper service} routing daemon";
-+                  unitConfig.Documentation = "man:${daemon}(8) man:zebra(8)";
-+                  bindsTo = [ "zebra.service" ];
-+                  after = [ "zebra.service" ];
-+                }
-+            ));
-+       in
-+         listToAttrs (map frrService (filter isEnabled allServices));
-+
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [ woffs ];
-+
-+}
++          with subtest("Test ICMP"):
++              client.wait_until_succeeds("ping -c 3 server >&2")
++        '';
++    })
