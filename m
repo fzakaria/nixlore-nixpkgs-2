@@ -1,31 +1,49 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] podman: replace LD_LIBRARY_PATH wrapper with patchelf
-Date: Wed, 26 May 2021 16:09:41 +0000
-Message-ID: <124513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Revert "podman: add systemd to LD_LIBRARY_PATH for journald log driver"
+Date: Wed, 26 May 2021 16:09:42 +0000
+Message-ID: <124513.patch.55957c75c4d7@nixpkgs.nixlore.dev>
+In-Reply-To: <124513@nixpkgs.nixlore.dev>
+References: <124513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124513/commits/55957c75c4d7f93749501b12ea3456fdc6b69cb9
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-this is a follow up of  #123997
-###### Things done
-although the previous pr did fix the issue around libsystemd, @dramforever suggests that there can be a cleaner approach by adding systemd to the rpath.
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This reverts commit b71086499de8644780bbe59dd31d1eb3d04f3c06.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124513
-base-commit: e83f3eca21c14f943fc4224a5691a9af71adaade
+ pkgs/applications/virtualization/podman/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
+index beaeb890a195..c8b8467def5c 100644
+--- a/pkgs/applications/virtualization/podman/default.nix
++++ b/pkgs/applications/virtualization/podman/default.nix
+@@ -3,7 +3,6 @@
+ , fetchFromGitHub
+ , pkg-config
+ , installShellFiles
+-, makeWrapper
+ , buildGoModule
+ , gpgme
+ , lvm2
+@@ -37,7 +36,7 @@ buildGoModule rec {
+ 
+   outputs = [ "out" "man" ];
+ 
+-  nativeBuildInputs = [ pkg-config go-md2man installShellFiles makeWrapper ];
++  nativeBuildInputs = [ pkg-config go-md2man installShellFiles ];
+ 
+   buildInputs = lib.optionals stdenv.isLinux [
+     btrfs-progs
+@@ -70,8 +69,6 @@ buildGoModule rec {
+     installShellCompletion --zsh completions/zsh/*
+     MANDIR=$man/share/man make install.man-nobuild
+   '' + lib.optionalString stdenv.isLinux ''
+-    wrapProgram $out/bin/podman \
+-      --prefix LD_LIBRARY_PATH : "${lib.getLib systemd}/lib"
+     install -Dm644 contrib/tmpfile/podman.conf -t $out/lib/tmpfiles.d
+     install -Dm644 contrib/systemd/system/podman.{socket,service} -t $out/lib/systemd/system
+   '' + ''
