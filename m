@@ -1,34 +1,50 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] signal-desktop: 5.2.1 -> 5.3.0
-Date: Wed, 26 May 2021 16:15:11 +0000
-Message-ID: <124515@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] signal-desktop: 5.2.1 -> 5.3.0
+Date: Wed, 26 May 2021 16:15:12 +0000
+Message-ID: <124515.patch.8eb8032b1d94@nixpkgs.nixlore.dev>
+In-Reply-To: <124515@nixpkgs.nixlore.dev>
+References: <124515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124515/commits/8eb8032b1d942e154346c320f2dee7ed7c518370
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 5be62dca8cf20107e8c14723aad18eee103e3ff2)
-
-###### Motivation for this change
-
-Backport of #124491.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124515
-base-commit: 6ac38da61be6b68a049f008d005f1a7faadf5236
+ .../instant-messengers/signal-desktop/default.nix           | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+index ac035335b240..0f0e5f062dca 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+@@ -25,7 +25,7 @@ let
+       else "");
+ in stdenv.mkDerivation rec {
+   pname = "signal-desktop";
+-  version = "5.2.1"; # Please backport all updates to the stable channel.
++  version = "5.3.0"; # Please backport all updates to the stable channel.
+   # All releases have a limited lifetime and "expire" 90 days after the release.
+   # When releases "expire" the application becomes unusable until an update is
+   # applied. The expiration date for the current release can be extracted with:
+@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-    sha256 = "0hkl8h49565kncvczv5fv4gak55lycygwb8i8igkgc4my0ykzs2z";
++    sha256 = "15lclxw3njih90zlh2n90v8ljg0wnglw5w8jrpa7rbd789yagvq7";
+   };
+ 
+   nativeBuildInputs = [
+@@ -134,7 +134,7 @@ in stdenv.mkDerivation rec {
+       --replace /opt/Signal/signal-desktop $out/bin/signal-desktop
+ 
+     autoPatchelf --no-recurse -- $out/lib/Signal/
+-    patchelf --add-needed ${libpulseaudio}/lib/libpulse.so $out/lib/Signal/resources/app.asar.unpacked/node_modules/ringrtc/build/linux/libringrtc.node
++    patchelf --add-needed ${libpulseaudio}/lib/libpulse.so $out/lib/Signal/resources/app.asar.unpacked/node_modules/ringrtc/build/linux/libringrtc-x64.node
+   '';
+ 
+   # Tests if the application launches and waits for "Link your phone to Signal Desktop":
