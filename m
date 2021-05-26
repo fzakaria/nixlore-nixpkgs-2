@@ -1,22 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "utsl42" <utsl42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] openvpn: 2.5.0 -> 2.5.2, openvpn_24: 2.4.9 -> 2.4.11
-Date: Wed, 26 May 2021 20:01:58 +0000
-Message-ID: <124154.c849079301@nixpkgs.nixlore.dev>
-In-Reply-To: <124154@nixpkgs.nixlore.dev>
-References: <124154@nixpkgs.nixlore.dev>
+Subject: Re: pkgsMusl.ocamlPackages.ocaml: -r and -pie may not be used together
+Date: Wed, 26 May 2021 20:02:28 +0000
+Message-ID: <124476.c849079643@nixpkgs.nixlore.dev>
+In-Reply-To: <124476@nixpkgs.nixlore.dev>
+References: <124476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124154#issuecomment-849079301
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124476#issuecomment-849079643
+X-GitHub-Login: utsl42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixpkgs-review` happy for me, nixos x86_64, `nixosTests.initrd-network-openvpn` appears (*already*) broken for me - can anyone confirm?
-
-```
-ovpnclient # %GOptions error: Unrecognized option or missing or extra parameter(s) in /dev/stdin:8: iproute (2.5.0)
-ovpnclient # Use --help for more information.
-```
-
-`nixosTests.prometheus-exporters.openvpn` happy though.
+There appear to be multiple linker bugs affecting at least Rust and GHC with Musl . Both bfd or gold had issues, gold seems a little worse. I would suggest trying lld, it may fix it.
