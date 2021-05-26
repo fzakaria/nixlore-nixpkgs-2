@@ -1,15 +1,18 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allow Firefox telemetry
-Date: Tue, 25 May 2021 23:16:02 +0000
-Message-ID: <121826.c848331887@nixpkgs.nixlore.dev>
-In-Reply-To: <121826@nixpkgs.nixlore.dev>
-References: <121826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lightworks: 14.0.0 -> 2021.2
+Date: Wed, 26 May 2021 08:25:13 +0000
+Message-ID: <121663.c848573736@nixpkgs.nixlore.dev>
+In-Reply-To: <121663@nixpkgs.nixlore.dev>
+References: <121663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121826#issuecomment-848331887
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121663#issuecomment-848573736
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, so since the from-source nature of nixpkgs can extend all the way into the browser extensions, it seems like MOZ_REQUIRE_SIGNING is incompatible with that, unless I'm missing something. All the builds run in a sandbox and cannot reach the internet to get signed or anything.
+Seems like upstream pushed a new version 2021.2.1 (subversion only exists on their download server, download page still refers to it as 2021.2 but links to this new deb):
+
+[Lightworks 2021.2 Installer Update Revision 128456](https://www.lwks.com/index.php?option=com_kunena&func=view&catid=19&id=239738&Itemid=81)
+https://cdn.lwks.com/releases/2021.2.1/lightworks_2021.2_r128456.deb
