@@ -1,34 +1,38 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "Eric Bailey" <e.bailey@sportradar.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubernetes-helmPlugins.helm-secrets: 3.6.1 -> 3.7.0
-Date: Wed, 26 May 2021 15:45:12 +0000
-Message-ID: <124510@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubernetes-helmPlugins.helm-secrets: 3.6.1 -> 3.7.0
+Date: Wed, 26 May 2021 15:45:13 +0000
+Message-ID: <124510.patch.19896e73dcfe@nixpkgs.nixlore.dev>
+In-Reply-To: <124510@nixpkgs.nixlore.dev>
+References: <124510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124510/commits/19896e73dcfebba0277b24cbeb4f862696083a2a
 X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to latest release.
-
-https://github.com/jkroepke/helm-secrets/blob/v3.7.0/CHANGELOG.md
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124510
-base-commit: f43e46e6dee9ff15523877344ba6ad3d9e8e8dfa
+ .../networking/cluster/helm/plugins/helm-secrets.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
+index bcad2dc1ede7..4d7e170c2018 100644
+--- a/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
++++ b/pkgs/applications/networking/cluster/helm/plugins/helm-secrets.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "helm-secrets";
+-  version = "3.6.1";
++  version = "3.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "jkroepke";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-RACETma0AaqaAfe0HWC541/i+knr+emMUauFWnkEuMI=";
++    hash = "sha256-AM+TLeSrXjn10DiQzXSqSwTqsc7CjTdnf6TWetden7g=";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
