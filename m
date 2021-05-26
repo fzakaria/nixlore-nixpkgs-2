@@ -1,10 +1,12 @@
-From: "hrhino" <hrhino@users.noreply.github.com>
+From: "Harrison Houghton" <hora.rhino@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] pinball: fix
-Date: Wed, 26 May 2021 13:31:29 +0000
-Message-ID: <124493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pinball: fix
+Date: Wed, 26 May 2021 13:31:30 +0000
+Message-ID: <124493.patch.43765113bb6b@nixpkgs.nixlore.dev>
+In-Reply-To: <124493@nixpkgs.nixlore.dev>
+References: <124493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124493/commits/43765113bb6b8dbf1c186e7c57e68d4382088c54
 X-GitHub-Login: hrhino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,29 +18,24 @@ sure what changed since this package was added but it explicitly needs
 
 Anyhow, just remove the override.
 
-(cherry picked from commit 3e4aeea693d3473427d7a7a4b028c3a6a1a8908e) from PR#124441
-
-###### Motivation for this change
-
-Backport of #124441
-
-ZHF: #122042
-
-@jonringer
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 3e4aeea693d3473427d7a7a4b028c3a6a1a8908e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124493
-base-commit: 677fab12a9186eb5ba7a8ccd1b6ac367ec29d060
+ pkgs/top-level/all-packages.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d428aa67201a..ab07e5847756 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28490,10 +28490,7 @@ in
+     boost = boost166;
+   };
+ 
+-  pinball = callPackage ../games/pinball {
+-    autoreconfHook = with buildPackages;
+-      autoreconfHook.override { automake = automake115x; };
+-  };
++  pinball = callPackage ../games/pinball { };
+ 
+   pingus = callPackage ../games/pingus {};
+ 
