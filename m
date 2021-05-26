@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyfritzhome: 0.6.0 -> 0.6.1
-Date: Wed, 26 May 2021 15:44:06 +0000
-Message-ID: <124481.r669200792@nixpkgs.nixlore.dev>
-In-Reply-To: <124481@nixpkgs.nixlore.dev>
-References: <124481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioshelly: 0.6.3 -> 0.6.4
+Date: Wed, 26 May 2021 15:45:12 +0000
+Message-ID: <124463.r669202063@nixpkgs.nixlore.dev>
+In-Reply-To: <124463@nixpkgs.nixlore.dev>
+References: <124463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124481#pullrequestreview-669200792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124463#pullrequestreview-669202063
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,10 +16,10 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 124481 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
+Result of nixpkgs-review pr 124463 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
 
 - home-assistant
-- python38Packages.pyfritzhome
-- python39Packages.pyfritzhome
+- python38Packages.aioshelly
+- python39Packages.aioshelly
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
