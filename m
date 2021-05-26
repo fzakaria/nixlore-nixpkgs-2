@@ -1,17 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add backporting action
-Date: Wed, 26 May 2021 05:22:04 +0000
-Message-ID: <124273.c848465542@nixpkgs.nixlore.dev>
-In-Reply-To: <124273@nixpkgs.nixlore.dev>
-References: <124273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.matplotlib: fix headless detection
+Date: Wed, 26 May 2021 05:32:55 +0000
+Message-ID: <124439.rc639412602@nixpkgs.nixlore.dev>
+In-Reply-To: <124439.patch.7672576a0d11@nixpkgs.nixlore.dev>
+References: <124439@nixpkgs.nixlore.dev> <124439.patch.7672576a0d11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124273#issuecomment-848465542
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124439#discussion_r639412602
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also doesn't work for rebased (or probably squashed) commits either.
+> diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+> @@ -62,8 +64,15 @@ buildPythonPackage rec {
+> [...]
+>        tcl_tk_cache = ''"${tk}/lib", "${tcl}/lib", "${lib.strings.substring 0 3 tk.version}"'';
+>      in
+> -    lib.optionalString enableTk
+> -      "sed -i '/self.tcl_tk_cache = None/s|None|${tcl_tk_cache}|' setupext.py";
+> +    lib.optionalString enableTk ''
+> +      sed -i '/self.tcl_tk_cache = None/s|None|${tcl_tk_cache}|' setupext.py
+> +    '' +
+> +    lib.optionalString stdenv.isLinux ''
 
-https://github.com/NixOS/nixpkgs/runs/2671807530?check_suite_focus=true
+Shoud this be `stdenv.isLinux && (enableGtk3 || enableTk || enableQt)`?
