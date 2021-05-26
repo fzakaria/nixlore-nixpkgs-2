@@ -1,42 +1,43 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goreleaser: 0.165.0 -> 0.166.0
-Date: Wed, 26 May 2021 07:07:40 +0000
-Message-ID: <124459.patch.83694bb2197e@nixpkgs.nixlore.dev>
-In-Reply-To: <124459@nixpkgs.nixlore.dev>
-References: <124459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mdk4: init at unstable-2021-04-27
+Date: Wed, 26 May 2021 07:08:00 +0000
+Message-ID: <124354.r668664552@nixpkgs.nixlore.dev>
+In-Reply-To: <124354@nixpkgs.nixlore.dev>
+References: <124354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124459/commits/83694bb2197e7770778d8eaa8f17b8f7367990bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124354#pullrequestreview-668664552
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/goreleaser/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/goreleaser/default.nix b/pkgs/tools/misc/goreleaser/default.nix
-index c4fc87967fd7..fb7bb2f9648d 100644
---- a/pkgs/tools/misc/goreleaser/default.nix
-+++ b/pkgs/tools/misc/goreleaser/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "goreleaser";
--  version = "0.165.0";
-+  version = "0.166.0";
- 
-   src = fetchFromGitHub {
-     owner = "goreleaser";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-xffxpEOEWnh3FtK5JYX38kMkKWQHWrdAXShbVDrW+lE=";
-+    sha256 = "sha256-4D8KiTGuiJ0y1w3NdWcOs5q61kuIIZ49ys18wMb3fXI=";
-   };
- 
--  vendorSha256 = "sha256-9CO5dHp/RHygp4YXCJM/XPvFcNQGHu1Gx3bhxlQ0Quk=";
-+  vendorSha256 = "sha256-UI/cz9xZYi6BU/4MK/Qup55Kc1yv6DQHCEJM/I5oMec=";
- 
-   buildFlagsArray = [
-     "-ldflags="
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.maintainers` is set
+
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/124354#issuecomment-848522793)
+- [ ] all depending packages build
+- [x] tested on x86_64
+```bash
+...ew/pr-124354]$ ./results/mdk4/bin/mdk4 
+MDK4 4.2 - "Awesome! Supports Proof-of-concept of WiFi protocol implementation vulnerability testing"
+by E7mer, thanks to the aircrack-ng community.
+MDK4 is a proof-of-concept tool to exploit common IEEE 802.11 protocol weaknesses.
+IMPORTANT: It is your responsibility to make sure you have permission from the
+network owner before running MDK4 against it.
+
+This code is licenced under the GPLv2 or later
+
+MDK4 USAGE:
+mdk4 <interface> <attack_mode> [attack_options]
+[...]           
+```
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
