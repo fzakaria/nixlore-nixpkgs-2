@@ -1,35 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aioesphomeapi: 2.7.0 -> 2.8.0
-Date: Wed, 26 May 2021 00:29:48 +0000
-Message-ID: <124443@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aioesphomeapi: 2.7.0 -> 2.8.0
+Date: Wed, 26 May 2021 00:29:49 +0000
+Message-ID: <124443.patch.255324253157@nixpkgs.nixlore.dev>
+In-Reply-To: <124443@nixpkgs.nixlore.dev>
+References: <124443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124443/commits/255324253157724df3736c749f8e14a8902dad6f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 https://github.com/esphome/aioesphomeapi/releases/tag/v2.8.0
-
-Required in home-assistant v2021.6.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124443
-base-commit: 2dc9bdf6f2cb1a1f2280d5f06c1810eab6dd39df
+ pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
+index 686163f35749..795657262f43 100644
+--- a/pkgs/development/python-modules/aioesphomeapi/default.nix
++++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioesphomeapi";
+-  version = "2.7.0";
++  version = "2.8.0";
+ 
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-PCoSJnt8EptVq5u0+NgEBwY6zLkD87XqVRBDdqBziM8=";
++    sha256 = "1j25i7vh4fg56rzhzxlaj4ys1rvswld15ia44mwwzxfggw8w3rbk";
+   };
+ 
+   propagatedBuildInputs = [ attrs protobuf zeroconf ];
