@@ -1,36 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyfritzhome: 0.6.0 -> 0.6.1
-Date: Wed, 26 May 2021 10:41:00 +0000
-Message-ID: <124481@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyfritzhome: 0.6.0 -> 0.6.1
+Date: Wed, 26 May 2021 10:41:01 +0000
+Message-ID: <124481.patch.a33835acb77a@nixpkgs.nixlore.dev>
+In-Reply-To: <124481@nixpkgs.nixlore.dev>
+References: <124481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124481
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124481/commits/a33835acb77a2e094a0c6f2ddeb18db08bdfdb45
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release
-
-Change log: https://github.com/hthiery/python-fritzhome/compare/0.6.0...0.6.1
-
-- Related Home Assistant change: -
-- Target Home Assistant release: current (only dependency update, no code changes)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124481
-base-commit: 005702524adc100172a77bd9ac902f1575c9ae01
+ pkgs/development/python-modules/pyfritzhome/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyfritzhome/default.nix b/pkgs/development/python-modules/pyfritzhome/default.nix
+index b7b4b3cdbcbb..7c0982d490ba 100644
+--- a/pkgs/development/python-modules/pyfritzhome/default.nix
++++ b/pkgs/development/python-modules/pyfritzhome/default.nix
+@@ -9,14 +9,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyfritzhome";
+-  version = "0.6.0";
++  version = "0.6.1";
+   disabled = pythonOlder "3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "hthiery";
+     repo = "python-fritzhome";
+     rev = version;
+-    sha256 = "1wzys84hxrjcg86fcn7f7i2i6979qwcpny2afk5rvwljh8f7bli5";
++    sha256 = "sha256-CEoXb7D/8Iksw4aJYNqANkmfhd0yxIIuabaTdWI3RNc=";
+   };
+ 
+   propagatedBuildInputs = [ requests ];
