@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] GIS: random bumps
-Date: Wed, 26 May 2021 15:06:35 +0000
-Message-ID: <124299.c848849042@nixpkgs.nixlore.dev>
-In-Reply-To: <124299@nixpkgs.nixlore.dev>
-References: <124299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qcengine: init at 0.19.0
+Date: Wed, 26 May 2021 15:07:41 +0000
+Message-ID: <124501.merged.1622041661@nixpkgs.nixlore.dev>
+In-Reply-To: <124501@nixpkgs.nixlore.dev>
+References: <124501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299#issuecomment-848849042
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124501
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, I seem to have solved the problem on Darwin. I'll build all depending packages and then this should be good to go.
+Merged into master as 36e7b8509a5b40c5c065f561125898264b71af22.
