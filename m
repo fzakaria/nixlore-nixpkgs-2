@@ -1,27 +1,15 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Conduit
-Date: Wed, 26 May 2021 16:44:41 +0000
-Message-ID: <124435.rc639917067@nixpkgs.nixlore.dev>
-In-Reply-To: <124435.rc639839851@nixpkgs.nixlore.dev>
-References: <124435@nixpkgs.nixlore.dev> <124435.rc639839851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weechatScripts.wee-slack: 2.7.0 -> 2.8.0
+Date: Wed, 26 May 2021 16:45:22 +0000
+Message-ID: <124446.c848938340@nixpkgs.nixlore.dev>
+In-Reply-To: <124446@nixpkgs.nixlore.dev>
+References: <124446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r639917067
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124446#issuecomment-848938340
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-conduit.nix b/nixos/modules/services/misc/matrix-conduit.nix
-> @@ -0,0 +1,168 @@
-> [...]
-> +          RestrictAddressFamilies = "AF_INET AF_INET6";
-> +          RestrictNamespaces = true;
-> +          RestrictRealtime = true;
-> +          SystemCallArchitectures = "native";
-> +          SystemCallFilter = "@system-service";
-> +          StateDirectory = "matrix-conduit";
-> +          ExecStart="${cfg.package}/bin/conduit";
-> +          Restart="always";
-
-@aanderse @andir Are you now both satisfied with the compromise?
+Ah interesting, I couldn't find six anymore within wee-slack, so I removed it. I didn't expect six not to be propagated. I'll add it back.
