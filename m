@@ -1,27 +1,31 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "jlesquembre" <jlesquembre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Conduit
+Subject: [PATCH 0/1] clojure: 1.10.3.839 -> 1.10.3.849
 Date: Wed, 26 May 2021 19:39:15 +0000
-Message-ID: <124435.rc640067993@nixpkgs.nixlore.dev>
-In-Reply-To: <124435.rc639839851@nixpkgs.nixlore.dev>
-References: <124435@nixpkgs.nixlore.dev> <124435.rc639839851@nixpkgs.nixlore.dev>
+Message-ID: <124535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r640067993
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124535
+X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-conduit.nix b/nixos/modules/services/misc/matrix-conduit.nix
-> @@ -0,0 +1,168 @@
-> [...]
-> +          RestrictAddressFamilies = "AF_INET AF_INET6";
-> +          RestrictNamespaces = true;
-> +          RestrictRealtime = true;
-> +          SystemCallArchitectures = "native";
-> +          SystemCallFilter = "@system-service";
-> +          StateDirectory = "matrix-conduit";
-> +          ExecStart="${cfg.package}/bin/conduit";
-> +          Restart="always";
+###### Motivation for this change
+Update clojure
 
-Failures need not necessarily be caused by a bug. For example, temporarily running out of resources may be. I find simply restarting the application acceptable, if it gracefully supports it. And I wouldn't necessarily consider it a bug in the code.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124535
+base-commit: ff5aa118274d1c9e9dc4e1010fb1eafdeeddc4d1
