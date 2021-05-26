@@ -1,19 +1,23 @@
-From: "ckiee" <ckiee@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espanso: add runtime dependencies correctly, nixos/espanso remove path hack
-Date: Wed, 26 May 2021 18:25:24 +0000
-Message-ID: <123912.c849017099@nixpkgs.nixlore.dev>
-In-Reply-To: <123912@nixpkgs.nixlore.dev>
-References: <123912@nixpkgs.nixlore.dev>
+Subject: Re: error: ati drivers are no longer supported by any kernel >=4.1
+Date: Wed, 26 May 2021 20:45:39 +0000
+Message-ID: <123972.c849105519@nixpkgs.nixlore.dev>
+In-Reply-To: <123972@nixpkgs.nixlore.dev>
+References: <123972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123912#issuecomment-849017099
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123972#issuecomment-849105519
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 123912` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I had a line like:
+```
+boot.kernelPackages = pkgs.linuxPackages_latest;
+```
 
-  1 package built:
+Defined twice in two files (my configuration is splitted in different imports) and was getting the same error.
+If I pull either one off, then it builds fine.
 
-- espanso
+(this worked fine before)
