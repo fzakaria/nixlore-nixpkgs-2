@@ -1,36 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pysonos: 0.0.49 -> 0.0.50
-Date: Wed, 26 May 2021 21:53:38 +0000
-Message-ID: <124549@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pysonos: 0.0.49 -> 0.0.50
+Date: Wed, 26 May 2021 21:53:39 +0000
+Message-ID: <124549.patch.391cde8d24c3@nixpkgs.nixlore.dev>
+In-Reply-To: <124549@nixpkgs.nixlore.dev>
+References: <124549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124549/commits/391cde8d24c3ab27dc9764cf218bc1c84632b640
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.0.50
-
-Change log: https://github.com/amelchio/pysonos/releases/tag/v0.0.50
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/51125
-- Target Home Assistant release: 2021.6.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124549
-base-commit: 2a6db4c056b66006804ec39d4185363d1d5f9658
+ pkgs/development/python-modules/pysonos/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pysonos/default.nix b/pkgs/development/python-modules/pysonos/default.nix
+index 05411e0d7fb7..cdd5291af99d 100644
+--- a/pkgs/development/python-modules/pysonos/default.nix
++++ b/pkgs/development/python-modules/pysonos/default.nix
+@@ -14,7 +14,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pysonos";
+-  version = "0.0.49";
++  version = "0.0.50";
+ 
+   disabled = !isPy3k;
+ 
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "amelchio";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-f8MBf2E7kHzvdt7oBwdJZ91jlU6I5np1FhOmxgxbqYw=";
++    sha256 = "sha256-iyFdT+RH2dtMtD+jSLFuAVE1DIQn6k9ONLOXNFhpuHs=";
+   };
+ 
+   propagatedBuildInputs = [
