@@ -1,27 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.matplotlib: fix headless detection
-Date: Wed, 26 May 2021 05:50:17 +0000
-Message-ID: <124439.rc639418790@nixpkgs.nixlore.dev>
-In-Reply-To: <124439.rc639412602@nixpkgs.nixlore.dev>
-References: <124439@nixpkgs.nixlore.dev> <124439.rc639412602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.pyroute2: 0.5.18 -> 0.6.1
+Date: Wed, 26 May 2021 05:51:28 +0000
+Message-ID: <124079.c848479945@nixpkgs.nixlore.dev>
+In-Reply-To: <124079@nixpkgs.nixlore.dev>
+References: <124079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124439#discussion_r639418790
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124079#issuecomment-848479945
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-> @@ -62,8 +64,15 @@ buildPythonPackage rec {
-> [...]
->        tcl_tk_cache = ''"${tk}/lib", "${tcl}/lib", "${lib.strings.substring 0 3 tk.version}"'';
->      in
-> -    lib.optionalString enableTk
-> -      "sed -i '/self.tcl_tk_cache = None/s|None|${tcl_tk_cache}|' setupext.py";
-> +    lib.optionalString enableTk ''
-> +      sed -i '/self.tcl_tk_cache = None/s|None|${tcl_tk_cache}|' setupext.py
-> +    '' +
-> +    lib.optionalString stdenv.isLinux ''
-
-Right.
+@GrahamcOfBorg test home-assistant
