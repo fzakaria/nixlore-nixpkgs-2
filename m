@@ -1,36 +1,54 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] add himalaya Vim plugin
-Date: Wed, 26 May 2021 16:03:57 +0000
-Message-ID: <124512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] add himalaya Vim plugin
+Date: Wed, 26 May 2021 16:03:58 +0000
+Message-ID: <124512.patch.33549bd5f5fe@nixpkgs.nixlore.dev>
+In-Reply-To: <124512@nixpkgs.nixlore.dev>
+References: <124512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124512/commits/33549bd5f5fed95af53a8e347ce9f04f40baef06
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The plugin was missing despite it being in the codebase
-
-@yanganto Is this the best way to do this? I added the package to the `flake.nix` in this [PR](https://github.com/soywod/himalaya/pull/157), but a) it's not merged, and b) I don't understand how to pull in a flake output package into the Vim plugins, so I went with what I did. Also, I'm not sure how to get the bin in scope for the plugin.
-
-This bug fixes https://github.com/soywod/himalaya/issues/139
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124512
-base-commit: 049dc4c4528e4ba28050089a48bf4c1f1cdfb851
+ pkgs/misc/vim-plugins/overrides.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/overrides.nix b/pkgs/misc/vim-plugins/overrides.nix
+index bafc7147efde..bdf3da6ed6d1 100644
+--- a/pkgs/misc/vim-plugins/overrides.nix
++++ b/pkgs/misc/vim-plugins/overrides.nix
+@@ -21,6 +21,7 @@
+ , direnv
+ , fzf
+ , gnome
++, himalaya
+ , khard
+ , languagetool
+ , llvmPackages
+@@ -286,6 +287,23 @@ self: super: {
+     };
+   });
+ 
++  himalaya-vim = buildVimPluginFrom2Nix {
++    inherit (himalaya) src version;
++    pname = "himalaya-vim";
++    configurePhase = "cd vim/";
++    dependencies = with self; [ himalaya ];
++    preFixup = ''
++      substituteInPlace $out/share/vim-plugins/himalaya-vim/plugin/himalaya.vim \
++        --replace \
++          'if !executable("himalaya")' \
++          'if v:false'
++    '';
++    postFixup = ''
++      mkdir -p $out/bin
++      ln -s ${himalaya}/bin/himalaya $out/bin/himalaya
++    '';
++  };
++
+   LanguageClient-neovim =
+     let
+       version = "0.1.161";
