@@ -1,39 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gummi: 0.8.1 -> 0.8.2
-Date: Wed, 26 May 2021 07:33:15 +0000
-Message-ID: <124462.patch.ebe3aaa78b9d@nixpkgs.nixlore.dev>
-In-Reply-To: <124462@nixpkgs.nixlore.dev>
-References: <124462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macchina: 0.8.1 -> 0.8.21
+Date: Wed, 26 May 2021 07:33:53 +0000
+Message-ID: <124438.c848539629@nixpkgs.nixlore.dev>
+In-Reply-To: <124438@nixpkgs.nixlore.dev>
+References: <124438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124462/commits/ebe3aaa78b9d29b1b58d233cb98cd4f02658cf08
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124438#issuecomment-848539629
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gummi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 124438` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/gummi/default.nix b/pkgs/applications/misc/gummi/default.nix
-index c36f50b1cbdb..a98017f095cb 100644
---- a/pkgs/applications/misc/gummi/default.nix
-+++ b/pkgs/applications/misc/gummi/default.nix
-@@ -4,14 +4,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "0.8.1";
-+  version = "0.8.2";
-   pname = "gummi";
- 
-   src = pkgs.fetchFromGitHub {
-     owner = "alexandervdm";
-     repo = "gummi";
-     rev = version;
--    sha256 = "0wxgmzazqiq77cw42i5fn2hc22hhxf5gbpl9g8y3zlnp21lw9y16";
-+    sha256 = "sha256-7txAyzJrEoGPjchXstMWIF1Vy+aoba6aa6+JNUYnKQs=";
-   };
- 
-   nativeBuildInputs = [
+  1 package built:
+
+- macchina
