@@ -1,15 +1,17 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] poppler: build with nss by default for signature support
-Date: Wed, 26 May 2021 22:05:01 +0000
-Message-ID: <124294.c849151345@nixpkgs.nixlore.dev>
-In-Reply-To: <124294@nixpkgs.nixlore.dev>
-References: <124294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wordpress: packages for plugins and themes
+Date: Wed, 26 May 2021 22:07:26 +0000
+Message-ID: <124383.c849152546@nixpkgs.nixlore.dev>
+In-Reply-To: <124383@nixpkgs.nixlore.dev>
+References: <124383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124294#issuecomment-849151345
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124383#issuecomment-849152546
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#124550
+> Most of the plugins and themes have version tags so that the zip download url is fixed to a specific version.
+
+People republish these versions by pushing to the same subversion tag regularly.
