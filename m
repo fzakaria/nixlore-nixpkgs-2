@@ -1,17 +1,23 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv/mkDerivation: derive pname and version when not given
-Date: Wed, 26 May 2021 18:17:41 +0000
-Message-ID: <124520.c849012159@nixpkgs.nixlore.dev>
-In-Reply-To: <124520@nixpkgs.nixlore.dev>
-References: <124520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zthrottle: init
+Date: Wed, 26 May 2021 18:20:46 +0000
+Message-ID: <124523.rc640017045@nixpkgs.nixlore.dev>
+In-Reply-To: <124523.rc640009480@nixpkgs.nixlore.dev>
+References: <124523@nixpkgs.nixlore.dev> <124523.rc640009480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124520#issuecomment-849012159
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124523#discussion_r640017045
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It sounds problematic for the same reason as [#68620 (comment)](https://github.com/NixOS/nixpkgs/pull/68620#issuecomment-551021685).
+> diff --git a/pkgs/tools/misc/zthrottle/default.nix b/pkgs/tools/misc/zthrottle/default.nix
+> @@ -0,0 +1,28 @@
+> +{ lib, stdenv, fetchFromGitHub, zsh }:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "zthrottle";
+> +  version = "git-2017-7-24";
 
-Yeah, I was thinking about adding a check to ensure that `name = "${pname}-${version}`
+Thanks for the quick review. :D
