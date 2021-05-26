@@ -1,17 +1,15 @@
-From: "celestefox" <celestefox@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PipeWire status tracking issue
-Date: Wed, 26 May 2021 14:42:43 +0000
-Message-ID: <102547.c848828561@nixpkgs.nixlore.dev>
-In-Reply-To: <102547@nixpkgs.nixlore.dev>
-References: <102547@nixpkgs.nixlore.dev>
+Subject: Re: Can Systemd 247 "credentials" logic solve secret management for us?
+Date: Wed, 26 May 2021 18:47:27 +0000
+Message-ID: <102397.c849032072@nixpkgs.nixlore.dev>
+In-Reply-To: <102397@nixpkgs.nixlore.dev>
+References: <102397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-848828561
-X-GitHub-Login: celestefox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102397#issuecomment-849032072
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's a known problem with the steam beta client and not related to using pipewire as your audio server: #124308. A fix is apparently in the works upstream. Meanwhile you can work around it with the override you posted or by reverting to the stable version of the steam client by deleting `~/.steam/steam/package/beta`.
-
-Aah, thank you! Was just coincidental timing then.
+@happysalada @mjlbach I'm pretty sure these failures are just a problem with how NixOS tests are run. If you try it with e.g. https://github.com/Mic92/nixos-shell there is no problem.
