@@ -1,36 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httpx: 1.0.6 -> 1.0.7
-Date: Wed, 26 May 2021 08:56:58 +0000
-Message-ID: <124465.r668766362@nixpkgs.nixlore.dev>
-In-Reply-To: <124465@nixpkgs.nixlore.dev>
-References: <124465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] betterlockscreen: readd patch for i3color
+Date: Wed, 26 May 2021 08:57:16 +0000
+Message-ID: <124473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124465#pullrequestreview-668766362
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124473
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Readds the patch for betterlockscreen, as it was removed here - https://github.com/NixOS/nixpkgs/pull/123457 but added back in the next release here - https://github.com/pavanjadhaw/betterlockscreen/releases/tag/3.1.1
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/124465#issuecomment-848594991)
-- [ ] all depending packages build
-- [x] tested on x86_64
+###### Things done
 
-```bash
-...ew/pr-124465]$ ./results/httpx/bin/httpx
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-    __    __  __       _  __
-   / /_  / /_/ /_____ | |/ /
-  / __ \/ __/ __/ __ \|   /
- / / / / /_/ /_/ /_/ /   |
-/_/ /_/\__/\__/ .___/_/|_|
-             /_/              v1.0.7
-
-[...]           
-```
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124473
+base-commit: 66e7fcf53ff00cac2211f09abf118ea779713b5b
