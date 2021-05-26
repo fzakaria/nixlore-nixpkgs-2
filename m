@@ -1,35 +1,64 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mubeng: init at 0.4.5
-Date: Wed, 26 May 2021 17:32:54 +0000
-Message-ID: <124521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mubeng: init at 0.4.5
+Date: Wed, 26 May 2021 17:32:55 +0000
+Message-ID: <124521.patch.45f20b85679f@nixpkgs.nixlore.dev>
+In-Reply-To: <124521@nixpkgs.nixlore.dev>
+References: <124521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124521/commits/45f20b85679f1b99f3c06d3bd76b5cda2e4010f2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Proxy checker and IP rotator
-
-https://github.com/kitabisa/mubeng
-
-Related to #81418
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124521
-base-commit: 36d3d4575d05b74cad66c53807be42e5b6f99dc2
+ pkgs/tools/networking/mubeng/default.nix | 25 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix          |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/networking/mubeng/default.nix
+
+diff --git a/pkgs/tools/networking/mubeng/default.nix b/pkgs/tools/networking/mubeng/default.nix
+new file mode 100644
+index 000000000000..11ebe338c90b
+--- /dev/null
++++ b/pkgs/tools/networking/mubeng/default.nix
+@@ -0,0 +1,25 @@
++{ lib
++, buildGoModule
++, fetchFromGitHub
++}:
++
++buildGoModule rec {
++  pname = "mubeng";
++  version = "0.4.5";
++
++  src = fetchFromGitHub {
++    owner = "kitabisa";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "03hm4wqlvsbi06g0ijrhvbk9i2ahmd1m8l80wbcijznhbdl5msl8";
++  };
++
++  vendorSha256 = "1qcxix6724ly0klsr8bw3nv6pxn0wixqiqcgqkcp6sia4dxbbg14";
++
++  meta = with lib; {
++    description = "Proxy checker and IP rotator";
++    homepage = "https://github.com/kitabisa/mubeng";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e4f1a3d25583..220d88a74445 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6914,6 +6914,8 @@ in
+ 
+   mt-st = callPackage ../tools/backup/mt-st {};
+ 
++  mubeng = callPackage ../tools/networking/mubeng { };
++
+   multitime = callPackage ../tools/misc/multitime { };
+ 
+   sta = callPackage ../tools/misc/sta {};
