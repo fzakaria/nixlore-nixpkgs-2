@@ -1,30 +1,24 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qcengine: init at 0.19.0
-Date: Wed, 26 May 2021 14:41:56 +0000
-Message-ID: <124501.rc639795068@nixpkgs.nixlore.dev>
-In-Reply-To: <124501.patch.c10ae3382c55@nixpkgs.nixlore.dev>
-References: <124501@nixpkgs.nixlore.dev> <124501.patch.c10ae3382c55@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl: 7.76.1 -> 7.77.0
+Date: Wed, 26 May 2021 14:42:06 +0000
+Message-ID: <124502.c848828073@nixpkgs.nixlore.dev>
+In-Reply-To: <124502@nixpkgs.nixlore.dev>
+References: <124502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124501#discussion_r639795068
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124502#issuecomment-848828073
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qcengine/default.nix b/pkgs/development/python-modules/qcengine/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  doCheck = true;
-> +
-> +  meta = with lib; {
-> +    description = "Quantum chemistry program executor and IO standardizer (QCSchema) for quantum chemistry";
-> +    homepage = "http://docs.qcarchive.molssi.org/projects/qcelemental/en/latest/";
-> +    license = licenses.bsd3;
-> +    platforms = platforms.linux;
+We should probably backport this one to 20.09:
 
-```suggestion
-    platforms = [ "x86_64-linux" ];
-```
-Ofborg fails to build it on "aarch64-linux"
+- https://curl.se/docs/CVE-2021-22901.html
+  https://github.com/curl/curl/commit/7f4a9a9b2a49547eae24d2e19bc5c346e9026479
+
+These two I feel are optional:
+- https://curl.se/docs/CVE-2021-22897.html
+  https://github.com/curl/curl/commit/bbb71507b7bab52002f9b1e0880bed6a32834511
+- https://curl.se/docs/CVE-2021-22898.html
+  https://github.com/curl/curl/commit/39ce47f219b09c380b81f89fe54ac586c8db6bde
