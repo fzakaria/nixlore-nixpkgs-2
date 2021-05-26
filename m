@@ -1,27 +1,34 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "stephank" <stephank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.matplotlib: fix headless detection
-Date: Wed, 26 May 2021 05:32:55 +0000
-Message-ID: <124439.rc639412602@nixpkgs.nixlore.dev>
-In-Reply-To: <124439.patch.7672576a0d11@nixpkgs.nixlore.dev>
-References: <124439@nixpkgs.nixlore.dev> <124439.patch.7672576a0d11@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] SDL_Pango: fix darwin build
+Date: Wed, 26 May 2021 05:38:02 +0000
+Message-ID: <124452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124439#discussion_r639412602
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124452
+X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-> @@ -62,8 +64,15 @@ buildPythonPackage rec {
-> [...]
->        tcl_tk_cache = ''"${tk}/lib", "${tcl}/lib", "${lib.strings.substring 0 3 tk.version}"'';
->      in
-> -    lib.optionalString enableTk
-> -      "sed -i '/self.tcl_tk_cache = None/s|None|${tcl_tk_cache}|' setupext.py";
-> +    lib.optionalString enableTk ''
-> +      sed -i '/self.tcl_tk_cache = None/s|None|${tcl_tk_cache}|' setupext.py
-> +    '' +
-> +    lib.optionalString stdenv.isLinux ''
+###### Motivation for this change
 
-Shoud this be `stdenv.isLinux && (enableGtk3 || enableTk || enableQt)`?
+Hydra failure: https://hydra.nixos.org/build/143733592/log
+
+This hang happens because Hydra runs the job while logged out. The conftest for SDL 1 runs a small program that includes `SDL.h`, thus uses `SDL_main`, thus tries to boot AppKit. The actual application `main` is supposed to run from `applicationDidFinishLaunching`, but that never happens.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124452
+base-commit: c5bed409b29dfbf467a71fab9679cf189ccfa428
