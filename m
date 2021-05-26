@@ -1,19 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] bozohttpd: init
-Date: Wed, 26 May 2021 18:38:20 +0000
-Message-ID: <124210.c849026143@nixpkgs.nixlore.dev>
-In-Reply-To: <124210@nixpkgs.nixlore.dev>
-References: <124210@nixpkgs.nixlore.dev>
+Subject: Re: libcouchbase: during the check phase, the build freezes
+Date: Wed, 26 May 2021 18:38:49 +0000
+Message-ID: <124479.c849026516@nixpkgs.nixlore.dev>
+In-Reply-To: <124479@nixpkgs.nixlore.dev>
+References: <124479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124210#issuecomment-849026143
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124479#issuecomment-849026516
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Are you sure about this patch? libm and libcrypt aren't glibc-exclusive, they're also needed on BSD systems. It would be better to have a portable test somewhere. Or just limit it to non-Darwin for now. @sternenseemann
+> I can't reproduce
 
-Not entirely. I know at least that `-lm` is unnecessary for musl and assumed it was the same for `-lcrypt`. I guess it'd be safer to just disable the `-lcrypt` flag for `libc == "libSystem"`.
-
-Happy to test other patches.
+Package was built locally, or downloaded from the cache.nixos.org?
