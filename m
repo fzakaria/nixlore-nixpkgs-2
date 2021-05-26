@@ -1,24 +1,27 @@
-From: "minimal" <minimal@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clojure: 1.10.3.839 -> 1.10.3.849
-Date: Wed, 26 May 2021 16:16:39 +0000
-Message-ID: <124487.c848909687@nixpkgs.nixlore.dev>
-In-Reply-To: <124487@nixpkgs.nixlore.dev>
-References: <124487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Conduit
+Date: Wed, 26 May 2021 16:16:51 +0000
+Message-ID: <124435.rc639886623@nixpkgs.nixlore.dev>
+In-Reply-To: <124435.rc639839851@nixpkgs.nixlore.dev>
+References: <124435@nixpkgs.nixlore.dev> <124435.rc639839851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124487#issuecomment-848909687
-X-GitHub-Login: minimal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r639886623
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`clj` has been broken since https://github.com/NixOS/nixpkgs/pull/123673 due to https://github.com/clojure/brew-install/commit/ee47d6939ca18f7eca5ce4e4d1d161b0fcb86f5a#diff-d1ce012e761120e29991dbbb23dc2b32697297c8cd238f921acb537e5e526230
-```
-$ clj
-rlwrap: error: Cannot execute BINDIR/clojure: No such file or directory
-```
+> diff --git a/nixos/modules/services/misc/matrix-conduit.nix b/nixos/modules/services/misc/matrix-conduit.nix
+> @@ -0,0 +1,168 @@
+> [...]
+> +          RestrictAddressFamilies = "AF_INET AF_INET6";
+> +          RestrictNamespaces = true;
+> +          RestrictRealtime = true;
+> +          SystemCallArchitectures = "native";
+> +          SystemCallFilter = "@system-service";
+> +          StateDirectory = "matrix-conduit";
+> +          ExecStart="${cfg.package}/bin/conduit";
+> +          Restart="always";
 
-Is fixed by adding this after line 36
-```
- substituteInPlace clj --replace BINDIR $bin_dir
-```
+It's from their upstream service file. I fixed it to more reasonable values from... another upstream service file.
