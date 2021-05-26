@@ -1,72 +1,39 @@
 From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.matplotlib: fix headless detection
-Date: Wed, 26 May 2021 12:32:36 +0000
-Message-ID: <124488.patch.b7ce7d761c34@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.matplotlib: remove unsused arguments
+Date: Wed, 26 May 2021 12:32:37 +0000
+Message-ID: <124488.patch.a6ac81209b5a@nixpkgs.nixlore.dev>
 In-Reply-To: <124488@nixpkgs.nixlore.dev>
 References: <124488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124488/commits/b7ce7d761c34f7aebfdea771c95765618550be75
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124488/commits/a6ac81209b5a39be198e2a79831fd30218c9bffc
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default backend is chosen based on the content of the $DISPLAY
-variable *and* a successfull call to libX11, loaded via dlopen().
-The test fails because dlopen looks in /usr/lib and /lib, so matplotlib
-falls back to a headless backend.
-
-To reproduce try running:
-
-    $ nix-shell -I nixpkgs=$PWD -p \
-      'python3.withPackages (p: [ p.matplotlib ])' --run python
-    >>> import matplotlib.pyplot as plt
-    >>> assert plt.get_backend() == "TkAgg"
-
-(cherry picked from commit 7e2ec8f8a15b77c14c185c4044e99ba05e8b6a38)
+(cherry picked from commit 3a3e1134a843972c843e6c6d06a83940ce57a96e)
 ---
- .../python-modules/matplotlib/default.nix      | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/matplotlib/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index 7364920cba22..192ecf2fae01 100644
+index 192ecf2fae01..4fc9e0c2208d 100644
 --- a/pkgs/development/python-modules/matplotlib/default.nix
 +++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -5,12 +5,18 @@
+@@ -1,5 +1,5 @@
+-{ lib, stdenv, fetchPypi, writeText, python, buildPythonPackage, isPy3k, pycairo, backports_functools_lru_cache
+-, which, cycler, dateutil, nose, numpy, pyparsing, sphinx, tornado, kiwisolver
++{ lib, stdenv, fetchPypi, writeText, buildPythonPackage, isPy3k, pycairo
++, which, cycler, dateutil, numpy, pyparsing, sphinx, tornado, kiwisolver
+ , freetype, qhull, libpng, pkg-config, mock, pytz, pygobject3, gobject-introspection
+ , certifi, pillow
  , enableGhostscript ? true, ghostscript, gtk3
- , enableGtk3 ? false, cairo
- # darwin has its own "MacOSX" backend
--, enableTk ? !stdenv.isDarwin, tcl, tk, tkinter, libX11
-+, enableTk ? !stdenv.isDarwin, tcl, tk, tkinter
- , enableQt ? false, pyqt5
-+# required for headless detection
-+, libX11, wayland
+@@ -10,7 +10,6 @@
+ # required for headless detection
+ , libX11, wayland
  , Cocoa
- , pythonOlder
+-, pythonOlder
  }:
  
-+let
-+  interactive = enableTk || enableGtk3 || enableQt;
-+in
-+
- buildPythonPackage rec {
-   version = "3.4.1";
-   pname = "matplotlib";
-@@ -62,8 +68,14 @@ buildPythonPackage rec {
-     let
-       tcl_tk_cache = ''"${tk}/lib", "${tcl}/lib", "${lib.strings.substring 0 3 tk.version}"'';
-     in
--    lib.optionalString enableTk
--      "sed -i '/self.tcl_tk_cache = None/s|None|${tcl_tk_cache}|' setupext.py";
-+    lib.optionalString enableTk ''
-+      sed -i '/self.tcl_tk_cache = None/s|None|${tcl_tk_cache}|' setupext.py
-+    '' + lib.optionalString (stdenv.isLinux && interactive) ''
-+      # fix paths to libraries in dlopen calls (headless detection)
-+      substituteInPlace src/_c_internal_utils.c \
-+        --replace libX11.so.6 ${libX11}/lib/libX11.so.6 \
-+        --replace libwayland-client.so.0 ${wayland}/lib/libwayland-client.so.0
-+    '';
- 
-   # Matplotlib needs to be built against a specific version of freetype in
-   # order for all of the tests to pass.
+ let
