@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocsigen=5Fserver:_2.16.0_?= =?utf-8?q?=E2=86=92_2.18.0?=
-Date: Wed, 26 May 2021 07:29:00 +0000
-Message-ID: <123654.c848536705@nixpkgs.nixlore.dev>
-In-Reply-To: <123654@nixpkgs.nixlore.dev>
-References: <123654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] (linux_testing_)bcachefs(-tools): 5.9.0-2020.11.20 -> 5.13-2021-07-08
+Date: Wed, 26 May 2021 07:32:09 +0000
+Message-ID: <123765.rc639470974@nixpkgs.nixlore.dev>
+In-Reply-To: <123765.rc635740631@nixpkgs.nixlore.dev>
+References: <123765@nixpkgs.nixlore.dev> <123765.rc635740631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123654#issuecomment-848536705
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123765#discussion_r639470974
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build ocamlPackages.ocsigen-start
+> diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
+> @@ -1,18 +1,29 @@
+> [...]
+> +      name = "bcachefs-${commit}";
+> +      patch = fetchpatch {
+> +        name = "bcachefs-${commit}.diff";
+> +        url = "https://evilpiepirate.org/git/bcachefs.git/rawdiff/?id=${commit}&id2=v${lib.versions.major kernel.version}.${lib.versions.minor kernel.version}";
+> +        sha256 = diffHash;
+> +      };
+> +      extraConfig = "BCACHEFS_FS m";
+> +    }; in [ bcachefs-patch ] ++ lib.remove bcachefs-patch kernelPatches;
+
+The issue appears to be, that the code in the `boot.kernelPackages` option assumes that the `kernelPatches` attribute of a kernel coincides with the one that was passed into the function generating it. In cases where we modify `kernelPatches` like it happens here, this does not hold.
