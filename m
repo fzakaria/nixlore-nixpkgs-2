@@ -1,33 +1,30 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/20] ocamlPackages.magick: use imagemagick6
-Date: Wed, 26 May 2021 14:47:51 +0000
-Message-ID: <124504.patch.0b87290a458a@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/20] ocamlPackages.topkg: remove unnecessary createFindlibDestdir
+Date: Wed, 26 May 2021 14:47:52 +0000
+Message-ID: <124504.patch.a4138791cc88@nixpkgs.nixlore.dev>
 In-Reply-To: <124504@nixpkgs.nixlore.dev>
 References: <124504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124504/commits/0b87290a458a926acf869b1d32a9ef354d440f12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124504/commits/a4138791cc8833a109f5942e1bee38ace21f629b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/ocaml-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/development/ocaml-modules/topkg/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 776f9134bca1..9795ef257972 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -653,7 +653,9 @@ let
+diff --git a/pkgs/development/ocaml-modules/topkg/default.nix b/pkgs/development/ocaml-modules/topkg/default.nix
+index 97052115da6b..5c9fb2f92103 100644
+--- a/pkgs/development/ocaml-modules/topkg/default.nix
++++ b/pkgs/development/ocaml-modules/topkg/default.nix
+@@ -39,7 +39,6 @@ stdenv.mkDerivation rec {
+   propagatedBuildInputs = param.propagatedBuildInputs or [];
  
-     magic-mime = callPackage ../development/ocaml-modules/magic-mime { };
+   buildPhase = "${run} build";
+-  createFindlibDestdir = true;
+   installPhase = "${opaline}/bin/opaline -prefix $out -libdir $OCAMLFIND_DESTDIR";
  
--    magick = callPackage ../development/ocaml-modules/magick { };
-+    magick = callPackage ../development/ocaml-modules/magick {
-+      imagemagick = pkgs.imagemagick6;
-+    };
- 
-     mariadb = callPackage ../development/ocaml-modules/mariadb {
-       inherit (pkgs) mariadb;
+   passthru = { inherit run; };
