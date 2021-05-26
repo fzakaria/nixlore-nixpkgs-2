@@ -1,31 +1,30 @@
-From: "nomeata" <nomeata@users.noreply.github.com>
+From: "bolasblack" <bolasblack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsMusl.ocamlPackages.ocaml: -r and -pie may not be used together
-Date: Wed, 26 May 2021 13:34:23 +0000
-Message-ID: <124476.c848774496@nixpkgs.nixlore.dev>
-In-Reply-To: <124476@nixpkgs.nixlore.dev>
-References: <124476@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asdf-vm: init at 0.8.1
+Date: Wed, 26 May 2021 13:39:04 +0000
+Message-ID: <124495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124476#issuecomment-848774496
-X-GitHub-Login: nomeata
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124495
+X-GitHub-Login: bolasblack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisecting points to 4e9dc46dea0ef8cf15c567fa863796bb23099d0b by @utsl42. Nathan, do you have a hunch?
-```
-commit 4e9dc46dea0ef8cf15c567fa863796bb23099d0b
-Author: Nathan Hawkins <utsl@utsl.org>
-Date:   Sat Oct 24 22:34:50 2020 +0000
+###### Motivation for this change
 
-    stdenv: Fix hardening default for pkgsMusl to reenable -pie
-    
-    defaultHardeningFlags is set to enable pie for Musl, but is not
-    actually used because the default is never put into
-    NIX_HARDENING_ENABLE. That still works for cases other than Musl
-    only because NIX_HARDENING_ENABLE is defaulted in the binutils and
-    cc-wrapper setup-hook.sh scripts.
+###### Things done
 
- pkgs/stdenv/generic/make-derivation.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124495
+base-commit: 33d42ad7cf2769ce6364ed4e52afa8e9d1439d58
