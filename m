@@ -1,34 +1,32 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "nshalman" <nshalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] podman: add systemd to rpath
-Date: Wed, 26 May 2021 16:09:43 +0000
-Message-ID: <124513.patch.cf199b9f094b@nixpkgs.nixlore.dev>
-In-Reply-To: <124513@nixpkgs.nixlore.dev>
-References: <124513@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] packet-cli: 0.3.0 -> 0.5.0
+Date: Wed, 26 May 2021 16:10:48 +0000
+Message-ID: <124514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124513/commits/cf199b9f094beb1a1d197886d7461937c6fc62f7
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124514
+X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/podman/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
-index c8b8467def5c..f392fd98c43b 100644
---- a/pkgs/applications/virtualization/podman/default.nix
-+++ b/pkgs/applications/virtualization/podman/default.nix
-@@ -75,6 +75,11 @@ buildGoModule rec {
-     runHook postInstall
-   '';
- 
-+  postFixup = lib.optionalString stdenv.isLinux ''
-+    RPATH=$(patchelf --print-rpath $out/bin/podman)
-+    patchelf --set-rpath "${lib.makeLibraryPath [ systemd ]}":$RPATH $out/bin/podman
-+  '';
-+
-   passthru.tests = { inherit (nixosTests) podman; };
- 
-   meta = with lib; {
+New release is available: https://github.com/packethost/packet-cli/releases/tag/0.5.0
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124514
+base-commit: e83f3eca21c14f943fc4224a5691a9af71adaade
