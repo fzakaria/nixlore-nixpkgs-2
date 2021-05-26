@@ -1,21 +1,15 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: stdenv-linux/setup: ./configure: /bin/sh: bad interpreter: No such file or directory
-Date: Wed, 26 May 2021 00:30:01 +0000
-Message-ID: <124372.c848370343@nixpkgs.nixlore.dev>
-In-Reply-To: <124372@nixpkgs.nixlore.dev>
-References: <124372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioesphomeapi: 2.7.0 -> 2.8.0
+Date: Wed, 26 May 2021 00:31:33 +0000
+Message-ID: <124443.c848370861@nixpkgs.nixlore.dev>
+In-Reply-To: <124443@nixpkgs.nixlore.dev>
+References: <124443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124372#issuecomment-848370343
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124443#issuecomment-848370861
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-> 
-> The fix in #124237 looks completely unrelated.
-> 
-> 
-
-Why do you think so. If the sandbox gets broken it would make sense it can't find /bin/sh anymore
+@GrahamcOfBorg test home-assistant
