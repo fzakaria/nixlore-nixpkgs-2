@@ -1,22 +1,36 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: disable flaky test in prometheus component
-Date: Wed, 26 May 2021 01:19:08 +0000
-Message-ID: <124444.rc639336164@nixpkgs.nixlore.dev>
-In-Reply-To: <124444.rc639333179@nixpkgs.nixlore.dev>
-References: <124444@nixpkgs.nixlore.dev> <124444.rc639333179@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant: TESTING, DON'T MERGE
+Date: Wed, 26 May 2021 01:24:37 +0000
+Message-ID: <124445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124444#discussion_r639336164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124445
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-> @@ -678,6 +678,8 @@ in with py.pkgs; buildPythonApplication rec {
->      "--deselect tests/components/shelly/test_config_flow.py::test_zeroconf_sleeping_device_error"
->      "--deselect tests/components/shelly/test_config_flow.py::test_zeroconf_sleeping_device_error"
->      "--deselect tests/components/shelly/test_config_flow.py::test_zeroconf_require_auth"
-> +    # prometheus/test_init.py: Flaky test case
 
-Added the full test log into the commit message and updated the comment to be more informative.
+###### Motivation for this change
+
+Getting more details for #124444
+
+This is a test to see if we can get the full log output from a failing
+test case called `test_view` in the prometheus component.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124445
+base-commit: 34fb933665525d84b3dc7e3813feda9e9c7b85fb
