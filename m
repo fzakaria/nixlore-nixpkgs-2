@@ -1,27 +1,27 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] (linux_testing_)bcachefs(-tools): 5.9.0-2020.11.20 -> 5.13-2021-07-08
-Date: Wed, 26 May 2021 11:53:35 +0000
-Message-ID: <123765.rc639652829@nixpkgs.nixlore.dev>
-In-Reply-To: <123765.rc635740631@nixpkgs.nixlore.dev>
-References: <123765@nixpkgs.nixlore.dev> <123765.rc635740631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] harfbuzz: cross compilation
+Date: Wed, 26 May 2021 13:08:20 +0000
+Message-ID: <123712.rc639708254@nixpkgs.nixlore.dev>
+In-Reply-To: <123712.patch.dd28a8617d76@nixpkgs.nixlore.dev>
+References: <123712@nixpkgs.nixlore.dev> <123712.patch.dd28a8617d76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123765#discussion_r639652829
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123712#discussion_r639708254
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-> @@ -1,18 +1,29 @@
+> diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
+> @@ -1,29 +1,43 @@
 > [...]
-> +      name = "bcachefs-${commit}";
-> +      patch = fetchpatch {
-> +        name = "bcachefs-${commit}.diff";
-> +        url = "https://evilpiepirate.org/git/bcachefs.git/rawdiff/?id=${commit}&id2=v${lib.versions.major kernel.version}.${lib.versions.minor kernel.version}";
-> +        sha256 = diffHash;
-> +      };
-> +      extraConfig = "BCACHEFS_FS m";
-> +    }; in [ bcachefs-patch ] ++ lib.remove bcachefs-patch kernelPatches;
+>  }:
+>  
+>  let
+>    version = "2.8.0";
+>    inherit (lib) optional optionals optionalString;
+>    mesonFeatureFlag = opt: b:
+>      "-D${opt}=${if b then "enabled" else "disabled"}";
+> +  withIntrospection = stdenv.buildPlatform == stdenv.hostPlatform;
 
-Maybe its not that tricky after all. It appears that `override` can also take a function (passing the original arguments). Not sure why its not documented. Can you try if https://github.com/NixOS/nixpkgs/pull/124486 does the trick?
+I'd rather call this `isNativeCompilation`, so it's clear we only enable introspection if compiling natively.
