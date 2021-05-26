@@ -1,17 +1,24 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libcouchbase: during the check phase, the build freezes
-Date: Wed, 26 May 2021 18:38:49 +0000
-Message-ID: <124479.c849026516@nixpkgs.nixlore.dev>
-In-Reply-To: <124479@nixpkgs.nixlore.dev>
-References: <124479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] wordpress: 5.6.2 -> 5.6.4
+Date: Wed, 26 May 2021 18:39:25 +0000
+Message-ID: <124517.c849026951@nixpkgs.nixlore.dev>
+In-Reply-To: <124517@nixpkgs.nixlore.dev>
+References: <124517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124479#issuecomment-849026516
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124517#issuecomment-849026951
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can't reproduce
+@mweinelt I think this is https://superuser.com/questions/554855/how-can-i-fix-a-broken-pipe-error so it should be "normal"
 
-Package was built locally, or downloaded from the cache.nixos.org?
+The underlying commands are like
+```bash
+  echo "define('AUTH_KEY', '`tr -dc a-zA-Z0-9 </dev/urandom | head -c 64`');" >> "/var/lib/wordpress/blog.pi.example.org/secret-keys.php"
+```
+Alternative would probably be something like:
+```bash
+head -c 32 /dev/urandom | base64 --wrap=0
+```
