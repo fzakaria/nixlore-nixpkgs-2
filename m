@@ -1,15 +1,34 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cowsay: 3.03+dfsg2 -> 3.0.4
-Date: Wed, 26 May 2021 15:14:53 +0000
-Message-ID: <124394.merged.1622042093@nixpkgs.nixlore.dev>
-In-Reply-To: <124394@nixpkgs.nixlore.dev>
-References: <124394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Conduit
+Date: Wed, 26 May 2021 15:15:40 +0000
+Message-ID: <124435.rc639827541@nixpkgs.nixlore.dev>
+In-Reply-To: <124435.patch.2aeea08ccb44@nixpkgs.nixlore.dev>
+References: <124435@nixpkgs.nixlore.dev> <124435.patch.2aeea08ccb44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124394
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r639827541
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b7fb215d4d8399772a4f3d6f00fab3747136f53.
+> diff --git a/nixos/modules/services/misc/matrix-conduit.nix b/nixos/modules/services/misc/matrix-conduit.nix
+> @@ -0,0 +1,168 @@
+> [...]
+> +          PrivateDevices = true;
+> +          PrivateMounts = true;
+> +          PrivateUsers = true;
+> +          RestrictAddressFamilies = "AF_INET AF_INET6";
+> +          RestrictNamespaces = true;
+> +          RestrictRealtime = true;
+> +          SystemCallArchitectures = "native";
+> +          SystemCallFilter = "@system-service";
+
+```suggestion
+          SystemCallFilter = [
+            "@system-service"
+            "~@privileged"
+          ];
+```
+
+One allow and one deny list is usually a good starting point. And excluding privileged is usually non-breaking as well.
