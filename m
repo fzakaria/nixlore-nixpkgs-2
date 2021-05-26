@@ -1,80 +1,61 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/20] ocamlPackages.findlib: fail if createFindlibDestdir is used
-Date: Wed, 26 May 2021 14:48:06 +0000
-Message-ID: <124504.patch.5c5c8ad09eb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/20] nix-template-rpm: remove ocamlExtra
+Date: Wed, 26 May 2021 14:48:07 +0000
+Message-ID: <124504.patch.6f151fa45ad1@nixpkgs.nixlore.dev>
 In-Reply-To: <124504@nixpkgs.nixlore.dev>
 References: <124504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124504/commits/5c5c8ad09eb11aa14cf809edac2eed27e34c5e16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124504/commits/6f151fa45ad15d3191efcc86623e90d357c4064d
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This notifies users of this feature that is has been removed with a
-descriptive error message as opposed to installPhase failing with an
-error message that was previously fixed by setting `createFindlibDestdir
-= true`.
+This only added createFindlibDestdir which isn't available anymore. A
+replacement preInstall hook makes little sense as most packages don't
+use the build style that required it anymore. Adjusting the script to
+dune packages is not something I'm interested in.
 
-See #121991 for the motivation for removing this. In short running `mkdir`
-as part of the shell hook fails if the store is mounted read only (as it
-usually is in `nix-shell`). Additionally we risk writing to store when
-we shouldn't (if the store happens to be mounted writable).
+Untested because the script no longer works as `rpm` is not available
+for Python 2.7.
 ---
- .../manual/from_md/release-notes/rl-2111.section.xml  | 11 +++++++++++
- nixos/doc/manual/release-notes/rl-2111.section.md     |  4 ++++
- pkgs/development/tools/ocaml/findlib/default.nix      |  6 +++++-
- 3 files changed, 20 insertions(+), 1 deletion(-)
+ pkgs/build-support/templaterpm/nix-template-rpm.py | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index 2874039e3f0c..bbf98c091404 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -784,6 +784,17 @@
-           this up.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          The <literal>createFindlibDestdir</literal> feature of the
-+          <literal>findlib</literal> setup hook has been removed in all
-+          ocaml package sets as it broke
-+          <literal>nix-shell -A</literal>. If you still need this,
-+          you’ll have to create <literal>$OCAMLFIND_DESTDIR</literal>
-+          manually in <literal>preInstall</literal> or similar from now
-+          on.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
- </section>
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index fe7a7326a402..a477c13f2b15 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -200,3 +200,7 @@ pt-services.clipcat.enable).
- - The [networking.wireless.iwd](options.html#opt-networking.wireless.iwd.enable) module has a new [networking.wireless.iwd.settings](options.html#opt-networking.wireless.iwd.settings) option.
+diff --git a/pkgs/build-support/templaterpm/nix-template-rpm.py b/pkgs/build-support/templaterpm/nix-template-rpm.py
+index db8c0f2064c2..f83017343ce2 100755
+--- a/pkgs/build-support/templaterpm/nix-template-rpm.py
++++ b/pkgs/build-support/templaterpm/nix-template-rpm.py
+@@ -219,13 +219,6 @@ class SPECTemplate(object):
+     out = '  installPhase = \'\'\n    ' + self.rewriteCommands(self.spec.install) + '\n    \'\';\n';
+     return out
  
- - The [services.syncoid.enable](options.html#opt-services.syncoid.enable) module now properly drops ZFS permissions after usage. Before it delegated permissions to whole pools instead of datasets and didn't clean up after execution. You can manually look this up for your pools by running `zfs allow your-pool-name` and use `zfs unallow syncoid your-pool-name` to clean this up.
-+
-+- The `createFindlibDestdir` feature of the `findlib` setup hook has been removed in all
-+  ocaml package sets as it broke `nix-shell -A`. If you still need this, you'll have to
-+  create `$OCAMLFIND_DESTDIR` manually in `preInstall` or similar from now on.
-diff --git a/pkgs/development/tools/ocaml/findlib/default.nix b/pkgs/development/tools/ocaml/findlib/default.nix
-index 2286c0945fcf..cf84ec607a1f 100644
---- a/pkgs/development/tools/ocaml/findlib/default.nix
-+++ b/pkgs/development/tools/ocaml/findlib/default.nix
-@@ -39,7 +39,11 @@ stdenv.mkDerivation rec {
-         fi
-         export OCAMLFIND_DESTDIR="''$out/lib/ocaml/${ocaml.version}/site-lib/"
-         if test -n "''${createFindlibDestdir-}"; then
--          mkdir -p $OCAMLFIND_DESTDIR
-+          echo "${placeholder "out"}:" \
-+            "createFindlibDestdir is no longer supported by the findlib setup hook." \
-+            "Instead create \$OCAMLFIND_DESTDIR manually in preInstall or similar." \
-+            >&2
-+          exit 100
-         fi
-     }
+-  @property
+-  def ocamlExtra(self):
+-    if "ocaml" in self.getBuildInputs("ALL"):
+-      return '  createFindlibDestdir = true;\n'
+-    else:
+-      return ''
+-
+ 
+   @property
+   def meta(self):
+@@ -243,7 +236,7 @@ class SPECTemplate(object):
+   def __str__(self):
+     head = '{lib, stdenv, fetchurl, ' + ', '.join(self.getBuildInputs("ALL")) + '}:\n\n'
+     head += 'stdenv.mkDerivation {\n'
+-    body = [ self.name, self.src, self.patch, self.buildInputs, self.configure, self.build, self.ocamlExtra, self.install, self.meta ]
++    body = [ self.name, self.src, self.patch, self.buildInputs, self.configure, self.build, self.install, self.meta ]
+     return head + '\n'.join(body)
+ 
+ 
+@@ -255,7 +248,7 @@ class SPECTemplate(object):
+     head += 'stdenv.mkDerivation {\n'
+     head += '  inherit (buildRootInput.'+self.rewriteName(self.spec.sourceHeader['name'])+') name version src;\n'
+     head += '  patches = buildRootInput.'+self.rewriteName(self.spec.sourceHeader['name'])+'.patches ++ [];\n\n'
+-    body = [ self.buildInputs, self.configure, self.build, self.ocamlExtra, self.install, self.meta ]
++    body = [ self.buildInputs, self.configure, self.build, self.install, self.meta ]
+     return head + '\n'.join(body)
+ 
  
