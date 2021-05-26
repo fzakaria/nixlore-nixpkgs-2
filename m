@@ -1,34 +1,30 @@
-From: "stephank" <stephank@users.noreply.github.com>
+From: =?utf-8?q?St=C3=A9phan_Kochen?= <git@stephank.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] SDL_Pango: fix darwin build
-Date: Wed, 26 May 2021 05:38:02 +0000
-Message-ID: <124452@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] SDL_Pango: fix darwin build
+Date: Wed, 26 May 2021 05:38:03 +0000
+Message-ID: <124452.patch.056d7221aadb@nixpkgs.nixlore.dev>
+In-Reply-To: <124452@nixpkgs.nixlore.dev>
+References: <124452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124452
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124452/commits/056d7221aadbca98a23fdadb3b2963d43433ac2d
 X-GitHub-Login: stephank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Hydra failure: https://hydra.nixos.org/build/143733592/log
-
-This hang happens because Hydra runs the job while logged out. The conftest for SDL 1 runs a small program that includes `SDL.h`, thus uses `SDL_main`, thus tries to boot AppKit. The actual application `main` is supposed to run from `applicationDidFinishLaunching`, but that never happens.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124452
-base-commit: c5bed409b29dfbf467a71fab9679cf189ccfa428
+ pkgs/development/libraries/SDL_Pango/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/libraries/SDL_Pango/default.nix b/pkgs/development/libraries/SDL_Pango/default.nix
+index 83afeaf2d67b..7c90092fe8dd 100644
+--- a/pkgs/development/libraries/SDL_Pango/default.nix
++++ b/pkgs/development/libraries/SDL_Pango/default.nix
+@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   preConfigure = "autoreconf -i -f";
++  configureFlags = lib.optional stdenv.isDarwin "--disable-sdltest";
+ 
+   nativeBuildInputs = [ pkg-config autoreconfHook ];
+   buildInputs = [ SDL pango ];
