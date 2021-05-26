@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aioesphomeapi: 2.7.0 -> 2.8.0
-Date: Wed, 26 May 2021 01:06:25 +0000
-Message-ID: <124443.merged.1621991185@nixpkgs.nixlore.dev>
-In-Reply-To: <124443@nixpkgs.nixlore.dev>
-References: <124443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: disable flaky test in prometheus component
+Date: Wed, 26 May 2021 01:08:50 +0000
+Message-ID: <124444.rc639333179@nixpkgs.nixlore.dev>
+In-Reply-To: <124444.patch.df1bf616aea4@nixpkgs.nixlore.dev>
+References: <124444@nixpkgs.nixlore.dev> <124444.patch.df1bf616aea4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124443
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124444#discussion_r639333179
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4381631c267d97a2169487e6017d2b65a1a114b6.
+> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+> @@ -678,6 +678,8 @@ in with py.pkgs; buildPythonApplication rec {
+>      "--deselect tests/components/shelly/test_config_flow.py::test_zeroconf_sleeping_device_error"
+>      "--deselect tests/components/shelly/test_config_flow.py::test_zeroconf_sleeping_device_error"
+>      "--deselect tests/components/shelly/test_config_flow.py::test_zeroconf_require_auth"
+> +    # prometheus/test_init.py: Flaky test case
+
+what is the error message? Might be worth including here.
