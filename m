@@ -1,17 +1,33 @@
-From: "hrhino" <hrhino@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] faust2: unstable-2020-08-27 -> 2.30.5, faustlive: unstable-dev-2020-08-03 -> 2.5.5
-Date: Wed, 26 May 2021 22:35:23 +0000
-Message-ID: <124063.r669585315@nixpkgs.nixlore.dev>
-In-Reply-To: <124063@nixpkgs.nixlore.dev>
-References: <124063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.soco: 0.21.2 -> 0.22.3
+Date: Wed, 26 May 2021 22:36:14 +0000
+Message-ID: <124553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124063#pullrequestreview-669585315
-X-GitHub-Login: hrhino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124553
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-can you please add yrself and possibly @pmahoney as maintainers of `faustlive` as well?
+###### Motivation for this change
+Update to latest upstream release 0.22.3
 
-also, PR title could be something like `faust2: unstable-2020-08-27 -> 2.30.5, faustlive: unstable-dev-2020-08-03 -> 2.5.5` like the commit messages
+Change log: https://github.com/SoCo/SoCo/releases
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124553
+base-commit: 2a6db4c056b66006804ec39d4185363d1d5f9658
