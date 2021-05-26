@@ -1,32 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.smlar: 2020-04-08 -> 2020-10-07
-Date: Wed, 26 May 2021 09:00:35 +0000
-Message-ID: <124470.c848599007@nixpkgs.nixlore.dev>
-In-Reply-To: <124470@nixpkgs.nixlore.dev>
-References: <124470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-vendor: init at 1.2.0
+Date: Wed, 26 May 2021 09:05:54 +0000
+Message-ID: <124422.rc639539875@nixpkgs.nixlore.dev>
+In-Reply-To: <124422.rc639255852@nixpkgs.nixlore.dev>
+References: <124422@nixpkgs.nixlore.dev> <124422.rc639255852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124470#issuecomment-848599007
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124422#discussion_r639539875
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124470` at 0c814df8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/version-management/git-and-tools/git-vendor/default.nix b/pkgs/applications/version-management/git-and-tools/git-vendor/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  meta = {
+> +    description = "A git command for managing vendored dependencies";
+> +    longDescription = ''
+> +      git-vendor is a wrapper around git-subtree commands for checking out and updating vendored dependencies.
+> +
+> +      By default git-vendor conforms to the pattern used for vendoring golang dependencies:
+> +
+> +          Dependencies are stored under vendor/ directory in the repo.
 
-  1 package built successfully:
-
-- postgresqlPackages.smlar (postgresql11Packages.smlar)
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/servers/sql/postgresql/ext/smlar.nix:17:3:
-```
-   |
-17 |   installPhase = ''
-   |   ^
-```
+thx
