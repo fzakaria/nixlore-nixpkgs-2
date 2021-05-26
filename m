@@ -1,30 +1,33 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zthrottle: init
-Date: Wed, 26 May 2021 18:09:42 +0000
-Message-ID: <124523.rc640009804@nixpkgs.nixlore.dev>
-In-Reply-To: <124523.patch.4fc765ed03ea@nixpkgs.nixlore.dev>
-References: <124523@nixpkgs.nixlore.dev> <124523.patch.4fc765ed03ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.xkcdpass: 1.17.6 -> 1.19.2
+Date: Wed, 26 May 2021 18:09:45 +0000
+Message-ID: <124525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124523#discussion_r640009804
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124525
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/zthrottle/default.nix b/pkgs/tools/misc/zthrottle/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "zthrottle";
-> +  version = "git-2017-7-24";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "anko";
-> +    repo = "zthrottle";
+###### Motivation for this change
+Update to latest upstream release 1.19.2
 
-```suggestion
-    repo = pname;
-```
-opinionated change :p
+Change log: https://github.com/redacted/XKCD-password-generator#changelog
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124525
+base-commit: d4b7485fb66b727f822a1b94129c2af57166eab0
