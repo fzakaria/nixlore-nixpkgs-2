@@ -1,15 +1,31 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lean: substitute release commit sha1 (so upstream oleans are compatible with nixpkgs lean)
-Date: Wed, 26 May 2021 16:09:14 +0000
-Message-ID: <124507.c848904298@nixpkgs.nixlore.dev>
-In-Reply-To: <124507@nixpkgs.nixlore.dev>
-References: <124507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] podman: replace LD_LIBRARY_PATH wrapper with patchelf
+Date: Wed, 26 May 2021 16:09:41 +0000
+Message-ID: <124513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124507#issuecomment-848904298
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124513
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess it would be better to set `GIT_SHA1` properly in `CMakeLists.txt` and let cmake substitute that in the two relevant files, in case other uses of `GIT_SHA1` are added in the future. However, that seems harder to do with `substituteInPlace`, and the last use of GIT_SHA1 was added in 2017 so I am not sure the extra generality buys us much.
+###### Motivation for this change
+this is a follow up of  #123997
+###### Things done
+although the previous pr did fix the issue around libsystemd, @dramforever suggests that there can be a cleaner approach by adding systemd to the rpath.
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124513
+base-commit: e83f3eca21c14f943fc4224a5691a9af71adaade
