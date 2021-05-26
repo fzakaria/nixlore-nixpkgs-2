@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "bolasblack" <bolasblack@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [21.05] pythonPackages.matplotlib: fix headless detection
-Date: Wed, 26 May 2021 12:48:31 +0000
-Message-ID: <124488.merged.1622033311@nixpkgs.nixlore.dev>
-In-Reply-To: <124488@nixpkgs.nixlore.dev>
-References: <124488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fn-cli: init at 0.6.6
+Date: Wed, 26 May 2021 12:51:19 +0000
+Message-ID: <124447.c848742701@nixpkgs.nixlore.dev>
+In-Reply-To: <124447@nixpkgs.nixlore.dev>
+References: <124447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124488
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124447#issuecomment-848742701
+X-GitHub-Login: bolasblack
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 677fab12a9186eb5ba7a8ccd1b6ac367ec29d060.
+Hi @legendofmiracles, thanks for your suggestion, I have resolved all the problems 😁
