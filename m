@@ -1,33 +1,29 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vieb: 4.5.1 -> 5.0.0
-Date: Wed, 26 May 2021 14:20:28 +0000
-Message-ID: <124503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vieb: 4.5.1 -> 5.0.0
+Date: Wed, 26 May 2021 14:20:29 +0000
+Message-ID: <124503.patch.3e9365aefb8a@nixpkgs.nixlore.dev>
+In-Reply-To: <124503@nixpkgs.nixlore.dev>
+References: <124503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124503/commits/3e9365aefb8aa43b677d0662b60fd324db2095ed
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-tested, application runs
-
-![May-26-2021-10:17-PM](https://user-images.githubusercontent.com/20619776/119676555-83b19500-be70-11eb-89bd-5f000e2f41ee.png)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124503
-base-commit: 3847a2a8595bba68214ac4b7e3da3fc00776989b
+ .../networking/browsers/vieb/default.nix      |    4 +-
+ .../networking/browsers/vieb/package.json     |   23 +-
+ .../networking/browsers/vieb/yarn.lock        | 2567 +++++------------
+ .../networking/browsers/vieb/yarn.nix         | 2096 ++++----------
+ 4 files changed, 1308 insertions(+), 3382 deletions(-)
+
+[nixlore: this patch is 307273 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/networking/browsers/vieb/default.nix b/pkgs/applications/networking/browsers/vieb/default.nix
+diff --git a/pkgs/applications/networking/browsers/vieb/package.json b/pkgs/applications/networking/browsers/vieb/package.json
+diff --git a/pkgs/applications/networking/browsers/vieb/yarn.lock b/pkgs/applications/networking/browsers/vieb/yarn.lock
+diff --git a/pkgs/applications/networking/browsers/vieb/yarn.nix b/pkgs/applications/networking/browsers/vieb/yarn.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/3e9365aefb8aa43b677d0662b60fd324db2095ed.patch
