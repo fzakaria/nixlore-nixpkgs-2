@@ -1,25 +1,30 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] bump R packages
-Date: Thu, 27 May 2021 20:46:16 +0000
-Message-ID: <121819.c849930211@nixpkgs.nixlore.dev>
-In-Reply-To: <121819@nixpkgs.nixlore.dev>
-References: <121819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [WIP] vscode-extensions: support multiple extension registries
+Date: Thu, 27 May 2021 21:06:29 +0000
+Message-ID: <121583.c849941452@nixpkgs.nixlore.dev>
+In-Reply-To: <121583@nixpkgs.nixlore.dev>
+References: <121583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121819#issuecomment-849930211
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121583#issuecomment-849941452
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 121819` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+If you'd want to reduce the review time this PR is taking, breaking it into parts might prove helpful.
 
-  7 packages built:
+Help me here to define the list of parts and order of it:
 
-- python38Packages.cnvkit
-- python38Packages.rpy2
-- python39Packages.cnvkit
-- python39Packages.rpy2
-- rstudioWrapper
-- sage
-- sageWithDoc
+[WIP] Outline:
+1) Define multiple registries abstraction.
+2) Move current VSCode registry to the new abstraction. (No OpenVSX.)
+3) CLI nix-prefetch-coderegistry-msmarketplace
+4) CLI nix-prefetch-coderegistry-openvsx
+5) Add OpenVSX registry.
+6) Add OpenVSX extensions.
+7) Routines for automating updating of MS registry.
+8) Routines for automating updating of OpenVSX registry.
+9) ?
+
+Thoughts?
