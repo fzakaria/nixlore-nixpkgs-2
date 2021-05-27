@@ -1,15 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pihole-ftl: init at 5.8.1
-Date: Thu, 27 May 2021 15:33:04 +0000
-Message-ID: <108055.c849732287@nixpkgs.nixlore.dev>
-In-Reply-To: <108055@nixpkgs.nixlore.dev>
-References: <108055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ovftool: init at 4.4.1
+Date: Thu, 27 May 2021 17:41:13 +0000
+Message-ID: <107599.merged.1622137273@nixpkgs.nixlore.dev>
+In-Reply-To: <107599@nixpkgs.nixlore.dev>
+References: <107599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108055#issuecomment-849732287
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107599
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not a problem. I know the feeling 😅. This PR has been open for a while, so there's no rush!
+Merged into master as f9b26b91a44df64e8e6c03ed2236c7f7b6a56d35.
