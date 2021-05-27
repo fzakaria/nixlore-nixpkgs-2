@@ -1,15 +1,26 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 102: mysql-8.0.22: 36 advisories [6.5]
+Subject: Vulnerability roundup 102: neomutt-20210205: 1 advisory [9.1]
 Date: Thu, 27 May 2021 16:58:28 +0000
-Message-ID: <124655.c849791538@nixpkgs.nixlore.dev>
-In-Reply-To: <124655@nixpkgs.nixlore.dev>
-References: <124655@nixpkgs.nixlore.dev>
+Message-ID: <124656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124655#issuecomment-849791538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124656
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #113475
+[search](https://search.nix.gsc.io/?q=neomutt&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=neomutt+in%3Apath&type=Code)
+
+* [ ] [CVE-2021-32055](https://nvd.nist.gov/vuln/detail/CVE-2021-32055) CVSSv3=9.1 (nixos-20.09, nixos-unstable)
+
+Scanned versions: nixos-20.09: 76ed24ceab9; nixos-unstable: ea7d4aa9b82.
+
+Cc @cstrahan
+Cc @erikryb
+Cc @jfrankenau
+Cc @ma27
+Cc @vrthra
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/124656
