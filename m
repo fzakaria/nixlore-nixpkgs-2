@@ -1,12 +1,12 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] (darwin) openjdk8: 8.0.202 -> 8.0.292
-Date: Thu, 27 May 2021 08:28:29 +0000
-Message-ID: <124576.patch.00090e0fa438@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] (darwin) openjdk11: 11.0.9 -> 11.0.11
+Date: Thu, 27 May 2021 08:28:30 +0000
+Message-ID: <124576.patch.1b006e331cd4@nixpkgs.nixlore.dev>
 In-Reply-To: <124576@nixpkgs.nixlore.dev>
 References: <124576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124576/commits/00090e0fa438010344e76766aad7d8852940afa6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124576/commits/1b006e331cd4f9ef21c2ed81d095f2e2dd502cc0
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,54 +14,50 @@ Content-Transfer-Encoding: 8bit
 
 Also adds aarch64-darwin support
 ---
- .../compilers/openjdk/darwin/8.nix            | 34 ++++++++++++++-----
- 1 file changed, 25 insertions(+), 9 deletions(-)
+ .../compilers/openjdk/darwin/11.nix           | 32 ++++++++++++++-----
+ 1 file changed, 24 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/darwin/8.nix b/pkgs/development/compilers/openjdk/darwin/8.nix
-index a5cd15817e9a..0941aa728ead 100644
---- a/pkgs/development/compilers/openjdk/darwin/8.nix
-+++ b/pkgs/development/compilers/openjdk/darwin/8.nix
-@@ -1,25 +1,43 @@
+diff --git a/pkgs/development/compilers/openjdk/darwin/11.nix b/pkgs/development/compilers/openjdk/darwin/11.nix
+index 6bcd79b274be..5dd979e5521a 100644
+--- a/pkgs/development/compilers/openjdk/darwin/11.nix
++++ b/pkgs/development/compilers/openjdk/darwin/11.nix
+@@ -1,5 +1,23 @@
 -{ lib, stdenv, fetchurl, unzip, setJavaClassPath, freetype }:
 +{ lib, stdenv, fetchurl, unzip, setJavaClassPath }:
  let
-+  # Details from https://www.azul.com/downloads/?version=java-8-lts&os=macos&package=jdk
++  # Details from https://www.azul.com/downloads/?version=java-11-lts&os=macos&package=jdk
 +  # Note that the latest build may differ by platform
 +  dist = {
 +    x86_64-darwin = {
 +      arch = "x64";
-+      zuluVersion = "8.54.0.21";
-+      jdkVersion = "8.0.292";
-+      sha256 = "1pgl0bir4r5v349gkxk54k6v62w241q7vw4gjxhv2g6pfq6hv7in";
++      zuluVersion = "11.48.21";
++      jdkVersion = "11.0.11";
++      sha256 = "0v0n7h7i04pvna41wpdq2k9qiy70sbbqzqzvazfdvgm3gb22asw6";
 +    };
 +
 +    aarch64-darwin = {
 +      arch = "aarch64";
-+      zuluVersion = "8.54.0.21";
-+      jdkVersion = "8.0.292";
-+      sha256 = "05w89wfjlfbpqfjnv6wisxmaf13qb28b2223f9264jyx30qszw1c";
++      zuluVersion = "11.48.21";
++      jdkVersion = "11.0.11";
++      sha256 = "066whglrxx81c95grv2kxdbvyh32728ixhml2v44ildh549n4lhc";
 +    };
 +  }."${stdenv.hostPlatform.system}";
 +
    jce-policies = fetchurl {
      # Ugh, unversioned URLs... I hope this doesn't change often enough to cause pain before we move to a Darwin source build of OpenJDK!
      url    = "http://cdn.azul.com/zcek/bin/ZuluJCEPolicies.zip";
-     sha256 = "0nk7m0lgcbsvldq2wbfni2pzq8h818523z912i7v8hdcij5s48c0";
+@@ -7,16 +25,16 @@ let
    };
  
--  jdk = stdenv.mkDerivation {
-+  jdk = stdenv.mkDerivation rec {
-     # @hlolli: Later version than 1.8.0_202 throws error when building jvmci.
-     # dyld: lazy symbol binding failed: Symbol not found: _JVM_BeforeHalt
-     # Referenced from: ../libjava.dylib Expected in: .../libjvm.dylib
--    name = "zulu1.8.0_202-8.36.0.1";
+   jdk = stdenv.mkDerivation rec {
+-    name = "zulu11.43.21-ca-jdk11.0.9";
 +    pname = "zulu${dist.zuluVersion}-ca-jdk";
 +    version = dist.jdkVersion;
  
      src = fetchurl {
--      url = "https://cdn.azul.com/zulu/bin/zulu8.36.0.1-ca-jdk8.0.202-macosx_x64.zip";
--      sha256 = "0s92l1wlf02vjx8dvrsla2kq7qwxnmgh325b38mgqy872016jm9p";
--      curlOpts = "-H Referer:https://www.azul.com/downloads/zulu/zulu-linux/";
+-      url = "https://cdn.azul.com/zulu/bin/${name}-macosx_x64.tar.gz";
+-      sha256 = "1j19fb5mwdkfn6y8wfsnvxsz6wfpcab4xv439fqssxy520n6q4zs";
+-      curlOpts = "-H Referer:https://www.azul.com/downloads/zulu/zulu-mac/";
 +      url = "https://cdn.azul.com/zulu/bin/zulu${dist.zuluVersion}-ca-jdk${dist.jdkVersion}-macosx_${dist.arch}.tar.gz";
 +      inherit (dist) sha256;
 +      curlOpts = "-H Referer:https://www.azul.com/downloads/zulu/";
@@ -72,11 +68,11 @@ index a5cd15817e9a..0941aa728ead 100644
  
      installPhase = ''
        mkdir -p $out
-@@ -44,8 +62,6 @@ let
+@@ -41,8 +59,6 @@ let
        mkdir -p $out/nix-support
        printWords ${setJavaClassPath} > $out/nix-support/propagated-build-inputs
  
--      install_name_tool -change /usr/X11/lib/libfreetype.6.dylib ${freetype}/lib/libfreetype.6.dylib $out/jre/lib/libfontmanager.dylib
+-      install_name_tool -change /usr/X11/lib/libfreetype.6.dylib ${freetype}/lib/libfreetype.6.dylib $out/lib/libfontmanager.dylib
 -
        # Set JAVA_HOME automatically.
        cat <<EOF >> $out/nix-support/setup-hook
