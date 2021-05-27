@@ -1,42 +1,484 @@
-From: "Arijit Basu" <sayanarijit@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xplr: 0.10.1 -> 0.13.0
-Date: Thu, 27 May 2021 06:34:36 +0000
-Message-ID: <124572.patch.d456d76237ff@nixpkgs.nixlore.dev>
-In-Reply-To: <124572@nixpkgs.nixlore.dev>
-References: <124572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.matplotlib: fix darwin qhull
+Date: Thu, 27 May 2021 06:35:25 +0000
+Message-ID: <124568.c849369135@nixpkgs.nixlore.dev>
+In-Reply-To: <124568@nixpkgs.nixlore.dev>
+References: <124568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124572/commits/d456d76237ffbf980bf6b6876ba5ba35f3d2427d
-X-GitHub-Login: sayanarijit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124568#issuecomment-849369135
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/xplr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 124568` at ceb35e4a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/xplr/default.nix b/pkgs/applications/misc/xplr/default.nix
-index 56553a80e912..57b906137275 100644
---- a/pkgs/applications/misc/xplr/default.nix
-+++ b/pkgs/applications/misc/xplr/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "xplr";
--  version = "0.10.1";
-+  version = "0.13.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    sha256 = "17x514pwbkzkkrd47a66a4iz3bxrxvm8hk5hphsfbhgzqfnf9iy7";
-+    sha256 = "0bhw690kq0agdj1421yay8jpd8p155nnq49hyj8q7d1yd3h09si9";
-   };
- 
-   buildInputs = lib.optional stdenv.isDarwin libiconv;
- 
--  cargoSha256 = "03y2fk174rdjvw8wdzwc0hhj0zqwpap7qcga51yhq877rgyxbxir";
-+  cargoSha256 = "1j6lzwxpkpmgqznhb3xlkkrnp9mz8q8d9j5vhb566pd2dac4k5c0";
- 
-   meta = with lib; {
-     description = "A hackable, minimal, fast TUI file explorer";
+  38 packages marked as broken and skipped:
+
+- cassandra_2_1
+- cassandra_2_2
+- deeptools
+- hydrus
+- impressive
+- odpdown
+- opentsdb
+- pig
+- polymake
+- processing
+- python38Packages.HTSeq
+- python38Packages.caffe
+- python38Packages.cnvkit
+- python38Packages.dask-xgboost
+- python38Packages.datashader
+- python38Packages.fipy
+- python38Packages.foundationdb51
+- python38Packages.foundationdb52
+- python38Packages.foundationdb60
+- python38Packages.foundationdb61
+- python38Packages.ignite
+- python38Packages.python-csxcad
+- python38Packages.python-openems
+- python38Packages.textacy
+- python39Packages.HTSeq
+- python39Packages.caffe
+- python39Packages.cnvkit
+- python39Packages.dask-xgboost
+- python39Packages.fipy
+- python39Packages.foundationdb51
+- python39Packages.foundationdb52
+- python39Packages.foundationdb60
+- python39Packages.foundationdb61
+- python39Packages.python-csxcad
+- python39Packages.python-openems
+- spark
+- spring
+- springLobby
+
+  17 packages failed to build:
+
+- python38Packages.dask-image <https://gist.github.com/42d31194cb1952b9222bcd3eee46111a>
+- python38Packages.descartes <https://gist.github.com/3c0046529441967488427c94dc955aba>
+- python38Packages.dftfit <https://gist.github.com/3b855f7a46d6a6622568319d5ea2ea09>
+- python38Packages.lammps-cython <https://gist.github.com/fd6d3ef2f847f9ed633c00e5503a9dcd>
+- python38Packages.mlxtend <https://gist.github.com/4c8db7209c6d0e5e2cfe5da7382a67c3>
+- python38Packages.pymatgen-lammps <https://gist.github.com/189db92f58861de05671fb837ca4a154>
+- python38Packages.rl-coach <https://gist.github.com/376a93607727efc673eaff2bc5edb8f7>
+- python38Packages.sklearn-deap <https://gist.github.com/ce661977fd0be367dc861428b0f2d071>
+- python38Packages.trackpy <https://gist.github.com/1969f2e571e97bbb67cda1c13bf9b5c2>
+- python39Packages.basemap <https://gist.github.com/cb3e94e1535db99cc08f0d3dd68d0869>
+- python39Packages.dask-image <https://gist.github.com/be702223286236964e3f77b9d3c8c06d>
+- python39Packages.descartes <https://gist.github.com/986044399e49d0cd296ee261f22d1718>
+- python39Packages.mlxtend <https://gist.github.com/973638bf300568527a17b141f01c2d3c>
+- python39Packages.pymatgen-lammps <https://gist.github.com/6710bf20cc817b5816b7fa636c53c345>
+- python39Packages.rl-coach <https://gist.github.com/7ca1378c2e3674d2afd28b25a40ddce6>
+- python39Packages.sklearn-deap <https://gist.github.com/72dc8c80821409e118a8928919fcd8fc>
+- python39Packages.trackpy <https://gist.github.com/fe30c22ba06e3581fcff0d65e23ef93a>
+
+  305 packages skipped due to time constraints:
+
+- DisnixWebService
+- R
+- abcl
+- adapta-gtk-theme
+- adoptopenjdk-icedtea-web
+- alloy (alloy5)
+- alloy4
+- amidst
+- antlr
+- antlr3 (antlr3_5)
+- ...
+
+  159 packages built successfully:
+
+- anki
+- ankisyncd
+- asciidoc-full-with-plugins
+- corrscope
+- datasette (python38Packages.datasette)
+- evillimiter
+- fdroidserver
+- flatcam
+- flent
+- fop
+- graph-cli
+- igraph
+- image-analyzer
+- jre8 (jre8_headless)
+- mavproxy
+- mnemosyne
+- psrecord
+- python38Packages.Pweave
+- python38Packages.androguard
+- python38Packages.ase
+- python38Packages.booleanoperations
+- python38Packages.castepxbin
+- python38Packages.colorcet
+- python38Packages.deap
+- python38Packages.defcon
+- python38Packages.dnachisel
+- python38Packages.dufte
+- python38Packages.fontmath
+- python38Packages.fontparts
+- python38Packages.fontpens
+- python38Packages.fonttools
+- python38Packages.glymur
+- python38Packages.gpy
+- python38Packages.gpyopt
+- python38Packages.holoviews
+- python38Packages.hvplot
+- python38Packages.hyppo
+- python38Packages.image-match
+- python38Packages.imagecorruptions
+- python38Packages.ipydatawidgets
+- python38Packages.ipympl
+- python38Packages.kmapper
+- python38Packages.librosa
+- python38Packages.lightning
+- python38Packages.markdown-it-py
+- python38Packages.matplotlib
+- python38Packages.mdit-py-plugins
+- python38Packages.memory_profiler
+- python38Packages.mplfinance
+- python38Packages.mutatormath
+- python38Packages.nbsmoke
+- python38Packages.nbval
+- python38Packages.osmpythontools
+- python38Packages.persim
+- python38Packages.phik
+- python38Packages.pims
+- python38Packages.pint
+- python38Packages.psautohint
+- python38Packages.pyalgotrade
+- python38Packages.pycm
+- python38Packages.pycocotools
+- python38Packages.pymatgen
+- python38Packages.pyregion
+- python38Packages.pyspice
+- python38Packages.pytest-astropy
+- python38Packages.pytest-astropy-header
+- python38Packages.pytest-mpl
+- python38Packages.pytest-regressions
+- python38Packages.python-igraph
+- python38Packages.pytomlpp
+- python38Packages.qcelemental
+- python38Packages.regional
+- python38Packages.ripser
+- python38Packages.scapy
+- python38Packages.scikit-fuzzy
+- python38Packages.scikit-tda
+- python38Packages.scikitimage
+- python38Packages.seaborn
+- python38Packages.showit
+- python38Packages.skidl
+- python38Packages.slicedimage
+- python38Packages.spyder-kernels_0_5
+- python38Packages.spyder_3
+- python38Packages.stytra
+- python38Packages.tadasets
+- python38Packages.ufoprocessor
+- python38Packages.vidstab
+- python38Packages.wordcloud
+- python39Packages.Pweave
+- python39Packages.androguard
+- python39Packages.ase
+- python39Packages.booleanoperations
+- python39Packages.castepxbin
+- python39Packages.colorcet
+- python39Packages.datasette
+- python39Packages.deap
+- python39Packages.defcon
+- python39Packages.dnachisel
+- python39Packages.dufte
+- python39Packages.fontmath
+- python39Packages.fontparts
+- python39Packages.fontpens
+- python39Packages.fonttools
+- python39Packages.glymur
+- python39Packages.gpy
+- python39Packages.gpyopt
+- python39Packages.holoviews
+- python39Packages.hvplot
+- python39Packages.image-match
+- python39Packages.imagecorruptions
+- python39Packages.ipydatawidgets
+- python39Packages.ipympl
+- python39Packages.kmapper
+- python39Packages.lightning
+- python39Packages.markdown-it-py
+- python39Packages.matplotlib
+- python39Packages.mdit-py-plugins
+- python39Packages.memory_profiler
+- python39Packages.mplfinance
+- python39Packages.mutatormath
+- python39Packages.nbsmoke
+- python39Packages.nbval
+- python39Packages.osmpythontools
+- python39Packages.persim
+- python39Packages.pims
+- python39Packages.pint
+- python39Packages.psautohint
+- python39Packages.pyalgotrade
+- python39Packages.pycm
+- python39Packages.pycocotools
+- python39Packages.pymatgen
+- python39Packages.pyregion
+- python39Packages.pyspice
+- python39Packages.pytest-astropy
+- python39Packages.pytest-astropy-header
+- python39Packages.pytest-mpl
+- python39Packages.pytest-regressions
+- python39Packages.python-igraph
+- python39Packages.pytomlpp
+- python39Packages.qcelemental
+- python39Packages.regional
+- python39Packages.ripser
+- python39Packages.scapy
+- python39Packages.scikit-fuzzy
+- python39Packages.scikitimage
+- python39Packages.seaborn
+- python39Packages.showit
+- python39Packages.skidl
+- python39Packages.slicedimage
+- python39Packages.spyder-kernels_0_5
+- python39Packages.spyder_3
+- python39Packages.tadasets
+- python39Packages.ufoprocessor
+- python39Packages.vidstab
+- python39Packages.wordcloud
+- scfbuild
+- tartube
+- visidata
+- xits-math
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 124568` at ceb35e4a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages marked as broken and skipped:
+
+- cassandra_2_1
+- cassandra_2_2
+- hadoop
+- hadoop_2_7
+- hadoop_2_8
+- hadoop_2_9
+- hydrus
+- impressive
+- linuxPackages_hardkernel_4_14.virtualbox
+- linuxPackages_hardkernel_latest.virtualbox
+- odpdown
+- opentsdb
+- pig
+- spark
+
+  20 packages failed to build:
+
+- python38Packages.descartes <https://gist.github.com/44dd61d6b64e5d30cd280ce4ba15fc86>
+- python38Packages.dftfit <https://gist.github.com/4f07ec687936bb166ab67fa9f36af910>
+- python38Packages.lammps-cython <https://gist.github.com/d91a63853afcbee19dd347a499354d1e>
+- python38Packages.mlxtend <https://gist.github.com/d7a5acd37d18e4a1983710f59d724a67>
+- python38Packages.pymatgen-lammps <https://gist.github.com/84a87ec39b27dfb8c608a064df8b4801>
+- python38Packages.rl-coach <https://gist.github.com/8bedb99db564532e64a0fe524e7816b1>
+- python38Packages.sklearn-deap <https://gist.github.com/7fcc43817f3e74404c21c1baf957d540>
+- python38Packages.textacy <https://gist.github.com/68d942385b148ef8456b1e72e3a4b2be>
+- python38Packages.trackpy <https://gist.github.com/440ebc542d812a5e7f51f3b343a21d22>
+- python39Packages.basemap <https://gist.github.com/a6c00ab8f9d75d8817bd8e8f99274ee6>
+- python39Packages.descartes <https://gist.github.com/57d04a3f51c97c7b081f575a875fce96>
+- python39Packages.geopandas <https://gist.github.com/c52e45e015b3a05a671ddb4738655f5e>
+- python39Packages.kmapper <https://gist.github.com/51d63af62210412fc9ae778e70fb12c3>
+- python39Packages.mlxtend <https://gist.github.com/9c7f8f321c5d2a34ec2ad238ca4ac371>
+- python39Packages.osmnx <https://gist.github.com/03e7a262aed1c90a9be728284a02d9ae>
+- python39Packages.pymatgen-lammps <https://gist.github.com/ed3c25e1f8413e29d5e4037f68c9efe1>
+- python39Packages.python-igraph <https://gist.github.com/95f9e1db3fee1419a1b54dbd2bd0368f>
+- python39Packages.rl-coach <https://gist.github.com/0cd1818f3cff39b6c0340193fd99f69a>
+- python39Packages.sklearn-deap <https://gist.github.com/97478c6d389a9aa5376396ef349378d6>
+- python39Packages.trackpy <https://gist.github.com/068a839ccd2addcf64a969cc9e4a2da0>
+
+  390 packages skipped due to time constraints:
+
+- DisnixWebService
+- R
+- abcl
+- adapta-gtk-theme
+- adoptopenjdk-icedtea-web
+- alloy (alloy5)
+- alloy4
+- amidst
+- antlr
+- antlr3 (antlr3_5)
+- ...
+
+  165 packages built successfully:
+
+- anki
+- ankisyncd
+- asciidoc-full-with-plugins
+- corrscope
+- datasette (python38Packages.datasette)
+- deeptools
+- evillimiter
+- fdroidserver
+- flatcam
+- flent
+- fop
+- graph-cli
+- igraph
+- image-analyzer
+- jre8
+- liberation-sans-narrow
+- liberation_ttf (liberation_ttf_v2)
+- mavproxy
+- mnemosyne
+- psrecord
+- pyspread
+- python38Packages.Pweave
+- python38Packages.androguard
+- python38Packages.ase
+- python38Packages.booleanoperations
+- python38Packages.castepxbin
+- python38Packages.colorcet
+- python38Packages.dask-image
+- python38Packages.deap
+- python38Packages.defcon
+- python38Packages.dufte
+- python38Packages.fipy
+- python38Packages.fontmath
+- python38Packages.fontparts
+- python38Packages.fontpens
+- python38Packages.fonttools
+- python38Packages.glymur
+- python38Packages.holoviews
+- python38Packages.hvplot
+- python38Packages.image-match
+- python38Packages.imagecorruptions
+- python38Packages.ipydatawidgets
+- python38Packages.ipympl
+- python38Packages.kmapper
+- python38Packages.librosa
+- python38Packages.lightning
+- python38Packages.markdown-it-py
+- python38Packages.matplotlib
+- python38Packages.mdit-py-plugins
+- python38Packages.memory_profiler
+- python38Packages.mplfinance
+- python38Packages.mutatormath
+- python38Packages.nbsmoke
+- python38Packages.nbval
+- python38Packages.osmpythontools
+- python38Packages.persim
+- python38Packages.phik
+- python38Packages.pims
+- python38Packages.pint
+- python38Packages.psautohint
+- python38Packages.pyalgotrade
+- python38Packages.pycm
+- python38Packages.pycocotools
+- python38Packages.pymatgen
+- python38Packages.pyregion
+- python38Packages.pyspice
+- python38Packages.pytest-astropy
+- python38Packages.pytest-astropy-header
+- python38Packages.pytest-mpl
+- python38Packages.pytest-regressions
+- python38Packages.python-csxcad
+- python38Packages.python-igraph
+- python38Packages.python-openems
+- python38Packages.pytomlpp
+- python38Packages.qcelemental
+- python38Packages.regional
+- python38Packages.ripser
+- python38Packages.scapy
+- python38Packages.scikit-bio
+- python38Packages.scikit-fuzzy
+- python38Packages.scikit-tda
+- python38Packages.scikitimage
+- python38Packages.seaborn
+- python38Packages.showit
+- python38Packages.skidl
+- python38Packages.slicedimage
+- spyder (python38Packages.spyder)
+- python38Packages.spyder-kernels_0_5
+- python38Packages.spyder_3
+- python38Packages.tadasets
+- python38Packages.ufoprocessor
+- python38Packages.vidstab
+- python38Packages.wordcloud
+- python39Packages.Pweave
+- python39Packages.androguard
+- python39Packages.ase
+- python39Packages.booleanoperations
+- python39Packages.castepxbin
+- python39Packages.colorcet
+- python39Packages.dask-image
+- python39Packages.datasette
+- python39Packages.deap
+- python39Packages.defcon
+- python39Packages.dnachisel
+- python39Packages.dufte
+- python39Packages.fipy
+- python39Packages.fontmath
+- python39Packages.fontparts
+- python39Packages.fontpens
+- python39Packages.fonttools
+- python39Packages.glymur
+- python39Packages.holoviews
+- python39Packages.hvplot
+- python39Packages.image-match
+- python39Packages.imagecorruptions
+- python39Packages.ipydatawidgets
+- python39Packages.ipympl
+- python39Packages.lightning
+- python39Packages.markdown-it-py
+- python39Packages.matplotlib
+- python39Packages.mdit-py-plugins
+- python39Packages.memory_profiler
+- python39Packages.mplfinance
+- python39Packages.mutatormath
+- python39Packages.nbsmoke
+- python39Packages.nbval
+- python39Packages.osmpythontools
+- python39Packages.persim
+- python39Packages.pims
+- python39Packages.pint
+- python39Packages.psautohint
+- python39Packages.pyalgotrade
+- python39Packages.pycm
+- python39Packages.pycocotools
+- python39Packages.pymatgen
+- python39Packages.pyregion
+- python39Packages.pyspice
+- python39Packages.pytest-astropy
+- python39Packages.pytest-astropy-header
+- python39Packages.pytest-mpl
+- python39Packages.pytest-regressions
+- python39Packages.python-csxcad
+- python39Packages.python-openems
+- python39Packages.pytomlpp
+- python39Packages.qcelemental
+- python39Packages.regional
+- python39Packages.ripser
+- python39Packages.scapy
+- python39Packages.scikit-bio
+- python39Packages.scikit-fuzzy
+- python39Packages.scikitimage
+- python39Packages.seaborn
+- python39Packages.showit
+- python39Packages.skidl
+- python39Packages.slicedimage
+- python39Packages.spyder-kernels_0_5
+- python39Packages.spyder_3
+- python39Packages.tadasets
+- python39Packages.ufoprocessor
+- python39Packages.vidstab
+- python39Packages.wordcloud
+- scfbuild
+- tartube
+- visidata
+- xits-math
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
