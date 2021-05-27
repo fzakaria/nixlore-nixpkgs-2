@@ -1,15 +1,17 @@
-From: "avdv" <avdv@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 101: file-roller-3.36.3: 1 advisory [3.9]
-Date: Thu, 27 May 2021 07:23:40 +0000
-Message-ID: <120373.c849401097@nixpkgs.nixlore.dev>
-In-Reply-To: <120373@nixpkgs.nixlore.dev>
-References: <120373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] neovimUtils: pass plugin config with plugin
+Date: Thu, 27 May 2021 08:12:45 +0000
+Message-ID: <120445.c849433055@nixpkgs.nixlore.dev>
+In-Reply-To: <120445@nixpkgs.nixlore.dev>
+References: <120445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120373#issuecomment-849401097
-X-GitHub-Login: avdv
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120445#issuecomment-849433055
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's the next step here? Since the PR https://github.com/NixOS/nixpkgs/pull/124471 is merged, should we close this ticket; or only after it gets merged into nixos-20.09 proper?
+Hahah, just my luck that I bumped a few things in my config at the same time as this broke things! Took a while to track down.
+
+The symptom was that although plugin configuration was being put in `init.nvim` the `extraConfig` configuration was not!
