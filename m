@@ -1,26 +1,20 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 102: neomutt-20210205: 1 advisory [9.1]
-Date: Thu, 27 May 2021 16:58:28 +0000
-Message-ID: <124656@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 102: networkmanager-0.9.8.10: 1 advisory [4.3]
+Date: Thu, 27 May 2021 16:58:29 +0000
+Message-ID: <124657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124657
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=neomutt&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=neomutt+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=networkmanager&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=networkmanager+in%3Apath&type=Code)
 
-* [ ] [CVE-2021-32055](https://nvd.nist.gov/vuln/detail/CVE-2021-32055) CVSSv3=9.1 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2020-10754](https://nvd.nist.gov/vuln/detail/CVE-2020-10754) CVSSv3=4.3 (nixos-unstable)
 
-Scanned versions: nixos-20.09: 76ed24ceab9; nixos-unstable: ea7d4aa9b82.
-
-Cc @cstrahan
-Cc @erikryb
-Cc @jfrankenau
-Cc @ma27
-Cc @vrthra
+Scanned versions: nixos-unstable: ea7d4aa9b82.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/124656
+GitHub: https://github.com/NixOS/nixpkgs/issues/124657
