@@ -1,15 +1,18 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Some tree-sitter grammars fail to build on darwin
-Date: Thu, 27 May 2021 20:41:02 +0000
-Message-ID: <124396.c849927125@nixpkgs.nixlore.dev>
-In-Reply-To: <124396@nixpkgs.nixlore.dev>
-References: <124396@nixpkgs.nixlore.dev>
+Subject: Re: ath11k_pci broken on 5.11.21
+Date: Thu, 27 May 2021 20:53:33 +0000
+Message-ID: <124340.c849934429@nixpkgs.nixlore.dev>
+In-Reply-To: <124340@nixpkgs.nixlore.dev>
+References: <124340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124396#issuecomment-849927125
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124340#issuecomment-849934429
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don’t have a MacOS to test it, but I will merge PRs that make the tests pass on our CI infrastructure.
+These issues seem related:
+
+- https://github.com/NixOS/nixpkgs/issues/119546
+- https://github.com/NixOS/nixpkgs/issues/123025
