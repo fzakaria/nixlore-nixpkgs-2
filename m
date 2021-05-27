@@ -1,21 +1,31 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.geojson-client: 0.5 -> 0.6
-Date: Thu, 27 May 2021 07:18:11 +0000
-Message-ID: <124144.c849397261@nixpkgs.nixlore.dev>
-In-Reply-To: <124144@nixpkgs.nixlore.dev>
-References: <124144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] GIS: random bumps
+Date: Thu, 27 May 2021 07:19:49 +0000
+Message-ID: <124299.rc640352048@nixpkgs.nixlore.dev>
+In-Reply-To: <124299.rc640247205@nixpkgs.nixlore.dev>
+References: <124299@nixpkgs.nixlore.dev> <124299.rc640247205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124144#issuecomment-849397261
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299#discussion_r640352048
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124144` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/librttopo/default.nix b/pkgs/development/libraries/librttopo/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "librttopo";
+> +  version = "1.1.0";
+> +
+> +  outputs = [ "out" "dev" ];
+> +
+> +  src = fetchFromGitHub {
+> +    githubBase = "git.osgeo.org/gitea";
 
-  3 packages built:
-
-- home-assistant
-- python38Packages.geojson-client
-- python39Packages.geojson-client
+Yes, it's compatible.
+I could add
+```
+fetchFromGitea = { domain, ... }@args: fetchFromGitHub (args // { githubBase = domain; })
+```
