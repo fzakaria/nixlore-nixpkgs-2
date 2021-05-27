@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 102: openvpn-2.5.0: 2 advisories [7.5]
-Date: Thu, 27 May 2021 23:01:27 +0000
-Message-ID: <124660.closed.1622156487@nixpkgs.nixlore.dev>
-In-Reply-To: <124660@nixpkgs.nixlore.dev>
-References: <124660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.uproot: init at 4.0.8
+Date: Thu, 27 May 2021 23:02:33 +0000
+Message-ID: <124557.c849996969@nixpkgs.nixlore.dev>
+In-Reply-To: <124557@nixpkgs.nixlore.dev>
+References: <124557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124660
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124557#issuecomment-849996969
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@GrahamcOfBorg build python38Packages.uproot python39Packages.uproot
