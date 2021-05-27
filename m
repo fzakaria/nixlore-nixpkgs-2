@@ -1,26 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: ati drivers are no longer supported by any kernel >=4.1
-Date: Thu, 27 May 2021 18:09:36 +0000
-Message-ID: <123972.c849836753@nixpkgs.nixlore.dev>
-In-Reply-To: <123972@nixpkgs.nixlore.dev>
-References: <123972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: fix creating ./result symlink for flakes
+Date: Thu, 27 May 2021 19:53:38 +0000
+Message-ID: <123720.c849898616@nixpkgs.nixlore.dev>
+In-Reply-To: <123720@nixpkgs.nixlore.dev>
+References: <123720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123972#issuecomment-849836753
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123720#issuecomment-849898616
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There shouldn't be a need to pick kernel packages from master.... as the kernel versions should be gettting updated in lockstep
+**Reminder: Please review!**
 
-```
-[11:06:57] jon@jon-desktop /home/jon/projects/nixpkgs (master)
-$ nix eval .#linuxPackages_5_10.kernel.version
-"5.10.37
-[11:07:30] jon@jon-desktop /home/jon/projects/nixpkgs (release-20.09)
-$ nix eval .#linuxPackages_5_10.kernel.version
-"5.10.37"
-```
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
 
-If a broken nvidia package is forcing people to choose, then we should fix that module.
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
