@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Izorkin" <Izorkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acl: 2.3.0 -> 2.3.1
-Date: Tue, 25 May 2021 19:40:36 +0000
-Message-ID: <119069.merged.1621971636@nixpkgs.nixlore.dev>
-In-Reply-To: <119069@nixpkgs.nixlore.dev>
-References: <119069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Add PeerTube package (v3.1.0), without module
+Date: Thu, 27 May 2021 18:42:31 +0000
+Message-ID: <119319.c849856404@nixpkgs.nixlore.dev>
+In-Reply-To: <119319@nixpkgs.nixlore.dev>
+References: <119319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119069
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119319#issuecomment-849856404
+X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 748ed197dc0d14cda8f71c258d6d5e3c15b1c04d.
+Version 3.2.0 released!
