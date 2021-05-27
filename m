@@ -1,42 +1,53 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "nbren12" <nbren12@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lz4: patch CVE-2021-3520 and null pointer dereference
-Date: Thu, 27 May 2021 04:43:43 +0000
-Message-ID: <124567.patch.2acd087dca93@nixpkgs.nixlore.dev>
-In-Reply-To: <124567@nixpkgs.nixlore.dev>
-References: <124567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.matplotlib: fix darwin qhull
+Date: Thu, 27 May 2021 04:57:52 +0000
+Message-ID: <124568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124567/commits/2acd087dca93a3b589721b3ec32d13d9150684bb
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124568
+X-GitHub-Login: nbren12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/compression/lz4/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/compression/lz4/default.nix b/pkgs/tools/compression/lz4/default.nix
-index e2bb98a4b805..94f739a6c532 100644
---- a/pkgs/tools/compression/lz4/default.nix
-+++ b/pkgs/tools/compression/lz4/default.nix
-@@ -14,6 +14,19 @@ stdenv.mkDerivation rec {
-     owner = pname;
-   };
- 
-+  patches = [
-+    (fetchpatch { # https://github.com/lz4/lz4/pull/972
-+      name = "CVE-2021-3520.patch";
-+      url = "https://github.com/lz4/lz4/commit/8301a21773ef61656225e264f4f06ae14462bca7.patch";
-+      sha256 = "0r1cwpqdkdc8im0pf2r5jp7mwwn69xcw405rrk7rc0mpjcp5ydfk";
-+    })
-+    (fetchpatch { # https://github.com/lz4/lz4/pull/973
-+      name = "avoid-null-pointer-dereference.patch";
-+      url = "https://github.com/lz4/lz4/commit/29a6a1f4941e7243241fe00d6c13b749fd6b60c2.patch";
-+      sha256 = "0v5yl5hd3qrfm3xm7m06j4b21qwllb4cqkjn2az7x1vnzqgpf8y7";
-+    })
-+  ];
-+
-   # TODO(@Ericson2314): Separate binaries and libraries
-   outputs = [ "bin" "out" "dev" ];
- 
+Matplotlib was not correctly linking against the qhull library, causing
+failing builds in downstream packages like cartopy
+(https://hydra.nixos.org/build/144122509). Here is an example of this error message
+```
+
+self = <matplotlib.tri.triangulation.Triangulation object at 0x1271530a0>
+x = array([-5.78687373, -5.15662016, -3.95340879])
+y = array([49.96191974, 50.59217331, 50.87865221])
+triangles = array([[0, 1, 2]], dtype=int32), mask = None
+
+    def __init__(self, x, y, triangles=None, mask=None):
+>       from matplotlib import _qhull
+E       ImportError: dlopen(/nix/store/swqaz9n5rxnykx5wl1mfmalcc17q4as6-python3.8-matplotlib-3.4.1/lib/python3.8/site-packages/matplotlib/_qhull.cpython-38-darwin.so, 2): Library not loaded: lib/libqhull_r.8.0.dylib
+E         Referenced from: /nix/store/swqaz9n5rxnykx5wl1mfmalcc17q4as6-python3.8-matplotlib-3.4.1/lib/python3.8/site-packages/matplotlib/_qhull.cpython-38-darwin.so
+E         Reason: image not found
+
+```
+ZHF: #122042
+
+This allow cartopy to build on Darwin.
+
+cc @jonringer @veprbl @mredaelli
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124568
+base-commit: 46fab2bfeef67e948a30861222bdba29e126ed25
