@@ -1,17 +1,25 @@
-From: "Chili-Man" <Chili-Man@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm: 3.5.4 -> 3.6.0
-Date: Thu, 27 May 2021 16:50:17 +0000
-Message-ID: <124596.r670419395@nixpkgs.nixlore.dev>
-In-Reply-To: <124596@nixpkgs.nixlore.dev>
-References: <124596@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 102: OctoPrint-1.4.2: 2 advisories [6.5]
+Date: Thu, 27 May 2021 16:52:02 +0000
+Message-ID: <124604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124596#pullrequestreview-670419395
-X-GitHub-Login: Chili-Man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124604
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+[search](https://search.nix.gsc.io/?q=OctoPrint&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=OctoPrint+in%3Apath&type=Code)
 
-Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>
+* [ ] [CVE-2021-32560](https://nvd.nist.gov/vuln/detail/CVE-2021-32560) CVSSv3=6.5 (nixos-20.09)
+* [ ] [CVE-2021-32561](https://nvd.nist.gov/vuln/detail/CVE-2021-32561) CVSSv3=6.1 (nixos-20.09)
+
+Scanned versions: nixos-20.09: 76ed24ceab9.
+
+Cc @WhittlesJr
+Cc @abbradar
+Cc @gebner
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/124604
