@@ -1,27 +1,21 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "evils" <evils@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] harfbuzz: cross compilation
-Date: Thu, 27 May 2021 21:05:35 +0000
-Message-ID: <123712.rc640965586@nixpkgs.nixlore.dev>
-In-Reply-To: <123712.rc639708254@nixpkgs.nixlore.dev>
-References: <123712@nixpkgs.nixlore.dev> <123712.rc639708254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop: set dbus default for firefox
+Date: Thu, 27 May 2021 21:45:59 +0000
+Message-ID: <123777.c849962947@nixpkgs.nixlore.dev>
+In-Reply-To: <123777@nixpkgs.nixlore.dev>
+References: <123777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123712#discussion_r640965586
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123777#issuecomment-849962947
+X-GitHub-Login: evils
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-> @@ -1,29 +1,43 @@
-> [...]
->  }:
->  
->  let
->    version = "2.8.0";
->    inherit (lib) optional optionals optionalString;
->    mesonFeatureFlag = opt: b:
->      "-D${opt}=${if b then "enabled" else "disabled"}";
-> +  withIntrospection = stdenv.buildPlatform == stdenv.hostPlatform;
+> Ok, so if we revert this we break wayland and if we keep it we break x11?
 
-Fine with me. Done.
+seems like it
+though i don't currently know of a way to make it work on X11 with this patch
+while it can be made to work on wayland without this patch
+
+so i'm going to open a revert PR
