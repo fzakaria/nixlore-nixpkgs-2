@@ -1,33 +1,35 @@
-From: "Evils" <evils.devils@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "element-desktop: set dbus default for firefox"
-Date: Thu, 27 May 2021 22:08:57 +0000
-Message-ID: <124703.patch.6377bc3662d4@nixpkgs.nixlore.dev>
-In-Reply-To: <124703@nixpkgs.nixlore.dev>
-References: <124703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.pyroon: init at 0.0.37
+Date: Thu, 27 May 2021 22:09:57 +0000
+Message-ID: <124704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124703/commits/6377bc3662d4b7e1ad0bc2811933c73219d70b27
-X-GitHub-Login: evils
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124704
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit becc715b8978f9fdf973da30637bbc5fc871fcf4.
----
- .../networking/instant-messengers/element/element-desktop.nix  | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
+Python library to interface with the Roon API
 
-diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-index 8c51750ad430..ea152fc22e65 100644
---- a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
-@@ -45,8 +45,7 @@ in mkYarnPackage rec {
- 
-     # executable wrapper
-     makeWrapper '${electron}/bin/electron' "$out/bin/${executableName}" \
--      --add-flags "$out/share/element/electron" \
--      --set-default MOZ_DBUS_REMOTE 1
-+      --add-flags "$out/share/element/electron"
-   '';
- 
-   # Do not attempt generating a tarball for element-web again.
+https://github.com/pavoni/pyroon
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124704
+base-commit: 7233acd515546107e5902a8fef6832f4f319390c
