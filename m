@@ -1,30 +1,44 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] goattracker,goattracker-stereo: 2.75 -> 2.76, 2.76 -> 2.77
-Date: Thu, 27 May 2021 07:18:21 +0000
-Message-ID: <124575@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] goattracker,goattracker-stereo: 2.75 -> 2.76, 2.76 -> 2.77
+Date: Thu, 27 May 2021 07:18:22 +0000
+Message-ID: <124575.patch.70dc16dec8d7@nixpkgs.nixlore.dev>
+In-Reply-To: <124575@nixpkgs.nixlore.dev>
+References: <124575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124575/commits/70dc16dec8d78b0aef50d069c5801a5be5f95eb1
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124575
-base-commit: a48d4bf159076106895df685e879aff235bcbff3
+ pkgs/applications/audio/goattracker/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/audio/goattracker/default.nix b/pkgs/applications/audio/goattracker/default.nix
+index 30bb4099233c..743417570c16 100644
+--- a/pkgs/applications/audio/goattracker/default.nix
++++ b/pkgs/applications/audio/goattracker/default.nix
+@@ -27,16 +27,16 @@ let
+ in stdenv.mkDerivation rec {
+   inherit pname;
+   version = if isStereo
+-    then "2.76"  # stereo
+-    else "2.75"; # normal
++    then "2.77"  # stereo
++    else "2.76"; # normal
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/goattracker2/GoatTracker_${version}${optionalString isStereo "_Stereo"}.zip";
+     sha256 = if isStereo
+-      then "12cz3780x5k047jqdv69n6rjgbfiwv67z850kfl4i37lxja432l7"  # stereo
+-      else "1km97nl7qvk6qc5l5j69wncbm76hf86j47sgzgr968423g0bxxlk"; # normal
++      then "1hiig2d152sv9kazwz33i56x1c54h5sh21ipkqnp6qlnwj8x1ksy"  # stereo
++      else "0d7a3han4jw4bwiba3j87racswaajgl3pj4sb5lawdqdxicv3dn1"; # normal
+   };
+-  sourceRoot = (if isStereo then "gt2stereo/trunk" else "goattrk2") + "/src";
++  sourceRoot = "src";
+ 
+   nativeBuildInputs = [ copyDesktopItems unzip imagemagick ];
+   buildInputs = [ SDL ];
