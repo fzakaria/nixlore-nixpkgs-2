@@ -1,17 +1,19 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: TradingView
-Date: Thu, 27 May 2021 21:06:46 +0000
-Message-ID: <124687.c849941601@nixpkgs.nixlore.dev>
-In-Reply-To: <124687@nixpkgs.nixlore.dev>
-References: <124687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.0.45 -> 6.0.46
+Date: Thu, 27 May 2021 21:06:53 +0000
+Message-ID: <124697.c849941667@nixpkgs.nixlore.dev>
+In-Reply-To: <124697@nixpkgs.nixlore.dev>
+References: <124697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124687#issuecomment-849941601
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124697#issuecomment-849941667
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doesn't look like it's open source and it's only available via snap package right now.
+Result of `nixpkgs-review pr 124697` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If this is not the case, can you please update the source URL and specify the license?
+  1 package built:
+
+- msf (metasploit)
