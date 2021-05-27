@@ -1,10 +1,12 @@
-From: "rgrinberg" <rgrinberg@users.noreply.github.com>
+From: "Rudi Grinberg" <me@rgrinberg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add ocamlformat_18_0 as a toplevel alias
-Date: Thu, 27 May 2021 06:58:52 +0000
-Message-ID: <124573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Add ocamlformat_18_0 as a toplevel alias
+Date: Thu, 27 May 2021 06:58:53 +0000
+Message-ID: <124573.patch.db9740579e85@nixpkgs.nixlore.dev>
+In-Reply-To: <124573@nixpkgs.nixlore.dev>
+References: <124573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124573/commits/db9740579e852ddf76888dfe748292c92868262e
 X-GitHub-Login: rgrinberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,17 +14,21 @@ Content-Transfer-Encoding: 8bit
 
 Consistent with all other ocamlformat versions
 
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Rudi Grinberg <me@rgrinberg.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124573
-base-commit: e6c78b6d8db88c8580579c7c00d01bf3ae573103
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 16496656714f..23bd1620b399 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11533,7 +11533,7 @@ in
+     ocamlformat # latest version
+     ocamlformat_0_11_0 ocamlformat_0_12 ocamlformat_0_13_0 ocamlformat_0_14_0
+     ocamlformat_0_14_1 ocamlformat_0_14_2 ocamlformat_0_14_3 ocamlformat_0_15_0
+-    ocamlformat_0_15_1 ocamlformat_0_16_0 ocamlformat_0_17_0;
++    ocamlformat_0_15_1 ocamlformat_0_16_0 ocamlformat_0_17_0 ocamlformat_0_18_0;
+ 
+   orc = callPackage ../development/compilers/orc { };
+ 
