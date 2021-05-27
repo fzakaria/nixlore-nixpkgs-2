@@ -1,15 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 102: bitcoin-0.21.1: 1 advisory [6.5]
-Date: Thu, 27 May 2021 20:40:19 +0000
-Message-ID: <124613.closed.1622148019@nixpkgs.nixlore.dev>
-In-Reply-To: <124613@nixpkgs.nixlore.dev>
-References: <124613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mbuffer: Clarify gpl3 license
+Date: Thu, 27 May 2021 20:49:16 +0000
+Message-ID: <124664.rc640956174@nixpkgs.nixlore.dev>
+In-Reply-To: <124664.patch.673b72e8696e@nixpkgs.nixlore.dev>
+References: <124664@nixpkgs.nixlore.dev> <124664.patch.673b72e8696e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124613
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124664#discussion_r640956174
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/tools/misc/mbuffer/default.nix b/pkgs/tools/misc/mbuffer/default.nix
+> @@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+>    meta = {
+>      homepage = "http://www.maier-komor.de/mbuffer.html";
+>      description  = "A tool for buffering data streams with a large set of unique features";
+> -    license = lib.licenses.gpl3;
+> +    license = lib.licenses.gpl3Only;
+
+The file headers say `GPLv3+`.
+
+```suggestion
+    license = lib.licenses.gpl3Plus;
+```
