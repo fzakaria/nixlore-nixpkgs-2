@@ -1,44 +1,29 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goattracker,goattracker-stereo: 2.75 -> 2.76, 2.76 -> 2.77
-Date: Thu, 27 May 2021 07:18:22 +0000
-Message-ID: <124575.patch.70dc16dec8d7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goattracker,goattracker-stereo: 2.75 -> 2.76, 2.76 -> 2.77
+Date: Thu, 27 May 2021 07:34:11 +0000
+Message-ID: <124575.c849407778@nixpkgs.nixlore.dev>
 In-Reply-To: <124575@nixpkgs.nixlore.dev>
 References: <124575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124575/commits/70dc16dec8d78b0aef50d069c5801a5be5f95eb1
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124575#issuecomment-849407778
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/goattracker/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 124575` at 70dc16de run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/goattracker/default.nix b/pkgs/applications/audio/goattracker/default.nix
-index 30bb4099233c..743417570c16 100644
---- a/pkgs/applications/audio/goattracker/default.nix
-+++ b/pkgs/applications/audio/goattracker/default.nix
-@@ -27,16 +27,16 @@ let
- in stdenv.mkDerivation rec {
-   inherit pname;
-   version = if isStereo
--    then "2.76"  # stereo
--    else "2.75"; # normal
-+    then "2.77"  # stereo
-+    else "2.76"; # normal
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/goattracker2/GoatTracker_${version}${optionalString isStereo "_Stereo"}.zip";
-     sha256 = if isStereo
--      then "12cz3780x5k047jqdv69n6rjgbfiwv67z850kfl4i37lxja432l7"  # stereo
--      else "1km97nl7qvk6qc5l5j69wncbm76hf86j47sgzgr968423g0bxxlk"; # normal
-+      then "1hiig2d152sv9kazwz33i56x1c54h5sh21ipkqnp6qlnwj8x1ksy"  # stereo
-+      else "0d7a3han4jw4bwiba3j87racswaajgl3pj4sb5lawdqdxicv3dn1"; # normal
-   };
--  sourceRoot = (if isStereo then "gt2stereo/trunk" else "goattrk2") + "/src";
-+  sourceRoot = "src";
- 
-   nativeBuildInputs = [ copyDesktopItems unzip imagemagick ];
-   buildInputs = [ SDL ];
+  2 packages built successfully:
+
+- goattracker
+- goattracker-stereo
+
+--------
+
+Result of `nixpkgs-review pr 124575` at 70dc16de run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- goattracker
+- goattracker-stereo
