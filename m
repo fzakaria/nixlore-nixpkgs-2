@@ -1,34 +1,32 @@
-From: "nbren12" <nbren12@users.noreply.github.com>
+From: "Noah D. Brenowitz" <nbren12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] backport jupyterlab darwin fixes
-Date: Thu, 27 May 2021 02:31:45 +0000
-Message-ID: <124565@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.jupyter_server: allow local networking
+Date: Thu, 27 May 2021 02:31:46 +0000
+Message-ID: <124565.patch.a2547d21ebbb@nixpkgs.nixlore.dev>
+In-Reply-To: <124565@nixpkgs.nixlore.dev>
+References: <124565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124565/commits/a2547d21ebbb42b3b3a12ea8c45b3b4aa2f3cc0d
 X-GitHub-Login: nbren12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport changes from #124101
-
-ZHF: #122042
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 1244ddc7c66e0a87bd0f1c16ddf7c23c1d42d9f3)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124565
-base-commit: e7e53babb62f4b9eeb138cc4d62d757c7b556588
+ pkgs/development/python-modules/jupyter_server/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/jupyter_server/default.nix b/pkgs/development/python-modules/jupyter_server/default.nix
+index e444b2ea3c0d..f90c521b553b 100644
+--- a/pkgs/development/python-modules/jupyter_server/default.nix
++++ b/pkgs/development/python-modules/jupyter_server/default.nix
+@@ -77,6 +77,8 @@ buildPythonPackage rec {
+     "test_delete"
+   ];
+ 
++  __darwinAllowLocalNetworking = true;
++
+   meta = with lib; {
+     description = "The backend—i.e. core services, APIs, and REST endpoints—to Jupyter web applications.";
+     homepage = "https://github.com/jupyter-server/jupyter_server";
