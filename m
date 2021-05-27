@@ -1,19 +1,23 @@
-From: "utdemir" <utdemir@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dockerTools: Allow omitting all store paths
-Date: Thu, 27 May 2021 04:48:12 +0000
-Message-ID: <124494.r669737839@nixpkgs.nixlore.dev>
-In-Reply-To: <124494@nixpkgs.nixlore.dev>
-References: <124494@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-raze: fix darwin
+Date: Thu, 27 May 2021 05:48:22 +0000
+Message-ID: <124343.rc640305042@nixpkgs.nixlore.dev>
+In-Reply-To: <124343.rc640264270@nixpkgs.nixlore.dev>
+References: <124343@nixpkgs.nixlore.dev> <124343.rc640264270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124494#pullrequestreview-669737839
-X-GitHub-Login: utdemir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124343#discussion_r640305042
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/rust/cargo-raze/default.nix b/pkgs/development/tools/rust/cargo-raze/default.nix
+> @@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
+>    buildInputs = [ curl libgit2 openssl ]
+>      ++ lib.optional stdenv.isDarwin Security;
+>  
+> -  doCheck = true;
+> +  doCheck = ! stdenv.isDarwin;
 
-I agree that it is an odd feature, but the change itself looks pretty minor, and since we already have a use case this is crucial for I don't see any reason why we shouldn't merge this.
-
-Reviewed-by: utdemir <utdemir@users.noreply.github.com>
+Testing it now.
