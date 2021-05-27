@@ -1,43 +1,21 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 102: gpac-1.0.1: 21 advisories [7.8]
-Date: Thu, 27 May 2021 16:52:33 +0000
-Message-ID: <124632@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 102: gradle-4.10.3: 2 advisories [7.8]
+Date: Thu, 27 May 2021 16:52:34 +0000
+Message-ID: <124633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124633
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=gpac&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gpac+in%3Apath&type=Code)
+[search](https://search.nix.gsc.io/?q=gradle&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=gradle+in%3Apath&type=Code)
 
-* [ ] [CVE-2020-35979](https://nvd.nist.gov/vuln/detail/CVE-2020-35979) CVSSv3=7.8 (nixos-unstable)
-* [ ] [CVE-2020-35980](https://nvd.nist.gov/vuln/detail/CVE-2020-35980) CVSSv3=7.8 (nixos-unstable)
-* [ ] [CVE-2020-35981](https://nvd.nist.gov/vuln/detail/CVE-2020-35981) CVSSv3=7.8 (nixos-unstable)
-* [ ] [CVE-2020-35982](https://nvd.nist.gov/vuln/detail/CVE-2020-35982) CVSSv3=7.8 (nixos-unstable)
-* [ ] [CVE-2021-29279](https://nvd.nist.gov/vuln/detail/CVE-2021-29279) CVSSv3=7.8 (nixos-unstable)
-* [ ] [CVE-2021-31254](https://nvd.nist.gov/vuln/detail/CVE-2021-31254) CVSSv3=7.8 (nixos-unstable)
-* [ ] [CVE-2021-31255](https://nvd.nist.gov/vuln/detail/CVE-2021-31255) CVSSv3=7.8 (nixos-unstable)
-* [ ] [CVE-2020-23930](https://nvd.nist.gov/vuln/detail/CVE-2020-23930) CVSSv3=5.5 (nixos-unstable)
-* [ ] [CVE-2021-30014](https://nvd.nist.gov/vuln/detail/CVE-2021-30014) CVSSv3=5.5 (nixos-unstable)
-* [ ] [CVE-2021-30015](https://nvd.nist.gov/vuln/detail/CVE-2021-30015) CVSSv3=5.5 (nixos-unstable)
-* [ ] [CVE-2021-30019](https://nvd.nist.gov/vuln/detail/CVE-2021-30019) CVSSv3=5.5 (nixos-unstable)
-* [ ] [CVE-2021-30020](https://nvd.nist.gov/vuln/detail/CVE-2021-30020) CVSSv3=5.5 (nixos-unstable)
-* [ ] [CVE-2021-30022](https://nvd.nist.gov/vuln/detail/CVE-2021-30022) CVSSv3=5.5 (nixos-unstable)
-* [ ] [CVE-2021-30199](https://nvd.nist.gov/vuln/detail/CVE-2021-30199) CVSSv3=5.5 (nixos-unstable)
-* [ ] [CVE-2021-31256](https://nvd.nist.gov/vuln/detail/CVE-2021-31256) CVSSv3=5.5 (nixos-unstable)
-* [ ] [CVE-2021-31257](https://nvd.nist.gov/vuln/detail/CVE-2021-31257) CVSSv3=5.5 (nixos-unstable)
-* [ ] [CVE-2021-31258](https://nvd.nist.gov/vuln/detail/CVE-2021-31258) CVSSv3=5.5 (nixos-unstable)
-* [ ] [CVE-2021-31259](https://nvd.nist.gov/vuln/detail/CVE-2021-31259) CVSSv3=5.5 (nixos-unstable)
-* [ ] [CVE-2021-31260](https://nvd.nist.gov/vuln/detail/CVE-2021-31260) CVSSv3=5.5 (nixos-unstable)
-* [ ] [CVE-2021-31261](https://nvd.nist.gov/vuln/detail/CVE-2021-31261) CVSSv3=5.5 (nixos-unstable)
-* [ ] [CVE-2021-31262](https://nvd.nist.gov/vuln/detail/CVE-2021-31262) CVSSv3=5.5 (nixos-unstable)
+* [ ] [CVE-2021-29428](https://nvd.nist.gov/vuln/detail/CVE-2021-29428) CVSSv3=7.8 (nixos-20.09, nixos-unstable)
+* [ ] [CVE-2021-29429](https://nvd.nist.gov/vuln/detail/CVE-2021-29429) CVSSv3=5.5 (nixos-20.09, nixos-unstable)
 
-Scanned versions: nixos-unstable: ea7d4aa9b82.
-
-Cc @bluescreen303
-Cc @mgdelacroix
+Scanned versions: nixos-20.09: 76ed24ceab9; nixos-unstable: ea7d4aa9b82.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/124632
+GitHub: https://github.com/NixOS/nixpkgs/issues/124633
