@@ -1,15 +1,27 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: error: ati drivers are no longer supported by any kernel >=4.1
-Date: Thu, 27 May 2021 20:54:52 +0000
-Message-ID: <123972.c849935106@nixpkgs.nixlore.dev>
-In-Reply-To: <123972@nixpkgs.nixlore.dev>
-References: <123972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] harfbuzz: cross compilation
+Date: Thu, 27 May 2021 21:05:35 +0000
+Message-ID: <123712.rc640965586@nixpkgs.nixlore.dev>
+In-Reply-To: <123712.rc639708254@nixpkgs.nixlore.dev>
+References: <123712@nixpkgs.nixlore.dev> <123712.rc639708254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123972#issuecomment-849935106
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123712#discussion_r640965586
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer the reason I was pulling kernel packages from master was because on stable the specific versions of binutils and elfutils conflict with each other. Specifically, I was running into this [issue](https://wiki.gentoo.org/wiki/Binutils_2.32_upgrade_notes/elfutils_0.175:_unable_to_initialize_decompress_status_for_section_.debug_info) when I was compiling the `vendor-reset` kernel module. Master's stdenv had a more recent version of binutils, fixing this issue. Maybe binutils will be bumped in the next release (I have not checked on this).
+> diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
+> @@ -1,29 +1,43 @@
+> [...]
+>  }:
+>  
+>  let
+>    version = "2.8.0";
+>    inherit (lib) optional optionals optionalString;
+>    mesonFeatureFlag = opt: b:
+>      "-D${opt}=${if b then "enabled" else "disabled"}";
+> +  withIntrospection = stdenv.buildPlatform == stdenv.hostPlatform;
+
+Fine with me. Done.
