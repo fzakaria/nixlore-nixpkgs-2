@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mediastreamer: 4.5.1 -> 4.5.15
-Date: Thu, 27 May 2021 06:43:53 +0000
-Message-ID: <124305.r669795595@nixpkgs.nixlore.dev>
-In-Reply-To: <124305@nixpkgs.nixlore.dev>
-References: <124305@nixpkgs.nixlore.dev>
+Subject: Re: kernel NULL pointer dereference with 5.11.21+
+Date: Thu, 27 May 2021 06:48:35 +0000
+Message-ID: <124403.c849377088@nixpkgs.nixlore.dev>
+In-Reply-To: <124403@nixpkgs.nixlore.dev>
+References: <124403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124305#pullrequestreview-669795595
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124403#issuecomment-849377088
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 124305 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
-
-- liblinphone
-- linphone
-- mediastreamer
-- mediastreamer-openh264
-- msilbc
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+What chipset do you have? I have a Dell XPS 13 9310 with AX201 chipset and on NixOS 20.09 with Kernel 5.11.21 ~~I have not yet observed any problems.~~ EDIT: Performance problems, see further below.
