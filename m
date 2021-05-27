@@ -1,22 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.markdown: explicit checkPhase
-Date: Thu, 27 May 2021 15:55:29 +0000
-Message-ID: <123529.c849748947@nixpkgs.nixlore.dev>
-In-Reply-To: <123529@nixpkgs.nixlore.dev>
-References: <123529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mediatomb: use ffmpeg instead of ffmpeg_3
+Date: Thu, 27 May 2021 15:59:46 +0000
+Message-ID: <123487.c849752095@nixpkgs.nixlore.dev>
+In-Reply-To: <123487@nixpkgs.nixlore.dev>
+References: <123487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123529#issuecomment-849748947
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123487#issuecomment-849752095
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
-
-Result of `nixpkgs-review pr 123529` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- python38Packages.markdown
+@schmittlauch I would rather remove it completely since the module already uses gerbera by default. We could keep it marked as insecure in 21.05 but remove it from master.
