@@ -1,32 +1,34 @@
-From: "Noah D. Brenowitz" <nbren12@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python3Packages.nbclassic: allow darwin network tests
-Date: Thu, 27 May 2021 02:31:48 +0000
-Message-ID: <124565.patch.c8a75ccf743f@nixpkgs.nixlore.dev>
-In-Reply-To: <124565@nixpkgs.nixlore.dev>
-References: <124565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/matrix-synapse: preload jemalloc
+Date: Thu, 27 May 2021 02:33:05 +0000
+Message-ID: <124566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124565/commits/c8a75ccf743f114f3a883d9a35ef5afc672e833e
-X-GitHub-Login: nbren12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124566
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f1096cd92c93f2d72d8daeaa87a3edc844b458eb)
----
- pkgs/development/python-modules/nbclassic/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/nbclassic/default.nix b/pkgs/development/python-modules/nbclassic/default.nix
-index 3644b4e48dd7..a6aa34a88ec8 100644
---- a/pkgs/development/python-modules/nbclassic/default.nix
-+++ b/pkgs/development/python-modules/nbclassic/default.nix
-@@ -28,6 +28,8 @@ buildPythonPackage rec {
-     pytest-tornasync
-   ];
- 
-+  __darwinAllowLocalNetworking = true;
-+
-   meta = with lib; {
-     description = "Jupyter lab environment notebook server extension.";
-     license = with licenses; [ bsd3 ];
+###### Motivation for this change
+
+This is the default in the upstreams docker image and claims to reduce
+memory fragmentation and overall usage.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124566
+base-commit: 789ffa23afd11dceb629beff5d6207c1f8d43f56
