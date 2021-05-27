@@ -1,86 +1,100 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.scikit-hep-testdata: init at 0.4.3
-Date: Thu, 27 May 2021 00:02:11 +0000
-Message-ID: <124557.patch.9d84a8463953@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.uproot: init at 4.0.8
+Date: Thu, 27 May 2021 00:02:12 +0000
+Message-ID: <124557.patch.fa0e4b7c418d@nixpkgs.nixlore.dev>
 In-Reply-To: <124557@nixpkgs.nixlore.dev>
 References: <124557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124557/commits/9d84a846395315d276eb73109e0d7d0767ddf0ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124557/commits/fa0e4b7c418df6e3d5f1514b43fde70a922b973a
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../scikit-hep-testdata/default.nix           | 47 +++++++++++++++++++
+ .../python-modules/uproot/default.nix         | 61 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/scikit-hep-testdata/default.nix
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/uproot/default.nix
 
-diff --git a/pkgs/development/python-modules/scikit-hep-testdata/default.nix b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
+diff --git a/pkgs/development/python-modules/uproot/default.nix b/pkgs/development/python-modules/uproot/default.nix
 new file mode 100644
-index 000000000000..281564601102
+index 000000000000..8a687534005e
 --- /dev/null
-+++ b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/uproot/default.nix
+@@ -0,0 +1,61 @@
 +{ lib
 +, fetchFromGitHub
-+, pythonAtLeast
 +, buildPythonPackage
-+, importlib-resources
-+, pyyaml
-+, requests
++, awkward
++, numpy
++, lz4
++, xxhash
++, zstandard
 +, pytestCheckHook
-+, setuptools-scm
++, scikit-hep-testdata
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "scikit-hep-testdata";
-+  version = "0.4.3";
-+  format = "pyproject";
++  pname = "uproot";
++  version = "4.0.8";
 +
-+  # fetch from github as we want the data files
-+  # https://github.com/scikit-hep/scikit-hep-testdata/issues/60
++  # fetch from github for tests
 +  src = fetchFromGitHub {
 +    owner = "scikit-hep";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-3uy2uZb0Y9nOHlXtsDd9LGALvTXl1ZQ6P3m2dQ2ceHo=";
++    repo = "uproot4";
++    rev = version;
++    sha256 = "sha256-E9BRgyMz+3Xl8Q1zsnVtvW44FXTqs29U1oK4te0myq4=";
 +  };
 +
-+  nativeBuildInputs = [
-+    setuptools-scm
-+  ];
 +  propagatedBuildInputs = [
-+    pyyaml
-+    requests
-+  ] ++ lib.optional (!pythonAtLeast "3.9") importlib-resources;
++    awkward
++    numpy
++    lz4
++    xxhash
++    zstandard
++  ];
 +
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  SKHEP_DATA = 1; # install the actual root files
-+
-+  doCheck = false; # tests require networking
-+  pythonImportsCheck = [ "skhep_testdata" ];
++  checkInputs = [
++    pytestCheckHook
++    scikit-hep-testdata
++  ];
++  preCheck = ''
++    export HOME="$(mktemp -d)"
++  '';
++  disabledTests = [
++    # tests that try to download files
++    "test_http"
++    "test_no_multipart"
++    "test_fallback"
++    "test_pickle_roundtrip_http"
++  ];
++  disabledTestPaths = [
++    # tests that try to download files
++    "tests/test_0066-fix-http-fallback-freeze.py"
++    "tests/test_0088-read-with-http.py"
++    "tests/test_0220-contiguous-byte-ranges-in-http.py"
++  ];
++  pythonImportsCheck = [ "uproot" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/scikit-hep/scikit-hep-testdata";
-+    description = "A common package to provide example files (e.g., ROOT) for testing and developing packages against";
++    homepage = "https://github.com/scikit-hep/uproot4";
++    description = "ROOT I/O in pure Python and Numpy";
 +    license = licenses.bsd3;
 +    maintainers = with maintainers; [ veprbl ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c87442d00883..ef27d31c615a 100644
+index ef27d31c615a..287073aa5bdd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7448,6 +7448,8 @@ in {
+@@ -8573,6 +8573,8 @@ in {
  
-   scikit-fuzzy = callPackage ../development/python-modules/scikit-fuzzy { };
+   upnpy = callPackage ../development/python-modules/upnpy { };
  
-+  scikit-hep-testdata = callPackage ../development/python-modules/scikit-hep-testdata { };
++  uproot = callPackage ../development/python-modules/uproot { };
 +
-   scikitimage = callPackage ../development/python-modules/scikit-image { };
+   uproot3 = callPackage ../development/python-modules/uproot3 { };
  
-   scikit-learn = callPackage ../development/python-modules/scikit-learn {
+   uproot3-methods = callPackage ../development/python-modules/uproot3-methods { };
