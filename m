@@ -1,31 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.uproot: init at 4.0.8
-Date: Thu, 27 May 2021 07:02:15 +0000
-Message-ID: <124557.rc640341361@nixpkgs.nixlore.dev>
-In-Reply-To: <124557.patch.9d84a8463953@nixpkgs.nixlore.dev>
-References: <124557@nixpkgs.nixlore.dev> <124557.patch.9d84a8463953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] singularity: 3.7.3 -> 3.7.4
+Date: Thu, 27 May 2021 07:04:22 +0000
+Message-ID: <124574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124557#discussion_r640341361
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124574
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scikit-hep-testdata/default.nix b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  ];
-> +  preCheck = ''
-> +    export HOME="$(mktemp -d)"
-> +  '';
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/scikit-hep/scikit-hep-testdata";
-> +    description = "A common package to provide example files (e.g., ROOT) for testing and developing packages against.";
+###### Motivation for this change
 
-No period at the end, see https://nixos.org/manual/nixpkgs/stable/#sec-standard-meta-attributes
+###### Things done
 
-```suggestion
-    description = "Common package to provide example files (e.g., ROOT) for testing and developing packages against";
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124574
+base-commit: e6c78b6d8db88c8580579c7c00d01bf3ae573103
