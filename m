@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] release-combined.tested: Add the Sway test
-Date: Thu, 27 May 2021 12:13:30 +0000
-Message-ID: <124582@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] release-combined.tested: Add the Sway test
+Date: Thu, 27 May 2021 12:13:31 +0000
+Message-ID: <124582.patch.294ae3fe8cbd@nixpkgs.nixlore.dev>
+In-Reply-To: <124582@nixpkgs.nixlore.dev>
+References: <124582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124582/commits/294ae3fe8cbde2fd0bad9a0192ae4d39a19df73e
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -26,22 +28,19 @@ have succeeded [0]. I'm actively maintaining the test and can look into
 build failures if I'm pinged.
 
 [0]: https://hydra.nixos.org/job/nixos/trunk-combined/nixos.tests.sway.x86_64-linux/all
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124582
-base-commit: bcdb2d69bbbdc44c29db36aec72ef36d6d44fc35
+ nixos/release-combined.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/release-combined.nix b/nixos/release-combined.nix
+index 34183c0ba9ff..ee3f3d19174e 100644
+--- a/nixos/release-combined.nix
++++ b/nixos/release-combined.nix
+@@ -147,6 +147,7 @@ in rec {
+         (onFullSupported "nixos.tests.sddm.default")
+         (onFullSupported "nixos.tests.shadow")
+         (onFullSupported "nixos.tests.simple")
++        (onFullSupported "nixos.tests.sway")
+         (onFullSupported "nixos.tests.switchTest")
+         (onFullSupported "nixos.tests.udisks2")
+         (onFullSupported "nixos.tests.xfce")
