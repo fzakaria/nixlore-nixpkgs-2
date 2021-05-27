@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] containerd: 1.5.0 -> 1.5.1
-Date: Wed, 26 May 2021 21:56:52 +0000
-Message-ID: <122942.c849147618@nixpkgs.nixlore.dev>
-In-Reply-To: <122942@nixpkgs.nixlore.dev>
-References: <122942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spot: init at 0.1.14
+Date: Thu, 27 May 2021 01:12:32 +0000
+Message-ID: <122599.merged.1622077952@nixpkgs.nixlore.dev>
+In-Reply-To: <122599@nixpkgs.nixlore.dev>
+References: <122599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122942#issuecomment-849147618
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122599
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there's also https://github.com/NixOS/nixpkgs/pull/123741
+Merged into master as afb2d5999c0a59792a93eca23be44135d218aa7f.
