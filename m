@@ -1,12 +1,12 @@
 From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] (darwin) openjdk11: 11.0.9 -> 11.0.11
-Date: Thu, 27 May 2021 08:28:30 +0000
-Message-ID: <124576.patch.1b006e331cd4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] (darwin) openjdk: 16.0.0 -> 16.0.1
+Date: Thu, 27 May 2021 08:28:31 +0000
+Message-ID: <124576.patch.4288adb8f66d@nixpkgs.nixlore.dev>
 In-Reply-To: <124576@nixpkgs.nixlore.dev>
 References: <124576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124576/commits/1b006e331cd4f9ef21c2ed81d095f2e2dd502cc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124576/commits/4288adb8f66d9bb80a28f281ade07e4ca529bf31
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,53 +14,53 @@ Content-Transfer-Encoding: 8bit
 
 Also adds aarch64-darwin support
 ---
- .../compilers/openjdk/darwin/11.nix           | 32 ++++++++++++++-----
- 1 file changed, 24 insertions(+), 8 deletions(-)
+ .../compilers/openjdk/darwin/default.nix      | 31 ++++++++++++++-----
+ 1 file changed, 23 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/compilers/openjdk/darwin/11.nix b/pkgs/development/compilers/openjdk/darwin/11.nix
-index 6bcd79b274be..5dd979e5521a 100644
---- a/pkgs/development/compilers/openjdk/darwin/11.nix
-+++ b/pkgs/development/compilers/openjdk/darwin/11.nix
+diff --git a/pkgs/development/compilers/openjdk/darwin/default.nix b/pkgs/development/compilers/openjdk/darwin/default.nix
+index 731ff4d56de2..509d1ab55227 100644
+--- a/pkgs/development/compilers/openjdk/darwin/default.nix
++++ b/pkgs/development/compilers/openjdk/darwin/default.nix
 @@ -1,5 +1,23 @@
 -{ lib, stdenv, fetchurl, unzip, setJavaClassPath, freetype }:
 +{ lib, stdenv, fetchurl, unzip, setJavaClassPath }:
  let
-+  # Details from https://www.azul.com/downloads/?version=java-11-lts&os=macos&package=jdk
++  # Details from https://www.azul.com/downloads/?version=java-16-sts&os=macos&package=jdk
 +  # Note that the latest build may differ by platform
 +  dist = {
 +    x86_64-darwin = {
 +      arch = "x64";
-+      zuluVersion = "11.48.21";
-+      jdkVersion = "11.0.11";
-+      sha256 = "0v0n7h7i04pvna41wpdq2k9qiy70sbbqzqzvazfdvgm3gb22asw6";
++      zuluVersion = "16.30.15";
++      jdkVersion = "16.0.1";
++      sha256 = "1jihn125dmxr9y5h9jq89zywm3z6rbwv5q7msfzsf2wzrr13jh0z";
 +    };
 +
 +    aarch64-darwin = {
 +      arch = "aarch64";
-+      zuluVersion = "11.48.21";
-+      jdkVersion = "11.0.11";
-+      sha256 = "066whglrxx81c95grv2kxdbvyh32728ixhml2v44ildh549n4lhc";
++      zuluVersion = "16.30.19";
++      jdkVersion = "16.0.1";
++      sha256 = "1i0bcjx3acb5dhslf6cabdcnd6mrz9728vxw9hb4al5y3f5fll4w";
 +    };
 +  }."${stdenv.hostPlatform.system}";
 +
    jce-policies = fetchurl {
      # Ugh, unversioned URLs... I hope this doesn't change often enough to cause pain before we move to a Darwin source build of OpenJDK!
      url    = "http://cdn.azul.com/zcek/bin/ZuluJCEPolicies.zip";
-@@ -7,16 +25,16 @@ let
+@@ -7,17 +25,16 @@ let
    };
  
    jdk = stdenv.mkDerivation rec {
--    name = "zulu11.43.21-ca-jdk11.0.9";
+-    pname = "zulu16.28.11-ca-jdk";
+-    version = "16.0.0";
 +    pname = "zulu${dist.zuluVersion}-ca-jdk";
 +    version = dist.jdkVersion;
  
      src = fetchurl {
--      url = "https://cdn.azul.com/zulu/bin/${name}-macosx_x64.tar.gz";
--      sha256 = "1j19fb5mwdkfn6y8wfsnvxsz6wfpcab4xv439fqssxy520n6q4zs";
--      curlOpts = "-H Referer:https://www.azul.com/downloads/zulu/zulu-mac/";
+-      url = "https://cdn.azul.com/zulu/bin/${pname}${version}-macosx_x64.tar.gz";
+-      sha256 = "6d47ef22dc56ce1f5a102ed39e21d9a97320f0bb786818e2c686393109d79bc5";
 +      url = "https://cdn.azul.com/zulu/bin/zulu${dist.zuluVersion}-ca-jdk${dist.jdkVersion}-macosx_${dist.arch}.tar.gz";
 +      inherit (dist) sha256;
-+      curlOpts = "-H Referer:https://www.azul.com/downloads/zulu/";
+       curlOpts = "-H Referer:https://www.azul.com/downloads/zulu/";
      };
  
      nativeBuildInputs = [ unzip ];
@@ -68,7 +68,7 @@ index 6bcd79b274be..5dd979e5521a 100644
  
      installPhase = ''
        mkdir -p $out
-@@ -41,8 +59,6 @@ let
+@@ -42,8 +59,6 @@ let
        mkdir -p $out/nix-support
        printWords ${setJavaClassPath} > $out/nix-support/propagated-build-inputs
  
