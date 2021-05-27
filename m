@@ -1,28 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] faust2: unstable-2020-08-27 -> 2.30.5, faustlive: unstable-dev-2020-08-03 -> 2.5.5
-Date: Thu, 27 May 2021 00:58:00 +0000
-Message-ID: <124063.rc640217330@nixpkgs.nixlore.dev>
-In-Reply-To: <124063.patch.efe166726f62@nixpkgs.nixlore.dev>
-References: <124063@nixpkgs.nixlore.dev> <124063.patch.efe166726f62@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.wit: init at 6.0.0
+Date: Thu, 27 May 2021 01:01:04 +0000
+Message-ID: <124548.rc640218237@nixpkgs.nixlore.dev>
+In-Reply-To: <124548.patch.d11c50e4cdaf@nixpkgs.nixlore.dev>
+References: <124548@nixpkgs.nixlore.dev> <124548.patch.d11c50e4cdaf@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124063#discussion_r640217330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124548#discussion_r640218237
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/faust/faust2.nix b/pkgs/applications/audio/faust/faust2.nix
-> @@ -20,13 +20,14 @@ with lib.strings;
+> diff --git a/pkgs/development/python-modules/wit/default.nix b/pkgs/development/python-modules/wit/default.nix
+> @@ -0,0 +1,15 @@
 > [...]
->  
->    src = fetchFromGitHub {
->      owner = "grame-cncm";
->      repo = "faust";
-> -    rev = "c10f316fa90f338e248787ebf55e3795c3a0d70e";
-> -    sha256 = "068pm04ddafbsj2r8akdpqyzb0m8mp9ql0rgi83hcqs4ndr8v7sb";
-> +    rev = version;
-> +    # sha256 = "13j1vkz2sdzs9fmmr9jy5cm9ll00lzapvhkkjsym1s3g91wlryl5";
+> +  version = "6.0.0";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "0y1m33anfsfd1aq4w2zz8s7c8ifhhxnvyxl75apaq37f8z0qlfqm";
+> +  };
+> +
+> +  propagatedBuildInputs =  [ requests prompt_toolkit ];
 
-```suggestion
-```
+Missing meta, checkPhase and importsCheck.
