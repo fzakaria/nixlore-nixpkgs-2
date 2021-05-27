@@ -1,15 +1,15 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Conduit
-Date: Thu, 27 May 2021 12:45:53 +0000
-Message-ID: <124435.c849603947@nixpkgs.nixlore.dev>
-In-Reply-To: <124435@nixpkgs.nixlore.dev>
-References: <124435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightspark: ffmpeg_3 -> ffmpeg
+Date: Thu, 27 May 2021 13:14:11 +0000
+Message-ID: <124330.c849624529@nixpkgs.nixlore.dev>
+In-Reply-To: <124330@nixpkgs.nixlore.dev>
+References: <124330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#issuecomment-849603947
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124330#issuecomment-849624529
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really don't like leaving prs open longer than they need to. Just leads to bit rot as soon as there are any treewide actions on master.
+@jchv Would you mind making the changes suggested by @r-rmcgibbo?
