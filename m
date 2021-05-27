@@ -1,39 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hstspreload: 2021.4.26 -> 2021.5.24
-Date: Thu, 27 May 2021 21:00:53 +0000
-Message-ID: <124696.patch.f262274b767d@nixpkgs.nixlore.dev>
-In-Reply-To: <124696@nixpkgs.nixlore.dev>
-References: <124696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] metasploit: 6.0.45 -> 6.0.46
+Date: Thu, 27 May 2021 21:03:11 +0000
+Message-ID: <124697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124696/commits/f262274b767d3fd7a92378aadce9d1942f60cc9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124697
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hstspreload/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 6.0.46
 
-diff --git a/pkgs/development/python-modules/hstspreload/default.nix b/pkgs/development/python-modules/hstspreload/default.nix
-index 90cb27be8433..7c2c7d66350a 100644
---- a/pkgs/development/python-modules/hstspreload/default.nix
-+++ b/pkgs/development/python-modules/hstspreload/default.nix
-@@ -6,14 +6,14 @@
- 
- buildPythonPackage rec {
-   pname = "hstspreload";
--  version = "2021.4.26";
-+  version = "2021.5.24";
-   disabled = isPy27;
- 
-   src = fetchFromGitHub {
-     owner = "sethmlarson";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-bjyOsZIsYE3xF2/imp+4HPOZzh5wIehAru/uqfijleE=";
-+    sha256 = "sha256-Z1v2p8kn0IO38Cgr4tUp2n3zAiQntkskS7kYPUakC5U=";
-   };
- 
-   # tests require network connection
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124697
+base-commit: 02f57a30199036539b3846da4af88993d4dc7d01
