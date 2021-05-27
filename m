@@ -1,19 +1,23 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "uri-canva" <uri-canva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unstable: unable to boot since 2021-05-14
-Date: Thu, 27 May 2021 09:01:48 +0000
-Message-ID: <124489.c849465888@nixpkgs.nixlore.dev>
-In-Reply-To: <124489@nixpkgs.nixlore.dev>
-References: <124489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-raze: fix darwin
+Date: Thu, 27 May 2021 09:09:50 +0000
+Message-ID: <124343.rc640434761@nixpkgs.nixlore.dev>
+In-Reply-To: <124343.rc640264270@nixpkgs.nixlore.dev>
+References: <124343@nixpkgs.nixlore.dev> <124343.rc640264270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124489#issuecomment-849465888
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124343#discussion_r640434761
+X-GitHub-Login: uri-canva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Try with:
+> diff --git a/pkgs/development/tools/rust/cargo-raze/default.nix b/pkgs/development/tools/rust/cargo-raze/default.nix
+> @@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
+>    buildInputs = [ curl libgit2 openssl ]
+>      ++ lib.optional stdenv.isDarwin Security;
+>  
+> -  doCheck = true;
+> +  doCheck = ! stdenv.isDarwin;
 
-```
-boot.kernelPackages = pkgs.linuxPackages_latest;
-```
+Same issue.
