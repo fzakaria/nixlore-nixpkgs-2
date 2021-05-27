@@ -1,27 +1,21 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] optparse-bash: Init at 2021-06-13
-Date: Thu, 27 May 2021 21:25:41 +0000
-Message-ID: <121937.rc640978442@nixpkgs.nixlore.dev>
-In-Reply-To: <121937.patch.7fc7a59e3c9c@nixpkgs.nixlore.dev>
-References: <121937@nixpkgs.nixlore.dev> <121937.patch.7fc7a59e3c9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [WIP] vscode-extensions: support multiple extension registries
+Date: Thu, 27 May 2021 21:50:10 +0000
+Message-ID: <121583.c849965168@nixpkgs.nixlore.dev>
+In-Reply-To: <121583@nixpkgs.nixlore.dev>
+References: <121583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121937#discussion_r640978442
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121583#issuecomment-849965168
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/optparse-bash/default.nix b/pkgs/development/libraries/optparse-bash/default.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +
-> +  checkInputs = [ bash ];
-> +
-> +  # `#!/usr/bin/env` isn't okay for OfBorg
-> +  # Need external bash to run
-> +  checkPhase = ''
-> +    bash ./sample_head.sh -v --file README.md
-> +  '';
+My thoughts/impressions on naming:
+* For the general abstraction 'extension registry' seems a preferable name over 'marketplace' which could be a reference for a Microsoft product/marketing offering and it's not as specific name and marketplace also relates to trading which is not the case.
+* I was considering 'code' to refer to both VSCode, Codium, or any other variant of it. But it did not seem right. Ideas?
+* Ideally we should avoid unnecessary abbreviations. It hinders reading. A long name is preferable over a hardly readable abbreviation.
+  * MKTPLC -> marketplace
 
-add: `runHook postCheck`
+Hope this is not too much nitpicking/bike shedding. :-)
