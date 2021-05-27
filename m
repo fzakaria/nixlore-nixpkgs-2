@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 102: fluidsynth-1.1.11: 1 advisory [5.5]
-Date: Thu, 27 May 2021 16:52:25 +0000
-Message-ID: <124624@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 102: fluidsynth-2.0.6: 1 advisory [5.5]
+Date: Thu, 27 May 2021 16:52:26 +0000
+Message-ID: <124625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124625
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Cc @cillianderoiste
 Cc @lovek323
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/124624
+GitHub: https://github.com/NixOS/nixpkgs/issues/124625
