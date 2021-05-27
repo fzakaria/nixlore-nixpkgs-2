@@ -1,36 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.prayer-times-calculator: 0.0.4 -> 0.0.5
-Date: Thu, 27 May 2021 21:18:06 +0000
-Message-ID: <124699@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.prayer-times-calculator: 0.0.4 -> 0.0.5
+Date: Thu, 27 May 2021 21:18:07 +0000
+Message-ID: <124699.patch.1273af13b415@nixpkgs.nixlore.dev>
+In-Reply-To: <124699@nixpkgs.nixlore.dev>
+References: <124699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124699
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124699/commits/1273af13b41556f9272883cc8d2b3aed63738268
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.0.5
-
-Change log: https://github.com/uchagani/prayer-times-calculator/compare/0.0.4...0.0.5
-
-- Related Home Assistant change: -
-- Target Home Assistant release: current (only dependency update, no code changes)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124699
-base-commit: 572eb44019605daee52760585084d2f31a1ec1ba
+ .../python-modules/prayer-times-calculator/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/prayer-times-calculator/default.nix b/pkgs/development/python-modules/prayer-times-calculator/default.nix
+index 758c52f1d4b5..9508cd0e435d 100644
+--- a/pkgs/development/python-modules/prayer-times-calculator/default.nix
++++ b/pkgs/development/python-modules/prayer-times-calculator/default.nix
+@@ -7,14 +7,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "prayer-times-calculator";
+-  version = "0.0.4";
++  version = "0.0.5";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "uchagani";
+     repo = pname;
+     rev = version;
+-    sha256 = "053wa0zzfflaxlllh6sxgnrqqx8qyv4jcj85fsiv6n608kw202d5";
++    sha256 = "sha256-wm1r0MK6dx0cJvyQ7ulxvGWyIrNiPV2RXJD/IuKP3+E=";
+   };
+ 
+   propagatedBuildInputs = [
