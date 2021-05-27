@@ -1,27 +1,17 @@
 From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] {dockbarx,xfce.xfce4-dockbarx-plugin}: update and fixes
-Date: Thu, 27 May 2021 13:00:53 +0000
-Message-ID: <121433.rc640600389@nixpkgs.nixlore.dev>
-In-Reply-To: <121433.rc640261237@nixpkgs.nixlore.dev>
-References: <121433@nixpkgs.nixlore.dev> <121433.rc640261237@nixpkgs.nixlore.dev>
+Date: Thu, 27 May 2021 13:04:22 +0000
+Message-ID: <121433.c849617416@nixpkgs.nixlore.dev>
+In-Reply-To: <121433@nixpkgs.nixlore.dev>
+References: <121433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121433#discussion_r640600389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121433#issuecomment-849617416
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/dockbarx/default.nix b/pkgs/applications/misc/dockbarx/default.nix
-> @@ -1,41 +1,84 @@
-> [...]
-> -python2Packages.buildPythonApplication rec {
-> -  ver = "0.93";
-> -  name = "dockbarx-${ver}";
-> +python3Packages.buildPythonApplication rec {
-> +  pname = "dockbarx";
-> +  version = "${ver}-${rev}";
-> +  ver = "1.0-beta";
-> +  rev = "d98020e";
+I am applying the same style of versioning used by the prior maintainer in `xfce4-dockbarx-plugin`.
 
-Done.
+For both packages in the source repository there is a `README.md` file that states a new version number, but it has not been released. This version is taken into consideration, together with the commit id.
