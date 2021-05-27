@@ -1,19 +1,21 @@
-From: "seqizz" <seqizz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kernel NULL pointer dereference with 5.11.21+
-Date: Thu, 27 May 2021 06:50:10 +0000
-Message-ID: <124403.c849378071@nixpkgs.nixlore.dev>
-In-Reply-To: <124403@nixpkgs.nixlore.dev>
-References: <124403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.geojson-client: 0.5 -> 0.6
+Date: Thu, 27 May 2021 07:18:11 +0000
+Message-ID: <124144.c849397261@nixpkgs.nixlore.dev>
+In-Reply-To: <124144@nixpkgs.nixlore.dev>
+References: <124144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124403#issuecomment-849378071
-X-GitHub-Login: seqizz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124144#issuecomment-849397261
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same:
-```
-~> lspci | grep -i network
-00:14.3 Network controller: Intel Corporation Wi-Fi 6 AX201 (rev 20)
-```
+Result of `nixpkgs-review pr 124144` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant
+- python38Packages.geojson-client
+- python39Packages.geojson-client
