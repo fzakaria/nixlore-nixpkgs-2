@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sublime-merge: 2047 -> 2056; sublime-merge-dev: 2046 -> 2055
-Date: Thu, 27 May 2021 01:55:56 +0000
-Message-ID: <121803.merged.1622080556@nixpkgs.nixlore.dev>
-In-Reply-To: <121803@nixpkgs.nixlore.dev>
-References: <121803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mosquitto: fix escaping, types, allow multiple listeners
+Date: Thu, 27 May 2021 05:17:51 +0000
+Message-ID: <121888.c849327723@nixpkgs.nixlore.dev>
+In-Reply-To: <121888@nixpkgs.nixlore.dev>
+References: <121888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121803
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121888#issuecomment-849327723
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 890c1f72d1ac00f600d8842878fa59100a850de9.
+You've put in a ton of effort @pennae - I need to take some time out to go through this properly and in detail to give it the attention it deserves. This will realistically only happen this weekend.
