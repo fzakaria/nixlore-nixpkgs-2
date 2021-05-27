@@ -1,43 +1,34 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] .github/workflows/nixos-manual.yml: add permisssions so action runs don't require approval
-Date: Thu, 27 May 2021 13:52:12 +0000
-Message-ID: <124586.patch.5c93500301e3@nixpkgs.nixlore.dev>
-In-Reply-To: <124586@nixpkgs.nixlore.dev>
-References: <124586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] erlang: main R23 -> R24
+Date: Thu, 27 May 2021 14:13:11 +0000
+Message-ID: <124587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124586/commits/5c93500301e3ce48012e8b36215357eddcd4d431
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124587
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/nixos-manual.yml | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/.github/workflows/nixos-manual.yml b/.github/workflows/nixos-manual.yml
-index 80ffc9c12be4..2a1c1c29738e 100644
---- a/.github/workflows/nixos-manual.yml
-+++ b/.github/workflows/nixos-manual.yml
-@@ -1,7 +1,9 @@
- name: NixOS manual checks
- 
-+permissions: read-all
-+
- on:
--  pull_request:
-+  pull_request_target:
-     branches-ignore:
-       - 'release-**'
-     paths:
-@@ -14,6 +16,9 @@ jobs:
-     if: github.repository_owner == 'NixOS'
-     steps:
-     - uses: actions/checkout@v2
-+      with:
-+        # pull_request_target checks out the base branch by default
-+        ref: refs/pull/${{ github.event.pull_request.number }}/merge
-     - uses: cachix/install-nix-action@v12
-     - name: Check DocBook files generated from Markdown are consistent
-       run: |
+Proposing to use erlang 24 as the main. It came out recently, but I feel it would be better to give us time to surface problems if any before the next release. I feel in general people using unstable do know what they get into.
+
+I'm sure this won't be a quick one and that things will break, so just opening this early.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124587
+base-commit: c8e32eddf825bdec9d510185357cb887622531f9
