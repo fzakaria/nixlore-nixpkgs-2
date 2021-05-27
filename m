@@ -1,35 +1,111 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openvpn-auth-ldap: 2.0.3+deb6.1 -> 2.0.4
-Date: Thu, 27 May 2021 21:15:17 +0000
-Message-ID: <124698@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openvpn-auth-ldap: 2.0.3+deb6.1 -> 2.0.4
+Date: Thu, 27 May 2021 21:15:18 +0000
+Message-ID: <124698.patch.f734a05c8c01@nixpkgs.nixlore.dev>
+In-Reply-To: <124698@nixpkgs.nixlore.dev>
+References: <124698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124698/commits/f734a05c8c01f54e14432c2adb92d9291c69bb18
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ZHF: #122042
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I didn't test whether this is actually functional.
-
-cc @NixOS/nixos-release-managers
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124698
-base-commit: 572eb44019605daee52760585084d2f31a1ec1ba
+ .../networking/openvpn/openvpn-auth-ldap.nix  | 61 +++++++------------
+ 1 file changed, 23 insertions(+), 38 deletions(-)
+
+diff --git a/pkgs/tools/networking/openvpn/openvpn-auth-ldap.nix b/pkgs/tools/networking/openvpn/openvpn-auth-ldap.nix
+index bb06479be30e..70dacddafc37 100644
+--- a/pkgs/tools/networking/openvpn/openvpn-auth-ldap.nix
++++ b/pkgs/tools/networking/openvpn/openvpn-auth-ldap.nix
+@@ -1,65 +1,50 @@
+-{ stdenv, lib, fetchFromGitHub, fetchpatch,
+-  autoreconfHook, re2c, openldap, openvpn, gnustep, check
++{ lib
++, stdenv
++, fetchFromGitHub
++, autoreconfHook
++, gnustep
++, re2c
++, openldap
++, openssl
++, openvpn
+ }:
+ 
+-let
+-  srcName = "openvpn-auth-ldap";
+-  srcVersion = "2.0.3";
+-  debianRev = "6.1";
+-
+-  fetchPatchFromDebian =
+-    {patch, sha256}:
+-    fetchpatch {
+-      inherit sha256;
+-      url = "http://sources.debian.net/data/main/o/${srcName}/${srcVersion}-${debianRev}/debian/patches/${patch}";
+-    };
+-in
+-
+ stdenv.mkDerivation rec {
+-  name = "${srcName}-${version}";
+-  version = "${srcVersion}+deb${debianRev}";
++  pname = "openvpn-auth-ldap";
++  version = "2.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "threerings";
+-    repo = srcName;
+-    rev = "auth-ldap-${srcVersion}";
+-    sha256 = "1v635ylzf5x3l3lirf3n6173q1w8g0ssjjkf27qqw98c3iqp63sq";
++    repo = "openvpn-auth-ldap";
++    rev = "auth-ldap-${version}";
++    sha256 = "1j30sygj8nm8wjqxzpb7pfzr3dxqxggswzxd7z5yk7y04c0yp1hb";
+   };
+ 
+-  patches = map fetchPatchFromDebian [
+-    {patch = "STARTTLS_before_auth.patch";
+-     sha256 = "02kky73mgx9jf16lpabppl271zyjn4a1160k8b6a0fax5ic8gbwk";}
+-    {patch = "gobjc_4.7_runtime.patch";
+-     sha256 = "0ljmdn70g5xp4kjcv59wg2wnqaifjdfdv1wlj356d10a7fzvxc76";}
+-    {patch = "openvpn_ldap_simpler_add_handler_4";
+-     sha256 = "0nha9mazp3dywbs1ywj8xi4ahzsjsasyrcic87v8c0x2nwl9kaa0";}
+-    {patch = "auth-ldap-gnustep.patch";
+-     sha256 = "053jni1s3pacpi2s43dkmk95j79ifh8rybjly13yy2dqffbasr31";}
+-  ];
+-
+   nativeBuildInputs = [
+     autoreconfHook
+-  ];
+-
+-  buildInputs = [
+-    check
+     gnustep.base
+     gnustep.libobjc
+     gnustep.make
++    re2c
++  ];
++
++  buildInputs = [
+     openldap
++    openssl
+     openvpn
+-    re2c
+   ];
+ 
+   configureFlags = [
+-    "--with-objc-runtime=modern"
++    "--with-objc-runtime=GNU"
+     "--with-openvpn=${openvpn}/include"
+     "--libdir=$(out)/lib/openvpn"
+   ];
+ 
++  doCheck = true;
++
+   preInstall = ''
+     mkdir -p $out/lib/openvpn $out/share/doc/openvpn/examples
+-    cp README $out/share/doc/openvpn/
++    cp README.md $out/share/doc/openvpn/
+     cp auth-ldap.conf $out/share/doc/openvpn/examples/
+   '';
+ 
