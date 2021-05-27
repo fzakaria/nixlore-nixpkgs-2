@@ -1,35 +1,96 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.pyroon: init at 0.0.37
-Date: Thu, 27 May 2021 22:09:57 +0000
-Message-ID: <124704@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pyroon: init at 0.0.37
+Date: Thu, 27 May 2021 22:09:58 +0000
+Message-ID: <124704.patch.2c24d2547744@nixpkgs.nixlore.dev>
+In-Reply-To: <124704@nixpkgs.nixlore.dev>
+References: <124704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124704/commits/2c24d254774413b1f5f0883ec0102312e9fc147b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python library to interface with the Roon API
-
-https://github.com/pavoni/pyroon
-
-This is a Home Assistant dependency.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124704
-base-commit: 7233acd515546107e5902a8fef6832f4f319390c
+ .../python-modules/pyroon/default.nix         | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyroon/default.nix
+
+diff --git a/pkgs/development/python-modules/pyroon/default.nix b/pkgs/development/python-modules/pyroon/default.nix
+new file mode 100644
+index 000000000000..c27c70be5895
+--- /dev/null
++++ b/pkgs/development/python-modules/pyroon/default.nix
+@@ -0,0 +1,57 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, fetchpatch
++, ifaddr
++, poetry-core
++, pythonOlder
++, requests
++, six
++, websocket_client
++}:
++
++buildPythonPackage rec {
++  pname = "pyroon";
++  version = "0.0.37";
++  format = "pyproject";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "pavoni";
++    repo = pname;
++    rev = version;
++    sha256 = "1hxr473z9h3kb91m3ygina58pfwfyjsv1yb29spxmnbzvk34rzzz";
++  };
++
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
++  propagatedBuildInputs = [
++    ifaddr
++    requests
++    six
++    websocket_client
++  ];
++
++  patches = [
++    # Switch to poetry-core, https://github.com/pavoni/pyroon/pull/43
++    (fetchpatch {
++      name = "use-peotry-core.patch";
++      url = "https://github.com/pavoni/pyroon/commit/16f890314683a6c2700fa4da5c937559e2e24bea.patch";
++      sha256 = "047bhimr72rwqqyjy7jkfzacdc2ycy81wbmgnvf7xyhgjw1jyvh5";
++    })
++  ];
++
++  # Tests require access to the Roon API
++  doCheck = false;
++
++  pythonImportsCheck = [ "roonapi" ];
++
++  meta = with lib; {
++    description = "Python library to interface with the Roon API";
++    homepage = "https://github.com/pavoni/pyroon";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 38ab293c872d..a8f2fc63f823 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6190,6 +6190,8 @@ in {
+ 
+   pyro-ppl = callPackage ../development/python-modules/pyro-ppl { };
+ 
++  pyroon = callPackage ../development/python-modules/pyroon { };
++
+   pyroute2 = callPackage ../development/python-modules/pyroute2 { };
+ 
+   pyrr = callPackage ../development/python-modules/pyrr { };
