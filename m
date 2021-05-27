@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "loewenheim" <loewenheim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.black: 20.8b1 -> 21.4b2
-Date: Thu, 27 May 2021 13:04:13 +0000
-Message-ID: <120684.r670154108@nixpkgs.nixlore.dev>
-In-Reply-To: <120684@nixpkgs.nixlore.dev>
-References: <120684@nixpkgs.nixlore.dev>
+Subject: Re: migrate away from ffmpeg_3
+Date: Thu, 27 May 2021 15:11:23 +0000
+Message-ID: <120705.c849716164@nixpkgs.nixlore.dev>
+In-Reply-To: <120705@nixpkgs.nixlore.dev>
+References: <120705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120684#pullrequestreview-670154108
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120705#issuecomment-849716164
+X-GitHub-Login: loewenheim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Please squash the commits into one.
+`pcsxr` is currently instantiated with `ffmpeg_2`, which is also marked as insecure.
