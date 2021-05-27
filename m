@@ -1,29 +1,26 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] Update step certificates and cli #124347
-Date: Thu, 27 May 2021 16:04:19 +0000
-Message-ID: <124594.c849755484@nixpkgs.nixlore.dev>
-In-Reply-To: <124594@nixpkgs.nixlore.dev>
-References: <124594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus: init partial kubernetes SD config
+Date: Thu, 27 May 2021 16:05:45 +0000
+Message-ID: <124588.rc640766855@nixpkgs.nixlore.dev>
+In-Reply-To: <124588.rc640752968@nixpkgs.nixlore.dev>
+References: <124588@nixpkgs.nixlore.dev> <124588.rc640752968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124594#issuecomment-849755484
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124588#discussion_r640766855
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124594` at a90b738d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/tests/prometheus.nix b/nixos/tests/prometheus.nix
+> @@ -60,6 +60,13 @@ in import ./make-test-python.nix {
+>                }
+>              ];
+>            }
+> +          {
+> +            job_name = "kubernetes-sd";
+> +            kubernetes_sd_configs = [{
+> +              role = "node";
+> +              api_server = "http://127.0.0.1:8001";
 
-  2 packages built successfully:
-
-- step-ca
-- step-cli
-
---------
-
-Result of `nixpkgs-review pr 124594` at a90b738d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- step-ca
-- step-cli
+Whoops, Sorry about that, I *did* read the PR description, but for some reason my brain didn't register it when writing this comment. Carry on!
