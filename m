@@ -1,59 +1,38 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "unclechu" <unclechu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "element-desktop: set dbus default for firefox"
-Date: Thu, 27 May 2021 22:26:30 +0000
-Message-ID: <124703.c849982067@nixpkgs.nixlore.dev>
-In-Reply-To: <124703@nixpkgs.nixlore.dev>
-References: <124703@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_Add_=E2=80=9Cjson2yaml=E2=80=9D_to_top-level?=
+Date: Thu, 27 May 2021 22:27:21 +0000
+Message-ID: <124706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124703#issuecomment-849982067
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124706
+X-GitHub-Login: unclechu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124703` at 6377bc36 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
-
-- element-desktop
-
-  3 suggestions:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-yarn is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:292:7:
+There is already `yaml2json` at top-level, it would be more convenient to also symmetrically have `json2yaml` at top-level. So instead of this:
+``` sh
+echo 'foo: 123' | nix run nixpkgs.yaml2json -c yaml2json | nix run nixpkgs.haskellPackages.json2yaml -c json2yaml
 ```
-    |
-292 |       buildInputs = [ yarn nodejs rsync ] ++ extraBuildInputs;
-    |       ^
+One would just write:
+``` sh
+echo 'foo: 123' | nix run nixpkgs.yaml2json -c yaml2json | nix run nixpkgs.json2yaml -c json2yaml
 ```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+###### Things done
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:332:7:
-```
-    |
-332 |       installPhase = attrs.installPhase or ''
-    |       ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-rsync is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:292:7:
-```
-    |
-292 |       buildInputs = [ yarn nodejs rsync ] ++ extraBuildInputs;
-    |       ^
-```
---------
-
-Result of `nixpkgs-review pr 124703` at 6377bc36 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- element-desktop
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124706
+base-commit: 8917ffe7232e1e9db23ec9405248fd1944d0b36f
