@@ -1,51 +1,26 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tests/{sway,cagebreak}: Disable on aarch64-linux
-Date: Thu, 27 May 2021 15:45:02 +0000
-Message-ID: <124598.patch.5e74829b72f0@nixpkgs.nixlore.dev>
-In-Reply-To: <124598@nixpkgs.nixlore.dev>
-References: <124598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/prometheus: init partial kubernetes SD config
+Date: Thu, 27 May 2021 15:48:55 +0000
+Message-ID: <124588.rc640752968@nixpkgs.nixlore.dev>
+In-Reply-To: <124588.patch.909a90e2a807@nixpkgs.nixlore.dev>
+References: <124588@nixpkgs.nixlore.dev> <124588.patch.909a90e2a807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124598/commits/5e74829b72f0fc0041fc7f7aeff94a267e7abc81
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124588#discussion_r640752968
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tests timeout on AArch64 (e.g. [0] and [1]), likely because the QEMU
-option "-vga virtio" isn't supported there (unfortunately I currently
-lack access to an AArch64 system with NixOS to investigate).
+> diff --git a/nixos/tests/prometheus.nix b/nixos/tests/prometheus.nix
+> @@ -60,6 +60,13 @@ in import ./make-test-python.nix {
+>                }
+>              ];
+>            }
+> +          {
+> +            job_name = "kubernetes-sd";
+> +            kubernetes_sd_configs = [{
+> +              role = "node";
+> +              api_server = "http://127.0.0.1:8001";
 
-This also affects the test for Cage but that one is already limited to
-x86_64-linux.
-
-[0]: https://hydra.nixos.org/build/144148809
-[1]: https://hydra.nixos.org/build/144103034
-
-(cherry picked from commit abb9ea73f7b2bd8d0862be47a0a1010d7644136b)
----
- nixos/tests/all-tests.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 032bcf949e73..e3f92ce451ce 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -53,7 +53,7 @@ in
-   caddy = handleTest ./caddy.nix {};
-   cadvisor = handleTestOn ["x86_64-linux"] ./cadvisor.nix {};
-   cage = handleTestOn ["x86_64-linux"] ./cage.nix {};
--  cagebreak = handleTest ./cagebreak.nix {};
-+  cagebreak = handleTestOn ["x86_64-linux"] ./cagebreak.nix {};
-   calibre-web = handleTest ./calibre-web.nix {};
-   cassandra_2_1 = handleTest ./cassandra.nix { testPackage = pkgs.cassandra_2_1; };
-   cassandra_2_2 = handleTest ./cassandra.nix { testPackage = pkgs.cassandra_2_2; };
-@@ -394,7 +394,7 @@ in
-   sssd-ldap = handleTestOn ["x86_64-linux"] ./sssd-ldap.nix {};
-   strongswan-swanctl = handleTest ./strongswan-swanctl.nix {};
-   sudo = handleTest ./sudo.nix {};
--  sway = handleTest ./sway.nix {};
-+  sway = handleTestOn ["x86_64-linux"] ./sway.nix {};
-   switchTest = handleTest ./switch-test.nix {};
-   sympa = handleTest ./sympa.nix {};
-   syncthing = handleTest ./syncthing.nix {};
+This is just a smoke test that the configuration is accept by nix, correct? E.g., there's nothing like a k8s cluster running here right?
