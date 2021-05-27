@@ -1,15 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "DieracDelta" <DieracDelta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] element-desktop: set dbus default for firefox
-Date: Thu, 27 May 2021 20:26:45 +0000
-Message-ID: <123777.c849918536@nixpkgs.nixlore.dev>
-In-Reply-To: <123777@nixpkgs.nixlore.dev>
-References: <123777@nixpkgs.nixlore.dev>
+Subject: Re: error: ati drivers are no longer supported by any kernel >=4.1
+Date: Thu, 27 May 2021 20:54:52 +0000
+Message-ID: <123972.c849935106@nixpkgs.nixlore.dev>
+In-Reply-To: <123972@nixpkgs.nixlore.dev>
+References: <123972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123777#issuecomment-849918536
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123972#issuecomment-849935106
+X-GitHub-Login: DieracDelta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, so if we revert this we break wayland and if we keep it we break x11?
+@jonringer the reason I was pulling kernel packages from master was because on stable the specific versions of binutils and elfutils conflict with each other. Specifically, I was running into this [issue](https://wiki.gentoo.org/wiki/Binutils_2.32_upgrade_notes/elfutils_0.175:_unable_to_initialize_decompress_status_for_section_.debug_info) when I was compiling the `vendor-reset` kernel module. Master's stdenv had a more recent version of binutils, fixing this issue. Maybe binutils will be bumped in the next release (I have not checked on this).
