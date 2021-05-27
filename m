@@ -1,17 +1,23 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tensorflow 2.4 depends on h5py 2.10 but is packaged with h5py 3.2
-Date: Thu, 27 May 2021 16:22:33 +0000
-Message-ID: <124599.c849768248@nixpkgs.nixlore.dev>
-In-Reply-To: <124599@nixpkgs.nixlore.dev>
-References: <124599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-install: ask which admin account to set password for
+Date: Thu, 27 May 2021 16:24:17 +0000
+Message-ID: <124602.rc640781463@nixpkgs.nixlore.dev>
+In-Reply-To: <124602.rc640765238@nixpkgs.nixlore.dev>
+References: <124602@nixpkgs.nixlore.dev> <124602.rc640765238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124599#issuecomment-849768248
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124602#discussion_r640781463
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/modules/config/users-groups.nix b/nixos/modules/config/users-groups.nix
+> @@ -574,6 +574,9 @@ in {
+>      # for backwards compatibility
+>      system.activationScripts.groups = stringAfter [ "users" ] "";
+>  
+> +    # Used in nixos-install
+> +    system.build.users-groups-spec = spec;
 
-https://discourse.nixos.org/t/overriding-a-dependency-of-a-package/13307/1
+This attribute is used later in `nixos/modules/system/activation/top-level.nix` to link `users-groups.json` file to `/nix/var/nix/profiles/system/users-groups.json`
