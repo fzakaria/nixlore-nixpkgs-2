@@ -1,22 +1,32 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "tokudan" <tokudan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 102: pgsync-0.6.6: 1 advisory [7.5]
-Date: Thu, 27 May 2021 16:58:35 +0000
-Message-ID: <124663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mbuffer: Clarify gpl3 license
+Date: Thu, 27 May 2021 17:01:18 +0000
+Message-ID: <124664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124663
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124664
+X-GitHub-Login: tokudan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[search](https://search.nix.gsc.io/?q=pgsync&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=pgsync+in%3Apath&type=Code)
+###### Motivation for this change
 
-* [ ] [CVE-2021-31671](https://nvd.nist.gov/vuln/detail/CVE-2021-31671) CVSSv3=7.5 (nixos-unstable)
+Clarification of the license
 
-Scanned versions: nixos-unstable: ea7d4aa9b82.
+###### Things done
 
-Cc @fabianhjr
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/124663
+GitHub: https://github.com/NixOS/nixpkgs/pull/124664
+base-commit: 8ed03bc71243f642a5d47cfc9b84b0592cf5d158
