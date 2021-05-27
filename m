@@ -1,34 +1,42 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Andrew Childs" <lorne@cons.org.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stdenv/darwin: add sigtool to extraNativeBuildInputs, tidy
-Date: Thu, 27 May 2021 05:36:11 +0000
-Message-ID: <124570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenv/darwin: remove gnu-config from extraNativeBuildInputs
+Date: Thu, 27 May 2021 05:36:12 +0000
+Message-ID: <124570.patch.da909479c9f0@nixpkgs.nixlore.dev>
+In-Reply-To: <124570@nixpkgs.nixlore.dev>
+References: <124570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124570/commits/da909479c9f0614f60d4cdf1a2d751c844c53454
 X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Building emacs on aarch64-darwin without explicitly adding "sigtool" to the emacs package.
-
-**Untested**
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This should only have been part of allowedRequisites.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124570
-base-commit: 89d917d0a9ef57efa0c7594fe5ee46a2d36612a2
+ pkgs/stdenv/darwin/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index efa19d2783e7..36aecdb793a6 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -145,14 +145,14 @@ in rec {
+ 
+         inherit config shell extraBuildInputs;
+ 
+-        extraNativeBuildInputs = extraNativeBuildInputs ++ lib.optionals doUpdateAutoTools [
+-          last.pkgs.updateAutotoolsGnuConfigScriptsHook last.pkgs.gnu-config
+-        ];
++        extraNativeBuildInputs = extraNativeBuildInputs
++          ++ lib.optionals doUpdateAutoTools [ last.pkgs.updateAutotoolsGnuConfigScriptsHook ];
+ 
+         allowedRequisites = if allowedRequisites == null then null else allowedRequisites ++ [
+           cc.expand-response-params cc.bintools
+         ] ++ lib.optionals doUpdateAutoTools [
+-          last.pkgs.updateAutotoolsGnuConfigScriptsHook last.pkgs.gnu-config
++          last.pkgs.updateAutotoolsGnuConfigScriptsHook
++          last.pkgs.gnu-config
+         ] ++ lib.optionals doSign [
+           last.pkgs.darwin.postLinkSignHook
+           last.pkgs.darwin.sigtool
