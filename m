@@ -1,59 +1,38 @@
 From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/prometheus: init kubernetes SD config
-Date: Thu, 27 May 2021 14:16:14 +0000
-Message-ID: <124588.patch.ac6ce2956fbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/prometheus: add kubernetes_sd_configs block
+Date: Thu, 27 May 2021 14:16:15 +0000
+Message-ID: <124588.patch.909a90e2a807@nixpkgs.nixlore.dev>
 In-Reply-To: <124588@nixpkgs.nixlore.dev>
 References: <124588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124588/commits/ac6ce2956fbd7afd7b2a8d8bef79ef213a565443
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124588/commits/909a90e2a807f2bfd4773def6c8d1b4831cc951e
 X-GitHub-Login: asymmetric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../monitoring/prometheus/default.nix         | 23 +++++++++++++++++++
- 1 file changed, 23 insertions(+)
+ nixos/tests/prometheus.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
-index e08f23d8eb04..3bc0088d5102 100644
---- a/nixos/modules/services/monitoring/prometheus/default.nix
-+++ b/nixos/modules/services/monitoring/prometheus/default.nix
-@@ -378,6 +378,10 @@ let
-         relevant Prometheus configuration docs</link> for more detail.
-       '';
- 
-+      kubernetes_sd_configs = mkOpt (types.listOf promTypes.kubernetes_sd_config) ''
-+        List of Kubernetes service discovery configurations.
-+      '';
-+
-       static_configs = mkOpt (types.listOf promTypes.static_config) ''
-         List of labeled target groups for this job.
-       '';
-@@ -613,6 +617,25 @@ let
-     };
-   };
- 
-+  promTypes.kubernetes_sd_config = types.submodule {
-+    options = {
-+      api_server = mkOpt types.str ''
-+        The API server address.
-+      '';
-+
-+      role = mkOption {
-+        type = types.enum [ "node" "service" "pod" "endpoints" "ingress" ];
-+        description = ''
-+          The Kubernetes role of entities that should be discovered.
-+        '';
-+      };
-+
-+      tls_config = mkOpt promTypes.tls_config ''
-+        Configures TLS settings.
-+      '';
-+    };
-+  };
-+
-   promTypes.relabel_config = types.submodule {
-     options = {
-       source_labels = mkOpt (types.listOf types.str) ''
+diff --git a/nixos/tests/prometheus.nix b/nixos/tests/prometheus.nix
+index 70ac78a4a468..44692b36bfac 100644
+--- a/nixos/tests/prometheus.nix
++++ b/nixos/tests/prometheus.nix
+@@ -60,6 +60,15 @@ in import ./make-test-python.nix {
+               }
+             ];
+           }
++          # This is only here to test the resulting configuration.
++          # No Kubernetes clusters are spun up.
++          {
++            job_name = "kubernetes-sd";
++            kubernetes_sd_configs = [{
++              role = "node";
++              api_server = "http://127.0.0.1:8001";
++            }];
++          }
+         ];
+         rules = [
+           ''
