@@ -1,21 +1,30 @@
-From: "peti" <peti@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: displaycal-3.8.9.3 depends on broken python2.7-Pillow-6.2.2
-Date: Thu, 27 May 2021 15:04:48 +0000
-Message-ID: <124590@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diff-so-fancy: 1.4.0 -> 1.4.1
+Date: Thu, 27 May 2021 15:04:49 +0000
+Message-ID: <124591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124590
-X-GitHub-Login: peti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124591
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`displaycal` is broken, because its dependency 'python27-Pillow` has been marked as insecure. To fix that, we need to upgrade `displaycal` to use python3 or we have to find some kind of patch for the old `Pillow` version:
+###### Motivation for this change
 
-~~~
-$ nix-build --no-out-link -A displaycal
-error: Package ‘python2.7-Pillow-6.2.2’ in /home/simons/src/nixpkgs/pkgs/development/python-modules/pillow/6.nix:19 is marked as insecure, refusing to evaluate.
-~~~
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/124590
+GitHub: https://github.com/NixOS/nixpkgs/pull/124591
+base-commit: d8638f1c7f57ab06e11575ac80868c9adeee4068
