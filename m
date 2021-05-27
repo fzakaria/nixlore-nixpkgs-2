@@ -1,29 +1,29 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [WIP] vscode-extensions: support multiple extension registries
-Date: Thu, 27 May 2021 17:21:54 +0000
-Message-ID: <121583.c849806161@nixpkgs.nixlore.dev>
-In-Reply-To: <121583@nixpkgs.nixlore.dev>
-References: <121583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.qiskit: 0.25.0 -> 0.26.2
+Date: Thu, 27 May 2021 17:54:33 +0000
+Message-ID: <121606.c849825912@nixpkgs.nixlore.dev>
+In-Reply-To: <121606@nixpkgs.nixlore.dev>
+References: <121606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121583#issuecomment-849806161
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121606#issuecomment-849825912
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1) As hash differs between extension registries. And some people might choose to use MS VSCode (it's possible, right?) and use MS registry or even a new different registry might come along (since open-vsx is not neutral, [forbids GPL](https://www.eclipse.org/legal/licenses.php#nonapproved), requires GitHub etc.).
-1.1) Shouldn't extension hash be kept for each extension registry?
-1.2) Can [VSCode package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vscode/vscode.nix) still legally use Microsoft Marketplace?
+> 
+> 
+> You will need to add it to qiskit's `nativeBuildInputs` as well.
 
----
+That doesn't make sense. Here are their setup files:
+* qiskit-aer: https://github.com/Qiskit/qiskit-aer/blob/0.8.2/setup.py
+* qiskit: https://github.com/Qiskit/qiskit/blob/0.26.2/setup.py. Qiskit effectively only requires the subpackages (``-terra, -aer, -aqua, -ignis``).
 
-2) On my last review attempt I stopped on an issue on my host (unrelated to this PR), when listing extensions using codium it would error: `codium --list-extensions`
+Specifically, ``pybind11`` is listed as both a ``setup_requirement`` and an ``install_requirement`` for ``qiskit-aer`` **only**, with the caveat that they admit that it's not strictly an install requirement. https://github.com/Qiskit/qiskit-aer/blob/629374cf0d1333e2f1c2f4fd38d2790d76f91911/setup.py#L72-L75. Why would we package it differently than what the original developers explicitly intended?
+
+I have a clean build via ``nix-review`` on x86-64-linux without the changes you are suggesting @dotlambda.
 ```
-Error: Trying to add a disposable to a DisposableStore that has already been disposed of. The added object will be leaked!
-    at u.add (/nix/store/88jzhxkcdry21snb7x22zlk8xxl0kj46-vscodium-1.56.2/lib/vscode/resources/app/out/vs/code/node/cli.js:6:4076)
-    at f._register (/nix/store/88jzhxkcdry21snb7x22zlk8xxl0kj46-vscodium-1.56.2/lib/vscode/resources/app/out/vs/code/node/cli.js:6:4479)
-    at f.startWatching (/nix/store/88jzhxkcdry21snb7x22zlk8xxl0kj46-vscodium-1.56.2/lib/vscode/resources/app/out/vs/code/node/cliProcessMain.js:11:5879)
-    at processTicksAndRejections (internal/process/task_queues.js:93:5)
+16 packages built:
+python38Packages.qiskit python38Packages.qiskit-aer python38Packages.qiskit-aqua python38Packages.qiskit-ibmq-provider python38Packages.qiskit-ignis python38Packages.qiskit-terra python38Packages.retworkx python38Packages.yfinance python39Packages.qiskit python39Packages.qiskit-aer python39Packages.qiskit-aqua python39Packages.qiskit-ibmq-provider python39Packages.qiskit-ignis python39Packages.qiskit-terra python39Packages.retworkx python39Packages.yfinance
 ```
-Seen this? Any suggestion?
