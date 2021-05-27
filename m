@@ -1,22 +1,15 @@
-From: "nichtsfrei" <nichtsfrei@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cgreen: init at 1.4.0
-Date: Thu, 27 May 2021 03:31:15 +0000
-Message-ID: <124426.rc640262471@nixpkgs.nixlore.dev>
-In-Reply-To: <124426.rc640246787@nixpkgs.nixlore.dev>
-References: <124426@nixpkgs.nixlore.dev> <124426.rc640246787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc_filesystem: 1.5.4 -> 1.5.6
+Date: Thu, 27 May 2021 03:32:19 +0000
+Message-ID: <124269.merged.1622086339@nixpkgs.nixlore.dev>
+In-Reply-To: <124269@nixpkgs.nixlore.dev>
+References: <124269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124426#discussion_r640262471
-X-GitHub-Login: nichtsfrei
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124269
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -7143,6 +7143,12 @@
->      githubId = 17120571;
->      name = "Xinhao Luo";
->    };
-> +  nichtsfrei = {
-
-Thank you.
+Merged into master as 61d4354d52c248894f242e9f338062ae63343337.
