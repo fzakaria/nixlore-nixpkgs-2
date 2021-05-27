@@ -1,15 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] lightspark: ffmpeg_3 -> ffmpeg
-Date: Thu, 27 May 2021 22:19:17 +0000
-Message-ID: <124701.merged.1622153957@nixpkgs.nixlore.dev>
-In-Reply-To: <124701@nixpkgs.nixlore.dev>
-References: <124701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.greenclip: unbreak
+Date: Thu, 27 May 2021 22:25:38 +0000
+Message-ID: <124593.rc641012275@nixpkgs.nixlore.dev>
+In-Reply-To: <124593.rc640772648@nixpkgs.nixlore.dev>
+References: <124593@nixpkgs.nixlore.dev> <124593.rc640772648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124701
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124593#discussion_r641012275
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 2371e028f690d7485a4eb058f3bb5c8a13645cd1.
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -275,6 +275,7 @@ self: super: {
+>    github-rest = dontCheck super.github-rest;  # test suite needs the network
+>    gitlib-cmdline = dontCheck super.gitlib-cmdline;
+>    GLFW-b = dontCheck super.GLFW-b;                      # https://github.com/bsl/GLFW-b/issues/50
+> +  greenclip = markUnbroken (addExtraLibrary super.greenclip pkgs.xlibs.libXScrnSaver);
+
+I see no reason against it.
