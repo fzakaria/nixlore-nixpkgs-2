@@ -1,15 +1,15 @@
-From: "yanganto" <yanganto@users.noreply.github.com>
+From: "rmcgibbo" <rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add himalaya Vim plugin
-Date: Thu, 27 May 2021 00:01:01 +0000
-Message-ID: <124512.c849197809@nixpkgs.nixlore.dev>
-In-Reply-To: <124512@nixpkgs.nixlore.dev>
-References: <124512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release-notes: fix `slaptest` command for openldap section
+Date: Thu, 27 May 2021 00:25:04 +0000
+Message-ID: <124530.c849208565@nixpkgs.nixlore.dev>
+In-Reply-To: <124530@nixpkgs.nixlore.dev>
+References: <124530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124512#issuecomment-849197809
-X-GitHub-Login: yanganto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124530#issuecomment-849208565
+X-GitHub-Login: rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@toastal Thanks for providing this.  I did not have experience with nix vim plugins, and I will check out this before the end of this week.  Thank you :)
+Sorry for the noise from the bot. I think this was an instance of this same bug: https://github.com/rmcgibbo/r-rmcgibbo/issues/7
