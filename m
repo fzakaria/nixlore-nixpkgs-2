@@ -1,30 +1,86 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.uproot: init at 4.0.8
-Date: Thu, 27 May 2021 00:02:10 +0000
-Message-ID: <124557@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.scikit-hep-testdata: init at 0.4.3
+Date: Thu, 27 May 2021 00:02:11 +0000
+Message-ID: <124557.patch.9d84a8463953@nixpkgs.nixlore.dev>
+In-Reply-To: <124557@nixpkgs.nixlore.dev>
+References: <124557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124557/commits/9d84a846395315d276eb73109e0d7d0767ddf0ef
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124557
-base-commit: e258fb845d491cbd3e9b8c19f5b2a27fd8e8230c
+ .../scikit-hep-testdata/default.nix           | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/scikit-hep-testdata/default.nix
+
+diff --git a/pkgs/development/python-modules/scikit-hep-testdata/default.nix b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
+new file mode 100644
+index 000000000000..281564601102
+--- /dev/null
++++ b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, fetchFromGitHub
++, pythonAtLeast
++, buildPythonPackage
++, importlib-resources
++, pyyaml
++, requests
++, pytestCheckHook
++, setuptools-scm
++}:
++
++buildPythonPackage rec {
++  pname = "scikit-hep-testdata";
++  version = "0.4.3";
++  format = "pyproject";
++
++  # fetch from github as we want the data files
++  # https://github.com/scikit-hep/scikit-hep-testdata/issues/60
++  src = fetchFromGitHub {
++    owner = "scikit-hep";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-3uy2uZb0Y9nOHlXtsDd9LGALvTXl1ZQ6P3m2dQ2ceHo=";
++  };
++
++  nativeBuildInputs = [
++    setuptools-scm
++  ];
++  propagatedBuildInputs = [
++    pyyaml
++    requests
++  ] ++ lib.optional (!pythonAtLeast "3.9") importlib-resources;
++
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
++  SKHEP_DATA = 1; # install the actual root files
++
++  doCheck = false; # tests require networking
++  pythonImportsCheck = [ "skhep_testdata" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/scikit-hep/scikit-hep-testdata";
++    description = "A common package to provide example files (e.g., ROOT) for testing and developing packages against";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ veprbl ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c87442d00883..ef27d31c615a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7448,6 +7448,8 @@ in {
+ 
+   scikit-fuzzy = callPackage ../development/python-modules/scikit-fuzzy { };
+ 
++  scikit-hep-testdata = callPackage ../development/python-modules/scikit-hep-testdata { };
++
+   scikitimage = callPackage ../development/python-modules/scikit-image { };
+ 
+   scikit-learn = callPackage ../development/python-modules/scikit-learn {
