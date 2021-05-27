@@ -1,37 +1,31 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openvpn_24: 2.4.9 -> 2.4.11
-Date: Thu, 27 May 2021 23:03:58 +0000
-Message-ID: <124707.patch.88144f9b91f7@nixpkgs.nixlore.dev>
-In-Reply-To: <124707@nixpkgs.nixlore.dev>
-References: <124707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] openvpn: 2.4.9 -> 2.4.11
+Date: Thu, 27 May 2021 23:08:50 +0000
+Message-ID: <124708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124707/commits/88144f9b91f70830956230efa004ab90ad665760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124708
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2020-15078.
-https://community.openvpn.net/openvpn/wiki/CVE-2020-15078
+###### Motivation for this change
+backport https://github.com/NixOS/nixpkgs/pull/124154, but cherry-picking didn't work
 
-(cherry picked from commit e2df9554b03f31616c2e7848716386db4b9277db)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/networking/openvpn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/openvpn/default.nix b/pkgs/tools/networking/openvpn/default.nix
-index 97af7b9c0e9e..46375b60fe46 100644
---- a/pkgs/tools/networking/openvpn/default.nix
-+++ b/pkgs/tools/networking/openvpn/default.nix
-@@ -78,8 +78,8 @@ let
- in
- {
-   openvpn_24 = generic {
--    version = "2.4.9";
--    sha256 = "1qpbllwlha7cffsd5dlddb8rl22g9rar5zflkz1wrcllhvfkl7v4";
-+    version = "2.4.11";
-+    sha256 = "06s4m0xvixjhd3azrzbsf4j86kah4xwr2jp6cmcpc7db33rfyyg5";
-   };
- 
-   openvpn = generic {
+GitHub: https://github.com/NixOS/nixpkgs/pull/124708
+base-commit: ad3dcab698f5bce570b1887970655ed9e36f8946
