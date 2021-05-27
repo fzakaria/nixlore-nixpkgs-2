@@ -1,62 +1,63 @@
 From: "Hedtke, Moritz" <Moritz.Hedtke@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] step-ca: 0.13.3 -> 0.15.15
-Date: Thu, 27 May 2021 15:18:00 +0000
-Message-ID: <124594.patch.e5969932beb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] step-cli: 0.13.3 -> 0.15.16
+Date: Thu, 27 May 2021 15:18:01 +0000
+Message-ID: <124594.patch.a90b738d7f14@nixpkgs.nixlore.dev>
 In-Reply-To: <124594@nixpkgs.nixlore.dev>
 References: <124594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124594/commits/e5969932beb5c4019ce3c7e64248600c7765c290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124594/commits/a90b738d7f14c992d9b43ca89cdbf9ad36d46eac
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/step-ca/default.nix |  16 +-
- pkgs/tools/security/step-ca/deps.nix    | 291 ------------------------
- 2 files changed, 9 insertions(+), 298 deletions(-)
- delete mode 100644 pkgs/tools/security/step-ca/deps.nix
+ pkgs/tools/security/step-cli/default.nix |  17 +-
+ pkgs/tools/security/step-cli/deps.nix    | 453 -----------------------
+ 2 files changed, 10 insertions(+), 460 deletions(-)
+ delete mode 100644 pkgs/tools/security/step-cli/deps.nix
 
-diff --git a/pkgs/tools/security/step-ca/default.nix b/pkgs/tools/security/step-ca/default.nix
-index e5574be8ab94..39f595b1e106 100644
---- a/pkgs/tools/security/step-ca/default.nix
-+++ b/pkgs/tools/security/step-ca/default.nix
-@@ -1,19 +1,21 @@
+diff --git a/pkgs/tools/security/step-cli/default.nix b/pkgs/tools/security/step-cli/default.nix
+index d696b560f6dc..b3394f510503 100644
+--- a/pkgs/tools/security/step-cli/default.nix
++++ b/pkgs/tools/security/step-cli/default.nix
+@@ -1,19 +1,22 @@
 -{ lib, buildGoPackage, fetchFromGitHub }:
 +{ lib, buildGoModule, fetchFromGitHub }:
  
 -buildGoPackage rec {
 +buildGoModule rec {
-   pname = "step-ca";
+   pname = "step-cli";
 -  version = "0.13.3";
 -
--  goPackagePath = "github.com/smallstep/certificates";
-+  version = "0.15.15";
+-  goPackagePath = "github.com/smallstep/cli";
++  version = "0.15.16";
  
    src = fetchFromGitHub {
      owner = "smallstep";
-     repo = "certificates";
+     repo = "cli";
      rev = "v${version}";
--    sha256 = "1i42j7v5a5qqqb9ng8irblfyzykhyws0394q3zac290ymjijxbnq";
-+    sha256 = "sha256-YYYpMHEis/zoRsdwW70X8zn0FMsW+2vMYdlWxr3qqzY=";
+-    sha256 = "0b5hk9a8yq1nyh8m1gmf28yiha95xwsc4dk321g84hvai7g47pbr";
++    sha256 = "sha256-/HqCG3LscwogLXvZlL2CVo2Pj1hVRnOMPCmG1hxrG/I=";
    };
  
 -  goDeps = ./deps.nix;
-+  vendorSha256 = "sha256-mjj+70/ioqcchB3X5vZPb0Oa7lA/qKh5zEpidT0jrEs=";
-+
-+  preBuild = ''
-+    export CGO_ENABLED=0
++  preCheck = ''
++    # Tries to connect to smallstep.com
++    rm command/certificate/remote_test.go
 +  '';
++
++  vendorSha256 = "sha256-plQgIqs6QUbzndn8C0ByKceGtz/JxZ1Rx0fXWHNJ0kM=";
  
    meta = with lib; {
-     description = "A private certificate authority (X.509 & SSH) & ACME server for secure automated certificate management, so you can use TLS everywhere & SSO for SSH";
-diff --git a/pkgs/tools/security/step-ca/deps.nix b/pkgs/tools/security/step-ca/deps.nix
+     description = "A zero trust swiss army knife for working with X509, OAuth, JWT, OATH OTP, etc";
+diff --git a/pkgs/tools/security/step-cli/deps.nix b/pkgs/tools/security/step-cli/deps.nix
 deleted file mode 100644
-index 07607b6f65d2..000000000000
---- a/pkgs/tools/security/step-ca/deps.nix
+index bae1ba070a69..000000000000
+--- a/pkgs/tools/security/step-cli/deps.nix
 +++ /dev/null
-@@ -1,291 +0,0 @@
+@@ -1,453 +0,0 @@
 -# file generated from Gopkg.lock using dep2nix (https://github.com/nixcloud/dep2nix)
 -[
 -  {
@@ -69,12 +70,57 @@ index 07607b6f65d2..000000000000
 -    };
 -  }
 -  {
+-    goPackagePath  = "github.com/ThomasRooney/gexpect";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/ThomasRooney/gexpect";
+-      rev =  "5482f03509440585d13d8f648989e05903001842";
+-      sha256 = "04zan78ndabxlwsw2hdcqbz32435pw2s04ljza07jlxnxzjp4kws";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/asaskevich/govalidator";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/asaskevich/govalidator";
+-      rev =  "ccb8e960c48f04d6935e72476ae4a51028f9e22f";
+-      sha256 = "1sih4yb6fqmdp5g6594yyida0qm7dvvqcfvf8pgikydkxyqb8g0k";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/boombuler/barcode";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/boombuler/barcode";
+-      rev =  "3cfea5ab600ae37946be2b763b8ec2c1cf2d272d";
+-      sha256 = "1fzb8wz1ny2sc78g9rm0bcm80pgwvkm2k6lmim2sb4jgm1j3sajd";
+-    };
+-  }
+-  {
 -    goPackagePath  = "github.com/chzyer/readline";
 -    fetch = {
 -      type = "git";
 -      url = "https://github.com/chzyer/readline";
 -      rev =  "2972be24d48e78746da79ba8e24e8b488c9880de";
 -      sha256 = "104q8dazj8yf6b089jjr82fy9h1g80zyyzvp3g8b44a7d8ngjj6r";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/corpix/uarand";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/corpix/uarand";
+-      rev =  "2b8494104d86337cdd41d0a49cbed8e4583c0ab4";
+-      sha256 = "06ml5m8l9wbr96gvyg6z1syawn797f8kmq74nhgry3vqpngyb6yn";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/davecgh/go-spew";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/davecgh/go-spew";
+-      rev =  "8991bc29aa16c548c550c7ff78260e27b9ab7c73";
+-      sha256 = "0hka6hmyvp701adzag2g26cxdj47g21x6jz4sc6jjz1mn59d474y";
 -    };
 -  }
 -  {
@@ -118,8 +164,26 @@ index 07607b6f65d2..000000000000
 -    fetch = {
 -      type = "git";
 -      url = "https://github.com/golang/protobuf";
--      rev =  "aa810b61a9c79d51363740d207bb46cf8e620ed5";
--      sha256 = "0kf4b59rcbb1cchfny2dm9jyznp8ri2hsb14n8iak1q8986xa0ab";
+-      rev =  "b5d812f8a3706043e23a9cd5babf2e5423744d30";
+-      sha256 = "15am4s4646qy6iv0g3kkqq52rzykqjhm4bf08dk0fy2r58knpsyl";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/google/certificate-transparency-go";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/google/certificate-transparency-go";
+-      rev =  "3629d6846518309d22c16fee15d1007262a459d2";
+-      sha256 = "16vsq7dd2kbbk3vwlrhm3jrlg5kq16wf4iz6d1gnyc32s5fcy9d7";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/icrowley/fake";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/icrowley/fake";
+-      rev =  "4178557ae428460c3780a381c824a1f3aceb6325";
+-      sha256 = "1mv4bxfphaqbvacy49v4lf4gf2nmadzpmjq0jbdx93wi5bnkc977";
 -    };
 -  }
 -  {
@@ -132,12 +196,30 @@ index 07607b6f65d2..000000000000
 -    };
 -  }
 -  {
+-    goPackagePath  = "github.com/kballard/go-shellquote";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/kballard/go-shellquote";
+-      rev =  "95032a82bc518f77982ea72343cc1ade730072f0";
+-      sha256 = "1rspvmnsikdq95jmx3dykxd4k1rmgl98ryjrysvl0cf18hl1vq80";
+-    };
+-  }
+-  {
 -    goPackagePath  = "github.com/konsorten/go-windows-terminal-sequences";
 -    fetch = {
 -      type = "git";
 -      url = "https://github.com/konsorten/go-windows-terminal-sequences";
 -      rev =  "5c8c8bd35d3832f5d134ae1e1e375b69a4d25242";
 -      sha256 = "1lchgf27n276vma6iyxa0v1xds68n2g8lih5lavqnx5x6q5pw2ip";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/kr/pty";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/kr/pty";
+-      rev =  "db8e3cd836b82e82e0a9c8edc6896967dd31374f";
+-      sha256 = "0knzlvndfgjm2k23vhp2xj1cv3fm31vbg5b20gdl1vnxk7rh549h";
 -    };
 -  }
 -  {
@@ -204,6 +286,24 @@ index 07607b6f65d2..000000000000
 -    };
 -  }
 -  {
+-    goPackagePath  = "github.com/pmezard/go-difflib";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/pmezard/go-difflib";
+-      rev =  "792786c7400a136282c1664665ae0a8db921c6c2";
+-      sha256 = "0c1cn55m4rypmscgf0rrb88pn58j3ysvc2d0432dp3c6fqg6cnzw";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/pquerna/otp";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/pquerna/otp";
+-      rev =  "b7b89250c468c06871d3837bee02e2d5c155ae19";
+-      sha256 = "0gsl9rh8awira21z6cj26c6swasskx03z66q72yjc1mpbvyg6han";
+-    };
+-  }
+-  {
 -    goPackagePath  = "github.com/rs/xid";
 -    fetch = {
 -      type = "git";
@@ -249,12 +349,21 @@ index 07607b6f65d2..000000000000
 -    };
 -  }
 -  {
--    goPackagePath  = "github.com/smallstep/cli";
+-    goPackagePath  = "github.com/smallstep/certificates";
 -    fetch = {
 -      type = "git";
--      url = "https://github.com/smallstep/cli";
--      rev =  "eeecaac062cb548ee2ab7c7563bc3c2f2160f019";
--      sha256 = "1khhd1vgwqb08vki1nh0k4i2yk6jjdqmnq4f8anqn125zsj7hvdk";
+-      url = "https://github.com/smallstep/certificates";
+-      rev =  "effb490d276f33b8cdab661df8b57a8ded67e082";
+-      sha256 = "1i76bbm4rbpv4cw2ln36v0x74jjkss6j8pdh49hfvb75j2n32790";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/smallstep/certinfo";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/smallstep/certinfo";
+-      rev =  "78e21b44234ef6ddeb58f5e8aad2ed09975b694a";
+-      sha256 = "0zrxql9173vzn7zirv4299j0vw2mzwknivrg8rzhdbkhvbfiql9q";
 -    };
 -  }
 -  {
@@ -262,8 +371,44 @@ index 07607b6f65d2..000000000000
 -    fetch = {
 -      type = "git";
 -      url = "https://github.com/smallstep/nosql";
--      rev =  "f80b3f432de0662f07ebd58fe52b0a119fe5dcd9";
--      sha256 = "155blxdgaprl1py5g8p52gipp0ckz3k6v41hgsp83nay01yynafb";
+-      rev =  "a0934e12468769d8cbede3ed316c47a4b88de4ca";
+-      sha256 = "08bg0sgrhkzflyl0ybi8v2vmk8bfk5pmcyfrizpxssyql7k27fam";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/smallstep/truststore";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/smallstep/truststore";
+-      rev =  "e16045d94a61ca04b60d5d246da3117e7eeb1ecf";
+-      sha256 = "15cv3dkn2npf6rwhkb575sdq089rf70rha8wrym4ygc8rjbgwbab";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/smallstep/zcrypto";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/smallstep/zcrypto";
+-      rev =  "6bab21fcaafc3d150cf793b6d5f25fe32f49c80e";
+-      sha256 = "129az7k556lmnhh14ayrwzrp1y205zdgwk3rj1xcmgisx5irliqp";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/smallstep/zlint";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/smallstep/zlint";
+-      rev =  "d84eaafe274f9dc1f811ebfbb073e18c466e2a44";
+-      sha256 = "1xm7b1wvbify20vk9f3kmgmi5mnj5x2z3czc0r4zylcqcwwjkfd6";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/stretchr/testify";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/stretchr/testify";
+-      rev =  "f35b8ab0b5a2cef36673838d662e249dd9c94686";
+-      sha256 = "0dlszlshlxbmmfxj5hlwgv3r22x0y1af45gn1vd198nvvs3pnvfs";
 -    };
 -  }
 -  {
@@ -273,6 +418,15 @@ index 07607b6f65d2..000000000000
 -      url = "https://github.com/urfave/cli";
 -      rev =  "b67dcf995b6a7b7f14fad5fcb7cc5441b05e814b";
 -      sha256 = "0n5vq4nydlhb7w12jiwphvxqdy4jwpxc3zwlxyhf05lq1nxfb56h";
+-    };
+-  }
+-  {
+-    goPackagePath  = "github.com/weppos/publicsuffix-go";
+-    fetch = {
+-      type = "git";
+-      url = "https://github.com/weppos/publicsuffix-go";
+-      rev =  "386050f8211b04c965721c3591e7d96650a1ea86";
+-      sha256 = "17nvc0m0azm418w4mcyk7r1qcik0099vjpn455ia0lxhbqbl701b";
 -    };
 -  }
 -  {
@@ -347,5 +501,13 @@ index 07607b6f65d2..000000000000
 -      sha256 = "11r93g9xrcjqj7qvq8sbd5hy5rnbpmim0vdsp6rbav8gl7wimaa3";
 -    };
 -  }
+-  {
+-    goPackagePath  = "howett.net/plist";
+-    fetch = {
+-      type = "git";
+-      url = "https://gitlab.howett.net/go/plist.git";
+-      rev =  "591f970eefbbeb04d7b37f334a0c4c3256e32876";
+-      sha256 = "1gr74rf6m8bgayf6mxcfaxb3cc49ldlhydzqfafx7di5nds5hxk9";
+-    };
+-  }
 -]
-\ No newline at end of file
