@@ -1,24 +1,34 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "mjsir911" <mjsir911@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.greenclip: unbreak
-Date: Thu, 27 May 2021 16:13:18 +0000
-Message-ID: <124593.rc640772648@nixpkgs.nixlore.dev>
-In-Reply-To: <124593.patch.1c3ecc0cc577@nixpkgs.nixlore.dev>
-References: <124593@nixpkgs.nixlore.dev> <124593.patch.1c3ecc0cc577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] php.buildPecl: Add checkPhase
+Date: Thu, 27 May 2021 16:16:51 +0000
+Message-ID: <124603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124593#discussion_r640772648
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124603
+X-GitHub-Login: mjsir911
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -275,6 +275,7 @@ self: super: {
->    github-rest = dontCheck super.github-rest;  # test suite needs the network
->    gitlib-cmdline = dontCheck super.gitlib-cmdline;
->    GLFW-b = dontCheck super.GLFW-b;                      # https://github.com/bsl/GLFW-b/issues/50
-> +  greenclip = markUnbroken (addExtraLibrary super.greenclip pkgs.xlibs.libXScrnSaver);
+Also update phpPackages' to use NO_INTERACTION
 
-Could you instead remove `greenclip` from the file `pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml`?
+###### Motivation for this change
 
-Also, do you know why this extra library is needed?  If it should actually be added to the cabal file, could you create an issue upstream?  Or if this is a library that `cabal2nix` doesn't know about, could you send a PR there?
+I would like `buildPecl` to have the same testing as other `phpExtensions`
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124603
+base-commit: d8e73279b9e9dda14ba18d03f69c3747ae52a8b7
