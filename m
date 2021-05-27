@@ -1,31 +1,36 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.05] openvpn: 2.5.0 -> 2.5.2, openvpn_24: 2.4.9 -> 2.4.11
-Date: Thu, 27 May 2021 23:03:56 +0000
-Message-ID: <124707@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openvpn: 2.5.0 -> 2.5.2
+Date: Thu, 27 May 2021 23:03:57 +0000
+Message-ID: <124707.patch.6929dd4f0bae@nixpkgs.nixlore.dev>
+In-Reply-To: <124707@nixpkgs.nixlore.dev>
+References: <124707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124707/commits/6929dd4f0bae20cb7ebf6956a13c989762c20f0e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-backport https://github.com/NixOS/nixpkgs/pull/124154
+Fixes CVE-2020-15078.
+https://community.openvpn.net/openvpn/wiki/CVE-2020-15078
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 82f90f892f8ac3e26608fd2ce4f810dc30dd470f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124707
-base-commit: 2371e028f690d7485a4eb058f3bb5c8a13645cd1
+ pkgs/tools/networking/openvpn/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/openvpn/default.nix b/pkgs/tools/networking/openvpn/default.nix
+index 6b98df215023..97af7b9c0e9e 100644
+--- a/pkgs/tools/networking/openvpn/default.nix
++++ b/pkgs/tools/networking/openvpn/default.nix
+@@ -83,7 +83,7 @@ in
+   };
+ 
+   openvpn = generic {
+-    version = "2.5.0";
+-    sha256 = "sha256-AppCbkTWVstOEYkxnJX+b8mGQkdyT1WZ2Z35xMNHj70=";
++    version = "2.5.2";
++    sha256 = "sha256-sSdDg2kB82Xvr4KrJJOWfhshwh60POmo2hACoXycHcg=";
+   };
+ }
