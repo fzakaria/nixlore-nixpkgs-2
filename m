@@ -1,10 +1,10 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vulnerability roundup 102: graphviz-2.32.0: 1 advisory [7.8]
-Date: Thu, 27 May 2021 16:58:06 +0000
-Message-ID: <124637@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 102: graphviz-2.42.2: 1 advisory [7.8]
+Date: Thu, 27 May 2021 16:58:07 +0000
+Message-ID: <124638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124638
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Cc @7c6f434c
 Cc @bjornfor
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/124637
+GitHub: https://github.com/NixOS/nixpkgs/issues/124638
