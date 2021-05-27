@@ -1,32 +1,30 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] .github/workflows/merge-staging.yml: change condition to `repository_owner`
-Date: Thu, 27 May 2021 00:16:27 +0000
-Message-ID: <124559.patch.15b75bd917e2@nixpkgs.nixlore.dev>
-In-Reply-To: <124559@nixpkgs.nixlore.dev>
-References: <124559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] .github/workflows/dispatch.yml: add slash-command-dispatch
+Date: Thu, 27 May 2021 00:16:46 +0000
+Message-ID: <124560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124559/commits/15b75bd917e2cc9610dd15cf5c477d6ef4408c2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124560
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is consistent with the other actions.
----
- .github/workflows/merge-staging.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/.github/workflows/merge-staging.yml b/.github/workflows/merge-staging.yml
-index f28c2ddfc789..e499630a083b 100644
---- a/.github/workflows/merge-staging.yml
-+++ b/.github/workflows/merge-staging.yml
-@@ -8,7 +8,7 @@ on:
- 
- jobs:
-   sync-branch:
--    if: github.repository == 'NixOS/nixpkgs'
-+    if: github.repository_owner == 'NixOS'
-     runs-on: ubuntu-latest
-     steps:
-       - uses: actions/checkout@v2
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124560
+base-commit: 023bd08672334149c5bb5123d030e87b6f1a9fbb
