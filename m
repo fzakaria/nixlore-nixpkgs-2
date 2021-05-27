@@ -1,34 +1,39 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] erlang: main R23 -> R24
-Date: Thu, 27 May 2021 14:13:11 +0000
-Message-ID: <124587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] erlang: main R23 -> R24
+Date: Thu, 27 May 2021 14:13:12 +0000
+Message-ID: <124587.patch.266f3fe1fe75@nixpkgs.nixlore.dev>
+In-Reply-To: <124587@nixpkgs.nixlore.dev>
+References: <124587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124587/commits/266f3fe1fe75e6b48e2d8167431af9254166eeb7
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Proposing to use erlang 24 as the main. It came out recently, but I feel it would be better to give us time to surface problems if any before the next release. I feel in general people using unstable do know what they get into.
-
-I'm sure this won't be a quick one and that things will break, so just opening this early.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124587
-base-commit: c8e32eddf825bdec9d510185357cb887622531f9
+ pkgs/top-level/beam-packages.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/top-level/beam-packages.nix b/pkgs/top-level/beam-packages.nix
+index e4ce5b6d3c84..334aac359b37 100644
+--- a/pkgs/top-level/beam-packages.nix
++++ b/pkgs/top-level/beam-packages.nix
+@@ -6,11 +6,11 @@ rec {
+   # Each
+   interpreters = rec {
+ 
+-    # R23 is the default version.
+-    erlang = erlangR23; # The main switch to change default Erlang version.
+-    erlang_odbc = erlangR23_odbc;
+-    erlang_javac = erlangR23_javac;
+-    erlang_odbc_javac = erlangR23_odbc_javac;
++    # R24 is the default version.
++    erlang = erlangR24; # The main switch to change default Erlang version.
++    erlang_odbc = erlangR24_odbc;
++    erlang_javac = erlangR24_javac;
++    erlang_odbc_javac = erlangR24_odbc_javac;
+ 
+     # Standard Erlang versions, using the generic builder.
+ 
