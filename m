@@ -1,32 +1,32 @@
 From: "Noah D. Brenowitz" <nbren12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.jupyter_server: allow local networking
-Date: Thu, 27 May 2021 02:31:46 +0000
-Message-ID: <124565.patch.a2547d21ebbb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.jupyterlab_server: allow darwin networking
+Date: Thu, 27 May 2021 02:31:47 +0000
+Message-ID: <124565.patch.a0011e1118a2@nixpkgs.nixlore.dev>
 In-Reply-To: <124565@nixpkgs.nixlore.dev>
 References: <124565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124565/commits/a2547d21ebbb42b3b3a12ea8c45b3b4aa2f3cc0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124565/commits/a0011e1118a257a60d050168002b5d01521c965c
 X-GitHub-Login: nbren12
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1244ddc7c66e0a87bd0f1c16ddf7c23c1d42d9f3)
+(cherry picked from commit 7c29b3e082255fe9dfaff1240232d037a2e34c25)
 ---
- pkgs/development/python-modules/jupyter_server/default.nix | 2 ++
+ pkgs/development/python-modules/jupyterlab_server/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/jupyter_server/default.nix b/pkgs/development/python-modules/jupyter_server/default.nix
-index e444b2ea3c0d..f90c521b553b 100644
---- a/pkgs/development/python-modules/jupyter_server/default.nix
-+++ b/pkgs/development/python-modules/jupyter_server/default.nix
-@@ -77,6 +77,8 @@ buildPythonPackage rec {
-     "test_delete"
+diff --git a/pkgs/development/python-modules/jupyterlab_server/default.nix b/pkgs/development/python-modules/jupyterlab_server/default.nix
+index c110cc0590fe..d5d1318ed63c 100644
+--- a/pkgs/development/python-modules/jupyterlab_server/default.nix
++++ b/pkgs/development/python-modules/jupyterlab_server/default.nix
+@@ -41,6 +41,8 @@ buildPythonPackage rec {
+     "test_get_language_pack"
    ];
  
 +  __darwinAllowLocalNetworking = true;
 +
    meta = with lib; {
-     description = "The backend—i.e. core services, APIs, and REST endpoints—to Jupyter web applications.";
-     homepage = "https://github.com/jupyter-server/jupyter_server";
+     description = "JupyterLab Server";
+     homepage = "https://jupyter.org";
