@@ -1,17 +1,24 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/prometheus: init partial kubernetes SD config
-Date: Thu, 27 May 2021 17:01:48 +0000
-Message-ID: <124588.r670430641@nixpkgs.nixlore.dev>
-In-Reply-To: <124588@nixpkgs.nixlore.dev>
-References: <124588@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 102: pomerium-0.13.3: 2 advisories [6.1]
+Date: Thu, 27 May 2021 17:03:36 +0000
+Message-ID: <124665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124588#pullrequestreview-670430641
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124665
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+[search](https://search.nix.gsc.io/?q=pomerium&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=pomerium+in%3Apath&type=Code)
 
-Reviewed-by: benley <benley@users.noreply.github.com>
+* [ ] [CVE-2021-29651](https://nvd.nist.gov/vuln/detail/CVE-2021-29651) CVSSv3=6.1 (nixos-unstable)
+* [ ] [CVE-2021-29652](https://nvd.nist.gov/vuln/detail/CVE-2021-29652) CVSSv3=6.1 (nixos-unstable)
+
+Scanned versions: nixos-unstable: ea7d4aa9b82.
+
+Cc @kalbasit
+Cc @lukegb
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/124665
