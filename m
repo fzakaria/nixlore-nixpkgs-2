@@ -1,15 +1,31 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 102: openvpn-2.5.0: 2 advisories [7.5]
-Date: Thu, 27 May 2021 20:10:34 +0000
-Message-ID: <124660.c849909072@nixpkgs.nixlore.dev>
-In-Reply-To: <124660@nixpkgs.nixlore.dev>
-References: <124660@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] samba: 4.12.14 -> 4.12.15
+Date: Thu, 27 May 2021 20:11:00 +0000
+Message-ID: <124695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124660#issuecomment-849909072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124695
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The second one is about the Aviatrix VPN Client.
+###### Motivation for this change
+fixes https://github.com/NixOS/nixpkgs/issues/124674
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124695
+base-commit: 05f3800b80f159ee5ef0eccd8e31a645e6723feb
