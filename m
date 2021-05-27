@@ -1,22 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cgreen: init at 1.4.0
-Date: Thu, 27 May 2021 02:35:56 +0000
-Message-ID: <124426.rc640246787@nixpkgs.nixlore.dev>
-In-Reply-To: <124426.patch.a1ddc216083a@nixpkgs.nixlore.dev>
-References: <124426@nixpkgs.nixlore.dev> <124426.patch.a1ddc216083a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pymazda: 0.1.5 -> 0.1.6
+Date: Thu, 27 May 2021 02:36:14 +0000
+Message-ID: <124475.merged.1622082974@nixpkgs.nixlore.dev>
+In-Reply-To: <124475@nixpkgs.nixlore.dev>
+References: <124475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124426#discussion_r640246787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124475
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -7143,6 +7143,12 @@
->      githubId = 17120571;
->      name = "Xinhao Luo";
->    };
-> +  nichtsfrei = {
-
-Please put this into a separate commit with the message ``maintainers: add nichtsfrei`` and sort it alphabetically.
+Merged into master as cfb7e6a729ec20563d25959d84b41bad16e4bafe.
