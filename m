@@ -1,15 +1,20 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 102: cifs-utils-6.9: 1 advisory [6.1]
+Subject: Vulnerability roundup 102: cifs-utils-6.9: 1 advisory [6.1]
 Date: Thu, 27 May 2021 16:52:17 +0000
-Message-ID: <124616.c849787681@nixpkgs.nixlore.dev>
-In-Reply-To: <124616@nixpkgs.nixlore.dev>
-References: <124616@nixpkgs.nixlore.dev>
+Message-ID: <124616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124616#issuecomment-849787681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124616
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #99749
+[search](https://search.nix.gsc.io/?q=cifs-utils&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=cifs-utils+in%3Apath&type=Code)
+
+* [ ] [CVE-2021-20208](https://nvd.nist.gov/vuln/detail/CVE-2021-20208) CVSSv3=6.1 (nixos-20.09)
+
+Scanned versions: nixos-20.09: 76ed24ceab9.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/124616
