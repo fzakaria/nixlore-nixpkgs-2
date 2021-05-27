@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "neilmayhew" <neilmayhew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix derivations setting `createFindlibDestdir` in `nix-shell`
-Date: Wed, 26 May 2021 14:48:39 +0000
-Message-ID: <121992.c848833597@nixpkgs.nixlore.dev>
-In-Reply-To: <121992@nixpkgs.nixlore.dev>
-References: <121992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sublime-merge: 2047 -> 2056; sublime-merge-dev: 2046 -> 2055
+Date: Thu, 27 May 2021 01:17:39 +0000
+Message-ID: <121803.c849240205@nixpkgs.nixlore.dev>
+In-Reply-To: <121803@nixpkgs.nixlore.dev>
+References: <121803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121992#issuecomment-848833597
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121803#issuecomment-849240205
+X-GitHub-Login: neilmayhew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can follow my progress at #124504, taking a break now…
+Upstream is at 2056 now (2055 dev).
