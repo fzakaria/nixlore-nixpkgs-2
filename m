@@ -1,19 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handbrake: fix audio when linking with ffmpeg-4.4
-Date: Thu, 27 May 2021 03:32:59 +0000
-Message-ID: <124563.r669712708@nixpkgs.nixlore.dev>
-In-Reply-To: <124563@nixpkgs.nixlore.dev>
-References: <124563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lz4: patch CVE-2021-3520 and null pointer dereference
+Date: Thu, 27 May 2021 04:43:42 +0000
+Message-ID: <124567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124563#pullrequestreview-669712708
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124567
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+https://github.com/lz4/lz4/pull/972
+https://github.com/lz4/lz4/pull/973
 
-diff LGTM
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124567
+base-commit: 3227025acfb9e7de043aea3c8fc30ad57a9d22a6
