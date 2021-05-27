@@ -1,42 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraria-server: 1.4.2.2 -> 1.4.2.3
-Date: Thu, 27 May 2021 18:31:09 +0000
-Message-ID: <124685.c849849790@nixpkgs.nixlore.dev>
-In-Reply-To: <124685@nixpkgs.nixlore.dev>
-References: <124685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iptsd: init at 0.4
+Date: Thu, 27 May 2021 18:33:50 +0000
+Message-ID: <124600.c849851459@nixpkgs.nixlore.dev>
+In-Reply-To: <124600@nixpkgs.nixlore.dev>
+References: <124600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124685#issuecomment-849849790
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124600#issuecomment-849851459
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124685` at 4e9bd87f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- terraria-server
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/games/terraria-server/default.nix:16:3:
-```
-   |
-16 |   installPhase = ''
-   |   ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/games/terraria-server/default.nix:23:3:
-```
-   |
-23 |   meta = with lib; {
-   |   ^
-```
+@legendofmiracles thanks for the review! suggestions adopted
