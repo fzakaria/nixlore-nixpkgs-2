@@ -1,17 +1,17 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Universal module for matrix appservices/bridges
-Date: Tue, 25 May 2021 08:05:28 +0000
-Message-ID: <114419.c847648963@nixpkgs.nixlore.dev>
-In-Reply-To: <114419@nixpkgs.nixlore.dev>
-References: <114419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] elk: 7.5.1 -> 7.11.1
+Date: Thu, 27 May 2021 07:11:05 +0000
+Message-ID: <114456.c849391879@nixpkgs.nixlore.dev>
+In-Reply-To: <114456@nixpkgs.nixlore.dev>
+References: <114456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114419#issuecomment-847648963
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114456#issuecomment-849391879
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has anyone used this in anger yet and can confirm that it's good to go (besides the registration file permission palava above).
+I've updated this to fix merge conflicts only.
 
-I'm eager to use @Pacman99's excellent work!
+Since I opened this the versions have changed. The current version elasticsearch is 7.13, but some plugins are limited (searchguard goes up to 7.12.1, lemmagen goes up to 7.12). I don't know what's best here: to hold back elasticsearch, or to keep the maximum plugin compatibility.
