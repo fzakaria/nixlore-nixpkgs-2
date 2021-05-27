@@ -1,21 +1,23 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add himalaya Vim plugin
-Date: Thu, 27 May 2021 05:57:38 +0000
-Message-ID: <124512.c849346697@nixpkgs.nixlore.dev>
-In-Reply-To: <124512@nixpkgs.nixlore.dev>
-References: <124512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piston-cli: 1.3.0 -> 1.4.1
+Date: Thu, 27 May 2021 05:58:10 +0000
+Message-ID: <124531.rc640309074@nixpkgs.nixlore.dev>
+In-Reply-To: <124531.rc640221319@nixpkgs.nixlore.dev>
+References: <124531@nixpkgs.nixlore.dev> <124531.rc640221319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124512#issuecomment-849346697
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124531#discussion_r640309074
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well I know I _need_ the `bin/himalaya` executable, but I'm not sure if `dependencies` will make sure I have access to it. I believe there's a test ran too that can fail if there's no `himalaya` to call.
+> diff --git a/pkgs/tools/misc/piston-cli/default.nix b/pkgs/tools/misc/piston-cli/default.nix
+> @@ -1,15 +1,15 @@
+> -{ lib, python3Packages }:
+> +{ lib, python39Packages }:
 
-```
-Error detected while processing /nix/store/kph04n3sh49kpz0m9m4b3nnhgvkadlia-vimplugin-himalaya-0.3.2/share/vim-plugins/himalaya/plugin/himalaya.vim:
-line    8:
-E605: Exception not caught: Himalaya CLI not found, see https://github.com/soywod/himalaya#installation
+In `pkgs/top-level/all-packages.nix`:
+```nix
+  piston-cli = callPackage ../tools/misc/piston-cli { python3Packages = python39Packages; };
 ```
