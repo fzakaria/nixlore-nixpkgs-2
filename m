@@ -1,27 +1,33 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jchv" <jchv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.uproot: init at 4.0.8
-Date: Thu, 27 May 2021 21:37:32 +0000
-Message-ID: <124557.rc640986820@nixpkgs.nixlore.dev>
-In-Reply-To: <124557.patch.9d84a8463953@nixpkgs.nixlore.dev>
-References: <124557@nixpkgs.nixlore.dev> <124557.patch.9d84a8463953@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] lightspark: ffmpeg_3 -> ffmpeg
+Date: Thu, 27 May 2021 21:38:51 +0000
+Message-ID: <124701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124557#discussion_r640986820
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124701
+X-GitHub-Login: jchv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scikit-hep-testdata/default.nix b/pkgs/development/python-modules/scikit-hep-testdata/default.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +, pytestCheckHook
-> +, setuptools_scm
-> +, git
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "scikit-hep-testdata";
-> +  version = "0.4.2";
+###### Motivation for this change
+#120705
 
-In the meantime a [new release](https://github.com/scikit-hep/scikit-hep-testdata/releases/tag/v0.4.3) was published.
+Backport of #124330
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124701
+base-commit: 46a5d32fc95ec3e868813b64c48f36390bc9e769
