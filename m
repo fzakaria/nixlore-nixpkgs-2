@@ -1,23 +1,17 @@
-From: "uri-canva" <uri-canva@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-raze: fix darwin
-Date: Thu, 27 May 2021 09:09:50 +0000
-Message-ID: <124343.rc640434761@nixpkgs.nixlore.dev>
-In-Reply-To: <124343.rc640264270@nixpkgs.nixlore.dev>
-References: <124343@nixpkgs.nixlore.dev> <124343.rc640264270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcmsolver: init at 1.3.0
+Date: Thu, 27 May 2021 09:31:00 +0000
+Message-ID: <124519.r669957905@nixpkgs.nixlore.dev>
+In-Reply-To: <124519@nixpkgs.nixlore.dev>
+References: <124519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124343#discussion_r640434761
-X-GitHub-Login: uri-canva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124519#pullrequestreview-669957905
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-raze/default.nix b/pkgs/development/tools/rust/cargo-raze/default.nix
-> @@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
->    buildInputs = [ curl libgit2 openssl ]
->      ++ lib.optional stdenv.isDarwin Security;
->  
-> -  doCheck = true;
-> +  doCheck = ! stdenv.isDarwin;
+Approved.
 
-Same issue.
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
