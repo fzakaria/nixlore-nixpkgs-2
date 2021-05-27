@@ -1,59 +1,73 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/containers: Add virtualisation.containers.containersConf.cniPlugins
-Date: Thu, 27 May 2021 14:43:36 +0000
-Message-ID: <124589.patch.efba94935227@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] nixos/podman: Add defaultNetwork.extraPlugins
+Date: Thu, 27 May 2021 14:43:37 +0000
+Message-ID: <124589.patch.d81631fb98ea@nixpkgs.nixlore.dev>
 In-Reply-To: <124589@nixpkgs.nixlore.dev>
 References: <124589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124589/commits/efba949352271ec77d9d5e7d54f2d16b9c53ee4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124589/commits/d81631fb98ea35b107d86f5de287cf727d0dfc18
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/containers.nix | 22 ++++++++++++++++++++-
- 1 file changed, 21 insertions(+), 1 deletion(-)
+ nixos/modules/virtualisation/podman.nix | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-index 3974caf2233b..45d4f877ae5b 100644
---- a/nixos/modules/virtualisation/containers.nix
-+++ b/nixos/modules/virtualisation/containers.nix
-@@ -48,6 +48,23 @@ in
-       description = "containers.conf configuration";
+diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
+index b16afb668949..ee9565abc24b 100644
+--- a/nixos/modules/virtualisation/podman.nix
++++ b/nixos/modules/virtualisation/podman.nix
+@@ -2,6 +2,7 @@
+ let
+   cfg = config.virtualisation.podman;
+   toml = pkgs.formats.toml { };
++  json = pkgs.formats.json { };
+ 
+   inherit (lib) mkOption types;
+ 
+@@ -22,6 +23,19 @@ let
+     done
+   '';
+ 
++  net-conflist = pkgs.runCommand "87-podman-bridge.conflist" {
++    nativeBuildInputs = [ pkgs.jq ];
++    extraPlugins = builtins.toJSON cfg.defaultNetwork.extraPlugins;
++    jqScript = ''
++      . + { "plugins": (.plugins + $extraPlugins) }
++    '';
++  } ''
++    jq <${cfg.package}/etc/cni/net.d/87-podman-bridge.conflist \
++      --argjson extraPlugins "$extraPlugins" \
++      "$jqScript" \
++      >$out
++  '';
++
+ in
+ {
+   imports = [
+@@ -99,6 +113,13 @@ in
+       '';
      };
  
-+    containersConf.cniPlugins = mkOption {
-+      type = types.listOf types.package;
-+      defaultText = ''
-+        [
-+          pkgs.cni-plugins
-+        ]
-+      '';
-+      example = lib.literalExample ''
-+        [
-+          pkgs.cniPlugins.dnsname
-+        ]
-+      '';
++    defaultNetwork.extraPlugins = lib.mkOption {
++      type = types.listOf json.type;
++      default = [];
 +      description = ''
-+        CNI plugins to install on the system.
++        Extra CNI plugin configurations to add to podman's default network.
 +      '';
 +    };
-+
-     registries = {
-       search = mkOption {
-         type = types.listOf types.str;
-@@ -97,8 +114,11 @@ in
+ 
    };
  
-   config = lib.mkIf cfg.enable {
-+
-+    virtualisation.containers.containersConf.cniPlugins = [ pkgs.cni-plugins ];
-+
-     virtualisation.containers.containersConf.settings = {
--      network.cni_plugin_dirs = [ "${pkgs.cni-plugins}/bin/" ];
-+      network.cni_plugin_dirs = map (p: "${lib.getBin p}/bin") cfg.containersConf.cniPlugins;
-       engine = {
-         init_path = "${pkgs.catatonit}/bin/catatonit";
-       } // lib.optionalAttrs cfg.ociSeccompBpfHook.enable {
+@@ -107,7 +128,7 @@ in
+       environment.systemPackages = [ cfg.package ]
+         ++ lib.optional cfg.dockerCompat dockerCompat;
+ 
+-      environment.etc."cni/net.d/87-podman-bridge.conflist".source = "${cfg.package}/etc/cni/net.d/87-podman-bridge.conflist";
++      environment.etc."cni/net.d/87-podman-bridge.conflist".source = net-conflist;
+ 
+       virtualisation.containers = {
+         enable = true; # Enable common /etc/containers configuration
