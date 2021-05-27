@@ -1,101 +1,111 @@
 From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] .github/workflows/rebase.yml: update to use `repository_dispatch`
-Date: Thu, 27 May 2021 00:16:48 +0000
-Message-ID: <124560.patch.5b3f708f13a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] .github/workflows/rebase.yml: drop close/reopen hack and use non-default token
+Date: Thu, 27 May 2021 00:16:49 +0000
+Message-ID: <124560.patch.8636cb83642b@nixpkgs.nixlore.dev>
 In-Reply-To: <124560@nixpkgs.nixlore.dev>
 References: <124560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124560/commits/5b3f708f13a08247792bea0fd11030ff2bd09344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124560/commits/8636cb83642be8ca3468d681e399d86767474fcc
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- also allow rebasing PRs on the same branch.
 ---
- .github/workflows/rebase.yml | 44 ++++++++++++------------------------
- 1 file changed, 14 insertions(+), 30 deletions(-)
+ .github/workflows/rebase.yml | 60 +++++++++++++++++++-----------------
+ 1 file changed, 31 insertions(+), 29 deletions(-)
 
 diff --git a/.github/workflows/rebase.yml b/.github/workflows/rebase.yml
-index 47e8f4e4e420..88a56c462d3f 100644
+index 88a56c462d3f..0068c19a5330 100644
 --- a/.github/workflows/rebase.yml
 +++ b/.github/workflows/rebase.yml
-@@ -1,7 +1,8 @@
-+name: rebase
-+
- on:
--  issue_comment:
--    types:
--      - created
-+  repository_dispatch:
-+    types: [rebase-command]
- 
- # This action allows people with write access to the repo to rebase a PRs base branch
- # by commenting `/rebase ${branch}` on the PR while avoiding CODEOWNER notifications.
-@@ -9,35 +10,18 @@ on:
- jobs:
-   rebase:
-     runs-on: ubuntu-latest
--    if: github.repository_owner == 'NixOS' && github.event.issue.pull_request != '' && contains(github.event.comment.body, '/rebase')
-+    if: github.repository_owner == 'NixOS'
-     steps:
--      - uses: peter-evans/create-or-update-comment@v1
--        with:
--          comment-id: ${{ github.event.comment.id }}
--          reactions: eyes
--      - uses: scherermichael-oss/action-has-permission@1.0.6
--        id: check-write-access
--        with:
--          required-permission: write
--        env:
--          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
--      - name: check permissions
--        run: |
--          echo "Commenter doesn't have write access to the repo"
--          exit 1
--        if: "! steps.check-write-access.outputs.has-permission"
-       - name: setup
-         run: |
--          curl "https://api.github.com/repos/${{ github.repository }}/pulls/${{ github.event.issue.number }}" 2>/dev/null >pr.json
-           cat <<EOF >>"$GITHUB_ENV"
--          CAN_MODIFY=$(jq -r '.maintainer_can_modify' pr.json)
--          COMMITS=$(jq -r '.commits' pr.json)
--          CURRENT_BASE=$(jq -r '.base.ref' pr.json)
--          PR_BRANCH=$(jq -r '.head.ref' pr.json)
--          COMMENT_BRANCH=$(echo ${{ github.event.comment.body }} | awk "/^\/rebase / {print \$2}")
--          PULL_REQUEST=${{ github.event.issue.number }}
-+          CAN_MODIFY=${{ github.event.client_payload.pull_request.maintainer_can_modify }}
-+          COMMITS=${{ github.event.client_payload.pull_request.commits }}
-+          CURRENT_BASE=${{ github.event.client_payload.pull_request.base.ref }}
-+          PR_BRANCH=${{ github.event.client_payload.pull_request.head.ref }}
-+          COMMENT_BRANCH=${{ github.event.client_payload.slash_command.args.unnamed.arg1 }}
-+          PULL_REQUEST=${{ github.event.client_payload.pull_request.number }}
-           EOF
--          rm pr.json
-       - name: check branch
-         env:
-           PERMANENT_BRANCHES: "haskell-updates|master|nixos|nixpkgs|python-unstable|release|staging"
-@@ -58,7 +42,7 @@ jobs:
- 
-           $VALID_BRANCHES
- 
--          \`/rebase \${branch}\` must be at the start of the line
-+          \`/rebase \${branch}\` must be at the start of the first line of the comment.
+@@ -46,14 +46,6 @@ jobs:
            EOF
              exit 1
            fi
-@@ -123,12 +107,12 @@ jobs:
-             "https://api.github.com/repos/${{ github.repository }}/pulls/$PULL_REQUEST"
+-          if [[ "$COMMENT_BRANCH" == "$CURRENT_BASE" ]]; then
+-            cat <<EOF
+-          Check that the branch from the comment isn't the current base branch:
+-
+-          $(message)
+-          EOF
+-            exit 1
+-          fi
+           if [[ "$COMMENT_BRANCH" == "$PR_BRANCH" ]]; then
+             cat <<EOF
+           Check that the branch from the comment isn't the current branch:
+@@ -78,41 +70,51 @@ jobs:
+           EOF
+             exit 1
+           fi
++      - uses: peter-evans/create-or-update-comment@v1
++        with:
++          issue-number: ${{ github.event.client_payload.pull_request.number }}
++          token: ${{ secrets.ACTIONS_TOKEN }}
++          body: |
++            Rebasing pull request, this will take a few minutes.
++
++            The action will comment on the PR when the rebase is complete (or failed).
+       - uses: actions/checkout@v2
+         with:
+           fetch-depth: 0
++          token: ${{ secrets.ACTIONS_TOKEN }}
+       - name: rebase pull request
+         env:
+-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
++          GITHUB_TOKEN: ${{ secrets.ACTIONS_TOKEN }}
+         run: |
+-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+-          git config --global user.name "github-actions[bot]"
++          git config --global user.email "actions.user@email.com"
++          git config --global user.name "actions.user"
+           git fetch origin
+           gh pr checkout "$PULL_REQUEST"
+-          git rebase \
+-            --onto="$(git merge-base origin/"$CURRENT_BASE" origin/"$COMMENT_BRANCH")" \
+-            "HEAD~$COMMITS"
+-          git push --force
+-          curl \
+-            -X POST \
+-            -H "Accept: application/vnd.github.v3+json" \
+-            -H "Authorization: token $GITHUB_TOKEN" \
+-            -d "{ \"base\": \"$COMMENT_BRANCH\" }" \
+-            "https://api.github.com/repos/${{ github.repository }}/pulls/$PULL_REQUEST"
+-          curl \
+-            -X PATCH \
+-            -H "Accept: application/vnd.github.v3+json" \
+-            -H "Authorization: token $GITHUB_TOKEN" \
+-            -d '{ "state": "closed" }' \
+-            "https://api.github.com/repos/${{ github.repository }}/pulls/$PULL_REQUEST"
++          if [[ "$COMMENT_BRANCH" == "CURRENT_BASE" ]]; then
++            git rebase origin/"$CURRENT_BASE"
++            git push --force
++          else
++            git rebase \
++              --onto="$(git merge-base origin/"$CURRENT_BASE" origin/"$COMMENT_BRANCH")" \
++              "HEAD~$COMMITS"
++            git push --force
++            curl \
++              -X POST \
++              -H "Accept: application/vnd.github.v3+json" \
++              -H "Authorization: token $GITHUB_TOKEN" \
++              -d "{ \"base\": \"$COMMENT_BRANCH\" }" \
++              "https://api.github.com/repos/${{ github.repository }}/pulls/$PULL_REQUEST"
++          fi
        - uses: peter-evans/create-or-update-comment@v1
          with:
--          issue-number: ${{ github.event.issue.number }}
-+          issue-number: ${{ github.event.client_payload.pull_request.number }}
+           issue-number: ${{ github.event.client_payload.pull_request.number }}
++          token: ${{ secrets.ACTIONS_TOKEN }}
            body: |
-             Rebased, please reopen the pull request to restart CI
+-            Rebased, please reopen the pull request to restart CI
++            Rebased pull request.
        - uses: peter-evans/create-or-update-comment@v1
          if: failure()
          with:
--          issue-number: ${{ github.event.issue.number }}
-+          issue-number: ${{ github.event.client_payload.pull_request.number }}
+           issue-number: ${{ github.event.client_payload.pull_request.number }}
++          token: ${{ secrets.ACTIONS_TOKEN }}
            body: |
-             [Failed to rebase](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
+-            [Failed to rebase](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
++            [Failed to rebase.](https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }})
