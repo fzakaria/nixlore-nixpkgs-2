@@ -1,34 +1,67 @@
-From: "yannickloth" <yannickloth@users.noreply.github.com>
+From: "yannick" <yl@infolead.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Add a package for SoftMaker Office 2018
-Date: Thu, 27 May 2021 15:04:55 +0000
-Message-ID: <124592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] add SoftMaker Office 2018
+Date: Thu, 27 May 2021 15:04:56 +0000
+Message-ID: <124592.patch.62ac5a4cf708@nixpkgs.nixlore.dev>
+In-Reply-To: <124592@nixpkgs.nixlore.dev>
+References: <124592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124592/commits/62ac5a4cf7087655cf8651ae313010777650b6dd
 X-GitHub-Login: yannickloth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-SoftMaker Office is available in different versions (2012, 2016, 2018, 2021), and users who own a license for an older version need to be able to install the older version. Here, I have added a package for the latest (and probably final) version SoftMaker Office 2018, which is differentiated from the latest version by containing the reference to the version '2018' in the package name.
-The .nix script for the new package is the same as for the latest version, just with changed version numbers and sha256 hash.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-I have tested the three applications on nixos 20.09, everything seems to be working fine.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124592
-base-commit: d8638f1c7f57ab06e11575ac80868c9adeee4068
+ .../softmaker/softmaker_office_2018.nix       | 28 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/applications/office/softmaker/softmaker_office_2018.nix
+
+diff --git a/pkgs/applications/office/softmaker/softmaker_office_2018.nix b/pkgs/applications/office/softmaker/softmaker_office_2018.nix
+new file mode 100644
+index 000000000000..1248eb351a71
+--- /dev/null
++++ b/pkgs/applications/office/softmaker/softmaker_office_2018.nix
+@@ -0,0 +1,28 @@
++{ callPackage
++, fetchurl
++
++  # This is a bit unusual, but makes version and hash easily
++  # overridable. This is useful when people have an older version of
++  # Softmaker Office or when the upstream archive was replaced and
++  # nixpkgs is not in sync yet.
++, officeVersion ? {
++  version = "982";
++  edition = "2018";
++  hash = "sha256-A45q/irWxKTLszyd7Rv56WeqkwHtWg4zY9YVxqA/KmQ=";
++}
++
++, ... } @ args:
++
++callPackage ./generic.nix (args // rec {
++  inherit (officeVersion) version edition;
++
++  pname = "softmaker-office-2018";
++  suiteName = "SoftMaker Office 2018";
++
++  src = fetchurl {
++    inherit (officeVersion) hash;
++    url = "https://www.softmaker.net/down/softmaker-office-${edition}-${version}-amd64.tgz";
++  };
++
++  archive = "office${edition}.tar.lzma";
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e11b6b25933f..2cd826536fc8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25421,6 +25421,8 @@ in
+ 
+   softmaker-office = callPackage ../applications/office/softmaker/softmaker_office.nix {};
+ 
++  softmaker-office-2018 = callPackage ../applications/office/softmaker/softmaker_office_2018.nix {};
++
+   spacegun = callPackage ../applications/networking/cluster/spacegun {};
+ 
+   stride = callPackage ../applications/networking/instant-messengers/stride { };
