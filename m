@@ -1,34 +1,653 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.matplotlib: fix darwin qhull
-Date: Thu, 27 May 2021 06:35:25 +0000
-Message-ID: <124568.c849369135@nixpkgs.nixlore.dev>
-In-Reply-To: <124568@nixpkgs.nixlore.dev>
-References: <124568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lz4: patch CVE-2021-3520 and null pointer dereference
+Date: Thu, 27 May 2021 06:41:32 +0000
+Message-ID: <124567.c849372785@nixpkgs.nixlore.dev>
+In-Reply-To: <124567@nixpkgs.nixlore.dev>
+References: <124567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124568#issuecomment-849369135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124567#issuecomment-849372785
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124568` at ceb35e4a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 124567` at 66ebbdde run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  38 packages marked as broken and skipped:
+  276 packages marked as broken and skipped:
 
+- adobe-reader
+- adoptopenjdk-hotspot-bin-13
+- adoptopenjdk-hotspot-bin-14
+- adoptopenjdk-jre-hotspot-bin-13
+- adoptopenjdk-jre-hotspot-bin-14
+- adoptopenjdk-jre-openj9-bin-13
+- adoptopenjdk-jre-openj9-bin-14
+- adoptopenjdk-openj9-bin-13
+- adoptopenjdk-openj9-bin-14
+- airtame
+- attract-mode
+- autotrace
+- blastem
+- capture
 - cassandra_2_1
 - cassandra_2_2
-- deeptools
+- clickshare-csc1
+- curaByDagoma
+- cura_stable
+- displaycal
+- dockbarx
+- dr14_tmeter
+- dvd-slideshow
+- eagle7
+- electron_3
+- electron_4
+- electron_5
+- epsxe
+- erlang_basho_R16B02
+- evilvte
+- ffmpeg_2
+- ffmpeg_2_8
+- ffmpeg_3
+- ffmpeg_3_4
+- gitin
+- globalplatform
+- gnash
+- gnuradio3_7
+- gnuradio3_7Packages.ais
+- gnuradio3_7Packages.gnuradio
+- gnuradio3_7Packages.gsm
+- gnuradio3_7Packages.limesdr
+- gnuradio3_7Packages.nacl
+- gnuradio3_7Packages.osmosdr
+- gnuradio3_7Packages.rds
+- go_1_14
+- gogoclient
+- googleearth-pro
+- gppcscconnectionplugin
+- gpshell
+- grass
+- green-pdfviewer
+- gvisor
+- hadoop
+- hadoop_2_7
+- hadoop_2_8
+- hadoop_2_9
+- hplipWithPlugin_3_16_11
+- hplipWithPlugin_3_18_5
+- hplip_3_16_11
+- hplip_3_18_5
 - hydrus
 - impressive
+- invoice2data
+- jboss
+- k2pdfopt
+- keyfinder
+- libav
+- libav_0_8
+- libav_11
+- libav_12
+- libgroove
+- libvirt_5_9_0
+- lightspark
+- linuxPackages_hardkernel_4_14.acpi_call
+- linuxPackages_hardkernel_4_14.akvcam
+- linuxPackages_hardkernel_4_14.amdgpu-pro
+- linuxPackages_hardkernel_4_14.anbox
+- linuxPackages_hardkernel_4_14.asus-wmi-sensors
+- linuxPackages_hardkernel_4_14.batman_adv
+- linuxPackages_hardkernel_4_14.bbswitch
+- linuxPackages_hardkernel_4_14.bcc
+- linuxPackages_hardkernel_4_14.bpftrace
+- linuxPackages_hardkernel_4_14.broadcom_sta
+- linuxPackages_hardkernel_4_14.can-isotp
+- linuxPackages_hardkernel_4_14.chipsec
+- linuxPackages_hardkernel_4_14.cryptodev
+- linuxPackages_hardkernel_4_14.ddcci-driver
+- linuxPackages_hardkernel_4_14.digimend
+- linuxPackages_hardkernel_4_14.dpdk
+- linuxPackages_hardkernel_4_14.ena
+- linuxPackages_hardkernel_4_14.evdi
+- linuxPackages_hardkernel_4_14.exfat-nofuse
+- linuxPackages_hardkernel_4_14.facetimehd
+- linuxPackages_hardkernel_4_14.fwts-efi-runtime
+- linuxPackages_hardkernel_4_14.gcadapter-oc-kmod
+- linuxPackages_hardkernel_4_14.hid-nintendo
+- linuxPackages_hardkernel_4_14.isgx
+- linuxPackages_hardkernel_4_14.it87
+- linuxPackages_hardkernel_4_14.ixgbevf
+- linuxPackages_hardkernel_4_14.jool
+- linuxPackages_hardkernel_4_14.lttng-modules
+- linuxPackages_hardkernel_4_14.mba6x_bl
+- linuxPackages_hardkernel_4_14.mbp2018-bridge-drv
+- linuxPackages_hardkernel_4_14.mwprocapture
+- linuxPackages_hardkernel_4_14.mxu11x0
+- linuxPackages_hardkernel_4_14.ndiswrapper
+- linuxPackages_hardkernel_4_14.netatop
+- linuxPackages_hardkernel_4_14.nvidia_x11
+- linuxPackages_hardkernel_4_14.nvidia_x11_beta
+- linuxPackages_hardkernel_4_14.nvidia_x11_legacy340
+- linuxPackages_hardkernel_4_14.nvidia_x11_legacy390
+- linuxPackages_hardkernel_4_14.nvidia_x11_vulkan_beta
+- linuxPackages_hardkernel_4_14.nvidiabl
+- linuxPackages_hardkernel_4_14.openafs
+- linuxPackages_hardkernel_4_14.openafs_1_8
+- linuxPackages_hardkernel_4_14.openafs_1_9
+- linuxPackages_hardkernel_4_14.openrazer
+- linuxPackages_hardkernel_4_14.phc-intel
+- linuxPackages_hardkernel_4_14.prl-tools
+- linuxPackages_hardkernel_4_14.r8125
+- linuxPackages_hardkernel_4_14.r8168
+- linuxPackages_hardkernel_4_14.rtl8192eu
+- linuxPackages_hardkernel_4_14.rtl8723bs
+- linuxPackages_hardkernel_4_14.rtl8812au
+- linuxPackages_hardkernel_4_14.rtl8814au
+- linuxPackages_hardkernel_4_14.rtl8821au
+- linuxPackages_hardkernel_4_14.rtl8821ce
+- linuxPackages_hardkernel_4_14.rtl8821cu
+- linuxPackages_hardkernel_4_14.rtl88x2bu
+- linuxPackages_hardkernel_4_14.rtl88xxau-aircrack
+- linuxPackages_hardkernel_4_14.rtlwifi_new
+- linuxPackages_hardkernel_4_14.rtw88
+- linuxPackages_hardkernel_4_14.sch_cake
+- linuxPackages_hardkernel_4_14.sysdig
+- linuxPackages_hardkernel_4_14.system76
+- linuxPackages_hardkernel_4_14.system76-acpi
+- linuxPackages_hardkernel_4_14.system76-io
+- linuxPackages_hardkernel_4_14.systemtap
+- linuxPackages_hardkernel_4_14.tbs
+- linuxPackages_hardkernel_4_14.tp_smapi
+- linuxPackages_hardkernel_4_14.tuxedo-keyboard
+- linuxPackages_hardkernel_4_14.v4l2loopback
+- linuxPackages_hardkernel_4_14.v86d
+- linuxPackages_hardkernel_4_14.vendor-reset
+- linuxPackages_hardkernel_4_14.vhba
+- linuxPackages_hardkernel_4_14.virtualbox
+- linuxPackages_hardkernel_4_14.virtualboxGuestAdditions
+- linuxPackages_hardkernel_4_14.wireguard
+- linuxPackages_hardkernel_4_14.xpadneo
+- linuxPackages_hardkernel_4_14.zenpower
+- linuxPackages_hardkernel_4_14.zfs
+- linuxPackages_hardkernel_4_14.zfsStable
+- linuxPackages_hardkernel_4_14.zfsUnstable
+- linuxPackages_hardkernel_latest.acpi_call
+- linuxPackages_hardkernel_latest.akvcam
+- linuxPackages_hardkernel_latest.amdgpu-pro
+- linuxPackages_hardkernel_latest.anbox
+- linuxPackages_hardkernel_latest.asus-wmi-sensors
+- linuxPackages_hardkernel_latest.batman_adv
+- linuxPackages_hardkernel_latest.bbswitch
+- linuxPackages_hardkernel_latest.bcc
+- linuxPackages_hardkernel_latest.bpftrace
+- linuxPackages_hardkernel_latest.broadcom_sta
+- linuxPackages_hardkernel_latest.can-isotp
+- linuxPackages_hardkernel_latest.chipsec
+- linuxPackages_hardkernel_latest.cryptodev
+- linuxPackages_hardkernel_latest.ddcci-driver
+- linuxPackages_hardkernel_latest.digimend
+- linuxPackages_hardkernel_latest.dpdk
+- linuxPackages_hardkernel_latest.ena
+- linuxPackages_hardkernel_latest.evdi
+- linuxPackages_hardkernel_latest.exfat-nofuse
+- linuxPackages_hardkernel_latest.facetimehd
+- linuxPackages_hardkernel_latest.fwts-efi-runtime
+- linuxPackages_hardkernel_latest.gcadapter-oc-kmod
+- linuxPackages_hardkernel_latest.hid-nintendo
+- linuxPackages_hardkernel_latest.isgx
+- linuxPackages_hardkernel_latest.it87
+- linuxPackages_hardkernel_latest.ixgbevf
+- linuxPackages_hardkernel_latest.jool
+- linuxPackages_hardkernel_latest.lttng-modules
+- linuxPackages_hardkernel_latest.mba6x_bl
+- linuxPackages_hardkernel_latest.mbp2018-bridge-drv
+- linuxPackages_hardkernel_latest.mwprocapture
+- linuxPackages_hardkernel_latest.mxu11x0
+- linuxPackages_hardkernel_latest.ndiswrapper
+- linuxPackages_hardkernel_latest.netatop
+- linuxPackages_hardkernel_latest.nvidia_x11
+- linuxPackages_hardkernel_latest.nvidia_x11_beta
+- linuxPackages_hardkernel_latest.nvidia_x11_legacy340
+- linuxPackages_hardkernel_latest.nvidia_x11_legacy390
+- linuxPackages_hardkernel_latest.nvidia_x11_vulkan_beta
+- linuxPackages_hardkernel_latest.nvidiabl
+- linuxPackages_hardkernel_latest.openafs
+- linuxPackages_hardkernel_latest.openafs_1_8
+- linuxPackages_hardkernel_latest.openafs_1_9
+- linuxPackages_hardkernel_latest.openrazer
+- linuxPackages_hardkernel_latest.phc-intel
+- linuxPackages_hardkernel_latest.prl-tools
+- linuxPackages_hardkernel_latest.r8125
+- linuxPackages_hardkernel_latest.r8168
+- linuxPackages_hardkernel_latest.rtl8192eu
+- linuxPackages_hardkernel_latest.rtl8723bs
+- linuxPackages_hardkernel_latest.rtl8812au
+- linuxPackages_hardkernel_latest.rtl8814au
+- linuxPackages_hardkernel_latest.rtl8821au
+- linuxPackages_hardkernel_latest.rtl8821ce
+- linuxPackages_hardkernel_latest.rtl8821cu
+- linuxPackages_hardkernel_latest.rtl88x2bu
+- linuxPackages_hardkernel_latest.rtl88xxau-aircrack
+- linuxPackages_hardkernel_latest.rtlwifi_new
+- linuxPackages_hardkernel_latest.rtw88
+- linuxPackages_hardkernel_latest.sch_cake
+- linuxPackages_hardkernel_latest.sysdig
+- linuxPackages_hardkernel_latest.system76
+- linuxPackages_hardkernel_latest.system76-acpi
+- linuxPackages_hardkernel_latest.system76-io
+- linuxPackages_hardkernel_latest.systemtap
+- linuxPackages_hardkernel_latest.tbs
+- linuxPackages_hardkernel_latest.tp_smapi
+- linuxPackages_hardkernel_latest.tuxedo-keyboard
+- linuxPackages_hardkernel_latest.v4l2loopback
+- linuxPackages_hardkernel_latest.v86d
+- linuxPackages_hardkernel_latest.vendor-reset
+- linuxPackages_hardkernel_latest.vhba
+- linuxPackages_hardkernel_latest.virtualbox
+- linuxPackages_hardkernel_latest.virtualboxGuestAdditions
+- linuxPackages_hardkernel_latest.wireguard
+- linuxPackages_hardkernel_latest.xpadneo
+- linuxPackages_hardkernel_latest.zenpower
+- linuxPackages_hardkernel_latest.zfs
+- linuxPackages_hardkernel_latest.zfsStable
+- linuxPackages_hardkernel_latest.zfsUnstable
+- loxodo
+- mediatomb
+- metamorphose2
+- mfcl8690cdwcupswrapper
+- natron
+- nomad_0_12
+- obinskit
+- ocropus
 - odpdown
+- openrw
 - opentsdb
+- oven-media-engine
+- pcsxr
+- pdfdiff
+- pdfread
+- pgadmin
 - pig
+- plover.stable
+- riak
+- ring-daemon
+- scribus
+- scyther
+- spark
+- staruml
+- stepmania
+- swift
+- termplay
+- torchat
+- tvheadend
+- twinkle
+- unicap
+- vdrPlugins.markad
+- vdrPlugins.vaapidevice
+- vdrPlugins.xineliboutput
+- vp
+- winpdb
+- xfce.xfce4-dockbarx-plugin
+- xfce.xfce4_dockbarx_plugin
+- xpdf
+- xsw
+- yaxg
+- zgv
+
+  10307 packages skipped due to time constraints:
+
+- AusweisApp2
+- CHOWTapeModel
+- DisnixWebService
+- EBTKS
+- EmptyEpsilon
+- Literate
+- MIDIVisualizer
+- MMA
+- OSCAR
+- OVMF
+- ...
+
+  60 packages built successfully:
+
+- SDL
+- SDL2
+- SDL2_image
+- SDL2_ttf
+- SDL_image
+- adoptopenjdk-bin (adoptopenjdk-hotspot-bin-11 ,openjdk11-bootstrap)
+- openjdk16-bootstrap (adoptopenjdk-hotspot-bin-15)
+- openjdk8-bootstrap (adoptopenjdk-hotspot-bin-8)
+- at-spi2-atk
+- at-spi2-core
+- avahi
+- beefi
+- cups
+- dbus
+- dbus-glib
+- dconf (gnome.dconf ,xfce.dconf)
+- dnsmasq
+- fluidsynth
+- gnome.gnome-session-ctl
+- gtk3 (gnome.gtk ,gtk3-x11)
+- libgudev (gnome.libgudev)
+- libsecret (gnome.libsecret)
+- tracker (gnome.tracker)
+- gnome2.GConf
+- gnome2.gnome_vfs
+- gssdp
+- gupnp
+- gupnp-igd
+- icinga2
+- libatasmart
+- libinput
+- libjack2
+- libmanette
+- libmbim
+- libpulseaudio (libpulseaudio-vanilla)
+- libudev0-shim
+- libwacom
+- lz4
+- media-player-info
+- mount (unixtools.mount)
+- openal (openalSoft)
+- openconnect (openconnect_gnutls)
+- pcsclite
+- perl532Packages.NetDBus
+- pmutils
+- polkit
+- postgresql (postgresql_11)
+- procps
+- python38Packages.dbus-python
+- python38Packages.keyring
+- python38Packages.pyudev
+- rsync
+- stoken
+- udev (systemd)
+- umount (unixtools.umount)
+- update-systemd-resolved
+- util-linux (util-linuxCurses)
+- wrapGAppsHook
+- wrapGAppsNoGuiHook
+- xdg-utils
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/compression/lz4/default.nix:60:3:
+```
+   |
+60 |   meta = with lib; {
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 124567` at 66ebbdde run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  342 packages marked as broken and skipped:
+
+- Literate
+- OVMF-CSM
+- adoptopenjdk-hotspot-bin-13
+- adoptopenjdk-hotspot-bin-14
+- adoptopenjdk-jre-hotspot-bin-13
+- adoptopenjdk-jre-hotspot-bin-14
+- airtame
+- ams-lv2
+- apfelgrid
+- applgrid
+- artyFX
+- asymptote
+- attract-mode
+- autotrace
+- betaflight-configurator
+- blastem
+- bless
+- bud
+- cargo-rr
+- cassandra_2_1
+- cassandra_2_2
+- clickhouse
+- colmapWithCuda
+- cura_stable
+- deeptools
+- devede
+- displaycal
+- dockbarx
+- dr14_tmeter
+- dvd-slideshow
+- electron_3
+- electron_4
+- electron_5
+- evilvte
+- exodus
+- facter
+- ffmpeg_2
+- ffmpeg_2_8
+- ffmpeg_3
+- ffmpeg_3_4
+- firestarter
+- forge
+- gb-backup
+- gitin
+- globalplatform
+- globulation2
+- gmtk
+- gnome_mplayer
+- gnuradio3_7
+- gnuradio3_7Packages.ais
+- gnuradio3_7Packages.gnuradio
+- gnuradio3_7Packages.gsm
+- gnuradio3_7Packages.limesdr
+- gnuradio3_7Packages.nacl
+- gnuradio3_7Packages.osmosdr
+- gnuradio3_7Packages.rds
+- go_1_14
+- gogoclient
+- gopro
+- gppcscconnectionplugin
+- gpshell
+- grass
+- green-pdfviewer
+- gtkd
+- hplipWithPlugin_3_16_11
+- hplipWithPlugin_3_18_5
+- hplip_3_16_11
+- hplip_3_18_5
+- hydrus
+- impressive
+- invoice2data
+- isabelle
+- jboss
+- k2pdfopt
+- k3d
+- keyfinder
+- libav
+- libav_0_8
+- libav_11
+- libav_12
+- libgroove
+- libvirt_5_9_0
+- libvmi
+- lightspark
+- linuxPackages_hardkernel_4_14.acpi_call
+- linuxPackages_hardkernel_4_14.akvcam
+- linuxPackages_hardkernel_4_14.anbox
+- linuxPackages_hardkernel_4_14.batman_adv
+- linuxPackages_hardkernel_4_14.bcc
+- linuxPackages_hardkernel_4_14.can-isotp
+- linuxPackages_hardkernel_4_14.cryptodev
+- linuxPackages_hardkernel_4_14.ddcci-driver
+- linuxPackages_hardkernel_4_14.digimend
+- linuxPackages_hardkernel_4_14.dpdk
+- linuxPackages_hardkernel_4_14.ena
+- linuxPackages_hardkernel_4_14.evdi
+- linuxPackages_hardkernel_4_14.exfat-nofuse
+- linuxPackages_hardkernel_4_14.fwts-efi-runtime
+- linuxPackages_hardkernel_4_14.gcadapter-oc-kmod
+- linuxPackages_hardkernel_4_14.hid-nintendo
+- linuxPackages_hardkernel_4_14.jool
+- linuxPackages_hardkernel_4_14.lttng-modules
+- linuxPackages_hardkernel_4_14.mba6x_bl
+- linuxPackages_hardkernel_4_14.mbp2018-bridge-drv
+- linuxPackages_hardkernel_4_14.mwprocapture
+- linuxPackages_hardkernel_4_14.mxu11x0
+- linuxPackages_hardkernel_4_14.netatop
+- linuxPackages_hardkernel_4_14.openafs
+- linuxPackages_hardkernel_4_14.openafs_1_8
+- linuxPackages_hardkernel_4_14.openafs_1_9
+- linuxPackages_hardkernel_4_14.openrazer
+- linuxPackages_hardkernel_4_14.r8125
+- linuxPackages_hardkernel_4_14.r8168
+- linuxPackages_hardkernel_4_14.rtl8192eu
+- linuxPackages_hardkernel_4_14.rtl8723bs
+- linuxPackages_hardkernel_4_14.rtl8812au
+- linuxPackages_hardkernel_4_14.rtl8821ce
+- linuxPackages_hardkernel_4_14.rtl8821cu
+- linuxPackages_hardkernel_4_14.rtl88x2bu
+- linuxPackages_hardkernel_4_14.rtlwifi_new
+- linuxPackages_hardkernel_4_14.rtw88
+- linuxPackages_hardkernel_4_14.sch_cake
+- linuxPackages_hardkernel_4_14.systemtap
+- linuxPackages_hardkernel_4_14.tuxedo-keyboard
+- linuxPackages_hardkernel_4_14.v4l2loopback
+- linuxPackages_hardkernel_4_14.vhba
+- linuxPackages_hardkernel_4_14.wireguard
+- linuxPackages_hardkernel_4_14.xpadneo
+- linuxPackages_hardkernel_4_14.zfs
+- linuxPackages_hardkernel_4_14.zfsStable
+- linuxPackages_hardkernel_4_14.zfsUnstable
+- linuxPackages_hardkernel_latest.acpi_call
+- linuxPackages_hardkernel_latest.akvcam
+- linuxPackages_hardkernel_latest.anbox
+- linuxPackages_hardkernel_latest.batman_adv
+- linuxPackages_hardkernel_latest.bcc
+- linuxPackages_hardkernel_latest.can-isotp
+- linuxPackages_hardkernel_latest.cryptodev
+- linuxPackages_hardkernel_latest.ddcci-driver
+- linuxPackages_hardkernel_latest.digimend
+- linuxPackages_hardkernel_latest.dpdk
+- linuxPackages_hardkernel_latest.ena
+- linuxPackages_hardkernel_latest.evdi
+- linuxPackages_hardkernel_latest.exfat-nofuse
+- linuxPackages_hardkernel_latest.fwts-efi-runtime
+- linuxPackages_hardkernel_latest.gcadapter-oc-kmod
+- linuxPackages_hardkernel_latest.hid-nintendo
+- linuxPackages_hardkernel_latest.jool
+- linuxPackages_hardkernel_latest.lttng-modules
+- linuxPackages_hardkernel_latest.mba6x_bl
+- linuxPackages_hardkernel_latest.mbp2018-bridge-drv
+- linuxPackages_hardkernel_latest.mwprocapture
+- linuxPackages_hardkernel_latest.mxu11x0
+- linuxPackages_hardkernel_latest.netatop
+- linuxPackages_hardkernel_latest.openafs
+- linuxPackages_hardkernel_latest.openafs_1_8
+- linuxPackages_hardkernel_latest.openafs_1_9
+- linuxPackages_hardkernel_latest.openrazer
+- linuxPackages_hardkernel_latest.r8125
+- linuxPackages_hardkernel_latest.r8168
+- linuxPackages_hardkernel_latest.rtl8192eu
+- linuxPackages_hardkernel_latest.rtl8723bs
+- linuxPackages_hardkernel_latest.rtl8812au
+- linuxPackages_hardkernel_latest.rtl8821ce
+- linuxPackages_hardkernel_latest.rtl8821cu
+- linuxPackages_hardkernel_latest.rtl88x2bu
+- linuxPackages_hardkernel_latest.rtlwifi_new
+- linuxPackages_hardkernel_latest.rtw88
+- linuxPackages_hardkernel_latest.sch_cake
+- linuxPackages_hardkernel_latest.systemtap
+- linuxPackages_hardkernel_latest.tuxedo-keyboard
+- linuxPackages_hardkernel_latest.v4l2loopback
+- linuxPackages_hardkernel_latest.vhba
+- linuxPackages_hardkernel_latest.wireguard
+- linuxPackages_hardkernel_latest.xpadneo
+- linuxPackages_hardkernel_latest.zfs
+- linuxPackages_hardkernel_latest.zfsStable
+- linuxPackages_hardkernel_latest.zfsUnstable
+- linuxPackages_testing_bcachefs.acpi_call
+- linuxPackages_testing_bcachefs.akvcam
+- linuxPackages_testing_bcachefs.anbox
+- linuxPackages_testing_bcachefs.batman_adv
+- linuxPackages_testing_bcachefs.bcc
+- linuxPackages_testing_bcachefs.can-isotp
+- linuxPackages_testing_bcachefs.cryptodev
+- linuxPackages_testing_bcachefs.ddcci-driver
+- linuxPackages_testing_bcachefs.digimend
+- linuxPackages_testing_bcachefs.dpdk
+- linuxPackages_testing_bcachefs.ena
+- linuxPackages_testing_bcachefs.evdi
+- linuxPackages_testing_bcachefs.fwts-efi-runtime
+- linuxPackages_testing_bcachefs.gcadapter-oc-kmod
+- linuxPackages_testing_bcachefs.hid-nintendo
+- linuxPackages_testing_bcachefs.jool
+- linuxPackages_testing_bcachefs.lttng-modules
+- linuxPackages_testing_bcachefs.mba6x_bl
+- linuxPackages_testing_bcachefs.mbp2018-bridge-drv
+- linuxPackages_testing_bcachefs.mwprocapture
+- linuxPackages_testing_bcachefs.mxu11x0
+- linuxPackages_testing_bcachefs.netatop
+- linuxPackages_testing_bcachefs.oci-seccomp-bpf-hook
+- linuxPackages_testing_bcachefs.openafs
+- linuxPackages_testing_bcachefs.openafs_1_8
+- linuxPackages_testing_bcachefs.openafs_1_9
+- linuxPackages_testing_bcachefs.openrazer
+- linuxPackages_testing_bcachefs.r8125
+- linuxPackages_testing_bcachefs.r8168
+- linuxPackages_testing_bcachefs.rtl8192eu
+- linuxPackages_testing_bcachefs.rtl8723bs
+- linuxPackages_testing_bcachefs.rtl8812au
+- linuxPackages_testing_bcachefs.rtl8821ce
+- linuxPackages_testing_bcachefs.rtl8821cu
+- linuxPackages_testing_bcachefs.rtl88x2bu
+- linuxPackages_testing_bcachefs.rtlwifi_new
+- linuxPackages_testing_bcachefs.rtw88
+- linuxPackages_testing_bcachefs.sch_cake
+- linuxPackages_testing_bcachefs.systemtap
+- linuxPackages_testing_bcachefs.tuxedo-keyboard
+- linuxPackages_testing_bcachefs.v4l2loopback
+- linuxPackages_testing_bcachefs.vhba
+- linuxPackages_testing_bcachefs.xpadneo
+- linuxPackages_testing_bcachefs.zfs
+- linuxPackages_testing_bcachefs.zfsStable
+- linuxPackages_testing_bcachefs.zfsUnstable
+- loxodo
+- luxcorerender
+- magma
+- mame
+- mediatomb
+- meo
+- metamorphose2
+- natron
+- nixui
+- nomad_0_12
+- nvtop
+- obs-ndi
+- ocropus
+- odpdown
+- onedrive
+- openems
+- openrw
+- opentsdb
+- pcsxr
+- pdfdiff
+- pgadmin
+- photoflow
+- pig
+- plover.stable
+- poedit
 - polymake
 - processing
+- pulseeffects-legacy
+- pulseeffects-pw
 - python38Packages.HTSeq
 - python38Packages.caffe
 - python38Packages.cnvkit
+- python38Packages.dask-gateway
+- python38Packages.dask-jobqueue
+- python38Packages.dask-ml
+- python38Packages.dask-mpi
 - python38Packages.dask-xgboost
 - python38Packages.datashader
 - python38Packages.fipy
@@ -36,449 +655,173 @@ Result of `nixpkgs-review pr 124568` at ceb35e4a run on aarch64-linux [1](https:
 - python38Packages.foundationdb52
 - python38Packages.foundationdb60
 - python38Packages.foundationdb61
+- python38Packages.foxdot
 - python38Packages.ignite
+- python38Packages.pycuda
+- python38Packages.pygmt
+- python38Packages.pynvml
 - python38Packages.python-csxcad
 - python38Packages.python-openems
+- python38Packages.pytorchWithCuda
+- python38Packages.spacy-transformers
+- python38Packages.streamz
+- python38Packages.stumpy
+- python38Packages.tensorflowWithCuda
 - python38Packages.textacy
 - python39Packages.HTSeq
 - python39Packages.caffe
 - python39Packages.cnvkit
+- python39Packages.dask-gateway
+- python39Packages.dask-jobqueue
+- python39Packages.dask-mpi
 - python39Packages.dask-xgboost
 - python39Packages.fipy
 - python39Packages.foundationdb51
 - python39Packages.foundationdb52
 - python39Packages.foundationdb60
 - python39Packages.foundationdb61
+- python39Packages.foxdot
+- python39Packages.ignite
+- python39Packages.pycuda
+- python39Packages.pygmt
+- python39Packages.pynvml
 - python39Packages.python-csxcad
 - python39Packages.python-openems
+- python39Packages.pytorchWithCuda
+- python39Packages.streamz
+- python39Packages.tensorflowWithCuda
+- qemu_xen
+- qemu_xen-light
+- qemu_xen_4_10
+- qemu_xen_4_10-light
+- qlandkartegt
+- qubes-core-vchan-xen
+- ring-daemon
+- root5
+- scribus
+- secretscanner
+- sonic-pi
 - spark
+- split2flac
+- spotifywm
 - spring
 - springLobby
+- stepmania
+- swift
+- termplay
+- tilix
+- tlaps
+- torchat
+- tvheadend
+- twelf
+- twinkle
+- unetbootin
+- unicap
+- vbam
+- vcs
+- vp
+- wimlib
+- winpdb
+- xfce.xfce4-dockbarx-plugin
+- xfce.xfce4_dockbarx_plugin
+- xfitter
+- xpdf
+- xsw
+- yaxg
+- zandronum
+- zgv
 
-  17 packages failed to build:
+  1 package failed to build:
 
-- python38Packages.dask-image <https://gist.github.com/42d31194cb1952b9222bcd3eee46111a>
-- python38Packages.descartes <https://gist.github.com/3c0046529441967488427c94dc955aba>
-- python38Packages.dftfit <https://gist.github.com/3b855f7a46d6a6622568319d5ea2ea09>
-- python38Packages.lammps-cython <https://gist.github.com/fd6d3ef2f847f9ed633c00e5503a9dcd>
-- python38Packages.mlxtend <https://gist.github.com/4c8db7209c6d0e5e2cfe5da7382a67c3>
-- python38Packages.pymatgen-lammps <https://gist.github.com/189db92f58861de05671fb837ca4a154>
-- python38Packages.rl-coach <https://gist.github.com/376a93607727efc673eaff2bc5edb8f7>
-- python38Packages.sklearn-deap <https://gist.github.com/ce661977fd0be367dc861428b0f2d071>
-- python38Packages.trackpy <https://gist.github.com/1969f2e571e97bbb67cda1c13bf9b5c2>
-- python39Packages.basemap <https://gist.github.com/cb3e94e1535db99cc08f0d3dd68d0869>
-- python39Packages.dask-image <https://gist.github.com/be702223286236964e3f77b9d3c8c06d>
-- python39Packages.descartes <https://gist.github.com/986044399e49d0cd296ee261f22d1718>
-- python39Packages.mlxtend <https://gist.github.com/973638bf300568527a17b141f01c2d3c>
-- python39Packages.pymatgen-lammps <https://gist.github.com/6710bf20cc817b5816b7fa636c53c345>
-- python39Packages.rl-coach <https://gist.github.com/7ca1378c2e3674d2afd28b25a40ddce6>
-- python39Packages.sklearn-deap <https://gist.github.com/72dc8c80821409e118a8928919fcd8fc>
-- python39Packages.trackpy <https://gist.github.com/fe30c22ba06e3581fcff0d65e23ef93a>
+- bitkeeper <https://gist.github.com/93a8739da549101e8aca8187ca71a38b>
 
-  305 packages skipped due to time constraints:
+  8104 packages skipped due to time constraints:
 
+- AusweisApp2
+- CHOWTapeModel
 - DisnixWebService
+- EBTKS
+- EmptyEpsilon
+- MIDIVisualizer
+- MMA
+- OVMF
+- OVMF-secureBoot
 - R
-- abcl
-- adapta-gtk-theme
-- adoptopenjdk-icedtea-web
-- alloy (alloy5)
-- alloy4
-- amidst
-- antlr
-- antlr3 (antlr3_5)
 - ...
 
-  159 packages built successfully:
+  59 packages built successfully:
 
-- anki
-- ankisyncd
-- asciidoc-full-with-plugins
-- corrscope
-- datasette (python38Packages.datasette)
-- evillimiter
-- fdroidserver
-- flatcam
-- flent
-- fop
-- graph-cli
-- igraph
-- image-analyzer
-- jre8 (jre8_headless)
-- mavproxy
-- mnemosyne
-- psrecord
-- python38Packages.Pweave
-- python38Packages.androguard
-- python38Packages.ase
-- python38Packages.booleanoperations
-- python38Packages.castepxbin
-- python38Packages.colorcet
-- python38Packages.deap
-- python38Packages.defcon
-- python38Packages.dnachisel
-- python38Packages.dufte
-- python38Packages.fontmath
-- python38Packages.fontparts
-- python38Packages.fontpens
-- python38Packages.fonttools
-- python38Packages.glymur
-- python38Packages.gpy
-- python38Packages.gpyopt
-- python38Packages.holoviews
-- python38Packages.hvplot
-- python38Packages.hyppo
-- python38Packages.image-match
-- python38Packages.imagecorruptions
-- python38Packages.ipydatawidgets
-- python38Packages.ipympl
-- python38Packages.kmapper
-- python38Packages.librosa
-- python38Packages.lightning
-- python38Packages.markdown-it-py
-- python38Packages.matplotlib
-- python38Packages.mdit-py-plugins
-- python38Packages.memory_profiler
-- python38Packages.mplfinance
-- python38Packages.mutatormath
-- python38Packages.nbsmoke
-- python38Packages.nbval
-- python38Packages.osmpythontools
-- python38Packages.persim
-- python38Packages.phik
-- python38Packages.pims
-- python38Packages.pint
-- python38Packages.psautohint
-- python38Packages.pyalgotrade
-- python38Packages.pycm
-- python38Packages.pycocotools
-- python38Packages.pymatgen
-- python38Packages.pyregion
-- python38Packages.pyspice
-- python38Packages.pytest-astropy
-- python38Packages.pytest-astropy-header
-- python38Packages.pytest-mpl
-- python38Packages.pytest-regressions
-- python38Packages.python-igraph
-- python38Packages.pytomlpp
-- python38Packages.qcelemental
-- python38Packages.regional
-- python38Packages.ripser
-- python38Packages.scapy
-- python38Packages.scikit-fuzzy
-- python38Packages.scikit-tda
-- python38Packages.scikitimage
-- python38Packages.seaborn
-- python38Packages.showit
-- python38Packages.skidl
-- python38Packages.slicedimage
-- python38Packages.spyder-kernels_0_5
-- python38Packages.spyder_3
-- python38Packages.stytra
-- python38Packages.tadasets
-- python38Packages.ufoprocessor
-- python38Packages.vidstab
-- python38Packages.wordcloud
-- python39Packages.Pweave
-- python39Packages.androguard
-- python39Packages.ase
-- python39Packages.booleanoperations
-- python39Packages.castepxbin
-- python39Packages.colorcet
-- python39Packages.datasette
-- python39Packages.deap
-- python39Packages.defcon
-- python39Packages.dnachisel
-- python39Packages.dufte
-- python39Packages.fontmath
-- python39Packages.fontparts
-- python39Packages.fontpens
-- python39Packages.fonttools
-- python39Packages.glymur
-- python39Packages.gpy
-- python39Packages.gpyopt
-- python39Packages.holoviews
-- python39Packages.hvplot
-- python39Packages.image-match
-- python39Packages.imagecorruptions
-- python39Packages.ipydatawidgets
-- python39Packages.ipympl
-- python39Packages.kmapper
-- python39Packages.lightning
-- python39Packages.markdown-it-py
-- python39Packages.matplotlib
-- python39Packages.mdit-py-plugins
-- python39Packages.memory_profiler
-- python39Packages.mplfinance
-- python39Packages.mutatormath
-- python39Packages.nbsmoke
-- python39Packages.nbval
-- python39Packages.osmpythontools
-- python39Packages.persim
-- python39Packages.pims
-- python39Packages.pint
-- python39Packages.psautohint
-- python39Packages.pyalgotrade
-- python39Packages.pycm
-- python39Packages.pycocotools
-- python39Packages.pymatgen
-- python39Packages.pyregion
-- python39Packages.pyspice
-- python39Packages.pytest-astropy
-- python39Packages.pytest-astropy-header
-- python39Packages.pytest-mpl
-- python39Packages.pytest-regressions
-- python39Packages.python-igraph
-- python39Packages.pytomlpp
-- python39Packages.qcelemental
-- python39Packages.regional
-- python39Packages.ripser
-- python39Packages.scapy
-- python39Packages.scikit-fuzzy
-- python39Packages.scikitimage
-- python39Packages.seaborn
-- python39Packages.showit
-- python39Packages.skidl
-- python39Packages.slicedimage
-- python39Packages.spyder-kernels_0_5
-- python39Packages.spyder_3
-- python39Packages.tadasets
-- python39Packages.ufoprocessor
-- python39Packages.vidstab
-- python39Packages.wordcloud
-- scfbuild
-- tartube
-- visidata
-- xits-math
+- SDL
+- SDL2
+- adoptopenjdk-bin (adoptopenjdk-hotspot-bin-11 ,openjdk11-bootstrap)
+- openjdk8-bootstrap (adoptopenjdk-hotspot-bin-8)
+- at-spi2-atk
+- at-spi2-core
+- avahi
+- beefi
+- cups
+- dbus
+- dbus-glib
+- dconf (gnome.dconf ,xfce.dconf)
+- debootstrap
+- dnsmasq
+- fluidsynth
+- gnome.gnome-session-ctl
+- gtk3 (gnome.gtk ,gtk3-x11)
+- libgudev (gnome.libgudev)
+- libsecret (gnome.libsecret)
+- tracker (gnome.tracker)
+- gnome2.GConf
+- gnupg (gnupg22)
+- gssdp
+- gupnp
+- gupnp-igd
+- icinga2
+- inxi
+- libatasmart
+- libinput
+- libjack2
+- libmanette
+- libmbim
+- libpulseaudio (libpulseaudio-vanilla)
+- libudev0-shim
+- libwacom
+- lz4
+- media-player-info
+- molly-guard
+- mount (unixtools.mount)
+- openal (openalSoft)
+- openconnect (openconnect_gnutls)
+- pcsclite
+- pmutils
+- polkit
+- postgresql (postgresql_11)
+- procps
+- ps (unixtools.ps)
+- python38Packages.dbus-python
+- python38Packages.keyring
+- python38Packages.pyudev
+- qrencode
+- rofi
+- rofi-systemd
+- rsync
+- stoken
+- udev (systemd)
+- umount (unixtools.umount)
+- update-systemd-resolved
+- util-linux (util-linuxCurses)
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+  1 suggestion:
 
---------
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-Result of `nixpkgs-review pr 124568` at ceb35e4a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Package does not have a maintainer. Consider adding yourself?
 
-  14 packages marked as broken and skipped:
-
-- cassandra_2_1
-- cassandra_2_2
-- hadoop
-- hadoop_2_7
-- hadoop_2_8
-- hadoop_2_9
-- hydrus
-- impressive
-- linuxPackages_hardkernel_4_14.virtualbox
-- linuxPackages_hardkernel_latest.virtualbox
-- odpdown
-- opentsdb
-- pig
-- spark
-
-  20 packages failed to build:
-
-- python38Packages.descartes <https://gist.github.com/44dd61d6b64e5d30cd280ce4ba15fc86>
-- python38Packages.dftfit <https://gist.github.com/4f07ec687936bb166ab67fa9f36af910>
-- python38Packages.lammps-cython <https://gist.github.com/d91a63853afcbee19dd347a499354d1e>
-- python38Packages.mlxtend <https://gist.github.com/d7a5acd37d18e4a1983710f59d724a67>
-- python38Packages.pymatgen-lammps <https://gist.github.com/84a87ec39b27dfb8c608a064df8b4801>
-- python38Packages.rl-coach <https://gist.github.com/8bedb99db564532e64a0fe524e7816b1>
-- python38Packages.sklearn-deap <https://gist.github.com/7fcc43817f3e74404c21c1baf957d540>
-- python38Packages.textacy <https://gist.github.com/68d942385b148ef8456b1e72e3a4b2be>
-- python38Packages.trackpy <https://gist.github.com/440ebc542d812a5e7f51f3b343a21d22>
-- python39Packages.basemap <https://gist.github.com/a6c00ab8f9d75d8817bd8e8f99274ee6>
-- python39Packages.descartes <https://gist.github.com/57d04a3f51c97c7b081f575a875fce96>
-- python39Packages.geopandas <https://gist.github.com/c52e45e015b3a05a671ddb4738655f5e>
-- python39Packages.kmapper <https://gist.github.com/51d63af62210412fc9ae778e70fb12c3>
-- python39Packages.mlxtend <https://gist.github.com/9c7f8f321c5d2a34ec2ad238ca4ac371>
-- python39Packages.osmnx <https://gist.github.com/03e7a262aed1c90a9be728284a02d9ae>
-- python39Packages.pymatgen-lammps <https://gist.github.com/ed3c25e1f8413e29d5e4037f68c9efe1>
-- python39Packages.python-igraph <https://gist.github.com/95f9e1db3fee1419a1b54dbd2bd0368f>
-- python39Packages.rl-coach <https://gist.github.com/0cd1818f3cff39b6c0340193fd99f69a>
-- python39Packages.sklearn-deap <https://gist.github.com/97478c6d389a9aa5376396ef349378d6>
-- python39Packages.trackpy <https://gist.github.com/068a839ccd2addcf64a969cc9e4a2da0>
-
-  390 packages skipped due to time constraints:
-
-- DisnixWebService
-- R
-- abcl
-- adapta-gtk-theme
-- adoptopenjdk-icedtea-web
-- alloy (alloy5)
-- alloy4
-- amidst
-- antlr
-- antlr3 (antlr3_5)
-- ...
-
-  165 packages built successfully:
-
-- anki
-- ankisyncd
-- asciidoc-full-with-plugins
-- corrscope
-- datasette (python38Packages.datasette)
-- deeptools
-- evillimiter
-- fdroidserver
-- flatcam
-- flent
-- fop
-- graph-cli
-- igraph
-- image-analyzer
-- jre8
-- liberation-sans-narrow
-- liberation_ttf (liberation_ttf_v2)
-- mavproxy
-- mnemosyne
-- psrecord
-- pyspread
-- python38Packages.Pweave
-- python38Packages.androguard
-- python38Packages.ase
-- python38Packages.booleanoperations
-- python38Packages.castepxbin
-- python38Packages.colorcet
-- python38Packages.dask-image
-- python38Packages.deap
-- python38Packages.defcon
-- python38Packages.dufte
-- python38Packages.fipy
-- python38Packages.fontmath
-- python38Packages.fontparts
-- python38Packages.fontpens
-- python38Packages.fonttools
-- python38Packages.glymur
-- python38Packages.holoviews
-- python38Packages.hvplot
-- python38Packages.image-match
-- python38Packages.imagecorruptions
-- python38Packages.ipydatawidgets
-- python38Packages.ipympl
-- python38Packages.kmapper
-- python38Packages.librosa
-- python38Packages.lightning
-- python38Packages.markdown-it-py
-- python38Packages.matplotlib
-- python38Packages.mdit-py-plugins
-- python38Packages.memory_profiler
-- python38Packages.mplfinance
-- python38Packages.mutatormath
-- python38Packages.nbsmoke
-- python38Packages.nbval
-- python38Packages.osmpythontools
-- python38Packages.persim
-- python38Packages.phik
-- python38Packages.pims
-- python38Packages.pint
-- python38Packages.psautohint
-- python38Packages.pyalgotrade
-- python38Packages.pycm
-- python38Packages.pycocotools
-- python38Packages.pymatgen
-- python38Packages.pyregion
-- python38Packages.pyspice
-- python38Packages.pytest-astropy
-- python38Packages.pytest-astropy-header
-- python38Packages.pytest-mpl
-- python38Packages.pytest-regressions
-- python38Packages.python-csxcad
-- python38Packages.python-igraph
-- python38Packages.python-openems
-- python38Packages.pytomlpp
-- python38Packages.qcelemental
-- python38Packages.regional
-- python38Packages.ripser
-- python38Packages.scapy
-- python38Packages.scikit-bio
-- python38Packages.scikit-fuzzy
-- python38Packages.scikit-tda
-- python38Packages.scikitimage
-- python38Packages.seaborn
-- python38Packages.showit
-- python38Packages.skidl
-- python38Packages.slicedimage
-- spyder (python38Packages.spyder)
-- python38Packages.spyder-kernels_0_5
-- python38Packages.spyder_3
-- python38Packages.tadasets
-- python38Packages.ufoprocessor
-- python38Packages.vidstab
-- python38Packages.wordcloud
-- python39Packages.Pweave
-- python39Packages.androguard
-- python39Packages.ase
-- python39Packages.booleanoperations
-- python39Packages.castepxbin
-- python39Packages.colorcet
-- python39Packages.dask-image
-- python39Packages.datasette
-- python39Packages.deap
-- python39Packages.defcon
-- python39Packages.dnachisel
-- python39Packages.dufte
-- python39Packages.fipy
-- python39Packages.fontmath
-- python39Packages.fontparts
-- python39Packages.fontpens
-- python39Packages.fonttools
-- python39Packages.glymur
-- python39Packages.holoviews
-- python39Packages.hvplot
-- python39Packages.image-match
-- python39Packages.imagecorruptions
-- python39Packages.ipydatawidgets
-- python39Packages.ipympl
-- python39Packages.lightning
-- python39Packages.markdown-it-py
-- python39Packages.matplotlib
-- python39Packages.mdit-py-plugins
-- python39Packages.memory_profiler
-- python39Packages.mplfinance
-- python39Packages.mutatormath
-- python39Packages.nbsmoke
-- python39Packages.nbval
-- python39Packages.osmpythontools
-- python39Packages.persim
-- python39Packages.pims
-- python39Packages.pint
-- python39Packages.psautohint
-- python39Packages.pyalgotrade
-- python39Packages.pycm
-- python39Packages.pycocotools
-- python39Packages.pymatgen
-- python39Packages.pyregion
-- python39Packages.pyspice
-- python39Packages.pytest-astropy
-- python39Packages.pytest-astropy-header
-- python39Packages.pytest-mpl
-- python39Packages.pytest-regressions
-- python39Packages.python-csxcad
-- python39Packages.python-openems
-- python39Packages.pytomlpp
-- python39Packages.qcelemental
-- python39Packages.regional
-- python39Packages.ripser
-- python39Packages.scapy
-- python39Packages.scikit-bio
-- python39Packages.scikit-fuzzy
-- python39Packages.scikitimage
-- python39Packages.seaborn
-- python39Packages.showit
-- python39Packages.skidl
-- python39Packages.slicedimage
-- python39Packages.spyder-kernels_0_5
-- python39Packages.spyder_3
-- python39Packages.tadasets
-- python39Packages.ufoprocessor
-- python39Packages.vidstab
-- python39Packages.wordcloud
-- scfbuild
-- tartube
-- visidata
-- xits-math
-
+Near pkgs/tools/compression/lz4/default.nix:60:3:
+```
+   |
+60 |   meta = with lib; {
+   |   ^
+```
 Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
 Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
