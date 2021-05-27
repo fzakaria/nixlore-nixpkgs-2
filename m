@@ -1,39 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.awesomeversion: 21.4.0 -> 21.5.0
-Date: Thu, 27 May 2021 22:11:41 +0000
-Message-ID: <124705.patch.1ba81f1004cc@nixpkgs.nixlore.dev>
-In-Reply-To: <124705@nixpkgs.nixlore.dev>
-References: <124705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.greenclip: unbreak
+Date: Thu, 27 May 2021 22:11:48 +0000
+Message-ID: <124593.rc641004111@nixpkgs.nixlore.dev>
+In-Reply-To: <124593.rc640772648@nixpkgs.nixlore.dev>
+References: <124593@nixpkgs.nixlore.dev> <124593.rc640772648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124705/commits/1ba81f1004ccaef255c88773b43145c7310e9d8e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124593#discussion_r641004111
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/awesomeversion/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+> @@ -275,6 +275,7 @@ self: super: {
+>    github-rest = dontCheck super.github-rest;  # test suite needs the network
+>    gitlib-cmdline = dontCheck super.gitlib-cmdline;
+>    GLFW-b = dontCheck super.GLFW-b;                      # https://github.com/bsl/GLFW-b/issues/50
+> +  greenclip = markUnbroken (addExtraLibrary super.greenclip pkgs.xlibs.libXScrnSaver);
 
-diff --git a/pkgs/development/python-modules/awesomeversion/default.nix b/pkgs/development/python-modules/awesomeversion/default.nix
-index 09a4c9460d1c..5eadd131d9ad 100644
---- a/pkgs/development/python-modules/awesomeversion/default.nix
-+++ b/pkgs/development/python-modules/awesomeversion/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "awesomeversion";
--  version = "21.4.0";
-+  version = "21.5.0";
-   disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "ludeeus";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-ulByke1sKVcDdBhAz/fxdNFJ0PSjYVdnBcO+GYEnZUQ=";
-+    sha256 = "sha256-0EOGWJZyvcRJyOqkcISvjL7o6lIaCwMKLftshsQCR6E=";
-   };
- 
-   postPatch = ''
+Immediately after someone runs the "update-cabal2nix-unstable" maintainer script. And after a merge there are no reasons to hold of on that.
