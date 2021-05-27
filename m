@@ -1,41 +1,78 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/podman-dnsname: init
-Date: Thu, 27 May 2021 14:43:34 +0000
-Message-ID: <124589@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] dnsname-cni: Use wrapper instead of patch for dnsmasq
+Date: Thu, 27 May 2021 14:43:35 +0000
+Message-ID: <124589.patch.651777934941@nixpkgs.nixlore.dev>
+In-Reply-To: <124589@nixpkgs.nixlore.dev>
+References: <124589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124589/commits/651777934941480a36f7df9c434e6044957d045d
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Allow containers to contact each other by name.
-Name resolution in container networks is rather useful.
-
-This makes podman a near-feature complete alternative to docker, unblocking arion users who need systemd in their containers.
-
-###### Notes
-
-The test is rather small, so it makes sense to merge it into the `podman` test, but that file is changing with #123841
-
-cc @NixOS/podman
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+The patch proved to be an incomplete solution while developing
+nixosTests.podman-dnsname
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124589
-base-commit: 3600a82711987ac1267a96fd97974437b69f6806
+ .../cluster/dnsname-cni/default.nix           | 16 +++++++++++-----
+ .../dnsname-cni/hardcode-dnsmasq-path.patch   | 19 -------------------
+ 2 files changed, 11 insertions(+), 24 deletions(-)
+ delete mode 100644 pkgs/applications/networking/cluster/dnsname-cni/hardcode-dnsmasq-path.patch
+
+diff --git a/pkgs/applications/networking/cluster/dnsname-cni/default.nix b/pkgs/applications/networking/cluster/dnsname-cni/default.nix
+index 91ef8b68fb63..2770617db7e5 100644
+--- a/pkgs/applications/networking/cluster/dnsname-cni/default.nix
++++ b/pkgs/applications/networking/cluster/dnsname-cni/default.nix
+@@ -1,4 +1,11 @@
+-{ buildGoModule, fetchFromGitHub, lib, dnsmasq }:
++{
++  buildGoModule,
++  dnsmasq,
++  fetchFromGitHub,
++  lib,
++  nixosTests,
++  makeWrapper,
++}:
+ 
+ buildGoModule rec {
+   pname = "cni-plugin-dnsname";
+@@ -11,10 +18,9 @@ buildGoModule rec {
+     sha256 = "090kpq2ppan9ayajdk5vwbvww30nphylgajn2p3441d4jg2nvsm3";
+   };
+ 
+-  patches = [ ./hardcode-dnsmasq-path.patch ];
+-
+-  postPatch = ''
+-    substituteInPlace plugins/meta/dnsname/service.go --replace '@DNSMASQ@' '${dnsmasq}/bin/dnsmasq'
++  nativeBuildInputs = [ makeWrapper ];
++  postInstall = ''
++    wrapProgram $out/bin/dnsname --prefix PATH : ${lib.makeBinPath [ dnsmasq ]}
+   '';
+ 
+   vendorSha256 = null;
+diff --git a/pkgs/applications/networking/cluster/dnsname-cni/hardcode-dnsmasq-path.patch b/pkgs/applications/networking/cluster/dnsname-cni/hardcode-dnsmasq-path.patch
+deleted file mode 100644
+index 24ef5eb85d13..000000000000
+--- a/pkgs/applications/networking/cluster/dnsname-cni/hardcode-dnsmasq-path.patch
++++ /dev/null
+@@ -1,19 +0,0 @@
+-diff --git a/plugins/meta/dnsname/service.go b/plugins/meta/dnsname/service.go
+-index fc05f75..f6b4caf 100644
+---- a/plugins/meta/dnsname/service.go
+-+++ b/plugins/meta/dnsname/service.go
+-@@ -16,10 +16,14 @@ import (
+- 
+- // newDNSMasqFile creates a new instance of a dnsNameFile
+- func newDNSMasqFile(domainName, networkInterface, networkName string) (dnsNameFile, error) {
+-+	/*
+- 	dnsMasqBinary, err := exec.LookPath("dnsmasq")
+- 	if err != nil {
+- 		return dnsNameFile{}, errors.Errorf("the dnsmasq cni plugin requires the dnsmasq binary be in PATH")
+- 	}
+-+	*/
+-+	_ = errors.Errorf // XXX(mikroskeem): reduce diff
+-+	dnsMasqBinary := "@DNSMASQ@"
+- 	masqConf := dnsNameFile{
+- 		ConfigFile:       makePath(networkName, confFileName),
+- 		Domain:           domainName,
