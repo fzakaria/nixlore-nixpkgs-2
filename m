@@ -1,15 +1,59 @@
 From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 102: mysql-5.7.27: 16 advisories [7.2]
-Date: Thu, 27 May 2021 16:58:23 +0000
-Message-ID: <124653.c849791484@nixpkgs.nixlore.dev>
-In-Reply-To: <124653@nixpkgs.nixlore.dev>
-References: <124653@nixpkgs.nixlore.dev>
+Subject: Vulnerability roundup 102: mysql-8.0.17: 38 advisories [7.2]
+Date: Thu, 27 May 2021 16:58:24 +0000
+Message-ID: <124654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124653#issuecomment-849791484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124654
 X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: #113473, #93991, #90914
+[search](https://search.nix.gsc.io/?q=mysql&i=fosho&repos=NixOS-nixpkgs), [files](https://github.com/NixOS/nixpkgs/search?utf8=%E2%9C%93&q=mysql+in%3Apath&type=Code)
+
+* [ ] [CVE-2021-2144](https://nvd.nist.gov/vuln/detail/CVE-2021-2144) CVSSv3=7.2 (nixos-20.09)
+* [ ] [CVE-2021-2172](https://nvd.nist.gov/vuln/detail/CVE-2021-2172) CVSSv3=6.5 (nixos-20.09)
+* [ ] [CVE-2021-2178](https://nvd.nist.gov/vuln/detail/CVE-2021-2178) CVSSv3=6.5 (nixos-20.09)
+* [ ] [CVE-2021-2202](https://nvd.nist.gov/vuln/detail/CVE-2021-2202) CVSSv3=6.5 (nixos-20.09)
+* [ ] [CVE-2021-2298](https://nvd.nist.gov/vuln/detail/CVE-2021-2298) CVSSv3=6.5 (nixos-20.09)
+* [ ] [CVE-2021-2307](https://nvd.nist.gov/vuln/detail/CVE-2021-2307) CVSSv3=6.1 (nixos-20.09)
+* [ ] [CVE-2021-2304](https://nvd.nist.gov/vuln/detail/CVE-2021-2304) CVSSv3=5.5 (nixos-20.09)
+* [ ] [CVE-2021-2146](https://nvd.nist.gov/vuln/detail/CVE-2021-2146) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2160](https://nvd.nist.gov/vuln/detail/CVE-2021-2160) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2164](https://nvd.nist.gov/vuln/detail/CVE-2021-2164) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2166](https://nvd.nist.gov/vuln/detail/CVE-2021-2166) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2169](https://nvd.nist.gov/vuln/detail/CVE-2021-2169) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2170](https://nvd.nist.gov/vuln/detail/CVE-2021-2170) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2179](https://nvd.nist.gov/vuln/detail/CVE-2021-2179) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2180](https://nvd.nist.gov/vuln/detail/CVE-2021-2180) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2193](https://nvd.nist.gov/vuln/detail/CVE-2021-2193) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2194](https://nvd.nist.gov/vuln/detail/CVE-2021-2194) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2196](https://nvd.nist.gov/vuln/detail/CVE-2021-2196) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2201](https://nvd.nist.gov/vuln/detail/CVE-2021-2201) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2203](https://nvd.nist.gov/vuln/detail/CVE-2021-2203) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2208](https://nvd.nist.gov/vuln/detail/CVE-2021-2208) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2212](https://nvd.nist.gov/vuln/detail/CVE-2021-2212) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2213](https://nvd.nist.gov/vuln/detail/CVE-2021-2213) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2215](https://nvd.nist.gov/vuln/detail/CVE-2021-2215) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2217](https://nvd.nist.gov/vuln/detail/CVE-2021-2217) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2226](https://nvd.nist.gov/vuln/detail/CVE-2021-2226) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2230](https://nvd.nist.gov/vuln/detail/CVE-2021-2230) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2278](https://nvd.nist.gov/vuln/detail/CVE-2021-2278) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2293](https://nvd.nist.gov/vuln/detail/CVE-2021-2293) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2299](https://nvd.nist.gov/vuln/detail/CVE-2021-2299) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2300](https://nvd.nist.gov/vuln/detail/CVE-2021-2300) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2305](https://nvd.nist.gov/vuln/detail/CVE-2021-2305) CVSSv3=4.9 (nixos-20.09)
+* [ ] [CVE-2021-2171](https://nvd.nist.gov/vuln/detail/CVE-2021-2171) CVSSv3=4.4 (nixos-20.09)
+* [ ] [CVE-2021-2174](https://nvd.nist.gov/vuln/detail/CVE-2021-2174) CVSSv3=4.4 (nixos-20.09)
+* [ ] [CVE-2021-2162](https://nvd.nist.gov/vuln/detail/CVE-2021-2162) CVSSv3=4.3 (nixos-20.09)
+* [ ] [CVE-2021-2301](https://nvd.nist.gov/vuln/detail/CVE-2021-2301) CVSSv3=2.7 (nixos-20.09)
+* [ ] [CVE-2021-2308](https://nvd.nist.gov/vuln/detail/CVE-2021-2308) CVSSv3=2.7 (nixos-20.09)
+* [ ] [CVE-2021-2232](https://nvd.nist.gov/vuln/detail/CVE-2021-2232) CVSSv3=1.9 (nixos-20.09)
+
+Scanned versions: nixos-20.09: 76ed24ceab9.
+
+Cc @orivej
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/124654
