@@ -1,40 +1,31 @@
-From: "Tobias Happ" <tobias.happ@gmx.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] teamspeak_server: add missing runHook commands
-Date: Thu, 27 May 2021 15:57:37 +0000
-Message-ID: <124601.patch.88b0d669e470@nixpkgs.nixlore.dev>
-In-Reply-To: <124601@nixpkgs.nixlore.dev>
-References: <124601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [21.05] Update step certificates and cli #124347
+Date: Thu, 27 May 2021 15:58:01 +0000
+Message-ID: <124595.c849750855@nixpkgs.nixlore.dev>
+In-Reply-To: <124595@nixpkgs.nixlore.dev>
+References: <124595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124601/commits/88b0d669e470b35399c1c0d226f8c42ff6aab55b
-X-GitHub-Login: Gerschtli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124595#issuecomment-849750855
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/teamspeak/server.nix        | 4 ++++
- 1 file changed, 4 insertions(+)
+Result of `nixpkgs-review pr 124595` at a42bce46 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/server.nix b/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
-index d76be9c81ca4..daa97b682176 100644
---- a/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
-+++ b/pkgs/applications/networking/instant-messengers/teamspeak/server.nix
-@@ -18,6 +18,8 @@ in stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoPatchelfHook ];
- 
-   installPhase = ''
-+    runHook preInstall
-+
-     # Install files.
-     mkdir -p $out/lib/teamspeak
-     mv * $out/lib/teamspeak/
-@@ -26,6 +28,8 @@ in stdenv.mkDerivation rec {
-     mkdir -p $out/bin/
-     ln -s $out/lib/teamspeak/ts3server $out/bin/ts3server
-     ln -s $out/lib/teamspeak/tsdns/tsdnsserver $out/bin/tsdnsserver
-+
-+    runHook postInstall
-   '';
- 
-   passthru.updateScript = writeScript "update-teampeak-server" ''
+  3 packages built successfully:
+
+- nixos-install-tools
+- step-ca
+- step-cli
+
+--------
+
+Result of `nixpkgs-review pr 124595` at a42bce46 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- nixos-install-tools
+- step-ca
+- step-cli
