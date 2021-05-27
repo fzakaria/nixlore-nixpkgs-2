@@ -1,19 +1,17 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] uboot: add ubootNanoPCT4 for NanoPC-T4
-Date: Tue, 25 May 2021 16:59:03 +0000
-Message-ID: <111034.c848050227@nixpkgs.nixlore.dev>
-In-Reply-To: <111034@nixpkgs.nixlore.dev>
-References: <111034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/rebase.yml: rebase for multiple branches
+Date: Thu, 27 May 2021 08:12:29 +0000
+Message-ID: <110843.c849432864@nixpkgs.nixlore.dev>
+In-Reply-To: <110843@nixpkgs.nixlore.dev>
+References: <110843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111034#issuecomment-848050227
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110843#issuecomment-849432864
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've also tested this:
-```
-boot.initrd.kernelModules = [ "nvme-core" "nvme" "pcie-rockchip" "pcie-rockchip-host" "phy-rockchip-pcie" ];
-```
-And it also didn't work, so I'm not sure what else I can add.
+> ... next couple of days.
+
+Took a bit longer than I planned but I've opened a draft at #124560, also includes some other changes which will make the commands more reliable.
