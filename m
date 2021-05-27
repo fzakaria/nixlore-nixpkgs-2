@@ -1,16 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.14 -> 0.0.15
-Date: Thu, 27 May 2021 20:11:27 +0000
-Message-ID: <124336.c849909555@nixpkgs.nixlore.dev>
-In-Reply-To: <124336@nixpkgs.nixlore.dev>
-References: <124336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightspark: ffmpeg_3 -> ffmpeg
+Date: Thu, 27 May 2021 20:15:34 +0000
+Message-ID: <124330.c849911976@nixpkgs.nixlore.dev>
+In-Reply-To: <124330@nixpkgs.nixlore.dev>
+References: <124330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124336#issuecomment-849909555
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124330#issuecomment-849911976
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The linking errors were fixed in https://github.com/NixOS/nixpkgs/pull/124425
-https://nixpk.gs/pr-tracker.html?pr=124425
+> Quick question, do you know if there's a way to silence the LLVM issue? Lightspark uses LLVM to do JITing, not anything at compile time (that I am aware of.)
+
+I don't think so. Just ignore it.
