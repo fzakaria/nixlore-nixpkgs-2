@@ -1,15 +1,17 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kooha: 1.1.3 -> 1.2.1
-Date: Thu, 27 May 2021 23:07:41 +0000
-Message-ID: <124222.c849998946@nixpkgs.nixlore.dev>
-In-Reply-To: <124222@nixpkgs.nixlore.dev>
-References: <124222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] nixos/kresd: tell resolveconf to use local resolver
+Date: Thu, 27 May 2021 23:26:11 +0000
+Message-ID: <124509.c850005773@nixpkgs.nixlore.dev>
+In-Reply-To: <124509@nixpkgs.nixlore.dev>
+References: <124509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124222#issuecomment-849998946
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124509#issuecomment-850005773
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also tried the fix in https://github.com/NixOS/nixpkgs/pull/112405 with no change.
+this broke my setup. kthxbye.
+
+for real though, not everyone has kresd listening on localhost.
