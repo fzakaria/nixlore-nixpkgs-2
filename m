@@ -1,15 +1,19 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] backport jupyterlab darwin fixes
-Date: Thu, 27 May 2021 03:16:18 +0000
-Message-ID: <124565.merged.1622085378@nixpkgs.nixlore.dev>
-In-Reply-To: <124565@nixpkgs.nixlore.dev>
-References: <124565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handbrake: fix audio when linking with ffmpeg-4.4
+Date: Thu, 27 May 2021 03:32:59 +0000
+Message-ID: <124563.r669712708@nixpkgs.nixlore.dev>
+In-Reply-To: <124563@nixpkgs.nixlore.dev>
+References: <124563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124563#pullrequestreview-669712708
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as ff00b8c0d12a394832c6f026ade80da8e4e1431f.
+Approved.
+
+diff LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
