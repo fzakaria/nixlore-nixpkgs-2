@@ -1,17 +1,18 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-synapse: preload jemalloc
-Date: Thu, 27 May 2021 09:09:26 +0000
-Message-ID: <124566.c849471209@nixpkgs.nixlore.dev>
-In-Reply-To: <124566@nixpkgs.nixlore.dev>
-References: <124566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: add clientOnly / docker-client
+Date: Thu, 27 May 2021 09:10:23 +0000
+Message-ID: <124561.r669925389@nixpkgs.nixlore.dev>
+In-Reply-To: <124561@nixpkgs.nixlore.dev>
+References: <124561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124566#issuecomment-849471209
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124561#pullrequestreview-669925389
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I seem to remember this being there before, which would imply it was removed. So I assume there was a reason for that?
+Changes requested.
 
-Edit: disregard, this was something I had in my setup before, not something that was in the module talked about here.
+`passthru.tests` is wrong when `clientOnly` is `true`.
+For testing, we should add an option to the docker module not to add `cfg.package` to the `systemPackages`. We can then parameterize the docker test and run it with `docker-client` in `systemPackages`.
