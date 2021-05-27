@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dulwich: 0.20.21 -> 0.20.23
-Date: Thu, 27 May 2021 06:33:07 +0000
-Message-ID: <124373.merged.1622097187@nixpkgs.nixlore.dev>
-In-Reply-To: <124373@nixpkgs.nixlore.dev>
-References: <124373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boundary: 0.2.2 -> 0.2.3
+Date: Thu, 27 May 2021 06:37:34 +0000
+Message-ID: <124363.r669791326@nixpkgs.nixlore.dev>
+In-Reply-To: <124363@nixpkgs.nixlore.dev>
+References: <124363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124373
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124363#pullrequestreview-669791326
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb8267dfb45b4b371e258b7da4ec82c1816228ed.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 124363 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- boundary
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
