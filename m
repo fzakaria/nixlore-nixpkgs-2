@@ -1,49 +1,32 @@
-From: "Noah D. Brenowitz" <nbren12@gmail.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.matplotlib: fix darwin qhull
-Date: Thu, 27 May 2021 04:57:53 +0000
-Message-ID: <124568.patch.ceb35e4a9173@nixpkgs.nixlore.dev>
-In-Reply-To: <124568@nixpkgs.nixlore.dev>
-References: <124568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] subversion: update libtool to fix build on aarch64-darwin
+Date: Thu, 27 May 2021 05:06:35 +0000
+Message-ID: <124569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124568/commits/ceb35e4a9173c5a0f3987ad10dac0776ec278c27
-X-GitHub-Login: nbren12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124569
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Matplotlib was not correctly linking against the qhull library, causing
-failing builds in downstream packages like cartopy
-(https://hydra.nixos.org/build/144122509/nixlog/1).
----
- pkgs/development/python-modules/matplotlib/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
-index 12ef896117ab..d483d3d959b0 100644
---- a/pkgs/development/python-modules/matplotlib/default.nix
-+++ b/pkgs/development/python-modules/matplotlib/default.nix
-@@ -10,6 +10,7 @@
- # required for headless detection
- , libX11, wayland
- , Cocoa
-+, python
- }:
- 
- let
-@@ -80,6 +81,15 @@ buildPythonPackage rec {
-   # order for all of the tests to pass.
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "matplotlib" "matplotlib.pyplot" "matplotlib._qhull" ];
-+
-+  postInstall = lib.optionalString stdenv.isDarwin ''
-+    # Fix paths to libqhull library. Its path is prefixed with "lib/"
-+    install_name_tool -change lib/libqhull_r.8.0.dylib \
-+      ${qhull}/lib/libqhull_r.8.0.dylib \
-+      $out/${python.sitePackages}/matplotlib/_qhull.*.so
-+  '';
-+
-   meta = with lib; {
-     description = "Python plotting library, making publication quality plots";
-     homepage    = "https://matplotlib.org/";
+Fix aarch64-darwin build of `subversion`, or rather `subversionClient` which is an override of `subversion`, required by `gitFull`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS (aarch64-darwin)
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124569
+base-commit: 46fab2bfeef67e948a30861222bdba29e126ed25
