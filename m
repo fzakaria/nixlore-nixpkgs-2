@@ -1,79 +1,36 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] (darwin) openjdk: 16.0.0 -> 16.0.1
-Date: Thu, 27 May 2021 08:28:31 +0000
-Message-ID: <124576.patch.4288adb8f66d@nixpkgs.nixlore.dev>
-In-Reply-To: <124576@nixpkgs.nixlore.dev>
-References: <124576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovimUtils: put customRC before plugins
+Date: Thu, 27 May 2021 08:33:24 +0000
+Message-ID: <124577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124576/commits/4288adb8f66d9bb80a28f281ade07e4ca529bf31
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124577
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also adds aarch64-darwin support
----
- .../compilers/openjdk/darwin/default.nix      | 31 ++++++++++++++-----
- 1 file changed, 23 insertions(+), 8 deletions(-)
+This matches the behaviour of home-manager better
 
-diff --git a/pkgs/development/compilers/openjdk/darwin/default.nix b/pkgs/development/compilers/openjdk/darwin/default.nix
-index 731ff4d56de2..509d1ab55227 100644
---- a/pkgs/development/compilers/openjdk/darwin/default.nix
-+++ b/pkgs/development/compilers/openjdk/darwin/default.nix
-@@ -1,5 +1,23 @@
--{ lib, stdenv, fetchurl, unzip, setJavaClassPath, freetype }:
-+{ lib, stdenv, fetchurl, unzip, setJavaClassPath }:
- let
-+  # Details from https://www.azul.com/downloads/?version=java-16-sts&os=macos&package=jdk
-+  # Note that the latest build may differ by platform
-+  dist = {
-+    x86_64-darwin = {
-+      arch = "x64";
-+      zuluVersion = "16.30.15";
-+      jdkVersion = "16.0.1";
-+      sha256 = "1jihn125dmxr9y5h9jq89zywm3z6rbwv5q7msfzsf2wzrr13jh0z";
-+    };
-+
-+    aarch64-darwin = {
-+      arch = "aarch64";
-+      zuluVersion = "16.30.19";
-+      jdkVersion = "16.0.1";
-+      sha256 = "1i0bcjx3acb5dhslf6cabdcnd6mrz9728vxw9hb4al5y3f5fll4w";
-+    };
-+  }."${stdenv.hostPlatform.system}";
-+
-   jce-policies = fetchurl {
-     # Ugh, unversioned URLs... I hope this doesn't change often enough to cause pain before we move to a Darwin source build of OpenJDK!
-     url    = "http://cdn.azul.com/zcek/bin/ZuluJCEPolicies.zip";
-@@ -7,17 +25,16 @@ let
-   };
- 
-   jdk = stdenv.mkDerivation rec {
--    pname = "zulu16.28.11-ca-jdk";
--    version = "16.0.0";
-+    pname = "zulu${dist.zuluVersion}-ca-jdk";
-+    version = dist.jdkVersion;
- 
-     src = fetchurl {
--      url = "https://cdn.azul.com/zulu/bin/${pname}${version}-macosx_x64.tar.gz";
--      sha256 = "6d47ef22dc56ce1f5a102ed39e21d9a97320f0bb786818e2c686393109d79bc5";
-+      url = "https://cdn.azul.com/zulu/bin/zulu${dist.zuluVersion}-ca-jdk${dist.jdkVersion}-macosx_${dist.arch}.tar.gz";
-+      inherit (dist) sha256;
-       curlOpts = "-H Referer:https://www.azul.com/downloads/zulu/";
-     };
- 
-     nativeBuildInputs = [ unzip ];
--    buildInputs = [ freetype ];
- 
-     installPhase = ''
-       mkdir -p $out
-@@ -42,8 +59,6 @@ let
-       mkdir -p $out/nix-support
-       printWords ${setJavaClassPath} > $out/nix-support/propagated-build-inputs
- 
--      install_name_tool -change /usr/X11/lib/libfreetype.6.dylib ${freetype}/lib/libfreetype.6.dylib $out/lib/libfontmanager.dylib
--
-       # Set JAVA_HOME automatically.
-       cat <<EOF >> $out/nix-support/setup-hook
-       if [ -z "\''${JAVA_HOME-}" ]; then export JAVA_HOME=$out; fi
+CC @teto
+
+See also https://github.com/NixOS/nixpkgs/pull/120445
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124577
+base-commit: 5658fadedb748cb0bdbcb569a53bd6065a5704a9
