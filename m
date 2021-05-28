@@ -1,56 +1,18 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] morph: 1.5.0 -> 1.6.0
-Date: Fri, 28 May 2021 06:11:54 +0000
-Message-ID: <124730.patch.03465e588bf3@nixpkgs.nixlore.dev>
-In-Reply-To: <124730@nixpkgs.nixlore.dev>
-References: <124730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oneko: 1.2.sakura.5 -> 1.2.hanami.6, and change upstream
+Date: Fri, 28 May 2021 06:19:32 +0000
+Message-ID: <124579.c850170630@nixpkgs.nixlore.dev>
+In-Reply-To: <124579@nixpkgs.nixlore.dev>
+References: <124579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124730/commits/03465e588bf3ac86b30af3473b4f254305d9f61b
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124579#issuecomment-850170630
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/DBCDK/morph/releases/tag/v1.6.0
----
- pkgs/tools/package-management/morph/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
-
-diff --git a/pkgs/tools/package-management/morph/default.nix b/pkgs/tools/package-management/morph/default.nix
-index 61e4a897f48d..56d824059f53 100644
---- a/pkgs/tools/package-management/morph/default.nix
-+++ b/pkgs/tools/package-management/morph/default.nix
-@@ -1,18 +1,17 @@
--{ buildGoPackage, fetchFromGitHub, go-bindata, openssh, makeWrapper, lib }:
-+{ buildGoModule, fetchFromGitHub, go-bindata, openssh, makeWrapper, lib }:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "morph";
--  version = "1.5.0";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "dbcdk";
-     repo = "morph";
-     rev = "v${version}";
--    sha256 = "064ccvvq4yk17jy5jvi1nxfp5ajvnvn2k4zvh9v0n3ragcl3rd20";
-+    sha256 = "0aibs4gsb9pl21nd93bf963kdzf0661qn0liaw8v8ak2xbz7nbs8";
-   };
- 
--  goPackagePath = "github.com/dbcdk/morph";
--  goDeps = ./deps.nix;
-+  vendorSha256 = "08zzp0h4c4i5hk4whz06a3da7qjms6lr36596vxz0d8q0n7rspr9";
- 
-   nativeBuildInputs = [ makeWrapper go-bindata ];
- 
-@@ -28,7 +27,7 @@ buildGoPackage rec {
- 
-   postInstall = ''
-     mkdir -p $lib
--    cp -v go/src/$goPackagePath/data/*.nix $lib
-+    cp -v ./data/*.nix $lib
-     wrapProgram $out/bin/morph --prefix PATH : ${lib.makeBinPath [ openssh ]};
-   '';
- 
+So while I very much appreciate the work, the license part makes this pr somewhat questionable.
+I think some people might not want unfree (even if it is redistributable) software on their systems, so I think that we will want to either
+* keep both the original and the new one, so ppl can choose
+* or you may want to change the license of the new version to something like [gpl,mit,bsd,..] (not sure what your stance on this is)
