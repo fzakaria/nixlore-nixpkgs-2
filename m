@@ -1,34 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] curl: 7.76.1 -> 7.77.0
-Date: Fri, 28 May 2021 10:58:10 +0000
-Message-ID: <124502.c850335905@nixpkgs.nixlore.dev>
-In-Reply-To: <124502@nixpkgs.nixlore.dev>
-References: <124502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiopvpc: 2.0.2 -> 2.1.2
+Date: Fri, 28 May 2021 11:15:20 +0000
+Message-ID: <124116.c850345122@nixpkgs.nixlore.dev>
+In-Reply-To: <124116@nixpkgs.nixlore.dev>
+References: <124116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124502#issuecomment-850335905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124116#issuecomment-850345122
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this update might break darwin:
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
 
-```
-checking for gethostbyname in -lsocket... no
-checking for gethostbyname in -lwatt... no
-checking for gethostbyname with both nsl and socket libs... no
-checking for gethostbyname for Minix 3... no
-checking for gethostbyname for eCos... no
-checking for gethostbyname for AmigaOS bsdsocket.library... no
-checking for gethostbyname in -lnetwork... no
-checking for gethostbyname in -lnet... no
-configure: error: couldn't find libraries for gethostbyname()
-builder for '/nix/store/jvamzd2h2k0rpqagplyjs68645v9wj7x-curl-7.77.0.drv' failed with exit code 1
-```
+Result of `nixpkgs-review pr 124116` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://logs.nix.ci/?key=nixos/nixpkgs.124502&attempt_id=98158734-bf8f-4dbd-aa2a-abc9a125a501
+  1 package failed to build and are new build failure:
 
-@ofborg build curl
+- home-assistant: log was empty
 
-/cc @NixOS/darwin-maintainers
+2 packages built:
+
+- python38Packages.aiopvpc
+- python39Packages.aiopvpc
