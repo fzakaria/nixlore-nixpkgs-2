@@ -1,35 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2021-05-22 -> 2021-05-26
-Date: Fri, 28 May 2021 17:19:39 +0000
-Message-ID: <124761.r671505788@nixpkgs.nixlore.dev>
-In-Reply-To: <124761@nixpkgs.nixlore.dev>
-References: <124761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwm: restored config patch interface
+Date: Fri, 28 May 2021 17:28:48 +0000
+Message-ID: <124776.c850565094@nixpkgs.nixlore.dev>
+In-Reply-To: <124776@nixpkgs.nixlore.dev>
+References: <124776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124761#pullrequestreview-671505788
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124776#issuecomment-850565094
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+If you read the thread on the PR you'll see that it's not actually an option declared and documented in the dwm module, which is the reason for the removal.
 
-- [x] package built (see https://github.com/NixOS/nixpkgs/pull/124761#issuecomment-850558788)
-- [ ] all depending packages build
-- [x] tested on x86_64
+https://search.nixos.org/options?channel=20.09&from=0&size=50&sort=relevance&query=dwm
 
-```bash
-...ew/pr-124761]$ ./results/exploitdb/bin/searchsploit 
-  Usage: searchsploit [options] term1 [term2] ... [termN]
+https://github.com/NixOS/nixpkgs/blob/nixos-20.09/nixos/modules/services/x11/window-managers/dwm.nix
 
-==========
- Examples 
-==========
-  searchsploit afd windows local
-  searchsploit -t oracle windows
-[...]
-```
+You'll also see the mention that we can bring it back if it's an issue for users.
+I was expecting at least one NixOS dwm user to raise an issue asking for it back long before the 21.05 releasw.
 
-Change looks good to me.
+Most people, and the docs that mention patching dwm, seem to modify it using an overlay with override attributes.
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+https://nixos.wiki/wiki/St#Using_DWM
+https://www.reddit.com/r/NixOS/comments/egs3k6/how_to_configure_dwm_in_nixos/
+
+If you want this option back it'd be best if you add the patches option explicitly to the module but since the release is soon please at least add a comment to avoid it being removed again in the future.
+Also it'd be great if you could add yourself as the maintainer of the package & module to assist viric
+
+---
+
+If you want it included in the 21.05 release you'll want to mention it in this issue: #121972
