@@ -1,147 +1,29 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whipper: fix
-Date: Fri, 28 May 2021 14:30:11 +0000
-Message-ID: <124759.patch.078af6123293@nixpkgs.nixlore.dev>
-In-Reply-To: <124759@nixpkgs.nixlore.dev>
-References: <124759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] mediatomb: use ffmpeg instead of ffmpeg_3
+Date: Fri, 28 May 2021 14:33:41 +0000
+Message-ID: <124757.r671367331@nixpkgs.nixlore.dev>
+In-Reply-To: <124757@nixpkgs.nixlore.dev>
+References: <124757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124759/commits/078af612329352ece90eb776eb8a5445997034a8
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124757#pullrequestreview-671367331
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit df7eecceb5d81857284b1b6793ac4cd34c7f503e)
----
- pkgs/applications/audio/whipper/default.nix | 53 ++++++++++++---------
- pkgs/applications/audio/whipper/paths.patch | 32 -------------
- 2 files changed, 31 insertions(+), 54 deletions(-)
- delete mode 100644 pkgs/applications/audio/whipper/paths.patch
+Approved.
 
-diff --git a/pkgs/applications/audio/whipper/default.nix b/pkgs/applications/audio/whipper/default.nix
-index b63680a8f488..a295788c117b 100644
---- a/pkgs/applications/audio/whipper/default.nix
-+++ b/pkgs/applications/audio/whipper/default.nix
-@@ -1,7 +1,17 @@
--{ lib, fetchFromGitHub, python3, cdparanoia, cdrdao, flac
--, sox, accuraterip-checksum, libsndfile, util-linux, substituteAll }:
-+{ lib
-+, python3
-+, fetchFromGitHub
-+, libcdio-paranoia
-+, cdrdao
-+, libsndfile
-+, flac
-+, sox
-+, util-linux
-+}:
- 
--python3.pkgs.buildPythonApplication rec {
-+let
-+  bins = [ libcdio-paranoia cdrdao flac sox util-linux ];
-+in python3.pkgs.buildPythonApplication rec {
-   pname = "whipper";
-   version = "0.10.0";
- 
-@@ -12,44 +22,43 @@ python3.pkgs.buildPythonApplication rec {
-     sha256 = "00cq03cy5dyghmibsdsq5sdqv3bzkzhshsng74bpnb5lasxp3ia5";
-   };
- 
--  pythonPath = with python3.pkgs; [
-+  nativeBuildInputs = with python3.pkgs; [
-+    setuptools_scm
-+    docutils
-+  ];
-+
-+  propagatedBuildInputs = with python3.pkgs; [
-     musicbrainzngs
-     mutagen
-     pycdio
-     pygobject3
--    requests
-     ruamel_yaml
--    setuptools
--    setuptools_scm
-+    discid
-+    pillow
-   ];
- 
-   buildInputs = [ libsndfile ];
- 
-   checkInputs = with python3.pkgs; [
-     twisted
--  ];
--
--  patches = [
--    (substituteAll {
--      src = ./paths.patch;
--      inherit cdparanoia;
--    })
--  ];
-+  ] ++ bins;
- 
-   makeWrapperArgs = [
--    "--prefix" "PATH" ":" (lib.makeBinPath [ accuraterip-checksum cdrdao util-linux flac sox ])
-+    "--prefix" "PATH" ":" (lib.makeBinPath bins)
-   ];
- 
-   preBuild = ''
-     export SETUPTOOLS_SCM_PRETEND_VERSION="${version}"
-   '';
- 
--  # some tests require internet access
--  # https://github.com/JoeLametta/whipper/issues/291
--  doCheck = false;
--
--  preCheck = ''
--    HOME=$TMPDIR
-+  checkPhase = ''
-+    runHook preCheck
-+    # disable tests that require internet access
-+    # https://github.com/JoeLametta/whipper/issues/291
-+    substituteInPlace whipper/test/test_common_accurip.py \
-+      --replace "test_AccurateRipResponse" "dont_test_AccurateRipResponse"
-+    HOME=$TMPDIR ${python3.interpreter} -m unittest discover
-+    runHook postCheck
-   '';
- 
-   meta = with lib; {
-diff --git a/pkgs/applications/audio/whipper/paths.patch b/pkgs/applications/audio/whipper/paths.patch
-deleted file mode 100644
-index 14b5384330da..000000000000
---- a/pkgs/applications/audio/whipper/paths.patch
-+++ /dev/null
-@@ -1,32 +0,0 @@
----- a/whipper/program/cdparanoia.py
--+++ b/whipper/program/cdparanoia.py
--@@ -280,10 +280,10 @@
-- 
--         bufsize = 1024
--         if self._overread:
---            argv = ["cd-paranoia", "--stderr-progress",
--+            argv = ["@cdparanoia@/bin/cdparanoia", "--stderr-progress",
--                     "--sample-offset=%d" % self._offset, "--force-overread", ]
--         else:
---            argv = ["cd-paranoia", "--stderr-progress",
--+            argv = ["@cdparanoia@/bin/cdparanoia", "--stderr-progress",
--                     "--sample-offset=%d" % self._offset, ]
--         if self._device:
--             argv.extend(["--force-cdrom-device", self._device, ])
--@@ -560,7 +560,7 @@
-- 
-- def getCdParanoiaVersion():
--     getter = common.VersionGetter('cd-paranoia',
---                                  ["cd-paranoia", "-V"],
--+                                  ["@cdparanoia@/bin/cdparanoia", "-V"],
--                                   _VERSION_RE,
--                                   "%(version)s %(release)s")
-- 
--@@ -585,7 +585,7 @@
--     def __init__(self, device=None):
--         # cdparanoia -A *always* writes cdparanoia.log
--         self.cwd = tempfile.mkdtemp(suffix='.whipper.cache')
---        self.command = ['cd-paranoia', '-A']
--+        self.command = ['@cdparanoia@/bin/cdparanoia', '-A']
--         if device:
--             self.command += ['-d', device]
+LGTM
+
+what was tested:
+- mediatomb builds successfully
+- mediatomb NixOS test continues to fail, but this is due to gerbera
+- mediatomb NixOS test succeeds when removing all gerbera-specific tests
+
+what was **not** tested:
+- actual real-world usage of mediatomb
+
+Having a mediatomb that builds and passes tests in 21.05 is preferrable over a situation where mediatomb is insecure and the alternative gerbera *might* be broken as it does not pass tests.
+
+Reviewed-by: schmittlauch <schmittlauch@users.noreply.github.com>
