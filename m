@@ -1,38 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphviz: patch CVE-2020-18032
-Date: Fri, 28 May 2021 09:02:44 +0000
-Message-ID: <124737.patch.b4e809979507@nixpkgs.nixlore.dev>
-In-Reply-To: <124737@nixpkgs.nixlore.dev>
-References: <124737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-install: ask which admin account to set password for
+Date: Fri, 28 May 2021 09:06:06 +0000
+Message-ID: <124602.r671091354@nixpkgs.nixlore.dev>
+In-Reply-To: <124602@nixpkgs.nixlore.dev>
+References: <124602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124737/commits/b4e8099795072dc2ba7fa39898e9bda1db4246ee
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124602#pullrequestreview-671091354
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/graphviz/base.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/tools/graphics/graphviz/base.nix b/pkgs/tools/graphics/graphviz/base.nix
-index 000e2b280891..1a387042b2d5 100644
---- a/pkgs/tools/graphics/graphviz/base.nix
-+++ b/pkgs/tools/graphics/graphviz/base.nix
-@@ -21,7 +21,14 @@ let
-     buildCommand = "sed s/dot_root/agroot/g ${raw_patch} > $out";
-   };
-   # 2.42 has the patch included
--  patches = optional (lib.versionOlder version "2.42") patchToUse;
-+  patches = optional (lib.versionOlder version "2.42") patchToUse
-+  ++ optionals (lib.versionOlder version "2.46.0") [
-+    (fetchpatch {
-+      name = "CVE-2020-18032.patch";
-+      url = "https://gitlab.com/graphviz/graphviz/-/commit/784411ca3655c80da0f6025ab20634b2a6ff696b.patch";
-+      sha256 = "1nkw9ism8lkfvxsp5fh95i2l5s5cbjsidbb3g1kjfv10rxkyb41m";
-+    })
-+  ];
- in
- 
- stdenv.mkDerivation {
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
