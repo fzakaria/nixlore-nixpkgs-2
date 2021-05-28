@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libadwaita: unstable-2021-05-01 -> 1.0.0-alpha.1
-Date: Fri, 28 May 2021 12:55:59 +0000
-Message-ID: <124752.rc641526865@nixpkgs.nixlore.dev>
-In-Reply-To: <124752.rc641510685@nixpkgs.nixlore.dev>
-References: <124752@nixpkgs.nixlore.dev> <124752.rc641510685@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Patray: Yet another tray pulseaudio frontend
+Date: Fri, 28 May 2021 12:58:02 +0000
+Message-ID: <124754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124752#discussion_r641526865
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124754
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
-> @@ -2,35 +2,40 @@
-> [...]
->    pname = "libadwaita";
-> -  version = "unstable-2021-05-01";
-> +  version = "1.0.0-alpha.1";
->  
-> -  outputs = [ "out" "dev" "devdoc" ];
-> -  outputBin = "dev";
-> +  outputs = [ "out" "dev" "doc" ];
-> +  outputBin = "doc";
-
-I changed devdoc to doc cause after the update docs land in `share/doc` instead of `share/gtk-doc`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124754
+base-commit: 45c81a11c285ab3f2481fd5667bd5d317467a55a
