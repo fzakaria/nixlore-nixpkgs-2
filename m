@@ -1,49 +1,22 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperwork: 2.0.2 -> 2.0.3 and compile user manual
-Date: Fri, 28 May 2021 20:59:29 +0000
-Message-ID: <124798.c850666997@nixpkgs.nixlore.dev>
-In-Reply-To: <124798@nixpkgs.nixlore.dev>
-References: <124798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unbound: fix define-tag option
+Date: Fri, 28 May 2021 21:00:48 +0000
+Message-ID: <124799.rc641812951@nixpkgs.nixlore.dev>
+In-Reply-To: <124799.patch.6b12cff0b574@nixpkgs.nixlore.dev>
+References: <124799@nixpkgs.nixlore.dev> <124799.patch.6b12cff0b574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124798#issuecomment-850666997
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124799#discussion_r641812951
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124798` at dc3054b4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
+> @@ -95,6 +105,16 @@ in {
+>          '';
+>        };
+>  
+> +      tags = mkOption {
 
-  1 package skipped due to time constraints:
-
-- paperwork
-
-  8 packages built successfully:
-
-- python38Packages.openpaperwork-core
-- python38Packages.openpaperwork-gtk
-- python38Packages.paperwork-backend
-- python38Packages.paperwork-shell
-- python39Packages.openpaperwork-core
-- python39Packages.openpaperwork-gtk
-- python39Packages.paperwork-backend
-- python39Packages.paperwork-shell
-
---------
-
-Result of `nixpkgs-review pr 124798` at dc3054b4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package skipped due to time constraints:
-
-- paperwork
-
-  8 packages built successfully:
-
-- python38Packages.openpaperwork-core
-- python38Packages.openpaperwork-gtk
-- python38Packages.paperwork-backend
-- python38Packages.paperwork-shell
-- python39Packages.openpaperwork-core
-- python39Packages.openpaperwork-gtk
-- python39Packages.paperwork-backend
-- python39Packages.paperwork-shell
+feels like this would be better placed in the settings section as `server.define-tag` to avoid users defining it twice by accident. though that would require even more special-case code to not generate it twice by accident, which is somewhat less than ideal
