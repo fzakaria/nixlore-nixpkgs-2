@@ -1,32 +1,39 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] mediatomb: use ffmpeg instead of ffmpeg_3
-Date: Fri, 28 May 2021 14:16:03 +0000
-Message-ID: <124757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mediatomb: use ffmpeg instead of ffmpeg_3 (#123487)
+Date: Fri, 28 May 2021 14:16:04 +0000
+Message-ID: <124757.patch.989c0342061b@nixpkgs.nixlore.dev>
+In-Reply-To: <124757@nixpkgs.nixlore.dev>
+References: <124757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124757/commits/989c0342061bcb06874dc6e18c6353f35a474fc2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-backport https://github.com/NixOS/nixpkgs/pull/123487
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 81abd8d0acc938f147ce98176b6cf679d398d2cc)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124757
-base-commit: 8d31a9d6449a92dba8b91c5d8d08c9fd28ff3b54
+ pkgs/servers/mediatomb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/mediatomb/default.nix b/pkgs/servers/mediatomb/default.nix
+index d84aa954a00f..6294f9df2bd3 100644
+--- a/pkgs/servers/mediatomb/default.nix
++++ b/pkgs/servers/mediatomb/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchgit
+-, sqlite, expat, mp4v2, flac, spidermonkey_68, taglib, libexif, curl, ffmpeg_3, file
++, sqlite, expat, mp4v2, flac, spidermonkey_68, taglib, libexif, curl, ffmpeg, file
+ , pkg-config, autoreconfHook }:
+ 
+ stdenv.mkDerivation rec {
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1mimslr4q6mky865y6561rr64cbn4gf0qc2dhgb31hxp4rc1kmzd";
+   };
+ 
+-  buildInputs = [ sqlite expat spidermonkey_68 taglib libexif curl ffmpeg_3 file mp4v2 flac
++  buildInputs = [ sqlite expat spidermonkey_68 taglib libexif curl ffmpeg file mp4v2 flac
+                   pkg-config autoreconfHook ];
+ 
+   meta = with lib; {
