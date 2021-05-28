@@ -1,38 +1,99 @@
-From: =?utf-8?q?=E8=9B=87=E5=B4=A9=E4=B9=83=E9=9F=B3?= <jakuzure@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tailscale: 1.8.3 -> 1.8.5
-Date: Fri, 28 May 2021 14:49:30 +0000
-Message-ID: <124762.patch.57f67a8ec020@nixpkgs.nixlore.dev>
-In-Reply-To: <124762@nixpkgs.nixlore.dev>
-References: <124762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Patray: Yet another tray pulseaudio frontend
+Date: Fri, 28 May 2021 14:55:16 +0000
+Message-ID: <124754.c850477118@nixpkgs.nixlore.dev>
+In-Reply-To: <124754@nixpkgs.nixlore.dev>
+References: <124754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124762/commits/57f67a8ec02025cd4e562bbfb9f0f6924e755544
-X-GitHub-Login: jakuzure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124754#issuecomment-850477118
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tailscale/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 124754` at e765eed8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/tailscale/default.nix b/pkgs/servers/tailscale/default.nix
-index bd75a45154d6..be3b4209eb9e 100644
---- a/pkgs/servers/tailscale/default.nix
-+++ b/pkgs/servers/tailscale/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "tailscale";
--  version = "1.8.5";
-+  version = "1.8.6";
- 
-   src = fetchFromGitHub {
-     owner = "tailscale";
-     repo = "tailscale";
-     rev = "v${version}";
--    sha256 = "0wr6zb8v5082gbh0isz8inmndvqfqgmh5bgaz8ij2id5qwx5znx6";
-+    sha256 = "1h3ry4y62wwcv4z3yjqal4ch4xy40k9s3rq20lqs3r58kblnaxs2";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+  31 packages built successfully:
+
+- beancount (python38Packages.beancount)
+- deja-dup
+- duplicity
+- duply
+- fava
+- gcalcli
+- git-annex-remote-googledrive
+- home-assistant
+- kmymoney
+- ledger2beancount
+- lieer
+- patray
+- python38Packages.beancount_docverif
+- python38Packages.cock
+- python38Packages.drivelib
+- python38Packages.goobook
+- python38Packages.google-api-python-client
+- python38Packages.oauthenticator
+- python38Packages.pydrive
+- python38Packages.weboob
+- python38Packages.woob
+- python39Packages.beancount
+- python39Packages.beancount_docverif
+- python39Packages.cock
+- python39Packages.drivelib
+- python39Packages.goobook
+- python39Packages.google-api-python-client
+- python39Packages.oauthenticator
+- python39Packages.pydrive
+- python39Packages.weboob
+- python39Packages.woob
+
+  5 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/google-api-python-client/default.nix:37:5:
+```
+   |
+37 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/cock/default.nix:16:0:
+```
+   |
+16 |     description = "Configuration file with click";
+   | ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/cock/default.nix:14:3:
+```
+   |
+14 |   meta = with lib; {
+   |   ^
+```
+- warning: unused-argument
+
+Unused argument: `pytestCheckHook`.
+Near pkgs/development/python-modules/cock/default.nix:1:47:
+```
+  |
+1 | { lib, buildPythonPackage, fetchPypi, locale, pytestCheckHook, click, sortedcontainers, pyyaml }:
+  |                                               ^
+```
+- warning: unused-argument
+
+Unused argument: `locale`.
+Near pkgs/development/python-modules/cock/default.nix:1:39:
+```
+  |
+1 | { lib, buildPythonPackage, fetchPypi, locale, pytestCheckHook, click, sortedcontainers, pyyaml }:
+  |                                       ^
+```
