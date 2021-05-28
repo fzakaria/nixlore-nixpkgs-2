@@ -1,15 +1,15 @@
-From: "rissson" <rissson@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: unbound config emitted with wrong order of keys
-Date: Fri, 28 May 2021 19:57:33 +0000
-Message-ID: <124780.c850640706@nixpkgs.nixlore.dev>
-In-Reply-To: <124780@nixpkgs.nixlore.dev>
-References: <124780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] diffoscope: 175 -> 176
+Date: Fri, 28 May 2021 20:08:25 +0000
+Message-ID: <124797.merged.1622232505@nixpkgs.nixlore.dev>
+In-Reply-To: <124797@nixpkgs.nixlore.dev>
+References: <124797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124780#issuecomment-850640706
-X-GitHub-Login: rissson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124797
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll open a PR then.
+Merged into release-21.05 as eff32c36263eb0c7e0242a68d4cbcbad98e91e3d.
