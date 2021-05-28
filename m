@@ -1,15 +1,32 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/coding-conventions: Add documentation for fetchpatch optional arguments
-Date: Fri, 28 May 2021 20:13:23 +0000
-Message-ID: <124739.c850647870@nixpkgs.nixlore.dev>
-In-Reply-To: <124739@nixpkgs.nixlore.dev>
-References: <124739@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/unbound: fix define-tag option
+Date: Fri, 28 May 2021 20:13:39 +0000
+Message-ID: <124799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124739#issuecomment-850647870
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124799
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backporting to make sure that this actually appears on the nixos.org manual :)
+###### Motivation for this change
+
+Fix #124780
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124799
+base-commit: 152987dec4203eec9cdfa59bcfb2d68e865af09d
