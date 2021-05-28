@@ -1,38 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mudrii" <mudrii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exoscale-cli: 1.29.0 -> 1.30.0
-Date: Fri, 28 May 2021 04:34:57 +0000
-Message-ID: <124725.patch.172537724e7c@nixpkgs.nixlore.dev>
-In-Reply-To: <124725@nixpkgs.nixlore.dev>
-References: <124725@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia drivers fail to build with latest stable (20.09)
+Date: Fri, 28 May 2021 04:36:07 +0000
+Message-ID: <124709.c850124191@nixpkgs.nixlore.dev>
+In-Reply-To: <124709@nixpkgs.nixlore.dev>
+References: <124709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124725/commits/172537724e7c7d4a4c12d4d15917398077dc5c9d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124709#issuecomment-850124191
+X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/exoscale-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I can confirm having the same issue with both  nvidia and nvidiaBeta when using 
 
-diff --git a/pkgs/tools/admin/exoscale-cli/default.nix b/pkgs/tools/admin/exoscale-cli/default.nix
-index d717c249fee1..f9377c607219 100644
---- a/pkgs/tools/admin/exoscale-cli/default.nix
-+++ b/pkgs/tools/admin/exoscale-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "exoscale-cli";
--  version = "1.29.0";
-+  version = "1.30.0";
- 
-   src = fetchFromGitHub {
-     owner  = "exoscale";
-     repo   = "cli";
-     rev    = "v${version}";
--    sha256 = "sha256-yTsmgRs3H5do1lG28RU/OY5QJFcwvkrsV/HGuVzD+3M=";
-+    sha256 = "sha256-7KuQC9L9Tp4s0E2iOlhgmezzjys1UhpHEe0gaYcy8oM=";
-   };
- 
-   goPackagePath = "github.com/exoscale/cli";
+```boot.kernelPackages = pkgs.linuxPackages_latest;```
