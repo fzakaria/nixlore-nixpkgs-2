@@ -1,27 +1,27 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Add a package for SoftMaker Office 2018
-Date: Fri, 28 May 2021 13:50:58 +0000
-Message-ID: <124592.c850434099@nixpkgs.nixlore.dev>
-In-Reply-To: <124592@nixpkgs.nixlore.dev>
-References: <124592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywilight: 0.0.68 -> 0.0.70
+Date: Fri, 28 May 2021 13:54:07 +0000
+Message-ID: <124751.c850436091@nixpkgs.nixlore.dev>
+In-Reply-To: <124751@nixpkgs.nixlore.dev>
+References: <124751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124592#issuecomment-850434099
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124751#issuecomment-850436091
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there some policy about this, or is it just the usual practice?
+Result of `nixpkgs-review pr 124751` at ccdd2ed3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We generally avoid shipping multiple versions of a package, since it increases the maintenance burden, and (as I mentioned they) typically have known bugs and vulnerabilities. The maintenance burden is even higher for unfree software (like SoftMaker Office), since unfree packages are only evaluated and not built by Hydra, so regressions are less visible.
+  1 package failed to build:
 
-There are exceptions to the single-version policy, but these are primarily libraries. Since some packages rely on older library versions, we have to provide them as well. 
+- home-assistant
 
-> Also, with a specific package for a given edition of the office suite, it is allowed to install multiple editions in parallel. Is this still possible and easy using the override mechanism?
+  2 packages built successfully:
 
-You can install multiple versions, but if you install them into a system or user profile, this can lead to issues if both packages use the same (symlinked) paths.
+- python38Packages.pywilight
+- python39Packages.pywilight
 
-> Wouldn't it be more beneficial to have a mechanism to mark such packages as deprecated/unsupported/unsecure
-
-We have such mechanisms (`meta` attributes). But these are generally used for unmaintained packages or packages where the upstreams are inactive (and thus vulnerabilities are not fixed).
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
