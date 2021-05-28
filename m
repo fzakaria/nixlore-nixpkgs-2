@@ -1,32 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] markdownlint-cli: init at 0.27.1
-Date: Fri, 28 May 2021 21:28:55 +0000
-Message-ID: <124808@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] markdownlint-cli: init at 0.27.1
+Date: Fri, 28 May 2021 21:28:56 +0000
+Message-ID: <124808.patch.d60e79d11307@nixpkgs.nixlore.dev>
+In-Reply-To: <124808@nixpkgs.nixlore.dev>
+References: <124808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124808
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124808/commits/d60e79d11307aa497a86e2311da5a8be2837e6ae
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A good markdown linter tool.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124808
-base-commit: 18583884a539daf9e7ea0b7974fde5dba4d39f1b
+ pkgs/development/node-packages/default.nix    |     4 +
+ .../node-packages/node-packages.json          |     1 +
+ .../node-packages/node-packages.nix           | 10817 ++++++++--------
+ 3 files changed, 5535 insertions(+), 5287 deletions(-)
+
+[nixlore: this patch is 1007795 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/development/node-packages/default.nix b/pkgs/development/node-packages/default.nix
+diff --git a/pkgs/development/node-packages/node-packages.json b/pkgs/development/node-packages/node-packages.json
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/d60e79d11307aa497a86e2311da5a8be2837e6ae.patch
