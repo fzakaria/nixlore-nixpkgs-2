@@ -1,24 +1,30 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "jakuzure" <jakuzure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Backport action: permission fix
-Date: Fri, 28 May 2021 14:43:25 +0000
-Message-ID: <124760.rc641605585@nixpkgs.nixlore.dev>
-In-Reply-To: <124760.rc641603989@nixpkgs.nixlore.dev>
-References: <124760@nixpkgs.nixlore.dev> <124760.rc641603989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: 1.8.5 -> 1.8.6
+Date: Fri, 28 May 2021 14:49:29 +0000
+Message-ID: <124762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124760#discussion_r641605585
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124762
+X-GitHub-Login: jakuzure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-> @@ -1,17 +1,18 @@
->  name: Backport
->  on:
-> -  pull_request:
-> -    types: [closed]
-> +  pull_request_target:
-> +    types: [closed, labeled]
+###### Motivation for this change
 
-The second condition on line 8 prevents that :)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124762
+base-commit: 2d7fa67f3afa3776377b2c425e6d228cecf743ff
