@@ -1,68 +1,72 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-cal: 0.4.5 -> 0.5.8
-Date: Fri, 28 May 2021 09:27:16 +0000
-Message-ID: <124736.c850284105@nixpkgs.nixlore.dev>
-In-Reply-To: <124736@nixpkgs.nixlore.dev>
-References: <124736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] duplicati: 2.0.5.1 -> 2.0.6.1, fix nixos module
+Date: Fri, 28 May 2021 09:28:11 +0000
+Message-ID: <124735.c850284674@nixpkgs.nixlore.dev>
+In-Reply-To: <124735@nixpkgs.nixlore.dev>
+References: <124735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124736#issuecomment-850284105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124735#issuecomment-850284674
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124736` at 3c27f597 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 124735` at b72c2d38 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  1 package built successfully:
 
-- nixui
-- ovftool
+- duplicati
 
-  51 packages skipped due to time constraints:
+  2 suggestions:
 
-- aws-sdk-cpp
-- bundix
-- cabal2nix
-- cachix
-- crate2nix
-- dep2nix
-- dydisnix
-- fusionInventory
-- go2nix
-- haskellPackages.cachix
-- ...
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-  3 packages built successfully:
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-- aws-c-cal
-- aws-c-event-stream
-- aws-c-io
+Near pkgs/tools/backup/duplicati/default.nix:17:3:
+```
+   |
+17 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
+`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/backup/duplicati/default.nix:33:5:
+```
+   |
+33 |     license = licenses.lgpl21;
+   |     ^
+```
 --------
 
-Result of `nixpkgs-review pr 124736` at 3c27f597 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 124735` at b72c2d38 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package marked as broken and skipped:
+  1 package built successfully:
 
-- ovftool
+- duplicati
 
-  59 packages skipped due to time constraints:
+  2 suggestions:
 
-- aws-sdk-cpp
-- bundix
-- cabal2nix
-- cachix
-- common-updater-scripts
-- crate2nix
-- crystal2nix
-- dep2nix
-- dydisnix
-- fusionInventory
-- ...
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-  3 packages built successfully:
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-- aws-c-cal
-- aws-c-event-stream
-- aws-c-io
+Near pkgs/tools/backup/duplicati/default.nix:17:3:
+```
+   |
+17 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/backup/duplicati/default.nix:33:5:
+```
+   |
+33 |     license = licenses.lgpl21;
+   |     ^
+```
