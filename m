@@ -1,53 +1,40 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "rvarago" <rvarago@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: unbound config emitted with wrong order of keys
-Date: Fri, 28 May 2021 17:33:04 +0000
-Message-ID: <124780@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cargo-bitbake: init at 0.3.15
+Date: Fri, 28 May 2021 17:34:28 +0000
+Message-ID: <124781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124780
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124781
+X-GitHub-Login: rvarago
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-the unbound config is sensitive to key ordering, but nix is not. this breaks when the nix order differes from the order unbound expects, eg for `define-tag`/`access-control-tag`. this may affect other combinations as well.
+###### Motivation for this change
 
-**To Reproduce**
-configure unbound with access control using tags, eg
-```
-settings = {
-  define-tag = ''"local"'';
-  access-control-tag = [ ''::1 "local"'' ];
-};
-```
+Dear Nix community,
 
-**Screenshots**
-```
-May 28 19:27:28 eisn unbound[136995]: [1622222848] unbound[136995:0] error: parse taglist, but no tags defined
-May 28 19:27:28 eisn unbound[136995]: /etc/unbound/unbound.conf:14: error: could not parse tags, (define-tag them first)
-May 28 19:27:28 eisn unbound[136995]: read /etc/unbound/unbound.conf failed: 1 errors in configuration file
-```
+First of all, thank you for such a fantastic project!
 
-**Notify maintainers**
-@rissson @andir 
+This PR intends to include [cargo-bitbake](https://github.com/meta-rust/cargo-bitbake), a Cargo extension to generate BitBake recipes for Cargo projects.
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.37, NixOS, 21.05pre291486.900115a4f7f (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.11`
- - channels(root): `"nixos-21.05pre281933.7c6aa8400be"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+I would be grateful if you could let me know whether the PR is reasonable.
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+Cheers ^-^.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/124780
+GitHub: https://github.com/NixOS/nixpkgs/pull/124781
+base-commit: 0d698e61863a9920fa92eb5fe6fa10cab4e415e0
