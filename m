@@ -1,53 +1,32 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gmnisrv: fix security vulnerability
-Date: Fri, 28 May 2021 10:12:09 +0000
-Message-ID: <124740.patch.0d76f232bbb9@nixpkgs.nixlore.dev>
-In-Reply-To: <124740@nixpkgs.nixlore.dev>
-References: <124740@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.ppx_import: disable checks
+Date: Fri, 28 May 2021 10:13:05 +0000
+Message-ID: <124741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124740/commits/0d76f232bbb9ced3762e13577a35a24828ee9325
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124741
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/gemini/gmnisrv/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/gemini/gmnisrv/default.nix b/pkgs/servers/gemini/gmnisrv/default.nix
-index 4a8e187561c4..e3b4179fcf59 100644
---- a/pkgs/servers/gemini/gmnisrv/default.nix
-+++ b/pkgs/servers/gemini/gmnisrv/default.nix
-@@ -2,24 +2,24 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gmnisrv";
--  version = "unstable-2021-03-26";
-+  version = "unstable-2021-05-16";
- 
-   src = fetchFromSourcehut {
-     owner = "~sircmpwn";
-     repo = "gmnisrv";
--    rev = "f23ec10a6d66c574bbf718c4b10f2cf91ea8daef";
--    sha256 = "1d9rjx0s092yfzjxd2yvzixhqgg883nlnmsysgp21w75n2as354n";
-+    rev = "b9a92193e96bbe621ebc8430d8308d45a5b86cef";
-+    sha256 = "sha256-eMKsoq3Y+eS20nxI7EoDLbdwdoB6shbGt6p8wS+uoPc=";
-   };
- 
-   MIMEDB = "${mime-types}/etc/mime.types";
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ openssl mime-types scdoc ];
-+  nativeBuildInputs = [ pkg-config scdoc ];
-+  buildInputs = [ openssl mime-types ];
- 
-   meta = with lib; {
-     description = "A simple Gemini protocol server";
-     homepage = "https://git.sr.ht/~sircmpwn/gmnisrv";
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ bsima jb55 ];
--    platforms = platforms.all;
-+    platforms = platforms.linux;
-   };
- }
+Support for OCaml 4.12.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124741
+base-commit: c75c5fce6ad9f945fc245a05e4ff7be3be0df3a0
