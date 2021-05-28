@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] netdata: Enable cloud support using ACLK-NG
-Date: Fri, 28 May 2021 10:16:35 +0000
-Message-ID: <123709.c850313933@nixpkgs.nixlore.dev>
-In-Reply-To: <123709@nixpkgs.nixlore.dev>
-References: <123709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] Kernels 2021-05-26
+Date: Fri, 28 May 2021 11:28:46 +0000
+Message-ID: <123657.c850352296@nixpkgs.nixlore.dev>
+In-Reply-To: <123657@nixpkgs.nixlore.dev>
+References: <123657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123709#issuecomment-850313933
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123657#issuecomment-850352296
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything blocking this? I've been running it locally for a bit and it seems to work well.
+@GrahamcOfBorg test kernel-latest kernel-lts latestKernel.login latestKernel.hardened
