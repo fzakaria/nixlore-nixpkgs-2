@@ -1,16 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.nvfetcher: add to top-level
-Date: Fri, 28 May 2021 08:09:17 +0000
-Message-ID: <124719.c850235853@nixpkgs.nixlore.dev>
-In-Reply-To: <124719@nixpkgs.nixlore.dev>
-References: <124719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] openvpn: 2.4.9 -> 2.4.11
+Date: Fri, 28 May 2021 08:19:41 +0000
+Message-ID: <124708.merged.1622189981@nixpkgs.nixlore.dev>
+In-Reply-To: <124708@nixpkgs.nixlore.dev>
+References: <124708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124719#issuecomment-850235853
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124708
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Question: We lately had a trend to move overrides which actually fix packages move into configuration-common.nix. I think that would have been better in this context, too. (Concretely: Have only the justStaticExecutable on the top-level.)
-Do we want to continue that? Or are there reasons to keep overrides like this only on the top-level?
+Merged into release-20.09 as 0c0ca5b542e0fc68d777627e2cbf0dbbac545a1b.
