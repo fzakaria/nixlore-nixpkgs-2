@@ -1,27 +1,28 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "pmenke-de" <pmenke-de@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Conduit
-Date: Fri, 28 May 2021 13:27:25 +0000
-Message-ID: <124435.rc641548315@nixpkgs.nixlore.dev>
-In-Reply-To: <124435.rc641516140@nixpkgs.nixlore.dev>
-References: <124435@nixpkgs.nixlore.dev> <124435.rc641516140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrplay: init at 3.07.1
+Date: Fri, 28 May 2021 13:31:30 +0000
+Message-ID: <124181.rc641551318@nixpkgs.nixlore.dev>
+In-Reply-To: <124181.rc640521941@nixpkgs.nixlore.dev>
+References: <124181@nixpkgs.nixlore.dev> <124181.rc640521941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r641548315
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124181#discussion_r641551318
+X-GitHub-Login: pmenke-de
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-conduit.nix b/nixos/modules/services/misc/matrix-conduit.nix
-> @@ -0,0 +1,233 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17896,18 +17898,21 @@ in
 > [...]
-> +          StateDirectory = "matrix-conduit";
-> +          ExecStart = "${cfg.package}/bin/conduit";
-> +          Restart = "on-failure";
-> +          RestartSec = 10;
-> +          StartLimitBurst = 5;
-> +        };
-> +      };
-> +      services.nginx = mkIf cfg.nginx.enable {
+> -      soapyremote
+> -      soapyrtlsdr
+> -      soapyuhd
+> -    ];
+> -  };
+> +  soapysdrplay = callPackage ../applications/radio/soapysdrplay { };
+> +
+> +  soapysdr-with-plugins = makeOverridable ({ sdrplaySupport ? false }:
 
-It makes a lot of subtle assumptions about how the server setup looks like (see my other comment for one example). Especially, it assumes a setup that serves Conduit on the full domain name together with a `.well-known`.
+Thanks for giving it a try too.
+I would then indeed just scrap the idea of having this `sdrplaySupport` flag. I updated the implementation accordingly and changed documentation on the sdrplayApi module to suggest an override of the `extraPackages` argument.
