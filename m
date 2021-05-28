@@ -1,34 +1,24 @@
-From: =?utf-8?q?Danie=CC=88l_de_Kok?= <me@danieldk.eu>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] softmaker-office: 1030 -> 1032
-Date: Fri, 28 May 2021 15:44:47 +0000
-Message-ID: <124766.patch.854c4ad2d9c7@nixpkgs.nixlore.dev>
-In-Reply-To: <124766@nixpkgs.nixlore.dev>
-References: <124766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Backport action: permission fix
+Date: Fri, 28 May 2021 15:44:54 +0000
+Message-ID: <124760.rc641648364@nixpkgs.nixlore.dev>
+In-Reply-To: <124760.rc641603989@nixpkgs.nixlore.dev>
+References: <124760@nixpkgs.nixlore.dev> <124760.rc641603989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124766/commits/854c4ad2d9c7fed0ade1ec4048d10c28afae9bfb
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124760#discussion_r641648364
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/softmaker/softmaker_office.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+> @@ -1,17 +1,18 @@
+>  name: Backport
+>  on:
+> -  pull_request:
+> -    types: [closed]
+> +  pull_request_target:
+> +    types: [closed, labeled]
 
-diff --git a/pkgs/applications/office/softmaker/softmaker_office.nix b/pkgs/applications/office/softmaker/softmaker_office.nix
-index 9228037e8bf8..68f92c74a87c 100644
---- a/pkgs/applications/office/softmaker/softmaker_office.nix
-+++ b/pkgs/applications/office/softmaker/softmaker_office.nix
-@@ -6,9 +6,9 @@
-   # Softmaker Office or when the upstream archive was replaced and
-   # nixpkgs is not in sync yet.
- , officeVersion ? {
--  version = "1030";
-+  version = "1032";
-   edition = "2021";
--  hash = "sha256-bpnyPyZnJc9RFVrFM2o3M7Gc4PSKFGpaM1Yo8ZKGHrE=";
-+  hash = "sha256-LchSqLVBdkmWJQ8hCEvtwRPgIUSDE0URKPzCkEexGbc=";
- }
- 
- , ... } @ args:
+The backport action can be integrated easily with the `/command` rewrite I'm doing in #124560, so instead of triggering with a label it would be via a comment `/backport` that is restricted to committers.
