@@ -1,29 +1,33 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wine{Unstable,Staging}: 6.7 -> 6.9
-Date: Fri, 28 May 2021 09:20:02 +0000
-Message-ID: <124691.rc641402361@nixpkgs.nixlore.dev>
-In-Reply-To: <124691.rc641324047@nixpkgs.nixlore.dev>
-References: <124691@nixpkgs.nixlore.dev> <124691.rc641324047@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] slurm: 20.02.6.1 -> 20.02.7.1
+Date: Fri, 28 May 2021 09:22:33 +0000
+Message-ID: <124738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124691#discussion_r641402361
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124738
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/yabridge/default.nix b/pkgs/tools/audio/yabridge/default.nix
-> @@ -80,15 +80,10 @@ in stdenv.mkDerivation rec {
-> [...]
-> -    (fetchpatch {
-> -      url = "https://github.com/robbert-vdh/yabridge/commit/93df3fa1da6ffcc69a5b384ba04e3da7c5ef23ef.patch";
-> -      sha256 = "sha256-//8Dxolqe6n+aFo4yVnnMR9kSq/iEFE0qZPvcIBehvI=";
-> -    })
-> +    # Fix for wine 6.8+ (remove patch in next release):
-> +    # Patch is not directly fetched from upstream, because it causes a conflict in the CHANGELOG.
-> +    # This copy has that changes removed.
-> +    ./wine-6.8.patch
+###### Motivation for this change
+Fix CVE-2021-31215, closes https://github.com/NixOS/nixpkgs/issues/124679
 
-> Is this feature documented somewhere explicitly or is this something you 'just need to know' / inspect the source for?
+Last update before 20.09 gets retired. Slurm is mostly relevant on HPC system, which are a bit slower to update.
 
-I don't think it is. But if you are feeling like it, the right place would be https://github.com/NixOS/nixpkgs/blob/master/doc/builders/fetchers.chapter.md
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124738
+base-commit: 0c0ca5b542e0fc68d777627e2cbf0dbbac545a1b
