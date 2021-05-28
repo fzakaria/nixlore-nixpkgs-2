@@ -1,40 +1,15 @@
-From: "fortuneteller2k" <lythe1107@gmail.com>
+From: "edolstra" <edolstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchutils: remove DESTDIR, use PREFIX, change owner
-Date: Fri, 28 May 2021 12:02:41 +0000
-Message-ID: <124750.patch.feef79647f1d@nixpkgs.nixlore.dev>
-In-Reply-To: <124750@nixpkgs.nixlore.dev>
-References: <124750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-install: ask which admin account to set password for
+Date: Fri, 28 May 2021 12:05:59 +0000
+Message-ID: <124602.c850371382@nixpkgs.nixlore.dev>
+In-Reply-To: <124602@nixpkgs.nixlore.dev>
+References: <124602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124750/commits/feef79647f1da6fe2e06e9cfc72dd923641a3c7e
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124602#issuecomment-850371382
+X-GitHub-Login: edolstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fetchutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/fetchutils/default.nix b/pkgs/tools/misc/fetchutils/default.nix
-index bda9175724f1..e9ee3fba516d 100644
---- a/pkgs/tools/misc/fetchutils/default.nix
-+++ b/pkgs/tools/misc/fetchutils/default.nix
-@@ -5,7 +5,7 @@ stdenvNoCC.mkDerivation rec {
-   version = "unstable-2021-03-16";
- 
-   src = fetchFromGitHub {
--    owner = "lptstr";
-+    owner = "kiedtl";
-     repo = pname;
-     rev = "882781a297e86f4ad4eaf143e0777fb3e7c69526";
-     sha256 = "sha256-ONrVZC6GBV5v3TeBekW9ybZjDHF3FNyXw1rYknqKRbk=";
-@@ -13,7 +13,7 @@ stdenvNoCC.mkDerivation rec {
- 
-   buildInputs = [ bash scdoc ];
- 
--  installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
-+  installFlags = [ "PREFIX=$(out)/" ];
- 
-   postPatch = ''
-     patchShebangs --host src/*
+In any case we don't need to ask passwords for all declarative users. We only need to ensure that at least one wheel user has a password.
