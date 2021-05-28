@@ -1,38 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] earthly: 0.5.13 -> 0.5.14
-Date: Fri, 28 May 2021 03:21:32 +0000
-Message-ID: <124721.patch.0c54d04a5280@nixpkgs.nixlore.dev>
-In-Reply-To: <124721@nixpkgs.nixlore.dev>
-References: <124721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia-x11: 465.27 -> 465.31
+Date: Fri, 28 May 2021 03:27:41 +0000
+Message-ID: <124722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124721/commits/0c54d04a5280a91d5419cbb6154244a3743183f6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124722
+X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/earthly/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/earthly/default.nix b/pkgs/development/tools/earthly/default.nix
-index 68a8d1d03523..588716b9f30c 100644
---- a/pkgs/development/tools/earthly/default.nix
-+++ b/pkgs/development/tools/earthly/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "earthly";
--  version = "0.5.13";
-+  version = "0.5.14";
- 
-   src = fetchFromGitHub {
-     owner = "earthly";
-     repo = "earthly";
-     rev = "v${version}";
--    sha256 = "sha256-XN3E1oCIlohALnaP17WOB7/1vaklmyAfVZLxrBOXhbo=";
-+    sha256 = "sha256-XB3zfbcuEgkqQ7DGnyUJj3K+qUH2DNv3n1/0mlocqfM=";
-   };
- 
-   vendorSha256 = "sha256-q3dDV0eop2NxXHFrlppWsZrO2Hz1q5xhs1DnB6PvG9g=";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124722
+base-commit: 339a49503ae85b6cfd110b248010d24252d7aa45
