@@ -1,22 +1,32 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix neovim.override
-Date: Fri, 28 May 2021 20:56:49 +0000
-Message-ID: <124785.c850665949@nixpkgs.nixlore.dev>
-In-Reply-To: <124785@nixpkgs.nixlore.dev>
-References: <124785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.SQLAlchemy: 1.4.15 -> 1.4.16
+Date: Fri, 28 May 2021 20:56:53 +0000
+Message-ID: <124803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124785#issuecomment-850665949
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124803
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah alright, well vader might be a bit overkill since there doesn't need to be all that much logic in vim itself. Checking whether a plugin is loaded or a variable is set can probably done straight from the cli.
+###### Motivation for this change
 
-As an example here's something I found to capture the output of a variable.
-```sh
-$ nvim -e +"let g:hello = 'Hello World'" +"redir>>/dev/stdout | echo g:hello | redir END" -scq!
+https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_1_4_16
 
-Hello World
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124803
+base-commit: 796b7fd644420ec809bac4101cbd346429f37dd7
