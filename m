@@ -1,41 +1,32 @@
-From: "fortuneteller2k" <lythe1107@gmail.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchutils: remove DESTDIR, use PREFIX, change owner
-Date: Fri, 28 May 2021 19:00:24 +0000
-Message-ID: <124789.patch.46de1f4cd8e8@nixpkgs.nixlore.dev>
-In-Reply-To: <124789@nixpkgs.nixlore.dev>
-References: <124789@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diffoscope: 175 -> 176
+Date: Fri, 28 May 2021 19:03:22 +0000
+Message-ID: <124790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124789/commits/46de1f4cd8e87b66f09fede002af03fe745c9250
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124790
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit feef79647f1da6fe2e06e9cfc72dd923641a3c7e)
----
- pkgs/tools/misc/fetchutils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/fetchutils/default.nix b/pkgs/tools/misc/fetchutils/default.nix
-index bda9175724f1..e9ee3fba516d 100644
---- a/pkgs/tools/misc/fetchutils/default.nix
-+++ b/pkgs/tools/misc/fetchutils/default.nix
-@@ -5,7 +5,7 @@ stdenvNoCC.mkDerivation rec {
-   version = "unstable-2021-03-16";
- 
-   src = fetchFromGitHub {
--    owner = "lptstr";
-+    owner = "kiedtl";
-     repo = pname;
-     rev = "882781a297e86f4ad4eaf143e0777fb3e7c69526";
-     sha256 = "sha256-ONrVZC6GBV5v3TeBekW9ybZjDHF3FNyXw1rYknqKRbk=";
-@@ -13,7 +13,7 @@ stdenvNoCC.mkDerivation rec {
- 
-   buildInputs = [ bash scdoc ];
- 
--  installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
-+  installFlags = [ "PREFIX=$(out)/" ];
- 
-   postPatch = ''
-     patchShebangs --host src/*
+Diffoscope 176 released this morning
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124790
+base-commit: f451461e9dee2d19e04512ee91b622f1dcb40391
