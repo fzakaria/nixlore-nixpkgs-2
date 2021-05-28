@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] earthly: 0.5.13 -> 0.5.14
-Date: Fri, 28 May 2021 23:30:40 +0000
-Message-ID: <124721.merged.1622244640@nixpkgs.nixlore.dev>
-In-Reply-To: <124721@nixpkgs.nixlore.dev>
-References: <124721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] erlang: main R23 -> R24
+Date: Fri, 28 May 2021 23:41:06 +0000
+Message-ID: <124587.c850725778@nixpkgs.nixlore.dev>
+In-Reply-To: <124587@nixpkgs.nixlore.dev>
+References: <124587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124721
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124587#issuecomment-850725778
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a3e710e36134d8619222cc401463ad0000fa31b.
+@dlesl thanks for this! Removing it.
