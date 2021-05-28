@@ -1,31 +1,146 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] whipper: fix
-Date: Fri, 28 May 2021 11:40:45 +0000
-Message-ID: <124747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] whipper: fix
+Date: Fri, 28 May 2021 11:40:46 +0000
+Message-ID: <124747.patch.df7eecceb5d8@nixpkgs.nixlore.dev>
+In-Reply-To: <124747@nixpkgs.nixlore.dev>
+References: <124747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124747/commits/df7eecceb5d81857284b1b6793ac4cd34c7f503e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/124745
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124747
-base-commit: ae3d04bf55746bf7ada604e4ce288daeec6c33a2
+ pkgs/applications/audio/whipper/default.nix | 53 ++++++++++++---------
+ pkgs/applications/audio/whipper/paths.patch | 32 -------------
+ 2 files changed, 31 insertions(+), 54 deletions(-)
+ delete mode 100644 pkgs/applications/audio/whipper/paths.patch
+
+diff --git a/pkgs/applications/audio/whipper/default.nix b/pkgs/applications/audio/whipper/default.nix
+index b63680a8f488..a295788c117b 100644
+--- a/pkgs/applications/audio/whipper/default.nix
++++ b/pkgs/applications/audio/whipper/default.nix
+@@ -1,7 +1,17 @@
+-{ lib, fetchFromGitHub, python3, cdparanoia, cdrdao, flac
+-, sox, accuraterip-checksum, libsndfile, util-linux, substituteAll }:
++{ lib
++, python3
++, fetchFromGitHub
++, libcdio-paranoia
++, cdrdao
++, libsndfile
++, flac
++, sox
++, util-linux
++}:
+ 
+-python3.pkgs.buildPythonApplication rec {
++let
++  bins = [ libcdio-paranoia cdrdao flac sox util-linux ];
++in python3.pkgs.buildPythonApplication rec {
+   pname = "whipper";
+   version = "0.10.0";
+ 
+@@ -12,44 +22,43 @@ python3.pkgs.buildPythonApplication rec {
+     sha256 = "00cq03cy5dyghmibsdsq5sdqv3bzkzhshsng74bpnb5lasxp3ia5";
+   };
+ 
+-  pythonPath = with python3.pkgs; [
++  nativeBuildInputs = with python3.pkgs; [
++    setuptools_scm
++    docutils
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
+     musicbrainzngs
+     mutagen
+     pycdio
+     pygobject3
+-    requests
+     ruamel_yaml
+-    setuptools
+-    setuptools_scm
++    discid
++    pillow
+   ];
+ 
+   buildInputs = [ libsndfile ];
+ 
+   checkInputs = with python3.pkgs; [
+     twisted
+-  ];
+-
+-  patches = [
+-    (substituteAll {
+-      src = ./paths.patch;
+-      inherit cdparanoia;
+-    })
+-  ];
++  ] ++ bins;
+ 
+   makeWrapperArgs = [
+-    "--prefix" "PATH" ":" (lib.makeBinPath [ accuraterip-checksum cdrdao util-linux flac sox ])
++    "--prefix" "PATH" ":" (lib.makeBinPath bins)
+   ];
+ 
+   preBuild = ''
+     export SETUPTOOLS_SCM_PRETEND_VERSION="${version}"
+   '';
+ 
+-  # some tests require internet access
+-  # https://github.com/JoeLametta/whipper/issues/291
+-  doCheck = false;
+-
+-  preCheck = ''
+-    HOME=$TMPDIR
++  checkPhase = ''
++    runHook preCheck
++    # disable tests that require internet access
++    # https://github.com/JoeLametta/whipper/issues/291
++    substituteInPlace whipper/test/test_common_accurip.py \
++      --replace "test_AccurateRipResponse" "dont_test_AccurateRipResponse"
++    HOME=$TMPDIR ${python3.interpreter} -m unittest discover
++    runHook postCheck
+   '';
+ 
+   meta = with lib; {
+diff --git a/pkgs/applications/audio/whipper/paths.patch b/pkgs/applications/audio/whipper/paths.patch
+deleted file mode 100644
+index 14b5384330da..000000000000
+--- a/pkgs/applications/audio/whipper/paths.patch
++++ /dev/null
+@@ -1,32 +0,0 @@
+---- a/whipper/program/cdparanoia.py
+-+++ b/whipper/program/cdparanoia.py
+-@@ -280,10 +280,10 @@
+- 
+-         bufsize = 1024
+-         if self._overread:
+--            argv = ["cd-paranoia", "--stderr-progress",
+-+            argv = ["@cdparanoia@/bin/cdparanoia", "--stderr-progress",
+-                     "--sample-offset=%d" % self._offset, "--force-overread", ]
+-         else:
+--            argv = ["cd-paranoia", "--stderr-progress",
+-+            argv = ["@cdparanoia@/bin/cdparanoia", "--stderr-progress",
+-                     "--sample-offset=%d" % self._offset, ]
+-         if self._device:
+-             argv.extend(["--force-cdrom-device", self._device, ])
+-@@ -560,7 +560,7 @@
+- 
+- def getCdParanoiaVersion():
+-     getter = common.VersionGetter('cd-paranoia',
+--                                  ["cd-paranoia", "-V"],
+-+                                  ["@cdparanoia@/bin/cdparanoia", "-V"],
+-                                   _VERSION_RE,
+-                                   "%(version)s %(release)s")
+- 
+-@@ -585,7 +585,7 @@
+-     def __init__(self, device=None):
+-         # cdparanoia -A *always* writes cdparanoia.log
+-         self.cwd = tempfile.mkdtemp(suffix='.whipper.cache')
+--        self.command = ['cd-paranoia', '-A']
+-+        self.command = ['@cdparanoia@/bin/cdparanoia', '-A']
+-         if device:
+-             self.command += ['-d', device]
