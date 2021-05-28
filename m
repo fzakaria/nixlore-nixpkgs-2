@@ -1,12 +1,12 @@
 From: "naveen521kk" <naveen521kk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] manim: remove old manim(lib) package and init at 0.15.2
-Date: Fri, 28 May 2021 14:38:05 +0000
-Message-ID: <120479.rc641601575@nixpkgs.nixlore.dev>
+Date: Fri, 28 May 2021 14:38:52 +0000
+Message-ID: <120479.rc641602162@nixpkgs.nixlore.dev>
 In-Reply-To: <120479@nixpkgs.nixlore.dev>
 References: <120479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120479#discussion_r641601575
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120479#discussion_r641602162
 X-GitHub-Login: naveen521kk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,14 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/manimpango/default.nix b/pkgs/development/python-modules/manimpango/default.nix
 > @@ -0,0 +1,74 @@
 > [...]
-> +, pkg-config
-> +, fetchPypi
-> +, cairo
-> +, pango
-> +, pygobject3
-> +, glib
-> +, libintl
-> +, harfbuzz
+> +  ];
+> +
+> +  buildInputs = [
+> +    harfbuzz
+> +    glib
+> +    cairo
+> +    libintl
+> +    pango
 
-don't much about nix packages but install `pango` should bring in all these dependencies right?
-also, manimpango doesn't depend on `pygobject3`.
+again, specifying `pango` should get other dependencies right?
