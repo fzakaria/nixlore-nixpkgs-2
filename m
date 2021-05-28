@@ -1,21 +1,32 @@
-From: "neonfuz" <neonfuz@users.noreply.github.com>
+From: "mohe2015" <mohe2015@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwm: restored config patch interface
-Date: Fri, 28 May 2021 18:37:17 +0000
-Message-ID: <124776.c850597838@nixpkgs.nixlore.dev>
-In-Reply-To: <124776@nixpkgs.nixlore.dev>
-References: <124776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] wordpress: 5.7.1 -> 5.7.2
+Date: Fri, 28 May 2021 18:37:25 +0000
+Message-ID: <124787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124776#issuecomment-850597838
-X-GitHub-Login: neonfuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124787
+X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK I added myself as a maintainer, and added a comment to try and make clear what the line does so it doesn't get removed in the future. I think I'll update the wiki with usage too, the current code examples have typos anyways.
+###### Motivation for this change
+Backport of #124516 - a security fix.
+Automatic backport failed: https://github.com/NixOS/nixpkgs/runs/2696385576?check_suite_focus=true
 
-> There's no reason the dwm module couldn't override it's dwm with the patches defined in an option in the module.
+###### Things done
 
-Yes but that's a new feature, here I'm just trying to remove an unnecessary feature regression. And that feature would not be useful to people wanting to use dwm on a non nixos system. I used to use debian with nix, with dwm from nixpkgs.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-In general I feel like this happened because of confusion around the "nixpkgs config set" and how it should be used. Is there good documentation on this somewhere?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124787
+base-commit: 02daee80bcf90031e315dc0f400024acffd2e055
