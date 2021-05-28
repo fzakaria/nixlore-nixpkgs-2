@@ -1,31 +1,42 @@
 From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] promscale: 0.3.0 -> 0.4.1
-Date: Fri, 28 May 2021 15:25:15 +0000
-Message-ID: <124764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] promscale: 0.3.0 -> 0.4.1
+Date: Fri, 28 May 2021 15:25:16 +0000
+Message-ID: <124764.patch.5cd69bbe7c05@nixpkgs.nixlore.dev>
+In-Reply-To: <124764@nixpkgs.nixlore.dev>
+References: <124764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124764/commits/5cd69bbe7c050047b16d69fda9e063fa1599b676
 X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade to [0.4.1](https://github.com/timescale/promscale/releases/tag/0.4.1).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124764
-base-commit: 7c3a6621a4cef6839c122d4d99c7c87a3bf6f8f8
+ pkgs/servers/monitoring/prometheus/promscale.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/prometheus/promscale.nix b/pkgs/servers/monitoring/prometheus/promscale.nix
+index 81240072d42d..5b0b308c5ec5 100644
+--- a/pkgs/servers/monitoring/prometheus/promscale.nix
++++ b/pkgs/servers/monitoring/prometheus/promscale.nix
+@@ -5,16 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "promscale";
+-  version = "0.3.0";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "timescale";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-kZYFOuY6FFM35mP+o/YU5SM5H9ziOq9BQ8T1RX7rhGE=";
++    sha256 = "sha256-RdhsQtrD+I8eAgFNr1hvW83Ho22aNhWBX8crCM0b8jU=";
+   };
+ 
+-  vendorSha256 = "sha256-1VOhDOfFE4BpDR4XfhLoXJFuTDkG1nx88tVvTF3ZVxU=";
++  vendorSha256 = "sha256-82E82O0yaLbu+oSTX7AQoYXFYy3wYVdBCevV7pHZVOA=";
+ 
+   buildFlagsArray = [ "-ldflags=-s -w -X github.com/timescale/promscale/pkg/version.Version=${version} -X github.com/timescale/promscale/pkg/version.CommitHash=${src.rev}" ];
+ 
