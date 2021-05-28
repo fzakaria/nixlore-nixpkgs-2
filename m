@@ -1,15 +1,16 @@
-From: "berberman" <berberman@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.nvfetcher: add to top-level
-Date: Fri, 28 May 2021 08:20:37 +0000
-Message-ID: <124719.c850242761@nixpkgs.nixlore.dev>
-In-Reply-To: <124719@nixpkgs.nixlore.dev>
-References: <124719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oneko: 1.2.sakura.5 -> 1.2.hanami.6, and change upstream
+Date: Fri, 28 May 2021 08:21:47 +0000
+Message-ID: <124579.c850243554@nixpkgs.nixlore.dev>
+In-Reply-To: <124579@nixpkgs.nixlore.dev>
+References: <124579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124719#issuecomment-850242761
-X-GitHub-Login: berberman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124579#issuecomment-850243554
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for noting that, the upcoming version requires `generateOptparseApplicativeCompletion`, and I'll add this new one and move them to configuration-common.nix at once.
+Ah, thanks for explaining the reasoning!
+debian classifies it as public domain (https://metadata.ftp-master.debian.org/changelogs//main/o/oneko/oneko_1.2.sakura.6-14_copyright) and they are usually *very* careful with these kind of things, so it should be fine I think.
