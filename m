@@ -1,44 +1,38 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gosec: 2.7.0 -> 2.8.0
-Date: Fri, 28 May 2021 05:54:02 +0000
-Message-ID: <124729.patch.bd7bc0a4b07e@nixpkgs.nixlore.dev>
-In-Reply-To: <124729@nixpkgs.nixlore.dev>
-References: <124729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] morph: 1.5.0 -> 1.6.0
+Date: Fri, 28 May 2021 06:11:53 +0000
+Message-ID: <124730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124729/commits/bd7bc0a4b07ec8125d9e4cbf5bab9f84065311d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124730
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/gosec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/gosec/default.nix b/pkgs/development/tools/gosec/default.nix
-index 5f0f2da2daaa..a24ec1050146 100644
---- a/pkgs/development/tools/gosec/default.nix
-+++ b/pkgs/development/tools/gosec/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "gosec";
--  version = "2.7.0";
-+  version = "2.8.0";
- 
-   subPackages = [ "cmd/gosec" ];
- 
-@@ -10,10 +10,10 @@ buildGoModule rec {
-     owner = "securego";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-U7+0wXnuIDlATpVRVknwaPxib36+iYvvYUVM6d7Xf6I=";
-+    sha256 = "sha256-AC3NHW7LYbpZGA+iaM9eXFLothhqZuvRJM1ehBByhpk=";
-   };
- 
--  vendorSha256 = "sha256-nr1rx6GM+ETcfLreYT081xNzUz2exloogJ+gcwF2u2o=";
-+  vendorSha256 = "sha256-QfbElEjkYdmzYhQ8TOFIb2jfG2xzbW1UL2eLxROsBfw=";
- 
-   doCheck = false;
- 
+https://github.com/DBCDK/morph/releases/tag/v1.6.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- morph
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124730
+base-commit: 339a49503ae85b6cfd110b248010d24252d7aa45
