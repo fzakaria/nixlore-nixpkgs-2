@@ -1,15 +1,32 @@
-From: "tim-hilt" <tim-hilt@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cmake assumes /bin/sh to be present when checking for working C compiler
-Date: Fri, 28 May 2021 21:24:20 +0000
-Message-ID: <124734.c850677084@nixpkgs.nixlore.dev>
-In-Reply-To: <124734@nixpkgs.nixlore.dev>
-References: <124734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] markdownlint-cli: init at 0.27.1
+Date: Fri, 28 May 2021 21:28:55 +0000
+Message-ID: <124808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124734#issuecomment-850677084
-X-GitHub-Login: tim-hilt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124808
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Possibly. I can confirm it when I find out how to delete the `store-path`-line from `/etc/nix/nix.conf`.
+###### Motivation for this change
+
+A good markdown linter tool.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124808
+base-commit: 18583884a539daf9e7ea0b7974fde5dba4d39f1b
