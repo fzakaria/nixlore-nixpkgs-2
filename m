@@ -1,17 +1,15 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paperwork: 2.0.2 -> 2.0.3 and compile user manual
-Date: Fri, 28 May 2021 22:34:31 +0000
-Message-ID: <124798.r671674838@nixpkgs.nixlore.dev>
-In-Reply-To: <124798@nixpkgs.nixlore.dev>
-References: <124798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] doc/coding-conventions: Add documentation for fetchpatch optional arguments
+Date: Fri, 28 May 2021 22:34:45 +0000
+Message-ID: <124800.merged.1622241285@nixpkgs.nixlore.dev>
+In-Reply-To: <124800@nixpkgs.nixlore.dev>
+References: <124800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124798#pullrequestreview-671674838
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124800
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: aszlig <aszlig@users.noreply.github.com>
+Merged into release-21.05 as 18cd14175f42069f315f0a0017a0589bfcda1198.
