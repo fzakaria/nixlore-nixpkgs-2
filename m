@@ -1,32 +1,40 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] getdata: add security patch from Debian
-Date: Fri, 28 May 2021 00:41:48 +0000
-Message-ID: <124713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] getdata: add security patch from Debian
+Date: Fri, 28 May 2021 00:41:49 +0000
+Message-ID: <124713.patch.14bb4b8f9aed@nixpkgs.nixlore.dev>
+In-Reply-To: <124713@nixpkgs.nixlore.dev>
+References: <124713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124713/commits/14bb4b8f9aed4b1e04c0edab0851c31144ccd7e3
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixes #124626
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124713
-base-commit: 759e95d5976af56eca0df28b1844861799713898
+ pkgs/development/libraries/getdata/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/getdata/default.nix b/pkgs/development/libraries/getdata/default.nix
+index de76924844fe..f2793e92186f 100644
+--- a/pkgs/development/libraries/getdata/default.nix
++++ b/pkgs/development/libraries/getdata/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, libtool }:
++{ lib, stdenv, fetchurl, fetchpatch, libtool }:
+ stdenv.mkDerivation rec {
+   pname = "getdata";
+   version = "0.10.0";
+@@ -7,6 +7,11 @@ stdenv.mkDerivation rec {
+     sha256 = "18xbb32vygav9x6yz0gdklif4chjskmkgp06rwnjdf9myhia0iym";
+   };
+ 
++  patches = [ (fetchpatch {
++    url = "https://sources.debian.org/data/main/libg/libgetdata/0.10.0-10/debian/patches/CVE-2021-20204.patch";
++    sha256 = "1lvp1c2pkk9kxniwlvax6d8fsmjrkpxawf71c7j4rfjm6dgvivzm";
++  })];
++
+   buildInputs = [ libtool ];
+ 
+   meta = with lib; {
