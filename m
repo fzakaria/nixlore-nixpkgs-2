@@ -1,35 +1,31 @@
 From: "Sage Raflik" <neonfuz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dwm: restored config patch interface
-Date: Fri, 28 May 2021 16:44:07 +0000
-Message-ID: <124776.patch.6e9a1ab020cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dwm: added neonfuz as maintainer
+Date: Fri, 28 May 2021 16:44:08 +0000
+Message-ID: <124776.patch.d4bfc6351638@nixpkgs.nixlore.dev>
 In-Reply-To: <124776@nixpkgs.nixlore.dev>
 References: <124776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124776/commits/6e9a1ab020cfdfb3cce4a88a8da118729e319645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124776/commits/d4bfc63516385d29f6b300caa945228beeed7244
 X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/all-packages.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/applications/window-managers/dwm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fc34e1d23531..4096f4f41990 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -23127,7 +23127,11 @@ in
- 
-   dwl = callPackage ../applications/window-managers/dwl { };
- 
--  dwm = callPackage ../applications/window-managers/dwm { };
-+  dwm = callPackage ../applications/window-managers/dwm {
-+    # dwm is configured entirely through source modification. Allow users to
-+    # specify patches through nixpkgs.config.dwm.patches
-+    patches = config.dwm.patches or [];
-+  };
- 
-   dwmblocks = callPackage ../applications/misc/dwmblocks { };
- 
+diff --git a/pkgs/applications/window-managers/dwm/default.nix b/pkgs/applications/window-managers/dwm/default.nix
+index 2c3ed2e47e88..088581b67013 100644
+--- a/pkgs/applications/window-managers/dwm/default.nix
++++ b/pkgs/applications/window-managers/dwm/default.nix
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
+       tags.
+     '';
+     license = licenses.mit;
+-    maintainers = with maintainers; [ viric ];
++    maintainers = with maintainers; [ viric neonfuz ];
+     platforms = platforms.all;
+   };
+ }
