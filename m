@@ -1,27 +1,15 @@
-From: "pstn" <pstn@users.noreply.github.com>
+From: "seqizz" <seqizz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Conduit
-Date: Fri, 28 May 2021 12:50:33 +0000
-Message-ID: <124435.rc641523343@nixpkgs.nixlore.dev>
-In-Reply-To: <124435.rc641512883@nixpkgs.nixlore.dev>
-References: <124435@nixpkgs.nixlore.dev> <124435.rc641512883@nixpkgs.nixlore.dev>
+Subject: Re: kernel NULL pointer dereference with 5.11.21+
+Date: Fri, 28 May 2021 12:50:50 +0000
+Message-ID: <124403.c850396444@nixpkgs.nixlore.dev>
+In-Reply-To: <124403@nixpkgs.nixlore.dev>
+References: <124403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r641523343
-X-GitHub-Login: pstn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124403#issuecomment-850396444
+X-GitHub-Login: seqizz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/matrix-conduit.nix b/nixos/modules/services/misc/matrix-conduit.nix
-> @@ -0,0 +1,233 @@
-> [...]
-> +      services.nginx = mkIf cfg.nginx.enable {
-> +        enable = mkDefault true;
-> +        virtualHosts.${cfg.settings.global.server_name} = {
-> +          enableACME = mkDefault true;
-> +          forceSSL = mkDefault true;
-> +          locations."= /.well-known/matrix/server".extraConfig =
-> +          let
-> +            server = { "m.server" = "${cfg.settings.global.server_name}:443"; };
-
-It'snot set in `server_name`, it's set in `port`. I could add an assert checking for absecne of `:` in `server_name`.
+Hmm I'd like to make a correction: It's not 100% reproducible for me now. After latest rebuild, I was able to boot 5.11.21 without issues :thinking:
