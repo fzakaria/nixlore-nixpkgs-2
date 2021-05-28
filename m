@@ -1,30 +1,51 @@
-From: "berberman" <berberman@users.noreply.github.com>
+From: "Potato Hatsue" <1793913507@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.nvfetcher: add to top-level
-Date: Fri, 28 May 2021 03:02:29 +0000
-Message-ID: <124719@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.nvfetcher: add to top-level
+Date: Fri, 28 May 2021 03:02:30 +0000
+Message-ID: <124719.patch.b29dc5253dcc@nixpkgs.nixlore.dev>
+In-Reply-To: <124719@nixpkgs.nixlore.dev>
+References: <124719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124719/commits/b29dc5253dcc405554dbeb861ad72f2ef2fc25a5
 X-GitHub-Login: berberman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124719
-base-commit: 99e97c88f0e76f2481009da0877089e8e00f9008
+ .../haskell-modules/configuration-hackage2nix/main.yaml   | 2 ++
+ pkgs/top-level/all-packages.nix                           | 8 ++++++++
+ 2 files changed, 10 insertions(+)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 4769ac5fb123..39304ce1e56a 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -123,6 +123,8 @@ extra-packages:
+ package-maintainers:
+   abbradar:
+     - Agda
++  berberman:
++    - nvfetcher
+   bdesham:
+     - pinboard-notes-backup
+   cdepillabout:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 459617a3aa5e..d2c56a142657 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7138,6 +7138,14 @@ in
+ 
+   nvchecker = with python3Packages; toPythonApplication nvchecker;
+ 
++  nvfetcher = with haskell.lib; overrideCabal (justStaticExecutables haskellPackages.nvfetcher) (drv: {
++    executableToolDepends = [ makeWrapper ];
++    postInstall = ''
++      wrapProgram $out/bin/nvfetcher \
++        --prefix PATH ":" "${nvchecker}/bin:${nix-prefetch-git}/bin"
++    '';
++  });
++
+   miller = callPackage ../tools/text/miller { };
+ 
+   milu = callPackage ../applications/misc/milu { };
