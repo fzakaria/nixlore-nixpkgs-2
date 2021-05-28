@@ -1,18 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix neovim.override
-Date: Fri, 28 May 2021 20:29:45 +0000
-Message-ID: <124785.c850654974@nixpkgs.nixlore.dev>
-In-Reply-To: <124785@nixpkgs.nixlore.dev>
-References: <124785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] promscale: 0.3.0 -> 0.4.1
+Date: Fri, 28 May 2021 20:33:53 +0000
+Message-ID: <124764.merged.1622234033@nixpkgs.nixlore.dev>
+In-Reply-To: <124764@nixpkgs.nixlore.dev>
+References: <124764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124785#issuecomment-850654974
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124764
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Lnl7 yes it is temporary to list usecases, i analyze the result manually. 
-I had started https://github.com/NixOS/nixpkgs/pull/117285/ to check the infrastructure and I like how home-manager checks against a reference implementation https://github.com/nix-community/home-manager/blob/master/tests/modules/programs/neovim/plugin-config.nix
-
-NB: all help welcome
+Merged into master as 68011a2494e35676dc0a47c6461e8925ac1ad7cd.
