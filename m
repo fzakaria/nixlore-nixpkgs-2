@@ -1,13 +1,13 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libadwaita: unstable-2021-05-01 -> 1.0.0-alpha.1
-Date: Fri, 28 May 2021 12:50:57 +0000
-Message-ID: <124752.rc641523588@nixpkgs.nixlore.dev>
+Date: Fri, 28 May 2021 12:55:59 +0000
+Message-ID: <124752.rc641526865@nixpkgs.nixlore.dev>
 In-Reply-To: <124752.rc641510685@nixpkgs.nixlore.dev>
 References: <124752@nixpkgs.nixlore.dev> <124752.rc641510685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124752#discussion_r641523588
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124752#discussion_r641526865
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  outputs = [ "out" "dev" "doc" ];
 > +  outputBin = "doc";
 
-Makes sense. Though I wonder if we should not still save it to `devdoc`.
+I changed devdoc to doc cause after the update docs land in `share/doc` instead of `share/gtk-doc`.
