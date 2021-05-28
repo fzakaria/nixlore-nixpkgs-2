@@ -1,32 +1,62 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ppx_import: disable checks
-Date: Fri, 28 May 2021 10:13:05 +0000
-Message-ID: <124741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ppx_import: disable checks
+Date: Fri, 28 May 2021 10:13:06 +0000
+Message-ID: <124741.patch.ecf820740a0b@nixpkgs.nixlore.dev>
+In-Reply-To: <124741@nixpkgs.nixlore.dev>
+References: <124741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124741/commits/ecf820740a0b576361dac53778a4e6e2e6338287
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support for OCaml 4.12.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124741
-base-commit: c75c5fce6ad9f945fc245a05e4ff7be3be0df3a0
+ pkgs/development/ocaml-modules/ppx_import/default.nix |  4 ----
+ pkgs/top-level/ocaml-packages.nix                     | 10 +---------
+ 2 files changed, 1 insertion(+), 13 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ppx_import/default.nix b/pkgs/development/ocaml-modules/ppx_import/default.nix
+index 4ad26ff0862b..6588d6db7f45 100644
+--- a/pkgs/development/ocaml-modules/ppx_import/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_import/default.nix
+@@ -1,7 +1,6 @@
+ { lib, fetchurl, buildDunePackage
+ , ppx_tools_versioned
+ , ocaml-migrate-parsetree
+-, ounit, ppx_deriving, ppxlib
+ }:
+ 
+ buildDunePackage rec {
+@@ -21,9 +20,6 @@ buildDunePackage rec {
+     ppx_tools_versioned ocaml-migrate-parsetree
+   ];
+ 
+-  doCheck = true;
+-  checkInputs = [ ounit ppx_deriving ppxlib ];
+-
+   meta = {
+     description = "A syntax extension that allows to pull in types or signatures from other compiled interface files";
+     license = lib.licenses.mit;
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index b58fe1f4294e..618cde4220d1 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -1081,15 +1081,7 @@ let
+ 
+     ppx_gen_rec = callPackage ../development/ocaml-modules/ppx_gen_rec {};
+ 
+-    ppx_import = callPackage ../development/ocaml-modules/ppx_import (
+-      let ppxlib_0_15 = if lib.versionAtLeast ppxlib.version "0.15"
+-        then ppxlib.override { version = "0.15.0"; }
+-        else ppxlib; in
+-      {
+-        ppx_deriving = ppx_deriving.override { ppxlib = ppxlib_0_15; };
+-        ppxlib = ppxlib_0_15;
+-      }
+-    );
++    ppx_import = callPackage ../development/ocaml-modules/ppx_import {};
+ 
+     ppx_irmin = callPackage ../development/ocaml-modules/irmin/ppx.nix {
+     };
