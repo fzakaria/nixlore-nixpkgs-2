@@ -1,29 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Introduce Arcan
-Date: Fri, 28 May 2021 02:26:13 +0000
-Message-ID: <123287.rc641155589@nixpkgs.nixlore.dev>
-In-Reply-To: <123287.patch.5173689a886d@nixpkgs.nixlore.dev>
-References: <123287@nixpkgs.nixlore.dev> <123287.patch.5173689a886d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPythonPackage: add support for conda binary packages
+Date: Fri, 28 May 2021 06:50:35 +0000
+Message-ID: <123323.rc641310389@nixpkgs.nixlore.dev>
+In-Reply-To: <123323.rc637416947@nixpkgs.nixlore.dev>
+References: <123323@nixpkgs.nixlore.dev> <123323.rc637416947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123287#discussion_r641155589
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123323#discussion_r641310389
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arcan/default.nix b/pkgs/development/libraries/arcan/default.nix
-> @@ -0,0 +1,193 @@
+> diff --git a/pkgs/development/interpreters/python/tests.nix b/pkgs/development/interpreters/python/tests.nix
+> @@ -121,4 +121,38 @@ let
 > [...]
-> +  # 
-> +, withLibmagic ? true
-> +, file
-> +
-> +  #
-> +, withTesseractAndLeptonica ? true
-> +, tesseract
-> +, leptonica
+>    };
+>  
+> -in lib.optionalAttrs (stdenv.hostPlatform == stdenv.buildPlatform ) (environmentTests // integrationTests // overrideTests)
+> +  condaTests = let
+> +    requests = callPackage ({
+> +        autoPatchelfHook,
+> +        fetchurl,
+> +        python38,
 
-Why that so weird option? The usual would be `withTesseract` and a `withLeptonica` as separate entities.
-
-If there is a reason to it, as "Arcan has a RunSuperDuper optional; it needs leptonica and tesseract to work", the usual way is to use a meaningful name as `withRunSuperDuper`.
+Thanks. I now modified the test to work for all interpreter versions.
