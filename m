@@ -1,17 +1,27 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "olebedev" <olebedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] haskell-updates: add documentation for workflow
-Date: Fri, 28 May 2021 01:03:24 +0000
-Message-ID: <122728.c850039279@nixpkgs.nixlore.dev>
-In-Reply-To: <122728@nixpkgs.nixlore.dev>
-References: <122728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bkyml: init at 1.4.3
+Date: Fri, 28 May 2021 05:28:40 +0000
+Message-ID: <122958.rc641276961@nixpkgs.nixlore.dev>
+In-Reply-To: <122958.rc634184325@nixpkgs.nixlore.dev>
+References: <122958@nixpkgs.nixlore.dev> <122958.rc634184325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122728#issuecomment-850039279
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122958#discussion_r641276961
+X-GitHub-Login: olebedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note to myself: probably should also add a explanation of running `update-cabal2nix-unstable` and when it is helpful to do so.  @maralorn's comment reminded me of this: https://github.com/NixOS/nixpkgs/pull/124593#discussion_r641004111
+> diff --git a/pkgs/tools/misc/bkyml/default.nix b/pkgs/tools/misc/bkyml/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +      --replace "use_pyscaffold=True"  ""
+> +    substituteInPlace src/bkyml/skeleton.py --replace \
+> +        "from bkyml import __version__" \
+> +        "__version__ = \"${version}\""
+> +  '';
+> +
+> +  # Don't run tests because they are broken when run within
+> +  # buildPythonApplication for reasons I don't quite understand.
 
-Another note: probably should add a comment that we all hang out on Matrix.
+@SuperSandro2000, can we get it in as it is now or you have another idea how we can make these tests pass?
