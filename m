@@ -1,28 +1,32 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/podman-dnsname: init
-Date: Fri, 28 May 2021 09:59:53 +0000
-Message-ID: <124589.rc641428297@nixpkgs.nixlore.dev>
-In-Reply-To: <124589.r671126820@nixpkgs.nixlore.dev>
-References: <124589@nixpkgs.nixlore.dev> <124589.r671126820@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/coding-conventions: Add documentation for fetchpatch optional arguments
+Date: Fri, 28 May 2021 10:00:43 +0000
+Message-ID: <124739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124589#discussion_r641428297
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124739
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/cni/plugins/dnsname.nix b/pkgs/applications/networking/cluster/cni/plugins/dnsname.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +
-> +  vendorSha256 = null;
-> +
-> +  doCheck = false;
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +  postInstall = ''
-> +    wrapProgram $out/bin/dnsname --prefix PATH : ${lib.makeBinPath [ dnsmasq ]}
+###### Motivation for this change
 
-The [docs](https://github.com/containers/dnsname/blob/master/README_PODMAN.md) suggest a system-wide installation, but a wrapper proves to be sufficient.
-A system-wide installation would result in more complicated config and a risk of collisions.
+@veprbl  Based on https://github.com/NixOS/nixpkgs/pull/124691#discussion_r641402361, but I think this is a better place since it contains similar detailed information on how to use `fetchpatch` in nixpkgs.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124739
+base-commit: ae3d04bf55746bf7ada604e4ce288daeec6c33a2
