@@ -1,19 +1,27 @@
-From: "jakubgs" <jakubgs@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kernel: enable PCIE_ROCKCHIP_EP
-Date: Fri, 28 May 2021 13:08:55 +0000
-Message-ID: <124450.c850407160@nixpkgs.nixlore.dev>
-In-Reply-To: <124450@nixpkgs.nixlore.dev>
-References: <124450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Conduit
+Date: Fri, 28 May 2021 13:11:40 +0000
+Message-ID: <124435.rc641537415@nixpkgs.nixlore.dev>
+In-Reply-To: <124435.rc641506418@nixpkgs.nixlore.dev>
+References: <124435@nixpkgs.nixlore.dev> <124435.rc641506418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124450#issuecomment-850407160
-X-GitHub-Login: jakubgs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r641537415
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-According yo my research in https://github.com/NixOS/nixos-hardware/pull/259 the necessary flags are:
-```
-PHY_ROCKCHIP_PCIE y
-PCIE_ROCKCHIP_HOST y
-```
+> diff --git a/nixos/modules/services/misc/matrix-conduit.nix b/nixos/modules/services/misc/matrix-conduit.nix
+> @@ -0,0 +1,233 @@
+> [...]
+> +      };
+> +
+> +      settings = mkOption {
+> +        type = types.submodule {
+> +          freeformType = format.type;
+> +          options = {
+> +            global.server_name = mkOption {
+> +              type = types.nullOr types.str;
+
+Fields don't need to have a default value. In fact, not having a default is the whole point of required fields (no default <=> required).
