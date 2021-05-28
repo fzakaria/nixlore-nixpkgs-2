@@ -1,32 +1,39 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/coding-conventions: Add documentation for fetchpatch optional arguments
-Date: Fri, 28 May 2021 10:00:43 +0000
-Message-ID: <124739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/coding-conventions: Add documentation for fetchpatch optional arguments
+Date: Fri, 28 May 2021 10:00:44 +0000
+Message-ID: <124739.patch.585f63b36446@nixpkgs.nixlore.dev>
+In-Reply-To: <124739@nixpkgs.nixlore.dev>
+References: <124739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124739/commits/585f63b364460b11a25f1692678395465a8fe8b4
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-@veprbl  Based on https://github.com/NixOS/nixpkgs/pull/124691#discussion_r641402361, but I think this is a better place since it contains similar detailed information on how to use `fetchpatch` in nixpkgs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124739
-base-commit: ae3d04bf55746bf7ada604e4ce288daeec6c33a2
+ doc/contributing/coding-conventions.chapter.md | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+index 6076460b893b..6516172adde9 100644
+--- a/doc/contributing/coding-conventions.chapter.md
++++ b/doc/contributing/coding-conventions.chapter.md
+@@ -526,6 +526,16 @@ If you do need to do create this sort of patch file, one way to do so is with gi
+     $ git diff > nixpkgs/pkgs/the/package/0001-changes.patch
+     ```
+ 
++If a patch is available online but does not cleanly apply, it can be modified in some fixed ways by using additional optional arguments for `fetchpatch`:
++
++- `stripLen`: Remove the first `stripLen` components of pathnames in the patch.
++- `extraPrefix`: Prefix pathnames by this string.
++- `excludes`: Exclude files matching this pattern.
++- `includes`: Include only files matching this pattern.
++- `revert`: Revert the patch.
++
++Note that because the checksum is computed after applying these effects, using or modifying these arguments will have no effect unless the `sha256` argument is changed as well.
++
+ ## Package tests {#sec-package-tests}
+ 
+ Tests are important to ensure quality and make reviews and automatic updates easy.
