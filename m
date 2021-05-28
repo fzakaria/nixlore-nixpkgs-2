@@ -1,36 +1,49 @@
-From: "Moredread" <Moredread@users.noreply.github.com>
+From: "EEva (JPotier)" <jpo.contributes.to.nixos@marvid.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] Backport Fetch pffft from upstream project website instead of bitbucket
-Date: Fri, 28 May 2021 22:04:44 +0000
-Message-ID: <124809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vcv-rack: fetch pffft from upstream project website instead of bitbucket
+Date: Fri, 28 May 2021 22:04:45 +0000
+Message-ID: <124809.patch.be7cf3681cbd@nixpkgs.nixlore.dev>
+In-Reply-To: <124809@nixpkgs.nixlore.dev>
+References: <124809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124809/commits/be7cf3681cbd470ec131b0f1dedf641a5e837591
 X-GitHub-Login: Moredread
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Starting from this commit
+https://github.com/VCVRack/Rack/commit/2db08f15a00f6792bb3a45db31dd13f94966beed
+the upstream project does not expect to use bitbucket anymore. The title
+mentions that “BitBucket deleted all Mercurial repos”. Instead, an archive of
+the pffft source is hosted on vcvrack.com directly. The unziped sha256 is the
+same as before this change.
 
-The pffft source isn't available on bitbucket, therefore the package doesn't build anymore.
-
-20.09 isn't EOL just yet, so I think we should do the backport of the fix in master.
-
-See https://github.com/NixOS/nixpkgs/pull/108287 for a discussion of the problem.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 7964c9827f7ade5bc0a76e60fb364dfb72b5468e)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124809
-base-commit: 6ca831bb9f2a0a56c2cb47fb673dd70527e80435
+ pkgs/applications/audio/vcv-rack/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
+index 2aa09ec0be81..a94cfd3a7cc3 100644
+--- a/pkgs/applications/audio/vcv-rack/default.nix
++++ b/pkgs/applications/audio/vcv-rack/default.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, makeWrapper, fetchFromBitbucket, fetchFromGitHub, pkgconfig
++{ stdenv, makeWrapper, fetchzip, fetchFromGitHub, pkgconfig
+ , alsaLib, curl, glew, glfw, gtk2-x11, jansson, libjack2, libXext, libXi
+ , libzip, rtaudio, rtmidi, speex, libsamplerate }:
+ 
+@@ -7,10 +7,8 @@ let
+   # Others are downloaded with `make deps`. Due to previous issues with the
+   # `glfw` submodule (see above) and because we can not access the network when
+   # building in a sandbox, we fetch the dependency source manually.
+-  pfft-source = fetchFromBitbucket {
+-    owner = "jpommier";
+-    repo = "pffft";
+-    rev = "29e4f76ac53bef048938754f32231d7836401f79";
++  pfft-source = fetchzip {
++    url = "https://vcvrack.com/downloads/dep/pffft.zip";
+     sha256 = "084csgqa6f1a270bhybjayrh3mpyi2jimc87qkdgsqcp8ycsx1l1";
+   };
+   nanovg-source = fetchFromGitHub {
