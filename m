@@ -1,38 +1,19 @@
-From: "David Birks" <david@birks.dev>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tilt: 0.18.10 -> 0.20.5
-Date: Fri, 28 May 2021 20:20:29 +0000
-Message-ID: <124802.patch.2aa766227972@nixpkgs.nixlore.dev>
-In-Reply-To: <124802@nixpkgs.nixlore.dev>
-References: <124802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dwm: restored config patch interface
+Date: Fri, 28 May 2021 20:21:58 +0000
+Message-ID: <124776.c850651621@nixpkgs.nixlore.dev>
+In-Reply-To: <124776@nixpkgs.nixlore.dev>
+References: <124776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124802/commits/2aa7662279727652dd326d5e7fc2a9aa50a73eef
-X-GitHub-Login: dbirks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124776#issuecomment-850651621
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/tilt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I agree, so maybe the documentation should still recommend overlays, but when the feature was removed it should have been stubbed out and throw a build time error (like you did for dwm-git). Instead the build succeeded, but upon boot I was in a desktop with default dwm configuration. If I didn't have dmenu or xterm installed I would be stuck.
 
-diff --git a/pkgs/applications/networking/cluster/tilt/default.nix b/pkgs/applications/networking/cluster/tilt/default.nix
-index ccbe9d9a7ac0..d717bd42652b 100644
---- a/pkgs/applications/networking/cluster/tilt/default.nix
-+++ b/pkgs/applications/networking/cluster/tilt/default.nix
-@@ -5,13 +5,13 @@ buildGoModule rec {
-   /* Do not use "dev" as a version. If you do, Tilt will consider itself
-     running in development environment and try to serve assets from the
-     source tree, which is not there once build completes.  */
--  version = "0.18.10";
-+  version = "0.20.5";
- 
-   src = fetchFromGitHub {
-     owner  = "tilt-dev";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "sha256-SvvvHGR3UPyV61MaoFB68SaZKUT3ItYOPT1a7AddxlY=";
-+    sha256 = "sha256-pUKKHrShED7yp5WSmHSbS+eiYs22Nm2/ouc2a8WYc38=";
-   };
-   vendorSha256 = null;
- 
+Yeah, getting a successful build but failing once you boot really sucks. Although in theory it is easy to get back to the last working generation 😅
+
+Next time we remove this kind of setup then yes a throw would be best. I haven't looked into if it's been done in cases like this yet.
