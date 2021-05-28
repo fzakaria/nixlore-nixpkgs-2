@@ -1,17 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-install: ask which admin account to set password for
-Date: Fri, 28 May 2021 07:34:55 +0000
-Message-ID: <124602.c850215402@nixpkgs.nixlore.dev>
-In-Reply-To: <124602@nixpkgs.nixlore.dev>
-References: <124602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] httpx: 1.0.7 -> 1.0.8
+Date: Fri, 28 May 2021 07:39:51 +0000
+Message-ID: <124731.c850218274@nixpkgs.nixlore.dev>
+In-Reply-To: <124731@nixpkgs.nixlore.dev>
+References: <124731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124602#issuecomment-850215402
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124731#issuecomment-850218274
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test installer.simple installer.lvm installer.simpleSpecialised
+Result of `nixpkgs-review pr 124731` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(kind of random selection; most variations are about file systems, block devices, boot loaders, which don't matter here)
+  1 package built:
+
+- httpx
