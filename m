@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] libadwaita: unstable-2021-05-01 -> 1.0.0-alpha.1
-Date: Fri, 28 May 2021 13:03:25 +0000
-Message-ID: <124752.rc641531883@nixpkgs.nixlore.dev>
+Date: Fri, 28 May 2021 13:07:13 +0000
+Message-ID: <124752.rc641534287@nixpkgs.nixlore.dev>
 In-Reply-To: <124752.rc641510685@nixpkgs.nixlore.dev>
 References: <124752@nixpkgs.nixlore.dev> <124752.rc641510685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124752#discussion_r641531883
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124752#discussion_r641534287
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  outputs = [ "out" "dev" "doc" ];
 > +  outputBin = "doc";
 
-So you suggest I add `mv $out/share/doc $out/share/gtk-doc` to `preFixup`?
+Either that or `moveToOutput $out/share/doc doc` in `postInstall`. Though, your proposal will also help with Devhelp (it will only start looking to `share/doc` in the next release).
