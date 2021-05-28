@@ -1,33 +1,68 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[21.05]_pgsync:_0.6.6_=E2=86=92_0.6.7?=
-Date: Fri, 28 May 2021 18:09:30 +0000
-Message-ID: <124782@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_pgsync:_0.6.6_=E2=86=92_0.6.7?=
+Date: Fri, 28 May 2021 18:09:31 +0000
+Message-ID: <124782.patch.4a13498f60e6@nixpkgs.nixlore.dev>
+In-Reply-To: <124782@nixpkgs.nixlore.dev>
+References: <124782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124782/commits/4a13498f60e6e6989d5c2d6341ab2a92e36c54a9
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-backport https://github.com/NixOS/nixpkgs/pull/124686
-
 (cherry picked from commit cc855b133100a956d4587079e27c5704cbc8342b)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124782
-base-commit: 377de4787e4a2407ba74f592a5dbfbe2dec99486
+ pkgs/development/tools/database/pgsync/Gemfile.lock | 4 ++--
+ pkgs/development/tools/database/pgsync/gemset.nix   | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/tools/database/pgsync/Gemfile.lock b/pkgs/development/tools/database/pgsync/Gemfile.lock
+index 5ee736430af5..d147a5a74546 100644
+--- a/pkgs/development/tools/database/pgsync/Gemfile.lock
++++ b/pkgs/development/tools/database/pgsync/Gemfile.lock
+@@ -3,12 +3,12 @@ GEM
+   specs:
+     parallel (1.20.1)
+     pg (1.2.3)
+-    pgsync (0.6.6)
++    pgsync (0.6.7)
+       parallel
+       pg (>= 0.18.2)
+       slop (>= 4.8.2)
+       tty-spinner
+-    slop (4.8.2)
++    slop (4.9.0)
+     tty-cursor (0.7.1)
+     tty-spinner (0.9.3)
+       tty-cursor (~> 0.7)
+diff --git a/pkgs/development/tools/database/pgsync/gemset.nix b/pkgs/development/tools/database/pgsync/gemset.nix
+index 18a833970722..0240300ff052 100644
+--- a/pkgs/development/tools/database/pgsync/gemset.nix
++++ b/pkgs/development/tools/database/pgsync/gemset.nix
+@@ -25,20 +25,20 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0wjvcfsgm7xxhb2lxil19qjxvvihqxbjd2ykmm5d43p0h2l9wvxr";
++      sha256 = "0kn7cf048zwbap0mifdpzz8if1ah803vgzbx09dfgjwgvfx5w5w6";
+       type = "gem";
+     };
+-    version = "0.6.6";
++    version = "0.6.7";
+   };
+   slop = {
+     groups = ["default"];
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "05d1xv8r9cmd0mmlqpa853yzd7xhcyha063w1g8dpf84scxbxmd3";
++      sha256 = "09n6sj4p3b43qq6jmghr9zhgny6719bpca8j6rxnlbq9bsnrd8rj";
+       type = "gem";
+     };
+-    version = "4.8.2";
++    version = "4.9.0";
+   };
+   tty-cursor = {
+     groups = ["default"];
