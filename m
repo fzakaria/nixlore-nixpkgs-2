@@ -1,22 +1,23 @@
-From: "pennae" <pennae@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unbound: fix define-tag option
-Date: Fri, 28 May 2021 21:00:48 +0000
-Message-ID: <124799.rc641812951@nixpkgs.nixlore.dev>
-In-Reply-To: <124799.patch.6b12cff0b574@nixpkgs.nixlore.dev>
-References: <124799@nixpkgs.nixlore.dev> <124799.patch.6b12cff0b574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-05-22 -> 2021-05-26
+Date: Fri, 28 May 2021 21:01:34 +0000
+Message-ID: <124761.rc641813270@nixpkgs.nixlore.dev>
+In-Reply-To: <124761.rc641710117@nixpkgs.nixlore.dev>
+References: <124761@nixpkgs.nixlore.dev> <124761.rc641710117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124799#discussion_r641812951
-X-GitHub-Login: pennae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124761#discussion_r641813270
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
-> @@ -95,6 +105,16 @@ in {
->          '';
->        };
+> diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
+> @@ -2,13 +2,13 @@
 >  
-> +      tags = mkOption {
+>  stdenv.mkDerivation rec {
+>    pname = "exploitdb";
+> -  version = "2021-05-22";
+> +  version = "2021-05-26";
 
-feels like this would be better placed in the settings section as `server.define-tag` to avoid users defining it twice by accident. though that would require even more special-case code to not generate it twice by accident, which is somewhat less than ideal
+@r-ryantm is not monitoring the upstream repo. Thus, it will take some time till the PRs for the latest release are showing-up.
