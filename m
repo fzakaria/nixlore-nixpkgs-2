@@ -1,15 +1,19 @@
-From: "mdlayher" <mdlayher@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] corerad: 0.3.0 -> 0.3.1
-Date: Fri, 28 May 2021 18:16:50 +0000
-Message-ID: <124784.c850588379@nixpkgs.nixlore.dev>
-In-Reply-To: <124784@nixpkgs.nixlore.dev>
-References: <124784@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[21.05]_pgsync:_0.6.6_=E2=86=92_0.6.7?=
+Date: Fri, 28 May 2021 18:21:09 +0000
+Message-ID: <124782.r671546965@nixpkgs.nixlore.dev>
+In-Reply-To: <124782@nixpkgs.nixlore.dev>
+References: <124782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124784#issuecomment-850588379
-X-GitHub-Login: mdlayher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124782#pullrequestreview-671546965
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/status needs_reviewer
+Approved.
+
+LGTM, thanks for backporting uwu
+
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
