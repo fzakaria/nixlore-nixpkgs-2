@@ -1,68 +1,53 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rebar3Relx: link executables to bin dir and remove unnecessary dependency
-Date: Fri, 28 May 2021 17:33:01 +0000
-Message-ID: <124779.c850567247@nixpkgs.nixlore.dev>
-In-Reply-To: <124779@nixpkgs.nixlore.dev>
-References: <124779@nixpkgs.nixlore.dev>
+Subject: unbound config emitted with wrong order of keys
+Date: Fri, 28 May 2021 17:33:04 +0000
+Message-ID: <124780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124779#issuecomment-850567247
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124780
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124779` at ba71d829 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+the unbound config is sensitive to key ordering, but nix is not. this breaks when the nix order differes from the order unbound expects, eg for `define-tag`/`access-control-tag`. this may affect other combinations as well.
 
-  2 packages built successfully:
-
-- erlang-ls
-- relxExe
-
---------
-
-Result of `nixpkgs-review pr 124779` at ba71d829 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- erlang-ls
-- relxExe
-
-  3 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/beam-modules/rebar3-release.nix:101:5:
+**To Reproduce**
+configure unbound with access control using tags, eg
 ```
-    |
-101 |     meta = {
-    |     ^
+settings = {
+  define-tag = ''"local"'';
+  access-control-tag = [ ''::1 "local"'' ];
+};
 ```
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
 
-Package is missing a license.
+**Screenshots**
+```
+May 28 19:27:28 eisn unbound[136995]: [1622222848] unbound[136995:0] error: parse taglist, but no tags defined
+May 28 19:27:28 eisn unbound[136995]: /etc/unbound/unbound.conf:14: error: could not parse tags, (define-tag them first)
+May 28 19:27:28 eisn unbound[136995]: read /etc/unbound/unbound.conf failed: 1 errors in configuration file
+```
 
-Near pkgs/development/beam-modules/rebar3-release.nix:101:5:
-```
-    |
-101 |     meta = {
-    |     ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+**Notify maintainers**
+@rissson @andir 
 
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.37, NixOS, 21.05pre291486.900115a4f7f (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.11`
+ - channels(root): `"nixos-21.05pre281933.7c6aa8400be"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
-Near pkgs/development/beam-modules/rebar3-release.nix:44:5:
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
 ```
-   |
-44 |     name = "${name}-${version}";
-   |     ^
-```
-Near pkgs/development/beam-modules/rebar3-release.nix:45:12:
-```
-   |
-45 |     inherit version;
-   |            ^
-```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/124780
