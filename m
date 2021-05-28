@@ -1,32 +1,41 @@
-From: "svend" <svend@users.noreply.github.com>
+From: "Svend Sorensen" <svend@svends.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cue: 0.3.2 -> 0.4.0
-Date: Fri, 28 May 2021 16:41:22 +0000
-Message-ID: <124775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cue: 0.3.2 -> 0.4.0
+Date: Fri, 28 May 2021 16:41:23 +0000
+Message-ID: <124775.patch.b45d3f813a0a@nixpkgs.nixlore.dev>
+In-Reply-To: <124775@nixpkgs.nixlore.dev>
+References: <124775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124775/commits/b45d3f813a0acfaf1f7c7c0466136fceddaf7d50
 X-GitHub-Login: svend
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update cue package to latest release.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124775
-base-commit: d0063d5aff2ebd0fdc321ed9eed11b017b5069a2
+ pkgs/development/tools/cue/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/cue/default.nix b/pkgs/development/tools/cue/default.nix
+index f48b54471b14..08dada094ff4 100644
+--- a/pkgs/development/tools/cue/default.nix
++++ b/pkgs/development/tools/cue/default.nix
+@@ -2,15 +2,15 @@
+ 
+ buildGoModule rec {
+   pname = "cue";
+-  version = "0.3.2";
++  version = "0.4.0";
+ 
+   src = fetchgit {
+     url = "https://cue.googlesource.com/cue";
+     rev = "v${version}";
+-    sha256 = "0rfgpq4dyd3zm07vcjzn5vv0dhvvryrarxc50sd2pxagbq5cqc8l";
++    sha256 = "sha256-rcGEl+CMFyxZKsOKhVimhv5/ONo3xS6FjgKModZGR2o=";
+   };
+ 
+-  vendorSha256 = "10kvss23a8a6q26a7h1bqc3i0nskm2halsvc9wdv9zf9qsz7zjkp";
++  vendorSha256 = "sha256-eSKVlBgnHR1R0j1lNwtFoIgRuj8GqoMbvuBl/N1SanY=";
+ 
+   doCheck = false;
+ 
