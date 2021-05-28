@@ -1,38 +1,68 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argo: 3.0.6 -> 3.0.7
-Date: Fri, 28 May 2021 01:03:26 +0000
-Message-ID: <124715.patch.32e85273a446@nixpkgs.nixlore.dev>
-In-Reply-To: <124715@nixpkgs.nixlore.dev>
-References: <124715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adoptopenjdk-icedtea-web: 1.8.6 -> 1.8.7
+Date: Fri, 28 May 2021 01:10:06 +0000
+Message-ID: <124711.c850041377@nixpkgs.nixlore.dev>
+In-Reply-To: <124711@nixpkgs.nixlore.dev>
+References: <124711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124715/commits/32e85273a446c76f2da79ca99fc4ab7cef443d24
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124711#issuecomment-850041377
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/argo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 124711` at bb544b10 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/argo/default.nix b/pkgs/applications/networking/cluster/argo/default.nix
-index fa9416f927f8..78d6ea1a1e7e 100644
---- a/pkgs/applications/networking/cluster/argo/default.nix
-+++ b/pkgs/applications/networking/cluster/argo/default.nix
-@@ -19,13 +19,13 @@ let
- in
- buildGoModule rec {
-   pname = "argo";
--  version = "3.0.6";
-+  version = "3.0.7";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo";
-     rev = "v${version}";
--    sha256 = "sha256-QD5V6Bz/wfbyNPoXizjhPGyHN7ieotsYbwLTz2ADfcY=";
-+    sha256 = "sha256-lZTSUNtmJZKONt0Bv42dBAc+87L14HaPxvPxhFe8nyc=";
-   };
- 
-   vendorSha256 = "sha256-YjVAoMyGKMHLGEPeOOkCKCzeWFiUsXfJIKcw5GYoljg=";
+  1 package built successfully:
+
+- adoptopenjdk-icedtea-web
+
+  4 suggestions:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+zip is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix:16:3:
+```
+   |
+16 |   buildInputs = [ cargo rustc glib xulrunner zip npapi_sdk ];
+   |   ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix:53:3:
+```
+   |
+53 |   meta = {
+   |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix:22:15:
+```
+   |
+22 |   patches = [ ./patches/0001-make-cargo-work-with-nix-build-on-linux.patch ];
+   |               ^
+```
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/development/compilers/adoptopenjdk-icedtea-web/default.nix:53:3:
+```
+   |
+53 |   meta = {
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 124711` at bb544b10 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- adoptopenjdk-icedtea-web
