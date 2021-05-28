@@ -1,39 +1,31 @@
-From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
+From: "cust0dian-old" <cust0dian-old@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] feedgnuplot: 1.51 -> 1.58
-Date: Fri, 28 May 2021 22:28:48 +0000
-Message-ID: <124810.patch.6c5b859a71c4@nixpkgs.nixlore.dev>
-In-Reply-To: <124810@nixpkgs.nixlore.dev>
-References: <124810@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tmuxinator: 2.0.2 -> 2.0.3
+Date: Fri, 28 May 2021 22:33:04 +0000
+Message-ID: <124811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124810/commits/6c5b859a71c40bb72a7cc024bea85ce730d33ecc
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124811
+X-GitHub-Login: cust0dian-old
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b9bf2ab441561e68c7e0467ba267e76bec63fcfd)
----
- pkgs/tools/graphics/feedgnuplot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/tmuxinator/tmuxinator/releases/tag/v2.0.3
 
-diff --git a/pkgs/tools/graphics/feedgnuplot/default.nix b/pkgs/tools/graphics/feedgnuplot/default.nix
-index 768d65af0510..51d3e1e868da 100644
---- a/pkgs/tools/graphics/feedgnuplot/default.nix
-+++ b/pkgs/tools/graphics/feedgnuplot/default.nix
-@@ -11,13 +11,13 @@ in
- 
- perlPackages.buildPerlPackage rec {
-   pname = "feedgnuplot";
--  version = "1.51";
-+  version = "1.58";
- 
-   src = fetchFromGitHub {
-     owner = "dkogan";
-     repo = "feedgnuplot";
-     rev = "v${version}";
--    sha256 = "0npk2l032cnmibjj5zf3ii09mpxciqn32lx6g5bal91bkxwn7r5i";
-+    sha256 = "1qix4lwwyhqibz0a6q2rrb497rmk00v1fvmdyinj0dqmgjw155zr";
-   };
- 
-   outputs = [ "out" ];
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124811
+base-commit: 881ebaacf820f728f4814ae0782ffcbe3c495239
