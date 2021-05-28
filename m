@@ -1,74 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] wordpress: 5.7.1 -> 5.7.2
-Date: Fri, 28 May 2021 19:32:06 +0000
-Message-ID: <124787.c850628803@nixpkgs.nixlore.dev>
-In-Reply-To: <124787@nixpkgs.nixlore.dev>
-References: <124787@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] python3Packages.hdbscan: disable another flaky test
+Date: Fri, 28 May 2021 19:32:18 +0000
+Message-ID: <124796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124787#issuecomment-850628803
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124796
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124787` at fcddce0f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+ZHF #122042
 
-  2 packages built successfully:
+Backport of #124545
 
-- nixos-install-tools
-- wordpress
+###### Things done
 
-  2 suggestions:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/servers/web-apps/wordpress/default.nix:24:5:
-```
-   |
-24 |     license = [ licenses.gpl2 ];
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/servers/web-apps/wordpress/default.nix:12:3:
-```
-   |
-12 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 124787` at fcddce0f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- nixos-install-tools
-- wordpress
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/servers/web-apps/wordpress/default.nix:12:3:
-```
-   |
-12 |   installPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/servers/web-apps/wordpress/default.nix:24:5:
-```
-   |
-24 |     license = [ licenses.gpl2 ];
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124796
+base-commit: 02daee80bcf90031e315dc0f400024acffd2e055
