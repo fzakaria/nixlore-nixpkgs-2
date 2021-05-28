@@ -1,15 +1,33 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos-install: ask which admin account to set password for
-Date: Fri, 28 May 2021 07:08:14 +0000
-Message-ID: <124602.c850199915@nixpkgs.nixlore.dev>
-In-Reply-To: <124602@nixpkgs.nixlore.dev>
-References: <124602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wine{Unstable,Staging}: 6.7 -> 6.9
+Date: Fri, 28 May 2021 07:16:30 +0000
+Message-ID: <124691.rc641324047@nixpkgs.nixlore.dev>
+In-Reply-To: <124691.patch.e814269bd233@nixpkgs.nixlore.dev>
+References: <124691@nixpkgs.nixlore.dev> <124691.patch.e814269bd233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124602#issuecomment-850199915
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124691#discussion_r641324047
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`--no-root-password` should become `--no-set-password`, but we'll want to accept the old syntax as well, not to break the install automation scripts out there.
+> diff --git a/pkgs/tools/audio/yabridge/default.nix b/pkgs/tools/audio/yabridge/default.nix
+> @@ -80,15 +80,10 @@ in stdenv.mkDerivation rec {
+> [...]
+> -    (fetchpatch {
+> -      url = "https://github.com/robbert-vdh/yabridge/commit/93df3fa1da6ffcc69a5b384ba04e3da7c5ef23ef.patch";
+> -      sha256 = "sha256-//8Dxolqe6n+aFo4yVnnMR9kSq/iEFE0qZPvcIBehvI=";
+> -    })
+> +    # Fix for wine 6.8+ (remove patch in next release):
+> +    # Patch is not directly fetched from upstream, because it causes a conflict in the CHANGELOG.
+> +    # This copy has that changes removed.
+> +    ./wine-6.8.patch
+
+You can use something like
+```nix
+fetchpatch {
+  # ...
+  excludes = [ "CHANGELOG" ];
+}
+```
