@@ -1,17 +1,15 @@
-From: "TLATER" <TLATER@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nvidia drivers fail to build with latest stable (20.09)
-Date: Fri, 28 May 2021 17:44:26 +0000
-Message-ID: <124709.c850572835@nixpkgs.nixlore.dev>
-In-Reply-To: <124709@nixpkgs.nixlore.dev>
-References: <124709@nixpkgs.nixlore.dev>
+Subject: Re: unbound config emitted with wrong order of keys
+Date: Fri, 28 May 2021 17:47:17 +0000
+Message-ID: <124780.c850574276@nixpkgs.nixlore.dev>
+In-Reply-To: <124780@nixpkgs.nixlore.dev>
+References: <124780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124709#issuecomment-850572835
-X-GitHub-Login: TLATER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124780#issuecomment-850574276
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For reference, this will be fixed in 21.05, which should be released any time today, after which I believe 20.09 will be unmaintained anyway.
-
-So if you're running into this, just upgrade to the next stable version :)
+I'm not sure how we could solve this. How about adding a specific option for `define-tag`?
