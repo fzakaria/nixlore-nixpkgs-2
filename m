@@ -1,42 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubesec: 2.11.0 -> 2.11.1
-Date: Fri, 28 May 2021 07:43:13 +0000
-Message-ID: <124733.patch.9ebbbc69a918@nixpkgs.nixlore.dev>
-In-Reply-To: <124733@nixpkgs.nixlore.dev>
-References: <124733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chezmoi: 2.0.12 -> 2.0.13
+Date: Fri, 28 May 2021 07:47:50 +0000
+Message-ID: <124718.c850222949@nixpkgs.nixlore.dev>
+In-Reply-To: <124718@nixpkgs.nixlore.dev>
+References: <124718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124733/commits/9ebbbc69a9183e98eeb7a2fdd5708bb9db307151
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124718#issuecomment-850222949
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/kubesec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 124718` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/kubesec/default.nix b/pkgs/tools/security/kubesec/default.nix
-index 3059ba9af9f5..31b76727cddc 100644
---- a/pkgs/tools/security/kubesec/default.nix
-+++ b/pkgs/tools/security/kubesec/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "kubesec";
--  version = "2.11.0";
-+  version = "2.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "controlplaneio";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0rv5qywh8107rqdly1x7wkb6dljalyn9abrkm12bxa7cqscp9b4z";
-+    sha256 = "sha256-vT+SiSt9QoOkGbnPdKkzE8yehNJMa/3jYC+4h4QeNmw=";
-   };
- 
--  vendorSha256 = "0xngnx67giwp0g7c19xhb6kmc9m3bjlwk2wwp9bn9vwkmss3ysyp";
-+  vendorSha256 = "sha256-zfQu1EdwvR+LGmsbE8RA4pcOGgsukG1TMTCgPyNoVsc=";
- 
-   # Tests wants to download additional files
-   doCheck = false;
+  1 package built:
+
+- chezmoi
