@@ -1,17 +1,27 @@
-From: "vikanezrimaya" <vikanezrimaya@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/nix-daemon: fix sandbox-paths option"
-Date: Fri, 28 May 2021 12:35:28 +0000
-Message-ID: <124237.c850387427@nixpkgs.nixlore.dev>
-In-Reply-To: <124237@nixpkgs.nixlore.dev>
-References: <124237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Conduit
+Date: Fri, 28 May 2021 12:39:14 +0000
+Message-ID: <124435.rc641516140@nixpkgs.nixlore.dev>
+In-Reply-To: <124435.patch.2aeea08ccb44@nixpkgs.nixlore.dev>
+References: <124435@nixpkgs.nixlore.dev> <124435.patch.2aeea08ccb44@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124237#issuecomment-850387427
-X-GitHub-Login: vikanezrimaya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r641516140
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Exactly. I wonder if Nixpkgs will ever get rid of these impurities, but I've heard some of them are buried in `glibc`, e.g. `/bin/sh` reference in `system()` function that uses a shell - as bash depends on glibc, having `system()` inside glibc would make it depend on bash, resulting in a circular dependency that could only be resolved by building glibc twice, first time without the system() function (is that even possible?!).
+> diff --git a/nixos/modules/services/misc/matrix-conduit.nix b/nixos/modules/services/misc/matrix-conduit.nix
+> @@ -0,0 +1,233 @@
+> [...]
+> +          StateDirectory = "matrix-conduit";
+> +          ExecStart = "${cfg.package}/bin/conduit";
+> +          Restart = "on-failure";
+> +          RestartSec = 10;
+> +          StartLimitBurst = 5;
+> +        };
+> +      };
+> +      services.nginx = mkIf cfg.nginx.enable {
 
-`/usr/bin/env` on the other hand is not part of the sandbox, it's just a convenient shortcut so most shell scripts would continue to work if relevant dependencies (bash, python, ruby etc.) are installed in the `$PATH`.
+The nginx configuration is quite impressive, but it seems rather opinionated towards one use case to me. I'm not sure if nixpkgs is the right place for this (it is optional, but still).
