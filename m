@@ -1,41 +1,31 @@
-From: "Svend Sorensen" <svend@svends.net>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cue: 0.3.2 -> 0.4.0
-Date: Fri, 28 May 2021 16:41:23 +0000
-Message-ID: <124775.patch.b45d3f813a0a@nixpkgs.nixlore.dev>
-In-Reply-To: <124775@nixpkgs.nixlore.dev>
-References: <124775@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.emoji-selector: 19 -> 20
+Date: Fri, 28 May 2021 16:42:24 +0000
+Message-ID: <124773.c850540812@nixpkgs.nixlore.dev>
+In-Reply-To: <124773@nixpkgs.nixlore.dev>
+References: <124773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124775/commits/b45d3f813a0acfaf1f7c7c0466136fceddaf7d50
-X-GitHub-Login: svend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124773#issuecomment-850540812
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/cue/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 124773` at 2ed04ad7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/cue/default.nix b/pkgs/development/tools/cue/default.nix
-index f48b54471b14..08dada094ff4 100644
---- a/pkgs/development/tools/cue/default.nix
-+++ b/pkgs/development/tools/cue/default.nix
-@@ -2,15 +2,15 @@
- 
- buildGoModule rec {
-   pname = "cue";
--  version = "0.3.2";
-+  version = "0.4.0";
- 
-   src = fetchgit {
-     url = "https://cue.googlesource.com/cue";
-     rev = "v${version}";
--    sha256 = "0rfgpq4dyd3zm07vcjzn5vv0dhvvryrarxc50sd2pxagbq5cqc8l";
-+    sha256 = "sha256-rcGEl+CMFyxZKsOKhVimhv5/ONo3xS6FjgKModZGR2o=";
-   };
- 
--  vendorSha256 = "10kvss23a8a6q26a7h1bqc3i0nskm2halsvc9wdv9zf9qsz7zjkp";
-+  vendorSha256 = "sha256-eSKVlBgnHR1R0j1lNwtFoIgRuj8GqoMbvuBl/N1SanY=";
- 
-   doCheck = false;
- 
+  1 package built successfully:
+
+- gnomeExtensions.emoji-selector
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `gettext`.
+Near pkgs/desktops/gnome/extensions/emoji-selector/default.nix:1:39:
+```
+  |
+1 | { lib, stdenv, fetchFromGitHub, glib, gettext }:
+  |                                       ^
+```
