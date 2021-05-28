@@ -1,22 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "yannickloth" <yannickloth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] libadwaita: unstable-2021-05-01 -> 1.0.0-alpha.1
-Date: Fri, 28 May 2021 14:04:27 +0000
-Message-ID: <124752.c850442721@nixpkgs.nixlore.dev>
-In-Reply-To: <124752@nixpkgs.nixlore.dev>
-References: <124752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add a package for SoftMaker Office 2018
+Date: Fri, 28 May 2021 14:07:22 +0000
+Message-ID: <124592.c850444576@nixpkgs.nixlore.dev>
+In-Reply-To: <124592@nixpkgs.nixlore.dev>
+References: <124592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124752#issuecomment-850442721
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124592#issuecomment-850444576
+X-GitHub-Login: yannickloth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks authenticator (and broke mousai but that was quickly fixed):
-```
-(authenticator:2527907): GLib-GObject-WARNING **: 16:03:54.065: specified class size for type 'UrlRow' is smaller than the parent type's 'AdwActionRow' class size
+OK I understand your points.
 
-(authenticator:2527907): GLib-GObject-WARNING **: 16:03:54.065: cannot add private field to invalid (non-instantiatable) type '<invalid>'
-thread 'main' panicked at 'assertion failed: type_.is_valid()', src/widgets/url_row.rs:17:5
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-```
+I think that the fact that users buy a license for a specific edition sort of changes what should be considered a package, if the goal is of course to help the users (I don't know what's higher priority between maintenance ease and user friendliness in the eyes of the maintainers): a package should be related to a specific edition.
+
+It's really this licensing constraint that changes the way the package is used and makes it different from most other packages.
+
+Now, I think that it's obvious that previous editions won't be updated anymore and thus the related packages won't need any maintenance effort once created.
