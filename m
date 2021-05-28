@@ -1,15 +1,32 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Release Notes on `mediatomb` changes (to master)
-Date: Fri, 28 May 2021 16:13:58 +0000
-Message-ID: <124768.c850525507@nixpkgs.nixlore.dev>
-In-Reply-To: <124768@nixpkgs.nixlore.dev>
-References: <124768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.freon: 40 -> 44
+Date: Fri, 28 May 2021 16:14:01 +0000
+Message-ID: <124769.c850525540@nixpkgs.nixlore.dev>
+In-Reply-To: <124769@nixpkgs.nixlore.dev>
+References: <124769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124768#issuecomment-850525507
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124769#issuecomment-850525540
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's just hurting my eyes :D
+Result of `nixpkgs-review pr 124769` at 1e4c81cc run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- gnomeExtensions.freon
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/desktops/gnome/extensions/freon/default.nix:33:5:
+```
+   |
+33 |     license = licenses.gpl2;
+   |     ^
+```
