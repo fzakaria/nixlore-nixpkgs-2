@@ -1,31 +1,69 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "antoineco" <antoineco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] authenticator: mark as broken
-Date: Fri, 28 May 2021 12:29:10 +0000
-Message-ID: <124752.patch.4988b9bda18b@nixpkgs.nixlore.dev>
-In-Reply-To: <124752@nixpkgs.nixlore.dev>
-References: <124752@nixpkgs.nixlore.dev>
+Subject: Installation of `pinentry` with "curses" flavour fails with due to missing `cairo-xlib` package
+Date: Fri, 28 May 2021 12:30:02 +0000
+Message-ID: <124753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124752/commits/4988b9bda18b0ba4373e15edb71d8538b39fd2c4
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124753
+X-GitHub-Login: antoineco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's incompatible with the most recent version of libadwaita.
----
- pkgs/applications/misc/authenticator/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+**Describe the bug**
 
-diff --git a/pkgs/applications/misc/authenticator/default.nix b/pkgs/applications/misc/authenticator/default.nix
-index 46b61720d0a3..ffa34d041e9c 100644
---- a/pkgs/applications/misc/authenticator/default.nix
-+++ b/pkgs/applications/misc/authenticator/default.nix
-@@ -91,6 +91,7 @@ stdenv.mkDerivation rec {
-   ];
- 
-   meta = with lib; {
-+    broken = true; # https://gitlab.gnome.org/World/Authenticator/-/issues/271
-     description = "Two-factor authentication code generator for GNOME";
-     homepage = "https://gitlab.gnome.org/World/Authenticator";
-     license = licenses.gpl3Plus;
+While attempting to install `pinentry` with the "curses" flavor, the build fails with
+```
+configure: error: Package requirements (cairo-xlib >= 1.6) were not met:
+
+No package 'cairo-xlib' found
+
+Consider adjusting the PKG_CONFIG_PATH environment variable if you
+installed software in a non-standard prefix.
+
+Alternatively, you may set the environment variables CAIRO_BACKEND_CFLAGS
+and CAIRO_BACKEND_LIBS to avoid the need to call pkg-config.
+See the pkg-config man page for more details.
+```
+**To Reproduce**
+
+1. Set `programs.gnupg.agent.pinentryFlavor = "curses";` in `configuration.nix`
+2. Run `sudo nixos-rebuild switch`
+
+**Expected behavior**
+
+The build succeeds.
+
+**Screenshots**
+
+\-
+
+**Additional context**
+
+Side note / question: I'm new to Nix/NixOS, but I'm wondering why a build is required at all, since `nixos.pinentry_curses` is available (`nix-env -iA nixos.pinentry_curses`).
+
+**Notify maintainers**
+
+@ttuegel @fpletz
+
+**Metadata**
+```yaml
+ - system: `"x86_64-linux"`
+ - host os: `Linux 4.19.128-microsoft-standard, NixOS, 20.09.4209.05f3800b80f (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.11`
+ - channels(root): `"nixos-20.09.4209.05f3800b80f"`
+ - channels(acotten): `""`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: <nixpkgs/nixos/modules/programs/gnupg.nix>
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/124753
