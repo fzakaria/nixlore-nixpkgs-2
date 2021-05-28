@@ -1,32 +1,38 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graphviz: patch CVE-2020-18032
-Date: Fri, 28 May 2021 09:02:43 +0000
-Message-ID: <124737@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphviz: patch CVE-2020-18032
+Date: Fri, 28 May 2021 09:02:44 +0000
+Message-ID: <124737.patch.b4e809979507@nixpkgs.nixlore.dev>
+In-Reply-To: <124737@nixpkgs.nixlore.dev>
+References: <124737@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124737/commits/b4e8099795072dc2ba7fa39898e9bda1db4246ee
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-fixes https://github.com/NixOS/nixpkgs/issues/124637
-fixes https://github.com/NixOS/nixpkgs/issues/124638
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124737
-base-commit: 2a3a7f2e8674f95c9fb890b37e049aa956989392
+ pkgs/tools/graphics/graphviz/base.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/graphics/graphviz/base.nix b/pkgs/tools/graphics/graphviz/base.nix
+index 000e2b280891..1a387042b2d5 100644
+--- a/pkgs/tools/graphics/graphviz/base.nix
++++ b/pkgs/tools/graphics/graphviz/base.nix
+@@ -21,7 +21,14 @@ let
+     buildCommand = "sed s/dot_root/agroot/g ${raw_patch} > $out";
+   };
+   # 2.42 has the patch included
+-  patches = optional (lib.versionOlder version "2.42") patchToUse;
++  patches = optional (lib.versionOlder version "2.42") patchToUse
++  ++ optionals (lib.versionOlder version "2.46.0") [
++    (fetchpatch {
++      name = "CVE-2020-18032.patch";
++      url = "https://gitlab.com/graphviz/graphviz/-/commit/784411ca3655c80da0f6025ab20634b2a6ff696b.patch";
++      sha256 = "1nkw9ism8lkfvxsp5fh95i2l5s5cbjsidbb3g1kjfv10rxkyb41m";
++    })
++  ];
+ in
+ 
+ stdenv.mkDerivation {
