@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fio: 3.26 -> 3.27
-Date: Fri, 28 May 2021 15:25:29 +0000
-Message-ID: <124765.patch.1f8ddace5e4e@nixpkgs.nixlore.dev>
-In-Reply-To: <124765@nixpkgs.nixlore.dev>
-References: <124765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] mediatomb: use ffmpeg instead of ffmpeg_3
+Date: Fri, 28 May 2021 15:25:41 +0000
+Message-ID: <124757.merged.1622215541@nixpkgs.nixlore.dev>
+In-Reply-To: <124757@nixpkgs.nixlore.dev>
+References: <124757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124765/commits/1f8ddace5e4ee1e2139527199c50160f5f91bf5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124757
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/fio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/system/fio/default.nix b/pkgs/tools/system/fio/default.nix
-index fc4ea8d6b331..b108c9dd3d16 100644
---- a/pkgs/tools/system/fio/default.nix
-+++ b/pkgs/tools/system/fio/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fio";
--  version = "3.26";
-+  version = "3.27";
- 
-   src = fetchFromGitHub {
-     owner  = "axboe";
-     repo   = "fio";
-     rev    = "fio-${version}";
--    sha256 = "sha256-/Si0McndJ6Xp3ifDr+BStv89LmZyAgof95QkHGT8MGQ=";
-+    sha256 = "sha256-/VzqmDbCTOOwFBMDj9nYuAW7ZJNM8B2LQ3QxReWG+iw=";
-   };
- 
-   buildInputs = [ python3 zlib ]
+Merged into release-21.05 as 377de4787e4a2407ba74f592a5dbfbe2dec99486.
