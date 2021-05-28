@@ -1,31 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] erlangR24: 24.0 -> 24.0.1
-Date: Fri, 28 May 2021 14:10:01 +0000
-Message-ID: <124756.patch.ba64d4852d4b@nixpkgs.nixlore.dev>
-In-Reply-To: <124756@nixpkgs.nixlore.dev>
-References: <124756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] mediatomb: use ffmpeg instead of ffmpeg_3
+Date: Fri, 28 May 2021 14:16:03 +0000
+Message-ID: <124757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124756/commits/ba64d4852d4b3548e57a8226662c39a97bd0d53a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124757
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/erlang/R24.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/erlang/R24.nix b/pkgs/development/interpreters/erlang/R24.nix
-index 6808d0a849d3..84575e92cded 100644
---- a/pkgs/development/interpreters/erlang/R24.nix
-+++ b/pkgs/development/interpreters/erlang/R24.nix
-@@ -3,6 +3,6 @@
- # How to obtain `sha256`:
- # nix-prefetch-url --unpack https://github.com/erlang/otp/archive/OTP-${version}.tar.gz
- mkDerivation {
--  version = "24.0";
--  sha256 = "0p4p920ncsvls9q3czdc7wz2p7m15bi3nr4306hqddnxz1kxcm4w";
-+  version = "24.0.1";
-+  sha256 = "z01gaKNkKsIPKdPKhX6IUUY9uBSuyA33E4aVM0MdXsg=";
- }
+###### Motivation for this change
+backport https://github.com/NixOS/nixpkgs/pull/123487
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124757
+base-commit: 8d31a9d6449a92dba8b91c5d8d08c9fd28ff3b54
