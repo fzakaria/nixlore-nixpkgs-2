@@ -1,33 +1,60 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ugrep: 3.1.7 -> 3.2.2
-Date: Fri, 28 May 2021 11:41:55 +0000
-Message-ID: <124748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ugrep: 3.1.7 -> 3.2.2
+Date: Fri, 28 May 2021 11:41:56 +0000
+Message-ID: <124748.patch.9bc3e666fa74@nixpkgs.nixlore.dev>
+In-Reply-To: <124748@nixpkgs.nixlore.dev>
+References: <124748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124748/commits/9bc3e666fa74bc35d5a02f0231c0d2117a381cfc
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.2.2
-
-Change log: https://github.com/Genivia/ugrep/releases/tag/v3.2.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124748
-base-commit: e923fc2d2bb78561dabc3bbc57b66d5782836243
+ pkgs/tools/text/ugrep/default.nix | 24 ++++++++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/text/ugrep/default.nix b/pkgs/tools/text/ugrep/default.nix
+index 5806723a043e..587c15cc33fa 100644
+--- a/pkgs/tools/text/ugrep/default.nix
++++ b/pkgs/tools/text/ugrep/default.nix
+@@ -1,17 +1,33 @@
+-{ lib, stdenv, fetchFromGitHub, boost, bzip2, lz4, pcre2, xz, zlib }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, boost
++, bzip2
++, lz4
++, pcre2
++, xz
++, zlib
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "ugrep";
+-  version = "3.1.7";
++  version = "3.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Genivia";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-nCpU4GBJ/4c/70hgVKfO1995XCyDRLVUeczsqnlkkFM=";
++    sha256 = "sha256-0Vc+ORHnSG9W4OaKWGs4tI5+e5TJNMbBNQ+3NZRz6Ug=";
+   };
+ 
+-  buildInputs = [ boost bzip2 lz4 pcre2 xz zlib ];
++  buildInputs = [
++    boost
++    bzip2
++    lz4
++    pcre2
++    xz
++    zlib
++  ];
+ 
+   meta = with lib; {
+     description = "Ultra fast grep with interactive query UI";
