@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] GIS: random bumps
-Date: Fri, 28 May 2021 08:22:18 +0000
-Message-ID: <124299.c850243959@nixpkgs.nixlore.dev>
-In-Reply-To: <124299@nixpkgs.nixlore.dev>
-References: <124299@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] add himalaya Vim plugin
+Date: Fri, 28 May 2021 08:34:52 +0000
+Message-ID: <124512.c850251715@nixpkgs.nixlore.dev>
+In-Reply-To: <124512@nixpkgs.nixlore.dev>
+References: <124512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124299#issuecomment-850243959
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124512#issuecomment-850251715
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lsix Please merge if this looks good to you.
+This version works and builds for me, but without committing a bunch of stuff upstream, changing the executable check to `if v:false` is pretty hacky to say the least.
