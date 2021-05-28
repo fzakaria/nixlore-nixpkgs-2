@@ -1,42 +1,29 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zellij: 0.12.0 -> 0.12.1
-Date: Fri, 28 May 2021 15:16:24 +0000
-Message-ID: <124763.patch.ab2e8afb29a8@nixpkgs.nixlore.dev>
-In-Reply-To: <124763@nixpkgs.nixlore.dev>
-References: <124763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Backport action: permission fix
+Date: Fri, 28 May 2021 15:19:04 +0000
+Message-ID: <124760.rc641631152@nixpkgs.nixlore.dev>
+In-Reply-To: <124760.rc641603989@nixpkgs.nixlore.dev>
+References: <124760@nixpkgs.nixlore.dev> <124760.rc641603989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124763/commits/ab2e8afb29a81c40b89e9771301be3423ebcc6f6
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124760#discussion_r641631152
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/zellij/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+> @@ -1,17 +1,18 @@
+>  name: Backport
+>  on:
+> -  pull_request:
+> -    types: [closed]
+> +  pull_request_target:
+> +    types: [closed, labeled]
 
-diff --git a/pkgs/tools/misc/zellij/default.nix b/pkgs/tools/misc/zellij/default.nix
-index 72b2a2742318..93d5bfc9dee3 100644
---- a/pkgs/tools/misc/zellij/default.nix
-+++ b/pkgs/tools/misc/zellij/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zellij";
--  version = "0.12.0";
-+  version = "0.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "zellij-org";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-c79n/gNMAg+Eb+ZJcG+H+GSB0hI9FyyqkZGDcfz0ahA=";
-+    sha256 = "sha256-OgpSVyXvJeRpxHWfIoJjQbbkt2RSze0IL5za3igGE6s=";
-   };
- 
--  cargoSha256 = "sha256-m7hYDnZBBcrSHL2s+NwD/Z9+gpFvfZmnoLwgOXqc3mw=";
-+  cargoSha256 = "sha256-LgJPhwOuzlKIw5smy4WJvC0CFoylnMlx6Re7gVPtiq8=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+There's no API requests issued here from the action conditionals, it's using the built-in engine that doesn't have the restriction.
+
+It will only be triggered in two cases:
+
+- pull request is merged and backport label is already applied
+- pull requests is merged and then a label is applied (should be rare)
