@@ -1,29 +1,20 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "yannickloth" <yannickloth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Backport action: permission fix
-Date: Fri, 28 May 2021 15:19:04 +0000
-Message-ID: <124760.rc641631152@nixpkgs.nixlore.dev>
-In-Reply-To: <124760.rc641603989@nixpkgs.nixlore.dev>
-References: <124760@nixpkgs.nixlore.dev> <124760.rc641603989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add a package for SoftMaker Office 2018
+Date: Fri, 28 May 2021 15:22:50 +0000
+Message-ID: <124592.c850494791@nixpkgs.nixlore.dev>
+In-Reply-To: <124592@nixpkgs.nixlore.dev>
+References: <124592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124760#discussion_r641631152
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124592#issuecomment-850494791
+X-GitHub-Login: yannickloth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-> @@ -1,17 +1,18 @@
->  name: Backport
->  on:
-> -  pull_request:
-> -    types: [closed]
-> +  pull_request_target:
-> +    types: [closed, labeled]
+I currently don't agree with you on the principle of not providing simple ways to install multiple editions of the same software (opensource or proprietary - who cares? what is important is what the user needs).
+But you are technically right about the "it's not true" part, given the constraints you define on what you accept for maintenance.
+I'm quite new to NixOS, so maybe with some time I'll better understand you point of view.
 
-There's no API requests issued here from the action conditionals, it's using the built-in engine that doesn't have the restriction.
-
-It will only be triggered in two cases:
-
-- pull request is merged and backport label is already applied
-- pull requests is merged and then a label is applied (should be rare)
+Let's close the discussion here. I think I'll explore the NUR option, and add an entry in the wiki about SoftMaker and the install of older editions using overrides.
+Thanks for your answers
