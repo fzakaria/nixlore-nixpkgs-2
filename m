@@ -1,27 +1,34 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] imgcrypt: init at 1.1.1
-Date: Fri, 28 May 2021 10:30:55 +0000
-Message-ID: <124248.rc641446406@nixpkgs.nixlore.dev>
-In-Reply-To: <124248.rc641426575@nixpkgs.nixlore.dev>
-References: <124248@nixpkgs.nixlore.dev> <124248.rc641426575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] curl: 7.76.1 -> 7.77.0
+Date: Fri, 28 May 2021 10:58:10 +0000
+Message-ID: <124502.c850335905@nixpkgs.nixlore.dev>
+In-Reply-To: <124502@nixpkgs.nixlore.dev>
+References: <124502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124248#discussion_r641446406
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124502#issuecomment-850335905
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/imgcrypt/default.nix b/pkgs/applications/virtualization/imgcrypt/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  doCheck = true;
-> +
-> +  meta = with lib; {
-> +    description = "Image encryption library and command line tool";
-> +    license = licenses.asl20;
-> +    platforms = platforms.linux;
-> +    inherit (src.meta) homepage;
+I think this update might break darwin:
 
-So you'd simply prefer being able to get the homepage url directly from derivation file? Sounds like a fair change what many would prefer to have.
+```
+checking for gethostbyname in -lsocket... no
+checking for gethostbyname in -lwatt... no
+checking for gethostbyname with both nsl and socket libs... no
+checking for gethostbyname for Minix 3... no
+checking for gethostbyname for eCos... no
+checking for gethostbyname for AmigaOS bsdsocket.library... no
+checking for gethostbyname in -lnetwork... no
+checking for gethostbyname in -lnet... no
+configure: error: couldn't find libraries for gethostbyname()
+builder for '/nix/store/jvamzd2h2k0rpqagplyjs68645v9wj7x-curl-7.77.0.drv' failed with exit code 1
+```
+
+https://logs.nix.ci/?key=nixos/nixpkgs.124502&attempt_id=98158734-bf8f-4dbd-aa2a-abc9a125a501
+
+@ofborg build curl
+
+/cc @NixOS/darwin-maintainers
