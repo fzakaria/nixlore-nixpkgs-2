@@ -1,44 +1,62 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fluxcd: 0.13.4 -> 0.14.0
-Date: Fri, 28 May 2021 05:08:34 +0000
-Message-ID: <124726.patch.291dd7b8d5c4@nixpkgs.nixlore.dev>
-In-Reply-To: <124726@nixpkgs.nixlore.dev>
-References: <124726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ethash: 0.6.0 -> 0.7.0
+Date: Fri, 28 May 2021 05:22:28 +0000
+Message-ID: <124724.c850140459@nixpkgs.nixlore.dev>
+In-Reply-To: <124724@nixpkgs.nixlore.dev>
+References: <124724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124726/commits/291dd7b8d5c4566f28e17f78cb922d15aa92126d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124724#issuecomment-850140459
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/fluxcd/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 124724` at 1369b86e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
-index d7cf0a933df7..3807fdc99ad3 100644
---- a/pkgs/applications/networking/cluster/fluxcd/default.nix
-+++ b/pkgs/applications/networking/cluster/fluxcd/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoModule, fetchFromGitHub, fetchzip, installShellFiles }:
- 
- let
--  version = "0.13.4";
-+  version = "0.14.0";
- 
-   manifests = fetchzip {
-     url = "https://github.com/fluxcd/flux2/releases/download/v${version}/manifests.tar.gz";
-@@ -19,10 +19,10 @@ buildGoModule rec {
-     owner = "fluxcd";
-     repo = "flux2";
-     rev = "v${version}";
--    sha256 = "sha256-edyqxVl8oIwKp/eqFIbu+qn9zhYEnKJKwUbYZ7uxx0I=";
-+    sha256 = "sha256-EM7iYx6BmU0cu66xRb7W8LXmwbqcyHgntAiddUaluBM=";
-   };
- 
--  vendorSha256 = "sha256-keIzuqaLppu6+XK3MFiU0en+SVxWVLpfkKEKOAVOz7k=";
-+  vendorSha256 = "sha256-xogooVB+EgK/iHyPKm50R3cDBYtbhcD4X4cVbNf3d8A=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+  1 package built successfully:
+
+- ethash
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/libraries/ethash/default.nix:44:5:
+```
+   |
+44 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 124724` at 1369b86e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- ethminer-free <https://gist.github.com/dcce414cbb24efe4f05062fd87dbe0fa>
+
+  1 package skipped due to time constraints:
+
+- ethminer (ethminer-cuda)
+
+  1 package built successfully:
+
+- ethash
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/libraries/ethash/default.nix:44:5:
+```
+   |
+44 |     maintainers = with maintainers; [ ];
+   |     ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
