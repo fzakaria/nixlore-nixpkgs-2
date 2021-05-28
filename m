@@ -1,27 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gamemode: init at 1.6.1
-Date: Fri, 28 May 2021 12:24:38 +0000
-Message-ID: <123433.rc641507538@nixpkgs.nixlore.dev>
-In-Reply-To: <123433.rc640597345@nixpkgs.nixlore.dev>
-References: <123433@nixpkgs.nixlore.dev> <123433.rc640597345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPythonPackage: add support for conda binary packages
+Date: Fri, 28 May 2021 12:31:40 +0000
+Message-ID: <123323.merged.1622205100@nixpkgs.nixlore.dev>
+In-Reply-To: <123323@nixpkgs.nixlore.dev>
+References: <123323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123433#discussion_r641507538
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123323
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/gamemode.nix b/nixos/modules/programs/gamemode.nix
-> @@ -0,0 +1,90 @@
-> [...]
-> +        };
-> +      };
-> +    };
-> +
-> +    systemd = {
-> +      packages = [ pkgs.gamemode ];
-> +      user.services.gamemoded.serviceConfig = {
-> +        Environment = [
-
-Thank you! I didn't know that existed. It's definitely a better approach.
+Merged into master as 6c0b85cf3abefb59502093f4183cbf49a2f774a0.
