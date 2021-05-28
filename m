@@ -1,21 +1,19 @@
-From: "neonfuz" <neonfuz@users.noreply.github.com>
+From: "LnL7" <LnL7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dwm: restored config patch interface
-Date: Fri, 28 May 2021 19:49:04 +0000
-Message-ID: <124776.c850637055@nixpkgs.nixlore.dev>
-In-Reply-To: <124776@nixpkgs.nixlore.dev>
-References: <124776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Fix neovim.override
+Date: Fri, 28 May 2021 19:52:48 +0000
+Message-ID: <124785.r671603440@nixpkgs.nixlore.dev>
+In-Reply-To: <124785@nixpkgs.nixlore.dev>
+References: <124785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124776#issuecomment-850637055
-X-GitHub-Login: neonfuz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124785#pullrequestreview-671603440
+X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This was just a potential nixos config option available in addition
+Approved.
 
-I agree it can be a good addition, but now is not the time, maybe in another PR for unstable / the next release.
+These tests don't really check whether the configuration itself works. I use the vader plugin to test syntax and indentation of vim-nix, wrapping these customised vim packages in a test that runs some basic check could catch if things don't get applied.
 
-> Getting users used to it as a pattern for enabling, disabling, and later even fixing things for themselves is important.
-
-I agree, so maybe the documentation should still recommend overlays, but when the feature was removed it should have been stubbed out and throw a build time error (like you did for dwm-git). Instead the build succeeded, but upon boot I was in a desktop with default dwm configuration. If I didn't have dmenu or xterm installed I would be stuck. Maybe encouraging the other pattern is good but unless this is fixed, other nixos-stable dwm users will end up on a broken system upon upgrade.
+Reviewed-by: LnL7 <LnL7@users.noreply.github.com>
