@@ -1,31 +1,19 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zellij: 0.12.0 -> 0.12.1
-Date: Fri, 28 May 2021 15:16:23 +0000
-Message-ID: <124763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvpn-auth-ldap: 2.0.3+deb6.1 -> 2.0.4
+Date: Fri, 28 May 2021 15:16:24 +0000
+Message-ID: <124698.r671408945@nixpkgs.nixlore.dev>
+In-Reply-To: <124698@nixpkgs.nixlore.dev>
+References: <124698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124763
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124698#pullrequestreview-671408945
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upgrade to [0.12.1](https://github.com/zellij-org/zellij/releases/tag/v0.12.1).
+Approved.
 
-###### Things done
+Thank you for the update! I'm no longer using this package myself so I will trust that it actually works, given the successful build.
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/124763
-base-commit: 7c3a6621a4cef6839c122d4d99c7c87a3bf6f8f8
+Reviewed-by: benley <benley@users.noreply.github.com>
