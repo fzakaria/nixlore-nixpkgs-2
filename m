@@ -1,15 +1,17 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/nixos-manual.yml: add permisssions so action runs don't require approval
-Date: Fri, 28 May 2021 09:17:32 +0000
-Message-ID: <124586.c850278034@nixpkgs.nixlore.dev>
-In-Reply-To: <124586@nixpkgs.nixlore.dev>
-References: <124586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-install: ask which admin account to set password for
+Date: Fri, 28 May 2021 09:18:02 +0000
+Message-ID: <124602.c850278350@nixpkgs.nixlore.dev>
+In-Reply-To: <124602@nixpkgs.nixlore.dev>
+References: <124602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124586#issuecomment-850278034
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124602#issuecomment-850278350
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The action does build from a third party contributed code, but since permissions are all set to read-only (and that's sourced from the base branch) this should be fine.
+> What if I have a lot of declarative users? Seems potentially undesirable to prompt for passwords for all of them.
+
+I can add `--only-root-password` or something to ask only `root` password.
