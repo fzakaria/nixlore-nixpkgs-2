@@ -1,17 +1,15 @@
-From: "cideM" <cideM@users.noreply.github.com>
+From: "Vandivier" <Vandivier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] misc/vscode-extensions: improve scripts for updating VSC extensions
-Date: Thu, 27 May 2021 16:14:23 +0000
-Message-ID: <113280.c849762840@nixpkgs.nixlore.dev>
-In-Reply-To: <113280@nixpkgs.nixlore.dev>
-References: <113280@nixpkgs.nixlore.dev>
+Subject: Re: dbeaver: hash mismatch
+Date: Fri, 28 May 2021 22:04:55 +0000
+Message-ID: <113224.c850697552@nixpkgs.nixlore.dev>
+In-Reply-To: <113224@nixpkgs.nixlore.dev>
+References: <113224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113280#issuecomment-849762840
-X-GitHub-Login: cideM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113224#issuecomment-850697552
+X-GitHub-Login: Vandivier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer I renamed the attribute that was sort of shadowing the package and I also added a paragraph about your FHS changes. It's somewhat duplicated from the Wiki but I'm in general unsure what goes where with regards to Wiki and the official documentation.
-
-i also rearranged some headings to make the different modes of operation a bit more clear. You can ultimately use Nix or the VSC UI and I think that's gonna be the most important question people have, so it should be easy to find.
+@bnjmnt4n agree
