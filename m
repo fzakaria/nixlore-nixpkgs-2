@@ -1,26 +1,15 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnome-flashback: add option to remove gnome-panel, auto-generate wmName
-Date: Fri, 28 May 2021 11:11:09 +0000
-Message-ID: <113957.rc641468097@nixpkgs.nixlore.dev>
-In-Reply-To: <113957.rc624471914@nixpkgs.nixlore.dev>
-References: <113957@nixpkgs.nixlore.dev> <113957.rc624471914@nixpkgs.nixlore.dev>
+Date: Fri, 28 May 2021 11:32:23 +0000
+Message-ID: <113957.merged.1622201543@nixpkgs.nixlore.dev>
+In-Reply-To: <113957@nixpkgs.nixlore.dev>
+References: <113957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113957#discussion_r641468097
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113957
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome-3/misc/gnome-flashback/default.nix
-> @@ -54,7 +53,11 @@ let
->      "org.gnome.SettingsDaemon.Wacom"
->      "org.gnome.SettingsDaemon.XSettings"
->    ];
-> -  requiredComponents = wmName: "RequiredComponents=${lib.concatStringsSep ";" ([ wmName ] ++ requiredComponentsCommon ++ requiredComponentsGsd)};";
-> +  requiredComponents = wmName: enableGnomePanel: "RequiredComponents=${lib.concatStringsSep ";" ([ wmName ] ++ requiredComponentsCommon enableGnomePanel ++ requiredComponentsGsd)};";
-> +
-> +  # Make an ASCII filename-friendly name for a wm configuration, similar to Nix.
-> +  mkWmName = args@{ wmLabel, wmCommand, enableGnomePanel }: builtins.substring 0 32 (builtins.hashString "sha256" (builtins.toJSON args));
-
-@jtojnar OK fair enough, I put the `wmName` back in.
+Merged into master as e923fc2d2bb78561dabc3bbc57b66d5782836243.
