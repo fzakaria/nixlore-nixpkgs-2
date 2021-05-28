@@ -1,13 +1,13 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "pstn" <pstn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Conduit
-Date: Fri, 28 May 2021 13:15:30 +0000
-Message-ID: <124435.rc641540026@nixpkgs.nixlore.dev>
+Date: Fri, 28 May 2021 13:24:57 +0000
+Message-ID: <124435.rc641546509@nixpkgs.nixlore.dev>
 In-Reply-To: <124435.rc641512883@nixpkgs.nixlore.dev>
 References: <124435@nixpkgs.nixlore.dev> <124435.rc641512883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r641540026
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r641546509
+X-GitHub-Login: pstn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          let
 > +            server = { "m.server" = "${cfg.settings.global.server_name}:443"; };
 
-No. The server name may contain a port number, and it may be different to the port setting. The port setting only refers to the port on the local host, behind the reverse proxy. If the server has a port in the name, it will be the public one from before the reverse proxy. Specifying a port is required if no `.well-known` is used (IIRC), so forbidding it is not an option.
+I guess just asserting that the nginx vhost is disabled would be a solution. At the point where an administrator sets a specific port in there, they'll probably want to do their own thing anyway.
