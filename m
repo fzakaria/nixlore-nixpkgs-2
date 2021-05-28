@@ -1,38 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] icinga2: 2.12.3 -> 2.12.4
-Date: Fri, 28 May 2021 06:51:10 +0000
-Message-ID: <124732.patch.5be9a1d161bd@nixpkgs.nixlore.dev>
-In-Reply-To: <124732@nixpkgs.nixlore.dev>
-References: <124732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos-install: ask which admin account to set password for
+Date: Fri, 28 May 2021 06:53:40 +0000
+Message-ID: <124602.rc641312024@nixpkgs.nixlore.dev>
+In-Reply-To: <124602.rc641080569@nixpkgs.nixlore.dev>
+References: <124602@nixpkgs.nixlore.dev> <124602.rc641080569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124732/commits/5be9a1d161bd5ef37da9dd71e3545731247c5c35
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124602#discussion_r641312024
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/icinga2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/installer/tools/nixos-install.sh b/nixos/modules/installer/tools/nixos-install.sh
+> @@ -201,15 +201,40 @@ fi
+> [...]
+> +                .hashedPassword == null and
+> +                .initialHashedPassword == null and
+> +                .initialPassword == null and
+> +                .password == null and
+> +                .passwordFile == null)) |
+> +            .[] | .name' "$mountPoint$(readlink -f $mountPoint$system/users-groups.json)" 2> /dev/null || echo root)
+> +
+> +        if [ ! -z "$usersWithoutPassword" ]; then
 
-diff --git a/pkgs/servers/monitoring/icinga2/default.nix b/pkgs/servers/monitoring/icinga2/default.nix
-index e3ea1a802510..44c512196c65 100644
---- a/pkgs/servers/monitoring/icinga2/default.nix
-+++ b/pkgs/servers/monitoring/icinga2/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "icinga2${nameSuffix}";
--  version = "2.12.3";
-+  version = "2.12.4";
- 
-   src = fetchFromGitHub {
-     owner = "icinga";
-     repo = "icinga2";
-     rev = "v${version}";
--    sha256 = "0pq6ixv7d9bqys8qjxqq0jki3zncj8jdfavkp7qw125iyfjq48xk";
-+    sha256 = "sha256-SJBOZzLbmW4525G3w6BVS53kOd2bJ5rEbwwb4Lo5q8I=";
-   };
- 
-   patches = [
+Fixed, thanks!
