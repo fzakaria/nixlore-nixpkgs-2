@@ -1,27 +1,19 @@
-From: "naveen521kk" <naveen521kk@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] manim: remove old manim(lib) package and init at 0.15.2
-Date: Fri, 28 May 2021 14:52:24 +0000
-Message-ID: <120479.rc641612354@nixpkgs.nixlore.dev>
-In-Reply-To: <120479@nixpkgs.nixlore.dev>
-References: <120479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/matrix-synapse: migrate to generators.toYAML and other cleanup
+Date: Fri, 28 May 2021 15:24:16 +0000
+Message-ID: <120260.r671416251@nixpkgs.nixlore.dev>
+In-Reply-To: <120260@nixpkgs.nixlore.dev>
+References: <120260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120479#discussion_r641612354
-X-GitHub-Login: naveen521kk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120260#pullrequestreview-671416251
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/manim-community/default.nix b/pkgs/applications/video/manim-community/default.nix
-> @@ -0,0 +1,141 @@
-> [...]
-> +    # manim-latex
-> +    standalone everysel preview doublestroke ms setspace rsfs relsize ragged2e
-> +    fundus-calligra microtype wasysym physics dvisvgm jknapltx wasy cm-super
-> +    babel-english gnu-freefont mathastext cbfonts-fd;
-> +  };
-> +in
-> +buildPythonApplication rec {
-> +  pname = "manim-community";
+Approved.
 
-hmm, can it be just `manim`? It's so in [AUR](https://aur.archlinux.org/packages/manim/) or [MSYS2](https://packages.msys2.org/base/mingw-w64-manim). But if it can't be then fine.
+I don't currently have time to do an exhaustive before/after review of options in the config file, but from a general sanity perspective this looks like a great improvement.
+
+Reviewed-by: benley <benley@users.noreply.github.com>
