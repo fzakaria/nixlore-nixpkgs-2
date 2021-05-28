@@ -1,30 +1,86 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] libadwaita: unstable-2021-05-01 -> 1.0.0-alpha.1
-Date: Fri, 28 May 2021 12:29:07 +0000
-Message-ID: <124752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libadwaita: unstable-2021-05-01 -> 1.0.0-alpha.1
+Date: Fri, 28 May 2021 12:29:08 +0000
+Message-ID: <124752.patch.16817d94f338@nixpkgs.nixlore.dev>
+In-Reply-To: <124752@nixpkgs.nixlore.dev>
+References: <124752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124752/commits/16817d94f3381538e2ec8d7d39c3dd9c30aa0524
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124752
-base-commit: b2f86e66629d1d05a7da7dfff5bf18353bf7968e
+ .../libraries/libadwaita/default.nix           | 18 ++++++++++++++----
+ 1 file changed, 14 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libadwaita/default.nix b/pkgs/development/libraries/libadwaita/default.nix
+index f3b9cad0720b..d6cffcab7fed 100644
+--- a/pkgs/development/libraries/libadwaita/default.nix
++++ b/pkgs/development/libraries/libadwaita/default.nix
+@@ -2,35 +2,40 @@
+ , stdenv
+ , fetchFromGitLab
+ , docbook-xsl-nons
++, gi-docgen
+ , gtk-doc
++, libxml2
+ , meson
+ , ninja
+ , pkg-config
+ , sassc
+ , vala
+ , gobject-introspection
++, fribidi
+ , gtk4
+ , xvfb-run
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libadwaita";
+-  version = "unstable-2021-05-01";
++  version = "1.0.0-alpha.1";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
+-  outputBin = "dev";
++  outputBin = "devdoc"; # demo app
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "GNOME";
+     repo = "libadwaita";
+-    rev = "8d66b987a19979d9d7b85dacc6bad5ce0c8743fe";
+-    sha256 = "0i3wav6jsyi4w4i2r1rad769m5y5s9djj4zqb7dfyh0bad24ba3q";
++    rev = version;
++    sha256 = "1v52md62kaqykv8b6kxxbxwnbdzlda4ir7n5wh2iizadcailyw7p";
+   };
+ 
+   nativeBuildInputs = [
+     docbook-xsl-nons
++    gi-docgen
+     gtk-doc
++    libxml2 # for xmllint
+     meson
+     ninja
+     pkg-config
+@@ -43,6 +48,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
++    fribidi
+     gobject-introspection
+     gtk4
+   ];
+@@ -57,6 +63,10 @@ stdenv.mkDerivation rec {
+     xvfb-run meson test
+   '';
+ 
++  postInstall = ''
++    mv $out/share/{doc,gtk-doc}
++  '';
++
+   meta = with lib; {
+     description = "Library to help with developing UI for mobile devices using GTK/GNOME";
+     homepage = "https://gitlab.gnome.org/GNOME/libadwaita";
