@@ -1,45 +1,74 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] electron_10: 10.4.5 -> 10.4.7
-Date: Fri, 28 May 2021 19:29:40 +0000
-Message-ID: <124795.patch.f8fbfa538bcb@nixpkgs.nixlore.dev>
-In-Reply-To: <124795@nixpkgs.nixlore.dev>
-References: <124795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] wordpress: 5.7.1 -> 5.7.2
+Date: Fri, 28 May 2021 19:32:06 +0000
+Message-ID: <124787.c850628803@nixpkgs.nixlore.dev>
+In-Reply-To: <124787@nixpkgs.nixlore.dev>
+References: <124787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124795/commits/f8fbfa538bcb8a8c187f4d60946cf8f0dc9dc6a7
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124787#issuecomment-850628803
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/electron/electron/releases/tag/v10.4.6
-https://github.com/electron/electron/releases/tag/v10.4.7
----
- pkgs/development/tools/electron/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+Result of `nixpkgs-review pr 124787` at fcddce0f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/electron/default.nix b/pkgs/development/tools/electron/default.nix
-index 39a47f6d58a3..e3cd9d2cf905 100644
---- a/pkgs/development/tools/electron/default.nix
-+++ b/pkgs/development/tools/electron/default.nix
-@@ -86,13 +86,13 @@ rec {
-     headers = "0yx8mkrm15ha977hzh7g2sc5fab9sdvlk1bk3yxignhxrqqbw885";
-   };
- 
--  electron_10 = mkElectron "10.4.5" {
--    x86_64-linux = "d7f6203d09b4419262e985001d4c4f6c1fdfa3150eddb0708df9e124bebd0503";
--    x86_64-darwin = "e3ae7228010055b1d198d8dbaf0f34882d369d8caf76206a59f198301a3f3913";
--    i686-linux = "dd6abc0dc00d8f9d0e31c8f2bb70f7bbbaec58af4c446f8b493bbae9a9428e2f";
--    armv7l-linux = "86bc5f9d3dc94d19e847bf10ab22d98926b616d9febcbdceafd30e35b8f2b2db";
--    aarch64-linux = "655b36d68332131250f7496de0bb03a1e93f74bb5fc4b4286148855874673dcd";
--    headers = "1kfgww8wha86yw75k5yfq4mxvjlxgf1jmmzxy0p3hyr000kw26pk";
-+  electron_10 = mkElectron "10.4.7" {
-+    x86_64-linux = "e3ea75fcedce588c6b59cfa3a6e46ba67b789e14dc2e5b9dfe1ddf3f82b0f995";
-+    x86_64-darwin = "8f01e020563b7fce68dc2e3d4bbf419320d13b088e89eb64f9645e9d73ad88fb";
-+    i686-linux = "dd7fde9b3993538333ec701101554050b27d0b680196d0883ab563e8e696fc79";
-+    armv7l-linux = "56f11ed14f8a620650d31c21ebd095ce59ef4286c98276802b18f9cc85560ddd";
-+    aarch64-linux = "0550584518c8e98fe1113706c10fd7456ec519f7aa6867fbff17c8913327d758";
-+    headers = "01x6a0r2jawjpl09ixgzap3g0z6znj34hsnnhzanavkbds0ri4k6";
-   };
- 
-   electron_11 = mkElectron "11.4.7" {
+  2 packages built successfully:
+
+- nixos-install-tools
+- wordpress
+
+  2 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/web-apps/wordpress/default.nix:24:5:
+```
+   |
+24 |     license = [ licenses.gpl2 ];
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/web-apps/wordpress/default.nix:12:3:
+```
+   |
+12 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 124787` at fcddce0f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- nixos-install-tools
+- wordpress
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/web-apps/wordpress/default.nix:12:3:
+```
+   |
+12 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/web-apps/wordpress/default.nix:24:5:
+```
+   |
+24 |     license = [ licenses.gpl2 ];
+   |     ^
+```
