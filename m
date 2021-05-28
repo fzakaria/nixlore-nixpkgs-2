@@ -1,44 +1,38 @@
-From: "dbirks" <dbirks@users.noreply.github.com>
+From: "David Birks" <david@birks.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tilt: 0.18.10 -> 0.20.5
-Date: Fri, 28 May 2021 20:20:28 +0000
-Message-ID: <124802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tilt: 0.18.10 -> 0.20.5
+Date: Fri, 28 May 2021 20:20:29 +0000
+Message-ID: <124802.patch.2aa766227972@nixpkgs.nixlore.dev>
+In-Reply-To: <124802@nixpkgs.nixlore.dev>
+References: <124802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124802/commits/2aa7662279727652dd326d5e7fc2a9aa50a73eef
 X-GitHub-Login: dbirks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New version released:
-https://github.com/tilt-dev/tilt/releases/tag/v0.20.5
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/cluster/tilt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- tilt
-
----
-
-Also, this looks like this will supersede the PR: https://github.com/NixOS/nixpkgs/pull/116219
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/124802
-base-commit: 9ffd1e041348902cd98caee1e125756934bacf8c
+diff --git a/pkgs/applications/networking/cluster/tilt/default.nix b/pkgs/applications/networking/cluster/tilt/default.nix
+index ccbe9d9a7ac0..d717bd42652b 100644
+--- a/pkgs/applications/networking/cluster/tilt/default.nix
++++ b/pkgs/applications/networking/cluster/tilt/default.nix
+@@ -5,13 +5,13 @@ buildGoModule rec {
+   /* Do not use "dev" as a version. If you do, Tilt will consider itself
+     running in development environment and try to serve assets from the
+     source tree, which is not there once build completes.  */
+-  version = "0.18.10";
++  version = "0.20.5";
+ 
+   src = fetchFromGitHub {
+     owner  = "tilt-dev";
+     repo   = pname;
+     rev    = "v${version}";
+-    sha256 = "sha256-SvvvHGR3UPyV61MaoFB68SaZKUT3ItYOPT1a7AddxlY=";
++    sha256 = "sha256-pUKKHrShED7yp5WSmHSbS+eiYs22Nm2/ouc2a8WYc38=";
+   };
+   vendorSha256 = null;
+ 
