@@ -1,19 +1,15 @@
 From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixpkgs.lib: add mapDefaultSystem/mapSystem
-Date: Sat, 29 May 2021 12:59:23 +0000
-Message-ID: <124866.rc641935788@nixpkgs.nixlore.dev>
-In-Reply-To: <124866.patch.6d6bc9f70b96@nixpkgs.nixlore.dev>
-References: <124866@nixpkgs.nixlore.dev> <124866.patch.6d6bc9f70b96@nixpkgs.nixlore.dev>
+Date: Sat, 29 May 2021 13:00:31 +0000
+Message-ID: <124866.r671743409@nixpkgs.nixlore.dev>
+In-Reply-To: <124866@nixpkgs.nixlore.dev>
+References: <124866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124866#discussion_r641935788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124866#pullrequestreview-671743409
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/flake-utils.nix b/lib/flake-utils.nix
-> @@ -0,0 +1,63 @@
-> +{ nixpkgs, systems }:
-
-Why the coupling to nixpkgs? (If flake-utils does without)
+I'm not sure if tying the implementation to nixpkgs is a good idea. Wonder what the motives are and if we can agree they are strong enough...
