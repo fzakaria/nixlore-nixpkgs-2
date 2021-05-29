@@ -1,18 +1,45 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gnome Subtitles
-Date: Sat, 29 May 2021 15:42:09 +0000
-Message-ID: <124813.c850853503@nixpkgs.nixlore.dev>
-In-Reply-To: <124813@nixpkgs.nixlore.dev>
-References: <124813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unbound: fix define-tag option
+Date: Sat, 29 May 2021 15:50:18 +0000
+Message-ID: <124799.rc641953577@nixpkgs.nixlore.dev>
+In-Reply-To: <124799.rc641944670@nixpkgs.nixlore.dev>
+References: <124799@nixpkgs.nixlore.dev> <124799.rc641944670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124813#issuecomment-850853503
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124799#discussion_r641953577
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried working on it https://github.com/SCOTT-HAMILTON/nixpkgs/commit/e8d02153da6258c62b3617f1d8ab195ee97ea240.
-But it doesn't work, I get this error `GnomeSubtitles.Ui.VideoPreview.Exceptions.PlayerCouldNotInitiateEngineException` when trying to run it. 
+> diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
+> @@ -21,7 +21,17 @@ let
+> [...]
+> -  confFile = pkgs.writeText "unbound.conf" (concatStringsSep "\n" ((mapAttrsToList (toConf "") cfg.settings) ++ [""]));
+> +  confNoServer = concatStringsSep "\n" ((mapAttrsToList (toConf "") (builtins.removeAttrs cfg.settings [ "server" ])) ++ [""]);
+> +  confServer = concatStringsSep "\n" (mapAttrsToList (toConf "  ") (builtins.removeAttrs cfg.settings.server [ "define-tag" ]));
+> +
+> +  confFile = pkgs.writeText "unbound.conf" ''
+> +    server:
+> +    ${optionalString (cfg.settings.server.define-tag != []) ''
+> +      define-tag: "${concatStringsSep " " cfg.settings.server.define-tag}"
 
-cf : https://gitlab.gnome.org/GNOME/gnome-subtitles/-/blob/ed48df808aac8f1a20532641b332ba39278272d4/src/GnomeSubtitles/Ui/VideoPreview/Player.cs#L208
+either:
+```suggestion
+      define-tag: ${concatStringsSep " " cfg.settings.server.define-tag}
+```
+
+because `define-tag` isn't documented as having this special automatic behaviour, or adding a new option to `settings` to document it instead:
+
+```
+server.define-tag = mkOption {
+  type = with types; listOf strMatching "[^"\n\r\t ]+" // {
+    description = "single-line string without `"`";
+  };
+  description = "List of unbound tags. Surrounding `"` will be added automatically."
+  default = [ ];
+  example = [ "local" ];
+};
+```
+
+both are fine, we just think that it's a possible source of avoidable confusion to have one option treat it's values differently than all others without stating that it does
