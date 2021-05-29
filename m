@@ -1,45 +1,35 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos: Booting form LVM/LUKS fails with "failed to alloc_cipher" and "crypt: unknown target type" after upgrade
-Date: Sat, 29 May 2021 21:42:57 +0000
-Message-ID: <124902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] test neovim configuration generation
+Date: Sat, 29 May 2021 21:43:02 +0000
+Message-ID: <124903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124902
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124903
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-NixOS fails to boot from LUKS/LVM with GRUB2 after moving to `release-21.05` branch.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Update the system to 21.05.
-2. Reboot.
+There are 4/5 ways to configure neovim and it's hard to improve the wrapping without breaking anything so here is an attempt at testing the most crucial point:
 
-**Expected behavior**
-Stage 1 succeeds and goes to stage 2. OS boots afterwards.
+- test wrapRc arguments
+- test plugins are correctly installed
 
-**Screenshots**
-![](https://i.postimg.cc/Ls9K91gG/IMG-20210529-233349.jpg)
+###### Things done
 
-**Additional context**
-Here is the [configuration](https://git.sr.ht/~azahi/nixfiles/tree/72cc7f0ef1c92dfd3d11ed70a0126f2ce8485a01/item/configurations/curumo.nix#L33-79) that was used to build the system.
-
-My wild guess would be that the issue here is with device-mapper or/and systemd as the log suggested.
-
-Apart from missing iwlwifi firmware I can boot to the 20.09 configuration without any other problems. Loading from live USB, cleaning `/boot` directory and re-running `nixos-rebuild switch` didn't help.
-
-**Metadata**
-_Note: currently booted to the latest available 20.09 configuration._
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.119, NixOS, 20.09.20210528.85960be (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210503_6d2553a`
- - channels(azahi): `"home-manager-20.09"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/124902
+GitHub: https://github.com/NixOS/nixpkgs/pull/124903
+base-commit: 65c7bed5d2149a97922246e043377e7b3bc6eda2
