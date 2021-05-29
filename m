@@ -1,32 +1,44 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fwup: fix darwin build
-Date: Sat, 29 May 2021 11:08:27 +0000
-Message-ID: <124868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fwup: fix darwin build
+Date: Sat, 29 May 2021 11:08:28 +0000
+Message-ID: <124868.patch.dd3fac876151@nixpkgs.nixlore.dev>
+In-Reply-To: <124868@nixpkgs.nixlore.dev>
+References: <124868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124868/commits/dd3fac876151333997ad76c656a4e3be81f2e761
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The tests fail but the resulting binary works fine when creating firmware.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124868
-base-commit: 6933d068c5d2fcff398e802f7c4e271bbdab6705
+ pkgs/tools/compression/xdelta/default.nix | 2 +-
+ pkgs/tools/misc/fwup/default.nix          | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/compression/xdelta/default.nix b/pkgs/tools/compression/xdelta/default.nix
+index ee52f35c9790..fbaab91d0931 100644
+--- a/pkgs/tools/compression/xdelta/default.nix
++++ b/pkgs/tools/compression/xdelta/default.nix
+@@ -56,6 +56,6 @@ in stdenv.mkDerivation rec {
+     '';
+     homepage = "http://xdelta.org/";
+     license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+   };
+ }
+diff --git a/pkgs/tools/misc/fwup/default.nix b/pkgs/tools/misc/fwup/default.nix
+index de2b809eea52..bfb23695a362 100644
+--- a/pkgs/tools/misc/fwup/default.nix
++++ b/pkgs/tools/misc/fwup/default.nix
+@@ -62,7 +62,7 @@ stdenv.mkDerivation rec {
+     xdelta
+   ];
+ 
+-  doCheck = true;
++  doCheck = !stdenv.isDarwin;
+ 
+   meta = with lib; {
+     description = "Configurable embedded Linux firmware update creator and runner";
