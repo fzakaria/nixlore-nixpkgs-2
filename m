@@ -1,12 +1,12 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] optparse-bash: Init at 2021-06-13
-Date: Sat, 29 May 2021 22:21:32 +0000
-Message-ID: <121937.rc641990148@nixpkgs.nixlore.dev>
+Date: Sat, 29 May 2021 22:41:44 +0000
+Message-ID: <121937.rc641991774@nixpkgs.nixlore.dev>
 In-Reply-To: <121937.rc640977819@nixpkgs.nixlore.dev>
 References: <121937@nixpkgs.nixlore.dev> <121937.rc640977819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121937#discussion_r641990148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121937#discussion_r641991774
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  buildPhase = ''
 > +    runHook preBuild
 
-The build phase won't start if not explicitly specified due to the lack of Makefile.
+Applied.
