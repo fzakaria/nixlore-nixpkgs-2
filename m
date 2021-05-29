@@ -1,13 +1,13 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/cloudflared: init
-Date: Sat, 29 May 2021 15:49:57 +0000
-Message-ID: <123432.rc641953557@nixpkgs.nixlore.dev>
+Date: Sat, 29 May 2021 15:59:54 +0000
+Message-ID: <123432.rc641954523@nixpkgs.nixlore.dev>
 In-Reply-To: <123432.rc640624889@nixpkgs.nixlore.dev>
 References: <123432@nixpkgs.nixlore.dev> <123432.rc640624889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123432#discussion_r641953557
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123432#discussion_r641954523
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            wantedBy = [ "multi-user.target" ];
 > +            serviceConfig = {
 
-Maybe not, I'll try.
-
-I'm guessing I can't use systemd `DynamicUser` with a secret file. I would need to create a `cloudflared` user, right?
+Ideally we could use `LoadCredential` to avoid the need for a dedicated user, but @happysalada has some less than happy experiences with that on NixOS atm... see https://github.com/systemd/systemd/issues/19604 for an ongoing discussion.
