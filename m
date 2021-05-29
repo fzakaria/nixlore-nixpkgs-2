@@ -1,36 +1,49 @@
-From: "lopsided98" <lopsided98@users.noreply.github.com>
+From: "Ben Wolsieffer" <benwolsieffer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pcl: fix convex hull support
-Date: Sat, 29 May 2021 01:37:43 +0000
-Message-ID: <124836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcl: fix convex hull support
+Date: Sat, 29 May 2021 01:37:44 +0000
+Message-ID: <124836.patch.71cf65cec578@nixpkgs.nixlore.dev>
+In-Reply-To: <124836@nixpkgs.nixlore.dev>
+References: <124836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124836/commits/71cf65cec5786c5ad756e5f3df915846a3f85bf5
 X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-PCL requires a patch to be compatible with QHull 2020.2. The patch has been accepted upstream, but this commit uses a version of the patch from Conda which has been backported to 1.11.
-
-Without this patch, the build still succeeds, but convex hull support is disabled.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @viric
-
+PCL requires a patch to be compatible with QHull 2020.2. The patch has been
+accepted upstream, but this commit uses a version of the patch from Conda, which
+has been backported to 1.11.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124836
-base-commit: 247b5f49fce28997440f36dd420386a0080538a3
+ pkgs/development/libraries/pcl/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/libraries/pcl/default.nix b/pkgs/development/libraries/pcl/default.nix
+index b8cdff1f48c8..2b2763b5a05d 100644
+--- a/pkgs/development/libraries/pcl/default.nix
++++ b/pkgs/development/libraries/pcl/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , wrapQtAppsHook
+ , cmake
+ , qhull
+@@ -30,6 +31,15 @@ stdenv.mkDerivation rec {
+     sha256 = "1cli2rxqsk6nxp36p5mgvvahjz8hm4fb68yi8cf9nw4ygbcvcwb1";
+   };
+ 
++  patches = [
++    # Support newer QHull versions (2020.2)
++    # Backport of https://github.com/PointCloudLibrary/pcl/pull/4540
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/conda-forge/pcl-feedstock/0b1eff402994a3fb891b44659c261e7e85c8d915/recipe/4540.patch";
++      sha256 = "0hhvw6ajigzrarn95aicni73zd3sdgnb8rc3wgjrrg19xs84z138";
++    })
++  ];
++
+   nativeBuildInputs = [ pkg-config cmake wrapQtAppsHook ];
+   buildInputs = [
+     qhull
