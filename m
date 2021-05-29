@@ -1,39 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3lock-color: 2.13.c.2 -> 2.13.c.3
-Date: Sat, 29 May 2021 05:54:58 +0000
-Message-ID: <124849.patch.bb4260738983@nixpkgs.nixlore.dev>
-In-Reply-To: <124849@nixpkgs.nixlore.dev>
-References: <124849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: fix linking errors
+Date: Sat, 29 May 2021 06:04:13 +0000
+Message-ID: <124850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124849/commits/bb426073898338059813494a1864eb834a12de1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124850
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/i3/lock-color.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Wasn't able to launch it without the following modifications.
 
-diff --git a/pkgs/applications/window-managers/i3/lock-color.nix b/pkgs/applications/window-managers/i3/lock-color.nix
-index 3581e4749431..1af20be837ce 100644
---- a/pkgs/applications/window-managers/i3/lock-color.nix
-+++ b/pkgs/applications/window-managers/i3/lock-color.nix
-@@ -4,14 +4,14 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "2.13.c.2";
-+  version = "2.13.c.3";
-   pname = "i3lock-color";
- 
-   src = fetchFromGitHub {
-     owner = "PandorasFox";
-     repo = "i3lock-color";
-     rev = version;
--    sha256 = "sha256-cMj1uB2Hf7v5Rukw9c5YeUmwbdTn1+PV13bUaOWzBp0=";
-+    sha256 = "sha256-04Sod9URECdvumWyseO6FQ6cBba7p8g5ZXY7pGNt9Go=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+Also tested vscodium.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124850
+base-commit: 4d90a6bcc4ff4b19cd35d45fbda29b5259ec4cc6
