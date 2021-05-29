@@ -1,17 +1,32 @@
-From: "dukc" <dukc@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dmd 2.095.1 -> 2.096.1
-Date: Sat, 29 May 2021 19:06:41 +0000
-Message-ID: <124758.c850884383@nixpkgs.nixlore.dev>
-In-Reply-To: <124758@nixpkgs.nixlore.dev>
-References: <124758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.heisenbridge: Move to python-packages.nix
+Date: Sat, 29 May 2021 19:27:28 +0000
+Message-ID: <124889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124758#issuecomment-850884383
-X-GitHub-Login: dukc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124889
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you mean that the user should be able to override top-level `dmd` directly instead of having to `callPackage <nixpkgs>/pkgs/development/compilers/dmd/sourcebuild.nix`? I can make the "default" case in `default.nix` to `callPackage ./sourcebuild` without default hashes instead of aborting if you want.
+###### Motivation for this change
 
-A Nix user with a bit of experience can override the hashes already without much trouble, before and after this pr. But this should help new nix users who can use `nix-env` but have not learned the Nix language yet. The intention is that as new compiler versions appear, they are added to the list instead of replacing the former ones, except with patch version updates.
+No need for a top-level attribute since this does not provide any binaries.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124889
+base-commit: 0d698e61863a9920fa92eb5fe6fa10cab4e415e0
