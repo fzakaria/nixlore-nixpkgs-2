@@ -1,31 +1,82 @@
-From: "cwyc" <cwyc@users.noreply.github.com>
+From: "cwyc" <16950437+cwyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] antimony: add desktop item
-Date: Sat, 29 May 2021 20:03:52 +0000
-Message-ID: <124891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] antimony: add desktop item
+Date: Sat, 29 May 2021 20:03:53 +0000
+Message-ID: <124891.patch.b80463f8d574@nixpkgs.nixlore.dev>
+In-Reply-To: <124891@nixpkgs.nixlore.dev>
+References: <124891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124891/commits/b80463f8d574bb4efff0392c94d63021c63916b9
 X-GitHub-Login: cwyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Modified `antimony` to include a desktop file, so that it can be launched by linux desktop managers.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124891
-base-commit: 4738976560268069ec83833c7e00d0c528275cf3
+ .../graphics/antimony/default.nix             | 26 ++++++++++++++++++-
+ .../graphics/antimony/mimetype.xml            |  7 +++++
+ 2 files changed, 32 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/graphics/antimony/mimetype.xml
+
+diff --git a/pkgs/applications/graphics/antimony/default.nix b/pkgs/applications/graphics/antimony/default.nix
+index d92ad9998f2c..8b482626c91a 100644
+--- a/pkgs/applications/graphics/antimony/default.nix
++++ b/pkgs/applications/graphics/antimony/default.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv, fetchFromGitHub, libpng, python3
+ , libGLU, libGL, qtbase, wrapQtAppsHook, ncurses
+ , cmake, flex, lemon
++, makeDesktopItem, copyDesktopItems
+ }:
+ 
+ let
+@@ -27,12 +28,35 @@ in
+        sed -i "s,python3,${python3.executable}," CMakeLists.txt
+     '';
+ 
++    postInstall = lib.optionalString stdenv.isLinux ''
++      install -Dm644 $src/deploy/icon.svg $out/share/icons/hicolor/scalable/apps/antimony.svg
++      install -Dm644 ${./mimetype.xml} $out/share/mime/packages/antimony.xml
++    '';
++
+     buildInputs = [
+       libpng python3 python3.pkgs.boost
+       libGLU libGL qtbase ncurses
+     ];
+ 
+-    nativeBuildInputs = [ cmake flex lemon wrapQtAppsHook ];
++    nativeBuildInputs = [ cmake flex lemon wrapQtAppsHook copyDesktopItems ];
++
++    desktopItems = [
++      (makeDesktopItem {
++        name = "antimony";
++        desktopName = "Antimony";
++        comment="Tree-based Modeler";
++        genericName = "CAD Application";
++        exec = "antimony %f";
++        icon = "antimony";
++        terminal = "false";
++        categories = "Graphics;Science;Engineering";
++        mimeType = "application/x-extension-sb;application/x-antimony;";
++        extraEntries = ''
++          StartupWMClass=antimony
++          Version=1.0
++        '';
++      })
++    ];
+ 
+     cmakeFlags= [
+       "-DGITREV=${gitRev}"
+diff --git a/pkgs/applications/graphics/antimony/mimetype.xml b/pkgs/applications/graphics/antimony/mimetype.xml
+new file mode 100644
+index 000000000000..c6960fba9abc
+--- /dev/null
++++ b/pkgs/applications/graphics/antimony/mimetype.xml
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
++  <mime-type type="application/x-antimony">
++    <comment xml:lang="en">Antimony model</comment>
++    <glob pattern="*.sb"/>
++  </mime-type>
++</mime-info>
