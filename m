@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uhhyou.lv2: unstable-2020-07-31 -> unstable-2021-02-08
-Date: Sat, 29 May 2021 01:06:34 +0000
-Message-ID: <124064.rc641868446@nixpkgs.nixlore.dev>
-In-Reply-To: <124064.patch.126469c1c995@nixpkgs.nixlore.dev>
-References: <124064@nixpkgs.nixlore.dev> <124064.patch.126469c1c995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bjumblr: 1.4.2 -> 1.6.6
+Date: Sat, 29 May 2021 01:07:07 +0000
+Message-ID: <124065.c850741902@nixpkgs.nixlore.dev>
+In-Reply-To: <124065@nixpkgs.nixlore.dev>
+References: <124065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124064#discussion_r641868446
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124065#issuecomment-850741902
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/uhhyou.lv2/default.nix b/pkgs/applications/audio/uhhyou.lv2/default.nix
-> @@ -32,7 +32,8 @@ stdenv.mkDerivation rec {
->  
->    prePatch = ''
->      patchShebangs generate-ttl.sh
-
-```suggestion
-    patchShebangs generate-ttl.sh patch.sh patch/apply.sh
-```
+Successfully created backport PR #124830 for `release-21.05`.
