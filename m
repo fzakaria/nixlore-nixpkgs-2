@@ -1,15 +1,22 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fend: 0.1.14 -> 0.1.16
-Date: Sat, 29 May 2021 14:04:35 +0000
-Message-ID: <124876.merged.1622297075@nixpkgs.nixlore.dev>
-In-Reply-To: <124876@nixpkgs.nixlore.dev>
-References: <124876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unbound: fix define-tag option
+Date: Sat, 29 May 2021 14:05:13 +0000
+Message-ID: <124799.rc641942566@nixpkgs.nixlore.dev>
+In-Reply-To: <124799.rc641812951@nixpkgs.nixlore.dev>
+References: <124799@nixpkgs.nixlore.dev> <124799.rc641812951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124876
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124799#discussion_r641942566
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 759e95d5976af56eca0df28b1844861799713898.
+> diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
+> @@ -95,6 +105,16 @@ in {
+>          '';
+>        };
+>  
+> +      tags = mkOption {
+
+yes :+1:
