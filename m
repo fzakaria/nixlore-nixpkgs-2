@@ -1,21 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] php.extensions.snuffleupagus: init at 0.7.0
-Date: Sat, 29 May 2021 00:21:18 +0000
-Message-ID: <120699.c850734049@nixpkgs.nixlore.dev>
+Date: Sat, 29 May 2021 11:27:52 +0000
+Message-ID: <120699.c850817449@nixpkgs.nixlore.dev>
 In-Reply-To: <120699@nixpkgs.nixlore.dev>
 References: <120699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120699#issuecomment-850734049
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120699#issuecomment-850817449
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000 I have no idea what this error means. `php80Extensions` Is PHP 8 right? So that's PHP7+ and there is the `pcre'` dependency, isn't that PCRE support?
-
-No idea either. Upstream does not mention php 8.0. I think we should just set:
-
-```
-meta.broken = lib.versionAtLeast php.version "8";
+The PHP8 issue is fixed upstream, but not in a release yet: https://github.com/jvoisin/snuffleupagus/commit/3c528d9d03cec872382a6f400b5701a8fbfd59b4. Adding that commit as a patch as follows solves the issue.
+```nix
+patches = [
+  (fetchpatch {
+    url = "https://github.com/jvoisin/snuffleupagus/commit/3c528d9d03cec872382a6f400b5701a8fbfd59b4.patch";
+    sha256 = "0lnj4xcl867f477mha697d1py1nwxhl18dvvg40qgflpdbywlzns";
+    stripLen = 1;
+  })
+];
 ```
