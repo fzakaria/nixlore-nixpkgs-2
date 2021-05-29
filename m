@@ -1,31 +1,54 @@
 From: "maaslalani" <maaslalani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.colorbuddy-nvim: init at 2021-04-16
-Date: Sat, 29 May 2021 04:22:06 +0000
-Message-ID: <124845@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.colorbuddy-nvim: init at 2021-04-16
+Date: Sat, 29 May 2021 04:22:07 +0000
+Message-ID: <124845.patch.17cfba9b0ad2@nixpkgs.nixlore.dev>
+In-Reply-To: <124845@nixpkgs.nixlore.dev>
+References: <124845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124845/commits/17cfba9b0ad22feba6ff65bc1371922a444ac195
 X-GitHub-Login: maaslalani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds [`tjdevries/colorbuddy.nvim`](https://github.com/tjdevries/colorbuddy.nvim) to `vimPlugins`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124845
-base-commit: 0cd13ae1a350fb6c094d8fbad264cc4ec2432fb5
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 2e9710c016a5..78e7c6023e43 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -579,6 +579,18 @@ final: prev:
+     meta.homepage = "https://github.com/metakirby5/codi.vim/";
+   };
+ 
++  colorbuddy-nvim = buildVimPluginFrom2Nix {
++    pname = "colorbuddy-nvim";
++    version = "2021-04-16";
++    src = fetchFromGitHub {
++      owner = "tjdevries";
++      repo = "colorbuddy.nvim";
++      rev = "87c80e3f4a590d0387d9b128d1f1fc456759408a";
++      sha256 = "19gfmyhmwpr8gi03w44zm056zrzaj74hplpl4psy9mylvb0ghf0k";
++    };
++    meta.homepage = "https://github.com/tjdevries/colorbuddy.nvim/";
++  };
++
+   colorizer = buildVimPluginFrom2Nix {
+     pname = "colorizer";
+     version = "2020-07-23";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 85ee704b0567..677ebffb8f99 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -643,6 +643,7 @@ thosakwe/vim-flutter
+ tiagofumo/vim-nerdtree-syntax-highlight
+ tikhomirov/vim-glsl
+ TimUntersberger/neogit
++tjdevries/colorbuddy.nvim
+ tjdevries/nlua.nvim
+ tjdevries/train.nvim
+ tmhedberg/SimpylFold
