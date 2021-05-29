@@ -1,19 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] move linux packages out of all-packages
-Date: Sat, 29 May 2021 08:48:21 +0000
-Message-ID: <123401.r671728068@nixpkgs.nixlore.dev>
-In-Reply-To: <123401@nixpkgs.nixlore.dev>
-References: <123401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.wavedrom-cli: init at 2.6.9
+Date: Sat, 29 May 2021 10:41:04 +0000
+Message-ID: <123065.c850811851@nixpkgs.nixlore.dev>
+In-Reply-To: <123065@nixpkgs.nixlore.dev>
+References: <123065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123401#pullrequestreview-671728068
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123065#issuecomment-850811851
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I have not reviewed all the code but I agree with the idea.
-
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+Change looks good. It needs a rebase and a re-run of `./generate.sh` to fix the merge conflict.
