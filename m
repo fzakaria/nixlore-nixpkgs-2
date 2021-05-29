@@ -1,31 +1,15 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sageWithDoc: fix documentation symlinks
-Date: Sat, 29 May 2021 18:13:51 +0000
-Message-ID: <124886.patch.4c645c0bf066@nixpkgs.nixlore.dev>
-In-Reply-To: <124886@nixpkgs.nixlore.dev>
-References: <124886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/pantalaimon: add pantalaimon service
+Date: Sat, 29 May 2021 18:16:09 +0000
+Message-ID: <124882.c850876271@nixpkgs.nixlore.dev>
+In-Reply-To: <124882@nixpkgs.nixlore.dev>
+References: <124882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124886/commits/4c645c0bf06660e55502b780be8cc6333859910f
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124882#issuecomment-850876271
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/math/sage/sagedoc.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/science/math/sage/sagedoc.nix b/pkgs/applications/science/math/sage/sagedoc.nix
-index f4a8bf19b69c..d53947d806d1 100644
---- a/pkgs/applications/science/math/sage/sagedoc.nix
-+++ b/pkgs/applications/science/math/sage/sagedoc.nix
-@@ -76,7 +76,7 @@ stdenv.mkDerivation rec {
-     mv html/en/_static{,.tmp}
-     for _dir in `find -name _static` ; do
-           rm -r $_dir
--          ln -s html/en/_static $_dir
-+          ln -rs html/en/_static $_dir
-     done
-     mv html/en/_static{.tmp,}
-   '';
+Oh, wow. Didn't see the other PR. I'll close this and make comments over there.
