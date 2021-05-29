@@ -1,15 +1,31 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "rissson" <rissson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixpkgs.lib: add mapDefaultSystem/mapSystem
-Date: Sat, 29 May 2021 15:21:25 +0000
-Message-ID: <124866.c850850504@nixpkgs.nixlore.dev>
-In-Reply-To: <124866@nixpkgs.nixlore.dev>
-References: <124866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unbound: fix define-tag option
+Date: Sat, 29 May 2021 15:21:29 +0000
+Message-ID: <124799.rc641950590@nixpkgs.nixlore.dev>
+In-Reply-To: <124799.rc641944670@nixpkgs.nixlore.dev>
+References: <124799@nixpkgs.nixlore.dev> <124799.rc641944670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124866#issuecomment-850850504
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124799#discussion_r641950590
+X-GitHub-Login: rissson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth fully englobes my feedback. So we can rather continue to discuss on his comments. I basically wanted to express the same.
+> diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
+> @@ -21,7 +21,17 @@ let
+> [...]
+> -  confFile = pkgs.writeText "unbound.conf" (concatStringsSep "\n" ((mapAttrsToList (toConf "") cfg.settings) ++ [""]));
+> +  confNoServer = concatStringsSep "\n" ((mapAttrsToList (toConf "") (builtins.removeAttrs cfg.settings [ "server" ])) ++ [""]);
+> +  confServer = concatStringsSep "\n" (mapAttrsToList (toConf "  ") (builtins.removeAttrs cfg.settings.server [ "define-tag" ]));
+> +
+> +  confFile = pkgs.writeText "unbound.conf" ''
+> +    server:
+> +    ${optionalString (cfg.settings.server.define-tag != []) ''
+> +      define-tag: "${concatStringsSep " " cfg.settings.server.define-tag}"
+
+According to the man page:
+
+> Enclose the list between quotes ("") and put spaces between tags.
+
+What do you propose we do otherwise?
