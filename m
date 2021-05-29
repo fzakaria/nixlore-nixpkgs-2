@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotdl: 3.5.2 -> 3.6.1
-Date: Sat, 29 May 2021 01:00:52 +0000
-Message-ID: <124381.merged.1622250052@nixpkgs.nixlore.dev>
-In-Reply-To: <124381@nixpkgs.nixlore.dev>
-References: <124381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xpra: Add NVENC support
+Date: Sat, 29 May 2021 01:02:22 +0000
+Message-ID: <124335.merged.1622250142@nixpkgs.nixlore.dev>
+In-Reply-To: <124335@nixpkgs.nixlore.dev>
+References: <124335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124381
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124335
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7328b365b579149aa787f0eb01980e77c8ebb4f7.
+Merged into master as d26d1125cbee2785249d52b040290217118f7346.
