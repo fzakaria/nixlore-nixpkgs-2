@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Add backporting action
-Date: Sat, 29 May 2021 01:15:32 +0000
-Message-ID: <124273.c850743390@nixpkgs.nixlore.dev>
-In-Reply-To: <124273@nixpkgs.nixlore.dev>
-References: <124273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helio-workstation: 3.4 -> 3.6
+Date: Sat, 29 May 2021 01:16:30 +0000
+Message-ID: <124239.merged.1622250990@nixpkgs.nixlore.dev>
+In-Reply-To: <124239@nixpkgs.nixlore.dev>
+References: <124239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124273#issuecomment-850743390
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124239
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We may want to automate cleanup of the `backport-***-to-***` branches or see about getting the action to submit the PRs from a forked repo (bot user).
-
-Using a bot user would also mean actions aren't bypassed in the backport PRs (eg. `wait-for-ofborg`), the default github actions token isn't allowed to trigger other actions.
+Merged into master as 5b09565ffc3837ecbd0f15fd1efeb38f3daabdb3.
