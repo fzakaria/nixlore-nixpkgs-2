@@ -1,32 +1,43 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitAndTools.delta: 0.7.1 -> 0.8.0
-Date: Sat, 29 May 2021 00:46:28 +0000
-Message-ID: <124819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitAndTools.delta: 0.7.1 -> 0.8.0
+Date: Sat, 29 May 2021 00:46:29 +0000
+Message-ID: <124819.patch.4052d0ecebf6@nixpkgs.nixlore.dev>
+In-Reply-To: <124819@nixpkgs.nixlore.dev>
+References: <124819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124819/commits/4052d0ecebf6fe3cc14314fa2d5080c24f3e1b8e
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/dandavison/delta/releases/tag/0.8.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124819
-base-commit: d344dccf3dc592242f11ef993acb9ecee8d84796
+ .../version-management/git-and-tools/delta/default.nix      | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/delta/default.nix b/pkgs/applications/version-management/git-and-tools/delta/default.nix
+index c6a92413949b..f642a7d9afb3 100644
+--- a/pkgs/applications/version-management/git-and-tools/delta/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/delta/default.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "delta";
+-  version = "0.7.1";
++  version = "0.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dandavison";
+     repo = pname;
+     rev = version;
+-    sha256 = "02gm3fxqq91gn1hffy9kc6dkc0y7p09sl6f8njfpsaficij4bs7a";
++    sha256 = "01s73ld3npdmrjbay1lmd13bn9lg2pbmj14gklxi3j9aj0y2q8w8";
+   };
+ 
+-  cargoSha256 = "1w1w98vhjd561mkiwv89zb8k0nf1p5fc67jb5dddwg9nj6mqjrhp";
++  cargoSha256 = "1pi4sm07nm1irigrfgysfw99vw96zzz07a1qw5m7bmj6aqp0r3fr";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
