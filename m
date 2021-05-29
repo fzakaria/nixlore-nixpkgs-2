@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "colinxs" <colinxs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rymcast: init at 1.0.6
-Date: Sat, 29 May 2021 01:50:19 +0000
-Message-ID: <123830.merged.1622253019@nixpkgs.nixlore.dev>
-In-Reply-To: <123830@nixpkgs.nixlore.dev>
-References: <123830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Extend writeShellScript and friends
+Date: Sat, 29 May 2021 02:44:47 +0000
+Message-ID: <123608.rc641878650@nixpkgs.nixlore.dev>
+In-Reply-To: <123608.rc637451650@nixpkgs.nixlore.dev>
+References: <123608@nixpkgs.nixlore.dev> <123608.rc637451650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123830
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123608#discussion_r641878650
+X-GitHub-Login: colinxs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8c8b3a760ff95ac09a7d5b1f4db872f5d4de20e.
+> diff --git a/pkgs/build-support/trivial-builders.nix b/pkgs/build-support/trivial-builders.nix
+> @@ -1,5 +1,31 @@
+> [...]
+> +let
+> +  runtime = { 
+> +    preamble = "#!${runtimeShell}";
+> +    checkPhase = ''
+> +      ${stdenv.shell} -n $out
+> +    '';
+> +  };
+> +  bash = {
+
+It's a bit superfluous, but I liked the distinction between the nixpkgs-wide runtime shell, whatever that may be, and bash. That way if I choose bash, I know it's bash, rather than assuming `runtimeShell == bash`. I know there was talk awhile ago of switching runtimeShell to dash for performance.
