@@ -1,37 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] element-desktop: build native modules
-Date: Sat, 29 May 2021 22:50:53 +0000
-Message-ID: <124907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] element-desktop: build native modules
+Date: Sat, 29 May 2021 22:50:54 +0000
+Message-ID: <124907.patch.297cd8aaf845@nixpkgs.nixlore.dev>
+In-Reply-To: <124907@nixpkgs.nixlore.dev>
+References: <124907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124907/commits/297cd8aaf84508f5d9f2cb145462fe6ed211921a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #87752
-
-There might be room for improvement, but it works.
-
-For example, there is a tradeoff to be made between ease of updating and the size of the files that have to be included in nixpkgs as well as the output size.
-An alternative approach would be building the native extensions in their own derivations. This way we could avoid having a modified yarn.lock for element-desktop shipped in the repository. However the native extensions would have to be updated seperately, and we would have to implement some of the electron build environment logic ourselves, not much, ~20 lines, but it would have to be maintained.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124907
-base-commit: 43884eb1f37d053a27847a1f5433d0976200dc33
+ .../element/element-desktop-package.json      |    4 +-
+ .../element/element-desktop-yarn.lock         | 6547 +++++++++++++++++
+ .../element/element-desktop-yarndeps.nix      |  472 ++
+ .../element/element-desktop.nix               |   66 +-
+ .../element/update-element-desktop.sh         |   34 +-
+ pkgs/top-level/all-packages.nix               |    4 +-
+ 6 files changed, 7119 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/applications/networking/instant-messengers/element/element-desktop-yarn.lock
+
+[nixlore: this patch is 311715 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json b/pkgs/applications/networking/instant-messengers/element/element-desktop-package.json
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-yarn.lock b/pkgs/applications/networking/instant-messengers/element/element-desktop-yarn.lock
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop-yarndeps.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop-yarndeps.nix
+diff --git a/pkgs/applications/networking/instant-messengers/element/element-desktop.nix b/pkgs/applications/networking/instant-messengers/element/element-desktop.nix
+diff --git a/pkgs/applications/networking/instant-messengers/element/update-element-desktop.sh b/pkgs/applications/networking/instant-messengers/element/update-element-desktop.sh
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/297cd8aaf84508f5d9f2cb145462fe6ed211921a.patch
