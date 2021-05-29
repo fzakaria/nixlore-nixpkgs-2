@@ -1,16 +1,17 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-caller: fix version
-Date: Sat, 29 May 2021 15:57:46 +0000
-Message-ID: <124411.c850855759@nixpkgs.nixlore.dev>
-In-Reply-To: <124411@nixpkgs.nixlore.dev>
-References: <124411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdrplay: init at 3.07.1
+Date: Sat, 29 May 2021 16:26:00 +0000
+Message-ID: <124181.r671758010@nixpkgs.nixlore.dev>
+In-Reply-To: <124181@nixpkgs.nixlore.dev>
+References: <124181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124411#issuecomment-850855759
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124181#pullrequestreview-671758010
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
-Could you please change the commit message to something like "proton-caller: fix version"?
+Approved.
+
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
