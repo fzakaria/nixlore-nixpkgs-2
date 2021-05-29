@@ -1,36 +1,30 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "ldesgoui" <ldesgoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/21] source combinators: extend, trace, cutAt, focusAt and more
-Date: Fri, 28 May 2021 17:29:21 +0000
-Message-ID: <112083.c850565362@nixpkgs.nixlore.dev>
-In-Reply-To: <112083@nixpkgs.nixlore.dev>
-References: <112083@nixpkgs.nixlore.dev>
+Date: Sat, 29 May 2021 13:05:53 +0000
+Message-ID: <112083.rc641936495@nixpkgs.nixlore.dev>
+In-Reply-To: <112083.patch.28e83711a9de@nixpkgs.nixlore.dev>
+References: <112083@nixpkgs.nixlore.dev> <112083.patch.28e83711a9de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112083#issuecomment-850565362
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112083#discussion_r641936495
+X-GitHub-Login: ldesgoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You could use it in a flake as
+> diff --git a/lib/tests/sources.sh b/lib/tests/sources.sh
+> @@ -0,0 +1,322 @@
+> [...]
+> +      (extend
+> +        (cleanSource ./src)
+> +        [ ./README.md ]
+> +      )
+> +    ) == "src"
+> +  )}")'
+> +)"
+> +[[ true == "$bool" ]] || die "getSubpath example 1"
 
-```nix
-  inputs.source-combinators.url = "github:hercules-ci/nixpkgs/source-combinators";
-
-  outputs = { self, nixpkgs, source-combinators }:
-  let
-    inherit (source-combinators.lib) sources;
-  in
-    { foo = f sources.extend; # etc, etc
+```suggestion
+[[ true == "$string" ]] || die "getSubpath example 1"
 ```
-
-in doing so, you can provide feedback and validate the new interface.
-
-Or quick and dirty, non-reproducible, without flakes:
-
-```nix
-let
-  inherit (import (builtins.fetchTarball "https://github.com/hercules-ci/nixpkgs/archive/refs/heads/source-combinators.tar.gz" + "/lib")) sources
-in
-  sources.extend # etc, etc
-```
+Seems like a typo here?
