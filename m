@@ -1,16 +1,32 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "npavlinek" <npavlinek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixpkgs.lib: add mapDefaultSystem/mapSystem
-Date: Sat, 29 May 2021 15:10:21 +0000
-Message-ID: <124866.c850848921@nixpkgs.nixlore.dev>
-In-Reply-To: <124866@nixpkgs.nixlore.dev>
-References: <124866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] natural-docs: init at 2.1.1
+Date: Sat, 29 May 2021 15:14:09 +0000
+Message-ID: <124880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124866#issuecomment-850848921
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124880
+X-GitHub-Login: npavlinek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So to summarize, what's missing is the inverse transformation, to be applied to `self` and `self.inputs.*`. That way a flake author can truly think in one `system` at a time.
-This allows removal of the `legacyPackages` special casing, thereby not hindering one of the goals of the larger flakes project, which is to simplify Nixpkgs to a cacheable attrset. Users can `let pkgs = nixpkgs.legacyPackages` themselves, which, after the changes I've suggested, has the same effect, while making the path away from `legacyPackages` a bit more clear.
+###### Motivation for this change
+
+NaturalDocs isn't available in Nixpkgs.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124880
+base-commit: ed8115ef5ba5f1ca565c1d303775249d59833998
