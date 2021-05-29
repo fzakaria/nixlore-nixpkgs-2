@@ -1,21 +1,36 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] mjolnir: init at 1.1.20, nixos/mjolnir: init, nixos/pantalaimon: init
-Date: Sat, 29 May 2021 18:34:35 +0000
-Message-ID: <123896.r671764850@nixpkgs.nixlore.dev>
-In-Reply-To: <123896@nixpkgs.nixlore.dev>
-References: <123896@nixpkgs.nixlore.dev>
+Subject: Re: Python: Remove `python setup.py test` where used
+Date: Sat, 29 May 2021 20:33:19 +0000
+Message-ID: <124050.c850894849@nixpkgs.nixlore.dev>
+In-Reply-To: <124050@nixpkgs.nixlore.dev>
+References: <124050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123896#pullrequestreview-671764850
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124050#issuecomment-850894849
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I think it would be good to add a module test. I worked on creating a pantalaimon module last night (forgot to search for existing ones :facepalm:) and added the following test:
-
-https://github.com/sumnerevans/nixpkgs/blob/3a54b693f8078755afbf54305e26a2bd18e9fbc8/nixos/tests/matrix/pantalaimon.nix
-
-Also, I really think it would be good to add a new category under `modules/services` for `matrix`. I have a feeling that we will be seeing a lot more matrix-related modules soon.
+Those are files that mention `setup.py test` and likely need attention:
+```
+doc/languages-frameworks/python.section.md
+pkgs/applications/graphics/mypaint/default.nix
+pkgs/applications/networking/instant-messengers/gajim/default.nix
+pkgs/development/python-modules/quantities/default.nix
+pkgs/development/python-modules/serpent/default.nix
+pkgs/development/python-modules/salmon-mail/default.nix
+pkgs/development/python-modules/selectors34/default.nix   -> PR 124897
+pkgs/development/python-modules/openwebifpy/default.nix
+pkgs/development/python-modules/coveralls/default.nix
+pkgs/development/python-modules/sqlalchemy-migrate/default.nix
+pkgs/development/python-modules/django-anymail/default.nix
+pkgs/development/python-modules/packet-python/default.nix
+pkgs/development/python-modules/fipy/default.nix
+pkgs/development/python-modules/mahotas/default.nix  -> PR 124362
+pkgs/development/python-modules/pystray/default.nix
+pkgs/development/python-modules/preshed/default.nix
+pkgs/applications/misc/pytrainer/default.nix
+pkgs/tools/backup/duplicity/default.nix
+pkgs/tools/misc/ntfy/default.nix
+```
