@@ -1,15 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotdl: 3.5.2 -> 3.6.1
-Date: Sat, 29 May 2021 01:04:46 +0000
-Message-ID: <124381.c850741482@nixpkgs.nixlore.dev>
-In-Reply-To: <124381@nixpkgs.nixlore.dev>
-References: <124381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dgoss: init at 0.3.16
+Date: Sat, 29 May 2021 01:05:08 +0000
+Message-ID: <124077.rc641868328@nixpkgs.nixlore.dev>
+In-Reply-To: <124077.patch.5f991f366fa1@nixpkgs.nixlore.dev>
+References: <124077@nixpkgs.nixlore.dev> <124077.patch.5f991f366fa1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124381#issuecomment-850741482
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124077#discussion_r641868328
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #124828 for `release-21.05`.
+> diff --git a/pkgs/tools/misc/dgoss/default.nix b/pkgs/tools/misc/dgoss/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +          inherit goss;
+> +        })
+> +      ];
+> +      fake = {
+> +        external = [ "docker" ];
+> +      };
+> +    };
+> +  };
+
+What is this doing? Why are we not just using echo to write that one file?
