@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvpn-auth-ldap: 2.0.3+deb6.1 -> 2.0.4
-Date: Sat, 29 May 2021 14:03:38 +0000
-Message-ID: <124698.c850838799@nixpkgs.nixlore.dev>
-In-Reply-To: <124698@nixpkgs.nixlore.dev>
-References: <124698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fend: 0.1.14 -> 0.1.16
+Date: Sat, 29 May 2021 14:04:35 +0000
+Message-ID: <124876.merged.1622297075@nixpkgs.nixlore.dev>
+In-Reply-To: <124876@nixpkgs.nixlore.dev>
+References: <124876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124698#issuecomment-850838799
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124876
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FWIW the one patch in the series that doesn't appear to have been included in 2.0.4 looks to be `openvpn_ldap_simpler_add_handler_4` - it's not as though it appears to be something security critical.
-
-The patch no longer applies cleanly and I have no interest in maintaining it. So I would just leave it out.
+Merged into master as 759e95d5976af56eca0df28b1844861799713898.
