@@ -1,23 +1,17 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wine{Unstable,Staging}: 6.7 -> 6.9
-Date: Sat, 29 May 2021 14:02:47 +0000
-Message-ID: <124691.rc641942328@nixpkgs.nixlore.dev>
-In-Reply-To: <124691.patch.e814269bd233@nixpkgs.nixlore.dev>
-References: <124691@nixpkgs.nixlore.dev> <124691.patch.e814269bd233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvpn-auth-ldap: 2.0.3+deb6.1 -> 2.0.4
+Date: Sat, 29 May 2021 14:03:38 +0000
+Message-ID: <124698.c850838799@nixpkgs.nixlore.dev>
+In-Reply-To: <124698@nixpkgs.nixlore.dev>
+References: <124698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124691#discussion_r641942328
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124698#issuecomment-850838799
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/yabridge/default.nix b/pkgs/tools/audio/yabridge/default.nix
-> @@ -79,6 +79,13 @@ in stdenv.mkDerivation rec {
->    )'';
->  
->    patches = [
-> +    # Fix for wine 6.8+ (remove patch in next release):
-> +    (fetchpatch {
+> FWIW the one patch in the series that doesn't appear to have been included in 2.0.4 looks to be `openvpn_ldap_simpler_add_handler_4` - it's not as though it appears to be something security critical.
 
-`fetchpatch` should be added back as an argument after `fetchFromGitHub`.
+The patch no longer applies cleanly and I have no interest in maintaining it. So I would just leave it out.
