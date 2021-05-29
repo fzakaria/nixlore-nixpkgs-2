@@ -1,15 +1,24 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] softmaker-office: 1030 -> 1032
-Date: Sat, 29 May 2021 02:13:28 +0000
-Message-ID: <124824.merged.1622254408@nixpkgs.nixlore.dev>
-In-Reply-To: <124824@nixpkgs.nixlore.dev>
-References: <124824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.SQLAlchemy: 1.4.15 -> 1.4.16
+Date: Sat, 29 May 2021 02:15:26 +0000
+Message-ID: <124803.r671705573@nixpkgs.nixlore.dev>
+In-Reply-To: <124803@nixpkgs.nixlore.dev>
+References: <124803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124824
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124803#pullrequestreview-671705573
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as c892433d7b63e0393d44a49f81eca919a0085f84.
+Approved.
+
+```
+https://github.com/NixOS/nixpkgs/pull/124803
+
+1 package built:
+python3Packages.pandas
+```
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
