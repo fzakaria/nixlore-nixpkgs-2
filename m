@@ -1,17 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {dockbarx,xfce.xfce4-dockbarx-plugin}: update and fixes
-Date: Thu, 27 May 2021 13:04:22 +0000
-Message-ID: <121433.c849617416@nixpkgs.nixlore.dev>
-In-Reply-To: <121433@nixpkgs.nixlore.dev>
-References: <121433@nixpkgs.nixlore.dev>
+Subject: Re: XFCE dockbarx plugin fails due to a missing library
+Date: Sat, 29 May 2021 01:22:51 +0000
+Message-ID: <121104.closed.1622251371@nixpkgs.nixlore.dev>
+In-Reply-To: <121104@nixpkgs.nixlore.dev>
+References: <121104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121433#issuecomment-849617416
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121104
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am applying the same style of versioning used by the prior maintainer in `xfce4-dockbarx-plugin`.
-
-For both packages in the source repository there is a `README.md` file that states a new version number, but it has not been released. This version is taken into consideration, together with the commit id.
+Closed.
