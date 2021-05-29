@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boops: init at 1.4.0
-Date: Sat, 29 May 2021 01:07:14 +0000
-Message-ID: <123940.rc641868547@nixpkgs.nixlore.dev>
-In-Reply-To: <123940.rc637412938@nixpkgs.nixlore.dev>
-References: <123940@nixpkgs.nixlore.dev> <123940.rc637412938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rymcast: init at 1.0.6
+Date: Sat, 29 May 2021 01:19:58 +0000
+Message-ID: <123830.rc641870005@nixpkgs.nixlore.dev>
+In-Reply-To: <123830.patch.b8b78dfcc91e@nixpkgs.nixlore.dev>
+References: <123830@nixpkgs.nixlore.dev> <123830.patch.b8b78dfcc91e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123940#discussion_r641868547
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123830#discussion_r641870005
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/boops/default.nix b/pkgs/applications/audio/boops/default.nix
-> @@ -0,0 +1,28 @@
+> diff --git a/pkgs/applications/audio/rymcast/default.nix b/pkgs/applications/audio/rymcast/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "BOops";
-> +  version = "1.4.0";
+> +  buildInputs = [ alsaLib curl gtk3 stdenv.cc.cc.lib webkitgtk zenity ];
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "sjaehn";
-> +    repo = pname;
+> +  installPhase = ''
+> +    mkdir -p "$out/bin"
+> +    cp RYMCast "$out/bin/"
+> +    wrapProgram "$out/bin/RYMCast" \
+> +        --set PATH "${lib.makeBinPath [ zenity ]}"
 
-Which is also not quite right because pname should match attr name except if wrapper or something similar is appended.
+```suggestion
+      --set PATH "${lib.makeBinPath [ zenity ]}"
+```
