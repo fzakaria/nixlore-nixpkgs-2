@@ -1,23 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wine{Unstable,Staging}: 6.7 -> 6.9
-Date: Sat, 29 May 2021 16:09:26 +0000
-Message-ID: <124691.rc641955545@nixpkgs.nixlore.dev>
-In-Reply-To: <124691.rc641942328@nixpkgs.nixlore.dev>
-References: <124691@nixpkgs.nixlore.dev> <124691.rc641942328@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 102: prometheus-2.23.0: 1 advisory [6.1]
+Date: Sat, 29 May 2021 16:13:23 +0000
+Message-ID: <124666.c850858208@nixpkgs.nixlore.dev>
+In-Reply-To: <124666@nixpkgs.nixlore.dev>
+References: <124666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124691#discussion_r641955545
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124666#issuecomment-850858208
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/audio/yabridge/default.nix b/pkgs/tools/audio/yabridge/default.nix
-> @@ -79,6 +79,13 @@ in stdenv.mkDerivation rec {
->    )'';
->  
->    patches = [
-> +    # Fix for wine 6.8+ (remove patch in next release):
-> +    (fetchpatch {
-
-Oops, fixed.
+fixed in 5947f3bf589cde1fcc6b72a04b9bb22883e1ab75
