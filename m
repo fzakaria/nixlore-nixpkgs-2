@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.boost-histogram: init at 1.0.2
-Date: Sat, 29 May 2021 05:08:32 +0000
-Message-ID: <124842.c850771597@nixpkgs.nixlore.dev>
-In-Reply-To: <124842@nixpkgs.nixlore.dev>
-References: <124842@nixpkgs.nixlore.dev>
+Subject: Re: "fhsUserEnv" does not work since last upgrade
+Date: Sat, 29 May 2021 05:13:09 +0000
+Message-ID: <124710.c850772150@nixpkgs.nixlore.dev>
+In-Reply-To: <124710@nixpkgs.nixlore.dev>
+References: <124710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124842#issuecomment-850771597
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124710#issuecomment-850772150
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python38Packages.boost-histogram python39Packages.boost-histogram
+generally buildFHSUserEnv is used to launch another process. This is just throwing `fhs` on a shell.
