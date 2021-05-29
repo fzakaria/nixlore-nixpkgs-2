@@ -1,21 +1,27 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: prioritize safer auth methods over fingerprints
-Date: Sat, 29 May 2021 00:17:30 +0000
-Message-ID: <122674.c850733264@nixpkgs.nixlore.dev>
-In-Reply-To: <122674@nixpkgs.nixlore.dev>
-References: <122674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bkyml: init at 1.4.3
+Date: Sat, 29 May 2021 00:23:29 +0000
+Message-ID: <122958.rc641863030@nixpkgs.nixlore.dev>
+In-Reply-To: <122958.rc634184325@nixpkgs.nixlore.dev>
+References: <122958@nixpkgs.nixlore.dev> <122958.rc634184325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122674#issuecomment-850733264
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122958#discussion_r641863030
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/pkgs/tools/misc/bkyml/default.nix b/pkgs/tools/misc/bkyml/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +      --replace "use_pyscaffold=True"  ""
+> +    substituteInPlace src/bkyml/skeleton.py --replace \
+> +        "from bkyml import __version__" \
+> +        "__version__ = \"${version}\""
+> +  '';
+> +
+> +  # Don't run tests because they are broken when run within
+> +  # buildPythonApplication for reasons I don't quite understand.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+I don't have any idea. I think upstream is just to old for our current pytest version. I think we can ignore tests here with a comment.
