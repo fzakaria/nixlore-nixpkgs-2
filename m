@@ -1,38 +1,37 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixpkgs.lib: add mapDefaultSystem/mapSystem
-Date: Sat, 29 May 2021 20:43:00 +0000
-Message-ID: <124866.c850895999@nixpkgs.nixlore.dev>
-In-Reply-To: <124866@nixpkgs.nixlore.dev>
-References: <124866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.selectors34: drop
+Date: Sat, 29 May 2021 20:45:07 +0000
+Message-ID: <124897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124866#issuecomment-850895999
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124897
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't see any flakes that don't depend on nixpkgs and if you don't want to depend on nixpkgs than just use flake-utils.
+package is abandoned and supports only Python < 3.4
 
-Have you seen https://github.com/divnix/nixpkgs.lib ?
+###### Motivation for this change
 
-I could rather see how these utilities can be implemented without any knowledge of `nixpkgs` without loosing their usefulness.
+Nixpkgs doesn't have a compatible Python Version anymore (except Python2) and the sole purpose of this package was to backport Python 3.4 functionality to older Python versions. Development has stopped from upstream and project is archived as read-only.
+
+See also:
+https://github.com/NixOS/nixpkgs/issues/124050
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 124897"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-
-Can you cite a few real world use cases for stripping the system off the inputs?
-
-Note, that there are fundamentally two ways of package sharing:
-
-- overlays (optimize for closure size)
-- packages (optimize for reproducability)
-
-The second has a "work around" which turns it into a (more intricate) subsitute for overlays: the `input.x.follows` notation.
-
-I have a sense that the motivation for stripping inputs is to promote the use of packages, and by extension the `input.x.follows` notation.
-
-I think overlays are a very good and clean existing alternative that optimizes for closure size (and afaiuc @zimbatm also instantiation time!). I think we should rather promote the usage of overlays.
-
-(Well, maybe there are also arguments against promoting overlays, we maybe should establish and record a generally accepted conclusion about this first. "Informational Conclusion RFC"?)
-
-But I guess a few real world use cases will clarify this aspect further.
+GitHub: https://github.com/NixOS/nixpkgs/pull/124897
+base-commit: e264354b616f5cd0a614ad79aca81cb43daf28a1
