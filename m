@@ -1,27 +1,29 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mjolnir: init at v0.1.17
-Date: Sat, 29 May 2021 16:04:21 +0000
-Message-ID: <124855.rc641955000@nixpkgs.nixlore.dev>
-In-Reply-To: <124855.patch.91260c4b9c16@nixpkgs.nixlore.dev>
-References: <124855@nixpkgs.nixlore.dev> <124855.patch.91260c4b9c16@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncspot: 0.7.1 -> 0.7.2
+Date: Sat, 29 May 2021 16:05:48 +0000
+Message-ID: <124823.r671756708@nixpkgs.nixlore.dev>
+In-Reply-To: <124823@nixpkgs.nixlore.dev>
+References: <124823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124855#discussion_r641955000
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124823#pullrequestreview-671756708
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mjolnir/default.nix b/pkgs/servers/mjolnir/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +    nodeAppDir = "libexec/${pname}/deps/${pname}";
-> +  };
-> +
-> +  meta = {
-> +    description = "A moderation tool for Matrix.";
-> +    homepage = "https://github.com/matrix-org/mjolnir";
-> +    license = lib.licenses.asl20;
-> +    maintainers = with lib.maintainers; [ sumnerevans ];
+Approved.
 
-Should the Matrix team be added to this list? If so, should I add myself to that team?
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/124823#issuecomment-850851910)
+- [ ] all depending packages build
+- [x] tested on x86_64
+```bash
+...ew/pr-124823-1]$ ./results/ncspot/bin/ncspot -h
+ncspot 0.7.2
+Henrik Friedrichsen <henrik@affekt.org> and contributors
+cross-platform ncurses Spotify client
+[...]
+```
+Change looks good to me. TUI works.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
