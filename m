@@ -1,23 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] openvpn-auth-ldap: 2.0.3+deb6.1 -> 2.0.4
-Date: Sat, 29 May 2021 22:57:15 +0000
-Message-ID: <124899.r671778314@nixpkgs.nixlore.dev>
-In-Reply-To: <124899@nixpkgs.nixlore.dev>
-References: <124899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] python3Packages.pyrituals: 0.0.2 -> 0.0.3
+Date: Sat, 29 May 2021 22:57:58 +0000
+Message-ID: <124900.c850910714@nixpkgs.nixlore.dev>
+In-Reply-To: <124900@nixpkgs.nixlore.dev>
+References: <124900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124899#pullrequestreview-671778314
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124900#issuecomment-850910714
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 124900` at 09a68df9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  3 packages built successfully:
 
-Result of nixpkgs-review pr 124899 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- openvpn-auth-ldap
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- home-assistant
+- python38Packages.pyrituals
+- python39Packages.pyrituals
