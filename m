@@ -1,112 +1,27 @@
-From: "jmc-figueira" <jmc-figueira@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix neovim.override
-Date: Sat, 29 May 2021 13:56:18 +0000
-Message-ID: <124785.c850837745@nixpkgs.nixlore.dev>
-In-Reply-To: <124785@nixpkgs.nixlore.dev>
-References: <124785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyrituals: 0.0.2 -> 0.0.3
+Date: Sat, 29 May 2021 14:02:26 +0000
+Message-ID: <124863.c850838626@nixpkgs.nixlore.dev>
+In-Reply-To: <124863@nixpkgs.nixlore.dev>
+References: <124863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124785#issuecomment-850837745
-X-GitHub-Login: jmc-figueira
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124863#issuecomment-850838626
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had neovim configured through the `programs.neovim` module and I can confirm that it also broke the configuration.
+Result of `nixpkgs-review pr 124863` at e678ecdc run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-My config is as follows:
-```Nix
-programs = {
-    neovim = {
-      enable = true;
-      defaultEditor = true;
-      configure = {
-        packages.myVimPackage = with pkgs.vimPlugins; {
-          start = [
-            vim-airline
-            vim-airline-themes
-            vim-airline-clock
-            # FixCursorHold missing
-            # Fern missing
-            # nerdfont
-            # fern-renderer-nerdfont
-            # fern-git-status
-            # glyph-palette
-            direnv-vim
-            vim-fugitive
-            vim-gitgutter
-            vim-polyglot
-            coc-nvim
-            # coc-rust-analyzer
-            # coc-clangd
-            coc-java
-            coc-vimtex
-            vimtex
-            vim-grammarous
-            pear-tree
-            tagbar
-            vim-startify
-            vim-crates
-            # rust-doc missing
-          ];
+  1 package failed to build:
 
-          opt = [
-            onedark-vim
-          ];
-        };      
-        
-        # Missing the fern configs
-        customRC = ''
-          syntax on
-          set termguicolors
-          packadd! onedark-vim
-          colorscheme onedark
-          filetype plugin indent on
-          set encoding=utf-8
-          set title
-          set number relativenumber
-          set hidden
+- home-assistant
 
-          augroup numbertoggle
-            autocmd!
-            autocmd BufEnter,FocusGained,InsertLeave,WinEnter * if &nu | set rnu   | endif
-            autocmd BufLeave,FocusLost,InsertEnter,WinLeave   * if &nu | set nornu | endif
-          augroup END
+  2 packages built successfully:
 
-          au TermOpen * setlocal nonumber norelativenumber
-          au BufEnter * if &buftype == 'terminal' | :startinsert | endif
+- python38Packages.pyrituals
+- python39Packages.pyrituals
 
-                let g:vimtex_compiler_latexmk = {
-                  \ 'options' : [
-                  \    '-shell-escape',
-                  \    '-verbose',
-                  \    '-file-line-error',
-                  \    '-synctex=1',
-                  \    '-interaction=nonstopmode',
-                  \ ],
-                  \}
-
-          let g:vimtex_view_method = 'zathura'
-
-          let g:airline_powerline_fonts = 1
-                let g:airline_theme='onedark'
-                let g:airline_detect_modified=1
-                let g:airline_detect_crypt=1
-                let g:airline_detect_paste=1
-                let g:airline_detect_spell=1
-                let g:airline_detect_spelllang=1
-                let g:airline_detect_iminsert=1
-                let g:airline_inactive_collapse=1
-                let g:airline#extensions#tabline#enabled = 1
-                let g:airline#extensions#tabline#formatter = 'unique_tail_improved'
-                let g:airline#extensions#clock#format = '%a %d/%m/%Y %H:%M'
-
-          if has('nvim')
-            autocmd BufRead Cargo.toml call crates#toggle()
-          endif
-
-          nmap <silent> <Leader>t :TagbarToggle<CR>
-        '';
-      };
-};
-```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
