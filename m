@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] nixos/wireguard: Remove .path systemd unit for privkey. Fixes #123203
-Date: Sat, 29 May 2021 01:15:32 +0000
-Message-ID: <124826.c850743389@nixpkgs.nixlore.dev>
-In-Reply-To: <124826@nixpkgs.nixlore.dev>
-References: <124826@nixpkgs.nixlore.dev>
+Subject: Re: "fhsUserEnv" does not work since last upgrade
+Date: Sat, 29 May 2021 01:16:10 +0000
+Message-ID: <124710.c850743508@nixpkgs.nixlore.dev>
+In-Reply-To: <124710@nixpkgs.nixlore.dev>
+References: <124710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124826#issuecomment-850743389
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124710#issuecomment-850743508
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test wireguard
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/fhsuserenv-has-stopped-working/13341/1
