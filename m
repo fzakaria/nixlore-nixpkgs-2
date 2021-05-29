@@ -1,15 +1,15 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: "fhsUserEnv" does not work since last upgrade
-Date: Sat, 29 May 2021 05:13:09 +0000
-Message-ID: <124710.c850772150@nixpkgs.nixlore.dev>
-In-Reply-To: <124710@nixpkgs.nixlore.dev>
-References: <124710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-21.05] discourse: 2.6.5 -> 2.7.0
+Date: Sat, 29 May 2021 05:16:04 +0000
+Message-ID: <124820.c850772434@nixpkgs.nixlore.dev>
+In-Reply-To: <124820@nixpkgs.nixlore.dev>
+References: <124820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124710#issuecomment-850772150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124820#issuecomment-850772434
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-generally buildFHSUserEnv is used to launch another process. This is just throwing `fhs` on a shell.
+error is the same as it was in master for aarch64
