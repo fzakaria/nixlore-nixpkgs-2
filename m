@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_yabridge,_yabridgectl:_3.1.0_=E2=86=92_3.2.0?=
-Date: Fri, 28 May 2021 22:11:09 +0000
-Message-ID: <121715.merged.1622239869@nixpkgs.nixlore.dev>
-In-Reply-To: <121715@nixpkgs.nixlore.dev>
-References: <121715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.simplisafe-python: 9.6.10 -> 10.0.0
+Date: Sat, 29 May 2021 00:17:01 +0000
+Message-ID: <121990.c850733166@nixpkgs.nixlore.dev>
+In-Reply-To: <121990@nixpkgs.nixlore.dev>
+References: <121990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121715
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121990#issuecomment-850733166
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00a4be22f7f9d731ccc1f2c5687f29bcbbf41bea.
+Adding `__darwinAllowLocalNetworking = true;` allows this to build on macos with the sandbox enabled.
