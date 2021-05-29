@@ -1,36 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.zwave-js-server-python: 0.25.0 -> 0.25.1
-Date: Sat, 29 May 2021 08:50:33 +0000
-Message-ID: <124856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.zwave-js-server-python: 0.25.0 -> 0.25.1
+Date: Sat, 29 May 2021 08:50:34 +0000
+Message-ID: <124856.patch.67f3bc79e668@nixpkgs.nixlore.dev>
+In-Reply-To: <124856@nixpkgs.nixlore.dev>
+References: <124856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124856/commits/67f3bc79e668afd38a99602b3ff2b843775c866a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.25.1
-
-Change log: https://github.com/home-assistant-libs/zwave-js-server-python/releases/tag/0.25.1
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/51097
-- Target Home Assistant release: 2011.6.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124856
-base-commit: d18c416056e4493fe133acfa064acadc4839cd70
+ .../python-modules/zwave-js-server-python/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zwave-js-server-python/default.nix b/pkgs/development/python-modules/zwave-js-server-python/default.nix
+index f11ff6bece47..d5ec6634155d 100644
+--- a/pkgs/development/python-modules/zwave-js-server-python/default.nix
++++ b/pkgs/development/python-modules/zwave-js-server-python/default.nix
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "zwave-js-server-python";
+-  version = "0.25.0";
++  version = "0.25.1";
+   disabled = pythonOlder "3.8";
+ 
+ 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-frhmyla3neFVZILDy7HnKloMqNLRjm3gxS88xZdu29w=";
++    sha256 = "sha256-kv6yvRlVg4xxUr2NdctBokuQQprRs6C5YohhVNpwUoY=";
+   };
+ 
+   propagatedBuildInputs = [
