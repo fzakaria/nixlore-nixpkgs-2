@@ -1,27 +1,28 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "robwhitaker" <robwhitaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cloudflared: init
-Date: Sat, 29 May 2021 15:59:54 +0000
-Message-ID: <123432.rc641954523@nixpkgs.nixlore.dev>
-In-Reply-To: <123432.rc640624889@nixpkgs.nixlore.dev>
-References: <123432@nixpkgs.nixlore.dev> <123432.rc640624889@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] godot: 3.2.2 -> 3.3.2
+Date: Sat, 29 May 2021 19:50:03 +0000
+Message-ID: <123126.rc641977695@nixpkgs.nixlore.dev>
+In-Reply-To: <123126.rc633158431@nixpkgs.nixlore.dev>
+References: <123126@nixpkgs.nixlore.dev> <123126.rc633158431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123432#discussion_r641954523
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123126#discussion_r641977695
+X-GitHub-Login: robwhitaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/cloudflared.nix b/nixos/modules/services/networking/cloudflared.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +                (attrNames tunnel.ingress)) ++ [{ service = tunnel.default; }];
-> +            };
-> +            mkConfigFile = pkgs.writeText "cloudflared.yml" (builtins.toJSON fullConfig);
-> +          in
-> +          nameValuePair "cloudflared-tunnel-${name}" ({
-> +            after = [ "network.target" ];
-> +            wantedBy = [ "multi-user.target" ];
-> +            serviceConfig = {
+> diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
+> @@ -1,27 +1,28 @@
+> -{ stdenv, lib, fetchFromGitHub, scons, pkg-config, libX11, libXcursor
+> -, libXinerama, libXrandr, libXrender, libpulseaudio ? null
+> +{ stdenv, lib, fetchFromGitHub, scons, pkg-config, libudev ? null, libX11
+> +, libXcursor , libXinerama, libXrandr, libXrender, libpulseaudio ? null
+>  , libXi ? null, libXext, libXfixes, freetype, openssl
+>  , alsaLib, libGLU, zlib, yasm ? null }:
 
-Ideally we could use `LoadCredential` to avoid the need for a dedicated user, but @happysalada has some less than happy experiences with that on NixOS atm... see https://github.com/systemd/systemd/issues/19604 for an ongoing discussion.
+Well, I removed the null defaults and updated to 3.3.2, but now the tests seem to be failing. Maybe I'm reading it wrong, but:
+
+`pkgs/development/tools/godot/default.nix:1:1 called without required argument 'libudev'`
+
+seems to indicate that it *is* indeed possible for `libudev` to not exist (making the `null` default necessary). Am I reading this right or is it something else?
