@@ -1,54 +1,41 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] lib.sources.sourceFilesBySuffices: Improve doc
-Date: Sat, 29 May 2021 13:31:00 +0000
-Message-ID: <124875.patch.970273023a51@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] lib.sources: Generate docs
+Date: Sat, 29 May 2021 13:31:01 +0000
+Message-ID: <124875.patch.4a025692d1da@nixpkgs.nixlore.dev>
 In-Reply-To: <124875@nixpkgs.nixlore.dev>
 References: <124875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124875/commits/970273023a51020611dc915198f965d5dd34574a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124875/commits/4a025692d1daf90b3a9cefe2d996e163e1ad05d3
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/sources.nix | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+ doc/doc-support/lib-function-docs.nix | 1 +
+ doc/functions/library.xml             | 2 ++
+ 2 files changed, 3 insertions(+)
 
-diff --git a/lib/sources.nix b/lib/sources.nix
-index c7a0c000de64..407f9d21b8bc 100644
---- a/lib/sources.nix
-+++ b/lib/sources.nix
-@@ -104,14 +104,26 @@ let
-       inherit src;
-     };
+diff --git a/doc/doc-support/lib-function-docs.nix b/doc/doc-support/lib-function-docs.nix
+index 5199b949e7b8..f6d613cac0b6 100644
+--- a/doc/doc-support/lib-function-docs.nix
++++ b/doc/doc-support/lib-function-docs.nix
+@@ -22,5 +22,6 @@ with pkgs; stdenv.mkDerivation {
+     docgen lists 'List manipulation functions'
+     docgen debug 'Debugging functions'
+     docgen options 'NixOS / nixpkgs option handling'
++    docgen sources 'Source filtering functions'
+   '';
+ }
+diff --git a/doc/functions/library.xml b/doc/functions/library.xml
+index 6ffb944b5a60..21bcf5b88c9d 100644
+--- a/doc/functions/library.xml
++++ b/doc/functions/library.xml
+@@ -25,4 +25,6 @@
+  <xi:include href="./library/generated/debug.xml" />
  
--  # Get all files ending with the specified suffices from the given
--  # directory or its descendants.  E.g. `sourceFilesBySuffices ./dir
--  # [".xml" ".c"]'.
--  sourceFilesBySuffices = path: exts:
-+  /*
-+    Get all files ending with the specified suffices from the given
-+    source directory or its descendants, omitting files that do not match
-+    any suffix. The result of the example below will include files like
-+    `./dir/module.c` and `./dir/subdir/doc.xml` if present.
+  <xi:include href="./library/generated/options.xml" />
 +
-+    Type: sourceLike -> [String] -> Source
-+
-+    Example:
-+      sourceFilesBySuffices ./. [ ".xml" ".c" ]
-+  */
-+  sourceFilesBySuffices =
-+    # Path or source containing the files to be returned
-+    src:
-+    # A list of file suffix strings
-+    exts:
-     let filter = name: type:
-       let base = baseNameOf (toString name);
-       in type == "directory" || lib.any (ext: lib.hasSuffix ext base) exts;
--    in cleanSourceWith { inherit filter; src = path; };
-+    in cleanSourceWith { inherit filter src; };
- 
-   pathIsGitRepo = path: (tryEval (commitIdFromGitRepo path)).success;
- 
++ <xi:include href="./library/generated/sources.xml" />
+ </section>
