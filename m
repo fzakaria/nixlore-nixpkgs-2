@@ -1,108 +1,95 @@
 From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/pantalaimon: add pantalaimon service
-Date: Sat, 29 May 2021 16:57:57 +0000
-Message-ID: <124882.patch.52719497fd2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/pantalaimon: add test
+Date: Sat, 29 May 2021 16:57:58 +0000
+Message-ID: <124882.patch.407d034d201d@nixpkgs.nixlore.dev>
 In-Reply-To: <124882@nixpkgs.nixlore.dev>
 References: <124882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124882/commits/52719497fd2ed25e7ad5961e64e0ca851bb294b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124882/commits/407d034d201d99c2fc8f2501349d44a89d79a5e9
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |  1 +
- nixos/modules/services/matrix/pantalaimon.nix | 70 +++++++++++++++++++
- 2 files changed, 71 insertions(+)
- create mode 100644 nixos/modules/services/matrix/pantalaimon.nix
+ nixos/tests/matrix/pantalaimon.nix | 70 ++++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 nixos/tests/matrix/pantalaimon.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index aa4e2ccc46bc..9c37068c87ed 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -455,6 +455,7 @@
-   ./services/mail/roundcube.nix
-   ./services/mail/sympa.nix
-   ./services/mail/nullmailer.nix
-+  ./services/matrix/pantalaimon.nix
-   ./services/misc/airsonic.nix
-   ./services/misc/ankisyncd.nix
-   ./services/misc/apache-kafka.nix
-diff --git a/nixos/modules/services/matrix/pantalaimon.nix b/nixos/modules/services/matrix/pantalaimon.nix
+diff --git a/nixos/tests/matrix/pantalaimon.nix b/nixos/tests/matrix/pantalaimon.nix
 new file mode 100644
-index 000000000000..c2582da1139e
+index 000000000000..089ff026783d
 --- /dev/null
-+++ b/nixos/modules/services/matrix/pantalaimon.nix
++++ b/nixos/tests/matrix/pantalaimon.nix
 @@ -0,0 +1,70 @@
-+{ config, pkgs, lib, ... }:
++import ../make-test-python.nix (
++  { pkgs, ... }: let
++    # Set up SSL certs for Synapse to be happy.
++    runWithOpenSSL = file: cmd: pkgs.runCommand file {
++      buildInputs = [ pkgs.openssl ];
++    } cmd;
 +
-+with lib;
-+
-+let
-+  cfg = config.services.pantalaimon;
-+  settingsFormat = pkgs.formats.ini {};
-+  settingsFile = settingsFormat.generate "pantalaimon.conf" cfg.settings;
-+in
-+{
-+  options = {
-+    services.pantalaimon = {
-+      enable = mkEnableOption "Pantalaimon, a E2EE aware proxy daemon for Matrix clients";
-+
-+      package = mkOption {
-+        type = types.package;
-+        default = pkgs.pantalaimon.override { enableDbusUi = false; };
-+        description = ''
-+          An overridable package specifying the package that Pantalaimon will
-+          use. Note, for this to work, you should not enable the DBUS UI in
-+          your derivation.
-+        '';
++    ca_key = runWithOpenSSL "ca-key.pem" "openssl genrsa -out $out 2048";
++    ca_pem = runWithOpenSSL "ca.pem" ''
++      openssl req \
++        -x509 -new -nodes -key ${ca_key} \
++        -days 10000 -out $out -subj "/CN=snakeoil-ca"
++    '';
++    key = runWithOpenSSL "matrix_key.pem" "openssl genrsa -out $out 2048";
++    csr = runWithOpenSSL "matrix.csr" ''
++      openssl req \
++         -new -key ${key} \
++         -out $out -subj "/CN=localhost" \
++    '';
++    cert = runWithOpenSSL "matrix_cert.pem" ''
++      openssl x509 \
++        -req -in ${csr} \
++        -CA ${ca_pem} -CAkey ${ca_key} \
++        -CAcreateserial -out $out \
++        -days 365
++    '';
++  in
++    {
++      name = "pantalaimon";
++      meta = with pkgs.lib; {
++        maintainers = teams.matrix.members;
 +      };
 +
-+      settings = mkOption rec {
-+        inherit (settingsFormat) type;
-+        description = ''
-+          Settings for the Pantalaimon daemon. See an example upstream:
-+          https://github.com/matrix-org/pantalaimon/blob/master/contrib/pantalaimon.conf
-+        '';
-+        example = {
-+          Default = {
-+            LogLevel = "Debug";
-+            Notifications = "Off";
-+          };
++      machine = { pkgs, ... }: {
++        services.pantalaimon = {
++          enable = true;
++          settings = {
++            Default = {
++              LogLevel = "Debug";
++              SSL = true;
++              Notifications = "Off";
++            };
 +
-+          local-matrix = {
-+            Homeserver = "http://localhost:8008";
-+            ListenAddress = "localhost";
-+            ListenPort = 8009;
-+            SSL = true;
-+            IgnoreVerification = false;
-+            UseKeyring = true;
++            Clocktown = {
++              Homeserver = "https://localhost:8448";
++              ListenAddress = "0.0.0.0";
++              ListenPort = 8888;
++              SSL = false;
++            };
 +          };
 +        };
++
++        services.matrix-synapse = {
++          enable = true;
++          database_type = "sqlite3";
++          tls_certificate_path = "${cert}";
++          tls_private_key_path = "${key}";
++        };
 +      };
-+    };
-+  };
 +
-+  config = mkIf cfg.enable {
-+    systemd.services.pantalaimon = {
-+      description = "Pantalaimon E2E Matrix reverse proxy";
-+
-+      wantedBy = [ "multi-user.target" ];
-+      wants = [ "network-online.target" ];
-+      after = [ "network-online.target" ];
-+
-+      serviceConfig = {
-+        Type = "simple";
-+        Restart = "always";
-+
-+        ExecStart = ''
-+          ${cfg.package}/bin/pantalaimon --config=${settingsFile}
-+        '';
-+      };
-+    };
-+  };
-+
-+  meta.maintainers = with maintainers; [ sumnerevans ];
-+}
++      testScript = ''
++        start_all()
++        machine.wait_for_unit("pantalaimon.service")
++        machine.wait_for_unit("matrix-synapse.service")
++        machine.wait_until_succeeds(
++            "curl --fail -L http://localhost:8888/"
++        )
++      '';
++    }
++)
