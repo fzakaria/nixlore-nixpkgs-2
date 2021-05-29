@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] augustus: 2.0.1 -> 3.0.1
-Date: Sat, 29 May 2021 00:09:03 +0000
-Message-ID: <124195.merged.1622246943@nixpkgs.nixlore.dev>
-In-Reply-To: <124195@nixpkgs.nixlore.dev>
-References: <124195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] README.md: mention SEPA transfers
+Date: Sat, 29 May 2021 00:11:12 +0000
+Message-ID: <124070.r671694060@nixpkgs.nixlore.dev>
+In-Reply-To: <124070@nixpkgs.nixlore.dev>
+References: <124070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124195
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124070#pullrequestreview-671694060
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5730083206024c17d41fa33a88538bc84246284b.
+Approved.
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
