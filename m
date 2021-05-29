@@ -1,15 +1,15 @@
-From: "devins2518" <devins2518@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bsp-layout: init at unstable-2021-05-10
-Date: Sat, 29 May 2021 14:55:57 +0000
-Message-ID: <124878.c850846650@nixpkgs.nixlore.dev>
-In-Reply-To: <124878@nixpkgs.nixlore.dev>
-References: <124878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paperwork: 2.0.2 -> 2.0.3 and compile user manual
+Date: Sat, 29 May 2021 14:58:09 +0000
+Message-ID: <124798.merged.1622300289@nixpkgs.nixlore.dev>
+In-Reply-To: <124798@nixpkgs.nixlore.dev>
+References: <124798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124878#issuecomment-850846650
-X-GitHub-Login: devins2518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124798
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I put myself in the maintainer list in [this pr](https://github.com/NixOS/nixpkgs/pull/124872) which isn't included in this pr which is why the CI check failed. Should I cherry pick that commit here?
+Merged into master as 429c23aad0fce9ef38b0e60d55d7459c19d53ddc.
