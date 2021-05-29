@@ -1,32 +1,39 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ugrep: 3.2.2 -> 3.3
-Date: Sat, 29 May 2021 00:19:46 +0000
-Message-ID: <124816@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ugrep: 3.2.2 -> 3.3
+Date: Sat, 29 May 2021 00:19:47 +0000
+Message-ID: <124816.patch.776f1d359271@nixpkgs.nixlore.dev>
+In-Reply-To: <124816@nixpkgs.nixlore.dev>
+References: <124816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124816
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124816/commits/776f1d3592717521fce13287ca5e8fbbcdedefb6
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/Genivia/ugrep/releases/tag/v3.3
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124816
-base-commit: d624325e81fdcddab5ec0e4a718c3cb9d6cf31a3
+ pkgs/tools/text/ugrep/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/text/ugrep/default.nix b/pkgs/tools/text/ugrep/default.nix
+index 587c15cc33fa..17503829e7ae 100644
+--- a/pkgs/tools/text/ugrep/default.nix
++++ b/pkgs/tools/text/ugrep/default.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "ugrep";
+-  version = "3.2.2";
++  version = "3.3";
+ 
+   src = fetchFromGitHub {
+     owner = "Genivia";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-0Vc+ORHnSG9W4OaKWGs4tI5+e5TJNMbBNQ+3NZRz6Ug=";
++    sha256 = "0qk8rzsll69pf220m6n41giyk3faqvwagml7i2xwgp7pcax607nl";
+   };
+ 
+   buildInputs = [
