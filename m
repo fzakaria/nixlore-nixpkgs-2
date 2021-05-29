@@ -1,27 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixpkgs.lib: add mapDefaultSystem/mapSystem
-Date: Sat, 29 May 2021 16:50:40 +0000
-Message-ID: <124866.rc641959642@nixpkgs.nixlore.dev>
-In-Reply-To: <124866.rc641948244@nixpkgs.nixlore.dev>
-References: <124866@nixpkgs.nixlore.dev> <124866.rc641948244@nixpkgs.nixlore.dev>
+Date: Sat, 29 May 2021 16:50:48 +0000
+Message-ID: <124866.rc641959654@nixpkgs.nixlore.dev>
+In-Reply-To: <124866.rc641944974@nixpkgs.nixlore.dev>
+References: <124866@nixpkgs.nixlore.dev> <124866.rc641944974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124866#discussion_r641959642
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124866#discussion_r641959654
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/flake-utils.nix b/lib/flake-utils.nix
-> @@ -0,0 +1,63 @@
+> diff --git a/flake.nix b/flake.nix
+> @@ -20,12 +20,14 @@
 > [...]
-> +       eachSystem ["x86_64-linux"] (pkgs: { hello = 42; })
-> +       => { hello = { x86_64-linux = 42; }; }
-> +  */
-> +  eachSystem = systems: f:
-> +    let
-> +      op = attrs: system:
-> +        let
-> +          pkgs = nixpkgs.legacyPackages.${system};
+> -
+>      in
+>      {
+>        lib = lib.extend (final: prev: {
+> +        inherit (import ./lib/flake-utils.nix {
+> +          nixpkgs = self;
+> +          inherit systems;
+> +        }) eachSystem eachDefaultSystem;
 
-Please elaborate, what you mean.
+if we disagree, we could use both? There's a precedence for that https://ramdajs.com/docs/#forEach
