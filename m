@@ -1,51 +1,38 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] webkitgtk: fix on darwin
-Date: Sat, 29 May 2021 20:41:18 +0000
-Message-ID: <124852.c850895795@nixpkgs.nixlore.dev>
-In-Reply-To: <124852@nixpkgs.nixlore.dev>
-References: <124852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixpkgs.lib: add mapDefaultSystem/mapSystem
+Date: Sat, 29 May 2021 20:43:00 +0000
+Message-ID: <124866.c850895999@nixpkgs.nixlore.dev>
+In-Reply-To: <124866@nixpkgs.nixlore.dev>
+References: <124866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124852#issuecomment-850895795
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124866#issuecomment-850895999
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124852` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> I don't see any flakes that don't depend on nixpkgs and if you don't want to depend on nixpkgs than just use flake-utils.
 
-  18 packages marked as broken and skipped:
+Have you seen https://github.com/divnix/nixpkgs.lib ?
 
-- almanah
-- balsa
-- gnome-recipes
-- gnome.nautilus-python
-- kicad-unstable-small
-- mate.atril
-- mate.mate-user-guide
-- nyxt
-- onboard
-- python38Packages.wxPython_4_1
-- python39Packages.wxPython_4_1
-- quodlibet
-- quodlibet-full
-- quodlibet-without-gst-plugins
-- quodlibet-xine
-- quodlibet-xine-full
-- setzer
-- vuze
+I could rather see how these utilities can be implemented without any knowledge of `nixpkgs` without loosing their usefulness.
 
-  4 packages failed to build:
+---
 
-- font-manager
-- gnvim
-- luakit
-- surf
+Can you cite a few real world use cases for stripping the system off the inputs?
 
-  5 packages built:
+Note, that there are fundamentally two ways of package sharing:
 
-- webkitgtk (gnome.webkitgtk)
-- gnvim-unwrapped
-- haskellPackages.gi-webkit2webextension
-- pdfpc
-- rednotebook
+- overlays (optimize for closure size)
+- packages (optimize for reproducability)
+
+The second has a "work around" which turns it into a (more intricate) subsitute for overlays: the `input.x.follows` notation.
+
+I have a sense that the motivation for stripping inputs is to promote the use of packages, and by extension the `input.x.follows` notation.
+
+I think overlays are a very good and clean existing alternative that optimizes for closure size (and afaiuc @zimbatm also instantiation time!). I think we should rather promote the usage of overlays.
+
+(Well, maybe there are also arguments against promoting overlays, we maybe should establish and record a generally accepted conclusion about this first. "Informational Conclusion RFC"?)
+
+But I guess a few real world use cases will clarify this aspect further.
