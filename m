@@ -1,63 +1,80 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] ocamlPackages.stdcompat: init at 15
-Date: Sat, 29 May 2021 14:19:40 +0000
-Message-ID: <124877.patch.f2c8550c4001@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_2/3]_coccinelle:_1.0.6_=E2=86=92_1.1.0?=
+Date: Sat, 29 May 2021 14:19:41 +0000
+Message-ID: <124877.patch.f8d4e0367f10@nixpkgs.nixlore.dev>
 In-Reply-To: <124877@nixpkgs.nixlore.dev>
 References: <124877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124877/commits/f2c8550c4001818d65e78436aead86f4ad6912fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124877/commits/f8d4e0367f10c25bc090fd581e38041673300c1c
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/stdcompat/default.nix       | 24 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/stdcompat/default.nix
+ .../tools/misc/coccinelle/default.nix         | 26 ++++---------------
+ pkgs/top-level/all-packages.nix               |  4 +--
+ 2 files changed, 6 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/stdcompat/default.nix b/pkgs/development/ocaml-modules/stdcompat/default.nix
-new file mode 100644
-index 000000000000..df5c1a58b17b
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/stdcompat/default.nix
-@@ -0,0 +1,24 @@
-+{ stdenv, lib, fetchurl
-+, ocaml, findlib
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "ocaml${ocaml.version}-stdcompat";
-+  version = "15";
-+
-+  src = fetchurl {
-+    url = "https://github.com/thierry-martinez/stdcompat/releases/download/v${version}/stdcompat-${version}.tar.gz";
-+    sha256 = "1xcwb529m4lg9cbnxa9m3x2nnl9nxzz1x5lxpvdfflg4zxl6yx2y";
-+  };
-+
-+  buildInputs = [ ocaml findlib ];
-+
-+  configureFlags = "--libdir=$(OCAMLFIND_DESTDIR)";
-+
-+  meta = {
-+    homepage = "https://github.com/thierry-martinez/stdcompat";
-+    license = lib.licenses.bsd2;
-+    maintainers = [ lib.maintainers.vbgl ];
-+    inherit (ocaml.meta) platforms;
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index b58fe1f4294e..a0094621ee8d 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1173,6 +1173,8 @@ let
+diff --git a/pkgs/development/tools/misc/coccinelle/default.nix b/pkgs/development/tools/misc/coccinelle/default.nix
+index 40a22f18203b..8534f1e2d85a 100644
+--- a/pkgs/development/tools/misc/coccinelle/default.nix
++++ b/pkgs/development/tools/misc/coccinelle/default.nix
+@@ -2,36 +2,20 @@
  
-     ssl = callPackage ../development/ocaml-modules/ssl { };
+ stdenv.mkDerivation rec {
+   pname = "coccinelle";
+-  version = "1.0.6";
++  version = "1.1.0";
  
-+    stdcompat = callPackage ../development/ocaml-modules/stdcompat { };
-+
-     stdlib-shims = callPackage ../development/ocaml-modules/stdlib-shims { };
+   src = fetchurl {
+-    url = "http://coccinelle.lip6.fr/distrib/${pname}-${version}.tgz";
+-    sha256 = "02g9hmwkvfl838zz690yra5jzrqjg6y6ffxkrfcsx790bhkfsll4";
++    url = "https://coccinelle.gitlabpages.inria.fr/website/distrib/${pname}-${version}.tar.gz";
++    sha256 = "0k0x4qnxzj8fymkp6y9irggcah070hj7hxq8l6ddj8ccpmjbhnsb";
+   };
  
-     stog = callPackage ../applications/misc/stog { };
+   buildInputs = with ocamlPackages; [
+     ocaml findlib menhir
+-    ocaml_pcre pycaml
++    ocaml_pcre parmap stdcompat
+     python ncurses pkg-config
+   ];
+ 
+-  doCheck = !stdenv.isDarwin;
+-
+-  # The build system builds two versions of spgen:
+-  # 'spgen' with ocamlc -custom (bytecode specially linked)
+-  # and 'spgen.opt' using ocamlopt.
+-  # I'm not sure of the intentions here, but the way
+-  # the 'spgen' binary is produced results in an
+-  # invalid/incorrect interpreter path (/lib/ld-linux*).
+-  # We could patch it, but without knowing why it's
+-  # finding the wrong path it seems safer to use
+-  # the .opt version that is built correctly.
+-  # All that said, our fix here is simple: remove 'spgen'.
+-  # The bin/spgen entrypoint is really a bash script
+-  # and will use spgen.opt if 'spgen' doesn't exist.
+-  postInstall = ''
+-    rm $out/lib/coccinelle/spgen/spgen
+-  '';
++  doCheck = false;
+ 
+   meta = {
+     description = "Program to apply semantic patches to C code";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3877b502a11d..d1bf9ba31337 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -13020,9 +13020,7 @@ in
+   # Does not actually depend on Qt 5
+   inherit (plasma5Packages) extra-cmake-modules;
+ 
+-  coccinelle = callPackage ../development/tools/misc/coccinelle {
+-    ocamlPackages = ocaml-ng.ocamlPackages_4_05;
+-  };
++  coccinelle = callPackage ../development/tools/misc/coccinelle { };
+ 
+   cpptest = callPackage ../development/libraries/cpptest { };
+ 
