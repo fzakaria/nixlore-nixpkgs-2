@@ -1,19 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [WIP] vscode-extensions: support multiple extension registries
-Date: Sat, 29 May 2021 00:18:35 +0000
-Message-ID: <121583.c850733551@nixpkgs.nixlore.dev>
-In-Reply-To: <121583@nixpkgs.nixlore.dev>
-References: <121583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.simplisafe-python: 9.6.10 -> 10.0.0
+Date: Sat, 29 May 2021 00:34:02 +0000
+Message-ID: <121990.c850736248@nixpkgs.nixlore.dev>
+In-Reply-To: <121990@nixpkgs.nixlore.dev>
+References: <121990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121583#issuecomment-850733551
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121990#issuecomment-850736248
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 1. 1.2) Can [VSCode package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vscode/vscode.nix?rgh-link-date=2021-05-27T17%3A21%3A54Z) still legally use Microsoft Marketplace?
+`home-assistant` fails to build with:
 
-We are just continue to use it because otherwise the vscode in NixOS is unusable when also managing extensions with nix.
+```
+  Traceback (most recent call last):
+    File "/nix/store/66fbv9mmx1j4hrn9y06kcp73c3yb196r-python3-3.8.9/lib/python3.8/asyncio/queues.py", line 165, in get
+      getter.cancel()  # Just in case getter is not done yet.
+    File "/nix/store/66fbv9mmx1j4hrn9y06kcp73c3yb196r-python3-3.8.9/lib/python3.8/asyncio/base_events.py", line 719, in call_soon
+      self._check_closed()
+    File "/nix/store/66fbv9mmx1j4hrn9y06kcp73c3yb196r-python3-3.8.9/lib/python3.8/asyncio/base_events.py", line 508, in _check_closed
+      raise RuntimeError('Event loop is closed')
+  RuntimeError: Event loop is closed
+  
+    warnings.warn(pytest.PytestUnraisableExceptionWarning(msg))
 
-Technically only the distributed version of VSCode from Microsoft is allowed to use it according to their Policy but there exist no technical measures that enforce that. If you are locally changing when base URLs from vsix to the Microsoft store everything will continue to work.
+-- Docs: https://docs.pytest.org/en/stable/warnings.html
+=========================== short test summary info ============================
+ERROR tests/components/simplisafe/test_config_flow.py
+= 11709 passed, 8 skipped, 2 xfailed, 616 warnings, 1 error in 1997.86s (0:33:17) =
+```
+
+nixos x86_64
