@@ -1,64 +1,15 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotty: 2.0.0-alpha.3 -> 1.2.0
-Date: Sat, 29 May 2021 20:50:25 +0000
-Message-ID: <124898.patch.5a8cd34dba52@nixpkgs.nixlore.dev>
-In-Reply-To: <124898@nixpkgs.nixlore.dev>
-References: <124898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] cargo-raze: fix darwin
+Date: Sat, 29 May 2021 20:50:27 +0000
+Message-ID: <124834.merged.1622321427@nixpkgs.nixlore.dev>
+In-Reply-To: <124834@nixpkgs.nixlore.dev>
+References: <124834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124898/commits/5a8cd34dba52fc35d25e24f41a17069e2254e609
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124834
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-new upstream, versioning scheme changed back to v 1.x
----
- pkgs/servers/gotty/default.nix | 28 +++++++++++++++++-----------
- 1 file changed, 17 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/servers/gotty/default.nix b/pkgs/servers/gotty/default.nix
-index 7bd09569248f..58335c79fe95 100644
---- a/pkgs/servers/gotty/default.nix
-+++ b/pkgs/servers/gotty/default.nix
-@@ -1,23 +1,29 @@
--{ lib, buildGoPackage, fetchFromGitHub }:
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "gotty";
--  version = "2.0.0-alpha.3";
--  rev = "v${version}";
--
--  goPackagePath = "github.com/yudai/gotty";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
--    inherit rev;
--    owner = "yudai";
-+    owner = "sorenisanerd";
-     repo = "gotty";
--    sha256 = "1vhhs7d4k1vpkf2k69ai2r3bp3zwnwa8l9q7vza0rck69g4nmz7a";
-+    rev = "v${version}";
-+    sha256 = "06ngxnblwkmiln9bxikg9q2wdlh45481pnz87bpsw2r7hc69bv9n";
-   };
- 
-+  vendorSha256 = "0mzf5209r3fzqf9q98j3b2cdzvfa3kg62xn0spx5zr6nabmhaa79";
-+
-+  # upstream did not update the tests, so they are broken now
-+  # https://github.com/sorenisanerd/gotty/issues/13
-+  doCheck = false;
-+
-   meta = with lib; {
-     description = "Share your terminal as a web application";
--    homepage = "https://github.com/yudai/gotty";
--    maintainers = with maintainers; [ ];
-+    homepage = "https://github.com/sorenisanerd/gotty";
-+    maintainers = with maintainers; [ prusnak ];
-     license = licenses.mit;
-   };
- }
+Merged into release-21.05 as 8dc1b48597eb4f38b324aae56098a664149ab94c.
