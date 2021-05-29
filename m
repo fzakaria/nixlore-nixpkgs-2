@@ -1,75 +1,47 @@
 From: "Niko Pavlinek" <niko.pavlinek@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] natural-docs: init at 2.1.1
-Date: Sat, 29 May 2021 15:14:10 +0000
-Message-ID: <124880.patch.42aa9864063e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: nipav -> nkpvk
+Date: Sat, 29 May 2021 15:14:11 +0000
+Message-ID: <124880.patch.4b0c3de58c8e@nixpkgs.nixlore.dev>
 In-Reply-To: <124880@nixpkgs.nixlore.dev>
 References: <124880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124880/commits/42aa9864063ed00dc1196619de82491eb744dcbd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124880/commits/4b0c3de58c8e4b4c8275ad934f2fcbc4c0bd5f9f
 X-GitHub-Login: npavlinek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/natural-docs/default.nix             | 36 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/misc/natural-docs/default.nix
+ maintainers/maintainer-list.nix           | 4 ++--
+ pkgs/applications/misc/yokadi/default.nix | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/natural-docs/default.nix b/pkgs/applications/misc/natural-docs/default.nix
-new file mode 100644
-index 000000000000..15816b669286
---- /dev/null
-+++ b/pkgs/applications/misc/natural-docs/default.nix
-@@ -0,0 +1,36 @@
-+{ stdenv, fetchzip, makeWrapper, mono, lib }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "natural-docs";
-+  version = "2.1.1";
-+
-+  src = fetchzip {
-+    url = "https://naturaldocs.org/download/natural_docs/${version}/Natural_Docs_${version}.zip";
-+    sha256 = "03fizjgvhiw3lqyykqw1whdh97xyiy3f226c1348ll61ryjxamqw";
-+  };
-+
-+  dontPatch = true;
-+  dontConfigure = true;
-+  dontBuild = true;
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp -r . $out/
-+    makeWrapper ${mono}/bin/mono $out/bin/NaturalDocs --add-flags "$out/NaturalDocs.exe"
-+  '';
-+
-+  meta = with lib; {
-+    description = "Documentation generator for multiple programming languages.";
-+    longDescription = ''
-+      Natural Docs is an open source documentation generator for multiple
-+      programming languages. You document your code in a natural syntax that
-+      reads like plain English. Natural Docs then scans your code and builds
-+      high-quality HTML documentation from it.
-+    '';
-+    homepage = "https://naturaldocs.org";
-+    license = licenses.agpl3Only;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 69b94bd7d001..470674d1669c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7297,9 +7297,9 @@
+     githubId = 3159451;
+     name = "Nicolas Schneider";
+   };
+-  nipav = {
++  nkpvk = {
+     email = "niko.pavlinek@gmail.com";
+-    github = "nipav";
++    github = "nkpvk";
+     githubId = 16385648;
+     name = "Niko Pavlinek";
+   };
+diff --git a/pkgs/applications/misc/yokadi/default.nix b/pkgs/applications/misc/yokadi/default.nix
+index e31a69963ff0..20defe419880 100644
+--- a/pkgs/applications/misc/yokadi/default.nix
++++ b/pkgs/applications/misc/yokadi/default.nix
+@@ -24,6 +24,6 @@ buildPythonApplication rec {
+     description = "A command line oriented, sqlite powered, todo-list";
+     homepage = "https://yokadi.github.io/index.html";
+     license = licenses.gpl3Plus;
+-    maintainers = [ maintainers.nipav ];
 +    maintainers = [ maintainers.nkpvk ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 646bed9aba69..199f69e5b03f 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25369,6 +25369,8 @@ in
- 
-   natron = callPackage ../applications/video/natron { };
- 
-+  natural-docs = callPackage ../applications/misc/natural-docs { };
-+
-   neocomp  = callPackage ../applications/window-managers/neocomp { };
- 
-   newsflash = callPackage ../applications/networking/feedreaders/newsflash { };
+   };
+ }
