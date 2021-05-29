@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] virt-manager: fix missing cdrtools
-Date: Sat, 29 May 2021 18:37:15 +0000
-Message-ID: <124821.merged.1622313435@nixpkgs.nixlore.dev>
-In-Reply-To: <124821@nixpkgs.nixlore.dev>
-References: <124821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] sageWithDoc: fix documentation symlinks
+Date: Sat, 29 May 2021 18:41:06 +0000
+Message-ID: <124886.c850880587@nixpkgs.nixlore.dev>
+In-Reply-To: <124886@nixpkgs.nixlore.dev>
+References: <124886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124821
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124886#issuecomment-850880587
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as e7f90ce89ce3e0f319953ad81c2a17a0aa7ba7d5.
+Result of `nixpkgs-review pr 124886` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- sageWithDoc
