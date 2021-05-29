@@ -1,17 +1,21 @@
-From: "ari-becker" <ari-becker@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saml2aws: 2.28.0 -> 2.28.3
-Date: Sat, 29 May 2021 09:25:33 +0000
-Message-ID: <115558.c850802955@nixpkgs.nixlore.dev>
-In-Reply-To: <115558@nixpkgs.nixlore.dev>
-References: <115558@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi 3B is missing wlan0 interface
+Date: Sat, 29 May 2021 17:29:22 +0000
+Message-ID: <115652.c850869276@nixpkgs.nixlore.dev>
+In-Reply-To: <115652@nixpkgs.nixlore.dev>
+References: <115652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115558#issuecomment-850802955
-X-GitHub-Login: ari-becker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115652#issuecomment-850869276
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ari-becker Could you able to make a PR to fix it?
+I'm also seeing this issue.
 
-@ryantm See linked pull request, I've left it as a draft since I'm not even sure how to test it locally on my machine to find e.g. `vendorSha256` (so it's currently `lib.fakeSha256` which obviously can't be merged) (I'm still quite new to packaging for nixpkgs).
+The overlay proposed in the original post solves the problem for me, but #122583 doesn't. As firmware-linux-nonfree 2021-05-11 contains [the fix](https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/commit/?id=58825f74eb0156822065c449a770644a69044d88) mentioned by @kwohlfahrt, it probably doesn't solve the issue?
+
+Also tested current `main` branch of linux-firmware `f8462923ed8fc874f770b8c6dfad49d39b381f14` and it doesn't fix the issue as well.
+
+Edit: oops just noticed that basically everything I said was already reported, sorry.
