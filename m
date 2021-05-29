@@ -1,17 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python3Packages.websockets: 8.1 -> 9.1
-Date: Sat, 29 May 2021 00:43:30 +0000
-Message-ID: <123283.c850737846@nixpkgs.nixlore.dev>
-In-Reply-To: <123283@nixpkgs.nixlore.dev>
-References: <123283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/wireguard: Remove .path systemd unit for privkey
+Date: Sat, 29 May 2021 00:44:15 +0000
+Message-ID: <123270.r671697878@nixpkgs.nixlore.dev>
+In-Reply-To: <123270@nixpkgs.nixlore.dev>
+References: <123270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123283#issuecomment-850737846
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123270#pullrequestreview-671697878
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The constant-time comparison should be fairly trivial to backport for stable branch(es).
+Approved.
 
-https://github.com/aaugustin/websockets/commit/547a26b685d08cac0aa64e5e65f7867ac0ea9bc0
+two people saying this works is fine by me.
+
+Don't see anything glaringly wrong with changes :)
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
