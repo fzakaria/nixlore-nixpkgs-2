@@ -1,15 +1,15 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] xpra: Add NVENC support
-Date: Sat, 29 May 2021 01:39:53 +0000
-Message-ID: <124829.merged.1622252393@nixpkgs.nixlore.dev>
-In-Reply-To: <124829@nixpkgs.nixlore.dev>
-References: <124829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.uproot: init at 4.0.8
+Date: Sat, 29 May 2021 01:45:21 +0000
+Message-ID: <124557.c850747769@nixpkgs.nixlore.dev>
+In-Reply-To: <124557@nixpkgs.nixlore.dev>
+References: <124557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124557#issuecomment-850747769
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 25115a31d7031f85c6b32f448808affc1fa41d63.
+@GrahamcOfBorg build python38Packages.uproot python39Packages.uproot
