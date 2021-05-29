@@ -1,15 +1,23 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] matrix-appservice-irc, matrix-appservice-slack, mx-puppet-discord: set pname
-Date: Sat, 29 May 2021 00:30:08 +0000
-Message-ID: <124200.merged.1622248208@nixpkgs.nixlore.dev>
-In-Reply-To: <124200@nixpkgs.nixlore.dev>
-References: <124200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] virt-manager: fix missing cdrtools
+Date: Sat, 29 May 2021 00:30:23 +0000
+Message-ID: <124408.rc641863937@nixpkgs.nixlore.dev>
+In-Reply-To: <124408.patch.902ce1df42ad@nixpkgs.nixlore.dev>
+References: <124408@nixpkgs.nixlore.dev> <124408.patch.902ce1df42ad@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124408#discussion_r641863937
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d30560c25b639934f92fdf5f53676e1692f0d9fc.
+> diff --git a/pkgs/applications/virtualization/virt-manager/default.nix b/pkgs/applications/virtualization/virt-manager/default.nix
+> @@ -34,7 +34,7 @@ python3Packages.buildPythonApplication rec {
+>  
+>    propagatedBuildInputs = with python3Packages;
+>      [
+
+```suggestion
+  propagatedBuildInputs = with python3Packages; [
+```
