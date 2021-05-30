@@ -1,35 +1,25 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "alex5nader" <alex5nader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: go: Add an abstraction to fetch Go modules
-Date: Sun, 30 May 2021 20:42:54 +0000
-Message-ID: <124993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpulseaudio: preserve vapi files
+Date: Sun, 30 May 2021 20:44:37 +0000
+Message-ID: <124913.rc642126221@nixpkgs.nixlore.dev>
+In-Reply-To: <124913.rc642006481@nixpkgs.nixlore.dev>
+References: <124913@nixpkgs.nixlore.dev> <124913.rc642006481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124993
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124913#discussion_r642126221
+X-GitHub-Login: alex5nader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is basically the equivalent of #112500 for Go: Compiling non-Go packages that include Go code (possibly in a vendored subproject) that use vendored Go modules that we need to fetch using `go mod vendor`. An example (that prompted me to create this issue) can be seen in #124992.
+> diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
+> @@ -111,7 +111,9 @@ stdenv.mkDerivation rec {
+>      ];
+>  
+>    postInstall = lib.optionalString libOnly ''
+> -    rm -rf $out/{bin,share,etc,lib/{pulse-*,systemd}}
+> +    find $out/share -maxdepth 1 -mindepth 1 ! -name "vala" -prune -exec rm -r {} \;
+> +    find $out/share/vala -maxdepth 1 -mindepth 1 ! -name "vapi" -prune -exec rm -r {} \;
+> +    rm -rf $out/{bin,etc,lib/{pulse-*,systemd}}
 
-It would be nice if we had a function like this for Go:
-```
-cargoDeps = rustPlatform.fetchCargoTarball {
-  inherit src;
-  sourceRoot = "...";
-  name = "${pname}-${version}";
-  hash = "...";
-};
-```
-
-The current code for the fixed-output derivation that fetches vendored Go modules:
-https://github.com/NixOS/nixpkgs/blob/b3498236fdb615a6fe30f8f96a88dfcf6f6e1c89/pkgs/development/go-modules/generic/default.nix#L48-L119
-
-I'm not familiar with Go or our Nixpkgs abstractions for it but it seems that if we convert `go-modules` into a function than we should be able to use it outside of `buildGoModule` and use something like this:
-```
-rm -rf $vendor
-cp -r --reflink=auto ${go-modules} $vendor
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/124993
+I've realized that this -f flag is because `$out/lib/systemd` is only present when systemd support is enabled. -f prevents the build from failing if it isn't. We can either keep the -f flag or remove it and add something like `[ -d $out/lib/systemd ] && rm -r $out/lib/systemd`.
