@@ -1,26 +1,32 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos testing framework doesn't produce log.html anymore
-Date: Sun, 30 May 2021 18:43:11 +0000
-Message-ID: <124988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytube: 10.8.2 -> 10.8.3
+Date: Sun, 30 May 2021 18:44:53 +0000
+Message-ID: <124989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124988
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124989
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-nixos testing framework doesn't produce log.html anymore
 
-**To Reproduce**
-1. `nix-build ./nixos/tests/login.nix` (on release-21.05 branch).
-2. The `./result` is missing the log.html file.
+###### Motivation for this change
+https://github.com/pytube/pytube/releases/tag/v10.8.3
 
-**Expected behavior**
-Last time I ran NixOS tests (probably years ago!) there was a log.html file in the output, and the nixos manual also documents the existence of log.html: https://nixos.org/manual/nixos/stable/#sec-running-nixos-tests.
+###### Things done
 
-**Notify maintainers**
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/124988
+GitHub: https://github.com/NixOS/nixpkgs/pull/124989
+base-commit: e258fb845d491cbd3e9b8c19f5b2a27fd8e8230c
