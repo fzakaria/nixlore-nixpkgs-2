@@ -1,23 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] lowdown: fix aarch64-darwin by removing deprecated sandbox
-Date: Sun, 30 May 2021 23:31:38 +0000
-Message-ID: <125004.rc642143667@nixpkgs.nixlore.dev>
-In-Reply-To: <125004.patch.47c2be0ad02b@nixpkgs.nixlore.dev>
-References: <125004@nixpkgs.nixlore.dev> <125004.patch.47c2be0ad02b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frogatto: unstable-2018-12-18 -> unstable-2021-05-24, unbreak
+Date: Sun, 30 May 2021 23:32:48 +0000
+Message-ID: <125006.r671875003@nixpkgs.nixlore.dev>
+In-Reply-To: <125006@nixpkgs.nixlore.dev>
+References: <125006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125004#discussion_r642143667
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125006#pullrequestreview-671875003
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/lowdown/default.nix b/pkgs/tools/typesetting/lowdown/default.nix
-> @@ -24,12 +24,20 @@ stdenv.mkDerivation rec {
->    '';
->  
->    # Fix lib extension so that fixDarwinDylibNames detects it
-> -  postInstall = lib.optionalString stdenv.isDarwin ''
-> +  postInstall = lib.optionalString (stdenv.isDarwin && !stdenv.isAarch64) ''
+Approved.
 
-Just curious: Is aarch64-darwin somehow different here or does fixDarwinDylibNames work differerntly?
+diff LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
