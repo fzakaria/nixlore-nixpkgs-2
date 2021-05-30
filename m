@@ -1,37 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] keycloak: 13.0.0 -> 13.0.1
-Date: Sun, 30 May 2021 07:41:58 +0000
-Message-ID: <124945.patch.b3197b13342f@nixpkgs.nixlore.dev>
-In-Reply-To: <124945@nixpkgs.nixlore.dev>
-References: <124945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.fastparquet: 0.5.0 -> 0.6.3
+Date: Sun, 30 May 2021 07:53:29 +0000
+Message-ID: <124862.rc642036868@nixpkgs.nixlore.dev>
+In-Reply-To: <124862.patch.f76cf135cf94@nixpkgs.nixlore.dev>
+References: <124862@nixpkgs.nixlore.dev> <124862.patch.f76cf135cf94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124945/commits/b3197b13342f8dd547cb0d55f694ddef530f16cb
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124862#discussion_r642036868
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 153eed52048365b0c91be1346dd566a41710eb69)
----
- pkgs/servers/keycloak/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/cramjam/default.nix b/pkgs/development/python-modules/cramjam/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +  cargoDeps = rustPlatform.importCargoLock {
+> +    lockFile = ./Cargo.lock;
+> +  };
+> +
+> +  nativeBuildInputs = with rustPlatform; [ cargoSetupHook maturinBuildHook ];
+> +  buildInputs = lib.optional stdenv.isDarwin [ libiconv ];
+> +  dontUseSetuptoolsBuild = true;
 
-diff --git a/pkgs/servers/keycloak/default.nix b/pkgs/servers/keycloak/default.nix
-index 3138a68a9bcf..9788e04ac445 100644
---- a/pkgs/servers/keycloak/default.nix
-+++ b/pkgs/servers/keycloak/default.nix
-@@ -18,11 +18,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname   = "keycloak";
--  version = "13.0.0";
-+  version = "13.0.1";
- 
-   src = fetchzip {
-     url    = "https://github.com/keycloak/keycloak/releases/download/${version}/keycloak-${version}.zip";
--    sha256 = "sha256-jpjAPldmJkyXGsokw9MO1u0VysYBXeQ8MamEPWvBGvs=";
-+    sha256 = "sha256-81i8Yf9rEuHtUDqYThUCn0/Lb9YokRi4tGi/Ooyyxr8=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+`format = "pyproject";` instead (this will become the new default)
