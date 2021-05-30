@@ -1,41 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.05]_ocamlPackages.uri:_4.0?= =?utf-8?q?.0_=E2=86=92_4.2.0?=
-Date: Sun, 30 May 2021 14:53:22 +0000
-Message-ID: <124962.c851012572@nixpkgs.nixlore.dev>
-In-Reply-To: <124962@nixpkgs.nixlore.dev>
-References: <124962@nixpkgs.nixlore.dev>
+Subject: Unityhub: no more splashscreen (regression) and no .desktop file
+Date: Sun, 30 May 2021 14:54:52 +0000
+Message-ID: <124967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124962#issuecomment-851012572
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124967
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124962` at 69220c99 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+Since my last upgrade (from unstable 5ff6700bb82 to unstable 83d907fd760) unityhub does not display a splashscreen anymore when starting a project, the image is not found:
 
-  5 packages built successfully:
+![image](https://user-images.githubusercontent.com/2164118/120104469-d59a3980-c154-11eb-881e-445aab54025d.png)
 
-- dune-release
-- libbap
-- python38Packages.bap
-- python39Packages.bap
-- stog
+Before, a nice picture was displayed. Also, unityhub does not have any .desktop file, meaning that I need to start it from command line directly. Note that unityhub still works even without this.
 
---------
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install unityhub, and run it (via command line since there is no .desktop)
+2. Start a project
+3. While loading the project no splash screen is displayed
 
-Result of `nixpkgs-review pr 124962` at 69220c99 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Notify maintainers**
 
-  1 package failed to build:
+@tesq0
 
-- stog <https://gist.github.com/65d2e426d38afaf41c2ffe6cb7d5ba9e>
-
-  4 packages built successfully:
-
-- dune-release
-- libbap
-- python38Packages.bap
-- python39Packages.bap
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/124967
