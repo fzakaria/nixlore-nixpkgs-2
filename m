@@ -1,13 +1,13 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] gnomeExtensions: Some more cleanup
-Date: Sun, 30 May 2021 13:44:23 +0000
-Message-ID: <124315.rc642078976@nixpkgs.nixlore.dev>
-In-Reply-To: <124315.patch.bffbf4617a1b@nixpkgs.nixlore.dev>
-References: <124315@nixpkgs.nixlore.dev> <124315.patch.bffbf4617a1b@nixpkgs.nixlore.dev>
+Date: Sun, 30 May 2021 13:56:38 +0000
+Message-ID: <124315.rc642080603@nixpkgs.nixlore.dev>
+In-Reply-To: <124315.rc642078976@nixpkgs.nixlore.dev>
+References: <124315@nixpkgs.nixlore.dev> <124315.rc642078976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315#discussion_r642078976
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124315#discussion_r642080603
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        remove-dropdown-arrows = throw "gnomeExtensions.remove-dropdown-arrows removed since 2021-05-25: The extensions has not seen an update sine GNOME 3.34. Furthermore, the functionality it provides is obsolete as of GNOME 40.";
 > +      topicons-plus = throw "gnomeExtensions.topicons-plus removed since 2021-25-29: Upstream has abandoned it";
 
-There is a PR to enable GNOME 40 support (https://github.com/NixOS/nixpkgs/pull/123392)
+Upstream says they don't maintain the project actively anymore. There won't ever be wayland support and they suggest switching to https://github.com/ubuntu/gnome-shell-extension-appindicator instead. But if you are willing to maintain it nevertheless with the patches on top, I can of course keep it in.
