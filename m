@@ -1,15 +1,19 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halide: Fix build
-Date: Sun, 30 May 2021 12:27:49 +0000
-Message-ID: <124952.c850992249@nixpkgs.nixlore.dev>
-In-Reply-To: <124952@nixpkgs.nixlore.dev>
-References: <124952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] babashka: 0.4.1 -> 0.4.3
+Date: Sun, 30 May 2021 12:30:25 +0000
+Message-ID: <124934.r671825232@nixpkgs.nixlore.dev>
+In-Reply-To: <124934@nixpkgs.nixlore.dev>
+References: <124934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124952#issuecomment-850992249
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124934#pullrequestreview-671825232
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @markuskowa
+Approved.
+
+`nixpkgs-review` happy for me, nixos x86_64. Fails on macos 10.15, but this is because graalvm 11 is broken there.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
