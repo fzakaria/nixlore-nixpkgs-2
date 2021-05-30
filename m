@@ -1,29 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dmd 2.095.1 -> 2.096.1
-Date: Sun, 30 May 2021 01:48:38 +0000
-Message-ID: <124758.rc642005083@nixpkgs.nixlore.dev>
-In-Reply-To: <124758.patch.d7d8972abd1a@nixpkgs.nixlore.dev>
-References: <124758@nixpkgs.nixlore.dev> <124758.patch.d7d8972abd1a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] welle-io: 2.2 -> 2.3
+Date: Sun, 30 May 2021 01:49:04 +0000
+Message-ID: <124893.merged.1622339344@nixpkgs.nixlore.dev>
+In-Reply-To: <124893@nixpkgs.nixlore.dev>
+References: <124893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124758#discussion_r642005083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124893
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/dmd/sourcebuild.nix b/pkgs/development/compilers/dmd/sourcebuild.nix
-> @@ -0,0 +1,173 @@
-> [...]
-> +          --set-default CC "${targetPackages.stdenv.cc}/bin/cc"
-> +
-> +      substitute ${dmdConfFile} "$out/bin/dmd.conf" --subst-var out
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Official reference compiler for the D language";
-> +    homepage = "http://dlang.org/";
-
-```suggestion
-    homepage = "https://dlang.org/";
-```
+Merged into master as d834ba44666b0f753dc99415134fefe5ff42eec7.
