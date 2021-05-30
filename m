@@ -1,21 +1,20 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "atopuzov" <atopuzov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 102: qemu-5.2.0: 7 advisories [8.2]
-Date: Sun, 30 May 2021 12:01:30 +0000
-Message-ID: <124667.c850988661@nixpkgs.nixlore.dev>
-In-Reply-To: <124667@nixpkgs.nixlore.dev>
-References: <124667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.solo-python: 0.0.27 -> 0.0.30
+Date: Sun, 30 May 2021 12:03:53 +0000
+Message-ID: <124949.c850988968@nixpkgs.nixlore.dev>
+In-Reply-To: <124949@nixpkgs.nixlore.dev>
+References: <124949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124667#issuecomment-850988661
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124949#issuecomment-850988968
+X-GitHub-Login: atopuzov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CVE-2020-35517: https://github.com/NixOS/nixpkgs/blob/76ed24ceab9ec8b520f977a2803181f0c1d86b4d/pkgs/applications/virtualization/qemu/default.nix#L98
-CVE-2021-3416: https://github.com/NixOS/nixpkgs/blob/76ed24ceab9ec8b520f977a2803181f0c1d86b4d/pkgs/applications/virtualization/qemu/default.nix#L123
-CVE-2021-3409: https://github.com/NixOS/nixpkgs/blob/76ed24ceab9ec8b520f977a2803181f0c1d86b4d/pkgs/applications/virtualization/qemu/default.nix#L173
-CVE-2021-20263: https://github.com/NixOS/nixpkgs/blob/76ed24ceab9ec8b520f977a2803181f0c1d86b4d/pkgs/applications/virtualization/qemu/default.nix#L113
-CVE-2021-3392: https://github.com/NixOS/nixpkgs/blob/76ed24ceab9ec8b520f977a2803181f0c1d86b4d/pkgs/applications/virtualization/qemu/default.nix#L198
-
-Leaving just CVE-2021-3507 and CVE-2021-20203 which I'll look at.
+```
+# nix-prefetch-url https://files.pythonhosted.org/packages/source/s/solo-python/solo-python-0.0.30.tar.gz
+[0.0 MiB DL]
+path is '/nix/store/ckrd939qbh1sby35s74xinfynqigzwdr-solo-python-0.0.30.tar.gz'
+0hr4w33m5kf23vyq6advlmyhjqp3i7p34y6iqy61mc06a0zxq9yv
+```
