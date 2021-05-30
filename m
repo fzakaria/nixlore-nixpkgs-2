@@ -1,29 +1,31 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Fixing Libiio build
-Date: Sun, 30 May 2021 23:16:15 +0000
-Message-ID: <124951.rc642141834@nixpkgs.nixlore.dev>
-In-Reply-To: <124951@nixpkgs.nixlore.dev>
-References: <124951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plex: 1.23.0.4482-62106842a -> 1.23.1.4602-280ab6053
+Date: Sun, 30 May 2021 23:19:40 +0000
+Message-ID: <125005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951#discussion_r642141834
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125005
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libiio/cmake-fix-libxml2-find-package.patch b/pkgs/development/libraries/libiio/cmake-fix-libxml2-find-package.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- a/CMakeLists.txt	2021-05-30 13:46:22.256040282 +0200
-> ++++ b/CMakeLists.txt	2021-05-30 14:15:42.530181216 +0200
-> +@@ -333,7 +333,7 @@
-> + # So, try first to find the CMake module provided by libxml2 package, then fallback
-> + # on the CMake's FindLibXml2.cmake module (which can lack some definition, especially
-> + # in static build case).
-> +-find_package(LibXml2 QUIET NO_MODULE)
-> ++find_package(LibXml2 QUIET MODULE)
+###### Motivation for this change
+Version bump. x86_64 tested through use, I cannot comment on whether aarch64 is still any good but i don't see why it wouldn't be.
 
-Would that not be an issue with libxml2 itself?
+###### Things done
 
-I do see the config present at /nix/store/7xd3qxnfqd9gy2wxd5i4q2v4r9201imm-libxml2-2.9.12-dev/lib/cmake/libxml2/libxml2-config.cmake
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125005
+base-commit: 6094bec3c3cb811800f6f71a8951328487b6df8c
