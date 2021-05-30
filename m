@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mechanicalsoup: 1.0.0 -> 1.1.0
-Date: Sun, 30 May 2021 17:17:01 +0000
-Message-ID: <124978.rc642104324@nixpkgs.nixlore.dev>
-In-Reply-To: <124978.patch.794d93115634@nixpkgs.nixlore.dev>
-References: <124978@nixpkgs.nixlore.dev> <124978.patch.794d93115634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] btrfs-progs: build from source, not release tarball
+Date: Sun, 30 May 2021 17:17:35 +0000
+Message-ID: <124974.rc642104387@nixpkgs.nixlore.dev>
+In-Reply-To: <124974.patch.5604558e8c6d@nixpkgs.nixlore.dev>
+References: <124974@nixpkgs.nixlore.dev> <124974.patch.5604558e8c6d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124978#discussion_r642104324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124974#discussion_r642104387
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mechanicalsoup/default.nix b/pkgs/development/python-modules/mechanicalsoup/default.nix
-> @@ -0,0 +1,53 @@
+> diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
+> @@ -1,29 +1,57 @@
 > [...]
-> +
-> +  pythonImportsCheck = [ "mechanicalsoup" ];
-> +
-> +  meta = with lib; {
-> +    description = "A Python library for automating interaction with websites";
-> +    homepage = "https://github.com/hickford/MechanicalSoup";
-> +    license = licenses.mit;
-> +    maintainers = [ maintainers.jgillich ];
+>  
+> -  # gcc bug with -O1 on ARM with gcc 4.8
+> -  # This should be fine on all platforms so apply universally
+> -  postPatch = "sed -i s/-O1/-O2/ configure";
+> +  preConfigure = ''
+> +    patchShebangs autogen.sh
+> +    sh autogen.sh
+> +  '';
 
-Maybe add yourself as a maintainer?
+Can we simplify this with autoreconfHook?
