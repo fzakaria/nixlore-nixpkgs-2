@@ -1,12 +1,12 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 102: graphviz-2.32.0: 1 advisory [7.8]
-Date: Sun, 30 May 2021 18:41:09 +0000
-Message-ID: <124637.closed.1622400069@nixpkgs.nixlore.dev>
-In-Reply-To: <124637@nixpkgs.nixlore.dev>
-References: <124637@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 102: graphviz-2.42.2: 1 advisory [7.8]
+Date: Sun, 30 May 2021 18:42:00 +0000
+Message-ID: <124638.closed.1622400120@nixpkgs.nixlore.dev>
+In-Reply-To: <124638@nixpkgs.nixlore.dev>
+References: <124638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124638
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
