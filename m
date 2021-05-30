@@ -1,32 +1,27 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "kwohlfahrt" <kwohlfahrt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update nixos/modules/virtualisation/libvirtd.nix
-Date: Sun, 30 May 2021 09:58:44 +0000
-Message-ID: <124947.patch.964fc7cfef94@nixpkgs.nixlore.dev>
-In-Reply-To: <124947@nixpkgs.nixlore.dev>
-References: <124947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] quartus: version bump and allow overrides of unwrapped package
+Date: Sun, 30 May 2021 10:00:21 +0000
+Message-ID: <124906.rc642051428@nixpkgs.nixlore.dev>
+In-Reply-To: <124906.rc642005390@nixpkgs.nixlore.dev>
+References: <124906@nixpkgs.nixlore.dev> <124906.rc642005390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124947/commits/964fc7cfef94bd598d816979a4ca1a42d9753d23
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124906#discussion_r642051428
+X-GitHub-Login: kwohlfahrt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Martin Weinelt <mweinelt@users.noreply.github.com>
----
- nixos/modules/virtualisation/libvirtd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/applications/editors/quartus-prime/quartus.nix b/pkgs/applications/editors/quartus-prime/quartus.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +
+> +  componentHashes = {
+> +    "arria_lite" = "140jqnb97vrxx6398cpgpw35zrrx3z5kv1x5gr9is1xdbnf4fqhy";
+> +    "cyclone" = "116kf69ryqcmlc2k8ra0v32jy7nrk7w4s5z3yll7h3c3r68xcsfr";
+> +    "cyclone10lp" = "07wpgx9bap6rlr5bcmr9lpsxi3cy4yar4n3pxfghazclzqfi2cyl";
+> +    "cyclonev" = "11baa9zpmmfkmyv33w1r57ipf490gnd3dpi2daripf38wld8lgak";
+> +    "max" = "1zy2d42dqmn97fwmv4x6pmihh4m23jypv3nd830m1mj7jkjx9kcq";
+> +    "max10" = "1hvi9cpcjgbih3l6nh8x1vsp0lky5ax85jb2yqmzla80n7dl9ahs";
 
-diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-index 084ba0634797..61ebc3ab8cf2 100644
---- a/nixos/modules/virtualisation/libvirtd.nix
-+++ b/nixos/modules/virtualisation/libvirtd.nix
-@@ -160,7 +160,7 @@ in {
-       etc."qemu/bridge.conf".text = lib.concatMapStringsSep "\n" (e:
-         "allow ${e}") cfg.allowedBridges;
-       systemPackages = with pkgs; [ libressl.nc iptables cfg.package cfg.qemuPackage ];
--      etc.ethertypes.source = "${pkgs.iptables-nftables-compat}/etc/ethertypes";
-+      etc.ethertypes.source = "${pkgs.ebtables}/etc/ethertypes";
-     };
- 
-     boot.kernelModules = [ "tun" ];
+No, they must be downloaded manually through the webpage, after creating an account and agreeing to various T&Cs. I could make one that you can point at a download folder, but it can't run automatically, so would be of limited use I think.
