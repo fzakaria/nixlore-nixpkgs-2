@@ -1,41 +1,23 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_partman: 4.4.1 -> 4.5.1
-Date: Sun, 30 May 2021 23:31:20 +0000
-Message-ID: <125007.patch.29b5264841b5@nixpkgs.nixlore.dev>
-In-Reply-To: <125007@nixpkgs.nixlore.dev>
-References: <125007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lowdown: fix aarch64-darwin by removing deprecated sandbox
+Date: Sun, 30 May 2021 23:31:38 +0000
+Message-ID: <125004.rc642143667@nixpkgs.nixlore.dev>
+In-Reply-To: <125004.patch.47c2be0ad02b@nixpkgs.nixlore.dev>
+References: <125004@nixpkgs.nixlore.dev> <125004.patch.47c2be0ad02b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125007/commits/29b5264841b5c82a5bf81f335b306c3a10229849
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125004#discussion_r642143667
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-addressing CVE-2021-33204
----
- pkgs/servers/sql/postgresql/ext/pg_partman.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/typesetting/lowdown/default.nix b/pkgs/tools/typesetting/lowdown/default.nix
+> @@ -24,12 +24,20 @@ stdenv.mkDerivation rec {
+>    '';
+>  
+>    # Fix lib extension so that fixDarwinDylibNames detects it
+> -  postInstall = lib.optionalString stdenv.isDarwin ''
+> +  postInstall = lib.optionalString (stdenv.isDarwin && !stdenv.isAarch64) ''
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_partman.nix b/pkgs/servers/sql/postgresql/ext/pg_partman.nix
-index fb690e96328d..d2e7dd37be15 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_partman.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_partman.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pg_partman";
--  version = "4.4.1";
-+  version = "4.5.1";
- 
-   buildInputs = [ postgresql ];
- 
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     owner  = "pgpartman";
-     repo   = pname;
-     rev    = "refs/tags/v${version}";
--    sha256 = "sha256-jFG2Zna97FHZin2V3Cwy5JcdeFh09Yy/eoyHtcCorPA=";
-+    sha256 = "182yqvgcpgw99swn7w516f6d1bid2gnmf6dfsgmldx5viz0d6vi0";
-   };
- 
-   installPhase = ''
+Just curious: Is aarch64-darwin somehow different here or does fixDarwinDylibNames work differerntly?
