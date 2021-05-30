@@ -1,66 +1,18 @@
-From: "Austin Butler" <austinabutler@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kooha: 1.1.3 -> 1.2.1
-Date: Sun, 30 May 2021 02:19:56 +0000
-Message-ID: <124930.patch.8a6d0863c503@nixpkgs.nixlore.dev>
-In-Reply-To: <124930@nixpkgs.nixlore.dev>
-References: <124930@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] [Backport release-21.05] gitRepo: 2.14.5 -> 2.15.3
+Date: Sun, 30 May 2021 02:20:10 +0000
+Message-ID: <124931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124930/commits/8a6d0863c503521b045d27c2618dceb3788bd224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124931
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3d8311849e28a9fe1a174f6d83763b7172d23d4b)
----
- pkgs/applications/video/kooha/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+# Description
+Backport of #124904 to `release-21.05`.
 
-diff --git a/pkgs/applications/video/kooha/default.nix b/pkgs/applications/video/kooha/default.nix
-index 223ed132c928..6203041ed63e 100644
---- a/pkgs/applications/video/kooha/default.nix
-+++ b/pkgs/applications/video/kooha/default.nix
-@@ -1,17 +1,17 @@
- { lib, fetchFromGitHub, appstream-glib, desktop-file-utils, glib
--, gobject-introspection, gst_all_1, gtk3, libhandy, librsvg, meson, ninja
-+, gobject-introspection, gst_all_1, gtk4, libadwaita, librsvg, meson, ninja
- , pkg-config, python3, wrapGAppsHook }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "kooha";
--  version = "1.1.3";
-+  version = "1.2.1";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "SeaDve";
-     repo = "Kooha";
-     rev = "v${version}";
--    sha256 = "14lrx6wplvlk3cg3wij88h4ydp3m69pw7lvvzrq3j9qnh431bs36";
-+    sha256 = "1qwbzdn0n1nxcfci1bhhkfchdhw5yz74fdvsa84cznyyx2jils8w";
-   };
- 
-   buildInputs = [
-@@ -19,8 +19,8 @@ python3.pkgs.buildPythonApplication rec {
-     gobject-introspection
-     gst_all_1.gstreamer
-     gst_all_1.gst-plugins-base
--    gtk3
--    libhandy
-+    gtk4
-+    libadwaita
-     librsvg
-   ];
- 
-@@ -48,6 +48,10 @@ python3.pkgs.buildPythonApplication rec {
-     patchShebangs build-aux/meson/postinstall.py
-   '';
- 
-+  installCheckPhase = ''
-+    $out/bin/kooha --help
-+  '';
-+
-   meta = with lib; {
-     description = "Simple screen recorder";
-     homepage = "https://github.com/SeaDve/Kooha";
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124931
+base-commit: fb75a2a13fa521b07f891dac57eb9db656a00592
