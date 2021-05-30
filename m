@@ -1,60 +1,77 @@
 From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] python3Packages.pypresence: init at 4.2.0
-Date: Sun, 30 May 2021 16:18:36 +0000
-Message-ID: <124977.patch.f6122ba3ddc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] python3Packages.tilequant: init at 0.4.0.post0
+Date: Sun, 30 May 2021 16:18:37 +0000
+Message-ID: <124977.patch.8a395dec8276@nixpkgs.nixlore.dev>
 In-Reply-To: <124977@nixpkgs.nixlore.dev>
 References: <124977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124977/commits/f6122ba3ddc93043b7142ebc59a2d807a90dae4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124977/commits/8a395dec8276cc11c1d308464f6314a1da0c7da1
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pypresence/default.nix     | 21 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/development/python-modules/pypresence/default.nix
+ .../python-modules/tilequant/default.nix      | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tilequant/default.nix
 
-diff --git a/pkgs/development/python-modules/pypresence/default.nix b/pkgs/development/python-modules/pypresence/default.nix
+diff --git a/pkgs/development/python-modules/tilequant/default.nix b/pkgs/development/python-modules/tilequant/default.nix
 new file mode 100644
-index 000000000000..0fa188c0771a
+index 000000000000..90caab8ebef8
 --- /dev/null
-+++ b/pkgs/development/python-modules/pypresence/default.nix
-@@ -0,0 +1,21 @@
-+{ lib, buildPythonPackage, fetchPypi }:
++++ b/pkgs/development/python-modules/tilequant/default.nix
+@@ -0,0 +1,38 @@
++{ lib, buildPythonPackage, fetchFromGitHub, GitPython, click, ordered-set, pillow, sortedcollections }:
 +
++let
++  aikku93-tilequant = fetchFromGitHub {
++    owner = "SkyTemple";
++    repo = "aikku93-tilequant";
++    rev = "6604e0906edff384b6c8d4cde03e6601731f66fd";
++    sha256 = "0w19h3n2i0xriqsy0b0rifjgbv4hqd7gl78fw0cappkrdykij5r1";
++  };
++in
 +buildPythonPackage rec {
-+  pname = "pypresence";
-+  version = "4.2.0";
++  pname = "tilequant";
++  version = "0.4.0.post0";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1c8r7yxih5zp46qb9anq5s91pw2wr7d9d0nzcfh4l42x10c8lqal";
++  src = fetchFromGitHub {
++    owner = "SkyTemple";
++    repo = pname;
++    rev = version;
++    sha256 = "189af203iay3inj1bbgm3hh1fshn879bcm28ypbvfp27fy7j5b25";
 +  };
 +
-+  doCheck = false; # tests require internet connection
-+  pythonImportsCheck = [ "pypresence" ];
++  postPatch = ''
++    cp -R --no-preserve=mode ${aikku93-tilequant} __aikku93_tilequant
++  '';
++
++  buildInputs = [ GitPython ];
++  propagatedBuildInputs = [ click ordered-set pillow sortedcollections ];
++
++  doCheck = false; # there are no tests
++  pythonImportsCheck = [ "skytemple_tilequant" ];
 +
 +  meta = with lib; {
-+    homepage = "https://qwertyquerty.github.io/pypresence/html/index.html";
-+    description = "Discord RPC client written in Python";
-+    license = licenses.mit;
++    homepage = "https://github.com/SkyTemple/tilequant";
++    description = "Tool for quantizing image colors using tile-based palette restrictions";
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ xfix ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e808711b8624..cd900e8a3c02 100644
+index cd900e8a3c02..8f865b53404f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6102,6 +6102,8 @@ in {
+@@ -8284,6 +8284,8 @@ in {
+     inherit (pkgs) tiledb;
+   };
  
-   pyppeteer = callPackage ../development/python-modules/pyppeteer { };
- 
-+  pypresence = callPackage ../development/python-modules/pypresence { };
++  tilequant = callPackage ../development/python-modules/tilequant { };
 +
-   pyprind = callPackage ../development/python-modules/pyprind { };
+   tilestache = callPackage ../development/python-modules/tilestache { };
  
-   pyprof2calltree = callPackage ../development/python-modules/pyprof2calltree { };
+   timeago = callPackage ../development/python-modules/timeago { };
