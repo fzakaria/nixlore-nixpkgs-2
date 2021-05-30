@@ -1,62 +1,77 @@
 From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] python3Packages.skytemple-eventserver: init at 1.0.0
-Date: Sun, 30 May 2021 16:18:43 +0000
-Message-ID: <124977.patch.b8ba235a52d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] skytemple: init at 1.2.3
+Date: Sun, 30 May 2021 16:18:44 +0000
+Message-ID: <124977.patch.34d772c86881@nixpkgs.nixlore.dev>
 In-Reply-To: <124977@nixpkgs.nixlore.dev>
 References: <124977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124977/commits/b8ba235a52d9f2494fa820e9c8f25d2e2830d916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124977/commits/34d772c8688129ec3f43eb8dba0658175c8432cd
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../skytemple-eventserver/default.nix         | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/skytemple-eventserver/default.nix
+ pkgs/applications/misc/skytemple/default.nix | 38 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix              |  2 ++
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/applications/misc/skytemple/default.nix
 
-diff --git a/pkgs/development/python-modules/skytemple-eventserver/default.nix b/pkgs/development/python-modules/skytemple-eventserver/default.nix
+diff --git a/pkgs/applications/misc/skytemple/default.nix b/pkgs/applications/misc/skytemple/default.nix
 new file mode 100644
-index 000000000000..123f4ba6d853
+index 000000000000..a67d79f9bf90
 --- /dev/null
-+++ b/pkgs/development/python-modules/skytemple-eventserver/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchFromGitHub }:
++++ b/pkgs/applications/misc/skytemple/default.nix
+@@ -0,0 +1,38 @@
++{ lib, fetchFromGitHub, gobject-introspection, gtk3, gtksourceview3, wrapGAppsHook, python3Packages }:
 +
-+buildPythonPackage rec {
-+  pname = "skytemple-eventserver";
-+  version = "1.0.0";
++python3Packages.buildPythonApplication rec {
++  pname = "skytemple";
++  version = "1.2.3";
 +
 +  src = fetchFromGitHub {
 +    owner = "SkyTemple";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "1xcf7ljvi5ixhwx9rkg3hnwcyv4wsgd2yb6is11jffbrdp00j2bq";
++    sha256 = "0l2c4qngv58j6zkp0va6m96zksx8gqn3mjc3isqybfnhjr6nd3v9";
 +  };
 +
++  buildInputs = [ gobject-introspection gtk3 gtksourceview3 ];
++  nativeBuildInputs = [ gobject-introspection wrapGAppsHook ];
++  propagatedBuildInputs = with python3Packages; [
++    natsort
++    packaging
++    pycairo
++    pygal
++    pypresence
++    setuptools
++    skytemple-dtef
++    skytemple-eventserver
++    skytemple-files
++    skytemple-icons
++    skytemple-ssb-debugger
++  ];
++
 +  doCheck = false; # there are no tests
-+  pythonImportsCheck = [ "skytemple_eventserver" ];
 +
 +  meta = with lib; {
-+    homepage = "https://github.com/SkyTemple/skytemple-eventserver";
-+    description = "Websocket server that emits SkyTemple UI events";
++    homepage = "https://github.com/SkyTemple/skytemple";
++    description = "ROM hacking tool for Pokémon Mystery Dungeon Explorers of Sky";
 +    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ xfix ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8388e1346bdd..00b339af475f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7693,6 +7693,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bf0a7aee3ad9..6672b49c3c8d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8598,6 +8598,8 @@ in
+     tex = texlive.combined.scheme-small;
+   };
  
-   skytemple-dtef = callPackage ../development/python-modules/skytemple-dtef { };
- 
-+  skytemple-eventserver = callPackage ../development/python-modules/skytemple-eventserver { };
++  skytemple = callPackage ../applications/misc/skytemple {};
 +
-   skytemple-files = callPackage ../development/python-modules/skytemple-files { };
+   sleuthkit = callPackage ../tools/system/sleuthkit {};
  
-   skytemple-icons = callPackage ../development/python-modules/skytemple-icons { };
+   # Not updated upstream since 2018, doesn't support qt newer than 5.12
