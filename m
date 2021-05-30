@@ -1,45 +1,41 @@
-From: "Simon Bruder" <simon@sbruder.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vapoursynth: improve plugin dependency resolution
-Date: Sun, 30 May 2021 08:26:29 +0000
-Message-ID: <124946.patch.bad208a3e6f6@nixpkgs.nixlore.dev>
-In-Reply-To: <124946@nixpkgs.nixlore.dev>
-References: <124946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] keycloak: 13.0.0 -> 13.0.1
+Date: Sun, 30 May 2021 08:36:19 +0000
+Message-ID: <124945.c850963400@nixpkgs.nixlore.dev>
+In-Reply-To: <124945@nixpkgs.nixlore.dev>
+References: <124945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124946/commits/bad208a3e6f6c9db2be6945dd6c14c40e78e63ca
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124945#issuecomment-850963400
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some python packages (e.g. functools32) are conditionally disabled for
-certain interpreter versions by having them return null instead of a
-derivation. `getRecursivePropagatedBuildInputs` fails if such a package
-is part of the dependency tree. This commit makes it only recurse into
-derivations and ignore everything else.
+Result of `nixpkgs-review pr 124945` at b3197b13 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This also deduplicates the final plugin list to improve startup time.
+  2 packages built successfully:
 
-(cherry picked from commit 9b3a2e66b141733fe7cb5372f64d30b66445cccd)
----
- pkgs/development/libraries/vapoursynth/plugin-interface.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+- keycloak
+- nixos-install-tools
 
-diff --git a/pkgs/development/libraries/vapoursynth/plugin-interface.nix b/pkgs/development/libraries/vapoursynth/plugin-interface.nix
-index 55b2b03c893e..95df3c97747f 100644
---- a/pkgs/development/libraries/vapoursynth/plugin-interface.nix
-+++ b/pkgs/development/libraries/vapoursynth/plugin-interface.nix
-@@ -8,10 +8,11 @@ plugins: let
- 
-   getRecursivePropagatedBuildInputs = pkgs: lib.flatten
-     (map
--      (pkg: pkg.propagatedBuildInputs ++ (getRecursivePropagatedBuildInputs pkg.propagatedBuildInputs))
-+      (pkg: let cleanPropagatedBuildInputs = lib.filter lib.isDerivation pkg.propagatedBuildInputs;
-+        in cleanPropagatedBuildInputs ++ (getRecursivePropagatedBuildInputs cleanPropagatedBuildInputs))
-       pkgs);
- 
--  deepPlugins = plugins ++ (getRecursivePropagatedBuildInputs plugins);
-+  deepPlugins = lib.unique (plugins ++ (getRecursivePropagatedBuildInputs plugins));
- 
-   pluginsEnv = buildEnv {
-     name = "vapoursynth-plugins-env";
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/keycloak/default.nix:30:3:
+```
+   |
+30 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 124945` at b3197b13 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- keycloak
+- nixos-install-tools
