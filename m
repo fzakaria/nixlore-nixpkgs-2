@@ -1,37 +1,17 @@
-From: "xfnw" <xfnw@riseup.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] catgirl: 1.7 -> 1.8
-Date: Sun, 30 May 2021 01:49:27 +0000
-Message-ID: <124922.patch.e57ea488f9a1@nixpkgs.nixlore.dev>
-In-Reply-To: <124922@nixpkgs.nixlore.dev>
-References: <124922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zstd: 1.4.9 -> 1.5.0
+Date: Sun, 30 May 2021 01:49:54 +0000
+Message-ID: <124870.c850926121@nixpkgs.nixlore.dev>
+In-Reply-To: <124870@nixpkgs.nixlore.dev>
+References: <124870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124922/commits/e57ea488f9a1a729943ea332757c67d0aa442e63
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124870#issuecomment-850926121
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 645446afa518ac7ef939bab4393d74d8bf24a7e2)
----
- pkgs/applications/networking/irc/catgirl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@IvarWithoutBones if you do not allow maintainer pushes the rebase action does not work.
 
-diff --git a/pkgs/applications/networking/irc/catgirl/default.nix b/pkgs/applications/networking/irc/catgirl/default.nix
-index afc308039de1..d2e8e93d8534 100644
---- a/pkgs/applications/networking/irc/catgirl/default.nix
-+++ b/pkgs/applications/networking/irc/catgirl/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "catgirl";
--  version = "1.7";
-+  version = "1.8";
- 
-   src = fetchurl {
-     url = "https://git.causal.agency/catgirl/snapshot/${pname}-${version}.tar.gz";
--    sha256 = "sha256-3shSdeq4l6Y5DEJZEVMHAngp6vjnkPjzpLpcp407X/0=";
-+    sha256 = "0svpd2nqsr55ac98vczyhihs6pvgw7chspf6bdlwl98gch39dxif";
-   };
- 
-   nativeBuildInputs = [ ctags pkg-config ];
+/rebase staging
