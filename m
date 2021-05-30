@@ -1,20 +1,30 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [WIP] vscode-extensions: support multiple extension registries
-Date: Sun, 30 May 2021 00:41:23 +0000
-Message-ID: <121583.c850920168@nixpkgs.nixlore.dev>
-In-Reply-To: <121583@nixpkgs.nixlore.dev>
-References: <121583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] optparse-bash: Init at 2021-06-13
+Date: Sun, 30 May 2021 02:05:10 +0000
+Message-ID: <121937.rc642006269@nixpkgs.nixlore.dev>
+In-Reply-To: <121937.patch.7fc7a59e3c9c@nixpkgs.nixlore.dev>
+References: <121937@nixpkgs.nixlore.dev> <121937.patch.7fc7a59e3c9c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121583#issuecomment-850920168
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121937#discussion_r642006269
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.  Thanks to the Open VSX Registry API, it is possible to download the metadata of all the extensions available on Open VSX Registry within a few seconds.
-    https://open-vsx.org/swagger-ui/
-    There are currently 1131 packages inside the registry. Should they all be included?
-2.  Should `allowSubstitute = false` be specified for extensions that doesn't require special build process? The main bottleneck when building most of the extensions are downloading, either from the registry or from the binary cache.
-3.  Is there a VSCode Marketplace equivalence? I have heard of `extensionGallery.serviceUrl` and `extensionGallery.itemUrl`, but haven't found related documentation.
-    https://github.com/eclipse/openvsx/wiki/Using-Open-VSX-in-VS-Code
+> diff --git a/pkgs/development/libraries/optparse-bash/default.nix b/pkgs/development/libraries/optparse-bash/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +
+> +assert librarySed != null;
+> +assert libraryPrintf != null;
+> +assert libraryAwk != null;
+> +
+> +stdenvNoCC.mkDerivation {
+> +  pname = "optparse-bash-unstable";
+> +  version = "2017-06-11";
+
+```suggestion
+  pname = "optparse-bash";
+  version = "unstable-2017-06-11";
+```
