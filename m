@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] twine: add top-level entry
-Date: Sun, 30 May 2021 03:07:27 +0000
-Message-ID: <124932.merged.1622344047@nixpkgs.nixlore.dev>
-In-Reply-To: <124932@nixpkgs.nixlore.dev>
-References: <124932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zfsUnstable: 2.1.0-rc5 -> 2.1.0-rc6
+Date: Sun, 30 May 2021 03:12:26 +0000
+Message-ID: <124938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124932
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124938
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 04d804d0ab18c258149a54774b2c3fa232ffb8ac.
+###### Motivation for this change
+https://github.com/openzfs/zfs/releases/tag/zfs-2.1.0-rc6
+
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124938
+base-commit: dc932e9b3252570b96692843ff7194f6d1eea803
