@@ -1,27 +1,26 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pihole-ftl: init at 5.8.1
-Date: Sat, 29 May 2021 00:54:34 +0000
-Message-ID: <108055.rc641867030@nixpkgs.nixlore.dev>
-In-Reply-To: <108055.patch.53ae1b27db83@nixpkgs.nixlore.dev>
-References: <108055@nixpkgs.nixlore.dev> <108055.patch.53ae1b27db83@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] conduktor: init at 2.15.1
+Date: Sun, 30 May 2021 03:13:29 +0000
+Message-ID: <107642.rc642011329@nixpkgs.nixlore.dev>
+In-Reply-To: <107642.patch.365db22b059d@nixpkgs.nixlore.dev>
+References: <107642@nixpkgs.nixlore.dev> <107642.patch.365db22b059d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108055#discussion_r641867030
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107642#discussion_r642011329
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/pihole-ftl.nix b/nixos/modules/services/networking/pihole-ftl.nix
-> @@ -0,0 +1,107 @@
-> [...]
-> +        message = "pihole-ftl conflicts with dnsmasq";
-> +      }
-> +    ];
+> diff --git a/pkgs/applications/misc/conduktor/default.nix b/pkgs/applications/misc/conduktor/default.nix
+> @@ -0,0 +1,52 @@
+> +{ stdenv, lib, fetchzip, jdk11, unzip, makeWrapper, makeDesktopItem, copyDesktopItems }:
 > +
-> +    systemd.tmpfiles.rules = [
-> +      "d ${stateDir} 0700 pihole pihole - -"
-> +      "L+ ${confFile} - - - - ${confText}"
-> +      "f ${logFile} 0700 pihole pihole - -"
+> +stdenv.mkDerivation rec {
+> +  pname = "conduktor";
+> +  version = "2.14.4";
+> +
+> +  src = fetchzip {
+> +    url = "https://github.com/conduktor/builds/releases/download/v${version}/Conduktor-linux-${version}.zip";
 
-Will this grow indefinitely until the system it runs on comes to a crash from lack of disk space?
+Can we easily build from source?
