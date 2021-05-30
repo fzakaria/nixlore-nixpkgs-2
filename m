@@ -1,15 +1,33 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-21.05] lz4: patch CVE-2021-3520 and null pointer dereference
-Date: Sun, 30 May 2021 18:23:50 +0000
-Message-ID: <124976.c851040959@nixpkgs.nixlore.dev>
-In-Reply-To: <124976@nixpkgs.nixlore.dev>
-References: <124976@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libccd: fix pkgconfig file paths
+Date: Sun, 30 May 2021 18:25:27 +0000
+Message-ID: <124986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124976#issuecomment-851040959
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124986
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This sounds doable fast.  The branch will wait for x86_64-darwin now in any case, and in the current state I don't think this patch will slow it down (or the subsequent official release).
+###### Motivation for this change
+
+libccd has the common bug of assuming `CMAKE_INSTALL_*DIR` is relative. I have submitted the fix upstream, but don't have much hope of getting it merged because there have been no updates since 2018.
+
+cc @jtojnar
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124986
+base-commit: e258fb845d491cbd3e9b8c19f5b2a27fd8e8230c
