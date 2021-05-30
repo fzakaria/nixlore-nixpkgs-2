@@ -1,38 +1,139 @@
-From: "Mitsuhiro Nakamura" <m.nacamura@gmail.com>
+From: "Symphorien Gibol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] feedgnuplot: 1.51 -> 1.58
-Date: Sun, 30 May 2021 12:23:10 +0000
-Message-ID: <124951.patch.b9bf2ab44156@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] paperwork: 2.0.2 -> 2.0.3 and compile user manual
+Date: Sun, 30 May 2021 12:23:11 +0000
+Message-ID: <124951.patch.dc3054b4ae77@nixpkgs.nixlore.dev>
 In-Reply-To: <124951@nixpkgs.nixlore.dev>
 References: <124951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/b9bf2ab441561e68c7e0467ba267e76bec63fcfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/dc3054b4ae7763758392c3fa4c21142905c7b4cd
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/feedgnuplot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../office/paperwork/paperwork-gtk.nix        | 44 ++++++++++++++++---
+ pkgs/applications/office/paperwork/src.nix    | 14 +++++-
+ 2 files changed, 49 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/tools/graphics/feedgnuplot/default.nix b/pkgs/tools/graphics/feedgnuplot/default.nix
-index 768d65af0510..51d3e1e868da 100644
---- a/pkgs/tools/graphics/feedgnuplot/default.nix
-+++ b/pkgs/tools/graphics/feedgnuplot/default.nix
-@@ -11,13 +11,13 @@ in
+diff --git a/pkgs/applications/office/paperwork/paperwork-gtk.nix b/pkgs/applications/office/paperwork/paperwork-gtk.nix
+index e61968391913..8f1278d99266 100644
+--- a/pkgs/applications/office/paperwork/paperwork-gtk.nix
++++ b/pkgs/applications/office/paperwork/paperwork-gtk.nix
+@@ -13,10 +13,24 @@
+ , gettext
+ , gobject-introspection
+ , gdk-pixbuf
++, texlive
++, imagemagick
++, perlPackages
+ }:
  
- perlPackages.buildPerlPackage rec {
-   pname = "feedgnuplot";
--  version = "1.51";
-+  version = "1.58";
++let
++  documentation_deps = [
++    (texlive.combine {
++      inherit (texlive) scheme-small wrapfig was;
++    })
++    xvfb-run
++    imagemagick
++    perlPackages.Po4a
++  ];
++in
++
+ python3Packages.buildPythonApplication rec {
+-  inherit (import ./src.nix { inherit fetchFromGitLab; }) version src;
++  inherit (import ./src.nix { inherit fetchFromGitLab; }) version src sample_documents;
+   pname = "paperwork";
  
-   src = fetchFromGitHub {
-     owner = "dkogan";
-     repo = "feedgnuplot";
-     rev = "v${version}";
--    sha256 = "0npk2l032cnmibjj5zf3ii09mpxciqn32lx6g5bal91bkxwn7r5i";
-+    sha256 = "1qix4lwwyhqibz0a6q2rrb497rmk00v1fvmdyinj0dqmgjw155zr";
+   sourceRoot = "source/paperwork-gtk";
+@@ -52,9 +66,16 @@ python3Packages.buildPythonApplication rec {
+     for i in $site/data/paperwork_*.png; do
+       ln -s $i $site/icon/out;
+     done
++
++    export XDG_DATA_DIRS=$XDG_DATA_DIRS:${gnome.adwaita-icon-theme}/share
++    # build the user manual
++    PATH=$out/bin:$PATH PAPERWORK_TEST_DOCUMENTS=${sample_documents} make data
++    for i in src/paperwork_gtk/model/help/out/*.pdf; do
++      install -Dt $site/model/help/out $i
++    done
+   '';
+ 
+-  checkInputs = [ xvfb-run dbus.daemon ];
++  checkInputs = [ dbus.daemon ];
+ 
+   nativeBuildInputs = [
+     wrapGAppsHook
+@@ -62,7 +83,7 @@ python3Packages.buildPythonApplication rec {
+     (lib.getBin gettext)
+     which
+     gdk-pixbuf # for the setup hook
+-  ];
++  ] ++ documentation_deps;
+ 
+   buildInputs = [
+     gnome.adwaita-icon-theme
+@@ -78,13 +99,20 @@ python3Packages.buildPythonApplication rec {
+     makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
+   '';
+ 
+-  # A few parts of chkdeps need to have a display and a dbus session, so we not
+-  # only need to run a virtual X server + dbus but also have a large enough
+-  # resolution, because the Cairo test tries to draw a 200x200 window.
+-  preCheck = ''
++  checkPhase = ''
++    runHook preCheck
++
++    # A few parts of chkdeps need to have a display and a dbus session, so we not
++    # only need to run a virtual X server + dbus but also have a large enough
++    # resolution, because the Cairo test tries to draw a 200x200 window.
+     xvfb-run -s '-screen 0 800x600x24' dbus-run-session \
+       --config-file=${dbus.daemon}/share/dbus-1/session.conf \
+       $out/bin/paperwork-gtk chkdeps
++
++    # content of make test, without the dep on make install
++    python -m unittest discover --verbose -s tests
++
++    runHook postCheck
+   '';
+ 
+   propagatedBuildInputs = with python3Packages; [
+@@ -98,6 +126,8 @@ python3Packages.buildPythonApplication rec {
+     setuptools
+   ];
+ 
++  disallowedRequisites = documentation_deps;
++
+   meta = {
+     description = "A personal document manager for scanned documents";
+     homepage = "https://openpaper.work/";
+diff --git a/pkgs/applications/office/paperwork/src.nix b/pkgs/applications/office/paperwork/src.nix
+index 45c05cc4962e..72293ef3903f 100644
+--- a/pkgs/applications/office/paperwork/src.nix
++++ b/pkgs/applications/office/paperwork/src.nix
+@@ -1,12 +1,22 @@
+ {fetchFromGitLab}:
+ rec {
+-  version = "2.0.2";
++  version = "2.0.3";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     repo = "paperwork";
+     group = "World";
+     owner = "OpenPaperwork";
+     rev = version;
+-    sha256 = "1di7nnl8ywyiwfpl5m1kvip1m0hvijbmqmkdpviwqw7ajizrr1ly";
++    sha256 = "02c2ysca75j59v87n1axqfncvs167kmdr40m0f05asdh2akwrbi9";
    };
- 
-   outputs = [ "out" ];
++  sample_documents = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    repo = "paperwork-test-documents";
++    group = "World";
++    owner = "OpenPaperwork";
++    # https://gitlab.gnome.org/World/OpenPaperwork/paperwork/-/blob/master/paperwork-gtk/src/paperwork_gtk/model/help/screenshot.sh see TEST_DOCS_TAG
++    rev = "1.0";
++    sha256 = "155nhw2jmlgfi6c3wm241vrr3yma6lw85k9lxn844z96kyi7wbpr";
++  };
++
+ }
