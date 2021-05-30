@@ -1,59 +1,35 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] schismtracker: 20200412 -> 20210525
-Date: Sun, 30 May 2021 22:22:13 +0000
-Message-ID: <124996.patch.20b1b6e68ba4@nixpkgs.nixlore.dev>
-In-Reply-To: <124996@nixpkgs.nixlore.dev>
-References: <124996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfitter: remove `hardeningDisable = [ "format" ];`
+Date: Sun, 30 May 2021 22:28:33 +0000
+Message-ID: <124997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124996/commits/20b1b6e68ba4db1b39ac49280c0d83e811a5c19a
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124997
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/schismtracker/default.nix             | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/audio/schismtracker/default.nix b/pkgs/applications/audio/schismtracker/default.nix
-index 797d2c1d7337..7e276e072247 100644
---- a/pkgs/applications/audio/schismtracker/default.nix
-+++ b/pkgs/applications/audio/schismtracker/default.nix
-@@ -1,16 +1,21 @@
--{ lib, stdenv, fetchFromGitHub
-+{ lib
-+, stdenv
-+, fetchFromGitHub
- , autoreconfHook
--, alsaLib, python, SDL }:
-+, alsaLib
-+, python
-+, SDL
-+}:
- 
- stdenv.mkDerivation rec {
-   pname = "schismtracker";
--  version = "20200412";
-+  version = "20210525";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    sha256 = "1n6cgjiw3vkv7a1h1nki5syyjxjb6icknr9s049w2jrag10bxssn";
-+    sha256 = "06ybkbqry7f7lmzgwb9s7ipafshl5gdj98lcjsjkcbnywj8r9b3h";
-   };
- 
-   configureFlags = [ "--enable-dependency-tracking" ]
-@@ -23,8 +28,8 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Music tracker application, free reimplementation of Impulse Tracker";
-     homepage = "http://schismtracker.org/";
--    license = licenses.gpl2;
--    platforms = [ "x86_64-linux" "i686-linux" "x86_64-darwin" ];
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.unix;
-     maintainers = with maintainers; [ ftrvxmtrx ];
-   };
- }
+###### Motivation for this change
+
+Not needed after f42aa7e1 ('cc-wrapper: set FC when langFortran is on')
+
+cc #27218
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124997
+base-commit: fbb9b0f1b32409d4493afea15a53f8ef5705a7a5
