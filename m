@@ -1,15 +1,35 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] catgirl: 1.7 -> 1.8
-Date: Sun, 30 May 2021 12:54:29 +0000
-Message-ID: <124922.merged.1622379269@nixpkgs.nixlore.dev>
-In-Reply-To: <124922@nixpkgs.nixlore.dev>
-References: <124922@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Ustreamer
+Date: Sun, 30 May 2021 12:57:02 +0000
+Message-ID: <124955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124922
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124955
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as ab9f3f2f9eecf798ea0508cc6d219cb83b759abc.
+
+###### Motivation for this change
+
+This package is useful (not only) on raspberry pi 4 devices in combination with a tc358743 HDMI-to-CSI-2 converter.
+
+https://github.com/NixOS/nixos-hardware/pull/269
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124955
+base-commit: ad0879920c79643002ba21bcbd7f1e5af4a7a709
