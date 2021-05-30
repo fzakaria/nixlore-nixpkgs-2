@@ -1,38 +1,38 @@
-From: "Ashe" <Ashe@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: UE5 (Unreal Engine 5 Game Engine)
-Date: Sun, 30 May 2021 14:19:23 +0000
-Message-ID: <124963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pygtfs: init at 0.1.6
+Date: Sun, 30 May 2021 14:30:39 +0000
+Message-ID: <124964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124963
-X-GitHub-Login: Ashe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124964
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Now that we have access to Unreal Engine 5's source code, it would be nice to have a ue5 package which corresponds to the main branch of UE5 `ue5-main`. 
+###### Motivation for this change
+Python module for GTFS
 
-The [quick start](https://docs.unrealengine.com/4.26/en-US/SharingAndReleasing/Linux/BeginnerLinuxDeveloper/SettingUpAnUnrealWorkflow/) documentation shows some steps to getting it working, however as a NixOS newbie I got stuck when it begun requiring things of `dotnet` (I also wasn't making a package which was just making my life more difficult). 
+https://github.com/jarondl/pygtfs
 
-Apparently the stages to get this setup are:
-> 1. Clone the branch
-> 2. Run `Setup.sh` in the root folder
-> 3. Run `GenerateProjectFiles.sh` in the root folder
-> 4. Run `make`
+This is a Home Assistant dependency.
 
-Some things to note:
-* Their scripts use `/bin/bash` which need changing to be `/bin/sh` (or maybe there's a better way of doing this with Nix)
-* There are internal programs for `mono` and `dotnet` (I think), however I couldn't get these working. Trying to use my own versions of these sort of worked but never fully got things working
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/51267
+- Target Home Assistant release: current (only dependency update, no code changes)
 
-Would love to see this! Thank you!
+###### Things done
 
-**Metadata**
-
-* homepage URL:https://www.unrealengine.com/en-US/unreal-engine-5?sessionInvalidated=true
-* source URL: https://github.com/EpicGames/UnrealEngine/tree/ue5-main
-* license: Unreal® Engine End User License Agreement
-* platforms: Linux
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/124963
+GitHub: https://github.com/NixOS/nixpkgs/pull/124964
+base-commit: 544db849a172f03c7eda038705e303e94bf5a53e
