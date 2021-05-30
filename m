@@ -1,43 +1,39 @@
-From: "Matt Layher" <mdlayher@gmail.com>
+From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] corerad: 0.3.0 -> 0.3.1
-Date: Sun, 30 May 2021 12:23:42 +0000
-Message-ID: <124951.patch.39b4c8f9af93@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] maintainers: add mikroskeem
+Date: Sun, 30 May 2021 12:23:43 +0000
+Message-ID: <124951.patch.f830b000fc8a@nixpkgs.nixlore.dev>
 In-Reply-To: <124951@nixpkgs.nixlore.dev>
 References: <124951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/39b4c8f9af93f8e72f87cd78df97f948e834ea34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/f830b000fc8aafd14bf3151178919378584e87c9
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Matt Layher <mdlayher@gmail.com>
 ---
- pkgs/tools/networking/corerad/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/tools/networking/corerad/default.nix b/pkgs/tools/networking/corerad/default.nix
-index a7e5026d83af..f5b0875e6ffb 100644
---- a/pkgs/tools/networking/corerad/default.nix
-+++ b/pkgs/tools/networking/corerad/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "corerad";
--  version = "0.3.0";
-+  version = "0.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "mdlayher";
-     repo = "corerad";
-     rev = "v${version}";
--    sha256 = "1q4wcliifas8xvwy7kcq4fbc1iv7dha3k6j1nbwl7pjqmyggs3f4";
-+    sha256 = "0ky4zfmxzgxidsizfj2lwm5z3zl666khw9cgsxfgbzn3cjgr33c3";
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6a7fbc13e621..aac8166ef389 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6615,6 +6615,16 @@
+     githubId = 1387206;
+     name = "Mike Sperber";
    };
- 
--  vendorSha256 = "07khxs15z9xzcmp4gyggdwqyz361y96h6ib92qax8k83cr0l494p";
-+  vendorSha256 = "0ddni8hl8fv0m9kinwfnhcj3k51fk8h61yksv7ws6agdx0bl1rwh";
- 
-   doCheck = false;
- 
++  mikroskeem = {
++    email = "mikroskeem@mikroskeem.eu";
++    github = "mikroskeem";
++    githubId = 3490861;
++    name = "Mark Vainomaa";
++    keys = [{
++      longkeyid = "rsa4096/0xDA015B05B5A11B22";
++      fingerprint = "DB43 2895 CF68 F0CE D4B7  EF60 DA01 5B05 B5A1 1B22";
++    }];
++  };
+   milesbreslin = {
+     email = "milesbreslin@gmail.com";
+     github = "milesbreslin";
