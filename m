@@ -1,13 +1,13 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] neovimUtils: pass plugin config with plugin
-Date: Sun, 30 May 2021 23:35:50 +0000
-Message-ID: <120445.rc642144187@nixpkgs.nixlore.dev>
-In-Reply-To: <120445.patch.4a860879ea76@nixpkgs.nixlore.dev>
-References: <120445@nixpkgs.nixlore.dev> <120445.patch.4a860879ea76@nixpkgs.nixlore.dev>
+Date: Sun, 30 May 2021 23:52:18 +0000
+Message-ID: <120445.rc642146199@nixpkgs.nixlore.dev>
+In-Reply-To: <120445.rc642144187@nixpkgs.nixlore.dev>
+References: <120445@nixpkgs.nixlore.dev> <120445.rc642144187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120445#discussion_r642144187
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120445#discussion_r642146199
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    # (e.g., in ~/.config/init.vim or project/.nvimrc)
 > +    , wrapRc ? true
 
-Is seems that this change now adds a `-u` flag where there wasn't before causing this PR to prevent the loading of user RC files by default. Should this be flipped to `false` to match the previous default quickly?
-
-It seems very surprising that the program doesn't read user RC files by default, perhaps this would be better suited in the NixOS module instead of the program itself?
+in latest master, in neovim/utils.nix its value is set to `wrapRc = (configure != {});`.
+What rev are you using and wha'ts your config ?
