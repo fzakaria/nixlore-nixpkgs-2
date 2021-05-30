@@ -1,18 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] sacad: 2.3.4 -> 2.4.0
-Date: Sun, 30 May 2021 03:20:46 +0000
-Message-ID: <124940@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sacad: 2.3.4 -> 2.4.0
+Date: Sun, 30 May 2021 03:20:47 +0000
+Message-ID: <124940.patch.0659aeb14f08@nixpkgs.nixlore.dev>
+In-Reply-To: <124940@nixpkgs.nixlore.dev>
+References: <124940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124940/commits/0659aeb14f080e84f238b94e6cda0cc8a4c1be3b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Description
-Backport of #124351 to `release-21.05`.
-
+(cherry picked from commit 753452f8084a9e151d8c2118d11f327cbd42b315)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124940
-base-commit: 04d804d0ab18c258149a54774b2c3fa232ffb8ac
+ pkgs/tools/misc/sacad/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/sacad/default.nix b/pkgs/tools/misc/sacad/default.nix
+index c5c48c271db7..50599fbbabd7 100644
+--- a/pkgs/tools/misc/sacad/default.nix
++++ b/pkgs/tools/misc/sacad/default.nix
+@@ -2,11 +2,11 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "sacad";
+-  version = "2.3.4";
++  version = "2.4.0";
+ 
+   src = python3Packages.fetchPypi {
+     inherit pname version;
+-    sha256 = "1qv2mrz6vy2sl7zhrj9vw016pjd7hmjr2ls0w8bbv1hgrddicn9r";
++    sha256 = "sha256-KLVkyiXjpqskM67W9uPl9aPKc3pYMu0nAfwI0OpOniE=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
