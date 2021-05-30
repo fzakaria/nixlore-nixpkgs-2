@@ -1,40 +1,41 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "Sumner Evans" <me@sumnerevans.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] heisenbridge: unstable-2021-05-23 -> unstable-2021-05-29
-Date: Sun, 30 May 2021 04:21:54 +0000
-Message-ID: <124941@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] heisenbridge: unstable-2021-05-23 -> unstable-2021-05-29
+Date: Sun, 30 May 2021 04:21:55 +0000
+Message-ID: <124941.patch.c2ac1112e51a@nixpkgs.nixlore.dev>
+In-Reply-To: <124941@nixpkgs.nixlore.dev>
+References: <124941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124941/commits/c2ac1112e51a72c256fcca2d7cf0eaad6a310003
 X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #124889 because it includes the changes from hifi/heisenbridge#78 which adds an entrypoint so that the executable works.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-    ```
-    sumner@coruscant /nix/store/07dxvixf7znkinrgdw53p137r9dajza3-python3.8-heisenbridge-unstable-2021-05-29 % ./bin/heisenbridge
-    usage: python3.8 -m heisenbridge [-h] [-v] -c CONFIG [-l LISTEN_ADDRESS] [-p LISTEN_PORT] [-u UID] [-g GID] [-i]
-                                     [--generate] [--reset] [-o OWNER]
-                                     [homeserver]
-    python3.8 -m heisenbridge: error: the following arguments are required: -c/--config
-    ```
-    (error is due to not having a config file, but the executable itself works)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Critically, this includes the changes from hifi/heisenbridge#78 which
+adds an entrypoint so that the executable works.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124941
-base-commit: b3498236fdb615a6fe30f8f96a88dfcf6f6e1c89
+ pkgs/servers/heisenbridge/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/heisenbridge/default.nix b/pkgs/servers/heisenbridge/default.nix
+index b308e96cbec2..2d98f377b3bd 100644
+--- a/pkgs/servers/heisenbridge/default.nix
++++ b/pkgs/servers/heisenbridge/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonPackage rec {
+   pname = "heisenbridge";
+-  version = "unstable-2021-05-23";
++  version = "unstable-2021-05-29";
+ 
+   src = fetchFromGitHub {
+     owner = "hifi";
+     repo = "heisenbridge";
+-    rev = "1f8df49b7e89aaeb2cbb5fee68bd29cf3eda079a";
+-    sha256 = "sha256-ta6n9hXRdIjfxsLy9jrzZkz6TS50/TYpFOb/BLrRWK4=";
++    rev = "980755226b0cb46ad9c7f40e0e940f354212a8b7";
++    sha256 = "sha256-jO1Dqtv3IbV4FLI3C82pxssgrCf43hAEcPLYszX2GNI=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
