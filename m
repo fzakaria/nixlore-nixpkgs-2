@@ -1,15 +1,36 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] babashka: 0.4.1 -> 0.4.3
-Date: Sun, 30 May 2021 12:30:35 +0000
-Message-ID: <124934.merged.1622377835@nixpkgs.nixlore.dev>
-In-Reply-To: <124934@nixpkgs.nixlore.dev>
-References: <124934@nixpkgs.nixlore.dev>
+Subject: Re: Installation of `pinentry` with "curses" flavour fails with due to missing `cairo-xlib` package
+Date: Sun, 30 May 2021 12:33:48 +0000
+Message-ID: <124753.c850993073@nixpkgs.nixlore.dev>
+In-Reply-To: <124753@nixpkgs.nixlore.dev>
+References: <124753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124934
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124753#issuecomment-850993073
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 6ca456a1c94ec858d804b0de66cbdbcfa2860051.
+This worked too :
+```nix
+let
+  nixpkgs = builtins.fetchTarball {
+    url = "http://github.com/NixOS/nixpkgs/archive/05f3800b80f159ee5ef0eccd8e31a645e6723feb.tar.gz";
+    sha256 = "0zx8xaa58ldvw1vw2gslnj0zldjvm2kryk3jdzv1j32m29v6302v";
+  };
+in
+  import "${nixpkgs}/nixos/tests/make-test-python.nix" ({ pkgs, ...}: {
+    system = "x86_64-linux";
+    nodes.machine = { nodes, config, pkgs, ... }:
+    {
+      programs.gnupg.agent = {
+        enable = true;
+        pinentryFlavor = "curses";
+      };
+    };
+    testScript = ''
+      start_all()
+    '';
+})
+```
