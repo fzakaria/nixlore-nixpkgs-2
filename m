@@ -1,31 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sun, 30 May 2021 14:30:41 +0000
-Message-ID: <124964.patch.a759f21d3769@nixpkgs.nixlore.dev>
-In-Reply-To: <124964@nixpkgs.nixlore.dev>
-References: <124964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] icinga2: 2.12.3 -> 2.12.4
+Date: Sun, 30 May 2021 14:33:44 +0000
+Message-ID: <124953.c851009880@nixpkgs.nixlore.dev>
+In-Reply-To: <124953@nixpkgs.nixlore.dev>
+References: <124953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124964/commits/a759f21d3769b1cf774ee15981d6f6e8d6edc4a9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124953#issuecomment-851009880
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 124953` at 2afcd857 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 0e952c444deb..98e0781186b9 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -331,7 +331,7 @@
-     "group" = ps: with ps; [ ];
-     "growatt_server" = ps: with ps; [ ]; # missing inputs: growattServer
-     "gstreamer" = ps: with ps; [ ]; # missing inputs: gstreamer-player
--    "gtfs" = ps: with ps; [ ]; # missing inputs: pygtfs
-+    "gtfs" = ps: with ps; [ pygtfs ];
-     "guardian" = ps: with ps; [ aioguardian ];
-     "habitica" = ps: with ps; [ ]; # missing inputs: habitipy
-     "hangouts" = ps: with ps; [ ]; # missing inputs: hangups
+  2 packages built successfully:
+
+- icinga2
+- icinga2-agent
