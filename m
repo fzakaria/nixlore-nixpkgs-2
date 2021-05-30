@@ -1,23 +1,22 @@
-From: "devins2518" <devins2518@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bsp-layout: init at unstable-2021-05-10
-Date: Sun, 30 May 2021 02:24:11 +0000
-Message-ID: <124878.rc642007626@nixpkgs.nixlore.dev>
-In-Reply-To: <124878.rc642006166@nixpkgs.nixlore.dev>
-References: <124878@nixpkgs.nixlore.dev> <124878.rc642006166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mbuffer: Clarify gpl3 license
+Date: Sun, 30 May 2021 02:24:31 +0000
+Message-ID: <124664.rc642007656@nixpkgs.nixlore.dev>
+In-Reply-To: <124664.patch.673b72e8696e@nixpkgs.nixlore.dev>
+References: <124664@nixpkgs.nixlore.dev> <124664.patch.673b72e8696e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124878#discussion_r642007626
-X-GitHub-Login: devins2518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124664#discussion_r642007656
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -31695,4 +31695,6 @@ in
->    xcolor = callPackage ../tools/graphics/xcolor { };
->  
->    zktree = callPackage ../applications/misc/zktree {};
-> +
-> +  bsp-layout = callPackage ../tools/misc/bsp-layout {};
+> diff --git a/pkgs/tools/misc/mbuffer/default.nix b/pkgs/tools/misc/mbuffer/default.nix
+> @@ -25,7 +25,7 @@ stdenv.mkDerivation rec {
+>    meta = {
+>      homepage = "http://www.maier-komor.de/mbuffer.html";
 
-Added before `buildtorrent` in c844ab7.
+```suggestion
+    homepage = "https://www.maier-komor.de/mbuffer.html";
+```
