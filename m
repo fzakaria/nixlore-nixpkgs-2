@@ -1,15 +1,33 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fly: 7.3.0 -> 7.3.1
-Date: Sun, 30 May 2021 00:19:49 +0000
-Message-ID: <124844.merged.1622333989@nixpkgs.nixlore.dev>
-In-Reply-To: <124844@nixpkgs.nixlore.dev>
-References: <124844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixpkgs.lib: add mapDefaultSystem/mapSystem
+Date: Sun, 30 May 2021 00:24:16 +0000
+Message-ID: <124866.rc641999241@nixpkgs.nixlore.dev>
+In-Reply-To: <124866.patch.6d6bc9f70b96@nixpkgs.nixlore.dev>
+References: <124866@nixpkgs.nixlore.dev> <124866.patch.6d6bc9f70b96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124844
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124866#discussion_r641999241
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed4857612db921da509e10e0ee65a266758a5f96.
+> diff --git a/lib/flake-utils.nix b/lib/flake-utils.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +       => { hello = { x86_64-linux = 42; }; }
+> +  */
+> +  mapSystems = systems: inputs: f:
+> +    let
+> +      op = attrs: system:
+> +        let
+> +          inputs' = builtins.mapAttrs (_: input: builtins.mapAttrs (_: attrs:
+> +            attrs.${system}) input) inputs;
+
+Maybe something like
+
+```suggestion
+            attrs.${system} or attrs) input) inputs;
+```
+
+to make platform-independent attributes available.
