@@ -1,42 +1,40 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 062/100] promscale: 0.3.0 -> 0.4.1
-Date: Sun, 30 May 2021 12:23:30 +0000
-Message-ID: <124951.patch.5cd69bbe7c05@nixpkgs.nixlore.dev>
+Subject: [PATCH 063/100] gnomeExtensions.freon: 40 -> 44
+Date: Sun, 30 May 2021 12:23:31 +0000
+Message-ID: <124951.patch.1e4c81cc693a@nixpkgs.nixlore.dev>
 In-Reply-To: <124951@nixpkgs.nixlore.dev>
 References: <124951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/5cd69bbe7c050047b16d69fda9e063fa1599b676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/1e4c81cc693ad0b0a602c2dcd43962df8541a8f1
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/monitoring/prometheus/promscale.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/desktops/gnome/extensions/freon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/promscale.nix b/pkgs/servers/monitoring/prometheus/promscale.nix
-index 81240072d42d..5b0b308c5ec5 100644
---- a/pkgs/servers/monitoring/prometheus/promscale.nix
-+++ b/pkgs/servers/monitoring/prometheus/promscale.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/desktops/gnome/extensions/freon/default.nix b/pkgs/desktops/gnome/extensions/freon/default.nix
+index 7734558eb20b..9a884ac78ac7 100644
+--- a/pkgs/desktops/gnome/extensions/freon/default.nix
++++ b/pkgs/desktops/gnome/extensions/freon/default.nix
+@@ -2,7 +2,7 @@
  
- buildGoModule rec {
-   pname = "promscale";
--  version = "0.3.0";
-+  version = "0.4.1";
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-extension-freon";
+-  version = "40";
++  version = "44";
  
-   src = fetchFromGitHub {
-     owner = "timescale";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-kZYFOuY6FFM35mP+o/YU5SM5H9ziOq9BQ8T1RX7rhGE=";
-+    sha256 = "sha256-RdhsQtrD+I8eAgFNr1hvW83Ho22aNhWBX8crCM0b8jU=";
+   uuid = "freon@UshakovVasilii_Github.yahoo.com";
+ 
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     owner = "UshakovVasilii";
+     repo = "gnome-shell-extension-freon";
+     rev = "EGO-${version}";
+-    sha256 = "0ak6f5dds9kk3kqww681gs3l1mj3vf22icrvb5m257s299rq8yzl";
++    sha256 = "sha256-4DYAIC9N5id3vQe0WaOFP+MymsrPK18hbYqO4DjG+2U=";
    };
  
--  vendorSha256 = "sha256-1VOhDOfFE4BpDR4XfhLoXJFuTDkG1nx88tVvTF3ZVxU=";
-+  vendorSha256 = "sha256-82E82O0yaLbu+oSTX7AQoYXFYy3wYVdBCevV7pHZVOA=";
- 
-   buildFlagsArray = [ "-ldflags=-s -w -X github.com/timescale/promscale/pkg/version.Version=${version} -X github.com/timescale/promscale/pkg/version.CommitHash=${src.rev}" ];
- 
+   nativeBuildInputs = [ glib ];
