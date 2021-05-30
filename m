@@ -1,31 +1,52 @@
-From: "Izzy Lancaster" <avrisaac555@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] amazon-config: virtualization -> virtualisation
-Date: Sun, 30 May 2021 01:55:03 +0000
-Message-ID: <124925.patch.9cd6c6a8d0be@nixpkgs.nixlore.dev>
-In-Reply-To: <124925@nixpkgs.nixlore.dev>
-References: <124925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podman: install cni config
+Date: Sun, 30 May 2021 01:57:29 +0000
+Message-ID: <124921.c850926730@nixpkgs.nixlore.dev>
+In-Reply-To: <124921@nixpkgs.nixlore.dev>
+References: <124921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124925/commits/9cd6c6a8d0be16c4bdfd9769391106e52acdc91d
-X-GitHub-Login: xenia-foxtrot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124921#issuecomment-850926730
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/amazon-config.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 124921` at 30ae7e4b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/modules/virtualisation/amazon-config.nix b/nixos/modules/virtualisation/amazon-config.nix
-index 7e20f6c9de74..a5ae505b0c21 100644
---- a/nixos/modules/virtualisation/amazon-config.nix
-+++ b/nixos/modules/virtualisation/amazon-config.nix
-@@ -23,7 +23,7 @@ in
-     ];
- 
-     ec2.metadata.enable = true;
--    virtualization.amazon-init.enable = true;
-+    virtualisation.amazon-init.enable = true;
- 
-     profiles.headless.enable = true;
-     profiles.headless.serial.enable = true;
+  2 packages built successfully:
+
+- podman
+- podman-unwrapped
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/virtualization/podman/default.nix:30:5:
+```
+   |
+30 |     ./remove-unconfigured-runtime-warn.patch
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 124921` at 30ae7e4b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- podman
+- podman-unwrapped
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/virtualization/podman/default.nix:30:5:
+```
+   |
+30 |     ./remove-unconfigured-runtime-warn.patch
+   |     ^
+```
