@@ -1,33 +1,55 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustPlatform: importCargoLock may accept lockText instead of lockFile as a param
-Date: Sun, 30 May 2021 14:05:59 +0000
-Message-ID: <124961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustPlatform: importCargoLock may accept lockText instead of lockFile as a param
+Date: Sun, 30 May 2021 14:06:00 +0000
+Message-ID: <124961.patch.c15ec12620e2@nixpkgs.nixlore.dev>
+In-Reply-To: <124961@nixpkgs.nixlore.dev>
+References: <124961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124961/commits/c15ec12620e2c28f6763c2fb7ea832ab167fd284
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`importCargoLock` as it is now has a major limitation: due to IFD being disabled in hydra, we have to maintain a copy of `Cargo.lock` for every packaged crate within nixpkgs, which is not easy. However like what we've done with `hackage-packages.nix`, we may automatically generate a combined nix expression of `Cargo.lock` in its text form from all the rust crates packaged into something like `crates-packages.nix`. To accomplish that, we may extend the params of `importCargoLock` to accept a string instead of a path.
-
-backgroud: `nix-prefetch-url` and friends enable us to calculate the hashes of source trees beforehand, however for language specific package managements, such as cargo or go mod, there had been nothing better than inserting a fake hash then parsing the error log. With the introduction of `importCargoLock`, we can calculate a `derivation` beforehand, which is a large step ahead. But unlike a short hash, there's no good way of inserting a `derivation` into generated nix expressions to be tracked by version controls. Meanwhile the language specific locks themselves are easier to tackle with, which motivates this pull request.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124961
-base-commit: 544db849a172f03c7eda038705e303e94bf5a53e
+ pkgs/build-support/rust/import-cargo-lock.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
+index 244572f79e80..abd5ff334104 100644
+--- a/pkgs/build-support/rust/import-cargo-lock.nix
++++ b/pkgs/build-support/rust/import-cargo-lock.nix
+@@ -1,8 +1,10 @@
+-{ fetchgit, fetchurl, lib, runCommand, cargo, jq }:
++{ fetchgit, fetchurl, lib, runCommand, cargo, jq, writeTextFile }:
+ 
+ {
+   # Cargo lock file
+-  lockFile
++  lockFile ? null
++  # or Cargo lock text
++, lockText ? null
+ 
+   # Hashes for git dependencies.
+ , outputHashes ? {}
+@@ -21,7 +23,9 @@ let
+         sha = builtins.elemAt parts 3;
+       } // lib.optionalAttrs (rev != null) { inherit rev; };
+ 
+-  packages = (builtins.fromTOML (builtins.readFile lockFile)).package;
++  finalLockText = if lockText != null then lockText else (builtins.readFile lockFile);
++  finalLockFile = if lockFile != null then lockFile else (writeTextFile { name = "Cargo.lock"; text = lockText; });
++  packages = (builtins.fromTOML finalLockText).package;
+ 
+   # There is no source attribute for the source package itself. But
+   # since we do not want to vendor the source package anyway, we can
+@@ -138,7 +142,7 @@ let
+   vendorDir = runCommand "cargo-vendor-dir" {} ''
+     mkdir -p $out/.cargo
+ 
+-    ln -s ${lockFile} $out/Cargo.lock
++    ln -s ${finalLockFile} $out/Cargo.lock
+ 
+     cat > $out/.cargo/config <<EOF
+     [source.crates-io]
