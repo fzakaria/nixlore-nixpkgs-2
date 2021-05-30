@@ -1,15 +1,27 @@
-From: "globin" <globin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zfsUnstable: 2.1.0-rc5 -> 2.1.0-rc6
-Date: Sun, 30 May 2021 13:33:21 +0000
-Message-ID: <124938.merged.1622381601@nixpkgs.nixlore.dev>
-In-Reply-To: <124938@nixpkgs.nixlore.dev>
-References: <124938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/libvirtd: Take ethertypes from ebtables
+Date: Sun, 30 May 2021 13:35:10 +0000
+Message-ID: <124947.rc642077851@nixpkgs.nixlore.dev>
+In-Reply-To: <124947.patch.964fc7cfef94@nixpkgs.nixlore.dev>
+References: <124947@nixpkgs.nixlore.dev> <124947.patch.964fc7cfef94@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124938
-X-GitHub-Login: globin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124947#discussion_r642077851
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 783e9e69c34791f65cbedf3162d674db9ee268c3.
+> diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+> @@ -160,7 +160,7 @@ in {
+>        etc."qemu/bridge.conf".text = lib.concatMapStringsSep "\n" (e:
+>          "allow ${e}") cfg.allowedBridges;
+>        systemPackages = with pkgs; [ libressl.nc iptables cfg.package cfg.qemuPackage ];
+> -      etc.ethertypes.source = "${pkgs.iptables}/etc/ethertypes";
+> +      etc.ethertypes.source = "${pkgs.iptables-nftables-compat}/etc/ethertypes";
+
+```suggestion
+      etc.ethertypes.source = "${pkgs.ebtables}/etc/ethertypes";
+```
+
+Yup, somewhat expected, as this is L2 territory, so we could also use the ebtables version to be unaffected by compat shenanigans.
