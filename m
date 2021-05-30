@@ -1,13 +1,13 @@
-From: "kevincox" <kevincox@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] neovimUtils: pass plugin config with plugin
-Date: Sun, 30 May 2021 23:59:23 +0000
-Message-ID: <120445.rc642147073@nixpkgs.nixlore.dev>
+Date: Sun, 30 May 2021 23:59:26 +0000
+Message-ID: <120445.rc642147089@nixpkgs.nixlore.dev>
 In-Reply-To: <120445.rc642144187@nixpkgs.nixlore.dev>
 References: <120445@nixpkgs.nixlore.dev> <120445.rc642144187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120445#discussion_r642147073
-X-GitHub-Login: kevincox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120445#discussion_r642147089
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    # (e.g., in ~/.config/init.vim or project/.nvimrc)
 > +    , wrapRc ? true
 
-Ok, so it appears that the fix is https://github.com/NixOS/nixpkgs/pull/124785 which hasn't been released yet. I'm a little confused because https://status.nixos.org/ claims that nixos-unstable is only 6h old but I guess that is a different issue because 6933d068c5d is definitely more than 6h old.
+agreed that it shouldn't wrap it, I guess it wraps it with an empty config ? either we could default to false (kinda like previously) or wrap (by default) only when needed (e.g., plugins configured, some customRc).
+
+NB: nevermind, the fix should work :s anyway if it doesn't I will find out in the testing suite I am writing.
