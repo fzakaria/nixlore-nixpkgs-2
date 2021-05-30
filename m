@@ -1,10 +1,12 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] labels: cacerts always needs backporting
-Date: Sun, 30 May 2021 14:41:44 +0000
-Message-ID: <124966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] labels: cacerts always needs backporting
+Date: Sun, 30 May 2021 14:41:45 +0000
+Message-ID: <124966.patch.96ce43b809a5@nixpkgs.nixlore.dev>
+In-Reply-To: <124966@nixpkgs.nixlore.dev>
+References: <124966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124966/commits/96ce43b809a5f66eef339051bba53e9c046d1cd2
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,22 +18,18 @@ chains.
 
 Not perfect: will mislabel changes on stable branches probably,
 but I think that is a reasonable tradeoff.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124966
-base-commit: 544db849a172f03c7eda038705e303e94bf5a53e
+ .github/labeler.yml | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/.github/labeler.yml b/.github/labeler.yml
+index 5dd885552d62..2c15e7e18be4 100644
+--- a/.github/labeler.yml
++++ b/.github/labeler.yml
+@@ -152,3 +152,6 @@
+ 
+ "8.has: module (update)":
+   - nixos/modules/**/*
++  
++"9.needs: port to stable":
++  - pkgs/data/misc/cacert/default.nix
