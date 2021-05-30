@@ -1,39 +1,213 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Patrick Chilton" <chpatrick@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] cbonsai: 1.0.4 -> 1.1.1
-Date: Sun, 30 May 2021 12:23:05 +0000
-Message-ID: <124951.patch.262658cca8ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] gnome-flashback: add option to remove gnome-panel, auto-generate wmName
+Date: Sun, 30 May 2021 12:23:06 +0000
+Message-ID: <124951.patch.424cd7d999bb@nixpkgs.nixlore.dev>
 In-Reply-To: <124951@nixpkgs.nixlore.dev>
 References: <124951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/262658cca8ab2f94563ed30cb9a43f37f02088cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/424cd7d999bb9a35ec3a545883530f9c7c9fd6c1
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/cbonsai/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../services/x11/desktop-managers/gnome.nix   | 61 ++++++++++++-------
+ .../services/x11/desktop-managers/gnome.xml   |  1 +
+ .../gnome/misc/gnome-flashback/default.nix    | 24 ++++----
+ 3 files changed, 53 insertions(+), 33 deletions(-)
 
-diff --git a/pkgs/games/cbonsai/default.nix b/pkgs/games/cbonsai/default.nix
-index c817b5d36b5b..42e89d235df7 100644
---- a/pkgs/games/cbonsai/default.nix
-+++ b/pkgs/games/cbonsai/default.nix
-@@ -1,14 +1,14 @@
- { stdenv, lib, fetchFromGitLab, ncurses, pkg-config, nix-update-script }:
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
+index bacada9cbe74..c5e6caeea902 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
+@@ -56,6 +56,12 @@ let
+     '';
  
- stdenv.mkDerivation rec {
--  version = "1.0.4";
-+  version = "1.1.1";
-   pname = "cbonsai";
+   flashbackEnabled = cfg.flashback.enableMetacity || length cfg.flashback.customSessions > 0;
++  flashbackWms = optional cfg.flashback.enableMetacity {
++    wmName = "metacity";
++    wmLabel = "Metacity";
++    wmCommand = "${pkgs.gnome.metacity}/bin/metacity";
++    enableGnomePanel = true;
++  } ++ cfg.flashback.customSessions;
  
-   src = fetchFromGitLab {
-     owner = "jallbrit";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-5yyvisExf4Minyr1ApJQ2SoctfjhdU6kEbgBGgHDtCg=";
-+    sha256 = "sha256-IgtBHy6JCuTTXL0GNnaRCLrmQ9QDatK15WvrBBvux6s=";
-   };
+   notExcluded = pkg: mkDefault (!(lib.elem pkg config.environment.gnome.excludePackages));
  
-   nativeBuildInputs = [ pkg-config ];
+@@ -216,20 +222,25 @@ in
+       debug = mkEnableOption "gnome-session debug messages";
+ 
+       flashback = {
+-        enableMetacity = mkEnableOption "the standard GNOME Flashback session with Metacity";
++        enableMetacity = mkOption {
++          type = types.bool;
++          default = true;
++          example = "false";
++          description = "Whether to enable the standard Metacity GNOME flashback session.";
++        };
+ 
+         customSessions = mkOption {
+           type = types.listOf (types.submodule {
+             options = {
+               wmName = mkOption {
+-                type = types.str;
+-                description = "The filename-compatible name of the window manager to use.";
++                type = types.strMatching "[a-zA-Z0-9_-]+";
++                description = "A unique identifier for the window manager.";
+                 example = "xmonad";
+               };
+ 
+               wmLabel = mkOption {
+                 type = types.str;
+-                description = "The pretty name of the window manager to use.";
++                description = "The name of the window manager to show in the session chooser.";
+                 example = "XMonad";
+               };
+ 
+@@ -238,6 +249,13 @@ in
+                 description = "The executable of the window manager to use.";
+                 example = "\${pkgs.haskellPackages.xmonad}/bin/xmonad";
+               };
++
++              enableGnomePanel = mkOption {
++                type = types.bool;
++                default = true;
++                example = "false";
++                description = "Whether to enable the GNOME panel in this session.";
++              };
+             };
+           });
+           default = [];
+@@ -295,14 +313,18 @@ in
+     })
+ 
+     (mkIf flashbackEnabled {
+-      services.xserver.displayManager.sessionPackages =  map
+-        (wm: pkgs.gnome.gnome-flashback.mkSessionForWm {
+-          inherit (wm) wmName wmLabel wmCommand;
+-        }) (optional cfg.flashback.enableMetacity {
+-              wmName = "metacity";
+-              wmLabel = "Metacity";
+-              wmCommand = "${pkgs.gnome.metacity}/bin/metacity";
+-            } ++ cfg.flashback.customSessions);
++      services.xserver.displayManager.sessionPackages =
++        let
++          wmNames = map (wm: wm.wmName) flashbackWms;
++          namesAreUnique = lib.unique wmNames == wmNames;
++        in
++          assert (assertMsg namesAreUnique "Flashback WM names must be unique.");
++          map
++            (wm:
++              pkgs.gnome.gnome-flashback.mkSessionForWm {
++                inherit (wm) wmName wmLabel wmCommand enableGnomePanel;
++              }
++            ) flashbackWms;
+ 
+       security.pam.services.gnome-flashback = {
+         enableGnomeKeyring = true;
+@@ -310,15 +332,12 @@ in
+ 
+       systemd.packages = with pkgs.gnome; [
+         gnome-flashback
+-      ] ++ (map
+-        (wm: gnome-flashback.mkSystemdTargetForWm {
+-          inherit (wm) wmName;
+-        }) cfg.flashback.customSessions);
+-
+-        # gnome-panel needs these for menu applet
+-        environment.sessionVariables.XDG_DATA_DIRS = [ "${pkgs.gnome.gnome-flashback}/share" ];
+-        # TODO: switch to sessionVariables (resolve conflict)
+-        environment.variables.XDG_CONFIG_DIRS = [ "${pkgs.gnome.gnome-flashback}/etc/xdg" ];
++      ] ++ map gnome-flashback.mkSystemdTargetForWm flashbackWms;
++
++      # gnome-panel needs these for menu applet
++      environment.sessionVariables.XDG_DATA_DIRS = [ "${pkgs.gnome.gnome-flashback}/share" ];
++      # TODO: switch to sessionVariables (resolve conflict)
++      environment.variables.XDG_CONFIG_DIRS = [ "${pkgs.gnome.gnome-flashback}/etc/xdg" ];
+     })
+ 
+     (mkIf serviceCfg.core-os-services.enable {
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome.xml b/nixos/modules/services/x11/desktop-managers/gnome.xml
+index 624d5c894e74..6c53bacacb32 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome.xml
++++ b/nixos/modules/services/x11/desktop-managers/gnome.xml
+@@ -120,6 +120,7 @@
+     wmName = "xmonad";
+     wmLabel = "XMonad";
+     wmCommand = "${pkgs.haskellPackages.xmonad}/bin/xmonad";
++    enableGnomePanel = false;
+   }
+ ];
+ </programlisting>
+diff --git a/pkgs/desktops/gnome/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
+index 7e578f27cd29..2e8662ede0c7 100644
+--- a/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
++++ b/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
+@@ -33,10 +33,9 @@ let
+   version = "3.40.0";
+ 
+   # From data/sessions/Makefile.am
+-  requiredComponentsCommon = [
+-    "gnome-flashback"
+-    "gnome-panel"
+-  ];
++  requiredComponentsCommon = enableGnomePanel:
++    [ "gnome-flashback" ]
++    ++ lib.optional enableGnomePanel "gnome-panel";
+   requiredComponentsGsd = [
+     "org.gnome.SettingsDaemon.A11ySettings"
+     "org.gnome.SettingsDaemon.Color"
+@@ -55,7 +54,8 @@ let
+     "org.gnome.SettingsDaemon.Wacom"
+     "org.gnome.SettingsDaemon.XSettings"
+   ];
+-  requiredComponents = wmName: "RequiredComponents=${lib.concatStringsSep ";" ([ wmName ] ++ requiredComponentsCommon ++ requiredComponentsGsd)};";
++  requiredComponents = wmName: enableGnomePanel: "RequiredComponents=${lib.concatStringsSep ";" ([ wmName ] ++ requiredComponentsCommon enableGnomePanel ++ requiredComponentsGsd)};";
++
+   gnome-flashback = stdenv.mkDerivation rec {
+     name = "${pname}-${version}";
+ 
+@@ -77,7 +77,7 @@ let
+     postInstall = ''
+       # Check that our expected RequiredComponents match the stock session files, but then don't install them.
+       # They can be installed using mkSessionForWm.
+-      grep '${requiredComponents "metacity"}' $out/share/gnome-session/sessions/gnome-flashback-metacity.session || (echo "RequiredComponents have changed, please update gnome-flashback/default.nix."; false)
++      grep '${requiredComponents "metacity" true}' $out/share/gnome-session/sessions/gnome-flashback-metacity.session || (echo "RequiredComponents have changed, please update gnome-flashback/default.nix."; false)
+ 
+       rm -r $out/share/gnome-session
+       rm -r $out/share/xsessions
+@@ -126,7 +126,7 @@ let
+         versionPolicy = "odd-unstable";
+       };
+ 
+-      mkSessionForWm = { wmName, wmLabel, wmCommand }:
++      mkSessionForWm = { wmName, wmLabel, wmCommand, enableGnomePanel }:
+         let
+           wmApplication = writeTextFile {
+             name = "gnome-flashback-${wmName}-wm";
+@@ -151,7 +151,7 @@ let
+             text = ''
+               [GNOME Session]
+               Name=GNOME Flashback (${wmLabel})
+-              ${requiredComponents wmName}
++              ${requiredComponents wmName enableGnomePanel}
+             '';
+           };
+ 
+@@ -183,11 +183,11 @@ let
+           providedSessions = [ "gnome-flashback-${wmName}" ];
+         };
+ 
+-      mkSystemdTargetForWm = { wmName }:
+-        runCommand "gnome-flashback-${wmName}.target" { } ''
++      mkSystemdTargetForWm = { wmName, wmLabel, wmCommand, enableGnomePanel }:
++        runCommand "gnome-flashback-${wmName}.target" {} ''
+           mkdir -p $out/lib/systemd/user
+-          cp "${gnome-flashback}/lib/systemd/user/gnome-session-x11@gnome-flashback-metacity.target" \
+-            "$out/lib/systemd/user/gnome-session-x11@gnome-flashback-${wmName}.target"
++          cp -r "${gnome-flashback}/lib/systemd/user/gnome-session@gnome-flashback-metacity.target.d" \
++            "$out/lib/systemd/user/gnome-session@gnome-flashback-${wmName}.target.d"
+         '';
+     };
+ 
