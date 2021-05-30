@@ -1,42 +1,42 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] cargo-msrv: 0.5.0 -> 0.6.0
-Date: Sun, 30 May 2021 12:22:29 +0000
-Message-ID: <124951.patch.37802cc29a38@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] chezmoi: 2.0.12 -> 2.0.13
+Date: Sun, 30 May 2021 12:22:30 +0000
+Message-ID: <124951.patch.7abfd08f2e28@nixpkgs.nixlore.dev>
 In-Reply-To: <124951@nixpkgs.nixlore.dev>
 References: <124951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/37802cc29a38584d503ba401c34a08049ec01359
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/7abfd08f2e28a6ff0b66a7ad8d7e59f07c59363f
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/cargo-msrv/default.nix | 6 +++---
+ pkgs/tools/misc/chezmoi/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-msrv/default.nix b/pkgs/development/tools/rust/cargo-msrv/default.nix
-index c6a02a4dff21..74c2d9e680f0 100644
---- a/pkgs/development/tools/rust/cargo-msrv/default.nix
-+++ b/pkgs/development/tools/rust/cargo-msrv/default.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/tools/misc/chezmoi/default.nix b/pkgs/tools/misc/chezmoi/default.nix
+index b4fa271ff589..b7a717b5b2f3 100644
+--- a/pkgs/tools/misc/chezmoi/default.nix
++++ b/pkgs/tools/misc/chezmoi/default.nix
+@@ -2,16 +2,16 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-msrv";
--  version = "0.5.0";
-+  version = "0.6.0";
+ buildGoModule rec {
+   pname = "chezmoi";
+-  version = "2.0.12";
++  version = "2.0.13";
  
    src = fetchFromGitHub {
-     owner = "foresterre";
-     repo = pname;
+     owner = "twpayne";
+     repo = "chezmoi";
      rev = "v${version}";
--    sha256 = "sha256-7XOpK6+JVV/p+g/Lb/ORUC9msME0vtuDbmiCBmuOJ8w=";
-+    sha256 = "sha256-DpgZrKy2rEKnI0/t4l3sDtNUhAwwFFSzq4CdRFqAkzY=";
+-    sha256 = "sha256-CF/Ers/w1ZGBSvRVxyNf1R4CwwidK9ItiFBCIjToYg0=";
++    sha256 = "sha256-ApgprU8PC5sn62D6eM1JG3s4DD2+e8SfyPpiC/6ANmQ=";
    };
  
--  cargoSha256 = "sha256-KYITZHBcb5G+7PW8kwbHSsereVjH39cVLQjqNaCq2iU=";
-+  cargoSha256 = "sha256-ny8EA3dkirxEiFYiSFRxHnjf3mVO2LCWVR8fPHX87Ek=";
+-  vendorSha256 = "sha256-tdd3uUxN+ZJ0hX4IqSM/xPZzcawtOa5xgjPhRrns5yM=";
++  vendorSha256 = "sha256-07v+JzOYtfaaL2M/z5FOWlhhaEwWwc0wui3RLynP5N8=";
  
-   passthru = {
-     updateScript = nix-update-script {
+   doCheck = false;
+ 
