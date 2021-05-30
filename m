@@ -1,15 +1,15 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] Merge pull request #124790 from baloo/baloo/diffoscope/176
-Date: Sun, 30 May 2021 12:24:08 +0000
-Message-ID: <124951.patch.190d0579fbb1@nixpkgs.nixlore.dev>
-In-Reply-To: <124951@nixpkgs.nixlore.dev>
-References: <124951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librsvg: 2.50.5 -> 2.50.6
+Date: Sun, 30 May 2021 12:26:07 +0000
+Message-ID: <124912.merged.1622377567@nixpkgs.nixlore.dev>
+In-Reply-To: <124912@nixpkgs.nixlore.dev>
+References: <124912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/190d0579fbb13e83756dc2e6df49a3b9221fbfa9
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124912
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 190d0579fbb13e83756dc2e6df49a3b9221fbfa9 is a merge and has no patch of its own.]
+Merged into staging as 50146a84a3018bf05129a753ba1d47039de84dd8.
