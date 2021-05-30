@@ -1,36 +1,35 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/libvirtd: Take ethertypes from ebtables
-Date: Sun, 30 May 2021 09:58:42 +0000
-Message-ID: <124947@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/libvirtd: Take ethertypes from iptables-nftables-compat
+Date: Sun, 30 May 2021 09:58:43 +0000
+Message-ID: <124947.patch.2eeecef3fc70@nixpkgs.nixlore.dev>
+In-Reply-To: <124947@nixpkgs.nixlore.dev>
+References: <124947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124947
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124947/commits/2eeecef3fc70e35b2f4c6d8424e4c726c140e330
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 iptables is currently defined in `all-packages.nix` to be
 iptables-compat. That package does however not contain `ethertypes`.
 Only `iptables-nftables-compat` contains this file so the symlink
 dangles.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124947
-base-commit: 774fe1878b045411e6bdd0dd90d8581e82b10993
+ nixos/modules/virtualisation/libvirtd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+index d12169787c5a..084ba0634797 100644
+--- a/nixos/modules/virtualisation/libvirtd.nix
++++ b/nixos/modules/virtualisation/libvirtd.nix
+@@ -160,7 +160,7 @@ in {
+       etc."qemu/bridge.conf".text = lib.concatMapStringsSep "\n" (e:
+         "allow ${e}") cfg.allowedBridges;
+       systemPackages = with pkgs; [ libressl.nc iptables cfg.package cfg.qemuPackage ];
+-      etc.ethertypes.source = "${pkgs.iptables}/etc/ethertypes";
++      etc.ethertypes.source = "${pkgs.iptables-nftables-compat}/etc/ethertypes";
+     };
+ 
+     boot.kernelModules = [ "tun" ];
