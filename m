@@ -1,43 +1,57 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixFlakes fails to build on aarch64-darwin
-Date: Sun, 30 May 2021 15:25:39 +0000
-Message-ID: <124814.c851016987@nixpkgs.nixlore.dev>
-In-Reply-To: <124814@nixpkgs.nixlore.dev>
-References: <124814@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.05]_ocamlPackages.tyxml:_4?= =?utf-8?q?.4.0_=E2=86=92_4.5.0?=
+Date: Sun, 30 May 2021 15:27:08 +0000
+Message-ID: <124970.c851017151@nixpkgs.nixlore.dev>
+In-Reply-To: <124970@nixpkgs.nixlore.dev>
+References: <124970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124814#issuecomment-851016987
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124970#issuecomment-851017151
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-4wiw I'm testing now
+Result of `nixpkgs-review pr 124970` at e3a1e350 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```nix
-let nixUnstableSrc = pkgs.fetchFromGitHub {
-      owner = "NixOS";
-      repo = "nix";
-      rev = "b10256af51dfa929e8f916414d6f021dd45f2e1e";
-      sha256 = "sha256:1r6d5y17v5v8mmjva82vgybvhg0s8024qns8irwnbnrbb5nxszgd";
-    };
-in {
-  nixpkgs.overlays = [
-    (
-    self: super: {
-      nixUnstable = super.nixUnstable.overrideAttrs (o: {
-        src = nixUnstableSrc;
-        patchPhase = "true";
-        buildInputs = o.buildInputs ++ [ super.nlohmann_json ];
-      });
-      nix = super.nixUnstable.overrideAttrs (o: {
-        src = nixUnstableSrc;
-        patchPhase = "true";
-        buildInputs = o.buildInputs ++ [ super.nlohmann_json ];
-      });
-    }
-  )];
-}
-```
+  6 packages failed to build:
 
-it worked for x86_64, trying now aarch64
+- ocamlformat_0_11_0 <https://gist.github.com/21cb5c9dbf7f62d6d3e1b0f4586561d8>
+- ocamlformat_0_12 <https://gist.github.com/89877057da764ccbbbd29f6eab4f829c>
+- ocamlformat_0_13_0 <https://gist.github.com/f3c650853dfe63edc7f483a98c4d4acd>
+- ocamlformat_0_14_0 <https://gist.github.com/bb39520623b3d49ff0d0e9c37ff17f4e>
+- ocamlformat_0_14_1 <https://gist.github.com/f05dca1df18cbc8376dec147695878cc>
+- ocamlformat_0_14_2 <https://gist.github.com/67795a1e1ed98500a7f9717ce56e8ed9>
+
+  7 packages built successfully:
+
+- dune-release
+- ocamlformat
+- ocamlformat_0_14_3
+- ocamlformat_0_15_0
+- ocamlformat_0_15_1
+- ocamlformat_0_16_0
+- ocamlformat_0_17_0
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 124970` at e3a1e350 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  13 packages built successfully:
+
+- dune-release
+- ocamlformat
+- ocamlformat_0_11_0
+- ocamlformat_0_12
+- ocamlformat_0_13_0
+- ocamlformat_0_14_0
+- ocamlformat_0_14_1
+- ocamlformat_0_14_2
+- ocamlformat_0_14_3
+- ocamlformat_0_15_0
+- ocamlformat_0_15_1
+- ocamlformat_0_16_0
+- ocamlformat_0_17_0
