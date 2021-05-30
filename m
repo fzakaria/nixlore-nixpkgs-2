@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scli: init at 0.6.1
-Date: Sat, 29 May 2021 01:17:02 +0000
-Message-ID: <122315.merged.1622251022@nixpkgs.nixlore.dev>
-In-Reply-To: <122315@nixpkgs.nixlore.dev>
-References: <122315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] init: signal-desktop on darwin
+Date: Sun, 30 May 2021 15:14:22 +0000
+Message-ID: <122256.c851015502@nixpkgs.nixlore.dev>
+In-Reply-To: <122256@nixpkgs.nixlore.dev>
+References: <122256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122315
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122256#issuecomment-851015502
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aeb4b895b4c6be2218bf68d2e155e139ce956e8c.
+going to abstract this cleaner in a later PR now that aarch64 supports seems to be around the corner according to the PR.
+The auto-update is also terribly annoying.
