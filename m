@@ -1,48 +1,40 @@
-From: "Arthur Gautier" <baloo@superbaloo.net>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] diffoscope: 175 -> 176
-Date: Sun, 30 May 2021 12:23:58 +0000
-Message-ID: <124951.patch.fd2e675e7c52@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] fetchutils: remove DESTDIR, use PREFIX, change owner
+Date: Sun, 30 May 2021 12:23:59 +0000
+Message-ID: <124951.patch.f451461e9dee@nixpkgs.nixlore.dev>
 In-Reply-To: <124951@nixpkgs.nixlore.dev>
 References: <124951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/fd2e675e7c5205c0c6e3bcdad7f10a2db8fe25d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/f451461e9dee2d19e04512ee91b622f1dcb40391
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
 ---
- pkgs/tools/misc/diffoscope/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/tools/misc/fetchutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index f59e8bb430a1..21a02f1e99c7 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -16,11 +16,11 @@ let
- in
- python3Packages.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "175";
-+  version = "176";
+diff --git a/pkgs/tools/misc/fetchutils/default.nix b/pkgs/tools/misc/fetchutils/default.nix
+index bda9175724f1..e9ee3fba516d 100644
+--- a/pkgs/tools/misc/fetchutils/default.nix
++++ b/pkgs/tools/misc/fetchutils/default.nix
+@@ -5,7 +5,7 @@ stdenvNoCC.mkDerivation rec {
+   version = "unstable-2021-03-16";
  
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    sha256 = "sha256-ofRu5bD+kymdXdViPxfGD/2cf7lUvnEQfYAqog5GIIk=";
-+    sha256 = "sha256-Hr3GNgpvKCLs+HA8QLOewh5nz9npZr5MZ65wRrat7l0=";
-   };
+   src = fetchFromGitHub {
+-    owner = "lptstr";
++    owner = "kiedtl";
+     repo = pname;
+     rev = "882781a297e86f4ad4eaf143e0777fb3e7c69526";
+     sha256 = "sha256-ONrVZC6GBV5v3TeBekW9ybZjDHF3FNyXw1rYknqKRbk=";
+@@ -13,7 +13,7 @@ stdenvNoCC.mkDerivation rec {
  
-   outputs = [ "out" "man" ];
-@@ -35,10 +35,6 @@ python3Packages.buildPythonApplication rec {
+   buildInputs = [ bash scdoc ];
  
-     # When generating manpage, use the installed version
-     substituteInPlace doc/Makefile --replace "../bin" "$out/bin"
--
--    # https://salsa.debian.org/reproducible-builds/diffoscope/-/issues/258
--    substituteInPlace tests/data/mp3_expected_diff \
--      --replace "  Stream" "Stream"
-   '';
+-  installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
++  installFlags = [ "PREFIX=$(out)/" ];
  
-   nativeBuildInputs = [ docutils help2man installShellFiles ];
+   postPatch = ''
+     patchShebangs --host src/*
