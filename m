@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kooha: 1.1.3 -> 1.2.1
-Date: Sun, 30 May 2021 02:19:57 +0000
-Message-ID: <124222.c850928828@nixpkgs.nixlore.dev>
-In-Reply-To: <124222@nixpkgs.nixlore.dev>
-References: <124222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] babashka: 0.4.1 -> 0.4.3
+Date: Sun, 30 May 2021 02:26:38 +0000
+Message-ID: <124325.merged.1622341598@nixpkgs.nixlore.dev>
+In-Reply-To: <124325@nixpkgs.nixlore.dev>
+References: <124325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124222#issuecomment-850928828
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124325
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #124930 for `release-21.05`.
+Merged into master as 33a488c9afc2a875d9ca60d999b9605b41ec450d.
