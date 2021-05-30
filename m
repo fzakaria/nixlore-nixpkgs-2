@@ -1,146 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] whipper: fix
-Date: Sun, 30 May 2021 12:23:13 +0000
-Message-ID: <124951.patch.df7eecceb5d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] doc/coding-conventions: Add documentation for fetchpatch optional arguments
+Date: Sun, 30 May 2021 12:23:14 +0000
+Message-ID: <124951.patch.585f63b36446@nixpkgs.nixlore.dev>
 In-Reply-To: <124951@nixpkgs.nixlore.dev>
 References: <124951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/df7eecceb5d81857284b1b6793ac4cd34c7f503e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/585f63b364460b11a25f1692678395465a8fe8b4
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/whipper/default.nix | 53 ++++++++++++---------
- pkgs/applications/audio/whipper/paths.patch | 32 -------------
- 2 files changed, 31 insertions(+), 54 deletions(-)
- delete mode 100644 pkgs/applications/audio/whipper/paths.patch
+ doc/contributing/coding-conventions.chapter.md | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/applications/audio/whipper/default.nix b/pkgs/applications/audio/whipper/default.nix
-index b63680a8f488..a295788c117b 100644
---- a/pkgs/applications/audio/whipper/default.nix
-+++ b/pkgs/applications/audio/whipper/default.nix
-@@ -1,7 +1,17 @@
--{ lib, fetchFromGitHub, python3, cdparanoia, cdrdao, flac
--, sox, accuraterip-checksum, libsndfile, util-linux, substituteAll }:
-+{ lib
-+, python3
-+, fetchFromGitHub
-+, libcdio-paranoia
-+, cdrdao
-+, libsndfile
-+, flac
-+, sox
-+, util-linux
-+}:
+diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+index 6076460b893b..6516172adde9 100644
+--- a/doc/contributing/coding-conventions.chapter.md
++++ b/doc/contributing/coding-conventions.chapter.md
+@@ -526,6 +526,16 @@ If you do need to do create this sort of patch file, one way to do so is with gi
+     $ git diff > nixpkgs/pkgs/the/package/0001-changes.patch
+     ```
  
--python3.pkgs.buildPythonApplication rec {
-+let
-+  bins = [ libcdio-paranoia cdrdao flac sox util-linux ];
-+in python3.pkgs.buildPythonApplication rec {
-   pname = "whipper";
-   version = "0.10.0";
- 
-@@ -12,44 +22,43 @@ python3.pkgs.buildPythonApplication rec {
-     sha256 = "00cq03cy5dyghmibsdsq5sdqv3bzkzhshsng74bpnb5lasxp3ia5";
-   };
- 
--  pythonPath = with python3.pkgs; [
-+  nativeBuildInputs = with python3.pkgs; [
-+    setuptools_scm
-+    docutils
-+  ];
++If a patch is available online but does not cleanly apply, it can be modified in some fixed ways by using additional optional arguments for `fetchpatch`:
 +
-+  propagatedBuildInputs = with python3.pkgs; [
-     musicbrainzngs
-     mutagen
-     pycdio
-     pygobject3
--    requests
-     ruamel_yaml
--    setuptools
--    setuptools_scm
-+    discid
-+    pillow
-   ];
++- `stripLen`: Remove the first `stripLen` components of pathnames in the patch.
++- `extraPrefix`: Prefix pathnames by this string.
++- `excludes`: Exclude files matching this pattern.
++- `includes`: Include only files matching this pattern.
++- `revert`: Revert the patch.
++
++Note that because the checksum is computed after applying these effects, using or modifying these arguments will have no effect unless the `sha256` argument is changed as well.
++
+ ## Package tests {#sec-package-tests}
  
-   buildInputs = [ libsndfile ];
- 
-   checkInputs = with python3.pkgs; [
-     twisted
--  ];
--
--  patches = [
--    (substituteAll {
--      src = ./paths.patch;
--      inherit cdparanoia;
--    })
--  ];
-+  ] ++ bins;
- 
-   makeWrapperArgs = [
--    "--prefix" "PATH" ":" (lib.makeBinPath [ accuraterip-checksum cdrdao util-linux flac sox ])
-+    "--prefix" "PATH" ":" (lib.makeBinPath bins)
-   ];
- 
-   preBuild = ''
-     export SETUPTOOLS_SCM_PRETEND_VERSION="${version}"
-   '';
- 
--  # some tests require internet access
--  # https://github.com/JoeLametta/whipper/issues/291
--  doCheck = false;
--
--  preCheck = ''
--    HOME=$TMPDIR
-+  checkPhase = ''
-+    runHook preCheck
-+    # disable tests that require internet access
-+    # https://github.com/JoeLametta/whipper/issues/291
-+    substituteInPlace whipper/test/test_common_accurip.py \
-+      --replace "test_AccurateRipResponse" "dont_test_AccurateRipResponse"
-+    HOME=$TMPDIR ${python3.interpreter} -m unittest discover
-+    runHook postCheck
-   '';
- 
-   meta = with lib; {
-diff --git a/pkgs/applications/audio/whipper/paths.patch b/pkgs/applications/audio/whipper/paths.patch
-deleted file mode 100644
-index 14b5384330da..000000000000
---- a/pkgs/applications/audio/whipper/paths.patch
-+++ /dev/null
-@@ -1,32 +0,0 @@
----- a/whipper/program/cdparanoia.py
--+++ b/whipper/program/cdparanoia.py
--@@ -280,10 +280,10 @@
-- 
--         bufsize = 1024
--         if self._overread:
---            argv = ["cd-paranoia", "--stderr-progress",
--+            argv = ["@cdparanoia@/bin/cdparanoia", "--stderr-progress",
--                     "--sample-offset=%d" % self._offset, "--force-overread", ]
--         else:
---            argv = ["cd-paranoia", "--stderr-progress",
--+            argv = ["@cdparanoia@/bin/cdparanoia", "--stderr-progress",
--                     "--sample-offset=%d" % self._offset, ]
--         if self._device:
--             argv.extend(["--force-cdrom-device", self._device, ])
--@@ -560,7 +560,7 @@
-- 
-- def getCdParanoiaVersion():
--     getter = common.VersionGetter('cd-paranoia',
---                                  ["cd-paranoia", "-V"],
--+                                  ["@cdparanoia@/bin/cdparanoia", "-V"],
--                                   _VERSION_RE,
--                                   "%(version)s %(release)s")
-- 
--@@ -585,7 +585,7 @@
--     def __init__(self, device=None):
--         # cdparanoia -A *always* writes cdparanoia.log
--         self.cwd = tempfile.mkdtemp(suffix='.whipper.cache')
---        self.command = ['cd-paranoia', '-A']
--+        self.command = ['@cdparanoia@/bin/cdparanoia', '-A']
--         if device:
--             self.command += ['-d', device]
+ Tests are important to ensure quality and make reviews and automatic updates easy.
