@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] neovimUtils: pass plugin config with plugin
-Date: Sun, 30 May 2021 23:52:18 +0000
-Message-ID: <120445.rc642146199@nixpkgs.nixlore.dev>
+Date: Sun, 30 May 2021 23:56:11 +0000
+Message-ID: <120445.rc642146689@nixpkgs.nixlore.dev>
 In-Reply-To: <120445.rc642144187@nixpkgs.nixlore.dev>
 References: <120445@nixpkgs.nixlore.dev> <120445.rc642144187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120445#discussion_r642146199
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120445#discussion_r642146689
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +    # (e.g., in ~/.config/init.vim or project/.nvimrc)
 > +    , wrapRc ? true
 
-in latest master, in neovim/utils.nix its value is set to `wrapRc = (configure != {});`.
-What rev are you using and wha'ts your config ?
+I'm using the latest NixOS channel `.nix-defexpr/channels/nixos -> /nix/store/1sng5sppcarfw57pw49pn1d8d2slnvaz-nixos-21.11pre292748.6933d068c5d/nixos`.
+
+My config is:
+
+```nix
+{
+        environment.systemPackages = with pkgs; [
+                neovim         
+        ];
+}
+```
