@@ -1,34 +1,36 @@
 From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] luajit_2_1: 2.1.0-2021-05-22 -> 2.1.0-2021-05-29
-Date: Sun, 30 May 2021 13:30:50 +0000
-Message-ID: <124959.patch.20db1f287f07@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] luajit_2_0: 2.1.0-2021-05-17 -> 2.1.0-2021-05-29
+Date: Sun, 30 May 2021 13:30:51 +0000
+Message-ID: <124959.patch.b9bf83bc5a7d@nixpkgs.nixlore.dev>
 In-Reply-To: <124959@nixpkgs.nixlore.dev>
 References: <124959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124959/commits/20db1f287f07358439390e96fbc4cde20558ee9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124959/commits/b9bf83bc5a7dfe6554c9714e8215e866189d1a4e
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/interpreters/luajit/2.1.nix | 6 +++---
+ pkgs/development/interpreters/luajit/2.0.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/luajit/2.1.nix b/pkgs/development/interpreters/luajit/2.1.nix
-index 8be8aa82b08c..f85fc0932cca 100644
---- a/pkgs/development/interpreters/luajit/2.1.nix
-+++ b/pkgs/development/interpreters/luajit/2.1.nix
-@@ -1,8 +1,8 @@
- { self, callPackage }:
+diff --git a/pkgs/development/interpreters/luajit/2.0.nix b/pkgs/development/interpreters/luajit/2.0.nix
+index c0be721701cb..528c14a8b247 100644
+--- a/pkgs/development/interpreters/luajit/2.0.nix
++++ b/pkgs/development/interpreters/luajit/2.0.nix
+@@ -1,10 +1,10 @@
+ { self, callPackage, lib }:
  callPackage ./default.nix {
    inherit self;
--  version = "2.1.0-2021-05-22";
--  rev = "5783ba1bf73c53ca56e64ed0c462c62224f0393c";
-+  version = "2.1.0-2021-05-29";
-+  rev = "839fb5bd72341d8e67b6cfc2053e2acffdb75567";
-   isStable = false;
--  sha256 = "1j25xnbradks58lwsqnxcc7k29wsk2hnky0b1vjzpadrj0sxxc42";
-+  sha256 = "1gyzq4n0fwah0245wazv4c43q9in1mwbk3dhh6cb1ijnjcxp2bb6";
- }
+-  version = "2.0.5-2021-05-17";
+-  rev = "44684fa71d8af6fa8b3051c7d763bbfdcf7915d7";
++  version = "2.0.5-2021-05-29";
++  rev = "c2cfa04231785116d9d198462830f41ef94147c0";
+   isStable = true;
+-  sha256 = "049d3l0miv4n0cnm35ml8flrb9vs12zvbda2743vypckymidliqp";
++  sha256 = "1fw64pv0dvzb9bgr2zwcv9q8gqgsmfnvrcrmrdfgj4ncamgdnilj";
+   extraMeta = { # this isn't precise but it at least stops the useless Hydra build
+     platforms = with lib; filter (p: p != "aarch64-linux")
+       (platforms.linux ++ platforms.darwin);
