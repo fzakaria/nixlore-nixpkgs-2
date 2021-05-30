@@ -1,17 +1,27 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.window-is-ready-remover: remove custom packaging and create alias
-Date: Sun, 30 May 2021 00:53:45 +0000
-Message-ID: <122921.c850921026@nixpkgs.nixlore.dev>
-In-Reply-To: <122921@nixpkgs.nixlore.dev>
-References: <122921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] haskell-updates: add documentation for workflow
+Date: Sun, 30 May 2021 01:52:33 +0000
+Message-ID: <122728.rc642005421@nixpkgs.nixlore.dev>
+In-Reply-To: <122728.rc640847282@nixpkgs.nixlore.dev>
+References: <122728@nixpkgs.nixlore.dev> <122728.rc640847282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122921#issuecomment-850921026
-X-GitHub-Login: rhoriguchi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122728#discussion_r642005421
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nixpkgs master now contains the extension with the desired version, albeit under a different name (due to automatic packaging): `window-is-ready-notification-remover`. I think the best way forward is to replace the whole packaging with a simple alias. But I'd be fine with merging as is too, the cleanup is not urgent.
+> diff --git a/pkgs/development/haskell-modules/HACKING.md b/pkgs/development/haskell-modules/HACKING.md
+> @@ -0,0 +1,229 @@
+> [...]
+> +In this section we create the PR for merging `haskell-updates` into `master`.
+> +
+> +1.  Make sure the `haskell-updates` branch is up-to-date with `master`.
+> +
+> +1.  Update the Stackage Nightly resolver used by Nixpkgs and create a commit:
+> +
+> +    ```console
+> +    $ maintainers/scripts/haskell/update-stackage.sh --do-commit
 
-I agree with removing and adding a alias but that should be fixed with #124315.
+Good call, I updated the rest of these in commit dcc4f8ee24b.
