@@ -1,31 +1,15 @@
-From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pam: use new plasma5Packages, fixes #124973
-Date: Sun, 30 May 2021 19:46:33 +0000
-Message-ID: <124991.patch.61654ca131c1@nixpkgs.nixlore.dev>
-In-Reply-To: <124991@nixpkgs.nixlore.dev>
-References: <124991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] skytemple: init at 1.2.3
+Date: Sun, 30 May 2021 19:48:13 +0000
+Message-ID: <124977.c851051624@nixpkgs.nixlore.dev>
+In-Reply-To: <124977@nixpkgs.nixlore.dev>
+References: <124977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124991/commits/61654ca131c1431b172cc0464c83227c40331e16
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124977#issuecomment-851051624
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/security/pam.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-index b5bd22f6ba7b..3cde7e951551 100644
---- a/nixos/modules/security/pam.nix
-+++ b/nixos/modules/security/pam.nix
-@@ -965,7 +965,7 @@ in
-         mr ${pkgs.apparmor-pam}/lib/security/pam_apparmor.so,
-       '' +
-       optionalString (isEnabled (cfg: cfg.enableKwallet)) ''
--        mr ${pkgs.plasma5.kwallet-pam}/lib/security/pam_kwallet5.so,
-+        mr ${pkgs.plasma5Packages.kwallet-pam}/lib/security/pam_kwallet5.so,
-       '' +
-       optionalString config.virtualisation.lxc.lxcfs.enable ''
-         mr ${pkgs.lxc}/lib/security/pam_cgfs.so
+I decided to enable optional `eventserver` and `discord` features because the upstream recommends enabling those: the installation instructions say to use `pip install --upgrade skytemple[eventserver,discord]`, and the dependencies required by those features are tiny, so why not. Also applied suggestions provided by SuperSandro2000 and  r-rmcgibbo.
