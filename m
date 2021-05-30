@@ -1,33 +1,32 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update nixos/modules/virtualisation/libvirtd.nix
-Date: Sun, 30 May 2021 14:56:47 +0000
-Message-ID: <124968.patch.4f9eadefdcdf@nixpkgs.nixlore.dev>
-In-Reply-To: <124968@nixpkgs.nixlore.dev>
-References: <124968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cacerts: Make updater script aware of the nss_latest attribute
+Date: Sun, 30 May 2021 14:57:18 +0000
+Message-ID: <124969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124968/commits/4f9eadefdcdfe9cac0089a9c82b523b96c3ddfa2
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124969
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Martin Weinelt <mweinelt@users.noreply.github.com>
-(cherry picked from commit 964fc7cfef94bd598d816979a4ca1a42d9753d23)
----
- nixos/modules/virtualisation/libvirtd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-index 5852e428903d..303f672b822f 100644
---- a/nixos/modules/virtualisation/libvirtd.nix
-+++ b/nixos/modules/virtualisation/libvirtd.nix
-@@ -159,7 +159,7 @@ in {
-       etc."qemu/bridge.conf".text = lib.concatMapStringsSep "\n" (e:
-         "allow ${e}") cfg.allowedBridges;
-       systemPackages = with pkgs; [ libressl.nc iptables cfg.package cfg.qemuPackage ];
--      etc.ethertypes.source = "${pkgs.iptables-nftables-compat}/etc/ethertypes";
-+      etc.ethertypes.source = "${pkgs.ebtables}/etc/ethertypes";
-     };
- 
-     boot.kernelModules = [ "tun" ];
+    Usually, on the stable channel, we have a nss_latest attribute that is
+    more up to date than the nss attribute (which is usually frozen during
+    branch-off and only receives security updates). Cacerts are a sensitive
+    matter and should be updated more frequently than the stable NSS package,
+    if required. By making the update script aware of the nss_latest
+    attribute we can prefer that when it exists.
+
+    By having this change in the unstable branch of Nixpgks we can carry it
+    from release to release without requiring more churn from those doing
+    the stable release maintenance.
+
+###### Things done
+
+- [x] executed the cacerts update script which resulted in a no-op and no error output.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124969
+base-commit: 219d8381bdebfc37468953f8b5edfb2ddafa2961
