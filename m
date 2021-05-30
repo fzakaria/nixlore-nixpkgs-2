@@ -1,34 +1,42 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Fixing Libiio build
-Date: Sun, 30 May 2021 12:22:28 +0000
-Message-ID: <124951@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] cargo-msrv: 0.5.0 -> 0.6.0
+Date: Sun, 30 May 2021 12:22:29 +0000
+Message-ID: <124951.patch.37802cc29a38@nixpkgs.nixlore.dev>
+In-Reply-To: <124951@nixpkgs.nixlore.dev>
+References: <124951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/37802cc29a38584d503ba401c34a08049ec01359
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes https://github.com/NixOS/nixpkgs/issues/124948
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Not sure why but this fixed the build.
-It seems similar to https://github.com/bincrafters/community/issues/930.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124951
-base-commit: 813b3b2a0c7ce01f6bd91751055e5d667acdf366
+ pkgs/development/tools/rust/cargo-msrv/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/cargo-msrv/default.nix b/pkgs/development/tools/rust/cargo-msrv/default.nix
+index c6a02a4dff21..74c2d9e680f0 100644
+--- a/pkgs/development/tools/rust/cargo-msrv/default.nix
++++ b/pkgs/development/tools/rust/cargo-msrv/default.nix
+@@ -11,16 +11,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-msrv";
+-  version = "0.5.0";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "foresterre";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-7XOpK6+JVV/p+g/Lb/ORUC9msME0vtuDbmiCBmuOJ8w=";
++    sha256 = "sha256-DpgZrKy2rEKnI0/t4l3sDtNUhAwwFFSzq4CdRFqAkzY=";
+   };
+ 
+-  cargoSha256 = "sha256-KYITZHBcb5G+7PW8kwbHSsereVjH39cVLQjqNaCq2iU=";
++  cargoSha256 = "sha256-ny8EA3dkirxEiFYiSFRxHnjf3mVO2LCWVR8fPHX87Ek=";
+ 
+   passthru = {
+     updateScript = nix-update-script {
