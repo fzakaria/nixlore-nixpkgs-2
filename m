@@ -1,16 +1,16 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/test-driver: mention the elapsed time when it times out
-Date: Sun, 30 May 2021 15:30:47 +0000
-Message-ID: <124972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/test-driver: mention the elapsed time when it times out
+Date: Sun, 30 May 2021 15:30:48 +0000
+Message-ID: <124972.patch.d07f52bf810b@nixpkgs.nixlore.dev>
+In-Reply-To: <124972@nixpkgs.nixlore.dev>
+References: <124972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124972/commits/d07f52bf810beb4c67bcbf012aad78a2c9f3e495
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 For now you had to know that the actions are retried for 900s when
 seeing an error like
@@ -32,11 +32,33 @@ value (which they couldn't until now) or whatever might have happened.
 
 By making this error a bit more descriptive (by including the elapsed
 time) these hopefully become more useful.
-
-###### Things done
-
-- [x] Tested using a few NixOS VM tests.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124972
-base-commit: 83c102f66c3ee9252cf012b9a9c85c6f953f7cf3
+ nixos/lib/test-driver/test-driver.py | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index e216e566f286..6bbca95a97f6 100644
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -128,18 +128,18 @@ def create_vlan(vlan_nr: str) -> Tuple[str, str, "subprocess.Popen[bytes]", Any]
+     return (vlan_nr, vde_socket, vde_process, fd)
+ 
+ 
+-def retry(fn: Callable) -> None:
++def retry(fn: Callable, timeout: int = 900) -> None:
+     """Call the given function repeatedly, with 1 second intervals,
+     until it returns True or a timeout is reached.
+     """
+ 
+-    for _ in range(900):
++    for _ in range(timeout):
+         if fn(False):
+             return
+         time.sleep(1)
+ 
+     if not fn(True):
+-        raise Exception("action timed out")
++        raise Exception(f"action timed out after {timeout} seconds")
+ 
+ 
+ class Logger:
