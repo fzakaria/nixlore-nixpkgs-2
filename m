@@ -1,27 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] (linux_testing_)bcachefs(-tools): 5.9.0-2020.11.20 -> 5.13-2021-07-08
-Date: Sun, 30 May 2021 02:19:38 +0000
-Message-ID: <123765.rc642007268@nixpkgs.nixlore.dev>
-In-Reply-To: <123765.rc635740631@nixpkgs.nixlore.dev>
-References: <123765@nixpkgs.nixlore.dev> <123765.rc635740631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] mjolnir: init at 1.1.20, nixos/mjolnir: init, nixos/pantalaimon: init
+Date: Sun, 30 May 2021 07:45:54 +0000
+Message-ID: <123896.rc642035960@nixpkgs.nixlore.dev>
+In-Reply-To: <123896.rc641968978@nixpkgs.nixlore.dev>
+References: <123896@nixpkgs.nixlore.dev> <123896.rc641968978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123765#discussion_r642007268
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123896#discussion_r642035960
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix b/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix
-> @@ -1,18 +1,29 @@
+> diff --git a/nixos/modules/services/misc/pantalaimon.nix b/nixos/modules/services/misc/pantalaimon.nix
+> @@ -0,0 +1,69 @@
 > [...]
-> +      name = "bcachefs-${commit}";
-> +      patch = fetchpatch {
-> +        name = "bcachefs-${commit}.diff";
-> +        url = "https://evilpiepirate.org/git/bcachefs.git/rawdiff/?id=${commit}&id2=v${lib.versions.major kernel.version}.${lib.versions.minor kernel.version}";
-> +        sha256 = diffHash;
-> +      };
-> +      extraConfig = "BCACHEFS_FS m";
-> +    }; in [ bcachefs-patch ] ++ lib.remove bcachefs-patch kernelPatches;
+> +    ListenPort = ${toString instanceConfig.listenPort}
+> +    SSL = ${boolToString instanceConfig.ssl}
+> +    IgnoreVerification = ${boolToString instanceConfig.ignoreVerification}
+> +    UseKeyring = ${if instanceConfig.useKeyring then "Yes" else "No"}
+> +    ${optionalString (instanceConfig.proxy != null) ''Proxy = ${instanceConfig.proxy}''}
+> +
+> +    ${instanceConfig.extraConfig}
+> +  '';
 
-That works indeed. Thanks for fixing this up!
+Using `pkgs.formats.ini` now.
