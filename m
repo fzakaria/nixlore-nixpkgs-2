@@ -1,20 +1,42 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pygtfs: init at 0.1.6
-Date: Sun, 30 May 2021 15:29:22 +0000
-Message-ID: <124964.c851017533@nixpkgs.nixlore.dev>
-In-Reply-To: <124964@nixpkgs.nixlore.dev>
-References: <124964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/test-driver: mention the elapsed time when it times out
+Date: Sun, 30 May 2021 15:30:47 +0000
+Message-ID: <124972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124964#issuecomment-851017533
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124972
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124964` at a759f21d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built successfully:
+For now you had to know that the actions are retried for 900s when
+seeing an error like
 
-- python38Packages.pygtfs
-- python39Packages.pygtfs
+> Traceback (most recent call last):
+>   File "/nix/store/dbvmxk60sv87xsxm7kwzzjm7a4fhgy6y-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 927, in run_tests
+>     exec(tests, globals())
+>   File "<string>", line 1, in <module>
+>   File "<string>", line 31, in <module>
+>   File "/nix/store/dbvmxk60sv87xsxm7kwzzjm7a4fhgy6y-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 565, in wait_for_file
+>     retry(check_file)
+>   File "/nix/store/dbvmxk60sv87xsxm7kwzzjm7a4fhgy6y-nixos-test-driver/bin/.nixos-test-driver-wrapped", line 142, in retry
+>     raise Exception("action timed out")
+> Exception: action timed out
+
+in your (hydra) build failure. Due to the absence of timestamps you were
+left guessing if the machine was just slow, someone passed a low timeout
+value (which they couldn't until now) or whatever might have happened.
+
+By making this error a bit more descriptive (by including the elapsed
+time) these hopefully become more useful.
+
+###### Things done
+
+- [x] Tested using a few NixOS VM tests.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124972
+base-commit: 83c102f66c3ee9252cf012b9a9c85c6f953f7cf3
