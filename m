@@ -1,15 +1,21 @@
-From: "gebner" <gebner@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luajit_2_0: 2.0.5-2020-12-28 -> 2.0.5-2021-05-17, luajit_2_1: 2.1.0-2020-12-28 -> 2.1.0-2021-05-22
-Date: Sun, 30 May 2021 12:59:11 +0000
-Message-ID: <124110.c850996428@nixpkgs.nixlore.dev>
-In-Reply-To: <124110@nixpkgs.nixlore.dev>
-References: <124110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quintom-cursor-theme: init at 2019-10-24
+Date: Sun, 30 May 2021 13:02:18 +0000
+Message-ID: <124360.rc642073773@nixpkgs.nixlore.dev>
+In-Reply-To: <124360.patch.b54a842529a6@nixpkgs.nixlore.dev>
+References: <124360@nixpkgs.nixlore.dev> <124360.patch.b54a842529a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124110#issuecomment-850996428
-X-GitHub-Login: gebner
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124360#discussion_r642073773
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-BTW, this upgrade seems to have broken neovim.  See linked discussion above: https://github.com/neovim/neovim/issues/14246
+> diff --git a/pkgs/data/icons/quintom-cursor-theme/default.nix b/pkgs/data/icons/quintom-cursor-theme/default.nix
+> @@ -0,0 +1,26 @@
+> +{ stdenvNoCC, fetchFromGitLab, lib }:
+> +  stdenvNoCC.mkDerivation {
+
+Is there a new version of `nixpkgs-fmt` that prepends 2 spaces before a function call?
+If it's not that, I'm not sure if this is a good idea. I haven't come across derivations where those spaces are present.
