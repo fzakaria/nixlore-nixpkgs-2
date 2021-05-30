@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] welle-io: 2.2 -> 2.3
-Date: Sun, 30 May 2021 01:49:04 +0000
-Message-ID: <124893.merged.1622339344@nixpkgs.nixlore.dev>
-In-Reply-To: <124893@nixpkgs.nixlore.dev>
-References: <124893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] catgirl: 1.7 -> 1.8
+Date: Sun, 30 May 2021 01:49:26 +0000
+Message-ID: <124922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124893
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124922
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d834ba44666b0f753dc99415134fefe5ff42eec7.
+# Description
+Backport of #124911 to `release-21.05`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124922
+base-commit: fb75a2a13fa521b07f891dac57eb9db656a00592
