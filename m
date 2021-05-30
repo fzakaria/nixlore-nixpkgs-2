@@ -1,19 +1,18 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] babashka: 0.4.1 -> 0.4.3
-Date: Sun, 30 May 2021 12:30:25 +0000
-Message-ID: <124934.r671825232@nixpkgs.nixlore.dev>
-In-Reply-To: <124934@nixpkgs.nixlore.dev>
-References: <124934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] icinga2: 2.12.3 -> 2.12.4
+Date: Sun, 30 May 2021 12:30:29 +0000
+Message-ID: <124953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124934#pullrequestreview-671825232
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124953
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+# Description
+Backport of #124732 to `release-21.05`.
 
-`nixpkgs-review` happy for me, nixos x86_64. Fails on macos 10.15, but this is because graalvm 11 is broken there.
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124953
+base-commit: a33878b68769190638659ab0acaa5b34529e8eaa
