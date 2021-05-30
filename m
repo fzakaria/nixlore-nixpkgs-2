@@ -1,15 +1,18 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luajit: fix stack corruption with pcall
-Date: Sun, 30 May 2021 16:04:25 +0000
-Message-ID: <124959.c851022502@nixpkgs.nixlore.dev>
-In-Reply-To: <124959@nixpkgs.nixlore.dev>
-References: <124959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-20.09] lz4: patch CVE-2021-3520 and null pointer dereference
+Date: Sun, 30 May 2021 16:06:27 +0000
+Message-ID: <124975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124959#issuecomment-851022502
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124975
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat thanks! missed it, `version` field is now in sync with commit message
+# Description
+Backport of #124567 to `staging-20.09`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124975
+base-commit: c8ba00251e7e0a2f838e08b026c98c5eef06a79d
