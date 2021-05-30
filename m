@@ -1,31 +1,41 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] halide: Fix build
-Date: Sun, 30 May 2021 12:26:16 +0000
-Message-ID: <124952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] halide: Fix build
+Date: Sun, 30 May 2021 12:26:17 +0000
+Message-ID: <124952.patch.ba677b14dd93@nixpkgs.nixlore.dev>
+In-Reply-To: <124952@nixpkgs.nixlore.dev>
+References: <124952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124952/commits/ba677b14dd937dc00723dc13dfa2f53c934db392
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix build
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124952
-base-commit: 774fe1878b045411e6bdd0dd90d8581e82b10993
+ pkgs/development/compilers/halide/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/halide/default.nix b/pkgs/development/compilers/halide/default.nix
+index 69b7cd4d8682..916d8fa56f75 100644
+--- a/pkgs/development/compilers/halide/default.nix
++++ b/pkgs/development/compilers/halide/default.nix
+@@ -41,7 +41,17 @@ llvmPackages.stdenv.mkDerivation rec {
+   # Note: only openblas and not atlas part of this Nix expression
+   # see pkgs/development/libraries/science/math/liblapack/3.5.0.nix
+   # to get a hint howto setup atlas instead of openblas
+-  buildInputs = [ llvmPackages.llvm libpng libjpeg mesa eigen openblas ];
++  buildInputs = [
++    llvmPackages.llvm
++    llvmPackages.lld
++    llvmPackages.openmp
++    llvmPackages.libclang
++    libpng
++    libjpeg
++    mesa
++    eigen
++    openblas
++  ];
+ 
+   nativeBuildInputs = [ cmake ];
+ 
