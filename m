@@ -1,32 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytube: 10.8.2 -> 10.8.3
-Date: Sun, 30 May 2021 18:44:53 +0000
-Message-ID: <124989@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytube: 10.8.2 -> 10.8.3
+Date: Sun, 30 May 2021 18:44:54 +0000
+Message-ID: <124989.patch.2d372c1f69a3@nixpkgs.nixlore.dev>
+In-Reply-To: <124989@nixpkgs.nixlore.dev>
+References: <124989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124989
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124989/commits/2d372c1f69a382654caa628bd1e1beb986d56625
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/pytube/pytube/releases/tag/v10.8.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124989
-base-commit: e258fb845d491cbd3e9b8c19f5b2a27fd8e8230c
+ pkgs/development/python-modules/pytube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytube/default.nix b/pkgs/development/python-modules/pytube/default.nix
+index a557c623a07c..086c3a8671b1 100644
+--- a/pkgs/development/python-modules/pytube/default.nix
++++ b/pkgs/development/python-modules/pytube/default.nix
+@@ -7,7 +7,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytube";
+-  version = "10.8.2";
++  version = "10.8.3";
+ 
+   disabled = pythonOlder "3.6";
+ 
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+     owner = "pytube";
+     repo = "pytube";
+     rev = "v${version}";
+-    sha256 = "sha256-LY1aDFzF0vHwEa3pfAoxZ3KM1l39PDo6S6F3xtqqspU=";
++    sha256 = "sha256-U/TXA/0y5tsuj0q3kxacHk76wjYG6k8mPX5F3MpADmk=";
+   };
+ 
+   checkInputs = [
