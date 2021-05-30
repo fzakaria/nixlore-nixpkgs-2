@@ -1,20 +1,15 @@
-From: "jfchevrette" <jfchevrette@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.gruvbox-flat-nvim: init at 2021-05-28
-Date: Sun, 30 May 2021 12:47:40 +0000
-Message-ID: <124954.c850994872@nixpkgs.nixlore.dev>
-In-Reply-To: <124954@nixpkgs.nixlore.dev>
-References: <124954@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 102: openjpeg-2.4.0: 1 advisory [5.5]
+Date: Sun, 30 May 2021 12:48:50 +0000
+Message-ID: <124658.c850995038@nixpkgs.nixlore.dev>
+In-Reply-To: <124658@nixpkgs.nixlore.dev>
+References: <124658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124954#issuecomment-850994872
-X-GitHub-Login: jfchevrette
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124658#issuecomment-850995038
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124954` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- spacevim
-- vimPlugins.gruvbox-flat-nvim
+The upstream fix for this one is still being finalized, and it looks like it will fix a more serious issue, CVE-yet-to-be-assigned at the same time.
