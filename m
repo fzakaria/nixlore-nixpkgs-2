@@ -1,47 +1,31 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Gxplugins-Lv2: 0.8 -> 0.9
-Date: Sun, 30 May 2021 02:32:26 +0000
-Message-ID: <124937.patch.9b98f808298a@nixpkgs.nixlore.dev>
-In-Reply-To: <124937@nixpkgs.nixlore.dev>
-References: <124937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] pika-backup: 0.3.1 -> 0.3.2
+Date: Sun, 30 May 2021 02:34:50 +0000
+Message-ID: <124926.c850929904@nixpkgs.nixlore.dev>
+In-Reply-To: <124926@nixpkgs.nixlore.dev>
+References: <124926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124937/commits/9b98f808298ac44a1418dbf09274ff2256d8e43b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124926#issuecomment-850929904
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a9c375563e8c82a582ffeeed7dd257833109c72f)
----
- pkgs/applications/audio/gxplugins-lv2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 124926` at d27b3762 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/gxplugins-lv2/default.nix b/pkgs/applications/audio/gxplugins-lv2/default.nix
-index d71d40f401c4..5e8747f76566 100644
---- a/pkgs/applications/audio/gxplugins-lv2/default.nix
-+++ b/pkgs/applications/audio/gxplugins-lv2/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "GxPlugins.lv2";
--  version = "0.8";
-+  version = "0.9";
- 
-   src = fetchFromGitHub {
-     owner = "brummer10";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "11iv7bwvvspm74pisqvcpsxpg9xi6b08hq4i8q67mri4mvy9hmal";
-+    sha256 = "02fksl8wr443ygwgcd1c2zab8kp67a6ps12k71ysqx7szv4zq877";
-     fetchSubmodules = true;
-   };
- 
-@@ -29,6 +29,6 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/brummer10/GxPlugins.lv2";
-     description = "A set of extra lv2 plugins from the guitarix project";
-     maintainers = [ maintainers.magnetophon ];
--    license = licenses.gpl3;
-+    license = licenses.gpl3Plus;
-   };
- }
+  1 package built successfully:
+
+- pika-backup
+
+  1 suggestion:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/backup/pika-backup/default.nix:39:5:
+```
+   |
+39 |     (substituteAll {
+   |     ^
+```
