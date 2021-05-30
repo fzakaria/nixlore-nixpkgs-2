@@ -1,71 +1,33 @@
-From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
+From: "Reed" <mrnitsuj1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] imgcrypt: init at 1.1.1
-Date: Sun, 30 May 2021 12:23:44 +0000
-Message-ID: <124951.patch.2980b1c4f4bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] nq: fix tq
+Date: Sun, 30 May 2021 12:23:45 +0000
+Message-ID: <124951.patch.24507d7346f8@nixpkgs.nixlore.dev>
 In-Reply-To: <124951@nixpkgs.nixlore.dev>
 References: <124951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/2980b1c4f4bbf0e15e709abd769613bcbe83839b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/24507d7346f825d4f513113a52e2921624a8b304
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../virtualization/imgcrypt/default.nix       | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/applications/virtualization/imgcrypt/default.nix
+ pkgs/tools/system/nq/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/imgcrypt/default.nix b/pkgs/applications/virtualization/imgcrypt/default.nix
-new file mode 100644
-index 000000000000..c985632b9ebc
---- /dev/null
-+++ b/pkgs/applications/virtualization/imgcrypt/default.nix
-@@ -0,0 +1,32 @@
-+{ buildGoModule, fetchFromGitHub, lib }:
-+
-+buildGoModule rec {
-+  pname = "imgcrypt";
-+  version = "1.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "containerd";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "177fs3p2xzwjsffcxqqllx6wi6ghfyqbvfgn95v3q7a2993yqk4k";
-+  };
-+
-+  buildFlagsArray = [
-+    "-ldflags=-X github.com/containerd/containerd/version.Version=${version}"
-+  ];
-+
-+  vendorSha256 = null;
-+  subPackages = [ "cmd/ctd-decoder" "cmd/ctr" ];
-+
-+  postFixup = ''
-+    mv $out/bin/ctr $out/bin/ctr-enc
-+  '';
-+
-+  meta = with lib; {
-+    description = "Image encryption library and command line tool";
-+    homepage = "https://github.com/containerd/imgcrypt";
-+    license = licenses.asl20;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ mikroskeem ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f072e2b6ee51..78186f6dd1d1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1571,6 +1571,8 @@ in
- 
-   imgpatchtools = callPackage ../development/mobile/imgpatchtools { };
- 
-+  imgcrypt = callPackage ../applications/virtualization/imgcrypt { };
-+
-   ipgrep = callPackage ../tools/networking/ipgrep { };
- 
-   lastpass-cli = callPackage ../tools/security/lastpass-cli { };
+diff --git a/pkgs/tools/system/nq/default.nix b/pkgs/tools/system/nq/default.nix
+index e92016f85a6f..239ac1368ad6 100644
+--- a/pkgs/tools/system/nq/default.nix
++++ b/pkgs/tools/system/nq/default.nix
+@@ -12,8 +12,8 @@ stdenv.mkDerivation rec {
+   makeFlags = [ "PREFIX=$(out)" ];
+   postPatch = ''
+     sed -i tq \
+-      -e 's|\bfq\b|'$out'/bin/fq|g' \
+-      -e 's|\bnq\b|'$out'/bin/nq|g'
++      -e 's|\bnq\b|'$out'/bin/nq|g' \
++      -e 's|\bfq\b|'$out'/bin/fq|g'
+   '';
+   meta = with lib; {
+     description = "Unix command line queue utility";
