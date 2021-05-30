@@ -1,33 +1,53 @@
-From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] docker: bump runc to 1.0-rc95, fixing CVE-2021-30465
-Date: Sun, 30 May 2021 12:23:50 +0000
-Message-ID: <124951.patch.ad256a077b35@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] gmnisrv: fix security vulnerability
+Date: Sun, 30 May 2021 12:23:51 +0000
+Message-ID: <124951.patch.c79e3ded4b34@nixpkgs.nixlore.dev>
 In-Reply-To: <124951@nixpkgs.nixlore.dev>
 References: <124951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/ad256a077b352cde225844002c087d4a3862e748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/c79e3ded4b34c848b93db307ffaa8c8dcedf0c2b
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/virtualization/docker/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/gemini/gmnisrv/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 863ca59ed22a..bec51af81aca 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -229,8 +229,8 @@ rec {
-       rev = "v${version}";
-       sha256 = "1l4ra9bsvydaxd2fy7dgxp7ynpp0mrlwvcdhxiafw596559ab6qk";
-     };
--    runcRev = "2c7861bc5e1b3e756392236553ec14a78a09f8bf"; # v1.0.0-rc94
--    runcSha256 = "0f11zr2d3bnycd6rmb1cynhy9zh169yj6kcn5s22wz2j6grghwz7";
-+    runcRev = "b9ee9c6314599f1b4a7f497e1f1f856fe433d3b7"; # v1.0.0-rc95
-+    runcSha256 = "18sbvmlvb6kird4w3rqsfrjdj7n25firabvdxsl0rxjfy9r1g2xb";
-     containerdRev = "12dca9790f4cb6b18a6a7a027ce420145cb98ee7"; # v1.5.1
-     containerdSha256 = "16q34yiv5q98b9d5vgy1lmmppg8agrmnfd1kzpakkf4czkws0p4d";
-     tiniRev = "de40ad007797e0dcd8b7126f27bb87401d224240"; # v0.19.0
+diff --git a/pkgs/servers/gemini/gmnisrv/default.nix b/pkgs/servers/gemini/gmnisrv/default.nix
+index 4a8e187561c4..e3b4179fcf59 100644
+--- a/pkgs/servers/gemini/gmnisrv/default.nix
++++ b/pkgs/servers/gemini/gmnisrv/default.nix
+@@ -2,24 +2,24 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gmnisrv";
+-  version = "unstable-2021-03-26";
++  version = "unstable-2021-05-16";
+ 
+   src = fetchFromSourcehut {
+     owner = "~sircmpwn";
+     repo = "gmnisrv";
+-    rev = "f23ec10a6d66c574bbf718c4b10f2cf91ea8daef";
+-    sha256 = "1d9rjx0s092yfzjxd2yvzixhqgg883nlnmsysgp21w75n2as354n";
++    rev = "b9a92193e96bbe621ebc8430d8308d45a5b86cef";
++    sha256 = "sha256-eMKsoq3Y+eS20nxI7EoDLbdwdoB6shbGt6p8wS+uoPc=";
+   };
+ 
+   MIMEDB = "${mime-types}/etc/mime.types";
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ openssl mime-types scdoc ];
++  nativeBuildInputs = [ pkg-config scdoc ];
++  buildInputs = [ openssl mime-types ];
+ 
+   meta = with lib; {
+     description = "A simple Gemini protocol server";
+     homepage = "https://git.sr.ht/~sircmpwn/gmnisrv";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ bsima jb55 ];
+-    platforms = platforms.all;
++    platforms = platforms.linux;
+   };
+ }
