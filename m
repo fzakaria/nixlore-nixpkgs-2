@@ -1,47 +1,75 @@
 From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kbd: patch paths to decompressors
-Date: Sun, 30 May 2021 15:18:29 +0000
-Message-ID: <124971.patch.449132738dc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/kbd-setfont-decompress: init
+Date: Sun, 30 May 2021 15:18:30 +0000
+Message-ID: <124971.patch.7fb927c9e541@nixpkgs.nixlore.dev>
 In-Reply-To: <124971@nixpkgs.nixlore.dev>
 References: <124971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124971/commits/449132738dc3128f664772f571ae2f39a17b39ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124971/commits/7fb927c9e54170c43e2579d1f0f20efd719ca7e8
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kbd/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ nixos/tests/all-tests.nix              |  1 +
+ nixos/tests/kbd-setfont-decompress.nix | 21 +++++++++++++++++++++
+ pkgs/os-specific/linux/kbd/default.nix |  4 +++-
+ 3 files changed, 25 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/kbd-setfont-decompress.nix
 
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index f6417170a6fc..13622bb6f981 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -201,6 +201,7 @@ in
+   jitsi-meet = handleTest ./jitsi-meet.nix {};
+   k3s = handleTest ./k3s.nix {};
+   kafka = handleTest ./kafka.nix {};
++  kbd-setfont-decompress = handleTest ./kbd-setfont-decompress.nix {};
+   keepalived = handleTest ./keepalived.nix {};
+   keepassxc = handleTest ./keepassxc.nix {};
+   kerberos = handleTest ./kerberos/default.nix {};
+diff --git a/nixos/tests/kbd-setfont-decompress.nix b/nixos/tests/kbd-setfont-decompress.nix
+new file mode 100644
+index 000000000000..c3a495afac84
+--- /dev/null
++++ b/nixos/tests/kbd-setfont-decompress.nix
+@@ -0,0 +1,21 @@
++import ./make-test-python.nix ({ lib, pkgs, ... }:
++{
++  name = "kbd-setfont-decompress";
++
++  meta.maintainers = with lib.maintainers; [ oxalica ];
++
++  machine = { ... }: {};
++
++  testScript = ''
++    machine.succeed("gzip -cd ${pkgs.terminus_font}/share/consolefonts/ter-v16b.psf.gz >font.psf")
++    machine.succeed("gzip <font.psf >font.psf.gz")
++    machine.succeed("bzip2 <font.psf >font.psf.bz2")
++    machine.succeed("xz <font.psf >font.psf.xz")
++    machine.succeed("zstd <font.psf >font.psf.zst")
++    # setfont returns 0 even on error.
++    assert machine.succeed("PATH= ${pkgs.kbd}/bin/setfont font.psf.gz  2>&1") == ""
++    assert machine.succeed("PATH= ${pkgs.kbd}/bin/setfont font.psf.bz2 2>&1") == ""
++    assert machine.succeed("PATH= ${pkgs.kbd}/bin/setfont font.psf.xz  2>&1") == ""
++    assert machine.succeed("PATH= ${pkgs.kbd}/bin/setfont font.psf.zst 2>&1") == ""
++  '';
++})
 diff --git a/pkgs/os-specific/linux/kbd/default.nix b/pkgs/os-specific/linux/kbd/default.nix
-index 467de4b029a9..f362745e8d14 100644
+index f362745e8d14..c7a59e59cab6 100644
 --- a/pkgs/os-specific/linux/kbd/default.nix
 +++ b/pkgs/os-specific/linux/kbd/default.nix
-@@ -8,6 +8,10 @@
- , check
- , pam
- , coreutils
-+, gzip
-+, bzip2
-+, xz
-+, zstd
- }:
+@@ -61,7 +61,9 @@ stdenv.mkDerivation rec {
+   buildInputs = [ check pam ];
+   nativeBuildInputs = [ autoreconfHook pkg-config flex ];
  
- stdenv.mkDerivation rec {
-@@ -38,6 +42,13 @@ stdenv.mkDerivation rec {
-       mv fgGIod/trf{,-fgGIod}.map
-       mv colemak/{en-latin9,colemak}.map
-       popd
-+
-+      # Fix paths to decompressors. Trailing space to avoid replacing `xz` in `".xz"`.
-+      substituteInPlace src/libkbdfile/kbdfile.c \
-+        --replace 'gzip '  '${gzip}/bin/gzip ' \
-+        --replace 'bzip2 ' '${bzip2.bin}/bin/bzip2 ' \
-+        --replace 'xz '    '${xz.bin}/bin/xz ' \
-+        --replace 'zstd '  '${zstd.bin}/bin/zstd '
-     '';
+-  passthru.tests = nixosTests.keymap;
++  passthru.tests = {
++    inherit (nixosTests) keymap kbd-setfont-decompress;
++  };
  
-   postInstall = ''
+   meta = with lib; {
+     homepage = "https://kbd-project.org/";
