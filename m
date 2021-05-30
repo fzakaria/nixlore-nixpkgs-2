@@ -1,43 +1,43 @@
 From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] gitAndTools.delta: 0.7.1 -> 0.8.0
-Date: Sun, 30 May 2021 12:22:33 +0000
-Message-ID: <124951.patch.4052d0ecebf6@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] ncspot: 0.7.1 -> 0.7.2
+Date: Sun, 30 May 2021 12:22:34 +0000
+Message-ID: <124951.patch.dbb20ed05d60@nixpkgs.nixlore.dev>
 In-Reply-To: <124951@nixpkgs.nixlore.dev>
 References: <124951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/4052d0ecebf6fe3cc14314fa2d5080c24f3e1b8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/dbb20ed05d60b74cd7656164b5bf419cfb6104fd
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/dandavison/delta/releases/tag/0.8.0
+https://github.com/hrkfdn/ncspot/releases/tag/v0.7.2
 ---
- .../version-management/git-and-tools/delta/default.nix      | 6 +++---
+ pkgs/applications/audio/ncspot/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/delta/default.nix b/pkgs/applications/version-management/git-and-tools/delta/default.nix
-index c6a92413949b..f642a7d9afb3 100644
---- a/pkgs/applications/version-management/git-and-tools/delta/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/delta/default.nix
-@@ -9,16 +9,16 @@
- 
+diff --git a/pkgs/applications/audio/ncspot/default.nix b/pkgs/applications/audio/ncspot/default.nix
+index d914b9963fc2..416bdfb90d68 100644
+--- a/pkgs/applications/audio/ncspot/default.nix
++++ b/pkgs/applications/audio/ncspot/default.nix
+@@ -14,16 +14,16 @@ let
+ in
  rustPlatform.buildRustPackage rec {
-   pname = "delta";
+   pname = "ncspot";
 -  version = "0.7.1";
-+  version = "0.8.0";
++  version = "0.7.2";
  
    src = fetchFromGitHub {
-     owner = "dandavison";
-     repo = pname;
-     rev = version;
--    sha256 = "02gm3fxqq91gn1hffy9kc6dkc0y7p09sl6f8njfpsaficij4bs7a";
-+    sha256 = "01s73ld3npdmrjbay1lmd13bn9lg2pbmj14gklxi3j9aj0y2q8w8";
+     owner = "hrkfdn";
+     repo = "ncspot";
+     rev = "v${version}";
+-    sha256 = "1qhdhybbgnn7ky9qdxwi07flwzjagp22qmlccbz1z3lhznm9a971";
++    sha256 = "0ww7ipyvcdphbkzjpvdqs1s3bqk3rj3jdy1n3bnk76csw9vgn2zi";
    };
  
--  cargoSha256 = "1w1w98vhjd561mkiwv89zb8k0nf1p5fc67jb5dddwg9nj6mqjrhp";
-+  cargoSha256 = "1pi4sm07nm1irigrfgysfw99vw96zzz07a1qw5m7bmj6aqp0r3fr";
+-  cargoSha256 = "1kv37ib0klykmjabm1qyz55frs7djkx225alj4rk4a92xq9m8i9v";
++  cargoSha256 = "1mrjp5p3iryxzgg6ca9zjwm8n6w0ljs108ll0wkwgfih6rip7ba4";
  
-   nativeBuildInputs = [ installShellFiles ];
+   cargoBuildFlags = [ "--no-default-features" "--features" "${lib.concatStringsSep "," features}" ];
  
