@@ -1,66 +1,36 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "xenia-foxtrot" <xenia-foxtrot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotty: 2.0.0-alpha.3 -> 1.2.0
-Date: Sun, 30 May 2021 01:53:56 +0000
-Message-ID: <124924.patch.725af5376fb6@nixpkgs.nixlore.dev>
-In-Reply-To: <124924@nixpkgs.nixlore.dev>
-References: <124924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] virtualization: Add enable options for amazon modules.
+Date: Sun, 30 May 2021 01:54:54 +0000
+Message-ID: <124925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124924/commits/725af5376fb6731623a6fdda6e3137a27f9b5c08
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124925
+X-GitHub-Login: xenia-foxtrot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-new upstream, versioning scheme changed back to v 1.x
+###### Motivation for this change
 
-(cherry picked from commit 5a8cd34dba52fc35d25e24f41a17069e2254e609)
+This change allows the amazon modules in the virtualization directory to be added to the main module list, and enabled like any other module, while preserving backwards compatibility. For new configuration, this allows the user to create configs which toggle the settings specific for EC2 instances -- for example, using a command-line option -- which provides greater flexibility.
+
+This change also adds a toggle for enabling serial TTYs on ec2 instances, as EC2 allows admins to connect to their instances using serial tty for recovery purposes.
+
+My main motivation for this change was that I wanted to be able to test my configuration.nix for an EC2 instance locally before deploying it.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/servers/gotty/default.nix | 28 +++++++++++++++++-----------
- 1 file changed, 17 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/servers/gotty/default.nix b/pkgs/servers/gotty/default.nix
-index 7bd09569248f..58335c79fe95 100644
---- a/pkgs/servers/gotty/default.nix
-+++ b/pkgs/servers/gotty/default.nix
-@@ -1,23 +1,29 @@
--{ lib, buildGoPackage, fetchFromGitHub }:
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
- 
--buildGoPackage rec {
-+buildGoModule rec {
-   pname = "gotty";
--  version = "2.0.0-alpha.3";
--  rev = "v${version}";
--
--  goPackagePath = "github.com/yudai/gotty";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
--    inherit rev;
--    owner = "yudai";
-+    owner = "sorenisanerd";
-     repo = "gotty";
--    sha256 = "1vhhs7d4k1vpkf2k69ai2r3bp3zwnwa8l9q7vza0rck69g4nmz7a";
-+    rev = "v${version}";
-+    sha256 = "06ngxnblwkmiln9bxikg9q2wdlh45481pnz87bpsw2r7hc69bv9n";
-   };
- 
-+  vendorSha256 = "0mzf5209r3fzqf9q98j3b2cdzvfa3kg62xn0spx5zr6nabmhaa79";
-+
-+  # upstream did not update the tests, so they are broken now
-+  # https://github.com/sorenisanerd/gotty/issues/13
-+  doCheck = false;
-+
-   meta = with lib; {
-     description = "Share your terminal as a web application";
--    homepage = "https://github.com/yudai/gotty";
--    maintainers = with maintainers; [ ];
-+    homepage = "https://github.com/sorenisanerd/gotty";
-+    maintainers = with maintainers; [ prusnak ];
-     license = licenses.mit;
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/124925
+base-commit: b5d9ab3f1cb527cefd94f7e3e52f0cabd19f4772
