@@ -1,26 +1,21 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/minio: replace deprecated variables
-Date: Sun, 30 May 2021 13:16:31 +0000
-Message-ID: <123834.rc642075544@nixpkgs.nixlore.dev>
-In-Reply-To: <123834.rc637171298@nixpkgs.nixlore.dev>
-References: <123834@nixpkgs.nixlore.dev> <123834.rc637171298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] mjolnir: init at 1.1.20, nixos/mjolnir: init, nixos/pantalaimon: init
+Date: Sun, 30 May 2021 14:07:57 +0000
+Message-ID: <123896.c851006235@nixpkgs.nixlore.dev>
+In-Reply-To: <123896@nixpkgs.nixlore.dev>
+References: <123896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123834#discussion_r642075544
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123896#issuecomment-851006235
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/minio.nix b/nixos/modules/services/web-servers/minio.nix
-> @@ -69,6 +70,17 @@ in
->        type = types.package;
->        description = "Minio package to use.";
->      };
-> +
-> +    extraConfig = mkOption {
-> +        type = types.attrsOf types.str;
-> +        default = {};
-> +        example = { MINIO_ROOT_USER = "minio"; };
+> Been thinking about the non-headless mode of pantalaimon. Wouldn't this mode fit better in something like home-manager? Or are there examples in nixpkgs of user-services supporting the use-case of multiple users logging in, starting a service and not conflicting with each other (ports, directories, ...)?
 
-`systemd.services.minio.environment` might be an option. I'm not sure what's more idiomatic here?
+Probably hm is a better option
+
+> Then we could add a note to the pantalaimon service definition pointing to home-manager (and maybe rename it to services.pantalaimon-headless to make it obvious) and remove the user/group options and make the generated services always use DynamicUser=true.
+
+Renaming the modules sounds good, and adding a pointer to hm as well.
