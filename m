@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "devins2518" <devins2518@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] terraria-server: 1.4.2.2 -> 1.4.2.3
-Date: Sun, 30 May 2021 02:23:30 +0000
-Message-ID: <124827.merged.1622341410@nixpkgs.nixlore.dev>
-In-Reply-To: <124827@nixpkgs.nixlore.dev>
-References: <124827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bsp-layout: init at unstable-2021-05-10
+Date: Sun, 30 May 2021 02:24:11 +0000
+Message-ID: <124878.rc642007626@nixpkgs.nixlore.dev>
+In-Reply-To: <124878.rc642006166@nixpkgs.nixlore.dev>
+References: <124878@nixpkgs.nixlore.dev> <124878.rc642006166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124827
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124878#discussion_r642007626
+X-GitHub-Login: devins2518
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 52223c3d1d46669cf048913c98f5da6319c3a61e.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -31695,4 +31695,6 @@ in
+>    xcolor = callPackage ../tools/graphics/xcolor { };
+>  
+>    zktree = callPackage ../applications/misc/zktree {};
+> +
+> +  bsp-layout = callPackage ../tools/misc/bsp-layout {};
+
+Added before `buildtorrent` in c844ab7.
