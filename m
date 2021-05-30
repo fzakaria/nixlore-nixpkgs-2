@@ -1,36 +1,82 @@
-From: "xenia-foxtrot" <xenia-foxtrot@users.noreply.github.com>
+From: "Izzy Lancaster" <avrisaac555@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] virtualization: Add enable options for amazon modules.
-Date: Sun, 30 May 2021 01:54:54 +0000
-Message-ID: <124925@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] headless-config: renamed from headless (1/2)
+Date: Sun, 30 May 2021 01:54:55 +0000
+Message-ID: <124925.patch.ac1230c92db2@nixpkgs.nixlore.dev>
+In-Reply-To: <124925@nixpkgs.nixlore.dev>
+References: <124925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124925
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124925/commits/ac1230c92db293051f2ab132c6f4ba5d42a1a881
 X-GitHub-Login: xenia-foxtrot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This change allows the amazon modules in the virtualization directory to be added to the main module list, and enabled like any other module, while preserving backwards compatibility. For new configuration, this allows the user to create configs which toggle the settings specific for EC2 instances -- for example, using a command-line option -- which provides greater flexibility.
-
-This change also adds a toggle for enabling serial TTYs on ec2 instances, as EC2 allows admins to connect to their instances using serial tty for recovery purposes.
-
-My main motivation for this change was that I wanted to be able to test my configuration.nix for an EC2 instance locally before deploying it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+"headless.nix" still exists and has previous functionality
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124925
-base-commit: b5d9ab3f1cb527cefd94f7e3e52f0cabd19f4772
+ nixos/modules/profiles/headless-config.nix | 23 ++++++++++++++++++++
+ nixos/modules/profiles/headless.nix        | 25 ----------------------
+ 2 files changed, 23 insertions(+), 25 deletions(-)
+ create mode 100644 nixos/modules/profiles/headless-config.nix
+ delete mode 100644 nixos/modules/profiles/headless.nix
+
+diff --git a/nixos/modules/profiles/headless-config.nix b/nixos/modules/profiles/headless-config.nix
+new file mode 100644
+index 000000000000..4d28217465db
+--- /dev/null
++++ b/nixos/modules/profiles/headless-config.nix
+@@ -0,0 +1,23 @@
++# Common configuration for headless machines (e.g., Amazon EC2
++# instances).
++
++{ lib, ... }:
++
++{
++  boot.vesa = false;
++
++  # Don't start a tty on the serial consoles.
++  systemd.services."serial-getty@ttyS0".enable = false;
++  systemd.services."serial-getty@hvc0".enable = false;
++  systemd.services."getty@tty1".enable = false;
++  systemd.services."autovt@".enable = false;
++
++  # Since we can't manually respond to a panic, just reboot.
++  boot.kernelParams = [ "panic=1" "boot.panic_on_fail" ];
++
++  # Don't allow emergency mode, because we don't have a console.
++  systemd.enableEmergencyMode = false;
++
++  # Being headless, we don't need a GRUB splash image.
++  boot.loader.grub.splashImage = null;
++}
+diff --git a/nixos/modules/profiles/headless.nix b/nixos/modules/profiles/headless.nix
+deleted file mode 100644
+index 46a9b6a7d8d5..000000000000
+--- a/nixos/modules/profiles/headless.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-# Common configuration for headless machines (e.g., Amazon EC2
+-# instances).
+-
+-{ lib, ... }:
+-
+-with lib;
+-
+-{
+-  boot.vesa = false;
+-
+-  # Don't start a tty on the serial consoles.
+-  systemd.services."serial-getty@ttyS0".enable = false;
+-  systemd.services."serial-getty@hvc0".enable = false;
+-  systemd.services."getty@tty1".enable = false;
+-  systemd.services."autovt@".enable = false;
+-
+-  # Since we can't manually respond to a panic, just reboot.
+-  boot.kernelParams = [ "panic=1" "boot.panic_on_fail" ];
+-
+-  # Don't allow emergency mode, because we don't have a console.
+-  systemd.enableEmergencyMode = false;
+-
+-  # Being headless, we don't need a GRUB splash image.
+-  boot.loader.grub.splashImage = null;
+-}
