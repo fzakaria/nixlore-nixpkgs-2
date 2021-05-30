@@ -1,19 +1,27 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: fix for darwin's aarch64 codesigning issue
-Date: Sun, 30 May 2021 21:34:57 +0000
-Message-ID: <124888.r671866201@nixpkgs.nixlore.dev>
-In-Reply-To: <124888@nixpkgs.nixlore.dev>
-References: <124888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ustreamer
+Date: Sun, 30 May 2021 21:34:58 +0000
+Message-ID: <124955.rc642131509@nixpkgs.nixlore.dev>
+In-Reply-To: <124955.rc642104832@nixpkgs.nixlore.dev>
+References: <124955@nixpkgs.nixlore.dev> <124955.rc642104832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124888#pullrequestreview-671866201
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124955#discussion_r642131509
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/video/ustreamer/default.nix b/pkgs/applications/video/ustreamer/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    longDescription = ''
+> +      µStreamer is a lightweight and very quick server to stream MJPG video from
+> +      any V4L2 device to the net. All new browsers have native support of this
+> +      video format, as well as most video players such as mplayer, VLC etc.
+> +      µStreamer is a part of the Pi-KVM project designed to stream VGA and HDMI
+> +      screencast hardware data with the highest resolution and FPS possible.
+> +    '';
+> +    license = licenses.gpl3;
 
-This looks good to me
-
-Reviewed-by: purcell <purcell@users.noreply.github.com>
+that's a good question, i don't know. what would you think after looking at https://github.com/pikvm/ustreamer/blob/master/LICENSE ?
