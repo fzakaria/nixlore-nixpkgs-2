@@ -1,98 +1,60 @@
 From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] dnsname-cni: init at 1.1.1
-Date: Sun, 30 May 2021 12:23:46 +0000
-Message-ID: <124951.patch.5826e9020636@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] docker: 20.10.2 -> 20.10.6
+Date: Sun, 30 May 2021 12:23:47 +0000
+Message-ID: <124951.patch.9868aa60504d@nixpkgs.nixlore.dev>
 In-Reply-To: <124951@nixpkgs.nixlore.dev>
 References: <124951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/5826e9020636c8ba3bc311294ce78b6466fd2b24
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/9868aa60504d90d76ac86492ce1c7691fd234951
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../cluster/dnsname-cni/default.nix           | 32 +++++++++++++++++++
- .../dnsname-cni/hardcode-dnsmasq-path.patch   | 19 +++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 53 insertions(+)
- create mode 100644 pkgs/applications/networking/cluster/dnsname-cni/default.nix
- create mode 100644 pkgs/applications/networking/cluster/dnsname-cni/hardcode-dnsmasq-path.patch
+ .../virtualization/docker/default.nix          | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/dnsname-cni/default.nix b/pkgs/applications/networking/cluster/dnsname-cni/default.nix
-new file mode 100644
-index 000000000000..91ef8b68fb63
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/dnsname-cni/default.nix
-@@ -0,0 +1,32 @@
-+{ buildGoModule, fetchFromGitHub, lib, dnsmasq }:
-+
-+buildGoModule rec {
-+  pname = "cni-plugin-dnsname";
-+  version = "1.1.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "containers";
-+    repo = "dnsname";
-+    rev = "v${version}";
-+    sha256 = "090kpq2ppan9ayajdk5vwbvww30nphylgajn2p3441d4jg2nvsm3";
-+  };
-+
-+  patches = [ ./hardcode-dnsmasq-path.patch ];
-+
-+  postPatch = ''
-+    substituteInPlace plugins/meta/dnsname/service.go --replace '@DNSMASQ@' '${dnsmasq}/bin/dnsmasq'
-+  '';
-+
-+  vendorSha256 = null;
-+  subPackages = [ "plugins/meta/dnsname" ];
-+
-+  doCheck = false; # NOTE: requires root privileges
-+
-+  meta = with lib; {
-+    description = "DNS name resolution for containers";
-+    homepage = "https://github.com/containers/dnsname";
-+    license = licenses.asl20;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ mikroskeem ];
-+  };
-+}
-diff --git a/pkgs/applications/networking/cluster/dnsname-cni/hardcode-dnsmasq-path.patch b/pkgs/applications/networking/cluster/dnsname-cni/hardcode-dnsmasq-path.patch
-new file mode 100644
-index 000000000000..24ef5eb85d13
---- /dev/null
-+++ b/pkgs/applications/networking/cluster/dnsname-cni/hardcode-dnsmasq-path.patch
-@@ -0,0 +1,19 @@
-+diff --git a/plugins/meta/dnsname/service.go b/plugins/meta/dnsname/service.go
-+index fc05f75..f6b4caf 100644
-+--- a/plugins/meta/dnsname/service.go
-++++ b/plugins/meta/dnsname/service.go
-+@@ -16,10 +16,14 @@ import (
-+ 
-+ // newDNSMasqFile creates a new instance of a dnsNameFile
-+ func newDNSMasqFile(domainName, networkInterface, networkName string) (dnsNameFile, error) {
-++	/*
-+ 	dnsMasqBinary, err := exec.LookPath("dnsmasq")
-+ 	if err != nil {
-+ 		return dnsNameFile{}, errors.Errorf("the dnsmasq cni plugin requires the dnsmasq binary be in PATH")
-+ 	}
-++	*/
-++	_ = errors.Errorf // XXX(mikroskeem): reduce diff
-++	dnsMasqBinary := "@DNSMASQ@"
-+ 	masqConf := dnsNameFile{
-+ 		ConfigFile:       makePath(networkName, confFileName),
-+ 		Domain:           domainName,
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 78186f6dd1d1..c16369993438 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -22897,6 +22897,8 @@ in
-   cni = callPackage ../applications/networking/cluster/cni {};
-   cni-plugins = callPackage ../applications/networking/cluster/cni/plugins.nix {};
- 
-+  dnsname-cni = callPackage ../applications/networking/cluster/dnsname-cni {};
-+
-   multus-cni = callPackage ../applications/networking/cluster/multus-cni {};
- 
-   cntr = callPackage ../applications/virtualization/cntr { };
+diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
+index 6b72653c3472..54db586187a8 100644
+--- a/pkgs/applications/virtualization/docker/default.nix
++++ b/pkgs/applications/virtualization/docker/default.nix
+@@ -163,8 +163,6 @@ rec {
+     postPatch = ''
+       patchShebangs .
+       substituteInPlace ./scripts/build/.variables --replace "set -eu" ""
+-      substituteInPlace ./scripts/docs/generate-man.sh --replace "-v md2man" "-v go-md2man"
+-      substituteInPlace ./man/md2man-all.sh            --replace md2man go-md2man
+     '' + optionalString buildxSupport ''
+       substituteInPlace ./cli-plugins/manager/manager_unix.go --replace /usr/libexec/docker/cli-plugins \
+           ${lib.strings.makeSearchPathOutput "bin" "libexec/docker/cli-plugins" [docker-buildx]}
+@@ -222,20 +220,20 @@ rec {
+   # Get revisions from
+   # https://github.com/moby/moby/tree/${version}/hack/dockerfile/install/*
+   docker_20_10 = callPackage dockerGen rec {
+-    version = "20.10.2";
++    version = "20.10.6";
+     rev = "v${version}";
+-    sha256 = "0z0hpm5hrqh7p8my8lmiwpym2shs48my6p0zv2cc34wym0hcly51";
++    sha256 = "15kknb26vyzjgqmn8r81a1sy1i5br6bvngqd5xljihppnxvp2gvl";
+     moby-src = fetchFromGitHub {
+       owner = "moby";
+       repo = "moby";
+       rev = "v${version}";
+-      sha256 = "0c2zycpnwj4kh8m8xckv1raj3fx07q9bfaj46rr85jihm4p2dp5w";
++      sha256 = "1l4ra9bsvydaxd2fy7dgxp7ynpp0mrlwvcdhxiafw596559ab6qk";
+     };
+-    runcRev = "ff819c7e9184c13b7c2607fe6c30ae19403a7aff"; # v1.0.0-rc92
+-    runcSha256 = "0r4zbxbs03xr639r7848282j1ybhibfdhnxyap9p76j5w8ixms94";
+-    containerdRev = "269548fa27e0089a8b8278fc4fc781d7f65a939b"; # v1.4.3
+-    containerdSha256 = "09xvhjg5f8h90w1y94kqqnqzhbhd62dcdd9wb9sdqakisjk6zrl0";
+-    tiniRev = "de40ad007797e0dcd8b7126f27bb87401d224240"; # v0.19.0
++    runcRev = "v1.0.0-rc94";
++    runcSha256 = "0f11zr2d3bnycd6rmb1cynhy9zh169yj6kcn5s22wz2j6grghwz7";
++    containerdRev = "v1.5.1";
++    containerdSha256 = "1jwz53cpi9sxjsd1qr3sji1jai9wh3kfwspsgxnijhjs0bz8gvyn";
++    tiniRev = "v0.19.0";
+     tiniSha256 = "1h20i3wwlbd8x4jr2gz68hgklh0lb0jj7y5xk1wvr8y58fip1rdn";
+   };
+ }
