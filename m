@@ -1,23 +1,23 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "hlolli" <hlolli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] lowdown: fix preConfigure
-Date: Sun, 30 May 2021 23:15:01 +0000
-Message-ID: <125004.patch.05ddbbe148de@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] cleanup from github suggestions
+Date: Sun, 30 May 2021 23:15:02 +0000
+Message-ID: <125004.patch.47c2be0ad02b@nixpkgs.nixlore.dev>
 In-Reply-To: <125004@nixpkgs.nixlore.dev>
 References: <125004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125004/commits/05ddbbe148deac00c8ecbaae5c9ffe4d9124f3e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125004/commits/47c2be0ad02b8a73bfd9c7e892fd7d3f3cfcff7d
 X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/typesetting/lowdown/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/tools/typesetting/lowdown/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/tools/typesetting/lowdown/default.nix b/pkgs/tools/typesetting/lowdown/default.nix
-index 174052b9aecb..6e8da3dd110b 100644
+index 174052b9aecb..e45eda3326a1 100644
 --- a/pkgs/tools/typesetting/lowdown/default.nix
 +++ b/pkgs/tools/typesetting/lowdown/default.nix
 @@ -16,8 +16,7 @@ stdenv.mkDerivation rec {
@@ -30,3 +30,12 @@ index 174052b9aecb..6e8da3dd110b 100644
  
    configurePhase = ''
      runHook preConfigure
+@@ -39,7 +38,7 @@ stdenv.mkDerivation rec {
+   installCheckPhase = ''
+     runHook preInstallCheck
+     echo '# TEST' > test.md
+-    lowdown test.md
++    $out/bin/lowdown test.md
+     runHook postInstallCheck
+   '';
+ 
