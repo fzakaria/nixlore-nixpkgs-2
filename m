@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [20.09] Update step certificates and cli #124347
-Date: Sun, 30 May 2021 18:13:58 +0000
-Message-ID: <124594.c851039756@nixpkgs.nixlore.dev>
-In-Reply-To: <124594@nixpkgs.nixlore.dev>
-References: <124594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-21.05] lz4: patch CVE-2021-3520 and null pointer dereference
+Date: Sun, 30 May 2021 18:20:47 +0000
+Message-ID: <124976.merged.1622398847@nixpkgs.nixlore.dev>
+In-Reply-To: <124976@nixpkgs.nixlore.dev>
+References: <124976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124594#issuecomment-851039756
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124976
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I personally wouldn't bother.
+Merged into staging-21.05 as 35b4a78d9a40ee21f3345f41b873629ffa3f6c9d.
