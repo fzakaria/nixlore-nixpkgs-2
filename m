@@ -1,15 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/libvirtd: Take ethertypes from ebtables
+Subject: [PATCH 2/2] Update nixos/modules/virtualisation/libvirtd.nix
 Date: Sun, 30 May 2021 14:56:47 +0000
-Message-ID: <124947.c851013049@nixpkgs.nixlore.dev>
-In-Reply-To: <124947@nixpkgs.nixlore.dev>
-References: <124947@nixpkgs.nixlore.dev>
+Message-ID: <124968.patch.4f9eadefdcdf@nixpkgs.nixlore.dev>
+In-Reply-To: <124968@nixpkgs.nixlore.dev>
+References: <124968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124947#issuecomment-851013049
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124968/commits/4f9eadefdcdfe9cac0089a9c82b523b96c3ddfa2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #124968 for `release-21.05`.
+Co-authored-by: Martin Weinelt <mweinelt@users.noreply.github.com>
+(cherry picked from commit 964fc7cfef94bd598d816979a4ca1a42d9753d23)
+---
+ nixos/modules/virtualisation/libvirtd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+index 5852e428903d..303f672b822f 100644
+--- a/nixos/modules/virtualisation/libvirtd.nix
++++ b/nixos/modules/virtualisation/libvirtd.nix
+@@ -159,7 +159,7 @@ in {
+       etc."qemu/bridge.conf".text = lib.concatMapStringsSep "\n" (e:
+         "allow ${e}") cfg.allowedBridges;
+       systemPackages = with pkgs; [ libressl.nc iptables cfg.package cfg.qemuPackage ];
+-      etc.ethertypes.source = "${pkgs.iptables-nftables-compat}/etc/ethertypes";
++      etc.ethertypes.source = "${pkgs.ebtables}/etc/ethertypes";
+     };
+ 
+     boot.kernelModules = [ "tun" ];
