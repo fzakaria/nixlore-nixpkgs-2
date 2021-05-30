@@ -1,54 +1,67 @@
-From: "Ethan Edwards" <ethan@ethancedwards.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] piston-cli: 1.3.0 -> 1.4.1
-Date: Sun, 30 May 2021 12:23:39 +0000
-Message-ID: <124951.patch.d1fe6418cc9b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_072/100]_pgsync:_0.6.6_=E2=86=92_0.6.7?=
+Date: Sun, 30 May 2021 12:23:40 +0000
+Message-ID: <124951.patch.cc855b133100@nixpkgs.nixlore.dev>
 In-Reply-To: <124951@nixpkgs.nixlore.dev>
 References: <124951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/d1fe6418cc9b0a4cea3484671a60249d27abacf1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/cc855b133100a956d4587079e27c5704cbc8342b
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/piston-cli/default.nix | 6 +++---
- pkgs/top-level/all-packages.nix        | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/tools/database/pgsync/Gemfile.lock | 4 ++--
+ pkgs/development/tools/database/pgsync/gemset.nix   | 8 ++++----
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/tools/misc/piston-cli/default.nix b/pkgs/tools/misc/piston-cli/default.nix
-index 97506c709df1..df244063b1b8 100644
---- a/pkgs/tools/misc/piston-cli/default.nix
-+++ b/pkgs/tools/misc/piston-cli/default.nix
-@@ -2,14 +2,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "piston-cli";
--  version = "1.3.0";
-+  version = "1.4.1";
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "XzKXHZHYZRT3t4ZonM+Ngx1jIT1nmz4k34VSw29GFoM=";
-+    sha256 = "o8GPtSQ119AKB64hAH8VY6iJmhXcSFqjOanmXQl0tHo=";
+diff --git a/pkgs/development/tools/database/pgsync/Gemfile.lock b/pkgs/development/tools/database/pgsync/Gemfile.lock
+index 5ee736430af5..d147a5a74546 100644
+--- a/pkgs/development/tools/database/pgsync/Gemfile.lock
++++ b/pkgs/development/tools/database/pgsync/Gemfile.lock
+@@ -3,12 +3,12 @@ GEM
+   specs:
+     parallel (1.20.1)
+     pg (1.2.3)
+-    pgsync (0.6.6)
++    pgsync (0.6.7)
+       parallel
+       pg (>= 0.18.2)
+       slop (>= 4.8.2)
+       tty-spinner
+-    slop (4.8.2)
++    slop (4.9.0)
+     tty-cursor (0.7.1)
+     tty-spinner (0.9.3)
+       tty-cursor (~> 0.7)
+diff --git a/pkgs/development/tools/database/pgsync/gemset.nix b/pkgs/development/tools/database/pgsync/gemset.nix
+index 18a833970722..0240300ff052 100644
+--- a/pkgs/development/tools/database/pgsync/gemset.nix
++++ b/pkgs/development/tools/database/pgsync/gemset.nix
+@@ -25,20 +25,20 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "0wjvcfsgm7xxhb2lxil19qjxvvihqxbjd2ykmm5d43p0h2l9wvxr";
++      sha256 = "0kn7cf048zwbap0mifdpzz8if1ah803vgzbx09dfgjwgvfx5w5w6";
+       type = "gem";
+     };
+-    version = "0.6.6";
++    version = "0.6.7";
    };
- 
--  propagatedBuildInputs = with python3Packages; [ rich prompt_toolkit requests pygments ];
-+  propagatedBuildInputs = with python3Packages; [ rich prompt_toolkit requests pygments pyyaml ];
- 
-   checkPhase = ''
-     $out/bin/piston --help > /dev/null
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 470034df6d21..f072e2b6ee51 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -25899,7 +25899,7 @@ in
- 
-   pistol = callPackage ../tools/misc/pistol { };
- 
--  piston-cli = callPackage ../tools/misc/piston-cli { };
-+  piston-cli = callPackage ../tools/misc/piston-cli { python3Packages = python39Packages; };
- 
-   plater = libsForQt5.callPackage ../applications/misc/plater { };
- 
+   slop = {
+     groups = ["default"];
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "05d1xv8r9cmd0mmlqpa853yzd7xhcyha063w1g8dpf84scxbxmd3";
++      sha256 = "09n6sj4p3b43qq6jmghr9zhgny6719bpca8j6rxnlbq9bsnrd8rj";
+       type = "gem";
+     };
+-    version = "4.8.2";
++    version = "4.9.0";
+   };
+   tty-cursor = {
+     groups = ["default"];
