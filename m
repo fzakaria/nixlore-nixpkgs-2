@@ -1,17 +1,37 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: mention the elapsed time when it times out
-Date: Sun, 30 May 2021 16:19:22 +0000
-Message-ID: <124972.r671845425@nixpkgs.nixlore.dev>
-In-Reply-To: <124972@nixpkgs.nixlore.dev>
-References: <124972@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.mechanicalsoup: 1.0.0 -> 1.1.0
+Date: Sun, 30 May 2021 16:24:07 +0000
+Message-ID: <124978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124972#pullrequestreview-671845425
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124978
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update to latest upstream release 1.1.0
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Change log: https://github.com/MechanicalSoup/MechanicalSoup/releases/tag/v1.1.0
+
+- Rename acc. PEP503
+- Switch to GitHub as source
+- Enable tests
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/124978
+base-commit: aab0384e92f7c3e1af5602814b5b1bf08345ef2a
