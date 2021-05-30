@@ -1,41 +1,38 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfitter: remove `hardeningDisable = [ "format" ];`
-Date: Sun, 30 May 2021 22:53:07 +0000
-Message-ID: <124997.c851073484@nixpkgs.nixlore.dev>
-In-Reply-To: <124997@nixpkgs.nixlore.dev>
-References: <124997@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rav1e: Fix cross-compiling
+Date: Sun, 30 May 2021 22:54:18 +0000
+Message-ID: <125000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124997#issuecomment-851073484
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125000
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124997` at b72b3c55 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
-
-- xfitter
-
-  2 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/science/physics/xfitter/default.nix:16:5:
+Without this patch:
 ```
-   |
-16 |     ./undefined_behavior.patch
-   |     ^
+$ nix-build -E 'with (import ./. {}).pkgsCross.riscv64; rav1e'
+/nix/store/ayrf1k443paf05kg721l393b2w8gcxb7-rav1e-riscv64-unknown-linux-gnu-0.4.1
+$ file /nix/store/ayrf1k443paf05kg721l393b2w8gcxb7-rav1e-riscv64-unknown-linux-gnu-0.4.1/lib/librav1e.so.0.4.1
+/nix/store/ayrf1k443paf05kg721l393b2w8gcxb7-rav1e-riscv64-unknown-linux-gnu-0.4.1/lib/librav1e.so.0.4.1: ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, with debug_info, not stripped
 ```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+###### Things done
 
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+  - Tested the dynamic library with example programs in `libheif`
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Near pkgs/applications/science/physics/xfitter/default.nix:53:5:
-```
-   |
-53 |     license     = licenses.gpl3;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125000
+base-commit: 49399d64e4c96a4655cde45054a365f7436cb2cf
