@@ -1,17 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "noahgaertner" <noahgaertner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] luajit: fix stack corruption with pcall
-Date: Sun, 30 May 2021 14:12:46 +0000
-Message-ID: <124959.r671834570@nixpkgs.nixlore.dev>
-In-Reply-To: <124959@nixpkgs.nixlore.dev>
-References: <124959@nixpkgs.nixlore.dev>
+Subject: Re: GLIBC version mismatch in gambit
+Date: Sun, 30 May 2021 14:15:32 +0000
+Message-ID: <124909.c851007419@nixpkgs.nixlore.dev>
+In-Reply-To: <124909@nixpkgs.nixlore.dev>
+References: <124909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124959#pullrequestreview-671834570
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124909#issuecomment-851007419
+X-GitHub-Login: noahgaertner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Any `$LD_LIBRARY_PATH` ?
 
-The `version` attributes need bumping (like the commit messages say) to avoid possible confusion.
+
+that would be it, still had it set from attempting a manual install. Commented out in ~/.zshrc and it started working. Thanks!
