@@ -1,27 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "dukc" <dukc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] btrfs-progs: build from source, not release tarball
-Date: Sun, 30 May 2021 17:44:31 +0000
-Message-ID: <124974.rc642107282@nixpkgs.nixlore.dev>
-In-Reply-To: <124974.rc642104387@nixpkgs.nixlore.dev>
-References: <124974@nixpkgs.nixlore.dev> <124974.rc642104387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dmd 2.095.1 -> 2.096.1
+Date: Sun, 30 May 2021 17:45:30 +0000
+Message-ID: <124758.c851035923@nixpkgs.nixlore.dev>
+In-Reply-To: <124758@nixpkgs.nixlore.dev>
+References: <124758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124974#discussion_r642107282
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124758#issuecomment-851035923
+X-GitHub-Login: dukc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/btrfs-progs/default.nix b/pkgs/tools/filesystems/btrfs-progs/default.nix
-> @@ -1,29 +1,57 @@
-> [...]
->  
-> -  # gcc bug with -O1 on ARM with gcc 4.8
-> -  # This should be fine on all platforms so apply universally
-> -  postPatch = "sed -i s/-O1/-O2/ configure";
-> +  preConfigure = ''
-> +    patchShebangs autogen.sh
-> +    sh autogen.sh
-> +  '';
-
-Unfortunately not.
+@SuperSandro2000 Thanks for the review, but those are unrelated. In reality, `sourcebuild.nix` is the former `default.nix`, with default hashes and default version removed plus dmdBootstrap argument removed. Nothing inside `mkDerivation` has changed.
