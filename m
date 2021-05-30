@@ -1,15 +1,29 @@
-From: "guibou" <guibou@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ghc 9.2
-Date: Sun, 30 May 2021 22:42:55 +0000
-Message-ID: <124999.c851072407@nixpkgs.nixlore.dev>
-In-Reply-To: <124999@nixpkgs.nixlore.dev>
-References: <124999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] python3Packages.drf-jwt: 1.19.0 -> 1.19.1
+Date: Sun, 30 May 2021 22:49:36 +0000
+Message-ID: <124998.c851073102@nixpkgs.nixlore.dev>
+In-Reply-To: <124998@nixpkgs.nixlore.dev>
+References: <124998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124999#issuecomment-851072407
-X-GitHub-Login: guibou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124998#issuecomment-851073102
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops, sorry. I've done something stupid there. Let me just rebase that correctly on top of `haskell-updates`
+Result of `nixpkgs-review pr 124998` at 76fcaa08 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.drf-jwt (python38Packages.djangorestframework-jwt)
+- python39Packages.drf-jwt (python39Packages.djangorestframework-jwt)
+
+--------
+
+Result of `nixpkgs-review pr 124998` at 76fcaa08 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.drf-jwt (python38Packages.djangorestframework-jwt)
+- python39Packages.drf-jwt (python39Packages.djangorestframework-jwt)
