@@ -1,35 +1,35 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "Jacek Galowicz" <jacek@galowicz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Ustreamer
-Date: Sun, 30 May 2021 12:57:02 +0000
-Message-ID: <124955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: init tfc
+Date: Sun, 30 May 2021 12:57:03 +0000
+Message-ID: <124955.patch.d80b17d530ba@nixpkgs.nixlore.dev>
+In-Reply-To: <124955@nixpkgs.nixlore.dev>
+References: <124955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124955/commits/d80b17d530badbd7792ad6dcfc5e4584211e3a97
 X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-This package is useful (not only) on raspberry pi 4 devices in combination with a tc358743 HDMI-to-CSI-2 converter.
-
-https://github.com/NixOS/nixos-hardware/pull/269
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/124955
-base-commit: ad0879920c79643002ba21bcbd7f1e5af4a7a709
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index bb992d90509f..36738748f292 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10013,6 +10013,12 @@
+     githubId = 27386;
+     name = "Milan Svoboda";
+   };
++  tfc = {
++    email = "jacek@galowicz.de";
++    github = "tfc";
++    githubId = 29044;
++    name = "Jacek Galowicz";
++  };
+   tg-x = {
+     email = "*@tg-x.net";
+     github = "tg-x";
