@@ -1,33 +1,41 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.pg_partman: 4.4.1 -> 4.5.1
-Date: Sun, 30 May 2021 23:31:19 +0000
-Message-ID: <125007@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.pg_partman: 4.4.1 -> 4.5.1
+Date: Sun, 30 May 2021 23:31:20 +0000
+Message-ID: <125007.patch.29b5264841b5@nixpkgs.nixlore.dev>
+In-Reply-To: <125007@nixpkgs.nixlore.dev>
+References: <125007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125007/commits/29b5264841b5c82a5bf81f335b306c3a10229849
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2021-33204 #124662
-
-I don't know how to easily test this, will probably need a hand from a maintainer.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+addressing CVE-2021-33204
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125007
-base-commit: 6094bec3c3cb811800f6f71a8951328487b6df8c
+ pkgs/servers/sql/postgresql/ext/pg_partman.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_partman.nix b/pkgs/servers/sql/postgresql/ext/pg_partman.nix
+index fb690e96328d..d2e7dd37be15 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_partman.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_partman.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pg_partman";
+-  version = "4.4.1";
++  version = "4.5.1";
+ 
+   buildInputs = [ postgresql ];
+ 
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+     owner  = "pgpartman";
+     repo   = pname;
+     rev    = "refs/tags/v${version}";
+-    sha256 = "sha256-jFG2Zna97FHZin2V3Cwy5JcdeFh09Yy/eoyHtcCorPA=";
++    sha256 = "182yqvgcpgw99swn7w516f6d1bid2gnmf6dfsgmldx5viz0d6vi0";
+   };
+ 
+   installPhase = ''
