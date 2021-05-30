@@ -1,272 +1,165 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] rustPlatform.importCargoLock: init
-Date: Sun, 30 May 2021 12:22:37 +0000
-Message-ID: <124951.patch.2f46d77e2806@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] rustPlatform.buildRustPackage: support direct use of Cargo.lock
+Date: Sun, 30 May 2021 12:22:38 +0000
+Message-ID: <124951.patch.b3969f3ad793@nixpkgs.nixlore.dev>
 In-Reply-To: <124951@nixpkgs.nixlore.dev>
 References: <124951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/2f46d77e2806dd22f4ec4ac6ea3f9981df81dd94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951/commits/b3969f3ad793ee98af14cf0c649f626520943a53
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This function can be used to create an output path that is a cargo
-vendor directory. In contrast to e.g. fetchCargoTarball all the
-dependent crates are fetched using fixed-output derivations. The
-hashes for the fixed-output derivations are gathered from the
-Cargo.lock file.
+This change introduces the cargoLock argument to buildRustPackage,
+which can be used in place of cargo{Sha256,Hash} or cargoVendorDir. It
+uses the importCargoLock function to build the vendor
+directory. Differences compared to cargo{Sha256,Hash}:
 
-Usage is very simple, e.g.:
+- Requires a Cargo.lock file.
+- Does not require a Cargo hash.
+- Retrieves all dependencies as fixed-output derivations.
 
-importCargoLock {
-  lockFile = ./Cargo.lock;
-}
-
-would use the lockfile from the current directory.
-
-The implementation of this function is based on Eelco Dolstra's
-import-cargo:
-
-https://github.com/edolstra/import-cargo/blob/master/flake.nix
-
-Compared to upstream:
-
-- We use fetchgit in place of builtins.fetchGit.
-- Sync to current cargo vendoring.
+This makes buildRustPackage much easier to use as part of a Rust
+project, since it does not require updating cargo{Sha256,Hash} for
+every change to the lock file.
 ---
- doc/languages-frameworks/rust.section.md      |  31 ++++
- pkgs/build-support/rust/import-cargo-lock.nix | 167 ++++++++++++++++++
- .../compilers/rust/make-rust-platform.nix     |   2 +
- 3 files changed, 200 insertions(+)
- create mode 100644 pkgs/build-support/rust/import-cargo-lock.nix
+ doc/languages-frameworks/rust.section.md      | 48 +++++++++++++++++++
+ pkgs/build-support/rust/default.nix           | 25 ++++++----
+ .../compilers/rust/make-rust-platform.nix     |  2 +-
+ 3 files changed, 64 insertions(+), 11 deletions(-)
 
 diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-index d1a6a566774c..70aced7d5cb1 100644
+index 70aced7d5cb1..008909e5c76a 100644
 --- a/doc/languages-frameworks/rust.section.md
 +++ b/doc/languages-frameworks/rust.section.md
-@@ -308,6 +308,37 @@ attributes can also be used:
-   the `Cargo.lock`/`Cargo.toml` files need to be patched before
-   vendoring.
+@@ -107,6 +107,54 @@ rustPlatform.buildRustPackage rec {
+ }
+ ```
  
-+If a `Cargo.lock` file is available, you can alternatively use the
-+`importCargoLock` function. In contrast to `fetchCargoTarball`, this
-+function does not require a hash (unless git dependencies are used)
-+and fetches every dependency as a separate fixed-output derivation.
-+`importCargoLock` can be used as follows:
++### Importing a `Cargo.lock` file
 +
-+```
-+cargoDeps = rustPlatform.importCargoLock {
-+  lockFile = ./Cargo.lock;
-+};
++Using `cargoSha256` or `cargoHash` is tedious when using
++`buildRustPackage` within a project, since it requires that the hash
++is updated after every change to `Cargo.lock`. Therefore,
++`buildRustPackage` also supports vendoring dependencies directly from
++a `Cargo.lock` file using the `cargoLock` argument. For example:
++
++```nix
++rustPlatform.buildRustPackage rec {
++  pname = "myproject";
++  version = "1.0.0";
++
++  cargoLock = {
++    lockFile = ./Cargo.lock;
++  }
++
++  # ...
++}
 +```
 +
-+If the `Cargo.lock` file includes git dependencies, then their output
-+hashes need to be specified since they are not available through the
-+lock file. For example:
++This will retrieve the dependencies using fixed-output derivations from
++the specified lockfile.
 +
-+```
-+cargoDeps = {
-+  lockFile = ./Cargo.lock;
-+  outputHashes = {
-+    "rand-0.8.3" = "0ya2hia3cn31qa8894s3av2s8j5bjwb6yq92k0jsnlx7jid0jwqa";
-+  };
-+};
++The output hash of each dependency that uses a git source must be
++specified in the `outputHashes` attribute. For example:
++
++```nix
++rustPlatform.buildRustPackage rec {
++  pname = "myproject";
++  version = "1.0.0";
++
++  cargoLock = {
++    lockFile = ./Cargo.lock;
++    outputHashes = {
++      "finalfusion-0.14.0" = "17f4bsdzpcshwh74w5z119xjy2if6l2wgyjy56v621skr2r8y904";
++    };
++  }
++
++  # ...
++}
 +```
 +
 +If you do not specify an output hash for a git dependency, building
-+`cargoDeps` will fail and inform you of which crate needs to be
++the package will fail and inform you of which crate needs to be
 +added. To find the correct hash, you can first use `lib.fakeSha256` or
-+`lib.fakeHash` as a stub hash. Building `cargoDeps` will then inform
-+you of the correct hash.
-+
- ### Hooks
++`lib.fakeHash` as a stub hash. Building the package (and thus the
++vendored dependencies) will then inform you of the correct hash.
  
- `rustPlatform` provides the following hooks to automate Cargo builds:
-diff --git a/pkgs/build-support/rust/import-cargo-lock.nix b/pkgs/build-support/rust/import-cargo-lock.nix
-new file mode 100644
-index 000000000000..244572f79e80
---- /dev/null
-+++ b/pkgs/build-support/rust/import-cargo-lock.nix
-@@ -0,0 +1,167 @@
-+{ fetchgit, fetchurl, lib, runCommand, cargo, jq }:
-+
-+{
-+  # Cargo lock file
-+  lockFile
-+
-+  # Hashes for git dependencies.
-+, outputHashes ? {}
-+}:
-+
-+let
-+  # Parse a git source into different components.
-+  parseGit = src:
-+    let
-+      parts = builtins.match ''git\+([^?]+)(\?rev=(.*))?#(.*)?'' src;
-+      rev = builtins.elemAt parts 2;
-+    in
-+      if parts == null then null
-+      else {
-+        url = builtins.elemAt parts 0;
-+        sha = builtins.elemAt parts 3;
-+      } // lib.optionalAttrs (rev != null) { inherit rev; };
-+
-+  packages = (builtins.fromTOML (builtins.readFile lockFile)).package;
-+
-+  # There is no source attribute for the source package itself. But
-+  # since we do not want to vendor the source package anyway, we can
-+  # safely skip it.
-+  depPackages = (builtins.filter (p: p ? "source") packages);
-+
-+  # Create dependent crates from packages.
-+  #
-+  # Force evaluation of the git SHA -> hash mapping, so that an error is
-+  # thrown if there are stale hashes. We cannot rely on gitShaOutputHash
-+  # being evaluated otherwise, since there could be no git dependencies.
-+  depCrates = builtins.deepSeq (gitShaOutputHash) (builtins.map mkCrate depPackages);
-+
-+  # Map package name + version to git commit SHA for packages with a git source.
-+  namesGitShas = builtins.listToAttrs (
-+    builtins.map nameGitSha (builtins.filter (pkg: lib.hasPrefix "git+" pkg.source) depPackages)
-+  );
-+
-+  nameGitSha = pkg: let gitParts = parseGit pkg.source; in {
-+    name = "${pkg.name}-${pkg.version}";
-+    value = gitParts.sha;
-+  };
-+
-+  # Convert the attrset provided through the `outputHashes` argument to a
-+  # a mapping from git commit SHA -> output hash.
-+  #
-+  # There may be multiple different packages with different names
-+  # originating from the same git repository (typically a Cargo
-+  # workspace). By using the git commit SHA as a universal identifier,
-+  # the user does not have to specify the output hash for every package
-+  # individually.
-+  gitShaOutputHash = lib.mapAttrs' (nameVer: hash:
-+    let
-+      unusedHash = throw "A hash was specified for ${nameVer}, but there is no corresponding git dependency.";
-+      rev = namesGitShas.${nameVer} or unusedHash; in {
-+      name = rev;
-+      value = hash;
-+    }) outputHashes;
-+
-+  # We can't use the existing fetchCrate function, since it uses a
-+  # recursive hash of the unpacked crate.
-+  fetchCrate = pkg: fetchurl {
-+    name = "crate-${pkg.name}-${pkg.version}.tar.gz";
-+    url = "https://crates.io/api/v1/crates/${pkg.name}/${pkg.version}/download";
-+    sha256 = pkg.checksum;
-+  };
-+
-+  # Fetch and unpack a crate.
-+  mkCrate = pkg:
-+    let
-+      gitParts = parseGit pkg.source;
-+    in
-+      if pkg.source == "registry+https://github.com/rust-lang/crates.io-index" then
-+      let
-+        crateTarball = fetchCrate pkg;
-+      in runCommand "${pkg.name}-${pkg.version}" {} ''
-+        mkdir $out
-+        tar xf "${crateTarball}" -C $out --strip-components=1
-+
-+        # Cargo is happy with largely empty metadata.
-+        printf '{"files":{},"package":"${pkg.checksum}"}' > "$out/.cargo-checksum.json"
-+      ''
-+      else if gitParts != null then
-+      let
-+        missingHash = throw ''
-+          No hash was found while vendoring the git dependency ${pkg.name}-${pkg.version}. You can add
-+          a hash through the `outputHashes` argument of `importCargoLock`:
-+
-+          outputHashes = {
-+            "${pkg.name}-${pkg.version}" = "<hash>";
-+          };
-+
-+          If you use `buildRustPackage`, you can add this attribute to the `cargoLock`
-+          attribute set.
-+        '';
-+        sha256 = gitShaOutputHash.${gitParts.sha} or missingHash;
-+        tree = fetchgit {
-+          inherit sha256;
-+          inherit (gitParts) url;
-+          rev = gitParts.sha; # The commit SHA is always available.
-+        };
-+      in runCommand "${pkg.name}-${pkg.version}" {} ''
-+        tree=${tree}
-+        if grep --quiet '\[workspace\]' "$tree/Cargo.toml"; then
-+          # If the target package is in a workspace, find the crate path
-+          # using `cargo metadata`.
-+          crateCargoTOML=$(${cargo}/bin/cargo metadata --format-version 1 --no-deps --manifest-path $tree/Cargo.toml | \
-+            ${jq}/bin/jq -r '.packages[] | select(.name == "${pkg.name}") | .manifest_path')
-+
-+            if [[ ! -z $crateCargoTOML ]]; then
-+              tree=$(dirname $crateCargoTOML)
-+            else
-+              >&2 echo "Cannot find path for crate '${pkg.name}-${pkg.version}' in the Cargo workspace in: $tree"
-+              exit 1
-+            fi
-+        fi
-+
-+        cp -prvd "$tree/" $out
-+        chmod u+w $out
-+
-+        # Cargo is happy with empty metadata.
-+        printf '{"files":{},"package":null}' > "$out/.cargo-checksum.json"
-+
-+        # Set up configuration for the vendor directory.
-+        cat > $out/.cargo-config <<EOF
-+        [source."${gitParts.url}"]
-+        git = "${gitParts.url}"
-+        ${lib.optionalString (gitParts ? rev) "rev = \"${gitParts.rev}\""}
-+        replace-with = "vendored-sources"
-+        EOF
-+      ''
-+      else throw "Cannot handle crate source: ${pkg.source}";
-+
-+  vendorDir = runCommand "cargo-vendor-dir" {} ''
-+    mkdir -p $out/.cargo
-+
-+    ln -s ${lockFile} $out/Cargo.lock
-+
-+    cat > $out/.cargo/config <<EOF
-+    [source.crates-io]
-+    replace-with = "vendored-sources"
-+
-+    [source.vendored-sources]
-+    directory = "cargo-vendor-dir"
-+    EOF
-+
-+    declare -A keysSeen
-+
-+    for crate in ${toString depCrates}; do
-+      # Link the crate directory, removing the output path hash from the destination.
-+      ln -s "$crate" $out/$(basename "$crate" | cut -c 34-)
-+
-+      if [ -e "$crate/.cargo-config" ]; then
-+        key=$(sed 's/\[source\."\(.*\)"\]/\1/; t; d' < "$crate/.cargo-config")
-+        if [[ -z ''${keysSeen[$key]} ]]; then
-+          keysSeen[$key]=1
-+          cat "$crate/.cargo-config" >> $out/.cargo/config
-+        fi
-+      fi
-+    done
-+  '';
-+in
-+  vendorDir
+ ### Cross compilation
+ 
+diff --git a/pkgs/build-support/rust/default.nix b/pkgs/build-support/rust/default.nix
+index ff9ca642daad..711276116a66 100644
+--- a/pkgs/build-support/rust/default.nix
++++ b/pkgs/build-support/rust/default.nix
+@@ -7,6 +7,7 @@
+ , cargoInstallHook
+ , cargoSetupHook
+ , fetchCargoTarball
++, importCargoLock
+ , runCommandNoCC
+ , rustPlatform
+ , callPackage
+@@ -41,6 +42,7 @@
+ , cargoDepsHook ? ""
+ , buildType ? "release"
+ , meta ? {}
++, cargoLock ? null
+ , cargoVendorDir ? null
+ , checkType ? buildType
+ , depsExtraArgs ? {}
+@@ -55,19 +57,22 @@
+ , buildAndTestSubdir ? null
+ , ... } @ args:
+ 
+-assert cargoVendorDir == null -> !(cargoSha256 == "" && cargoHash == "");
++assert cargoVendorDir == null && cargoLock == null -> cargoSha256 == "" && cargoHash == ""
++  -> throw "cargoSha256, cargoHash, cargoVendorDir, or cargoLock must be set";
+ assert buildType == "release" || buildType == "debug";
+ 
+ let
+ 
+-  cargoDeps = if cargoVendorDir == null
+-    then fetchCargoTarball ({
+-        inherit src srcs sourceRoot unpackPhase cargoUpdateHook;
+-        name = cargoDepsName;
+-        hash = cargoHash;
+-        patches = cargoPatches;
+-        sha256 = cargoSha256;
+-      } // depsExtraArgs)
++  cargoDeps =
++    if cargoVendorDir == null
++    then if cargoLock != null then importCargoLock cargoLock
++    else fetchCargoTarball ({
++      inherit src srcs sourceRoot unpackPhase cargoUpdateHook;
++      name = cargoDepsName;
++      hash = cargoHash;
++      patches = cargoPatches;
++      sha256 = cargoSha256;
++    } // depsExtraArgs)
+     else null;
+ 
+   # If we have a cargoSha256 fixed-output derivation, validate it at build time
+@@ -96,7 +101,7 @@ in
+ # See https://os.phil-opp.com/testing/ for more information.
+ assert useSysroot -> !(args.doCheck or true);
+ 
+-stdenv.mkDerivation ((removeAttrs args ["depsExtraArgs"]) // lib.optionalAttrs useSysroot {
++stdenv.mkDerivation ((removeAttrs args [ "depsExtraArgs" "cargoLock" ]) // lib.optionalAttrs useSysroot {
+   RUSTFLAGS = "--sysroot ${sysroot} " + (args.RUSTFLAGS or "");
+ } // {
+   inherit buildAndTestSubdir cargoDeps;
 diff --git a/pkgs/development/compilers/rust/make-rust-platform.nix b/pkgs/development/compilers/rust/make-rust-platform.nix
-index 584b1fdbe438..2343fd749011 100644
+index 2343fd749011..2a38933df16c 100644
 --- a/pkgs/development/compilers/rust/make-rust-platform.nix
 +++ b/pkgs/development/compilers/rust/make-rust-platform.nix
-@@ -16,6 +16,8 @@ rec {
-       fetchCargoTarball rustc;
+@@ -13,7 +13,7 @@ rec {
+ 
+   buildRustPackage = callPackage ../../../build-support/rust {
+     inherit cargoBuildHook cargoCheckHook cargoInstallHook cargoSetupHook
+-      fetchCargoTarball rustc;
++      fetchCargoTarball importCargoLock rustc;
    };
  
-+  importCargoLock = buildPackages.callPackage ../../../build-support/rust/import-cargo-lock.nix {};
-+
-   rustcSrc = callPackage ./rust-src.nix {
-     inherit rustc;
-   };
+   importCargoLock = buildPackages.callPackage ../../../build-support/rust/import-cargo-lock.nix {};
