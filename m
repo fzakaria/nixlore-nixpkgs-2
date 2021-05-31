@@ -1,31 +1,38 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nextcloud-client: 3.2.1 -> 3.2.2
-Date: Mon, 31 May 2021 12:03:34 +0000
-Message-ID: <125073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nextcloud-client: 3.2.1 -> 3.2.2
+Date: Mon, 31 May 2021 12:03:35 +0000
+Message-ID: <125073.patch.d651e4254d20@nixpkgs.nixlore.dev>
+In-Reply-To: <125073@nixpkgs.nixlore.dev>
+References: <125073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125073/commits/d651e4254d20f4e2cd8f61a6a80b649a7f867327
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump to latest version at the time of making this PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125073
-base-commit: 58240d3c2177ec082640073f8dcfca5f299e0a70
+ pkgs/applications/networking/nextcloud-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/nextcloud-client/default.nix b/pkgs/applications/networking/nextcloud-client/default.nix
+index 0b837c55398a..db01ec014ee6 100644
+--- a/pkgs/applications/networking/nextcloud-client/default.nix
++++ b/pkgs/applications/networking/nextcloud-client/default.nix
+@@ -20,13 +20,13 @@
+ 
+ mkDerivation rec {
+   pname = "nextcloud-client";
+-  version = "3.2.1";
++  version = "3.2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "nextcloud";
+     repo = "desktop";
+     rev = "v${version}";
+-    sha256 = "sha256-I31w79GDZxSGlT6YPKSpq0aiyGnJiJBVdTyWI+DUoz4=";
++    sha256 = "sha256-UPWr5P6oEBtDK/Cuz8nZlHqKFyGEf44vbMfrphxNkMU=";
+   };
+ 
+   patches = [
