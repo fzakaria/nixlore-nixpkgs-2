@@ -1,15 +1,33 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radare2: add patch for CVE-2021-32613
-Date: Mon, 31 May 2021 12:06:10 +0000
-Message-ID: <125066.c851444847@nixpkgs.nixlore.dev>
-In-Reply-To: <125066@nixpkgs.nixlore.dev>
-References: <125066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bmake: 20200902 -> 20210420
+Date: Mon, 31 May 2021 12:07:27 +0000
+Message-ID: <125071.c851445610@nixpkgs.nixlore.dev>
+In-Reply-To: <125071@nixpkgs.nixlore.dev>
+References: <125071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125066#issuecomment-851444847
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125071#issuecomment-851445610
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm in the vuln db only this issue + fix is shown :/
+Result of `nixpkgs-review pr 125071` at 10f8f082 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- bmake
+- hikari
+- kgt
+- libfsm
+
+--------
+
+Result of `nixpkgs-review pr 125071` at 10f8f082 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- bmake
+- hikari
+- kgt
+- libfsm
