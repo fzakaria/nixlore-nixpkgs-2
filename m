@@ -1,37 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] firefox: 88.0.1 -> 89.0
-Date: Mon, 31 May 2021 23:21:26 +0000
-Message-ID: <125136.patch.ff2a8bb9045e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nss_latest: 3.63 -> 3.64
+Date: Mon, 31 May 2021 23:21:27 +0000
+Message-ID: <125136.patch.b0c94133c63d@nixpkgs.nixlore.dev>
 In-Reply-To: <125136@nixpkgs.nixlore.dev>
 References: <125136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125136/commits/ff2a8bb9045e549078bec8b99ea8643f96a94b5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125136/commits/b0c94133c63d7af6e0c02cc2be6196930ec400f5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/en-US/firefox/89.0/releasenotes/
-(cherry picked from commit bcc35ef63fbabdd9e0b03213fb4af67dedf4c359)
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ pkgs/development/libraries/nss/latest.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index d585b4ce8bfd..e246e3c27dec 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -7,10 +7,10 @@ in
- rec {
-   firefox = commonCP rec {
-     pname = "firefox";
--    ffversion = "88.0.1";
-+    ffversion = "89.0";
-     src = fetchurl {
-       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
--      sha512 = "e2d7fc950ba49f225c83ee1d799d6318fcf16c33a3b7f40b85c49d5b7865f7e632c703e5fd227a303b56e2565d0796283ebb12d7fd1a02781dcaa45e84cea934";
-+      sha512 = "5089720feda15d054d0aa4c3bdeb84760314dadd6381d7360e688d8e396154868220c6315add650d8d2a42652cb8a9bfeb833885812ef0bd70a74ee58ad18aa3";
-     };
+diff --git a/pkgs/development/libraries/nss/latest.nix b/pkgs/development/libraries/nss/latest.nix
+index 7cd38de68ed8..3f668c7df950 100644
+--- a/pkgs/development/libraries/nss/latest.nix
++++ b/pkgs/development/libraries/nss/latest.nix
+@@ -5,7 +5,7 @@ let
+     url = "http://dev.gentoo.org/~polynomial-c/mozilla/nss-3.15.4-pem-support-20140109.patch.xz";
+     sha256 = "10ibz6y0hknac15zr6dw4gv9nb5r5z9ym6gq18j3xqx7v7n3vpdw";
+   };
+-  version = "3.63";
++  version = "3.64";
+   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
  
-     meta = {
+ in stdenv.mkDerivation rec {
+@@ -14,7 +14,7 @@ in stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/${pname}-${version}.tar.gz";
+-    sha256 = "0892xbjcaw6g4rd2rs4qa37nbda248cjrgxa4faaw0licbpjyb8q";
++    sha256 = "09hivz4qf3dw7m21lshw34l0yncinwn4ax5w3rpkm71f2wkm85yk";
+   };
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
