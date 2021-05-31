@@ -1,50 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "devins2518" <devins2518@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsname-cni: 1.1.1 -> 1.2.0
-Date: Mon, 31 May 2021 11:41:24 +0000
-Message-ID: <125065.c851431495@nixpkgs.nixlore.dev>
-In-Reply-To: <125065@nixpkgs.nixlore.dev>
-References: <125065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nvfancontrol: init at 0.5.1
+Date: Mon, 31 May 2021 11:44:28 +0000
+Message-ID: <125070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125065#issuecomment-851431495
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125070
+X-GitHub-Login: devins2518
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125065` at ca2bb696 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+###### Things done
+Added nvfancontrol
 
-- dnsname-cni
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/dnsname-cni/default.nix:14:15:
-```
-   |
-14 |   patches = [ ./hardcode-dnsmasq-path.patch ];
-   |               ^
-```
---------
-
-Result of `nixpkgs-review pr 125065` at ca2bb696 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- dnsname-cni
-
-  1 suggestion:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/dnsname-cni/default.nix:14:15:
-```
-   |
-14 |   patches = [ ./hardcode-dnsmasq-path.patch ];
-   |               ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125070
+base-commit: 58240d3c2177ec082640073f8dcfca5f299e0a70
