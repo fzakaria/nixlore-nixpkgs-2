@@ -1,38 +1,56 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Package.SQLAlchemy: 1.4.16 -> 1.4.18
-Date: Mon, 31 May 2021 01:18:04 +0000
-Message-ID: <125018.patch.7ae94fce0576@nixpkgs.nixlore.dev>
-In-Reply-To: <125018@nixpkgs.nixlore.dev>
-References: <125018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-21.05] mblaze: fix mcom to use file utility.
+Date: Mon, 31 May 2021 01:18:26 +0000
+Message-ID: <125015.c851105774@nixpkgs.nixlore.dev>
+In-Reply-To: <125015@nixpkgs.nixlore.dev>
+References: <125015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125018/commits/7ae94fce05769f6c16b8d43396549f78cb826ad2
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125015#issuecomment-851105774
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_1_4_17
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_1_4_18
----
- pkgs/development/python-modules/sqlalchemy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 125015` at aa2efdf9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index 5eb1a19c8917..605334adf0c5 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -14,11 +14,11 @@
- 
- buildPythonPackage rec {
-   pname = "SQLAlchemy";
--  version = "1.4.16";
-+  version = "1.4.18";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "15yl9frbxsq90hq5b8znqy34fg5kqdw1jjw933kz709rbpxw4lzd";
-+    sha256 = "0k3yfarfa0hcc0bza6nccy685gnmq6gikynqayrvddx6y7si0lnj";
-   };
- 
-   propagatedBuildInputs = [
+  1 package built successfully:
+
+- mblaze
+
+  3 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `less`.
+Near pkgs/applications/networking/mailreaders/mblaze/default.nix:2:22:
+```
+  |
+2 | , installShellFiles, less, lib, libiconv, makeWrapper, nano, stdenv, ruby
+  |                      ^
+```
+- warning: unused-argument
+
+Unused argument: `nano`.
+Near pkgs/applications/networking/mailreaders/mblaze/default.nix:2:56:
+```
+  |
+2 | , installShellFiles, less, lib, libiconv, makeWrapper, nano, stdenv, ruby
+  |                                                        ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/applications/networking/mailreaders/mblaze/default.nix:1:31:
+```
+  |
+1 | { coreutils, fetchFromGitHub, fetchpatch, file, gawk, gnugrep, gnused
+  |                               ^
+```
+--------
+
+Result of `nixpkgs-review pr 125015` at aa2efdf9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- mblaze
