@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/solanum: implement reload and allow config changes
-Date: Mon, 31 May 2021 14:16:40 +0000
-Message-ID: <125019.rc642521246@nixpkgs.nixlore.dev>
-In-Reply-To: <125019.rc642182568@nixpkgs.nixlore.dev>
-References: <125019@nixpkgs.nixlore.dev> <125019.rc642182568@nixpkgs.nixlore.dev>
+Subject: Re: UE5 (Unreal Engine 5 Game Engine)
+Date: Mon, 31 May 2021 14:47:54 +0000
+Message-ID: <124963.c851538575@nixpkgs.nixlore.dev>
+In-Reply-To: <124963@nixpkgs.nixlore.dev>
+References: <124963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125019#discussion_r642521246
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124963#issuecomment-851538575
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/solanum.nix b/nixos/modules/services/networking/solanum.nix
-> @@ -78,12 +78,20 @@ in
-> [...]
->          wantedBy = [ "multi-user.target" ];
-> +        reloadIfChanged = true;
-> +        restartTriggers = [
-> +          configFile
-> +        ];
->          serviceConfig = {
-> -          ExecStart   = "${solanum}/bin/solanum -foreground -logfile /dev/stdout -configfile ${configFile} -pidfile /run/solanum/ircd.pid";
-> +          ExecStart = "${solanum}/bin/solanum -foreground -logfile /dev/stdout -configfile /etc/solanum/ircd.conf -pidfile /run/solanum/ircd.pid";
+> Now that we have access to Unreal Engine 5's source code
 
-Yup, possible. Let's merge that first and then rebase this and try it out.
+Who is "we"? The repo https://github.com/EpicGames/UnrealEngine is not public
