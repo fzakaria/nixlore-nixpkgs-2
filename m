@@ -1,27 +1,23 @@
-From: "musfay" <musfay@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: init at 31.0.0p1
-Date: Mon, 31 May 2021 18:07:17 +0000
-Message-ID: <124992.rc642624653@nixpkgs.nixlore.dev>
-In-Reply-To: <124992.rc642148843@nixpkgs.nixlore.dev>
-References: <124992@nixpkgs.nixlore.dev> <124992.rc642148843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slack: init aarch64 darwin
+Date: Mon, 31 May 2021 18:10:12 +0000
+Message-ID: <125051.rc642625532@nixpkgs.nixlore.dev>
+In-Reply-To: <125051.rc642348819@nixpkgs.nixlore.dev>
+References: <125051@nixpkgs.nixlore.dev> <125051.rc642348819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124992#discussion_r642624653
-X-GitHub-Login: musfay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125051#discussion_r642625532
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/android-tools/default.nix b/pkgs/tools/misc/android-tools/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +, protobuf, zlib, gtest, brotli, lz4, zstd, libusb1, pcre2
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "android-tools";
-> +  version = "31.0.0p1";
-> +
-> +  src = fetchurl {
+> diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+> @@ -174,7 +182,8 @@ let
+>      installPhase = ''
+>        mkdir -p $out/Applications/Slack.app
+>        cp -R . $out/Applications/Slack.app
+> -      /usr/bin/defaults write com.tinyspeck.slackmacgap SlackNoAutoUpdates -bool YES
+> +    '' + lib.optionalString (!stdenv.isAarch64) ''
 
-Is it legally OK if we mirror some of Google's repositories on other platforms like [this one](https://gitlab.com/musfay/adb)?
+finally, done (or could I make the comment more explanitory?)
