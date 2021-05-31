@@ -1,15 +1,29 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2021-05-26 -> 2021-05-29
-Date: Mon, 31 May 2021 18:44:32 +0000
-Message-ID: <125095.merged.1622486672@nixpkgs.nixlore.dev>
-In-Reply-To: <125095@nixpkgs.nixlore.dev>
-References: <125095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edwin: init at 0.52
+Date: Mon, 31 May 2021 18:55:04 +0000
+Message-ID: <125091.rc642640043@nixpkgs.nixlore.dev>
+In-Reply-To: <125091.patch.ae0a3fb42ca9@nixpkgs.nixlore.dev>
+References: <125091@nixpkgs.nixlore.dev> <125091.patch.ae0a3fb42ca9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125095
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125091#discussion_r642640043
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 311dfcbc469b48c137915fc252b2e54690b52fd2.
+> diff --git a/pkgs/data/fonts/edwin/default.nix b/pkgs/data/fonts/edwin/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +  recursiveHash = true;
+> +
+> +  sha256 = "sha256-e0ADK72ECl+QMvLWtFJfeHBmuEwzr9M+Kqvkd5Z2mmo=";
+> +
+> +  postFetch = ''
+> +    tar xzf $downloadedFile
+> +    mkdir -p $out/share/fonts/opentype
+> +    install Edwin-${version}/*.otf $out/share/fonts/opentype
+
+```suggestion
+    install -D Edwin-${version}/*.otf $out/share/fonts/opentype
+```
