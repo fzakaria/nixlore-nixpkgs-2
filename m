@@ -1,76 +1,56 @@
-From: "Damien Diederen" <Damien.Diederen@extern.esg.de>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lib/make-ext4-fs: Fix: `resize2fs -M' can leave insufficient slack
-Date: Mon, 31 May 2021 19:37:40 +0000
-Message-ID: <125121.patch.7c2adb1d5c1f@nixpkgs.nixlore.dev>
-In-Reply-To: <125121@nixpkgs.nixlore.dev>
-References: <125121@nixpkgs.nixlore.dev>
+Subject: gpg-tui: init
+Date: Mon, 31 May 2021 19:39:55 +0000
+Message-ID: <125122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125121/commits/7c2adb1d5c1f0b05dc030365f9a811a6431af0e1
-X-GitHub-Login: ztzg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125122
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The root filesystem resizing step, `resize2fs -M', does not provide any
-control over the amount of slack left in the result.  It can produce an
-arbitrarily tight fit, depending on how well the payload aligns with
-ext4 data structures.
+## Issue description
+I have packaged [gpg-tui](https://github.com/orhun/gpg-tui) just for testing and it builds and the tests work. But currently I don't see any benefits for myself, using this program. I don't think it is a good idea to be the maintainer of a program that I am not using. So if you want to have this in nixpkgs, you can use my code here:
 
-This is problematic, as NixOS must create a few files and directories
-during its first boot, before the root is enlarged to match the size of
-the containing SD card.
+``` nix
+{ lib
+, stdenv
+, fetchFromGitHub
+, rustPlatform
+, libgpgerror
+, gpgme
+, libxcb
+, python3
+}:
+rustPlatform.buildRustPackage rec {
+  pname = "gpg-tui";
+  version = "0.1.5";
 
-An overly tight fit can cause failures in the first stage:
+  src = fetchFromGitHub {
+    owner = "orhun";
+    repo = pname;
+    rev = "v${version}";
+    sha256 = "1hg8a1vxrkl2737dhb46ikzhnfz87zf9pvs370l9j8h7zz1mcq66";
+  };
 
-    mkdir: can't create directory '/mnt-root/proc': No space left on device
+  cargoSha256 = "00azv55r4ldpr6gfn77ny9rzm3yqlpimvgzx2cwkwnhgmfcq2l1j";
 
-or in the second stage:
+  nativeBuildInputs = [
+    libgpgerror
+    gpgme
+    python3
+  ];
 
-    install: cannot create directory '/var': No space left on device
+  buildInputs = [
+    libxcb
+  ];
 
-A previous version of `make-ext4-fs' (before PR #79368) was explicitly
-"reserving" 16 MiB of free space in the final filesystem.  Manually
-calculating the size of an ext4 filesystem is a perilous endeavor,
-however, and the method it employed was apparently unreliable.
+  # FIXME: put the meta-stuff here
+}
+```
+## Technical details
+It worked with x86_64 NixOS.
 
-Reverting is consequently not a good option.
-
-A solution would be to create some sort of "balloon" occupying inodes
-and blocks in the image prior to invoking `resize2fs -M', and to remove
-these temporary files/directories before the compression step.
-
-This changeset takes the simpler approach of simply dropping the
-resizing step.
-
-Note that this does *not* result in a larger image in general, as the
-current procedure does not truncate the `.img' file anyway.  In fact, it
-has been observed to yield *smaller* compressed images---probably
-because of some "noise" left after resizing.  E.g., before-vs-after:
-
-    -r--r--r-- 2 root root 607M  1. Jan 1970  nixos-sd-image-21.11pre-git-x86_64-linux.img.zst
-
-    -r--r--r-- 2 root root 606M  1. Jan 1970  nixos-sd-image-21.11pre-git-x86_64-linux.img.zst
 ---
- nixos/lib/make-ext4-fs.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
-
-diff --git a/nixos/lib/make-ext4-fs.nix b/nixos/lib/make-ext4-fs.nix
-index 33dbc8f5ec46..416beeb32f2f 100644
---- a/nixos/lib/make-ext4-fs.nix
-+++ b/nixos/lib/make-ext4-fs.nix
-@@ -74,11 +74,9 @@ pkgs.stdenv.mkDerivation {
-         return 1
-       fi
- 
--      echo "Resizing to minimum allowed size"
--      resize2fs -M $img
--
--      # And a final fsck, because of the previous truncating.
--      fsck.ext4 -n -f $img
-+      # We may want to shrink the file system and resize the image to
-+      # get rid of the unnecessary slack here--but see
-+      # https://github.com/NixOS/nixpkgs/issues/125121 for caveats.
- 
-       if [ ${builtins.toString compressImage} ]; then
-         echo "Compressing image"
+GitHub: https://github.com/NixOS/nixpkgs/issues/125122
