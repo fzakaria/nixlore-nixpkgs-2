@@ -1,32 +1,51 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] raspberrypi-eeprom: 2021-03-18 -> 2021.04.29-138a1
-Date: Mon, 31 May 2021 17:18:51 +0000
-Message-ID: <125107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] raspberrypi-eeprom: 2021-03-18 -> 2021.04.29-138a1
+Date: Mon, 31 May 2021 17:18:52 +0000
+Message-ID: <125107.patch.da159b5308c7@nixpkgs.nixlore.dev>
+In-Reply-To: <125107@nixpkgs.nixlore.dev>
+References: <125107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125107/commits/da159b5308c7b3fa4c36ed794fdb13a6071192fa
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-raspberrypi-eeprom: 2021-03-18 -> 2021.04.29-138a1
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125107
-base-commit: 666075648ee0a3a416fcae720e1ee016aa824570
+ pkgs/os-specific/linux/raspberrypi-eeprom/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix b/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix
+index 90af44f83530..5113d3c10704 100644
+--- a/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix
++++ b/pkgs/os-specific/linux/raspberrypi-eeprom/default.nix
+@@ -1,15 +1,15 @@
+ { stdenvNoCC, lib, fetchFromGitHub, makeWrapper
+ , python3, binutils-unwrapped, findutils, kmod, pciutils, libraspberrypi
+ }:
+-stdenvNoCC.mkDerivation {
++stdenvNoCC.mkDerivation rec {
+   pname = "raspberrypi-eeprom";
+-  version = "2021-03-18";
++  version = "2021.04.29-138a1";
+ 
+   src = fetchFromGitHub {
+     owner = "raspberrypi";
+     repo = "rpi-eeprom";
+-    rev = "ff27ccf69403b01e337fc4ee6e7ae75244028cce";
+-    sha256 = "1q1vlld0xxh9zinf5g0qa6jw1dggq93br938mvrfx3nb2aviiwcj";
++    rev = "v${version}";
++    sha256 = "sha256-nzAMPa4gqCAcROFa7z34IoMA3aoMHX9fYCsPFde9dac=";
+   };
+ 
+   buildInputs = [ python3 ];
+@@ -19,7 +19,7 @@ stdenvNoCC.mkDerivation {
+     # Don't try to verify md5 signatures from /var/lib/dpkg and
+     # fix path to the configuration.
+     substituteInPlace rpi-eeprom-update \
+-      --replace 'IGNORE_DPKG_CHECKSUMS=$LOCAL_MODE' 'IGNORE_DPKG_CHECKSUMS=1' \
++      --replace 'IGNORE_DPKG_CHECKSUMS=''${LOCAL_MODE}' 'IGNORE_DPKG_CHECKSUMS=1' \
+       --replace '/etc/default' '/etc'
+   '';
+ 
