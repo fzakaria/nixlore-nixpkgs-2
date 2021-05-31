@@ -1,19 +1,27 @@
-From: "omasanori" <omasanori@users.noreply.github.com>
+From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] sageWithDoc: fix documentation symlinks
-Date: Mon, 31 May 2021 00:16:30 +0000
-Message-ID: <124984.r671880221@nixpkgs.nixlore.dev>
-In-Reply-To: <124984@nixpkgs.nixlore.dev>
-References: <124984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lowdown: fix aarch64-darwin by removing deprecated sandbox
+Date: Mon, 31 May 2021 00:18:47 +0000
+Message-ID: <125004.rc642149585@nixpkgs.nixlore.dev>
+In-Reply-To: <125004.rc642143621@nixpkgs.nixlore.dev>
+References: <125004@nixpkgs.nixlore.dev> <125004.rc642143621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124984#pullrequestreview-671880221
-X-GitHub-Login: omasanori
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125004#discussion_r642149585
+X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/typesetting/lowdown/default.nix b/pkgs/tools/typesetting/lowdown/default.nix
+> @@ -24,12 +24,20 @@ stdenv.mkDerivation rec {
+> [...]
+> +  postInstall = lib.optionalString (stdenv.isDarwin && !stdenv.isAarch64) ''
+>      mv $lib/lib/liblowdown.{so,dylib}
+>    '';
+>  
+>    patches = lib.optional (!stdenv.hostPlatform.isStatic) ./shared.patch;
+>  
+> +  patchPhase = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
+> +    substituteInPlace main.c \
 
-@collares Thank you for your explanation. As it is already landed on master and the intention of the patch is clear (use relative links), it should be safe IMHO.
-
-Reviewed-by: omasanori <omasanori@users.noreply.github.com>
+configure.local did the trick, I'm amazed 👍
