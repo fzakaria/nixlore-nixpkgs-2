@@ -1,33 +1,48 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ustreamer
-Date: Mon, 31 May 2021 03:21:28 +0000
-Message-ID: <124955.rc642186916@nixpkgs.nixlore.dev>
-In-Reply-To: <124955.rc642104832@nixpkgs.nixlore.dev>
-References: <124955@nixpkgs.nixlore.dev> <124955.rc642104832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elinks: 0.14.0 -> 0.14.1
+Date: Mon, 31 May 2021 03:39:44 +0000
+Message-ID: <125029.c851146544@nixpkgs.nixlore.dev>
+In-Reply-To: <125029@nixpkgs.nixlore.dev>
+References: <125029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124955#discussion_r642186916
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125029#issuecomment-851146544
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/ustreamer/default.nix b/pkgs/applications/video/ustreamer/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    longDescription = ''
-> +      µStreamer is a lightweight and very quick server to stream MJPG video from
-> +      any V4L2 device to the net. All new browsers have native support of this
-> +      video format, as well as most video players such as mplayer, VLC etc.
-> +      µStreamer is a part of the Pi-KVM project designed to stream VGA and HDMI
-> +      screencast hardware data with the highest resolution and FPS possible.
-> +    '';
-> +    license = licenses.gpl3;
+Result of `nixpkgs-review pr 125029` at 3a4f245d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Sadly, by GPL's wording, it's not part of the main license.
+  1 package built successfully:
 
-The mention is observable in project files:
+- elinks
 
- - https://github.com/pikvm/ustreamer/blob/a97f08eac8aa1defdb2565f6f14301f23ab71c6f/tools/common.py#L8-L11
+  2 suggestions:
 
-Though sometimes projects don't do it this way and it becomes a mess to actually know :/.
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/networking/browsers/elinks/default.nix:57:5:
+```
+   |
+57 |     license = licenses.gpl2;
+   |     ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/applications/networking/browsers/elinks/default.nix:1:33:
+```
+  |
+1 | { lib, stdenv, fetchFromGitHub, fetchpatch, ncurses, xlibsWrapper, bzip2, zlib
+  |                                 ^
+```
+--------
+
+Result of `nixpkgs-review pr 125029` at 3a4f245d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- elinks
