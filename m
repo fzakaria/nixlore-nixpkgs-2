@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] brscan5: init at 1.2.6-0
-Date: Mon, 31 May 2021 15:52:16 +0000
-Message-ID: <123426.merged.1622476336@nixpkgs.nixlore.dev>
-In-Reply-To: <123426@nixpkgs.nixlore.dev>
-References: <123426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Introduce Arcan
+Date: Mon, 31 May 2021 19:01:46 +0000
+Message-ID: <123287.c851638658@nixpkgs.nixlore.dev>
+In-Reply-To: <123287@nixpkgs.nixlore.dev>
+References: <123287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123426
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123287#issuecomment-851638658
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef555f6a0b0ce6dfe0dae24b5c3f7a84292627a1.
+This is certainly something about writing permissions. Try a `chmod -R 777` on the relevant dir and report us if it runs OK.
