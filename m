@@ -1,36 +1,45 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pymata-express: 1.19 -> 1.20
-Date: Mon, 31 May 2021 07:28:46 +0000
-Message-ID: <125046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pymata-express: 1.19 -> 1.20
+Date: Mon, 31 May 2021 07:28:47 +0000
+Message-ID: <125046.patch.15aa45fe70ff@nixpkgs.nixlore.dev>
+In-Reply-To: <125046@nixpkgs.nixlore.dev>
+References: <125046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125046/commits/15aa45fe70ffc7359623c16c3a76f5e22a8917e2
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.20
-
-Change log: https://github.com/MrYsLab/pymata-express/releases/tag/v1.20
-
-- Related Home Assistant change: -
-- Target Home Assistant release: current (only dependency update, no code changes)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125046
-base-commit: fa5cc3247f656685ce390875bb9a7d56beefac92
+ pkgs/development/python-modules/pymata-express/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymata-express/default.nix b/pkgs/development/python-modules/pymata-express/default.nix
+index 1a50a91a3092..69d7585e8a5d 100644
+--- a/pkgs/development/python-modules/pymata-express/default.nix
++++ b/pkgs/development/python-modules/pymata-express/default.nix
+@@ -2,20 +2,19 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pyserial
+-, pytestCheckHook
+ , pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pymata-express";
+-  version = "1.19";
++  version = "1.20";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "MrYsLab";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0gfjmqcxwsnfjgll6ql5xd1n3xp4klf4fcaajaivh053i02p0a79";
++    sha256 = "sha256-spYmd+Cb7Ej5FmniuJYAVVmq0mhOz5fu4+2UUXctRWs=";
+   };
+ 
+   propagatedBuildInputs = [ pyserial ];
