@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libiio: fix build with wrong libxml2 find_package
-Date: Mon, 31 May 2021 06:42:48 +0000
-Message-ID: <125043.c851232968@nixpkgs.nixlore.dev>
+Date: Mon, 31 May 2021 06:43:06 +0000
+Message-ID: <125043.c851233183@nixpkgs.nixlore.dev>
 In-Reply-To: <125043@nixpkgs.nixlore.dev>
 References: <125043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125043#issuecomment-851232968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125043#issuecomment-851233183
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
