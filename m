@@ -1,42 +1,29 @@
-From: "Carlos Hernandez" <chernand@yelp.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter: explicitly incl CXX headers on Darwin
-Date: Mon, 31 May 2021 15:40:47 +0000
-Message-ID: <125100.patch.99b351b4bde2@nixpkgs.nixlore.dev>
-In-Reply-To: <125100@nixpkgs.nixlore.dev>
-References: <125100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpytop: 1.0.65 -> 1.0.66
+Date: Mon, 31 May 2021 15:41:45 +0000
+Message-ID: <125074.r672417015@nixpkgs.nixlore.dev>
+In-Reply-To: <125074@nixpkgs.nixlore.dev>
+References: <125074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125100/commits/99b351b4bde2d9697b4e9abaa54458dcff1288d1
-X-GitHub-Login: hurricanehrndz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125074#pullrequestreview-672417015
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-clang needs to find headers + libraries for compiling with libc++.
-On Darwin we will include CXX headers when compiling C.
+Approved.
 
-This closes #124396
----
- pkgs/development/tools/parsing/tree-sitter/grammar.nix | 3 +++
- 1 file changed, 3 insertions(+)
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/125074#issuecomment-851566542)
+- [ ] all depending packages build
+- [x] tested on x86_64
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammar.nix b/pkgs/development/tools/parsing/tree-sitter/grammar.nix
-index 5ca381e6d2ff..93e1cb3804fb 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammar.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammar.nix
-@@ -1,5 +1,7 @@
- { stdenv
- , tree-sitter
-+, libcxx
-+, lib
- }:
- 
- # Build a parser grammar and put the resulting shared object in `$out/parser`
-@@ -27,6 +29,7 @@ stdenv.mkDerivation {
-       "${source}/${location}"
-   ;
- 
-+  NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-I${lib.getDev libcxx}/include/c++/v1";
-   buildInputs = [ tree-sitter ];
- 
-   dontUnpack = true;
+```bash
+...ew/pr-125074]$ ./results/bpytop/bin/bpytop -v
+bpytop version: 1.0.66
+psutil version: 5.8.0
+```
+
+Change looks good to me. TUI works.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
