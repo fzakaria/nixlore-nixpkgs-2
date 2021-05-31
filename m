@@ -1,17 +1,15 @@
-From: "purcell" <purcell@users.noreply.github.com>
+From: "alsvartr" <alsvartr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radarr: 3.1.1.4954 -> 3.2.1.5070
-Date: Sun, 30 May 2021 21:37:01 +0000
-Message-ID: <123932.r671866336@nixpkgs.nixlore.dev>
-In-Reply-To: <123932@nixpkgs.nixlore.dev>
-References: <123932@nixpkgs.nixlore.dev>
+Subject: Re: error: ati drivers are no longer supported by any kernel >=4.1
+Date: Mon, 31 May 2021 00:24:48 +0000
+Message-ID: <123972.c851089689@nixpkgs.nixlore.dev>
+In-Reply-To: <123972@nixpkgs.nixlore.dev>
+References: <123972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123932#pullrequestreview-671866336
-X-GitHub-Login: purcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123972#issuecomment-851089689
+X-GitHub-Login: alsvartr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: purcell <purcell@users.noreply.github.com>
+Any chance this would be fixed? Workarounds didn't worked for me.
