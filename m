@@ -1,31 +1,91 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/doc/releases: update stable release info to 21.05
-Date: Mon, 31 May 2021 21:48:55 +0000
-Message-ID: <125129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/doc/releases: update stable release info to 21.05
+Date: Mon, 31 May 2021 21:48:56 +0000
+Message-ID: <125129.patch.545ba18df2ca@nixpkgs.nixlore.dev>
+In-Reply-To: <125129@nixpkgs.nixlore.dev>
+References: <125129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125129/commits/545ba18df2ca2077d6c1a69e02648ad88dd5d968
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Queuing up release PRs
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125129
-base-commit: d4a45a48369541dd5ef4af7c2c48aaef4893f185
+ nixos/doc/manual/installation/upgrading.xml | 16 ++++++++--------
+ nixos/doc/manual/release-notes/rl-2105.xml  |  2 +-
+ 2 files changed, 9 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/doc/manual/installation/upgrading.xml b/nixos/doc/manual/installation/upgrading.xml
+index 15ba5db9a37b..960d4fa9a436 100644
+--- a/nixos/doc/manual/installation/upgrading.xml
++++ b/nixos/doc/manual/installation/upgrading.xml
+@@ -14,7 +14,7 @@
+     <para>
+      <emphasis>Stable channels</emphasis>, such as
+      <literal
+-    xlink:href="https://nixos.org/channels/nixos-20.09">nixos-20.09</literal>.
++    xlink:href="https://nixos.org/channels/nixos-21.05">nixos-21.05</literal>.
+      These only get conservative bug fixes and package upgrades. For instance,
+      a channel update may cause the Linux kernel on your system to be upgraded
+      from 4.19.34 to 4.19.38 (a minor bug fix), but not from
+@@ -38,7 +38,7 @@
+     <para>
+      <emphasis>Small channels</emphasis>, such as
+      <literal
+-    xlink:href="https://nixos.org/channels/nixos-20.09-small">nixos-20.09-small</literal>
++    xlink:href="https://nixos.org/channels/nixos-21.05-small">nixos-21.05-small</literal>
+      or
+      <literal
+     xlink:href="https://nixos.org/channels/nixos-unstable-small">nixos-unstable-small</literal>.
+@@ -63,8 +63,8 @@
+  <para>
+   When you first install NixOS, you’re automatically subscribed to the NixOS
+   channel that corresponds to your installation source. For instance, if you
+-  installed from a 20.09 ISO, you will be subscribed to the
+-  <literal>nixos-20.09</literal> channel. To see which NixOS channel you’re
++  installed from a 21.05 ISO, you will be subscribed to the
++  <literal>nixos-21.05</literal> channel. To see which NixOS channel you’re
+   subscribed to, run the following as root:
+ <screen>
+ <prompt># </prompt>nix-channel --list | grep nixos
+@@ -75,13 +75,13 @@ nixos https://nixos.org/channels/nixos-unstable
+ <prompt># </prompt>nix-channel --add https://nixos.org/channels/<replaceable>channel-name</replaceable> nixos
+ </screen>
+   (Be sure to include the <literal>nixos</literal> parameter at the end.) For
+-  instance, to use the NixOS 20.09 stable channel:
++  instance, to use the NixOS 21.05 stable channel:
+ <screen>
+-<prompt># </prompt>nix-channel --add https://nixos.org/channels/nixos-20.09 nixos
++<prompt># </prompt>nix-channel --add https://nixos.org/channels/nixos-21.05 nixos
+ </screen>
+   If you have a server, you may want to use the “small” channel instead:
+ <screen>
+-<prompt># </prompt>nix-channel --add https://nixos.org/channels/nixos-20.09-small nixos
++<prompt># </prompt>nix-channel --add https://nixos.org/channels/nixos-21.05-small nixos
+ </screen>
+   And if you want to live on the bleeding edge:
+ <screen>
+@@ -132,7 +132,7 @@ nixos https://nixos.org/channels/nixos-unstable
+    kernel, initrd or kernel modules.
+    You can also specify a channel explicitly, e.g.
+ <programlisting>
+-<xref linkend="opt-system.autoUpgrade.channel"/> = https://nixos.org/channels/nixos-20.09;
++<xref linkend="opt-system.autoUpgrade.channel"/> = https://nixos.org/channels/nixos-21.05;
+ </programlisting>
+   </para>
+  </section>
+diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
+index 12a9ae2f44ea..8a1ffadd670c 100644
+--- a/nixos/doc/manual/release-notes/rl-2105.xml
++++ b/nixos/doc/manual/release-notes/rl-2105.xml
+@@ -3,7 +3,7 @@
+          xmlns:xi="http://www.w3.org/2001/XInclude"
+          version="5.0"
+          xml:id="sec-release-21.05">
+- <title>Release 21.05 (“Okapi”, 2021.05/??)</title>
++ <title>Release 21.05 (“Okapi”, 2021.05/31)</title>
+ 
+  <section xmlns="http://docbook.org/ns/docbook"
+          xmlns:xlink="http://www.w3.org/1999/xlink"
