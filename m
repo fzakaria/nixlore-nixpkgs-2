@@ -1,41 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] armadillo: 10.5.0 -> 10.5.1
-Date: Mon, 31 May 2021 11:06:49 +0000
-Message-ID: <125059.c851413089@nixpkgs.nixlore.dev>
-In-Reply-To: <125059@nixpkgs.nixlore.dev>
-References: <125059@nixpkgs.nixlore.dev>
+Subject: texlive: ghostscript dependencies missing for at least 5 packages
+Date: Mon, 31 May 2021 11:14:56 +0000
+Message-ID: <125068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125059#issuecomment-851413089
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125068
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125059` at 8e17ef82 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+I reckon there are at least six packages depending on ghostscript in texlive (`ltximg`, `thumbpdf`, `pst2pdf`, `pkfix-helper`, `epstopdf`, `pdfcrop`). I found them by grepping `gscmd` in the `texmf/scripts` directory so the list may be incomplete.
 
-  3 packages built successfully:
+As of now, only `pdfcrop` has some special handling in `texlive.combine`.
 
-- armadillo
-- gnss-sdr
-- openmolcas
+The same should be done for the others. While we are at it, can we use wrappers to handle the ghostscript dependency, instead of the [current mechanism](https://github.com/NixOS/nixpkgs/blob/58240d3c2177ec082640073f8dcfca5f299e0a70/pkgs/tools/typesetting/tex/texlive/combine.nix#L22-L23) which causes a conflict with ghostscript?
 
-  1 suggestion:
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-shell --pure -p 'texlive.combine { inherit (texlive) scheme-minimal epstopdf; }'`
+2. Run `epstopdf` on a file: get `!!! Error: Cannot open Ghostscript for piped input:`.
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+**Expected behavior**
+`epstopdf` should find `gs` somewhere.
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/libraries/armadillo/default.nix:20:15:
-```
-   |
-20 |   patches = [ ./use-unix-config-on-OS-X.patch ];
-   |               ^
-```
---------
+**Notify maintainers**
+@veprbl
 
-Result of `nixpkgs-review pr 125059` at 8e17ef82 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- armadillo
-- gnss-sdr
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/125068
