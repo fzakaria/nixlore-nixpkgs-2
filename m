@@ -1,27 +1,15 @@
-From: "devins2518" <devins2518@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvfancontrol: init at 0.5.1
-Date: Mon, 31 May 2021 11:52:42 +0000
-Message-ID: <125070.rc642431264@nixpkgs.nixlore.dev>
-In-Reply-To: <125070.rc642427089@nixpkgs.nixlore.dev>
-References: <125070@nixpkgs.nixlore.dev> <125070.rc642427089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bmake: 20200902 -> 20210420
+Date: Mon, 31 May 2021 11:52:51 +0000
+Message-ID: <125071.c851437411@nixpkgs.nixlore.dev>
+In-Reply-To: <125071@nixpkgs.nixlore.dev>
+References: <125071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125070#discussion_r642431264
-X-GitHub-Login: devins2518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125071#issuecomment-851437411
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/nvfancontrol/default.nix b/pkgs/tools/misc/nvfancontrol/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  # Needed for static linking
-> +  preConfigure = ''
-> +    export LIBRARY_PATH=${libXNVCtrl}/lib:${libX11}/lib:${libXext}/lib
-> +  '';
-> +
-> +
-> +  meta = with lib; {
-> +    description = "NVidia dynamic fan control for Linux and Windows";
-
-Both fixed in eb4fdc9.
+@ofborg build bmake
