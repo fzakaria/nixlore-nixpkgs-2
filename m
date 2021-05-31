@@ -1,41 +1,32 @@
-From: "happysalada" <raphael@megzari.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.alefragnani.project-manager: init 12.1.0
-Date: Mon, 31 May 2021 01:53:58 +0000
-Message-ID: <125024.patch.3f4d1d89aa92@nixpkgs.nixlore.dev>
-In-Reply-To: <125024@nixpkgs.nixlore.dev>
-References: <125024@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.svelte.svelte-vscode: init 105.0.0
+Date: Mon, 31 May 2021 02:00:52 +0000
+Message-ID: <125025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125024/commits/3f4d1d89aa921eb86ff4fc8c7e61650e514b607b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125025
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 549b2785382a..e56f3293b6ed 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -36,6 +36,18 @@ let
-         };
-       };
- 
-+      alefragnani.project-manager = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "project-manager";
-+          publisher = "alefragnani";
-+          version = "12.1.0";
-+          sha256 = "sha256-fYBKmWn9pJh2V0fGdqVrXj9zIl8oTrZcBycDaMOXL/8=";
-+        };
-+        meta = {
-+          license = lib.licenses.mit;
-+        };
-+      };
-+
-       alexdima.copy-relative-path = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "copy-relative-path";
+add svelte support for vscode
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125025
+base-commit: 6d2a162393757e1cc09ad64c3c9553fcdbc54e27
