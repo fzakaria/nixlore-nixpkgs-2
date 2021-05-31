@@ -1,68 +1,203 @@
-From: "Christine Dodrill" <me@christine.website>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solanum: fix MOTD
-Date: Mon, 31 May 2021 00:31:52 +0000
-Message-ID: <125011.patch.b1fe9fab6fcf@nixpkgs.nixlore.dev>
-In-Reply-To: <125011@nixpkgs.nixlore.dev>
-References: <125011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rav1e: Fix cross-compiling
+Date: Mon, 31 May 2021 00:33:41 +0000
+Message-ID: <125000.c851092735@nixpkgs.nixlore.dev>
+In-Reply-To: <125000@nixpkgs.nixlore.dev>
+References: <125000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125011/commits/b1fe9fab6fcfa4cdefe7370ba264b281e48de0f8
-X-GitHub-Login: Xe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125000#issuecomment-851092735
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously this defaulted to the default MOTD in the solanum source
-tree, and I don't want my friends to laugh at me. Includes a patch to
-the tests to ensure that the MOTD is actually set.
+Result of `nixpkgs-review pr 125000` at ae89722f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This replicates the fix done in #109705 (solanum is a fork of charybdis,
-so they share fundamental logic for this).
+  78 packages marked as broken and skipped:
 
-Signed-off-by: Christine Dodrill <me@christine.website>
----
- nixos/tests/solanum.nix              | 8 ++++++++
- pkgs/servers/irc/solanum/default.nix | 4 ++++
- 2 files changed, 12 insertions(+)
+- asymptote
+- autotrace
+- cassandra_2_1
+- cassandra_2_2
+- deeptools
+- devede
+- dvd-slideshow
+- gopro
+- grass
+- hydrus
+- impressive
+- invoice2data
+- libvmi
+- linuxPackages_hardkernel_4_14.dpdk
+- linuxPackages_hardkernel_latest.dpdk
+- linuxPackages_testing_bcachefs.dpdk
+- natron
+- odpdown
+- opentsdb
+- photoflow
+- pig
+- polymake
+- processing
+- python38Packages.HTSeq
+- python38Packages.caffe
+- python38Packages.cnvkit
+- python38Packages.dask-gateway
+- python38Packages.dask-jobqueue
+- python38Packages.dask-ml
+- python38Packages.dask-mpi
+- python38Packages.dask-xgboost
+- python38Packages.datashader
+- python38Packages.fipy
+- python38Packages.foundationdb51
+- python38Packages.foundationdb52
+- python38Packages.foundationdb60
+- python38Packages.foundationdb61
+- python38Packages.ignite
+- python38Packages.pygmt
+- python38Packages.python-csxcad
+- python38Packages.python-openems
+- python38Packages.spacy-transformers
+- python38Packages.streamz
+- python38Packages.stumpy
+- python38Packages.tensorflowWithCuda
+- python38Packages.textacy
+- python39Packages.HTSeq
+- python39Packages.caffe
+- python39Packages.cnvkit
+- python39Packages.dask-gateway
+- python39Packages.dask-jobqueue
+- python39Packages.dask-mpi
+- python39Packages.dask-xgboost
+- python39Packages.fipy
+- python39Packages.foundationdb51
+- python39Packages.foundationdb52
+- python39Packages.foundationdb60
+- python39Packages.foundationdb61
+- python39Packages.ignite
+- python39Packages.pygmt
+- python39Packages.python-csxcad
+- python39Packages.python-openems
+- python39Packages.streamz
+- python39Packages.tensorflowWithCuda
+- qemu_xen
+- qemu_xen-light
+- qemu_xen_4_10
+- qemu_xen_4_10-light
+- qlandkartegt
+- qubes-core-vchan-xen
+- scribus
+- spark
+- split2flac
+- spring
+- springLobby
+- truvari
+- vcs
+- yosys-bluespec
 
-diff --git a/nixos/tests/solanum.nix b/nixos/tests/solanum.nix
-index aabfb906aa81..1ecf91bce40b 100644
---- a/nixos/tests/solanum.nix
-+++ b/nixos/tests/solanum.nix
-@@ -16,6 +16,10 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-       networking.firewall.allowedTCPPorts = [ ircPort ];
-       services.solanum = {
-         enable = true;
-+        motd = ''
-+          The default MOTD doesn't contain the word "nixos" in it.
-+          This one does.
-+        '';
-       };
-     };
-   } // lib.listToAttrs (builtins.map (client: lib.nameValuePair client {
-@@ -48,6 +52,10 @@ import ./make-test-python.nix ({ pkgs, lib, ... }: {
-           ${client}.wait_for_unit("ii")
-           ${client}.wait_for_file("${iiDir}/${server}/out")
-         ''
-+        # look for the custom text in the MOTD.
-+        ''
-+          ${client}.wait_until_succeeds("grep 'nixos' ${iiDir}/${server}/out")
-+        ''
-         # wait until first PING from server arrives before joining,
-         # so we don't try it too early
-         ''
-diff --git a/pkgs/servers/irc/solanum/default.nix b/pkgs/servers/irc/solanum/default.nix
-index 8080d82a185f..b6678271c31f 100644
---- a/pkgs/servers/irc/solanum/default.nix
-+++ b/pkgs/servers/irc/solanum/default.nix
-@@ -25,6 +25,10 @@ stdenv.mkDerivation rec {
-     ./dont-create-logdir.patch
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace include/defaults.h --replace 'ETCPATH "' '"/etc/solanum'
-+  '';
-+
-   configureFlags = [
-     "--enable-epoll"
-     "--enable-ipv6"
+  8313 packages skipped due to time constraints:
+
+- DisnixWebService
+- EBTKS
+- R
+- abcl
+- abiword
+- adapta-gtk-theme
+- adoptopenjdk-icedtea-web
+- aerc
+- afew
+- agdaPackages.agda-categories
+- ...
+
+  9 packages built successfully:
+
+- gimp (gimpPlugins.gimp)
+- imagemagick
+- imagemagick6
+- imagemagickBig
+- imv
+- libheif
+- libwmf
+- rav1e
+- vips
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/video/rav1e/default.nix:54:5:
+```
+   |
+54 |     maintainers = [ ];
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 125000` at ae89722f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  23 packages marked as broken and skipped:
+
+- autotrace
+- cassandra_2_1
+- cassandra_2_2
+- dvd-slideshow
+- googleearth-pro
+- grass
+- hadoop
+- hadoop_2_7
+- hadoop_2_8
+- hadoop_2_9
+- hydrus
+- impressive
+- invoice2data
+- linuxPackages_hardkernel_4_14.dpdk
+- linuxPackages_hardkernel_4_14.virtualbox
+- linuxPackages_hardkernel_latest.dpdk
+- linuxPackages_hardkernel_latest.virtualbox
+- natron
+- odpdown
+- opentsdb
+- pig
+- scribus
+- spark
+
+  8587 packages skipped due to time constraints:
+
+- DisnixWebService
+- EBTKS
+- R
+- abcl
+- abiword
+- adapta-gtk-theme
+- adoptopenjdk-icedtea-web
+- aerc
+- afew
+- agda (agdaPackages.agda)
+- ...
+
+  9 packages built successfully:
+
+- glimpse (glimpsePlugins.gimp)
+- imagemagick
+- imagemagick6
+- imagemagickBig
+- imv
+- libheif
+- libwmf
+- rav1e
+- vips
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/video/rav1e/default.nix:54:5:
+```
+   |
+54 |     maintainers = [ ];
+   |     ^
+```
