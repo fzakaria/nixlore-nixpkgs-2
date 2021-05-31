@@ -1,33 +1,38 @@
-From: "sophrosyne97" <sophrosyne97@users.noreply.github.com>
+From: "sophrosyne97" <joshuaortiz@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vhd2vl: fix build error
-Date: Mon, 31 May 2021 22:23:50 +0000
-Message-ID: <125133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vhd2vl: fix build error
+Date: Mon, 31 May 2021 22:23:51 +0000
+Message-ID: <125133.patch.0c2c7038919a@nixpkgs.nixlore.dev>
+In-Reply-To: <125133@nixpkgs.nixlore.dev>
+References: <125133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125133/commits/0c2c7038919a0e4a5802ab04a12302d4c73b13b2
 X-GitHub-Login: sophrosyne97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes error caused by one of the example files having bash call which when it is not a build input in the derivation.
-
-ZHF: #122042
-cc @NixOS/nixos-release-managers
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125133
-base-commit: 21d26471f3ac877658f086cbb85d2bbf137e59ab
+ pkgs/applications/science/electronics/vhd2vl/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/science/electronics/vhd2vl/default.nix b/pkgs/applications/science/electronics/vhd2vl/default.nix
+index adce30551071..83657d729f6f 100644
+--- a/pkgs/applications/science/electronics/vhd2vl/default.nix
++++ b/pkgs/applications/science/electronics/vhd2vl/default.nix
+@@ -4,6 +4,7 @@
+ , bison
+ , flex
+ , verilog
++, which
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     verilog
++    which
+   ];
+ 
+   installPhase = ''
