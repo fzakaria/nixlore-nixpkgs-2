@@ -1,15 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] radare2: add patch for CVE-2021-32613
-Date: Mon, 31 May 2021 14:03:49 +0000
-Message-ID: <125085.merged.1622469829@nixpkgs.nixlore.dev>
-In-Reply-To: <125085@nixpkgs.nixlore.dev>
-References: <125085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "release.nix: add aarch64-darwin as a supportedSystem"
+Date: Mon, 31 May 2021 14:07:18 +0000
+Message-ID: <125076.c851515237@nixpkgs.nixlore.dev>
+In-Reply-To: <125076@nixpkgs.nixlore.dev>
+References: <125076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125085
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125076#issuecomment-851515237
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 9130b8c465d16998722dc2196a192c0579b7d2a6.
+I've looked into what broke the channel updates and it seems like ofborg doesn't build `tarball` job that's a channel blocker but rather comes with its own set of checks.
+
+In order to have Hydra and ofborg agree, they both need to run the same checks. 
+
+Historically Eelco was adding such checks to `tarball` job, so it would be best if we slit it up and then ofborg uses the same set of jobs as Hydra.
+
+@grahamc did I get all facts straight?
