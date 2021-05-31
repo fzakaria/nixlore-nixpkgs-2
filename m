@@ -1,94 +1,68 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] samba4Full: disable glusterfs support
-Date: Mon, 31 May 2021 16:46:56 +0000
-Message-ID: <125105.patch.fac761a55ad4@nixpkgs.nixlore.dev>
-In-Reply-To: <125105@nixpkgs.nixlore.dev>
-References: <125105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang-ls: 0.15.0 -> 0.16.0
+Date: Mon, 31 May 2021 16:50:54 +0000
+Message-ID: <125103.c851595558@nixpkgs.nixlore.dev>
+In-Reply-To: <125103@nixpkgs.nixlore.dev>
+References: <125103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125105/commits/fac761a55ad4d6c6a8498c468ec7e5c43b984264
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125103#issuecomment-851595558
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The samba package was marked as broken, when enableGlusterFS is true.
+Result of `nixpkgs-review pr 125103` at bbe8d3c3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The samba build with glusterfs fails due to API breakage that I am
-unable to debug:
+  1 package built successfully:
 
-[3562/4088] Compiling source3/modules/vfs_virusfilter.c
-../../source3/modules/vfs_glusterfs.c: In function ‘vfs_gluster_pread’:
-../../source3/modules/vfs_glusterfs.c:856:8: error: too few arguments to function ‘glfs_pread’
-  856 |  ret = glfs_pread(glfd, data, n, offset, 0);
-      |        ^~~~~~~~~~
-In file included from ../../source3/modules/vfs_glusterfs.c:41:
-/nix/store/0gzaf6fqgfxfns19zlc07dyjqigj7ak7-glusterfs-9.0/include/glusterfs/api/glfs.h:713:1: note: declared here
-  713 | glfs_pread(glfs_fd_t *fd, void *buf, size_t count, off_t offset, int flags,
-      | ^~~~~~~~~~
-../../source3/modules/vfs_glusterfs.c: In function ‘vfs_gluster_pread_do’:
-../../source3/modules/vfs_glusterfs.c:938:16: error: too few arguments to function ‘glfs_pread’
-  938 |   state->ret = glfs_pread(state->fd, state->buf, state->count,
-      |                ^~~~~~~~~~
-In file included from ../../source3/modules/vfs_glusterfs.c:41:
-/nix/store/0gzaf6fqgfxfns19zlc07dyjqigj7ak7-glusterfs-9.0/include/glusterfs/api/glfs.h:713:1: note: declared here
-  713 | glfs_pread(glfs_fd_t *fd, void *buf, size_t count, off_t offset, int flags,
-      | ^~~~~~~~~~
-../../source3/modules/vfs_glusterfs.c: In function ‘vfs_gluster_pwrite_do’:
-../../source3/modules/vfs_glusterfs.c:1077:16: error: too few arguments to function ‘glfs_pwrite’
- 1077 |   state->ret = glfs_pwrite(state->fd, state->buf, state->count,
-      |                ^~~~~~~~~~~
-In file included from ../../source3/modules/vfs_glusterfs.c:41:
-/nix/store/0gzaf6fqgfxfns19zlc07dyjqigj7ak7-glusterfs-9.0/include/glusterfs/api/glfs.h:717:1: note: declared here
-  717 | glfs_pwrite(glfs_fd_t *fd, const void *buf, size_t count, off_t offset,
-      | ^~~~~~~~~~~
-../../source3/modules/vfs_glusterfs.c: In function ‘vfs_gluster_pwrite’:
-../../source3/modules/vfs_glusterfs.c:1161:8: error: too few arguments to function ‘glfs_pwrite’
- 1161 |  ret = glfs_pwrite(glfd, data, n, offset, 0);
-      |        ^~~~~~~~~~~
-In file included from ../../source3/modules/vfs_glusterfs.c:41:
-/nix/store/0gzaf6fqgfxfns19zlc07dyjqigj7ak7-glusterfs-9.0/include/glusterfs/api/glfs.h:717:1: note: declared here
-  717 | glfs_pwrite(glfs_fd_t *fd, const void *buf, size_t count, off_t offset,
-      | ^~~~~~~~~~~
-../../source3/modules/vfs_glusterfs.c: In function ‘vfs_gluster_fsync_do’:
-../../source3/modules/vfs_glusterfs.c:1287:16: error: too few arguments to function ‘glfs_fsync’
- 1287 |   state->ret = glfs_fsync(state->fd);
-      |                ^~~~~~~~~~
-In file included from ../../source3/modules/vfs_glusterfs.c:41:
-/nix/store/0gzaf6fqgfxfns19zlc07dyjqigj7ak7-glusterfs-9.0/include/glusterfs/api/glfs.h:790:1: note: declared here
-  790 | glfs_fsync(glfs_fd_t *fd, struct glfs_stat *prestat,
-      | ^~~~~~~~~~
-../../source3/modules/vfs_glusterfs.c: In function ‘vfs_gluster_ftruncate’:
-../../source3/modules/vfs_glusterfs.c:1621:8: error: too few arguments to function ‘glfs_ftruncate’
- 1621 |  ret = glfs_ftruncate(glfd, offset);
-      |        ^~~~~~~~~~~~~~
-In file included from ../../source3/modules/vfs_glusterfs.c:41:
-/nix/store/0gzaf6fqgfxfns19zlc07dyjqigj7ak7-glusterfs-9.0/include/glusterfs/api/glfs.h:768:1: note: declared here
-  768 | glfs_ftruncate(glfs_fd_t *fd, off_t length, struct glfs_stat *prestat,
-      | ^~~~~~~~~~~~~~
+- erlang-ls
 
-../../source3/modules/vfs_virusfilter.c: In function ‘quarantine_create_dir’:
-../../source3/modules/vfs_virusfilter.c:132:13: warning: implicit declaration of function ‘strlcat’; did you mean ‘strncat’? [-Wimplicit-function-declaration]
-  132 |   cat_len = strlcat(new_dir, "/", len + 1);
-      |             ^~~~~~~
-      |             strncat
+  4 suggestions:
 
-Waf: Leaving directory `/build/samba-4.14.4/bin/default'
-Build failed
- -> task in 'vfs_glusterfs.objlist' failed with exit status 1 (run with -v to display more information)
----
- pkgs/top-level/all-packages.nix | 1 -
- 1 file changed, 1 deletion(-)
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 043d76347418..7e5c4805e45e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19791,7 +19791,6 @@ in
-     enableDomainController = true;
-     enableRegedit = true;
-     enableCephFS = !pkgs.stdenv.hostPlatform.isAarch64;
--    enableGlusterFS = true;
-   });
- 
-   sambaFull = samba4Full;
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/beam-modules/rebar3-release.nix:88:5:
+```
+   |
+88 |     meta = {
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near lib/attrsets.nix:212:41:
+```
+    |
+212 |   nameValuePair = name: value: { inherit name value; };
+    |                                         ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near lib/attrsets.nix:212:41:
+```
+    |
+212 |   nameValuePair = name: value: { inherit name value; };
+    |                                         ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/beam-modules/rebar3-release.nix:44:5:
+```
+   |
+44 |     name = "${name}-${version}";
+   |     ^
+```
+Near pkgs/development/beam-modules/rebar3-release.nix:45:12:
+```
+   |
+45 |     inherit version;
+   |            ^
+```
