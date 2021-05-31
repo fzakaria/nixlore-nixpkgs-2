@@ -1,68 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rox-filer: Use wrapGAppsHook
-Date: Mon, 31 May 2021 07:15:30 +0000
-Message-ID: <125042.c851256606@nixpkgs.nixlore.dev>
-In-Reply-To: <125042@nixpkgs.nixlore.dev>
-References: <125042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtorrent-jesec: 0.9.8-r13 -> 0.9.8-r14
+Date: Mon, 31 May 2021 07:17:05 +0000
+Message-ID: <125014.rc642265733@nixpkgs.nixlore.dev>
+In-Reply-To: <125014.rc642156410@nixpkgs.nixlore.dev>
+References: <125014@nixpkgs.nixlore.dev> <125014.rc642156410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125042#issuecomment-851256606
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125014#discussion_r642265733
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125042` at 3f8d0419 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/networking/p2p/libtorrent-jesec/default.nix b/pkgs/tools/networking/p2p/libtorrent-jesec/default.nix
+> @@ -2,20 +2,19 @@
+> [...]
+>    };
+>  
+>    nativeBuildInputs = [ cmake ];
+>    buildInputs = [ openssl zlib ];
+>  
+> -  # https://github.com/jesec/libtorrent/issues/1
+> -  doCheck = false;
+> +  doCheck = true;
 
-  1 package built successfully:
-
-- rox-filer
-
-  4 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/desktops/rox/rox-filer/default.nix:51:3:
-```
-   |
-51 |   installPhase = ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/desktops/rox/rox-filer/default.nix:85:5:
-```
-   |
-85 |     license = with licenses; [ gpl2 lgpl2 ];
-   |     ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl2` is a deprecated license, please check if project uses `lgpl2Plus` or `lgpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/desktops/rox/rox-filer/default.nix:85:5:
-```
-   |
-85 |     license = with licenses; [ gpl2 lgpl2 ];
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/desktops/rox/rox-filer/default.nix:29:5:
-```
-   |
-29 |     ./rox-filer-2.11-in-source-build.patch
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 125042` at 3f8d0419 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- rox-filer
+Can you fetchpatch https://github.com/jesec/libtorrent/commit/a38205ce06aadc9908478ec3a9c8aefd9be06344? Otherwise we think we have test coverage when we really don't have it.
