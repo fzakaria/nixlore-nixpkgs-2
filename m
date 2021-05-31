@@ -1,38 +1,25 @@
-From: "Kerstin Humm" <kerstin@erictapen.name>
+From: "ivan-tkatchev" <ivan-tkatchev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick: 7.0.11-13 -> 7.0.11-14
-Date: Mon, 31 May 2021 19:17:28 +0000
-Message-ID: <125119.patch.31a8c0e5c4d9@nixpkgs.nixlore.dev>
-In-Reply-To: <125119@nixpkgs.nixlore.dev>
-References: <125119@nixpkgs.nixlore.dev>
+Subject: Re: hdf5r broken on 21.11-pre
+Date: Mon, 31 May 2021 19:25:26 +0000
+Message-ID: <125114.c851645806@nixpkgs.nixlore.dev>
+In-Reply-To: <125114@nixpkgs.nixlore.dev>
+References: <125114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125119/commits/31a8c0e5c4d9f63a17054ea30d7b963c48f5790e
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125114#issuecomment-851645806
+X-GitHub-Login: ivan-tkatchev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ImageMagick/7.0.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+FYI: Something like this works to fix this library
+```
+  _hdf5r = rPackages.hdf5r.overrideDerivation (a: {
+     configureFlags = [ "--with-hdf5=${hdf5.dev}/bin/h5cc" ];
+     propagatedBuildInputs = [ hdf5 rPackages.R6 rPackages.bit64 zlib ];
+  });
 
-diff --git a/pkgs/applications/graphics/ImageMagick/7.0.nix b/pkgs/applications/graphics/ImageMagick/7.0.nix
-index 1eb2e4320d6c..d16537a75e5f 100644
---- a/pkgs/applications/graphics/ImageMagick/7.0.nix
-+++ b/pkgs/applications/graphics/ImageMagick/7.0.nix
-@@ -18,13 +18,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "7.0.11-13";
-+  version = "7.0.11-14";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = version;
--    sha256 = "sha256-6dYc636m1OeRqIPv5NFz/K8OUvl6sgEQKjfvTngR2Ms=";
-+    sha256 = "sha256-s/+xwi/taPoDMckF4tX37/BPg9o1sqsipOoDERbK0ZA=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+  Rlang = rWrapper.override {
+      packages = [ _hdf5r  ];
+  };
+```
