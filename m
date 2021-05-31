@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 102: libreoffice-7.0.4.2: 1 advisory [8.8]
-Date: Mon, 31 May 2021 07:56:36 +0000
-Message-ID: <124648.closed.1622447796@nixpkgs.nixlore.dev>
-In-Reply-To: <124648@nixpkgs.nixlore.dev>
-References: <124648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/podman-dnsname: init
+Date: Mon, 31 May 2021 07:58:01 +0000
+Message-ID: <124589.rc642291564@nixpkgs.nixlore.dev>
+In-Reply-To: <124589.rc642002015@nixpkgs.nixlore.dev>
+References: <124589@nixpkgs.nixlore.dev> <124589.rc642002015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124648
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124589#discussion_r642291564
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/virtualisation/podman-dnsname.nix b/nixos/modules/virtualisation/podman-dnsname.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    ;
+> +
+> +  cfg = config.virtualisation.podman.dnsname;
+> +
+> +in
+> +{
+> +  options = {
+> +    virtualisation.podman.dnsname = {
+
+Done.
