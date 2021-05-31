@@ -1,33 +1,52 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] radare2: add patch for CVE-2021-32613
-Date: Mon, 31 May 2021 10:56:07 +0000
-Message-ID: <125066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] radare2: add patch for CVE-2021-32613
+Date: Mon, 31 May 2021 10:56:08 +0000
+Message-ID: <125066.patch.16ce96934052@nixpkgs.nixlore.dev>
+In-Reply-To: <125066@nixpkgs.nixlore.dev>
+References: <125066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125066/commits/16ce96934052e728445e57e5c9b1242dbfa836bd
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Closes #124670
 See also https://nvd.nist.gov/vuln/detail/CVE-2021-32613
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125066
-base-commit: ec1d8d52a390dd4bf42ca074e954461468d7fec2
+ .../development/tools/analysis/radare2/default.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/development/tools/analysis/radare2/default.nix b/pkgs/development/tools/analysis/radare2/default.nix
+index e59c48f91d30..0ffe937a93fb 100644
+--- a/pkgs/development/tools/analysis/radare2/default.nix
++++ b/pkgs/development/tools/analysis/radare2/default.nix
+@@ -20,6 +20,7 @@
+ , ruby
+ , lua
+ , capstone
++, fetchpatch
+ , useX11 ? false
+ , rubyBindings ? false
+ , pythonBindings ? false
+@@ -37,6 +38,19 @@ stdenv.mkDerivation rec {
+     sha256 = "0n3k190qjhdlj10fjqijx6ismz0g7fk28i83j0480cxdqgmmlbxc";
+   };
+ 
++  patches = [
++    # fix for CVE-2021-32613
++    (fetchpatch {
++      url = "https://github.com/radareorg/radare2/commit/5e16e2d1c9fe245e4c17005d779fde91ec0b9c05.patch";
++      sha256 = "sha256-zCFNn968buLuSqfUT5E+72qz0l1tA3fEUQIxJl2nd3I=";
++    })
++    (fetchpatch {
++      name = "CVE-2021-32613.patch";
++      url = "https://github.com/radareorg/radare2/commit/049de62730f4954ef9a642f2eeebbca30a8eccdc.patch";
++      sha256 = "sha256-s8SWGuSQ6fxDCybtjO2ZW8w7H6mr+AuzVLL6dw+XKDw=";
++    })
++  ];
++
+   postInstall = ''
+     install -D -m755 $src/binr/r2pm/r2pm $out/bin/r2pm
+   '';
