@@ -1,13 +1,13 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] neovimUtils: pass plugin config with plugin
-Date: Sun, 30 May 2021 23:59:26 +0000
-Message-ID: <120445.rc642147089@nixpkgs.nixlore.dev>
+Date: Mon, 31 May 2021 00:08:41 +0000
+Message-ID: <120445.rc642148275@nixpkgs.nixlore.dev>
 In-Reply-To: <120445.rc642144187@nixpkgs.nixlore.dev>
 References: <120445@nixpkgs.nixlore.dev> <120445.rc642144187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120445#discussion_r642147089
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120445#discussion_r642148275
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # (e.g., in ~/.config/init.vim or project/.nvimrc)
 > +    , wrapRc ? true
 
-agreed that it shouldn't wrap it, I guess it wraps it with an empty config ? either we could default to false (kinda like previously) or wrap (by default) only when needed (e.g., plugins configured, some customRc).
-
-NB: nevermind, the fix should work :s anyway if it doesn't I will find out in the testing suite I am writing.
+Test suite sounds good. I guess I'll just rollback for now and wait until the channel actually updates 😅
