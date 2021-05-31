@@ -1,13 +1,13 @@
-From: "hlolli" <hlolli@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] slack: init aarch64 darwin
-Date: Mon, 31 May 2021 18:10:12 +0000
-Message-ID: <125051.rc642625532@nixpkgs.nixlore.dev>
+Date: Mon, 31 May 2021 18:17:08 +0000
+Message-ID: <125051.rc642627691@nixpkgs.nixlore.dev>
 In-Reply-To: <125051.rc642348819@nixpkgs.nixlore.dev>
 References: <125051@nixpkgs.nixlore.dev> <125051.rc642348819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125051#discussion_r642625532
-X-GitHub-Login: hlolli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125051#discussion_r642627691
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -      /usr/bin/defaults write com.tinyspeck.slackmacgap SlackNoAutoUpdates -bool YES
 > +    '' + lib.optionalString (!stdenv.isAarch64) ''
 
-finally, done (or could I make the comment more explanitory?)
+I think that's OK
