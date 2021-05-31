@@ -1,27 +1,42 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/podman-dnsname: init
-Date: Mon, 31 May 2021 06:12:46 +0000
-Message-ID: <124589.rc642233741@nixpkgs.nixlore.dev>
-In-Reply-To: <124589.rc641997367@nixpkgs.nixlore.dev>
-References: <124589@nixpkgs.nixlore.dev> <124589.rc641997367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitstatus: 1.4.4 -> 1.5.0
+Date: Mon, 31 May 2021 06:16:06 +0000
+Message-ID: <125033.c851215373@nixpkgs.nixlore.dev>
+In-Reply-To: <125033@nixpkgs.nixlore.dev>
+References: <125033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124589#discussion_r642233741
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125033#issuecomment-851215373
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/podman.nix b/nixos/modules/virtualisation/podman.nix
-> @@ -22,9 +23,23 @@ let
-> [...]
-> +  net-conflist = pkgs.runCommand "87-podman-bridge.conflist" {
-> +    nativeBuildInputs = [ pkgs.jq ];
-> +    extraPlugins = builtins.toJSON cfg.defaultNetwork.extraPlugins;
-> +    jqScript = ''
-> +      . + { "plugins": (.plugins + $extraPlugins) }
-> +    '';
-> +  } ''
-> +    jq <${pkgs.podman-unwrapped.src}/cni/87-podman-bridge.conflist \
+Result of `nixpkgs-review pr 125033` at 9c086cc6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The source derivation wasn't part of the output closure, but it's a good change nonetheless. With your pr, NixOS users won't have to download the podman sources for this one file.
+  1 package built successfully:
+
+- gitstatus
+
+  2 suggestions:
+
+- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
+
+`patchPhase` should not be overridden, use `postPatch` instead.
+
+Near pkgs/applications/version-management/git-and-tools/gitstatus/default.nix:15:3:
+```
+   |
+15 |   patchPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/version-management/git-and-tools/gitstatus/default.nix:20:3:
+```
+   |
+20 |   installPhase = ''
+   |   ^
+```
