@@ -1,123 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] rust-cbindgen_latest: 0.17.0 -> 0.19.0
-Date: Mon, 31 May 2021 23:21:25 +0000
-Message-ID: <125136.patch.9c1f1efc2ff7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] firefox: 88.0.1 -> 89.0
+Date: Mon, 31 May 2021 23:21:26 +0000
+Message-ID: <125136.patch.ff2a8bb9045e@nixpkgs.nixlore.dev>
 In-Reply-To: <125136@nixpkgs.nixlore.dev>
 References: <125136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125136/commits/9c1f1efc2ff7c1e1658d69d12013457fe8e3b65a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125136/commits/ff2a8bb9045e549078bec8b99ea8643f96a94b5e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://www.mozilla.org/en-US/firefox/89.0/releasenotes/
+(cherry picked from commit bcc35ef63fbabdd9e0b03213fb4af67dedf4c359)
 ---
- pkgs/development/tools/rust/cbindgen/0_17.nix | 38 -------------------
- .../tools/rust/cbindgen/latest.nix            | 38 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +-
- 3 files changed, 39 insertions(+), 39 deletions(-)
- delete mode 100644 pkgs/development/tools/rust/cbindgen/0_17.nix
- create mode 100644 pkgs/development/tools/rust/cbindgen/latest.nix
+ pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cbindgen/0_17.nix b/pkgs/development/tools/rust/cbindgen/0_17.nix
-deleted file mode 100644
-index da552600cdc2..000000000000
---- a/pkgs/development/tools/rust/cbindgen/0_17.nix
-+++ /dev/null
-@@ -1,38 +0,0 @@
--{ lib, stdenv, fetchFromGitHub, rustPlatform, python3Packages, Security }:
--
--rustPlatform.buildRustPackage rec {
--  pname = "rust-cbindgen";
--  version = "0.17.0";
--
--  src = fetchFromGitHub {
--    owner = "eqrion";
--    repo = "cbindgen";
--    rev = "v${version}";
--    sha256 = "1w9gf6fl1ncm2zlh0p29lislfsd35zd1mhns2mrxl2n734zavaqf";
--  };
--
--  cargoSha256 = "12jw1m842gzy0ma4drgmwk1jac663vysllfpl9cglr039j1sfsx2";
--
--  buildInputs = lib.optional stdenv.isDarwin Security;
--
--  checkInputs = [
--    python3Packages.cython
--  ];
--
--  checkFlags = [
--    # Disable tests that require rust unstable features
--    # https://github.com/eqrion/cbindgen/issues/338
--    "--skip test_expand"
--    "--skip test_bitfield"
--    "--skip lib_default_uses_debug_build"
--    "--skip lib_explicit_debug_build"
--    "--skip lib_explicit_release_build"
--  ];
--
--  meta = with lib; {
--    description = "A project for generating C bindings from Rust code";
--    homepage = "https://github.com/eqrion/cbindgen";
--    license = licenses.mpl20;
--    maintainers = with maintainers; [ jtojnar ];
--  };
--}
-diff --git a/pkgs/development/tools/rust/cbindgen/latest.nix b/pkgs/development/tools/rust/cbindgen/latest.nix
-new file mode 100644
-index 000000000000..9f9e717a903c
---- /dev/null
-+++ b/pkgs/development/tools/rust/cbindgen/latest.nix
-@@ -0,0 +1,38 @@
-+{ lib, stdenv, fetchFromGitHub, rustPlatform, python3Packages, Security }:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "rust-cbindgen";
-+  version = "0.19.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "eqrion";
-+    repo = "cbindgen";
-+    rev = "v${version}";
-+    sha256 = "0753dklr5lm1dmk6hy5khh8k3xyr5srfsq11l07685h71j7z0r00";
-+  };
-+
-+  cargoSha256 = "05v33s6hvi2y8x0v5fw0byxlw8yrn1sq1hma2yh6p1d0j5gm6zx7";
-+
-+  buildInputs = lib.optional stdenv.isDarwin Security;
-+
-+  checkInputs = [
-+    python3Packages.cython
-+  ];
-+
-+  checkFlags = [
-+    # Disable tests that require rust unstable features
-+    # https://github.com/eqrion/cbindgen/issues/338
-+    "--skip test_expand"
-+    "--skip test_bitfield"
-+    "--skip lib_default_uses_debug_build"
-+    "--skip lib_explicit_debug_build"
-+    "--skip lib_explicit_release_build"
-+  ];
-+
-+  meta = with lib; {
-+    description = "A project for generating C bindings from Rust code";
-+    homepage = "https://github.com/eqrion/cbindgen";
-+    license = licenses.mpl20;
-+    maintainers = with maintainers; [ jtojnar ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 594e470ae172..174e2dbdbb71 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9727,7 +9727,7 @@ in
-   rust-cbindgen = callPackage ../development/tools/rust/cbindgen {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
--  rust-cbindgen_latest = callPackage ../development/tools/rust/cbindgen/0_17.nix {
-+  rust-cbindgen_latest = callPackage ../development/tools/rust/cbindgen/latest.nix {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+index d585b4ce8bfd..e246e3c27dec 100644
+--- a/pkgs/applications/networking/browsers/firefox/packages.nix
++++ b/pkgs/applications/networking/browsers/firefox/packages.nix
+@@ -7,10 +7,10 @@ in
+ rec {
+   firefox = commonCP rec {
+     pname = "firefox";
+-    ffversion = "88.0.1";
++    ffversion = "89.0";
+     src = fetchurl {
+       url = "mirror://mozilla/firefox/releases/${ffversion}/source/firefox-${ffversion}.source.tar.xz";
+-      sha512 = "e2d7fc950ba49f225c83ee1d799d6318fcf16c33a3b7f40b85c49d5b7865f7e632c703e5fd227a303b56e2565d0796283ebb12d7fd1a02781dcaa45e84cea934";
++      sha512 = "5089720feda15d054d0aa4c3bdeb84760314dadd6381d7360e688d8e396154868220c6315add650d8d2a42652cb8a9bfeb833885812ef0bd70a74ee58ad18aa3";
+     };
  
+     meta = {
