@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: goneovim
-Date: Tue, 25 May 2021 10:09:17 +0000
-Message-ID: <94563.c847738865@nixpkgs.nixlore.dev>
-In-Reply-To: <94563@nixpkgs.nixlore.dev>
-References: <94563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mblaze: fix mcom to use file utility.
+Date: Mon, 31 May 2021 00:24:40 +0000
+Message-ID: <94881.c851089636@nixpkgs.nixlore.dev>
+In-Reply-To: <94881@nixpkgs.nixlore.dev>
+References: <94881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94563#issuecomment-847738865
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94881#issuecomment-851089636
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-we now have uiveonim and neovide packaged (and gnvim/neovim-qt), this is the last "fancy" neovim GUI not packaged !
+@SuperSandro2000 Does this look good to you now? It would be very nice to have a fully working `mblaze`.
