@@ -1,19 +1,18 @@
-From: "groodt" <groodt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argo: 3.0.6 -> 3.0.7
-Date: Mon, 31 May 2021 00:00:19 +0000
-Message-ID: <124715.r671878077@nixpkgs.nixlore.dev>
-In-Reply-To: <124715@nixpkgs.nixlore.dev>
-References: <124715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] arrow-cpp: 4.0.0 -> 4.0.1
+Date: Mon, 31 May 2021 00:02:33 +0000
+Message-ID: <125009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124715#pullrequestreview-671878077
-X-GitHub-Login: groodt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125009
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+# Description
+Backport of #124851 to `release-21.05`.
 
-LGTM
-
-Reviewed-by: groodt <groodt@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125009
+base-commit: fc924fc34e5daf7f5b00800bd2728867fe8be06c
