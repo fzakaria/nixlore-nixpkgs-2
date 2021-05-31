@@ -1,31 +1,32 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/os-specific/linux/mwprocapture/default.nix
-Date: Mon, 31 May 2021 17:33:32 +0000
-Message-ID: <125110.patch.92d2a0ddeeb5@nixpkgs.nixlore.dev>
-In-Reply-To: <125110@nixpkgs.nixlore.dev>
-References: <125110@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lua5_4: 5.4.2 -> 5.4.3
+Date: Mon, 31 May 2021 17:43:41 +0000
+Message-ID: <125111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125110/commits/92d2a0ddeeb5e19e1bb3c43996bc0a18ddaf13a9
-X-GitHub-Login: pwetzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125111
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/mwprocapture/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/mwprocapture/default.nix b/pkgs/os-specific/linux/mwprocapture/default.nix
-index 6aebc0dd6c8b..e97dcad43db0 100644
---- a/pkgs/os-specific/linux/mwprocapture/default.nix
-+++ b/pkgs/os-specific/linux/mwprocapture/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   version = "4236";
- 
-   src = fetchurl {
--    url = "http://www.magewell.com/files/drivers/ProCaptureForLinux_${version}.tar.gz";
-+    url = "https://www.magewell.com/files/drivers/ProCaptureForLinux_${version}.tar.gz";
-     sha256 = "1mfgj84km276sq5i8dny1vqp2ycqpvgplrmpbqwnk230d0w3qs74";
-   };
- 
+Bugfixes
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125111
+base-commit: 4335222fd5119562f37028ad18df05cc94329222
