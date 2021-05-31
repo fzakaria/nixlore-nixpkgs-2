@@ -1,49 +1,40 @@
 From: =?utf-8?q?Lengyel_Bal=C3=A1zs?= <ikervagyok@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux-kernel: update config for 5.13
-Date: Mon, 31 May 2021 12:48:38 +0000
-Message-ID: <125082.patch.2ac508d578a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux-testing: 5.12-rc6 -> 5.13-rc6
+Date: Mon, 31 May 2021 12:48:39 +0000
+Message-ID: <125082.patch.6d33412d6d76@nixpkgs.nixlore.dev>
 In-Reply-To: <125082@nixpkgs.nixlore.dev>
 References: <125082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125082/commits/2ac508d578a99c447fabf97fa7b788062da70b95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125082/commits/6d33412d6d76a035de90b0a973573120990c7125
 X-GitHub-Login: ikervagyok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/common-config.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-testing.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 776a422df735..26bb9f82063b 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -248,7 +248,7 @@ let
-       DRM_LOAD_EDID_FIRMWARE = yes;
-       VGA_SWITCHEROO         = yes; # Hybrid graphics support
-       DRM_GMA500             = whenAtLeast "5.12" module;
--      DRM_GMA600             = yes;
-+      DRM_GMA600             = whenOlder "5.13" yes;
-       DRM_GMA3600            = whenOlder "5.12" yes;
-       DRM_VMWGFX_FBCON       = yes;
-       # necessary for amdgpu polaris support
-@@ -443,7 +443,7 @@ let
-       SECURITY_SELINUX_BOOTPARAM_VALUE = whenOlder "5.1" (freeform "0"); # Disable SELinux by default
-       # Prevent processes from ptracing non-children processes
-       SECURITY_YAMA                    = option yes;
--      DEVKMEM                          = no; # Disable /dev/kmem
-+      DEVKMEM                          = whenOlder "5.13" no; # Disable /dev/kmem
+diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
+index f0d418693466..4e2ef7b4652e 100644
+--- a/pkgs/os-specific/linux/kernel/linux-testing.nix
++++ b/pkgs/os-specific/linux/kernel/linux-testing.nix
+@@ -3,7 +3,7 @@
+ with lib;
  
-       USER_NS                          = yes; # Support for user namespaces
+ buildLinux (args // rec {
+-  version = "5.12-rc6";
++  version = "5.13-rc6";
+   extraMeta.branch = "5.12";
  
-@@ -698,7 +698,7 @@ let
-       THRUSTMASTER_FF    = yes;
-       ZEROPLUS_FF        = yes;
+   # modDirVersion needs to be x.y.z, will always add .0
+@@ -11,7 +11,7 @@ buildLinux (args // rec {
  
--      MODULE_COMPRESS    = yes;
-+      MODULE_COMPRESS    = whenOlder "5.13" yes;
-       MODULE_COMPRESS_XZ = yes;
+   src = fetchurl {
+     url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
+-    sha256 = "0w0zk2byimdbcvn8myqaq0ab6lyd43493fnkv9a1407dimpxb03d";
++    sha256 = "sha256-PunFd6tOsmrsPItp2QX4TEVxHnvvi1BMSwWio/DTlMU=";
+   };
  
-       SYSVIPC            = yes;  # System-V IPC
+   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_testing ];
