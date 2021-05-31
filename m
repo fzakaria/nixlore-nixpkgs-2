@@ -1,15 +1,39 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wine: gecko 2.47.1 -> 2.47.2 and add tests
-Date: Mon, 31 May 2021 19:51:54 +0000
-Message-ID: <125118.c851653293@nixpkgs.nixlore.dev>
-In-Reply-To: <125118@nixpkgs.nixlore.dev>
-References: <125118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] libxml2: add patches for multiple CVEs
+Date: Mon, 31 May 2021 19:55:15 +0000
+Message-ID: <125123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125118#issuecomment-851653293
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125123
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hello.exe is [GNU Hello](https://www.gnu.org/software/hello/).  It prints "Hello, world!".  It doesn't require gecko, but wine notices that gecko is missing while it is initialising ~/.wine/ and mentions this.  A smarter, better wine might wait until gecko is actually needed before attempting to load it, which would allow this test to pass incorrectly.  So it's not a great test, but it's much better than nothing.
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2021-3516
+https://nvd.nist.gov/vuln/detail/CVE-2021-3517
+https://nvd.nist.gov/vuln/detail/CVE-2021-3518
+https://nvd.nist.gov/vuln/detail/CVE-2021-3537
+https://nvd.nist.gov/vuln/detail/CVE-2021-3541
+
+All of which debian have handily backported/adjusted for 2.9.10.
+
+Fixes #124650
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125123
+base-commit: f3786c31af039c3177f2bfe8cdd817e1f063a635
