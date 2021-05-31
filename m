@@ -1,31 +1,53 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cinnamon.nemo: 4.8.6 -> 5.0.0
-Date: Mon, 31 May 2021 12:35:57 +0000
-Message-ID: <125080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cinnamon.nemo: 4.8.6 -> 5.0.0
+Date: Mon, 31 May 2021 12:35:58 +0000
+Message-ID: <125080.patch.971f2a66a5f0@nixpkgs.nixlore.dev>
+In-Reply-To: <125080@nixpkgs.nixlore.dev>
+References: <125080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125080/commits/971f2a66a5f01e8f55e9199fae845bb41778fff1
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Simple update to the latest version at the time of making this PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125080
-base-commit: 3600a82711987ac1267a96fd97974437b69f6806
+ pkgs/desktops/cinnamon/nemo/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/cinnamon/nemo/default.nix b/pkgs/desktops/cinnamon/nemo/default.nix
+index 806ca5d664ee..e48b205d1802 100644
+--- a/pkgs/desktops/cinnamon/nemo/default.nix
++++ b/pkgs/desktops/cinnamon/nemo/default.nix
+@@ -17,11 +17,12 @@
+ , intltool
+ , shared-mime-info
+ , cinnamon-translations
++, libgsf
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "nemo";
+-  version = "4.8.6";
++  version = "5.0.0";
+ 
+   # TODO: add plugins support (see https://github.com/NixOS/nixpkgs/issues/78327)
+ 
+@@ -29,7 +30,7 @@ stdenv.mkDerivation rec {
+     owner = "linuxmint";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-OUv7l+klu5l1Y7m+iHiq/dDyxH3/hT4k7F9gDuUiGds=";
++    sha256 = "07n9p93iyrzb7636qqwknq8dd3im1y6wb9jfvif96mbvvdwsnfyz";
+   };
+ 
+   outputs = [ "out" "dev" ];
+@@ -44,6 +45,7 @@ stdenv.mkDerivation rec {
+     libexif
+     exempi
+     gobject-introspection
++    libgsf
+   ];
+ 
+   nativeBuildInputs = [
