@@ -1,19 +1,19 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bmake: 20200902 -> 20210420
-Date: Mon, 31 May 2021 17:10:29 +0000
-Message-ID: <125071.r672458856@nixpkgs.nixlore.dev>
-In-Reply-To: <125071@nixpkgs.nixlore.dev>
-References: <125071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox: 88.0.1 -> 89.0
+Date: Mon, 31 May 2021 17:11:54 +0000
+Message-ID: <125069.r672459434@nixpkgs.nixlore.dev>
+In-Reply-To: <125069@nixpkgs.nixlore.dev>
+References: <125069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125071#pullrequestreview-672458856
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125069#pullrequestreview-672459434
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, binaries run.
+Working as expected.
 
-Reviewed-by: siraben <siraben@users.noreply.github.com>
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
