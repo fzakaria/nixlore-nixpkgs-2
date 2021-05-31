@@ -1,27 +1,23 @@
 From: "Xe" <Xe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/solanum: implement reload and allow config changes
-Date: Mon, 31 May 2021 03:02:31 +0000
-Message-ID: <125019.rc642182568@nixpkgs.nixlore.dev>
-In-Reply-To: <125019.patch.60c62214f5a3@nixpkgs.nixlore.dev>
-References: <125019@nixpkgs.nixlore.dev> <125019.patch.60c62214f5a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solanum: fix MOTD
+Date: Mon, 31 May 2021 03:04:48 +0000
+Message-ID: <125011.rc642183145@nixpkgs.nixlore.dev>
+In-Reply-To: <125011.rc642151925@nixpkgs.nixlore.dev>
+References: <125011@nixpkgs.nixlore.dev> <125011.rc642151925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125019#discussion_r642182568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125011#discussion_r642183145
 X-GitHub-Login: Xe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/solanum.nix b/nixos/modules/services/networking/solanum.nix
-> @@ -78,12 +78,20 @@ in
-> [...]
->          wantedBy = [ "multi-user.target" ];
-> +        reloadIfChanged = true;
-> +        restartTriggers = [
-> +          configFile
-> +        ];
->          serviceConfig = {
-> -          ExecStart   = "${solanum}/bin/solanum -foreground -logfile /dev/stdout -configfile ${configFile} -pidfile /run/solanum/ircd.pid";
-> +          ExecStart = "${solanum}/bin/solanum -foreground -logfile /dev/stdout -configfile /etc/solanum/ircd.conf -pidfile /run/solanum/ircd.pid";
+> diff --git a/pkgs/servers/irc/solanum/default.nix b/pkgs/servers/irc/solanum/default.nix
+> @@ -25,6 +25,10 @@ stdenv.mkDerivation rec {
+>      ./dont-create-logdir.patch
+>    ];
+>  
+> +  postPatch = ''
+> +    substituteInPlace include/defaults.h --replace 'ETCPATH "' '"/etc/solanum'
 
-With #125011 I think you can omit this option, however the config loading code is so ancient that it may be better to be explicit here.
+I tried setting this in `configureFlags` and it didn't work.
