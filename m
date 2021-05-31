@@ -1,13 +1,13 @@
-From: "frogamic" <frogamic@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] quintom-cursor-theme: init at 2019-10-24
-Date: Mon, 31 May 2021 10:40:27 +0000
-Message-ID: <124360.rc642394323@nixpkgs.nixlore.dev>
+Date: Mon, 31 May 2021 10:45:46 +0000
+Message-ID: <124360.rc642397035@nixpkgs.nixlore.dev>
 In-Reply-To: <124360.rc642104972@nixpkgs.nixlore.dev>
 References: <124360@nixpkgs.nixlore.dev> <124360.rc642104972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124360#discussion_r642394323
-X-GitHub-Login: frogamic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124360#discussion_r642397035
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,5 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "quintom-cursor-theme";
 > +  version = "2019-10-24";
 
-What is the reasoning behind this? The author gives no indication that master is their development branch, and it has been stable for ~2 years.
+From the [Nixpkgs Manual](https://nixos.org/manual/nixpkgs/stable/#sec-package-naming):
+> If a package is not a release but a commit from a repository, then the version part of the name must be the date of that (fetched) commit. The date must be in "YYYY-MM-DD" format. Also append "unstable" to the name - e.g., "pkgname-unstable-2014-09-23".
