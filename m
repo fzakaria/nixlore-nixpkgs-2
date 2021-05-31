@@ -1,30 +1,80 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "Frederik Rietdijk" <fridh@fridh.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.typed-settings: init at 0.9.2
-Date: Mon, 31 May 2021 14:14:52 +0000
-Message-ID: <125093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.typed-settings: init at 0.9.2
+Date: Mon, 31 May 2021 14:14:53 +0000
+Message-ID: <125093.patch.4c76ec49cb58@nixpkgs.nixlore.dev>
+In-Reply-To: <125093@nixpkgs.nixlore.dev>
+References: <125093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125093/commits/4c76ec49cb58bbc4e852753feb506dc112e31794
 X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125093
-base-commit: cbc1183f1a86aeaa3db6c786843e217b2f53f70b
+ .../python-modules/typed-settings/default.nix | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/typed-settings/default.nix
+
+diff --git a/pkgs/development/python-modules/typed-settings/default.nix b/pkgs/development/python-modules/typed-settings/default.nix
+new file mode 100644
+index 000000000000..c5c7e56bfbf0
+--- /dev/null
++++ b/pkgs/development/python-modules/typed-settings/default.nix
+@@ -0,0 +1,41 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, setuptoolsBuildHook
++, attrs
++, toml
++, pytestCheckHook
++, click
++}:
++
++buildPythonPackage rec {
++  pname = "typed-settings";
++  version = "0.9.2";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "203c1c6ec73dd1eb0fecd4981b31f8e05042f0dda16443190ac9ade1113ff53d";
++  };
++
++  nativeBuildInputs = [
++    setuptoolsBuildHook
++    pytestCheckHook
++  ];
++
++  propagatedBuildInputs = [
++    attrs
++    toml
++  ];
++
++  checkInputs = [
++    click
++  ];
++
++  meta = {
++    description = "Typed settings based on attrs classes";
++    homepage = "https://gitlab.com/sscherfke/typed-settings";
++    license = lib.licenses.mit;
++    maintainer = with lib.maintainers; [ fridh ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1625f24c98e1..5be41683de84 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8482,6 +8482,8 @@ in {
+ 
+   typed-ast = callPackage ../development/python-modules/typed-ast { };
+ 
++  typed-settings = callPackage ../development/python-modules/typed-settings { };
++
+   typeguard = callPackage ../development/python-modules/typeguard { };
+ 
+   typer = callPackage ../development/python-modules/typer { };
