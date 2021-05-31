@@ -1,19 +1,15 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: fix linking errors
-Date: Mon, 31 May 2021 17:36:37 +0000
-Message-ID: <124850.r672468908@nixpkgs.nixlore.dev>
-In-Reply-To: <124850@nixpkgs.nixlore.dev>
-References: <124850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elinks: 0.14.0 -> 0.14.1
+Date: Mon, 31 May 2021 17:54:28 +0000
+Message-ID: <125029.merged.1622483668@nixpkgs.nixlore.dev>
+In-Reply-To: <125029@nixpkgs.nixlore.dev>
+References: <125029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124850#pullrequestreview-672468908
-X-GitHub-Login: eadwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125029
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Can't reproduce with `vscode` but it doesn't hurt anyway.
-
-Reviewed-by: eadwu <eadwu@users.noreply.github.com>
+Merged into master as 666075648ee0a3a416fcae720e1ee016aa824570.
