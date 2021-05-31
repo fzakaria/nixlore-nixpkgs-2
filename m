@@ -1,31 +1,77 @@
-From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
+From: "Mrinal Purohit" <github@mrinalpurohit.in>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] google-cloud-sdk: 340.0.0 -> 342.0.0
-Date: Mon, 31 May 2021 20:17:08 +0000
-Message-ID: <125125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-cloud-sdk: 340.0.0 -> 342.0.0
+Date: Mon, 31 May 2021 20:17:09 +0000
+Message-ID: <125125.patch.a3132b2686ee@nixpkgs.nixlore.dev>
+In-Reply-To: <125125@nixpkgs.nixlore.dev>
+References: <125125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125125/commits/a3132b2686eee3ba9643864de3d4a5f19c317cb9
 X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Package update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125125
-base-commit: b733e71af4ad19c09a3bb4a4a3bb78fc2d3b7bb2
+ pkgs/tools/admin/google-cloud-sdk/default.nix      |  6 +++---
+ .../google-cloud-sdk/gsutil-disable-updates.patch  | 14 +++-----------
+ 2 files changed, 6 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/tools/admin/google-cloud-sdk/default.nix b/pkgs/tools/admin/google-cloud-sdk/default.nix
+index c945ae5557a7..53c57f17a6ac 100644
+--- a/pkgs/tools/admin/google-cloud-sdk/default.nix
++++ b/pkgs/tools/admin/google-cloud-sdk/default.nix
+@@ -21,18 +21,18 @@ let
+   sources = name: system: {
+     x86_64-darwin = {
+       url = "${baseUrl}/${name}-darwin-x86_64.tar.gz";
+-      sha256 = "1ag8h8gj3cld2qxqdrrqdwrz3d9d5m4c2wkx7b78vjpimv76qx5d";
++      sha256 = "1mrhzg07dm11dirxhwdpxz9rch65z631abss0khdi944l3zv8lq4";
+     };
+ 
+     x86_64-linux = {
+       url = "${baseUrl}/${name}-linux-x86_64.tar.gz";
+-      sha256 = "1mm9lvbgszr5d6gs1qqn63012mgxq94xxkcc400fgfx3apzpkbpj";
++      sha256 = "0m8zbjzr9a4f13z4szhqs5296lmyqrfmxr7pyvy8mrap3fqxvv02";
+     };
+   }.${system};
+ 
+ in stdenv.mkDerivation rec {
+   pname = "google-cloud-sdk";
+-  version = "340.0.0";
++  version = "342.0.0";
+ 
+   src = fetchurl (sources "${pname}-${version}" stdenv.hostPlatform.system);
+ 
+diff --git a/pkgs/tools/admin/google-cloud-sdk/gsutil-disable-updates.patch b/pkgs/tools/admin/google-cloud-sdk/gsutil-disable-updates.patch
+index de44ea7e7915..1147668862b0 100644
+--- a/pkgs/tools/admin/google-cloud-sdk/gsutil-disable-updates.patch
++++ b/pkgs/tools/admin/google-cloud-sdk/gsutil-disable-updates.patch
+@@ -1,16 +1,8 @@
+ diff --git a/platform/gsutil/gslib/command_runner.py b/platform/gsutil/gslib/command_runner.py
+-index 06ca5e5..4a4e225 100644
++index f490bb3..dc6bbcc 100644
+ --- a/platform/gsutil/gslib/command_runner.py
+ +++ b/platform/gsutil/gslib/command_runner.py
+-@@ -61,7 +61,6 @@ from gslib.utils.text_util import InsistAsciiHeaderValue
+- from gslib.utils.text_util import print_to_fd
+- from gslib.utils.unit_util import SECONDS_PER_DAY
+- from gslib.utils.update_util import LookUpGsutilVersion
+--from gslib.tests.util import HAS_NON_DEFAULT_GS_HOST
+- 
+- 
+- def HandleHeaderCoding(headers):
+-@@ -331,17 +330,6 @@ class CommandRunner(object):
++@@ -330,17 +330,6 @@ class CommandRunner(object):
+      Returns:
+        Return value(s) from Command that was run.
+      """
+@@ -28,7 +20,7 @@ index 06ca5e5..4a4e225 100644
+      if not args:
+        args = []
+  
+-@@ -414,18 +402,10 @@ class CommandRunner(object):
++@@ -413,18 +402,10 @@ class CommandRunner(object):
+        ShutDownGsutil()
+      if GetFailureCount() > 0:
+        return_code = 1
