@@ -1,41 +1,28 @@
-From: "happysalada" <raphael@megzari.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.bradlc.vscode-tailwindcss: init 0.6.6
-Date: Mon, 31 May 2021 02:05:45 +0000
-Message-ID: <125026.patch.af25be162363@nixpkgs.nixlore.dev>
-In-Reply-To: <125026@nixpkgs.nixlore.dev>
-References: <125026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lowdown: fix aarch64-darwin by removing deprecated sandbox
+Date: Mon, 31 May 2021 02:13:32 +0000
+Message-ID: <125004.rc642171078@nixpkgs.nixlore.dev>
+In-Reply-To: <125004.patch.47c2be0ad02b@nixpkgs.nixlore.dev>
+References: <125004@nixpkgs.nixlore.dev> <125004.patch.47c2be0ad02b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125026/commits/af25be16236399e319e11a4b2cb8f707dedb1c4b
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125004#discussion_r642171078
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+> diff --git a/pkgs/tools/typesetting/lowdown/default.nix b/pkgs/tools/typesetting/lowdown/default.nix
+> @@ -14,6 +14,9 @@ stdenv.mkDerivation rec {
+>    nativeBuildInputs = [ which ]
+>      ++ lib.optionals stdenv.isDarwin [ fixDarwinDylibNames ];
+>  
+> +  preConfigure = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64)
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 549b2785382a..622b05cd0903 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -123,6 +123,18 @@ let
-         };
-       };
- 
-+      bradlc.vscode-tailwindcss = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "vscode-tailwindcss";
-+          publisher = "bradlc";
-+          version = "0.6.6";
-+          sha256 = "sha256-CRd+caKHFOXBnePr/LqNkzw0kRGYvNSkf4ecNgedpdA=";
-+        };
-+        meta = with lib; {
-+          license = licenses.mpl20;
-+        };
-+      };
-+
-       brettm12345.nixfmt-vscode = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "nixfmt-vscode";
+Please use this style:
+```suggestion
+  preConfigure = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
+    echo 'HAVE_SANDBOX_INIT=0' > configure.local
+  ''
+```
+There is a subtle edge case with overrides where adding `""` strings together (imagine adding extra `preConfigure` steps in an override) will result a missing newline and broken bash code.
