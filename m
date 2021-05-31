@@ -1,15 +1,15 @@
 From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libiio fails to build
+Subject: Re: [PATCH 000/100] Fixing Libiio build
 Date: Mon, 31 May 2021 06:31:29 +0000
-Message-ID: <124948.closed.1622442689@nixpkgs.nixlore.dev>
-In-Reply-To: <124948@nixpkgs.nixlore.dev>
-References: <124948@nixpkgs.nixlore.dev>
+Message-ID: <124951.closed.1622442689@nixpkgs.nixlore.dev>
+In-Reply-To: <124951@nixpkgs.nixlore.dev>
+References: <124951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124951
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
