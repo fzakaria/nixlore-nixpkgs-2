@@ -1,23 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slack: init aarch64 darwin
-Date: Mon, 31 May 2021 09:26:28 +0000
-Message-ID: <125051.rc642349977@nixpkgs.nixlore.dev>
-In-Reply-To: <125051.rc642348819@nixpkgs.nixlore.dev>
-References: <125051@nixpkgs.nixlore.dev> <125051.rc642348819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lowdown: fix aarch64-darwin by removing deprecated sandbox
+Date: Mon, 31 May 2021 09:28:03 +0000
+Message-ID: <125004.c851356378@nixpkgs.nixlore.dev>
+In-Reply-To: <125004@nixpkgs.nixlore.dev>
+References: <125004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125051#discussion_r642349977
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125004#issuecomment-851356378
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
-> @@ -174,7 +182,8 @@ let
->      installPhase = ''
->        mkdir -p $out/Applications/Slack.app
->        cp -R . $out/Applications/Slack.app
-> -      /usr/bin/defaults write com.tinyspeck.slackmacgap SlackNoAutoUpdates -bool YES
-> +    '' + lib.optionalString (!stdenv.isAarch64) ''
-
-Please put the explanation in the comment why this is needed
+This PR doesn't follow our contribution guidelines for commit messages. Please try a bit harder to follow it. If senior contributors don't do that we have zero chance to enforce it as they aren't leading with good examples.
