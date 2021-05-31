@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-21.05] lz4: patch CVE-2021-3520 and null pointer dereference
-Date: Mon, 31 May 2021 11:53:44 +0000
-Message-ID: <124976.c851437855@nixpkgs.nixlore.dev>
-In-Reply-To: <124976@nixpkgs.nixlore.dev>
-References: <124976@nixpkgs.nixlore.dev>
+Subject: Re: nixFlakes fails to build on aarch64-darwin
+Date: Mon, 31 May 2021 11:57:26 +0000
+Message-ID: <124814.c851439775@nixpkgs.nixlore.dev>
+In-Reply-To: <124814@nixpkgs.nixlore.dev>
+References: <124814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124976#issuecomment-851437855
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124814#issuecomment-851439775
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I asked Graham to allow for a staging-next like workflow, similar to what we have on unstable. Had issues last release around queuing large rebuild PRs. We probably should have named the jobset to reflect this.... But we didn't.
+https://github.com/NixOS/nix/pull/4334
