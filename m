@@ -1,15 +1,18 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "zagy" <zagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lz4: patch CVE-2021-3520 and null pointer dereference
-Date: Mon, 31 May 2021 08:36:54 +0000
-Message-ID: <124567.c851320892@nixpkgs.nixlore.dev>
-In-Reply-To: <124567@nixpkgs.nixlore.dev>
-References: <124567@nixpkgs.nixlore.dev>
+Subject: openldap service startup fails on empty data directory
+Date: Mon, 31 May 2021 08:38:55 +0000
+Message-ID: <125050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124567#issuecomment-851320892
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125050
+X-GitHub-Login: zagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, interrupt the normal workflow and build just security patches (based atop master); then merge it to master (and staging-next) and resume the normal workflow.  Possible, just more expensive.  I think we've already done something similar in a few especially critical cases.
+In openldap preStart ldaptest is used to check the data directory (https://github.com/NixOS/nixpkgs/blob/6933d068c5d2fcff398e802f7c4e271bbdab6705/nixos/modules/services/databases/openldap.nix#L301). This fails when the directory is empty (e.g. on first start up). Once database is initialised the ldaptest passes. 
+
+cc @dpausp
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/125050
