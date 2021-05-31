@@ -1,25 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: 88.0.1 -> 89.0
-Date: Mon, 31 May 2021 13:31:43 +0000
-Message-ID: <125069.c851494443@nixpkgs.nixlore.dev>
-In-Reply-To: <125069@nixpkgs.nixlore.dev>
-References: <125069@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_gpxsee:_9.0_=E2=86=92_9.1?=
+Date: Mon, 31 May 2021 13:35:45 +0000
+Message-ID: <125089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125069#issuecomment-851494443
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125089
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That's [quic](https://hacks.mozilla.org/2021/04/quic-and-http-3-support-now-in-firefox-nightly-and-beta/)! (I think)
+###### Motivation for this change
+[Changelog](https://build.opensuse.org/package/view_file/home:tumic:GPXSee/gpxsee/gpxsee.changes)
 
-Enabled `network.http.http3.enabled` and visited https://quic.rocks:4433/, but it uses HTTP/1.1. :man_shrugging: 
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-
-It is however sending this along:
-```
-Alt-Svc: h3=":4433"; ma=3600, h3-29=":4433"; ma=3600
-```
-
-But seems to work on https://cloudflare-quic.com/.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125089
+base-commit: 829b074ee04083b06712862be9e5c63c1713d278
