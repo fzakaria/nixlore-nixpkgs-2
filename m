@@ -1,15 +1,30 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] radare2: add patch for CVE-2021-32613
-Date: Mon, 31 May 2021 11:58:20 +0000
-Message-ID: <125066.c851440276@nixpkgs.nixlore.dev>
-In-Reply-To: <125066@nixpkgs.nixlore.dev>
-References: <125066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nvfancontrol: init at 0.5.1
+Date: Mon, 31 May 2021 11:58:47 +0000
+Message-ID: <125070.rc642434705@nixpkgs.nixlore.dev>
+In-Reply-To: <125070.patch.aee5fce4265e@nixpkgs.nixlore.dev>
+References: <125070@nixpkgs.nixlore.dev> <125070.patch.aee5fce4265e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125066#issuecomment-851440276
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125070#discussion_r642434705
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did you notice the preceding commit https://github.com/radareorg/radare2/commit/5e16e2d1c9fe245e4c17005d779fde91ec0b9c05 ?
+> diff --git a/pkgs/tools/misc/nvfancontrol/default.nix b/pkgs/tools/misc/nvfancontrol/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +
+> +
+> +  meta = with lib; {
+> +    description = "NVidia dynamic fan control for Linux";
+> +    homepage = "https://github.com/foucault/nvfancontrol";
+> +    changelog = "https://github.com/foucault/nvfancontrol/releases/tag/${version}";
+> +    license = with licenses; [ gpl3Only ];
+> +    maintainers = with maintainers; [ devins2518 ];
+
+```suggestion
+    platforms = platforms.linux;
+    maintainers = with maintainers; [ devins2518 ];
+```
