@@ -1,15 +1,22 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: 88.0.1 -> 89.0
-Date: Mon, 31 May 2021 13:16:05 +0000
-Message-ID: <125069.c851485045@nixpkgs.nixlore.dev>
-In-Reply-To: <125069@nixpkgs.nixlore.dev>
-References: <125069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-bin: 88.0.1 -> 89.0
+Date: Mon, 31 May 2021 13:17:53 +0000
+Message-ID: <125083.c851486159@nixpkgs.nixlore.dev>
+In-Reply-To: <125083@nixpkgs.nixlore.dev>
+References: <125083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125069#issuecomment-851485045
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125083#issuecomment-851486159
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's [quic](https://hacks.mozilla.org/2021/04/quic-and-http-3-support-now-in-firefox-nightly-and-beta/)!  (I think)
+Result of `nixpkgs-review pr 125083` at bb207075 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- dropbox
+- dropbox-cli
+- firefox-bin-unwrapped
+- mate.caja-dropbox
