@@ -1,42 +1,28 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "musfay" <musfay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goreleaser: 0.166.0 -> 0.166.2
-Date: Mon, 31 May 2021 05:18:47 +0000
-Message-ID: <125035.patch.5d64abee44f4@nixpkgs.nixlore.dev>
-In-Reply-To: <125035@nixpkgs.nixlore.dev>
-References: <125035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-tools: init at 31.0.0p1
+Date: Mon, 31 May 2021 05:37:07 +0000
+Message-ID: <124992.rc642221247@nixpkgs.nixlore.dev>
+In-Reply-To: <124992.rc642148843@nixpkgs.nixlore.dev>
+References: <124992@nixpkgs.nixlore.dev> <124992.rc642148843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125035/commits/5d64abee44f4b7b13e16ea910eadcb79c998c2e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124992#discussion_r642221247
+X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/goreleaser/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/misc/android-tools/default.nix b/pkgs/tools/misc/android-tools/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +, protobuf, zlib, gtest, brotli, lz4, zstd, libusb1, pcre2
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "android-tools";
+> +  version = "31.0.0p1";
+> +
+> +  src = fetchurl {
 
-diff --git a/pkgs/tools/misc/goreleaser/default.nix b/pkgs/tools/misc/goreleaser/default.nix
-index fb7bb2f9648d..a5c3fbad32d9 100644
---- a/pkgs/tools/misc/goreleaser/default.nix
-+++ b/pkgs/tools/misc/goreleaser/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "goreleaser";
--  version = "0.166.0";
-+  version = "0.166.2";
- 
-   src = fetchFromGitHub {
-     owner = "goreleaser";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-4D8KiTGuiJ0y1w3NdWcOs5q61kuIIZ49ys18wMb3fXI=";
-+    sha256 = "sha256-+8hh4BR6sTpQyNeiaXgcp/ezPptvbZESky6VAAg1dfI=";
-   };
- 
--  vendorSha256 = "sha256-UI/cz9xZYi6BU/4MK/Qup55Kc1yv6DQHCEJM/I5oMec=";
-+  vendorSha256 = "sha256-PkSvdpP9SuftxdcZMA5xG1zSb87e1Ui/oX+HdLBEW0E=";
- 
-   buildFlagsArray = [
-     "-ldflags="
+We need to use release tarball as the repo only have build-system and documentation. Upstream doesn't vendorize platform-tools source code in repo. They use CPack to create tarball from used source files. 
+https://github.com/nmeum/android-tools/tree/master/vendor
