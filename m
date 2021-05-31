@@ -1,32 +1,34 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: texlive: ghostscript dependencies missing for at least 5 packages
-Date: Mon, 31 May 2021 11:14:56 +0000
-Message-ID: <125068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] firefox: 88.0.1 -> 89.0
+Date: Mon, 31 May 2021 11:36:14 +0000
+Message-ID: <125069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125068
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125069
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I reckon there are at least six packages depending on ghostscript in texlive (`ltximg`, `thumbpdf`, `pst2pdf`, `pkfix-helper`, `epstopdf`, `pdfcrop`). I found them by grepping `gscmd` in the `texmf/scripts` directory so the list may be incomplete.
 
-As of now, only `pdfcrop` has some special handling in `texlive.combine`.
+###### Motivation for this change
 
-The same should be done for the others. While we are at it, can we use wrappers to handle the ghostscript dependency, instead of the [current mechanism](https://github.com/NixOS/nixpkgs/blob/58240d3c2177ec082640073f8dcfca5f299e0a70/pkgs/tools/typesetting/tex/texlive/combine.nix#L22-L23) which causes a conflict with ghostscript?
+https://www.mozilla.org/en-US/firefox/89.0/releasenotes/
+TBA
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-shell --pure -p 'texlive.combine { inherit (texlive) scheme-minimal epstopdf; }'`
-2. Run `epstopdf` on a file: get `!!! Error: Cannot open Ghostscript for piped input:`.
+###### Things done
 
-**Expected behavior**
-`epstopdf` should find `gs` somewhere.
-
-**Notify maintainers**
-@veprbl
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/125068
+GitHub: https://github.com/NixOS/nixpkgs/pull/125069
+base-commit: 58240d3c2177ec082640073f8dcfca5f299e0a70
