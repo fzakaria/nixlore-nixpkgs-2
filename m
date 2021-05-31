@@ -1,25 +1,31 @@
-From: "ivan-tkatchev" <ivan-tkatchev@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hdf5r broken on 21.11-pre
-Date: Mon, 31 May 2021 19:25:26 +0000
-Message-ID: <125114.c851645806@nixpkgs.nixlore.dev>
-In-Reply-To: <125114@nixpkgs.nixlore.dev>
-References: <125114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagick6: 6.9.12-12 -> 6.9.12-14
+Date: Mon, 31 May 2021 19:25:39 +0000
+Message-ID: <125120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125114#issuecomment-851645806
-X-GitHub-Login: ivan-tkatchev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125120
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FYI: Something like this works to fix this library
-```
-  _hdf5r = rPackages.hdf5r.overrideDerivation (a: {
-     configureFlags = [ "--with-hdf5=${hdf5.dev}/bin/h5cc" ];
-     propagatedBuildInputs = [ hdf5 rPackages.R6 rPackages.bit64 zlib ];
-  });
 
-  Rlang = rWrapper.override {
-      packages = [ _hdf5r  ];
-  };
-```
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125120
+base-commit: 311dfcbc469b48c137915fc252b2e54690b52fd2
