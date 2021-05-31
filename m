@@ -1,33 +1,35 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libjpeg-turbo: Fix tests on RISC-V
-Date: Mon, 31 May 2021 05:08:04 +0000
-Message-ID: <125034@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libjpeg-turbo: Fix tests on RISC-V
+Date: Mon, 31 May 2021 05:08:05 +0000
+Message-ID: <125034.patch.b1e1a50c0091@nixpkgs.nixlore.dev>
+In-Reply-To: <125034@nixpkgs.nixlore.dev>
+References: <125034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125034/commits/b1e1a50c0091bad2200271bfce8939a25b5648fd
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This fixes the tests on RISC-V caused by floating point behavior differences (see linked upstream issue).
-This only has an effect on native RISC-V builds (with #115406), but I guess it doesn't hurt to merge it now.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This fixes the tests on RISC-V caused by floating point behavior
+differences (see linked upstream issue).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125034
-base-commit: eec2131b93aeb8bf628e1403fe2bbaec926522c2
+ pkgs/development/libraries/libjpeg-turbo/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/libraries/libjpeg-turbo/default.nix b/pkgs/development/libraries/libjpeg-turbo/default.nix
+index f2d4e00d1aad..1ac842e5593c 100644
+--- a/pkgs/development/libraries/libjpeg-turbo/default.nix
++++ b/pkgs/development/libraries/libjpeg-turbo/default.nix
+@@ -40,6 +40,10 @@ stdenv.mkDerivation rec {
+     "-DENABLE_SHARED=${if enableShared then "1" else "0"}"
+   ] ++ lib.optionals enableJava [
+     "-DWITH_JAVA=1"
++  ] ++ lib.optionals stdenv.hostPlatform.isRiscV [
++    # https://github.com/libjpeg-turbo/libjpeg-turbo/issues/428
++    # https://github.com/libjpeg-turbo/libjpeg-turbo/commit/88bf1d16786c74f76f2e4f6ec2873d092f577c75
++    "-DFLOATTEST=fp-contract"
+   ];
+ 
+   doInstallCheck = true;
