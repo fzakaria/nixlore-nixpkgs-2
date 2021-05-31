@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] morph: 1.5.0 -> 1.6.0
-Date: Mon, 31 May 2021 14:53:49 +0000
-Message-ID: <125057.merged.1622472829@nixpkgs.nixlore.dev>
-In-Reply-To: <125057@nixpkgs.nixlore.dev>
-References: <125057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-bin: 88.0.1 -> 89.0
+Date: Mon, 31 May 2021 15:05:37 +0000
+Message-ID: <125083.r672392792@nixpkgs.nixlore.dev>
+In-Reply-To: <125083@nixpkgs.nixlore.dev>
+References: <125083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125057
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125083#pullrequestreview-672392792
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as ab98a6e1091b9714303fb22e33a9e05bd7bab281.
+Approved.
+
+Working as expected.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>
