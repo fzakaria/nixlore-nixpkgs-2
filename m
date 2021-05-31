@@ -1,38 +1,25 @@
-From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cinnamon.cinnamon-translations: 4.8.3 -> 5.0.0
-Date: Mon, 31 May 2021 13:00:01 +0000
-Message-ID: <125084.patch.2f89ce11938d@nixpkgs.nixlore.dev>
-In-Reply-To: <125084@nixpkgs.nixlore.dev>
-References: <125084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radare2: add patch for CVE-2021-32613
+Date: Mon, 31 May 2021 13:00:29 +0000
+Message-ID: <125066.c851475277@nixpkgs.nixlore.dev>
+In-Reply-To: <125066@nixpkgs.nixlore.dev>
+References: <125066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125084/commits/2f89ce11938d4c2aff29756be24e0d0ad678b023
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125066#issuecomment-851475277
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/cinnamon/cinnamon-translations/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-20.09`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/desktops/cinnamon/cinnamon-translations/default.nix b/pkgs/desktops/cinnamon/cinnamon-translations/default.nix
-index dafb5f4b3fea..f790c54052de 100644
---- a/pkgs/desktops/cinnamon/cinnamon-translations/default.nix
-+++ b/pkgs/desktops/cinnamon/cinnamon-translations/default.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cinnamon-translations";
--  version = "4.8.3";
-+  version = "5.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "linuxmint";
-     repo = pname;
-     rev = version;
--    hash = "sha256-o/JFfwloXLUOy9YQzHtMCuzK7yBp/G43VS/RguxiTPY=";
-+    hash = "sha256-qBLg0z0ZoS7clclKsIxMG6378Q1iv1NnhS9cz3f4cEc=";
-   };
- 
-   nativeBuildInputs = [
+Please cherry-pick the changes locally:
+```bash
+git fetch origin release-20.09
+git worktree add -d .worktree/backport-125066-to-release-20.09 origin/release-20.09
+cd .worktree/backport-125066-to-release-20.09
+git checkout -b backport-125066-to-release-20.09
+ancref=$(git merge-base ec1d8d52a390dd4bf42ca074e954461468d7fec2 16ce96934052e728445e57e5c9b1242dbfa836bd)
+git cherry-pick -x $ancref..16ce96934052e728445e57e5c9b1242dbfa836bd
+```
