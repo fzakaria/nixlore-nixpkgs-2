@@ -1,27 +1,19 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Ustreamer
-Date: Mon, 31 May 2021 06:33:01 +0000
-Message-ID: <124955.rc642242726@nixpkgs.nixlore.dev>
-In-Reply-To: <124955.rc642104832@nixpkgs.nixlore.dev>
-References: <124955@nixpkgs.nixlore.dev> <124955.rc642104832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.B4dM4n.vscode-nixpkgs-fmt: fix
+Date: Mon, 31 May 2021 06:34:59 +0000
+Message-ID: <125021.c851227689@nixpkgs.nixlore.dev>
+In-Reply-To: <125021@nixpkgs.nixlore.dev>
+References: <125021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124955#discussion_r642242726
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125021#issuecomment-851227689
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/ustreamer/default.nix b/pkgs/applications/video/ustreamer/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    longDescription = ''
-> +      µStreamer is a lightweight and very quick server to stream MJPG video from
-> +      any V4L2 device to the net. All new browsers have native support of this
-> +      video format, as well as most video players such as mplayer, VLC etc.
-> +      µStreamer is a part of the Pi-KVM project designed to stream VGA and HDMI
-> +      screencast hardware data with the highest resolution and FPS possible.
-> +    '';
-> +    license = licenses.gpl3;
-
-ok. sorry, but i still do not understand if this means that it's gpl3plus or -only.
+I does not affect the build.
+I thought about adding this since nixpkgs-fmt is required at runtime.
+Otherwise the extension will rely on the user's system's nixpkgs-fmt.
+There might be a better way to do this.
+I should have put more informations in the description, my bad.
