@@ -1,38 +1,31 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installation of `pinentry` with "curses" flavour fails with due to missing `cairo-xlib` package
-Date: Mon, 31 May 2021 15:41:33 +0000
-Message-ID: <124753.c851566934@nixpkgs.nixlore.dev>
-In-Reply-To: <124753@nixpkgs.nixlore.dev>
-References: <124753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform: importCargoLock may accept lockText instead of lockFile as a param
+Date: Mon, 31 May 2021 15:45:47 +0000
+Message-ID: <124961.c851568765@nixpkgs.nixlore.dev>
+In-Reply-To: <124961@nixpkgs.nixlore.dev>
+References: <124961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124753#issuecomment-851566934
-X-GitHub-Login: SCOTT-HAMILTON
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124961#issuecomment-851568765
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, I actually could reproduce when using the minimal profile :
+> `importCargoLock` eliminates the need for a `cargoHash`, but it relies on IFD from the source tree.
+
+You can include the `Cargo.lock` file in the repository where you do the `importCargoLock` (which is often the main projects repository), no IFD needed. Sure, if you do something like
+
 ```nix
-let
-  nixpkgs = builtins.fetchTarball {
-    url = "http://github.com/NixOS/nixpkgs/archive/05f3800b80f159ee5ef0eccd8e31a645e6723feb.tar.gz";
-    sha256 = "0zx8xaa58ldvw1vw2gslnj0zldjvm2kryk3jdzv1j32m29v6302v";
-  };
-in
-  import "${nixpkgs}/nixos/tests/make-test-python.nix" ({ pkgs, ...}: {
-    system = "x86_64-linux";
-    nodes.machine = { nodes, config, pkgs, ... }:
-    {
-      environment.noXlibs = true;
-      programs.gnupg.agent = {
-        enable = true;
-        pinentryFlavor = "curses";
-      };
-    };
-    testScript = ''
-      start_all()
-    '';
-})
+cargoLock = {
+  lockFile = ${src}/Cargo.lock;
+};
 ```
-I get the same error as you do : `No package 'cairo-xlib' found`
+
+Then that's IFD, but if the file is provided in the repository, then it's not using IFD:
+
+```nix
+cargoLock = {
+  lockFile = ./Cargo.lock;
+};
+```
