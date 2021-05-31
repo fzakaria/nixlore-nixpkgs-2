@@ -1,15 +1,21 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop cannot open links in the browser
-Date: Mon, 31 May 2021 15:58:07 +0000
-Message-ID: <124901.c851574408@nixpkgs.nixlore.dev>
-In-Reply-To: <124901@nixpkgs.nixlore.dev>
-References: <124901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform: importCargoLock may accept lockText instead of lockFile as a param
+Date: Mon, 31 May 2021 16:05:16 +0000
+Message-ID: <124961.c851577874@nixpkgs.nixlore.dev>
+In-Reply-To: <124961@nixpkgs.nixlore.dev>
+References: <124961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124901#issuecomment-851574408
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124961#issuecomment-851577874
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am having the same issue, can't really tell on which version it started happening as I'm not able to rollback due to Signal database upgrade. I am using Xorg so this issue is not specific to Wayland, I also think the issue isn't specific to Firefox as setting Chromium as my default browser didn't fix the problem either.
+> by copying `Cargo.lock` from source trees into a combined file, in this case `sources.nix`. IFD is no longer required, automated bumps work as intended, and there is only one generated/copied file to track.
+
+I am not sure I like the idea of having big blobs of TOML in Nix strings. Separation of concerns and all that.
+
+Couldn't you store the lockfiles separately (e.g. `broot.lock` for a source with the attribute `broot`) and import that?
+
+I realize that this is currently not usable with `buildRustPackage`, because it expects a `cargoLock` attribute and passes that to `importCargoLock`. But it may not be too late to consider changing that.
