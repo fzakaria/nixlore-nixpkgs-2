@@ -1,30 +1,36 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jitsi-meet-electron: 2.8.5 -> 2.8.6
-Date: Mon, 31 May 2021 12:10:29 +0000
-Message-ID: <125075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jitsi-meet-electron: 2.8.5 -> 2.8.6
+Date: Mon, 31 May 2021 12:10:30 +0000
+Message-ID: <125075.patch.29c70d515a82@nixpkgs.nixlore.dev>
+In-Reply-To: <125075@nixpkgs.nixlore.dev>
+References: <125075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125075/commits/29c70d515a827c043fcef37ddbb675cd620f9301
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125075
-base-commit: 58240d3c2177ec082640073f8dcfca5f299e0a70
+ .../instant-messengers/jitsi-meet-electron/default.nix        | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix b/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
+index 363d123dbe12..27bc38cf6c2c 100644
+--- a/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
++++ b/pkgs/applications/networking/instant-messengers/jitsi-meet-electron/default.nix
+@@ -11,11 +11,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "jitsi-meet-electron";
+-  version = "2.8.5";
++  version = "2.8.6";
+ 
+   src = fetchurl {
+     url = "https://github.com/jitsi/jitsi-meet-electron/releases/download/v${version}/jitsi-meet-x86_64.AppImage";
+-    sha256 = "0r3jj3qjx38l1g733vhrwcm2yg7ppp23ciz84x2kqq51mlzr84c6";
++    sha256 = "sha256-kLX8SZERlyNVSvszkV/fkQh/Z/Z20PAPJ9eug2oKlqI=";
+     name = "${pname}-${version}.AppImage";
+   };
+ 
