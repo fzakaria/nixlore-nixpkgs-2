@@ -1,32 +1,33 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lua5_4: 5.4.2 -> 5.4.3
-Date: Mon, 31 May 2021 17:43:41 +0000
-Message-ID: <125111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lua5_4: 5.4.2 -> 5.4.3
+Date: Mon, 31 May 2021 17:43:42 +0000
+Message-ID: <125111.patch.490970ae8b34@nixpkgs.nixlore.dev>
+In-Reply-To: <125111@nixpkgs.nixlore.dev>
+References: <125111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125111/commits/490970ae8b34107aa5e092629271ac7739407478
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bugfixes
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125111
-base-commit: 4335222fd5119562f37028ad18df05cc94329222
+ pkgs/development/interpreters/lua-5/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/lua-5/default.nix b/pkgs/development/interpreters/lua-5/default.nix
+index 95b593fb5dbb..d2ba451b9e60 100644
+--- a/pkgs/development/interpreters/lua-5/default.nix
++++ b/pkgs/development/interpreters/lua-5/default.nix
+@@ -3,8 +3,8 @@
+ 
+ rec {
+   lua5_4 = callPackage ./interpreter.nix {
+-    sourceVersion = { major = "5"; minor = "4"; patch = "2"; };
+-    hash = "0ksj5zpj74n0jkamy3di1p6l10v4gjnd2zjnb453qc6px6bhsmqi";
++    sourceVersion = { major = "5"; minor = "4"; patch = "3"; };
++    hash = "1yxvjvnbg4nyrdv10bq42gz6dr66pyan28lgzfygqfwy2rv24qgq";
+ 
+     patches = lib.optional stdenv.isDarwin ./5.4.darwin.patch;
+   };
