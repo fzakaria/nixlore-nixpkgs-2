@@ -1,31 +1,38 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] imagemagick6: 6.9.12-12 -> 6.9.12-14
-Date: Mon, 31 May 2021 19:25:39 +0000
-Message-ID: <125120@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] imagemagick: 6.9.12-12 -> 6.9.12-14
+Date: Mon, 31 May 2021 19:25:40 +0000
+Message-ID: <125120.patch.f918478f224a@nixpkgs.nixlore.dev>
+In-Reply-To: <125120@nixpkgs.nixlore.dev>
+References: <125120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125120/commits/f918478f224a3f73f868feaa3329b070dd452d13
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125120
-base-commit: 311dfcbc469b48c137915fc252b2e54690b52fd2
+ pkgs/applications/graphics/ImageMagick/6.x.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/ImageMagick/6.x.nix b/pkgs/applications/graphics/ImageMagick/6.x.nix
+index 79fdacfaadb6..7d345e8dba19 100644
+--- a/pkgs/applications/graphics/ImageMagick/6.x.nix
++++ b/pkgs/applications/graphics/ImageMagick/6.x.nix
+@@ -16,13 +16,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "imagemagick";
+-  version = "6.9.12-12";
++  version = "6.9.12-14";
+ 
+   src = fetchFromGitHub {
+     owner = "ImageMagick";
+     repo = "ImageMagick6";
+     rev = version;
+-    sha256 = "sha256-yqMYuayQjPlTqi3+CtwP5CdsAGud/fHR0I2LwUPIq00=";
++    sha256 = "sha256-RK6N4koHVAqol16QXLFWUgI6N5Rph2QCIHxmDFs3Jfk=";
+   };
+ 
+   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
