@@ -1,36 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] groonga: 11.0.2 -> 11.0.3
-Date: Mon, 31 May 2021 19:01:43 +0000
-Message-ID: <125117.patch.e84e4a578262@nixpkgs.nixlore.dev>
-In-Reply-To: <125117@nixpkgs.nixlore.dev>
-References: <125117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] wine: gecko 2.47.1 -> 2.47.2 and add tests
+Date: Mon, 31 May 2021 19:08:20 +0000
+Message-ID: <125118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125117/commits/e84e4a5782623f142696a87f1f79983c0a5d41a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125118
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/search/groonga/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Wine complains about not having gecko & tries to fetch it over the internet because nixpkgs is providing the wrong version of gecko.  Fix this, and add a test so it's easy to notice in the future if the required & provided gecko versions come apart again.
 
-diff --git a/pkgs/servers/search/groonga/default.nix b/pkgs/servers/search/groonga/default.nix
-index 07ea1960a7b9..5973a1a190c6 100644
---- a/pkgs/servers/search/groonga/default.nix
-+++ b/pkgs/servers/search/groonga/default.nix
-@@ -7,11 +7,11 @@
- stdenv.mkDerivation rec {
- 
-   pname = "groonga";
--  version = "11.0.2";
-+  version = "11.0.3";
- 
-   src = fetchurl {
-     url    = "https://packages.groonga.org/source/groonga/${pname}-${version}.tar.gz";
--    sha256 = "sha256-3inLVkjjwphz00N0fWJqXvyzAjV9x72C3E33duLeVYw=";
-+    sha256 = "sha256-oYlc6PSBLovNsEWDc6eGpDI85T6bTHgBvxA/PZP3aQU=";
-   };
- 
-   buildInputs = with lib;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+FYI: @SFrijters
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125118
+base-commit: 311dfcbc469b48c137915fc252b2e54690b52fd2
