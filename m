@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pihole-ftl: init at 5.8.1
-Date: Mon, 31 May 2021 01:08:14 +0000
-Message-ID: <108055.rc642157268@nixpkgs.nixlore.dev>
+Date: Mon, 31 May 2021 02:11:00 +0000
+Message-ID: <108055.rc642170501@nixpkgs.nixlore.dev>
 In-Reply-To: <108055.rc641867030@nixpkgs.nixlore.dev>
 References: <108055@nixpkgs.nixlore.dev> <108055.rc641867030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108055#discussion_r642157268
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108055#discussion_r642170501
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "L+ ${confFile} - - - - ${confText}"
 > +      "f ${logFile} 0700 pihole pihole - -"
 
-It will keep 24h I think https://docs.pi-hole.net/ftldns/configfile/#maxlogage
+I saw a number of mentions about log rotation, so maybe the old files need to be deleted. NixOS has a module for that, if needed.
