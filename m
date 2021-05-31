@@ -1,32 +1,51 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.B4dM4n.vscode-nixpkgs-fmt: fix
-Date: Mon, 31 May 2021 01:43:29 +0000
-Message-ID: <125021@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.b4dm4n.vscode-nixpkgs-fmt: add nixpkgs-fmt dependency
+Date: Mon, 31 May 2021 01:43:30 +0000
+Message-ID: <125021.patch.7ff69f18350a@nixpkgs.nixlore.dev>
+In-Reply-To: <125021@nixpkgs.nixlore.dev>
+References: <125021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125021/commits/7ff69f18350af5cc21faf34353fcba63a4f64aaf
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-add missing buildInputs to extension
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125021
-base-commit: c850d5a5501b6621b7ad8a83211499ec79531639
+ pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 549b2785382a..62f0b4e99faf 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -1,4 +1,4 @@
+-{ config, lib, buildEnv, callPackage, vscode-utils, nodePackages, jdk, llvmPackages_8 }:
++{ config, lib, buildEnv, callPackage, vscode-utils, nodePackages, jdk, llvmPackages_8, nixpkgs-fmt, jq }:
+ 
+ let
+   inherit (vscode-utils) buildVscodeMarketplaceExtension;
+@@ -87,13 +87,21 @@ let
+         };
+       };
+ 
+-      B4dM4n.vscode-nixpkgs-fmt = buildVscodeMarketplaceExtension {
++      b4dm4n.vscode-nixpkgs-fmt = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "nixpkgs-fmt";
+           publisher = "B4dM4n";
+           version = "0.0.1";
+           sha256 = "sha256-vz2kU36B1xkLci2QwLpl/SBEhfSWltIDJ1r7SorHcr8=";
+         };
++        nativeBuildInputs = [ jq ];
++        buildInputs = [ nixpkgs-fmt ];
++        postInstall = ''
++          cd "$out/$installPrefix"
++          tmp_package_json=$(mktemp)
++          jq '.contributes.configuration.properties."nixpkgs-fmt.path".default = "${nixpkgs-fmt}/bin/nixpkgs-fmt"' package.json > "$tmp_package_json"
++          mv "$tmp_package_json" package.json
++        '';
+         meta = with lib; {
+           license = licenses.mit;
+         };
