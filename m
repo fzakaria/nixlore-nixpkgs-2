@@ -1,33 +1,78 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lua5_4: 5.4.2 -> 5.4.3
-Date: Mon, 31 May 2021 17:43:42 +0000
-Message-ID: <125111.patch.490970ae8b34@nixpkgs.nixlore.dev>
-In-Reply-To: <125111@nixpkgs.nixlore.dev>
-References: <125111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quodlibet: 4.3.0 -> 4.4.0
+Date: Mon, 31 May 2021 17:43:54 +0000
+Message-ID: <125108.c851613939@nixpkgs.nixlore.dev>
+In-Reply-To: <125108@nixpkgs.nixlore.dev>
+References: <125108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125111/commits/490970ae8b34107aa5e092629271ac7739407478
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125108#issuecomment-851613939
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/lua-5/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 125108` at 6582b652 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/lua-5/default.nix b/pkgs/development/interpreters/lua-5/default.nix
-index 95b593fb5dbb..d2ba451b9e60 100644
---- a/pkgs/development/interpreters/lua-5/default.nix
-+++ b/pkgs/development/interpreters/lua-5/default.nix
-@@ -3,8 +3,8 @@
- 
- rec {
-   lua5_4 = callPackage ./interpreter.nix {
--    sourceVersion = { major = "5"; minor = "4"; patch = "2"; };
--    hash = "0ksj5zpj74n0jkamy3di1p6l10v4gjnd2zjnb453qc6px6bhsmqi";
-+    sourceVersion = { major = "5"; minor = "4"; patch = "3"; };
-+    hash = "1yxvjvnbg4nyrdv10bq42gz6dr66pyan28lgzfygqfwy2rv24qgq";
- 
-     patches = lib.optional stdenv.isDarwin ./5.4.darwin.patch;
-   };
+  5 packages built successfully:
+
+- quodlibet
+- quodlibet-full
+- quodlibet-without-gst-plugins
+- quodlibet-xine
+- quodlibet-xine-full
+
+  2 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `stdenv`.
+Near pkgs/applications/audio/quodlibet/default.nix:1:8:
+```
+  |
+1 | { lib, stdenv, fetchurl, python3, wrapGAppsHook, gettext, libsoup, gnome, gtk3, gdk-pixbuf, librsvg,
+  |        ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'strict=True' doesn't match anything in file 'tests/test_po.py'
+Near pkgs/applications/audio/quodlibet/default.nix:68:0:
+```
+   |
+68 |     description = "GTK-based audio player written in Python, using the Mutagen tagging library";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 125108` at 6582b652 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built successfully:
+
+- quodlibet
+- quodlibet-full
+- quodlibet-without-gst-plugins
+- quodlibet-xine
+- quodlibet-xine-full
+
+  2 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `stdenv`.
+Near pkgs/applications/audio/quodlibet/default.nix:1:8:
+```
+  |
+1 | { lib, stdenv, fetchurl, python3, wrapGAppsHook, gettext, libsoup, gnome, gtk3, gdk-pixbuf, librsvg,
+  |        ^
+```
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern 'strict=True' doesn't match anything in file 'tests/test_po.py'
+Near pkgs/applications/audio/quodlibet/default.nix:68:0:
+```
+   |
+68 |     description = "GTK-based audio player written in Python, using the Mutagen tagging library";
+   | ^
+```
