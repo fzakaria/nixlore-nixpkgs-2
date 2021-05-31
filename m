@@ -1,15 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] ungoogled-chromium: 90.0.4430.212 -> 91.0.4472.77
-Date: Mon, 31 May 2021 10:27:57 +0000
-Message-ID: <125054.merged.1622456877@nixpkgs.nixlore.dev>
-In-Reply-To: <125054@nixpkgs.nixlore.dev>
-References: <125054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresqlPackages.pg_partman: 4.4.1 -> 4.5.1
+Date: Mon, 31 May 2021 10:35:54 +0000
+Message-ID: <125007.rc642391955@nixpkgs.nixlore.dev>
+In-Reply-To: <125007.rc642156609@nixpkgs.nixlore.dev>
+References: <125007@nixpkgs.nixlore.dev> <125007.rc642156609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125054
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125007#discussion_r642391955
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as cbd00766e4bb81ff4dfd809c0534d3a079b1efad.
+> diff --git a/pkgs/servers/sql/postgresql/ext/pg_partman.nix b/pkgs/servers/sql/postgresql/ext/pg_partman.nix
+> @@ -2,15 +2,15 @@
+> [...]
+> +  version = "4.5.1";
+>  
+>    buildInputs = [ postgresql ];
+>  
+>    src = fetchFromGitHub {
+>      owner  = "pgpartman";
+>      repo   = pname;
+>      rev    = "refs/tags/v${version}";
+
+Why? This not being my package I'd rather mess with it as little as possible...
