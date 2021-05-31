@@ -1,85 +1,68 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cinnamon.cinnamon-translations: 4.8.3 -> 5.0.0
-Date: Mon, 31 May 2021 13:30:52 +0000
-Message-ID: <125084.c851493936@nixpkgs.nixlore.dev>
-In-Reply-To: <125084@nixpkgs.nixlore.dev>
-References: <125084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tautulli: 2.6.8 -> 2.7.3
+Date: Mon, 31 May 2021 13:31:26 +0000
+Message-ID: <125087.c851494282@nixpkgs.nixlore.dev>
+In-Reply-To: <125087@nixpkgs.nixlore.dev>
+References: <125087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125084#issuecomment-851493936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125087#issuecomment-851494282
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125084` at 2f89ce11 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 125087` at c9991f9d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  8 packages built successfully:
+  1 package built successfully:
 
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-control-center
-- cinnamon.cinnamon-gsettings-overrides
-- cinnamon.cinnamon-screensaver
-- cinnamon.cinnamon-session
-- cinnamon.cinnamon-settings-daemon
-- cinnamon.cinnamon-translations
-- cinnamon.nemo
+- tautulli
 
   2 suggestions:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- warning: unused-argument
 
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/desktops/cinnamon/cinnamon-translations/default.nix:29:5:
+Unused argument: `python`.
+Near pkgs/servers/tautulli/default.nix:1:25:
 ```
-   |
-29 |     license = licenses.gpl2;
-   |     ^
+  |
+1 | { lib, fetchFromGitHub, python, buildPythonApplication, bash, setuptools, wrapPython, makeWrapper }:
+  |                         ^
 ```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: unused-argument
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/desktops/cinnamon/cinnamon-translations/default.nix:22:3:
+Unused argument: `bash`.
+Near pkgs/servers/tautulli/default.nix:1:57:
 ```
-   |
-22 |   installPhase = ''
-   |   ^
+  |
+1 | { lib, fetchFromGitHub, python, buildPythonApplication, bash, setuptools, wrapPython, makeWrapper }:
+  |                                                         ^
 ```
 --------
 
-Result of `nixpkgs-review pr 125084` at 2f89ce11 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 125087` at c9991f9d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  7 packages built successfully:
+  1 package built successfully:
 
-- cinnamon.cinnamon-common
-- cinnamon.cinnamon-control-center
-- cinnamon.cinnamon-screensaver
-- cinnamon.cinnamon-session
-- cinnamon.cinnamon-settings-daemon
-- cinnamon.cinnamon-translations
-- cinnamon.nemo
+- tautulli
 
   2 suggestions:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- warning: unused-argument
 
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/desktops/cinnamon/cinnamon-translations/default.nix:29:5:
+Unused argument: `bash`.
+Near pkgs/servers/tautulli/default.nix:1:57:
 ```
-   |
-29 |     license = licenses.gpl2;
-   |     ^
+  |
+1 | { lib, fetchFromGitHub, python, buildPythonApplication, bash, setuptools, wrapPython, makeWrapper }:
+  |                                                         ^
 ```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: unused-argument
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/desktops/cinnamon/cinnamon-translations/default.nix:22:3:
+Unused argument: `python`.
+Near pkgs/servers/tautulli/default.nix:1:25:
 ```
-   |
-22 |   installPhase = ''
-   |   ^
+  |
+1 | { lib, fetchFromGitHub, python, buildPythonApplication, bash, setuptools, wrapPython, makeWrapper }:
+  |                         ^
 ```
