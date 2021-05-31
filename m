@@ -1,25 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] CorsixTH
-Date: Mon, 31 May 2021 00:49:02 +0000
-Message-ID: <124286.rc642153986@nixpkgs.nixlore.dev>
-In-Reply-To: <124286.patch.2b421c0921d9@nixpkgs.nixlore.dev>
-References: <124286@nixpkgs.nixlore.dev> <124286.patch.2b421c0921d9@nixpkgs.nixlore.dev>
+Date: Mon, 31 May 2021 00:49:04 +0000
+Message-ID: <124286.r671884330@nixpkgs.nixlore.dev>
+In-Reply-To: <124286@nixpkgs.nixlore.dev>
+References: <124286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124286#discussion_r642153986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124286#pullrequestreview-671884330
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/corsix-th/anim-view.nix b/pkgs/games/corsix-th/anim-view.nix
-> @@ -0,0 +1,43 @@
-> +{ baseName ? "corsix-th", version ? "trunk", stdenv, lib, githubSource, cmake, wxGTK30 }:
-> +
-> +with lib;
-> +
-> +stdenv.mkDerivation rec {
+Changes requested.
 
-```suggestion
-stdenv.mkDerivation rec {
-```
+Please format the new nix-files with nixpkgs-fmt.
