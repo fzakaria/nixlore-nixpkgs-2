@@ -1,62 +1,35 @@
-From: "datMaffin" <datMaffin@users.noreply.github.com>
+From: "pwetzel" <pwetzel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Virtual console font when hidpi is set to true gets reset to small default
-Date: Mon, 31 May 2021 17:21:16 +0000
-Message-ID: <125109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mwprocapture: 1.2.4177 -> 1.3.0.4236
+Date: Mon, 31 May 2021 17:33:30 +0000
+Message-ID: <125110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125109
-X-GitHub-Login: datMaffin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125110
+X-GitHub-Login: pwetzel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
+Driver version bump, needed for compatibility with kernel versions 5.8 and later. Fixes #122999.
 
-A recent update/change seems to have broken the `hardware.video.hidpi.enable = lib.mkDefault true;` setting.
-Specifically the change of increasing the font size in the virtual console, seems to reset itself during boot.
+This is needed by 21.05 also, if the committer is willing to cherry pick instead of waiting for my follow-up PR.
+ZHF: #122042
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. use `hardware.video.hidpi.enable = lib.mkDefault true;` on current unstable
-2. check the font size by looking at a tty
+Tested on MW ProCapture HDMI card.
 
-It may be specific to the GPU and driver.
-I use a radeon RX 570 (and no integrated graphics).
-
-**Expected behavior**
-Font size should be increased in the virtual Linux console (ttys).
-
-**Additional context**
-I suspect that the ArchWiki describes the problem https://wiki.archlinux.org/title/Linux_console:
-"If the fonts appear to not change on boot, or change only temporarily, it is most likely that they got reset when graphics driver was initialized and console was switched to framebuffer. To avoid this, load your graphics driver earlier. See for example Kernel mode setting#Early KMS start, [3] or other ways to setup your framebuffer before /etc/vconsole.conf is applied. "
-
-It was possible to fix the issue by setting `boot.initrd.kernelModules = [ "amdgpu" ];` in my `hardware-configuration.nix`.
-(This also improved the quality of text during startup significantly.)
-
-**Notify maintainers**
-@Mic92
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.37, NixOS, 21.05pre291103.d42cd445dde (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.11`
- - channels(root): `"nixos-21.05pre291103.d42cd445dde"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-same behavior on current unstable:
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.40, NixOS, 21.11pre292748.6933d068c5d (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.11`
- - channels(root): `"nixos-21.11pre292748.6933d068c5d"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+###### Things done
+- [x] Tested using sandboxing](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/125109
+GitHub: https://github.com/NixOS/nixpkgs/pull/125110
+base-commit: 1138c8bd0f111f2a378b1290851d50934e29d32c
