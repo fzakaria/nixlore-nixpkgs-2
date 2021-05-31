@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] elinks: 0.14.0 -> 0.14.1
-Date: Mon, 31 May 2021 03:05:57 +0000
-Message-ID: <125029.patch.3a4f245d86fa@nixpkgs.nixlore.dev>
-In-Reply-To: <125029@nixpkgs.nixlore.dev>
-References: <125029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ustreamer
+Date: Mon, 31 May 2021 03:21:28 +0000
+Message-ID: <124955.rc642186916@nixpkgs.nixlore.dev>
+In-Reply-To: <124955.rc642104832@nixpkgs.nixlore.dev>
+References: <124955@nixpkgs.nixlore.dev> <124955.rc642104832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125029/commits/3a4f245d86faf4e117db1f6f4515f68998b92700
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124955#discussion_r642186916
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/elinks/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/video/ustreamer/default.nix b/pkgs/applications/video/ustreamer/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    longDescription = ''
+> +      µStreamer is a lightweight and very quick server to stream MJPG video from
+> +      any V4L2 device to the net. All new browsers have native support of this
+> +      video format, as well as most video players such as mplayer, VLC etc.
+> +      µStreamer is a part of the Pi-KVM project designed to stream VGA and HDMI
+> +      screencast hardware data with the highest resolution and FPS possible.
+> +    '';
+> +    license = licenses.gpl3;
 
-diff --git a/pkgs/applications/networking/browsers/elinks/default.nix b/pkgs/applications/networking/browsers/elinks/default.nix
-index 9a7551a6fff4..df9fc3f822cd 100644
---- a/pkgs/applications/networking/browsers/elinks/default.nix
-+++ b/pkgs/applications/networking/browsers/elinks/default.nix
-@@ -13,13 +13,13 @@ assert enablePython -> python != null;
- 
- stdenv.mkDerivation rec {
-   pname = "elinks";
--  version = "0.14.0";
-+  version = "0.14.1";
- 
-   src = fetchFromGitHub {
-     owner = "rkd77";
-     repo = "felinks";
-     rev = "v${version}";
--    sha256 = "sha256-LxJJ0yBlw9hJ/agyL9dbVe4STKdXE8rtk1mMFqe1fFI=";
-+    sha256 = "sha256-D7dUVHgYGzY4FXEnOzXw0Fao3gLgfFuCl8LJdLVpcSM=";
-   };
- 
-   buildInputs = [
+Sadly, by GPL's wording, it's not part of the main license.
+
+The mention is observable in project files:
+
+ - https://github.com/pikvm/ustreamer/blob/a97f08eac8aa1defdb2565f6f14301f23ab71c6f/tools/common.py#L8-L11
+
+Though sometimes projects don't do it this way and it becomes a mess to actually know :/.
