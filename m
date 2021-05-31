@@ -1,31 +1,47 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbeaver: 21.0.5 -> 21.1.0
-Date: Mon, 31 May 2021 11:56:33 +0000
-Message-ID: <125072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbeaver: 21.0.5 -> 21.1.0
+Date: Mon, 31 May 2021 11:56:34 +0000
+Message-ID: <125072.patch.85adc70dcfed@nixpkgs.nixlore.dev>
+In-Reply-To: <125072@nixpkgs.nixlore.dev>
+References: <125072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125072/commits/85adc70dcfed538cf822d822fe15f82a2e0cbe20
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest release https://github.com/dbeaver/dbeaver/releases/tag/21.1.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125072
-base-commit: 58240d3c2177ec082640073f8dcfca5f299e0a70
+ pkgs/applications/misc/dbeaver/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/misc/dbeaver/default.nix b/pkgs/applications/misc/dbeaver/default.nix
+index 3227598e8cf3..8de49c5f9507 100644
+--- a/pkgs/applications/misc/dbeaver/default.nix
++++ b/pkgs/applications/misc/dbeaver/default.nix
+@@ -18,13 +18,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dbeaver";
+-  version = "21.0.5"; # When updating also update fetchedMavenDeps.sha256
++  version = "21.1.0"; # When updating also update fetchedMavenDeps.sha256
+ 
+   src = fetchFromGitHub {
+     owner = "dbeaver";
+     repo = "dbeaver";
+     rev = version;
+-    sha256 = "sha256-WMXhGXGHNjMJqob6A5S4+t9MDdJydAjdoY0u7T3ANbw=";
++    sha256 = "sha256-MHfW6gZFB2osE+8Ek7I40fg2cdowph3hvKqkjG7+rY4=";
+   };
+ 
+   fetchedMavenDeps = stdenv.mkDerivation {
+@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
+     dontFixup = true;
+     outputHashAlgo = "sha256";
+     outputHashMode = "recursive";
+-    outputHash = "sha256-RspJTWVM0ZpAz4yDeKsG7wSHZ//bi3SSV5c0gbsqZKY=";
++    outputHash = "sha256-FdWQ+2U5bIXSASm3SaLjyQlaRc1AkYPpFJSP4PnCWJw=";
+   };
+ 
+   nativeBuildInputs = [
