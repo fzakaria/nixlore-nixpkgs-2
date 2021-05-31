@@ -1,15 +1,15 @@
-From: "DianaOlympos" <DianaOlympos@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beam-packages: drop erlang R18 R19 R20
-Date: Mon, 31 May 2021 13:32:01 +0000
-Message-ID: <123333.c851494626@nixpkgs.nixlore.dev>
-In-Reply-To: <123333@nixpkgs.nixlore.dev>
-References: <123333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.websockets: 8.1 -> 9.1
+Date: Mon, 31 May 2021 15:00:05 +0000
+Message-ID: <123283.c851545051@nixpkgs.nixlore.dev>
+In-Reply-To: <123283@nixpkgs.nixlore.dev>
+References: <123283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123333#issuecomment-851494626
-X-GitHub-Login: DianaOlympos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123283#issuecomment-851545051
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada do you want to do the port to stable ? i do not have the time this week and we are getting close to cutoff
+I don't know if a new CVE will be assigned for the issue fixed here, but https://nvd.nist.gov/vuln/detail/CVE-2018-1000518 is the CVE for when this happened in the 4->5 days. Guess we call this CVE-2018-1000518-redux.
