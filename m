@@ -1,38 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsname-cni: 1.1.1 -> 1.2.0
-Date: Mon, 31 May 2021 10:52:24 +0000
-Message-ID: <125065.patch.ca2bb696c618@nixpkgs.nixlore.dev>
-In-Reply-To: <125065@nixpkgs.nixlore.dev>
-References: <125065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radare2: add patch for CVE-2021-32613
+Date: Mon, 31 May 2021 10:56:07 +0000
+Message-ID: <125066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125065/commits/ca2bb696c618e98f0746c122f9fda6b0eb6b3156
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125066
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/dnsname-cni/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/dnsname-cni/default.nix b/pkgs/applications/networking/cluster/dnsname-cni/default.nix
-index 91ef8b68fb63..8f5e2889521d 100644
---- a/pkgs/applications/networking/cluster/dnsname-cni/default.nix
-+++ b/pkgs/applications/networking/cluster/dnsname-cni/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "cni-plugin-dnsname";
--  version = "1.1.1";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = "dnsname";
-     rev = "v${version}";
--    sha256 = "090kpq2ppan9ayajdk5vwbvww30nphylgajn2p3441d4jg2nvsm3";
-+    sha256 = "sha256-hHkQOHDso92gXFCz40iQ7j2cHTEAMsaeW8MCJV2Otqo=";
-   };
- 
-   patches = [ ./hardcode-dnsmasq-path.patch ];
+###### Motivation for this change
+Closes #124670
+See also https://nvd.nist.gov/vuln/detail/CVE-2021-32613
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125066
+base-commit: ec1d8d52a390dd4bf42ca074e954461468d7fec2
