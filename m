@@ -1,39 +1,25 @@
-From: "David Birks" <david@birks.dev>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tilt: 0.18.10 -> 0.20.5
-Date: Mon, 31 May 2021 07:20:36 +0000
-Message-ID: <125045.patch.a30a33bbff48@nixpkgs.nixlore.dev>
-In-Reply-To: <125045@nixpkgs.nixlore.dev>
-References: <125045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lowdown: fix aarch64-darwin by removing deprecated sandbox
+Date: Mon, 31 May 2021 07:24:15 +0000
+Message-ID: <125004.c851263049@nixpkgs.nixlore.dev>
+In-Reply-To: <125004@nixpkgs.nixlore.dev>
+References: <125004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125045/commits/a30a33bbff4886589e411fdde1711edbfa258b06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125004#issuecomment-851263049
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2aa7662279727652dd326d5e7fc2a9aa50a73eef)
----
- pkgs/applications/networking/cluster/tilt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/applications/networking/cluster/tilt/default.nix b/pkgs/applications/networking/cluster/tilt/default.nix
-index ccbe9d9a7ac0..d717bd42652b 100644
---- a/pkgs/applications/networking/cluster/tilt/default.nix
-+++ b/pkgs/applications/networking/cluster/tilt/default.nix
-@@ -5,13 +5,13 @@ buildGoModule rec {
-   /* Do not use "dev" as a version. If you do, Tilt will consider itself
-     running in development environment and try to serve assets from the
-     source tree, which is not there once build completes.  */
--  version = "0.18.10";
-+  version = "0.20.5";
- 
-   src = fetchFromGitHub {
-     owner  = "tilt-dev";
-     repo   = pname;
-     rev    = "v${version}";
--    sha256 = "sha256-SvvvHGR3UPyV61MaoFB68SaZKUT3ItYOPT1a7AddxlY=";
-+    sha256 = "sha256-pUKKHrShED7yp5WSmHSbS+eiYs22Nm2/ouc2a8WYc38=";
-   };
-   vendorSha256 = null;
- 
+Please cherry-pick the changes locally:
+```bash
+git fetch origin release-21.05
+git worktree add -d .worktree/backport-125004-to-release-21.05 origin/release-21.05
+cd .worktree/backport-125004-to-release-21.05
+git checkout -b backport-125004-to-release-21.05
+ancref=$(git merge-base 6094bec3c3cb811800f6f71a8951328487b6df8c ded7f8f89567b63096a41d90177fb7a4e702c7a5)
+git cherry-pick -x $ancref..ded7f8f89567b63096a41d90177fb7a4e702c7a5
+```
