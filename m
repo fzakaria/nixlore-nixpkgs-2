@@ -1,28 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "pschyska" <pschyska@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: use fetchFromGitHub when possible
-Date: Mon, 31 May 2021 16:41:50 +0000
-Message-ID: <122582.c851592383@nixpkgs.nixlore.dev>
-In-Reply-To: <122582@nixpkgs.nixlore.dev>
-References: <122582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] atop, netatop, nixos/atop: improve packaging and options
+Date: Mon, 31 May 2021 19:00:45 +0000
+Message-ID: <123053.c851638293@nixpkgs.nixlore.dev>
+In-Reply-To: <123053@nixpkgs.nixlore.dev>
+References: <123053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122582#issuecomment-851592383
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123053#issuecomment-851638293
+X-GitHub-Login: pschyska
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 122582` [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built:
-
-- axel
-- bin_replace_string
-- check-wmiplus
-- duply
-- matterbridge
-- mdbtools
-- peek
-- stockfish
-- txt2man
-- uchess
+@Shados Sorry for breaking your config. This case slipped my attention. I just opened a mini PR adding a test for your case and a fix.
