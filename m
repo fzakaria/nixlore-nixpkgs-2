@@ -1,27 +1,15 @@
-From: "devins2518" <devins2518@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nvfancontrol: init at 0.5.1
-Date: Mon, 31 May 2021 12:04:44 +0000
-Message-ID: <125070.rc642438064@nixpkgs.nixlore.dev>
-In-Reply-To: <125070.rc642434705@nixpkgs.nixlore.dev>
-References: <125070@nixpkgs.nixlore.dev> <125070.rc642434705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radare2: add patch for CVE-2021-32613
+Date: Mon, 31 May 2021 12:06:10 +0000
+Message-ID: <125066.c851444847@nixpkgs.nixlore.dev>
+In-Reply-To: <125066@nixpkgs.nixlore.dev>
+References: <125066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125070#discussion_r642438064
-X-GitHub-Login: devins2518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125066#issuecomment-851444847
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/nvfancontrol/default.nix b/pkgs/tools/misc/nvfancontrol/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +
-> +
-> +  meta = with lib; {
-> +    description = "NVidia dynamic fan control for Linux";
-> +    homepage = "https://github.com/foucault/nvfancontrol";
-> +    changelog = "https://github.com/foucault/nvfancontrol/releases/tag/${version}";
-> +    license = with licenses; [ gpl3Only ];
-> +    maintainers = with maintainers; [ devins2518 ];
-
-Fixed in 045adfc.
+Hmm in the vuln db only this issue + fix is shown :/
