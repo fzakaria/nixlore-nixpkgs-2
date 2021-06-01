@@ -1,13 +1,13 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "devins2518" <devins2518@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kile-wl: unstable-2021-04-22 -> unstable-2021-06-01
-Date: Tue, 01 Jun 2021 10:47:56 +0000
-Message-ID: <125196.rc642991789@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jun 2021 10:51:29 +0000
+Message-ID: <125196.rc642993980@nixpkgs.nixlore.dev>
 In-Reply-To: <125196.rc642985587@nixpkgs.nixlore.dev>
 References: <125196@nixpkgs.nixlore.dev> <125196.rc642985587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125196#discussion_r642991789
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125196#discussion_r642993980
+X-GitHub-Login: devins2518
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    sha256 = "sha256-f3S91Ui6SKcbkmlHqqjlx4M/Te+2no75W3eAVKd769s=";
 >    };
 
-yeah sure
+Ok, got that figured out, it should be installed to `result/usr/share/man/man1` right?
