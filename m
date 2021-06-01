@@ -1,27 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-flashback: add module support to gnome-panel for installing applets
-Date: Tue, 01 Jun 2021 11:19:53 +0000
-Message-ID: <125180.rc643011372@nixpkgs.nixlore.dev>
-In-Reply-To: <125180.patch.6bcd4fe4effb@nixpkgs.nixlore.dev>
-References: <125180@nixpkgs.nixlore.dev> <125180.patch.6bcd4fe4effb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] perl.perl-cross-src: 2021-03-21 -> 1.3.6
+Date: Tue, 01 Jun 2021 11:20:13 +0000
+Message-ID: <125182.r672950763@nixpkgs.nixlore.dev>
+In-Reply-To: <125182@nixpkgs.nixlore.dev>
+References: <125182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125180#discussion_r643011372
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125182#pullrequestreview-672950763
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
-> @@ -155,15 +156,38 @@ let
-> [...]
-> +            dontInstall = true;
-> +            dontWrapGApps = true; # We want to do the wrapping ourselves.
-> +
-> +            preFixup = ''
-> +              makeWrapper ${gnome-session}/bin/gnome-session $out \
-> +                --add-flags "--session=gnome-flashback-${wmName}" \
-> +                --set-default XDG_CURRENT_DESKTOP 'GNOME-Flashback:GNOME' \
-> +                --prefix XDG_DATA_DIRS : '${wmApplication}/share:${gnomeSession}/share:${gnome.gnome-flashback}/share:${gnome-panel}/share' \
+Nice, however this breaks perldevel since 1.3.6 has removed support for perl 5.33.8.
 
-`lib.makeSearchPath` might reduce the repetition.
+Would you like to include a bump to perldevel in this PR as well?
+
+```
+  perldevel = common {
+    perl = pkgs.perldevel;
+    buildPerl = buildPackages.perldevel;
+    version = "5.35.0";
+    sha256 = "0217nbswhkjhw60kng2p64611xna7za681kk30fkriyicd3yph6n";
+  };
+```
