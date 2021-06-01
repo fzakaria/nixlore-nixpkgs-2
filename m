@@ -1,25 +1,26 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.junit: init 2.0.2
-Date: Tue, 01 Jun 2021 18:57:49 +0000
-Message-ID: <125218.rc643403750@nixpkgs.nixlore.dev>
-In-Reply-To: <125218.patch.c77fa850179e@nixpkgs.nixlore.dev>
-References: <125218@nixpkgs.nixlore.dev> <125218.patch.c77fa850179e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddclient: 3.9.0 -> 3.9.1
+Date: Tue, 01 Jun 2021 18:58:57 +0000
+Message-ID: <125232.rc643404439@nixpkgs.nixlore.dev>
+In-Reply-To: <125232.rc643377870@nixpkgs.nixlore.dev>
+References: <125232@nixpkgs.nixlore.dev> <125232.rc643377870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125218#discussion_r643403750
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125232#discussion_r643404439
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-> @@ -543,6 +543,10 @@ let
+> diff --git a/pkgs/tools/networking/ddclient/default.nix b/pkgs/tools/networking/ddclient/default.nix
+> @@ -2,11 +2,11 @@
 >  
->      jsonm = callPackage ../development/ocaml-modules/jsonm { };
+>  perlPackages.buildPerlPackage rec {
+>    pname = "ddclient";
+> -  version = "3.9.0";
+> +  version = "3.9.1";
 >  
-> +    junit = callPackage ../development/ocaml-modules/junit { };
-> +    junit_ounit = callPackage ../development/ocaml-modules/junit/junit_ounit.nix { };
-> +    junit_alcotest = callPackage ../development/ocaml-modules/junit/junit_alcotest.nix { };
-> +
+>    src = fetchurl {
+>      url = "mirror://sourceforge/ddclient/${pname}-${version}.tar.gz";
 
-This is just a matter of taste, but you don’t have to repeat the `junit_` prefix in the file names (it is already the name of the parent directory).
+sure. wait a few minutes
