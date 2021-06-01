@@ -1,31 +1,39 @@
-From: "cmars" <cmars@users.noreply.github.com>
+From: "Casey Marshall" <git@cmars.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kubebuilder: init at 3.0.1
-Date: Tue, 01 Jun 2021 15:36:09 +0000
-Message-ID: <125242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add Casey Marshall
+Date: Tue, 01 Jun 2021 15:36:10 +0000
+Message-ID: <125242.patch.d856ea701b26@nixpkgs.nixlore.dev>
+In-Reply-To: <125242@nixpkgs.nixlore.dev>
+References: <125242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125242/commits/d856ea701b26fdf984759067d5c1725b5515769a
 X-GitHub-Login: cmars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-kubebuilder is a common tool used for developing Kubernetes controllers.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125242
-base-commit: 084456aecdd14d6412193613d6bf689d541f6e2d
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2448ad3f93da..41ea89baffc1 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1907,6 +1907,16 @@
+     githubId = 3392199;
+     name = "Calum MacRae";
+   };
++  cmars = {
++    email = "nix@cmars.tech";
++    github = "cmars";
++    githubId = 23741;
++    name = "Casey Marshall";
++    keys = [{
++      longkeyid = "rsa3072/0x6DEC2758ACD5A973";
++      fingerprint = "6B78 7E5F B493 FA4F D009  5D10 6DEC 2758 ACD5 A973";
++    }];
++  };
+   cmcdragonkai = {
+     email = "roger.qiu@matrix.ai";
+     github = "cmcdragonkai";
