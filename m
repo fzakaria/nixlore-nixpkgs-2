@@ -1,27 +1,26 @@
-From: "a12l" <a12l@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Introduce Arcan
-Date: Tue, 01 Jun 2021 10:10:09 +0000
-Message-ID: <123287.rc642967811@nixpkgs.nixlore.dev>
-In-Reply-To: <123287.rc642112774@nixpkgs.nixlore.dev>
-References: <123287@nixpkgs.nixlore.dev> <123287.rc642112774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdhomerun-config-gui: install path correction and warning about libhdhomerun version added
+Date: Tue, 01 Jun 2021 13:12:54 +0000
+Message-ID: <123390.rc643090028@nixpkgs.nixlore.dev>
+In-Reply-To: <123390.patch.5016b92a89b3@nixpkgs.nixlore.dev>
+References: <123390@nixpkgs.nixlore.dev> <123390.patch.5016b92a89b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123287#discussion_r642967811
-X-GitHub-Login: a12l
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123390#discussion_r643090028
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/arcan/default.nix b/pkgs/development/libraries/arcan/default.nix
-> @@ -0,0 +1,136 @@
-> [...]
-> +    libXdmcp
-> +    harfbuzzFull
-> +  ] ++ lib.optionals withFFmpeg [ ffmpeg-full ]
-> +    ++ lib.optionals withWayland [ wayland wayland-protocols ]
-> +    ++ lib.optionals withEspeak [ espeak-classic ]
-> +    ++ lib.optionals withLibmagic [ file ]
-> +    ++ lib.optionals withTesseractAndLeptonica [ tesseract leptonica ]
-> +    ++ lib.optionals withVNC [ libvncserver ];
+> diff --git a/pkgs/applications/video/hdhomerun-config-gui/default.nix b/pkgs/applications/video/hdhomerun-config-gui/default.nix
+> @@ -1,12 +1,15 @@
+> -{ lib, stdenv, fetchurl, libhdhomerun, gcc, gnumake, pkg-config, gtk2 }:
+> +{ lib, stdenv, fetchurl, libhdhomerun, pkg-config, gtk2 }:
+>  
+>  stdenv.mkDerivation rec {
+> +
+> +# Version of libhdhomerun need to match the version of this package for successful build
+> +
 
-I thought it looked neat, but I've split them with one attribute for each line.
+```suggestion
+```
