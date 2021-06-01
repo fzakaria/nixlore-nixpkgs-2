@@ -1,32 +1,54 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wal-g: 0.2.21 -> 1.0
-Date: Tue, 01 Jun 2021 05:34:06 +0000
-Message-ID: <125163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wal-g: 0.2.21 -> 1.0
+Date: Tue, 01 Jun 2021 05:34:07 +0000
+Message-ID: <125163.patch.761c513f7908@nixpkgs.nixlore.dev>
+In-Reply-To: <125163@nixpkgs.nixlore.dev>
+References: <125163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125163/commits/761c513f79081265a58ce419cf424489655b03d9
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/wal-g/wal-g/releases/tag/v1.0
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125163
-base-commit: e88a7a6473bd3eb0c6e90bdb675f3c51983c99bc
+ pkgs/tools/backup/wal-g/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/backup/wal-g/default.nix b/pkgs/tools/backup/wal-g/default.nix
+index ee882de07e2d..e9be1c83005e 100644
+--- a/pkgs/tools/backup/wal-g/default.nix
++++ b/pkgs/tools/backup/wal-g/default.nix
+@@ -1,24 +1,24 @@
+-{ lib, buildGoModule, fetchFromGitHub, brotli }:
++{ lib, buildGoModule, fetchFromGitHub, brotli, libsodium }:
+ 
+ buildGoModule rec {
+   pname = "wal-g";
+-  version = "0.2.21";
++  version = "1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "wal-g";
+     repo = "wal-g";
+     rev = "v${version}";
+-    sha256 = "0pinvi2b3vi6lvw3im8w6vcjm1qg2kbf6ydf1h72xjz5933yrjy4";
++    sha256 = "0al8xg57fh3zqwgmm6lkcnpnisividhqld9jry3sqk2k45856y8j";
+   };
+ 
+-  vendorSha256 = "0qzw0lr0x6kqlpa4kghrfl2271752sr7idk6n4hkhk6q0kghcsnk";
++  vendorSha256 = "0n0ymgcgkjlp0indih8h55jjj6372rdfcq717kwln6sxm4r9mb17";
+ 
+-  buildInputs = [ brotli ];
++  buildInputs = [ brotli libsodium ];
+ 
+   subPackages = [ "main/pg" ];
+ 
+   buildFlagsArray = [
+-    "-tags=brotli"
++    "-tags=brotli libsodium"
+     "-ldflags=-s -w -X github.com/wal-g/wal-g/cmd/pg.WalgVersion=${version} -X github.com/wal-g/wal-g/cmd/pg.GitRevision=${src.rev}"
+   ];
+ 
