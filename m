@@ -1,16 +1,16 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging] unbound: remove references to compile-time dependencies in outputs
-Date: Tue, 01 Jun 2021 23:58:50 +0000
-Message-ID: <125304@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unbound: remove references to compile-time dependencies in outputs
+Date: Tue, 01 Jun 2021 23:58:51 +0000
+Message-ID: <125304.patch.6edbb14e811f@nixpkgs.nixlore.dev>
+In-Reply-To: <125304@nixpkgs.nixlore.dev>
+References: <125304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125304/commits/6edbb14e811f09063beea8fd4e2fb8e32457f5bc
 X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Previously unbound dev dependencies would leak into the unbound binary
 through the embedded configure flags string in the binary.
@@ -33,12 +33,25 @@ Notice: All the paths are now invalid and thus do not produce a
 reference in the output binaries.
 
 This removes a total of 2MiB from the closure of unbound.
-
-
-
-###### Things done
-- [x] looked at the closure differences of unbound and unbound-with-systemd
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125304
-base-commit: b70b74f52a5c62b5e40f682e0379c0327bb39b5b
+ pkgs/tools/networking/unbound/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/tools/networking/unbound/default.nix b/pkgs/tools/networking/unbound/default.nix
+index a0c774fb7341..2e31fadba377 100644
+--- a/pkgs/tools/networking/unbound/default.nix
++++ b/pkgs/tools/networking/unbound/default.nix
+@@ -59,6 +59,13 @@ stdenv.mkDerivation rec {
+     "--with-libnghttp2=${libnghttp2.dev}"
+   ];
+ 
++  # Remove references to compile-time dependencies that are included in the configure flags
++  postConfigure = let
++    inherit (builtins) storeDir;
++  in ''
++    sed -E '/CONFCMDLINE/ s;${storeDir}/[a-z0-9]{32}-;${storeDir}/eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee-;g' -i config.h
++  '';
++
+   installFlags = [ "configfile=\${out}/etc/unbound/unbound.conf" ];
+ 
+   postInstall = ''
