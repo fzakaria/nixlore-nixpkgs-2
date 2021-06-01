@@ -1,36 +1,38 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "V" <v@anomalous.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio: 26.1.2 -> 27.0.0
-Date: Tue, 01 Jun 2021 17:21:33 +0000
-Message-ID: <125261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obs-studio: 26.1.2 -> 27.0.0
+Date: Tue, 01 Jun 2021 17:21:34 +0000
+Message-ID: <125261.patch.15679e7c2017@nixpkgs.nixlore.dev>
+In-Reply-To: <125261@nixpkgs.nixlore.dev>
+References: <125261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125261/commits/15679e7c2017a3f23b5f6a54b00695768968321f
 X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-> [...]
-> Added support for Wayland on Linux. This includes a new PipeWire capture source when using Wayland
-> [...]
-
-:eyes:
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125261
-base-commit: 1508c220f98d3166c8b4fda94a409e1c3a11cf79
+ pkgs/applications/video/obs-studio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
+index 47ab73d0ab7b..109744969c23 100644
+--- a/pkgs/applications/video/obs-studio/default.nix
++++ b/pkgs/applications/video/obs-studio/default.nix
+@@ -43,13 +43,13 @@ let
+ 
+ in mkDerivation rec {
+   pname = "obs-studio";
+-  version = "26.1.2";
++  version = "27.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "obsproject";
+     repo = "obs-studio";
+     rev = version;
+-    sha256 = "1plr5a7k5scxlibhbknhhk19ipk8las14dzs7v64zx7rhpj00009";
++    sha256 = "1n71705b9lbdff3svkmgwmbhlhhxvi8ajxqb74lm07v56a5bvi6p";
+     fetchSubmodules = true;
+   };
+ 
