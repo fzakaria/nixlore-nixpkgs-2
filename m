@@ -1,45 +1,40 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warzone2100: fix build
-Date: Tue, 01 Jun 2021 16:00:23 +0000
-Message-ID: <125245.patch.302d6b1b8b94@nixpkgs.nixlore.dev>
-In-Reply-To: <125245@nixpkgs.nixlore.dev>
-References: <125245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.aiosmb: 0.2.41 -> 0.2.44
+Date: Tue, 01 Jun 2021 16:00:49 +0000
+Message-ID: <125237.c852243364@nixpkgs.nixlore.dev>
+In-Reply-To: <125237@nixpkgs.nixlore.dev>
+References: <125237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125245/commits/302d6b1b8b94f2082f9937d04e27c2aaefb93aa2
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125237#issuecomment-852243364
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure how the build broke[1] or how it worked before, but
-the problem is zip is being used in place of p7zip, which obviously
-fail as the flags have different meanings.
+Result of `nixpkgs-review pr 125237` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-[1]: https://hydra.nixos.org/build/143354937
----
- pkgs/games/warzone2100/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  22 packages built:
 
-diff --git a/pkgs/games/warzone2100/default.nix b/pkgs/games/warzone2100/default.nix
-index c0707ed5e864..7f2ad875d8cf 100644
---- a/pkgs/games/warzone2100/default.nix
-+++ b/pkgs/games/warzone2100/default.nix
-@@ -3,7 +3,7 @@
- , fetchurl
- , cmake
- , ninja
--, zip
-+, p7zip
- , pkg-config
- , asciidoctor
- , gettext
-@@ -68,7 +68,7 @@ stdenv.mkDerivation rec {
-     pkg-config
-     cmake
-     ninja
--    zip
-+    p7zip
-     asciidoctor
-     gettext
-     shaderc
+- python38Packages.aiosmb
+- python38Packages.certvalidator
+- python38Packages.lsassy
+- python38Packages.minikerberos
+- python38Packages.msldap
+- python38Packages.oscrypto
+- python38Packages.pypykatz
+- python38Packages.signify
+- python38Packages.snowflake-connector-python
+- python38Packages.snowflake-sqlalchemy
+- python38Packages.winsspi
+- python39Packages.aiosmb
+- python39Packages.certvalidator
+- python39Packages.lsassy
+- python39Packages.minikerberos
+- python39Packages.msldap
+- python39Packages.oscrypto
+- python39Packages.pypykatz
+- python39Packages.signify
+- python39Packages.snowflake-connector-python
+- python39Packages.snowflake-sqlalchemy
+- python39Packages.winsspi
