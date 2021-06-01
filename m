@@ -1,19 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autotiling: 1.1 -> 1.5
-Date: Tue, 01 Jun 2021 01:12:48 +0000
-Message-ID: <125146.c851739132@nixpkgs.nixlore.dev>
-In-Reply-To: <125146@nixpkgs.nixlore.dev>
-References: <125146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-21.05] sqlite: 3.35.2 -> 3.35.5
+Date: Tue, 01 Jun 2021 01:19:43 +0000
+Message-ID: <125138.r672587723@nixpkgs.nixlore.dev>
+In-Reply-To: <125138@nixpkgs.nixlore.dev>
+References: <125138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125146#issuecomment-851739132
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125138#pullrequestreview-672587723
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125146` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- autotiling
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
