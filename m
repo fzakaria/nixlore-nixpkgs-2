@@ -1,37 +1,32 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] editline: add patch to fix Home and End key in tmux
-Date: Tue, 01 Jun 2021 16:35:38 +0000
-Message-ID: <125253.patch.d9a0f81c7d7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Update pkgs/development/libraries/editline/default.nix
+Date: Tue, 01 Jun 2021 16:35:39 +0000
+Message-ID: <125253.patch.790d9970f1a4@nixpkgs.nixlore.dev>
 In-Reply-To: <125253@nixpkgs.nixlore.dev>
 References: <125253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125253/commits/d9a0f81c7d7bdd306c857d90aacf9723faf8cf7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125253/commits/790d9970f1a432499d9db141cd7594d47713dd0b
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix repl` is affected by this usability issue.
-
-(cherry picked from commit f0d26341adad9207d57edbb80736126ba2a295f2)
+(cherry picked from commit c9149241a0abbfadfb9fc9b26b0bd539e47f7da0)
 ---
- pkgs/development/libraries/editline/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/libraries/editline/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/editline/default.nix b/pkgs/development/libraries/editline/default.nix
-index 1d3ad5c316af..ed327e6fa149 100644
+index ed327e6fa149..2b2ffbea31e2 100644
 --- a/pkgs/development/libraries/editline/default.nix
 +++ b/pkgs/development/libraries/editline/default.nix
-@@ -11,6 +11,11 @@ stdenv.mkDerivation rec {
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
    };
  
-   patches = [
-+    (fetchpatch {
-+      name = "fix-for-home-end-in-tmux.patch";
-+      url = "https://github.com/troglobit/editline/commit/265c1fb6a0b99bedb157dc7c320f2c9629136518.patch";
-+      sha256 = "sha256-9fhQH0hT8BcykGzOUoT18HBtWjjoXnePSGDJQp8GH30=";
-+    })
-   ];
- 
-   nativeBuildInputs = [ autoreconfHook ];
+   meta = with lib; {
+-    homepage = "https://troglobit.com/editline.html";
++    homepage = "https://troglobit.com/projects/editline/";
+     description = "A readline() replacement for UNIX without termcap (ncurses)";
+     license = licenses.bsdOriginal;
+     maintainers = with maintainers; [ dtzWill oxalica ];
