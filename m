@@ -1,26 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddclient: 3.9.0 -> 3.9.1
-Date: Tue, 01 Jun 2021 18:58:57 +0000
-Message-ID: <125232.rc643404439@nixpkgs.nixlore.dev>
-In-Reply-To: <125232.rc643377870@nixpkgs.nixlore.dev>
-References: <125232@nixpkgs.nixlore.dev> <125232.rc643377870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] warzone2100: fix build
+Date: Tue, 01 Jun 2021 19:02:38 +0000
+Message-ID: <125269.merged.1622574158@nixpkgs.nixlore.dev>
+In-Reply-To: <125269@nixpkgs.nixlore.dev>
+References: <125269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125232#discussion_r643404439
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125269
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ddclient/default.nix b/pkgs/tools/networking/ddclient/default.nix
-> @@ -2,11 +2,11 @@
->  
->  perlPackages.buildPerlPackage rec {
->    pname = "ddclient";
-> -  version = "3.9.0";
-> +  version = "3.9.1";
->  
->    src = fetchurl {
->      url = "mirror://sourceforge/ddclient/${pname}-${version}.tar.gz";
-
-sure. wait a few minutes
+Merged into release-21.05 as 3e45cf0eec5df2912e8459cf75fde447191389cd.
