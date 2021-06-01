@@ -1,27 +1,24 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix*: bump
-Date: Tue, 01 Jun 2021 18:39:38 +0000
-Message-ID: <125259.rc643392040@nixpkgs.nixlore.dev>
-In-Reply-To: <125259.rc643378474@nixpkgs.nixlore.dev>
-References: <125259@nixpkgs.nixlore.dev> <125259.rc643378474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/containerd: improve zfs support
+Date: Tue, 01 Jun 2021 18:42:28 +0000
+Message-ID: <125169.rc643393979@nixpkgs.nixlore.dev>
+In-Reply-To: <125169.patch.f2e4cb7f20bc@nixpkgs.nixlore.dev>
+References: <125169@nixpkgs.nixlore.dev> <125169.patch.f2e4cb7f20bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125259#discussion_r643392040
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125169#discussion_r643393979
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -119,9 +119,12 @@ common =
-> [...]
-> -          "--disable-init-state"
->            "--enable-gc"
->          ]
-> +        ++ lib.optionals (!is24) [
-> +          # option was removed in 2.4
-> +          "--disable-init-state"
-> +        ]
->          ++ lib.optionals stdenv.isLinux [
+> diff --git a/nixos/modules/virtualisation/containerd.nix b/nixos/modules/virtualisation/containerd.nix
+> @@ -25,9 +46,19 @@ in
+>    };
+>  
+>    config = lib.mkIf cfg.enable {
+> -    virtualisation.containerd.args.config = lib.mkIf (cfg.configFile != null) (toString containerdConfigChecked);
+> +    warnings = lib.optional (cfg.configFile != null) ''
+> +      `virtualisation.containerd.configFile` is deprecated. use `virtualisation.containerd.settings` instead.
 
-I'm trying to keep it consistent with the rest of the file
+Now it is a warning as well.
