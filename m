@@ -1,17 +1,27 @@
 From: "a12l" <a12l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Introduce Arcan
-Date: Tue, 01 Jun 2021 09:01:11 +0000
-Message-ID: <123287.c851958676@nixpkgs.nixlore.dev>
-In-Reply-To: <123287@nixpkgs.nixlore.dev>
-References: <123287@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jun 2021 09:04:21 +0000
+Message-ID: <123287.rc642920211@nixpkgs.nixlore.dev>
+In-Reply-To: <123287.rc642105269@nixpkgs.nixlore.dev>
+References: <123287@nixpkgs.nixlore.dev> <123287.rc642105269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123287#issuecomment-851958676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123287#discussion_r642920211
 X-GitHub-Login: a12l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is certainly something about writing permissions. Try a `chmod -R 777` on the relevant dir and report us if it runs OK.
+> diff --git a/pkgs/development/libraries/arcan/default.nix b/pkgs/development/libraries/arcan/default.nix
+> @@ -0,0 +1,189 @@
+> [...]
+> +      rev = "1c7302c580964fee9ee9e1d89ff56d24f934bdef"; # master
+> +      sha256 = "0dcxcnqjkyyqdr2yk84mprvkncy5g172kfs6vc4zrkklsbkr8yi2";
+> +    };
+> +  };
+> +in
+> +stdenv.mkDerivation rec {
+> +  pname = name;
+> +
 
-That did it! Thanks!
+I choose to keep it for consistency.
