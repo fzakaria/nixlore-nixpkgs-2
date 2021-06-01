@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_4: 4.0.0 -> 4.1.0
-Date: Tue, 01 Jun 2021 16:03:14 +0000
-Message-ID: <123895.c852245026@nixpkgs.nixlore.dev>
-In-Reply-To: <123895@nixpkgs.nixlore.dev>
-References: <123895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpxlab: fix localization
+Date: Tue, 01 Jun 2021 16:04:22 +0000
+Message-ID: <124012.merged.1622563462@nixpkgs.nixlore.dev>
+In-Reply-To: <124012@nixpkgs.nixlore.dev>
+References: <124012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123895#issuecomment-852245026
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124012
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #125246 for `release-21.05`.
+Merged into master as 0e4294fd3e6e2dd203dc3659ac203ba5492efa57.
