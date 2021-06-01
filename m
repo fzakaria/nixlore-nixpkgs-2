@@ -1,29 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papirus-icon-theme: 20210501 -> 20210601
-Date: Tue, 01 Jun 2021 18:20:27 +0000
-Message-ID: <125262.c852345963@nixpkgs.nixlore.dev>
-In-Reply-To: <125262@nixpkgs.nixlore.dev>
-References: <125262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mvapich: init at 2.3.6
+Date: Tue, 01 Jun 2021 18:20:58 +0000
+Message-ID: <125267.rc643380230@nixpkgs.nixlore.dev>
+In-Reply-To: <125267.patch.3ecfccd223b1@nixpkgs.nixlore.dev>
+References: <125267@nixpkgs.nixlore.dev> <125267.patch.3ecfccd223b1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125262#issuecomment-852345963
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125267#discussion_r643380230
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125262` at 886bb238 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/mvapich/default.nix b/pkgs/development/libraries/mvapich/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +    sed -i 's:FC="gfortran":FC=${gfortran}/bin/gfortran:' $out/bin/mpifort
+> +  '';
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  meta = with lib; {
+> +    description = "MPI-3.1 implementation optimized for Infiband transport";
+> +    homepage = "http://mvapich.cse.ohio-state.edu";
 
-  2 packages built successfully:
-
-- papirus-icon-theme
-- papirus-maia-icon-theme
-
---------
-
-Result of `nixpkgs-review pr 125262` at 886bb238 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- papirus-icon-theme
-- papirus-maia-icon-theme
+```suggestion
+    homepage = "https://mvapich.cse.ohio-state.edu/";
+```
