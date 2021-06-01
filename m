@@ -1,32 +1,27 @@
-From: =?utf-8?q?Danie=CC=88l_de_Kok?= <me@danieldk.eu>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc: fix incorrect use of cargoDeps
-Date: Tue, 01 Jun 2021 11:16:11 +0000
-Message-ID: <125201.patch.9cca8ce44684@nixpkgs.nixlore.dev>
-In-Reply-To: <125201@nixpkgs.nixlore.dev>
-References: <125201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-flashback: add module support to gnome-panel for installing applets
+Date: Tue, 01 Jun 2021 11:18:37 +0000
+Message-ID: <125180.rc643010683@nixpkgs.nixlore.dev>
+In-Reply-To: <125180.patch.6bcd4fe4effb@nixpkgs.nixlore.dev>
+References: <125180@nixpkgs.nixlore.dev> <125180.patch.6bcd4fe4effb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125201/commits/9cca8ce4468487962ecd28f3ad8d937857636963
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125180#discussion_r643010683
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks to @bjornfor for reporting this error!
----
- doc/languages-frameworks/rust.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/desktops/gnome/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
+> @@ -155,15 +156,38 @@ let
+> [...]
+> +          };
+>  
+> -            exec ${gnome-session}/bin/gnome-session --session=gnome-flashback-${wmName} "$@"
+> -          '';
+> +          executable = stdenv.mkDerivation {
+> +            name = "gnome-flashback-${wmName}";
+> +            nativeBuildInputs = [ wrapGAppsHook ];
+> +            buildInputs = [ glib gnome-panel gnome-flashback ] ++ panelModulePackages;
 
-diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
-index 008909e5c76a..5ff7a5edefd5 100644
---- a/doc/languages-frameworks/rust.section.md
-+++ b/doc/languages-frameworks/rust.section.md
-@@ -373,7 +373,7 @@ hashes need to be specified since they are not available through the
- lock file. For example:
- 
- ```
--cargoDeps = {
-+cargoDeps = rustPlatform.importCargoLock {
-   lockFile = ./Cargo.lock;
-   outputHashes = {
-     "rand-0.8.3" = "0ya2hia3cn31qa8894s3av2s8j5bjwb6yq92k0jsnlx7jid0jwqa";
+The panel is still here and in XDG_DATA_DIR.
