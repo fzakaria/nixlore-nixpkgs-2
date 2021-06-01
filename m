@@ -1,32 +1,32 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <Mic92@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/tools/delve/default.nix
-Date: Tue, 01 Jun 2021 04:58:25 +0000
-Message-ID: <125160.patch.c9927ba895f1@nixpkgs.nixlore.dev>
-In-Reply-To: <125160@nixpkgs.nixlore.dev>
-References: <125160@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wio: unstable-2020-11-02 -> 0.0.0+unstable=2021-06-01
+Date: Tue, 01 Jun 2021 05:00:05 +0000
+Message-ID: <125161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125160/commits/c9927ba895f17ae58dfe8dc736a9ba8508e623ee
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125161
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Dmitry Kalinkin <dmitry.kalinkin@gmail.com>
----
- pkgs/development/tools/delve/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changed to a new repository/fork
 
-diff --git a/pkgs/development/tools/delve/default.nix b/pkgs/development/tools/delve/default.nix
-index 2d2eecd54122..9a0d19840e46 100644
---- a/pkgs/development/tools/delve/default.nix
-+++ b/pkgs/development/tools/delve/default.nix
-@@ -21,7 +21,7 @@ buildGoPackage rec {
-   postInstall = ''
-     # fortify source breaks build since delve compiles with -O0
-     wrapProgram $out/bin/dlv \
--      --set "disableHardening" fortify
-+      --prefix disableHardening " " fortify
-   '';
- 
-   meta = with lib; {
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125161
+base-commit: 29452a8b8b1dfdd9bbdd151bf5168c118cd6a6bf
