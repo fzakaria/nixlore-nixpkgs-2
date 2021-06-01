@@ -1,25 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.3.0 -> 3.3.1
-Date: Tue, 01 Jun 2021 18:19:40 +0000
-Message-ID: <125265.c852345520@nixpkgs.nixlore.dev>
-In-Reply-To: <125265@nixpkgs.nixlore.dev>
-References: <125265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/containerd: improve zfs support
+Date: Tue, 01 Jun 2021 18:20:04 +0000
+Message-ID: <125169.rc643379666@nixpkgs.nixlore.dev>
+In-Reply-To: <125169.rc643244023@nixpkgs.nixlore.dev>
+References: <125169@nixpkgs.nixlore.dev> <125169.rc643244023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125265#issuecomment-852345520
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125169#discussion_r643379666
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/virtualisation/containerd.nix b/nixos/modules/virtualisation/containerd.nix
+> @@ -27,7 +40,15 @@ in
+> [...]
+>  
+> -    environment.systemPackages = [pkgs.containerd];
+> +    virtualisation.containerd.configFile = lib.mkDefault (settingsFormat.generate "containerd.toml"
+> +      config.virtualisation.containerd.settings);
+> +
+> +    virtualisation.containerd.settings = {
+> +      plugins.cri.containerd.snapshotter = lib.mkIf config.boot.zfs.enabled "zfs";
+> +      plugins.cri.cni.bin_dir = lib.mkDefault "${pkgs.cni-plugins}/bin";
 
-Please cherry-pick the changes locally:
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-125265-to-release-21.05 origin/release-21.05
-cd .worktree/backport-125265-to-release-21.05
-git checkout -b backport-125265-to-release-21.05
-ancref=$(git merge-base ab0d28758e9fe82a13c0c2f96063727d4f54ecb4 7ed1077157d9726980bbffd19890a2ecf21af3f2)
-git cherry-pick -x $ancref..7ed1077157d9726980bbffd19890a2ecf21af3f2
-```
+> Do we have stargz packaged at all?
+
+Not yet. :wink: 
+
+> Users should be able to override this if say use zfs and want to use a different snapshot.
+
+Perfect for now!
