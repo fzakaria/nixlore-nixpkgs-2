@@ -1,169 +1,37 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] spidermonkey: Add patch to support riscv64
-Date: Tue, 01 Jun 2021 23:27:55 +0000
-Message-ID: <125301.patch.ef4fe46f1706@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] spidermonkey: Force lp64d ABI for riscv64
+Date: Tue, 01 Jun 2021 23:27:56 +0000
+Message-ID: <125301.patch.2303031e51ca@nixpkgs.nixlore.dev>
 In-Reply-To: <125301@nixpkgs.nixlore.dev>
 References: <125301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125301/commits/ef4fe46f17065d178f1067a24a9919ec57c93536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125301/commits/2303031e51ca6e4bc11db858492992c0ea0ecd2a
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+cc-rs is hardcoded to use the soft-float ABI for riscv64, while
+the rest of the system is double-float. This is not just a missing
+stub header file - You can't link object files using different
+ABIs.
 ---
- .../interpreters/spidermonkey/78.nix          |   9 ++
- .../spidermonkey/add-riscv64-support.patch    | 123 ++++++++++++++++++
- 2 files changed, 132 insertions(+)
- create mode 100644 pkgs/development/interpreters/spidermonkey/add-riscv64-support.patch
+ pkgs/development/interpreters/spidermonkey/78.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/development/interpreters/spidermonkey/78.nix b/pkgs/development/interpreters/spidermonkey/78.nix
-index b4ed171eb78c..a534026d9ecd 100644
+index a534026d9ecd..4f525c8f0a5b 100644
 --- a/pkgs/development/interpreters/spidermonkey/78.nix
 +++ b/pkgs/development/interpreters/spidermonkey/78.nix
-@@ -35,6 +35,15 @@ stdenv.mkDerivation rec {
-       url = "https://salsa.debian.org/mozilla-team/firefox/commit/fd6847c9416f9eebde636e21d794d25d1be8791d.patch";
-       sha256 = "02b7zwm6vxmk61aj79a6m32s1k5sr0hwm3q1j4v6np9jfyd10g1j";
-     })
-+
-+    # Remove this when updating to 79 - The patches are already applied upstream
-+    # https://bugzilla.mozilla.org/show_bug.cgi?id=1318905
-+
-+    # Combination of 3 changesets, modified to apply on 78:
-+    # - https://hg.mozilla.org/mozilla-central/rev/06d7e1b6b7e7
-+    # - https://hg.mozilla.org/mozilla-central/rev/ec48f15d085c
-+    # - https://hg.mozilla.org/mozilla-central/rev/6803dda74d33
-+    ./add-riscv64-support.patch
-   ];
+@@ -107,6 +107,10 @@ stdenv.mkDerivation rec {
  
-   outputs = [ "out" "dev" ];
-diff --git a/pkgs/development/interpreters/spidermonkey/add-riscv64-support.patch b/pkgs/development/interpreters/spidermonkey/add-riscv64-support.patch
-new file mode 100644
-index 000000000000..9d5d7c5507dc
---- /dev/null
-+++ b/pkgs/development/interpreters/spidermonkey/add-riscv64-support.patch
-@@ -0,0 +1,123 @@
-+# HG changeset patch
-+# User John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-+# Date 1592464269 0
-+#      Thu Jun 18 07:11:09 2020 +0000
-+# Node ID 5de7d747a962df5f8aefc016a62d7270ac18879e
-+# Parent  e4b11f027efc1f8c2710ae3f52487a8f10a8fb39
-+Bug 1318905 - build: Add riscv64 as target architecture to mozbuild r=glandium
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 
++  # cc-rs insists on using -mabi=lp64 (soft-float) for riscv64,
++  # while we have a double-float toolchain
++  NIX_CFLAGS_COMPILE = lib.optionalString (with stdenv.hostPlatform; isRiscV && is64bit) "-mabi=lp64d";
 +
-+Adds the basic definitions for riscv64 to mozbuild, allowing to build Spidermonkey.
-+
-+Differential Revision: https://phabricator.services.mozilla.com/D78623
-+
-+diff -r e4b11f027efc -r 5de7d747a962 build/moz.configure/init.configure
-+--- a/build/moz.configure/init.configure	Sun May 31 17:11:57 2020 +0000
-++++ b/build/moz.configure/init.configure	Thu Jun 18 07:11:09 2020 +0000
-+@@ -741,6 +741,9 @@
-+     elif cpu.startswith('aarch64'):
-+         canonical_cpu = 'aarch64'
-+         endianness = 'little'
-++    elif cpu in ('riscv64', 'riscv64gc'):
-++        canonical_cpu = 'riscv64'
-++        endianness = 'little'
-+     elif cpu == 'sh4':
-+         canonical_cpu = 'sh4'
-+         endianness = 'little'
-+diff -r e4b11f027efc -r 5de7d747a962 python/mozbuild/mozbuild/configure/constants.py
-+--- a/python/mozbuild/mozbuild/configure/constants.py	Sun May 31 17:11:57 2020 +0000
-++++ b/python/mozbuild/mozbuild/configure/constants.py	Thu Jun 18 07:11:09 2020 +0000
-+@@ -49,6 +49,7 @@
-+     'mips64': 64,
-+     'ppc': 32,
-+     'ppc64': 64,
-++    'riscv64': 64,
-+     's390': 32,
-+     's390x': 64,
-+     'sh4': 32,
-+@@ -87,6 +88,7 @@
-+     ('sparc', '__sparc__'),
-+     ('mips64', '__mips64'),
-+     ('mips32', '__mips__'),
-++    ('riscv64', '__riscv && __riscv_xlen == 64'),
-+     ('sh4', '__sh__'),
-+ ))
-+ 
-+diff -r e4b11f027efc -r 5de7d747a962 python/mozbuild/mozbuild/test/configure/test_toolchain_configure.py
-+--- a/python/mozbuild/mozbuild/test/configure/test_toolchain_configure.py	Sun May 31 17:11:57 2020 +0000
-++++ b/python/mozbuild/mozbuild/test/configure/test_toolchain_configure.py	Thu Jun 18 07:11:09 2020 +0000
-+@@ -1208,6 +1208,10 @@
-+         'mips-unknown-linux-gnu': big_endian + {
-+             '__mips__': 1,
-+         },
-++        'riscv64-unknown-linux-gnu': little_endian + {
-++            '__riscv': 1,
-++            '__riscv_xlen': 64,
-++        },
-+         'sh4-unknown-linux-gnu': little_endian + {
-+             '__sh__': 1,
-+         },
-+# HG changeset patch
-+# User John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-+# Date 1592464269 0
-+#      Thu Jun 18 07:11:09 2020 +0000
-+# Node ID e3d924797cb2d508ff938414168e98ccf66f07fe
-+# Parent  5de7d747a962df5f8aefc016a62d7270ac18879e
-+Bug 1318905 - js:jit: Enable AtomicOperations-feeling-lucky.h on riscv64 r=lth
-+
-+This allows the build on riscv64 to use the atomic operations provided by GCC.
-+
-+Differential Revision: https://phabricator.services.mozilla.com/D78624
-+
-+diff -r 5de7d747a962 -r e3d924797cb2 js/src/jit/AtomicOperations.h
-+--- a/js/src/jit/AtomicOperations.h	Thu Jun 18 07:11:09 2020 +0000
-++++ b/js/src/jit/AtomicOperations.h	Thu Jun 18 07:11:09 2020 +0000
-+@@ -391,7 +391,7 @@
-+ #elif defined(__ppc__) || defined(__PPC__) || defined(__sparc__) ||     \
-+     defined(__ppc64__) || defined(__PPC64__) || defined(__ppc64le__) || \
-+     defined(__PPC64LE__) || defined(__alpha__) || defined(__hppa__) ||  \
-+-    defined(__sh__) || defined(__s390__) || defined(__s390x__)
-++    defined(__sh__) || defined(__s390__) || defined(__s390x__) || defined(__riscv)
-+ #  include "jit/shared/AtomicOperations-feeling-lucky.h"
-+ #else
-+ #  error "No AtomicOperations support provided for this platform"
-+diff -r 5de7d747a962 -r e3d924797cb2 js/src/jit/shared/AtomicOperations-feeling-lucky-gcc.h
-+--- a/js/src/jit/shared/AtomicOperations-feeling-lucky-gcc.h	Thu Jun 18 07:11:09 2020 +0000
-++++ b/js/src/jit/shared/AtomicOperations-feeling-lucky-gcc.h	Thu Jun 18 07:11:09 2020 +0000
-+@@ -63,6 +63,11 @@
-+ #  define HAS_64BIT_LOCKFREE
-+ #endif
-+ 
-++#if defined(__riscv) && __riscv_xlen == 64
-++#  define HAS_64BIT_ATOMICS
-++#  define HAS_64BIT_LOCKFREE
-++#endif
-++
-+ #ifdef __sparc__
-+ #  ifdef __LP64__
-+ #    define HAS_64BIT_ATOMICS
-+# HG changeset patch
-+# User John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>
-+# Date 1592464269 0
-+#      Thu Jun 18 07:11:09 2020 +0000
-+# Node ID 3f652d12b8bc0bd213020d488ecb4d3710bb11fa
-+# Parent  e3d924797cb2d508ff938414168e98ccf66f07fe
-+Bug 1318905 - mfbt:tests: Define RETURN_INSTR for riscv64 in TestPoisonArea r=glandium
-+
-+Define RETURN_INSTR for riscv64 in TestPoisonArea, i.e. the riscv64 assembly
-+opcodes for "ret ; ret".
-+
-+Differential Revision: https://phabricator.services.mozilla.com/D78625
-+
-+diff -r e3d924797cb2 -r 3f652d12b8bc mfbt/tests/TestPoisonArea.cpp
-+--- a/mfbt/tests/TestPoisonArea.cpp	Thu Jun 18 07:11:09 2020 +0000
-++++ b/mfbt/tests/TestPoisonArea.cpp	Thu Jun 18 07:11:09 2020 +0000
-+@@ -132,6 +132,9 @@
-+ #elif defined _ARCH_PPC || defined _ARCH_PWR || defined _ARCH_PWR2
-+ #  define RETURN_INSTR 0x4E800020 /* blr */
-+ 
-++#elif defined __riscv
-++#  define RETURN_INSTR 0x80828082 /* ret; ret */
-++
-+ #elif defined __sparc || defined __sparcv9
-+ #  define RETURN_INSTR 0x81c3e008 /* retl */
-+ 
+   # Remove unnecessary static lib
+   preFixup = ''
+     moveToOutput bin/js78-config "$dev"
