@@ -1,75 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.alarmdecoder: enable tests
-Date: Tue, 01 Jun 2021 07:51:02 +0000
-Message-ID: <125177.patch.d37dcf5a0438@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.adext: 0.4.1 -> 0.4.2
+Date: Tue, 01 Jun 2021 07:51:03 +0000
+Message-ID: <125177.patch.44bbfafcf458@nixpkgs.nixlore.dev>
 In-Reply-To: <125177@nixpkgs.nixlore.dev>
 References: <125177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125177/commits/d37dcf5a0438eb58d69c49bb2dc2dc375462d461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125177/commits/44bbfafcf4589624d87b16ae070e0cee22207ce0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/alarmdecoder/default.nix   | 37 +++++++++++++++----
- 1 file changed, 30 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/adext/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/alarmdecoder/default.nix b/pkgs/development/python-modules/alarmdecoder/default.nix
-index 3aed60a0403d..23b4173f8da8 100644
---- a/pkgs/development/python-modules/alarmdecoder/default.nix
-+++ b/pkgs/development/python-modules/alarmdecoder/default.nix
-@@ -1,5 +1,14 @@
--{ lib, buildPythonPackage, fetchFromGitHub, pyserial, pyftdi, pyusb
--, pyopenssl, nose, isPy3k, pythonOlder, mock }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, mock
-+, pyftdi
-+, pyopenssl
-+, pyserial
-+, pytestCheckHook
-+, pythonOlder
-+, pyusb
-+}:
+diff --git a/pkgs/development/python-modules/adext/default.nix b/pkgs/development/python-modules/adext/default.nix
+index 12c86bfc8f5f..df8bc1bd889c 100644
+--- a/pkgs/development/python-modules/adext/default.nix
++++ b/pkgs/development/python-modules/adext/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "alarmdecoder";
-@@ -13,16 +22,30 @@ buildPythonPackage rec {
-     sha256 = "sha256-q2s+wngDKtWm5mxGHNAc63Ed6tiQD9gLHVoQZNWFB0w=";
+   pname = "adext";
+-  version = "0.4.1";
++  version = "0.4.2";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1yz1rpfvhbf7kfjck5vadbj9rd3bkx5248whaa3impdrjh7vs03x";
++    sha256 = "sha256-Y9AvLgclNZdFnZJDoH6/pf8AqHr3WmwysgpJvWKicHo=";
    };
  
--  propagatedBuildInputs = [ pyserial pyftdi pyusb pyopenssl ];
-+  propagatedBuildInputs = [
-+    pyftdi
-+    pyopenssl
-+    pyserial
-+    pyusb
-+  ];
-+
-+  checkInputs = [
-+    mock
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # Socket issue, https://github.com/nutechsoftware/alarmdecoder/issues/45
-+    "test_ssl"
-+    "test_ssl_exception"
-+  ];
- 
--  doCheck = !isPy3k;
--  checkInputs = [ nose mock ];
-   pythonImportsCheck = [ "alarmdecoder" ];
- 
-   meta = with lib; {
-+    description = "Python interface for the Alarm Decoder (AD2USB, AD2SERIAL and AD2PI) devices";
-     homepage = "https://github.com/nutechsoftware/alarmdecoder";
--    description =
--      "Python interface for the Alarm Decoder (AD2) family of alarm devices. (AD2USB, AD2SERIAL and AD2PI)";
-     license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-   };
- }
+   nativeBuildInputs = [
