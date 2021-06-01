@@ -1,31 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] songrec: init at 0.1.8
-Date: Tue, 01 Jun 2021 18:24:43 +0000
-Message-ID: <125243.rc643382676@nixpkgs.nixlore.dev>
-In-Reply-To: <125243.patch.059950a2d49c@nixpkgs.nixlore.dev>
-References: <125243@nixpkgs.nixlore.dev> <125243.patch.059950a2d49c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i-pi: init at 2.4.0
+Date: Tue, 01 Jun 2021 18:26:14 +0000
+Message-ID: <125238.rc643383596@nixpkgs.nixlore.dev>
+In-Reply-To: <125238.patch.c48f92cb146e@nixpkgs.nixlore.dev>
+References: <125238@nixpkgs.nixlore.dev> <125238.patch.c48f92cb146e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125243#discussion_r643382676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125238#discussion_r643383596
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/songrec/default.nix b/pkgs/applications/audio/songrec/default.nix
-> @@ -0,0 +1,34 @@
+> diff --git a/pkgs/development/python-modules/i-pi/default.nix b/pkgs/development/python-modules/i-pi/default.nix
+> @@ -0,0 +1,41 @@
 > [...]
-> +    sha256 = "sha256-6siGLegNgvLdP7engwpKmhzWYqBXcMsfaXhJJ1tIqJg=";
-> +  };
+> +    wrapProgram $out/bin/i-pi \
+> +      --set IPI_ROOT $out
+> +  '';
 > +
-> +  cargoSha256 = "sha256-H4qJYcFjip71EVTGw50goj0HjKN9fmjQZqQDhaSKlaQ=";
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  buildInputs = [ alsaLib gtk3.dev openssl.dev ];
+> +  meta = with lib; {
+> +    description = "A universal force engine";
+> +    license = licenses.gpl3Only;
+> +    homepage = "http://ipi-code.org/";
 
 ```suggestion
-  buildInputs = [ alsaLib gtk3 openssl ];
+    homepage = "https://ipi-code.org/";
 ```
-
-the dev outputs should be choosen automatically.
