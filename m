@@ -1,19 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] move linux packages out of all-packages
-Date: Mon, 31 May 2021 22:47:14 +0000
-Message-ID: <123401.rc642696888@nixpkgs.nixlore.dev>
-In-Reply-To: <123401.rc641771752@nixpkgs.nixlore.dev>
-References: <123401@nixpkgs.nixlore.dev> <123401.rc641771752@nixpkgs.nixlore.dev>
+Subject: Re: julia_10-bin, julia_16-bin: add x86_64-darwin support
+Date: Tue, 01 Jun 2021 01:49:59 +0000
+Message-ID: <123394.c851748396@nixpkgs.nixlore.dev>
+In-Reply-To: <123394@nixpkgs.nixlore.dev>
+References: <123394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123401#discussion_r642696888
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123394#issuecomment-851748396
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-> @@ -0,0 +1,525 @@
-> +{ pkgs
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-meh, I guess I don't feel strongly about it, and it seems that the current paradigm is to use `top-level`. I'll resolve this.
+https://discourse.nixos.org/t/how-to-recreate-the-nix-build-sandbox/13378/1
