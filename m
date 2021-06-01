@@ -1,33 +1,55 @@
-From: "mingmingrr" <mingmingrr@users.noreply.github.com>
+From: "mingmingrr" <mingmingrr@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.hydrus: 438 -> 441
-Date: Tue, 01 Jun 2021 16:53:23 +0000
-Message-ID: <125257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.hydrus: 438 -> 441
+Date: Tue, 01 Jun 2021 16:53:24 +0000
+Message-ID: <125257.patch.03956aa12b80@nixpkgs.nixlore.dev>
+In-Reply-To: <125257@nixpkgs.nixlore.dev>
+References: <125257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125257/commits/03956aa12b801dd337d06453ab329c51f138b003
 X-GitHub-Login: mingmingrr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump
-No longer includes swftools by default (#90991)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125257
-base-commit: 57baa7efb78d8eda38ca8955bea1f14e144353b8
+ pkgs/applications/graphics/hydrus/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/graphics/hydrus/default.nix b/pkgs/applications/graphics/hydrus/default.nix
+index c7d4a77ea2a9..a3b043adbe5c 100644
+--- a/pkgs/applications/graphics/hydrus/default.nix
++++ b/pkgs/applications/graphics/hydrus/default.nix
+@@ -3,20 +3,21 @@
+ , xz
+ , wrapQtAppsHook
+ , miniupnpc_2
++, enableSwftools ? false
+ , swftools
+ , pythonPackages
+ }:
+ 
+ pythonPackages.buildPythonPackage rec {
+   pname = "hydrus";
+-  version = "438";
++  version = "441";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "hydrusnetwork";
+     repo = "hydrus";
+     rev = "v${version}";
+-    sha256 = "sha256-iBJkbVUlsjt26SbDe92eIrWKQwWBhkjjeLM14Pm/obc=";
++    sha256 = "13h4qcz0iqba4mwyvgmdqh99jy22x7kw20f3g43b5aq3qyk9ca2h";
+   };
+ 
+   nativeBuildInputs = [
+@@ -79,7 +80,7 @@ pythonPackages.buildPythonPackage rec {
+   postPatch = ''
+     sed 's;os\.path\.join(\sHC\.BIN_DIR,.*;"${miniupnpc_2}/bin/upnpc";' \
+       -i ./hydrus/core/networking/HydrusNATPunch.py
+-
++  '' + lib.optionalString enableSwftools ''
+     sed 's;os\.path\.join(\sHC\.BIN_DIR,.*;"${swftools}/bin/swfrender";' \
+       -i ./hydrus/core/HydrusFlashHandling.py
+   '';
