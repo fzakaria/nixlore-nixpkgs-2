@@ -1,36 +1,64 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.adext: 0.4.1 -> 0.4.2
-Date: Tue, 01 Jun 2021 07:51:03 +0000
-Message-ID: <125177.patch.44bbfafcf458@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python3Packages.adext: enable tests
+Date: Tue, 01 Jun 2021 07:51:04 +0000
+Message-ID: <125177.patch.8d7c94db8a05@nixpkgs.nixlore.dev>
 In-Reply-To: <125177@nixpkgs.nixlore.dev>
 References: <125177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125177/commits/44bbfafcf4589624d87b16ae070e0cee22207ce0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125177/commits/8d7c94db8a053e00e8feeb64c8584c609f5a5b59
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/adext/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/adext/default.nix          | 19 +++++++++++++------
+ 1 file changed, 13 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/adext/default.nix b/pkgs/development/python-modules/adext/default.nix
-index 12c86bfc8f5f..df8bc1bd889c 100644
+index df8bc1bd889c..7b10b0de1b62 100644
 --- a/pkgs/development/python-modules/adext/default.nix
 +++ b/pkgs/development/python-modules/adext/default.nix
-@@ -7,11 +7,11 @@
+@@ -1,19 +1,24 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , setuptools-scm
+ , alarmdecoder
++, pytestCheckHook
+ }:
  
  buildPythonPackage rec {
    pname = "adext";
--  version = "0.4.1";
-+  version = "0.4.2";
+   version = "0.4.2";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1yz1rpfvhbf7kfjck5vadbj9rd3bkx5248whaa3impdrjh7vs03x";
-+    sha256 = "sha256-Y9AvLgclNZdFnZJDoH6/pf8AqHr3WmwysgpJvWKicHo=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-Y9AvLgclNZdFnZJDoH6/pf8AqHr3WmwysgpJvWKicHo=";
++  src = fetchFromGitHub {
++    owner = "ajschmidt8";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0h5k9kzms2f0r48pdhsgv8pimk0vsxw8vs0k6880mank8ij914wr";
    };
  
++  SETUPTOOLS_SCM_PRETEND_VERSION = version;
++
    nativeBuildInputs = [
+     setuptools-scm
+   ];
+@@ -22,8 +27,10 @@ buildPythonPackage rec {
+     alarmdecoder
+   ];
+ 
+-  # Tests are not published yet
+-  doCheck = false;
++  checkInputs = [
++    pytestCheckHook
++  ];
++
+   pythonImportsCheck = [ "adext" ];
+ 
+   meta = with lib; {
