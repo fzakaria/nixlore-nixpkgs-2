@@ -1,19 +1,18 @@
-From: "yanganto" <yanganto@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krapslog: 0.1.3 -> 0.2.0
-Date: Tue, 01 Jun 2021 13:58:59 +0000
-Message-ID: <125215.r673109267@nixpkgs.nixlore.dev>
-In-Reply-To: <125215@nixpkgs.nixlore.dev>
-References: <125215@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.05] yara: 4.0.5 -> 4.1.1
+Date: Tue, 01 Jun 2021 14:02:44 +0000
+Message-ID: <125226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125215#pullrequestreview-673109267
-X-GitHub-Login: yanganto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125226
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+# Description
+Backport of #124892 to `release-21.05`.
 
-Test on my NixOS
-
-Reviewed-by: yanganto <yanganto@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125226
+base-commit: 79b734829435eacc23da1f3267d529544e7a4a71
