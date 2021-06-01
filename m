@@ -1,42 +1,54 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] renoise: 3.3.1 -> 3.3.2
-Date: Tue, 01 Jun 2021 00:56:11 +0000
-Message-ID: <125135.c851734935@nixpkgs.nixlore.dev>
-In-Reply-To: <125135@nixpkgs.nixlore.dev>
-References: <125135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dataset: init at 1.5.2
+Date: Tue, 01 Jun 2021 00:56:53 +0000
+Message-ID: <125144.c851735082@nixpkgs.nixlore.dev>
+In-Reply-To: <125144@nixpkgs.nixlore.dev>
+References: <125144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125135#issuecomment-851734935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125144#issuecomment-851735082
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125135` at 78b11682 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 125144` at 98e7abba run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  2 packages built successfully:
 
-- renoise
+- python38Packages.dataset
+- python39Packages.dataset
 
-  2 suggestions:
+  1 suggestion:
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
 
-Package does not have a maintainer. Consider adding yourself?
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
 
-Near pkgs/applications/audio/renoise/default.nix:83:5:
+Near pkgs/development/python-modules/dataset/default.nix:25:0:
 ```
    |
-83 |     maintainers = [];
-   |     ^
+25 |     description = "Toolkit for Python-based database access";
+   | ^
 ```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+--------
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+Result of `nixpkgs-review pr 125144` at 98e7abba run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Near pkgs/applications/audio/renoise/default.nix:35:3:
+  2 packages built successfully:
+
+- python38Packages.dataset
+- python39Packages.dataset
+
+  1 suggestion:
+
+- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
+
+Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
+
+Near pkgs/development/python-modules/dataset/default.nix:25:0:
 ```
    |
-35 |   installPhase = ''
-   |   ^
+25 |     description = "Toolkit for Python-based database access";
+   | ^
 ```
