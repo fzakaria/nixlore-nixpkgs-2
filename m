@@ -1,15 +1,27 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.keras-tuner : init at 1.0.2
-Date: Tue, 01 Jun 2021 11:22:00 +0000
-Message-ID: <125195.closed.1622546520@nixpkgs.nixlore.dev>
-In-Reply-To: <125195@nixpkgs.nixlore.dev>
-References: <125195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-flashback: add module support to gnome-panel for installing applets
+Date: Tue, 01 Jun 2021 11:22:01 +0000
+Message-ID: <125180.rc643012729@nixpkgs.nixlore.dev>
+In-Reply-To: <125180.rc643010683@nixpkgs.nixlore.dev>
+References: <125180@nixpkgs.nixlore.dev> <125180.rc643010683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125195
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125180#discussion_r643012729
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/desktops/gnome/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
+> @@ -155,15 +156,38 @@ let
+> [...]
+> +          };
+>  
+> -            exec ${gnome-session}/bin/gnome-session --session=gnome-flashback-${wmName} "$@"
+> -          '';
+> +          executable = stdenv.mkDerivation {
+> +            name = "gnome-flashback-${wmName}";
+> +            nativeBuildInputs = [ wrapGAppsHook ];
+> +            buildInputs = [ glib gnome-panel gnome-flashback ] ++ panelModulePackages;
+
+It needs to be in XDG_DATA_DIR so GNOME can find its .desktop file. `wrapGAppsHook` only adds the gsettings stuff.
