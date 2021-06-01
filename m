@@ -1,26 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "solson" <solson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zstd: patch test flakiness on i686
-Date: Tue, 01 Jun 2021 19:25:34 +0000
-Message-ID: <125185.rc643420638@nixpkgs.nixlore.dev>
-In-Reply-To: <125185.rc643414347@nixpkgs.nixlore.dev>
-References: <125185@nixpkgs.nixlore.dev> <125185.rc643414347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] remove solson as maintainer
+Date: Tue, 01 Jun 2021 19:27:08 +0000
+Message-ID: <125279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125185#discussion_r643420638
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125279
+X-GitHub-Login: solson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
-> @@ -24,7 +24,13 @@ stdenv.mkDerivation rec {
->      # This patches makes sure we do not attempt to use the MD5 implementation
->      # of the host platform when running the tests
->      ./playtests-darwin.patch
-> -  ];
-> +  ] ++ lib.optional stdenv.is32bit
-> +    (fetchpatch { # https://github.com/facebook/zstd/pull/2606
-> +      name = "test-memory-usage.diff";
-> +      url = "https://github.com/facebook/zstd/commit/6f40571a.diff";
+I don't actively use either of these packages. I kept myself in the maintainers list because I expect to maintain new packages in the future.
 
-Anyway, we could apply it unconditionally on some mass rebuild, even though the benefits seem low.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125279
+base-commit: 4738976560268069ec83833c7e00d0c528275cf3
