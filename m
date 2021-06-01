@@ -1,32 +1,33 @@
-From: "simonchatts" <simonchatts@users.noreply.github.com>
+From: "Simon Chatterjee" <code@chatts.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.sanic: disable more flaky tests
-Date: Tue, 01 Jun 2021 20:55:37 +0000
-Message-ID: <125287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.sanic: disable more flaky tests on Darwin
+Date: Tue, 01 Jun 2021 20:55:38 +0000
+Message-ID: <125287.patch.7c304b112dd5@nixpkgs.nixlore.dev>
+In-Reply-To: <125287@nixpkgs.nixlore.dev>
+References: <125287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125287/commits/7c304b112dd5f98c997f07354e43b5ee0fd4ea36
 X-GitHub-Login: simonchatts
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ZHF #122042
-
-Disable two timeout tests that [hang forever on Darwin](https://hydra.nixos.org/eval/1674605?filter=sanic&compare=1674507&full=#tabs-unfinished).
-
-Verified a resulting app still works (on both Darwin and NixOS).
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Disable two more timeout tests that hang forever on Darwin.
+Verified my resulting app still works.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125287
-base-commit: 178c80fad28af42bd755aabdd89acf9a1bc3eadd
+ pkgs/development/python-modules/sanic/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/sanic/default.nix b/pkgs/development/python-modules/sanic/default.nix
+index 8c18380c3bad..5f610f6feab0 100644
+--- a/pkgs/development/python-modules/sanic/default.nix
++++ b/pkgs/development/python-modules/sanic/default.nix
+@@ -42,6 +42,8 @@ buildPythonPackage rec {
+     "test_zero_downtime"
+     # flaky
+     "test_keep_alive_client_timeout"
++    "test_check_timeouts_request_timeout"
++    "test_check_timeouts_response_timeout"
+     "test_reloader_live"
+   ];
+ 
