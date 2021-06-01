@@ -1,17 +1,20 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wio: Build with wlroots 0.13
-Date: Mon, 31 May 2021 20:56:40 +0000
-Message-ID: <123014.c851679569@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jun 2021 00:25:02 +0000
+Message-ID: <123014.c851727633@nixpkgs.nixlore.dev>
 In-Reply-To: <123014@nixpkgs.nixlore.dev>
 References: <123014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123014#issuecomment-851679569
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123014#issuecomment-851727633
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@AndersonTorres FYI: I eventually posted to the ML and Drew replied that the status of wio is: "Abandoned, you should fork it." ([source](https://lists.sr.ht/~sircmpwn/wio/%3CYLEcGabBxsoopxgY%40jarvis.primeos.dev%3E#%3CCBP0Z8B62KV8.2MPY6PPGZTG9M@taiga%3E=)).
+Maybe **I** should fork it, even if the only purpose is maintain it for posterity...
 
-wio will likely require changes again once wlroots 0.14 gets released so we might want to eventually drop this Nixpkgs package, at least if no one wants to actively maintain a proper fork.
+EDIT: indeed I am maintaining a personal project called Sarcophagus, where I host abanoned projects! It is on Bitbucket.
+Here is the fork: https://bitbucket.org/anderson_torres/wio
+
+@primeos is there more people sending patches to wio project?
