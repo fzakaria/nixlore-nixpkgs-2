@@ -1,36 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.xknx: 0.18.2 -> 0.18.3
-Date: Tue, 01 Jun 2021 06:39:33 +0000
-Message-ID: <125166@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.xknx: 0.18.2 -> 0.18.3
+Date: Tue, 01 Jun 2021 06:39:34 +0000
+Message-ID: <125166.patch.056277ec958e@nixpkgs.nixlore.dev>
+In-Reply-To: <125166@nixpkgs.nixlore.dev>
+References: <125166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125166
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125166/commits/056277ec958e425b01a9f70cd90b00a0324ddfa3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.18.3
-
-Change log: https://github.com/XKNX/xknx/releases/tag/0.18.3
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/51277
-- Target Home Assistant release: current (only dependency update, no code changes)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125166
-base-commit: 4542b54abd6ca91b1817294cfb67ccccdb72d3df
+ pkgs/development/python-modules/xknx/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
+index ca23184726c2..2d565c0eac48 100644
+--- a/pkgs/development/python-modules/xknx/default.nix
++++ b/pkgs/development/python-modules/xknx/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "xknx";
+-  version = "0.18.2";
++  version = "0.18.3";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "XKNX";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-7jfZtncjcYaAS/7N06FWXh4qSTH6y+VdFx3kKyQxIbM=";
++    sha256 = "sha256-IXzmVAxxFOfU8ptixZLeyM64Fm1xSIlEDbR09f77JKM=";
+   };
+ 
+   propagatedBuildInputs = [
