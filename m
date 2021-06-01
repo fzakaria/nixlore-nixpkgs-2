@@ -1,30 +1,28 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qdl: init at unstable-2021-05-06
-Date: Tue, 01 Jun 2021 14:40:50 +0000
-Message-ID: <125188.rc643167091@nixpkgs.nixlore.dev>
-In-Reply-To: <125188.patch.3e7a90626e5f@nixpkgs.nixlore.dev>
-References: <125188@nixpkgs.nixlore.dev> <125188.patch.3e7a90626e5f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.junit: init 2.0.2
+Date: Tue, 01 Jun 2021 14:42:54 +0000
+Message-ID: <125218.rc643169190@nixpkgs.nixlore.dev>
+In-Reply-To: <125218.rc643146599@nixpkgs.nixlore.dev>
+References: <125218@nixpkgs.nixlore.dev> <125218.rc643146599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125188#discussion_r643167091
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125218#discussion_r643169190
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/qdl/default.nix b/pkgs/tools/misc/qdl/default.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/development/ocaml-modules/junit/shared.nix b/pkgs/development/ocaml-modules/junit/shared.nix
+> @@ -0,0 +1,18 @@
 > [...]
-> +    runHook preInstall
-> +    install -Dm755 ./qdl $out/bin/qdl
-> +    runHook postInstall
-> +  '';
+> +    repo = "ocaml-junit";
+> +    rev = version;
+> +    sha256 = "sha256-QbcHGjZGlcGfzGdINLOCNcGZCxxqjVpouAnmrP4/VbE=";
+> +  };
 > +
 > +  meta = with lib; {
-> +    homepage    = "https://github.com/andersson/qdl";
-> +    description = "Tool to flash images to Qualcomm devices";
+> +    description = "ocaml-junit is an OCaml package for the creation of JUnit XML reports, proving a typed API to produce valid reports acceptable to Jenkins, comes with packages supporting OUnit and Alcotest.";
+> +    license = licenses.gpl2;
 
-```suggestion
-    description = "Tool for flashing images to Qualcomm devices";
-```
-The grammar seems wrong.
+https://github.com/Khady/ocaml-junit/blob/master/LICENSE
+I guess I have set the wrong version. It's version 3. Fixed it.
