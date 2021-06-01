@@ -1,29 +1,31 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-flashback: add module support to gnome-panel for installing applets
-Date: Tue, 01 Jun 2021 11:24:43 +0000
-Message-ID: <125180.rc643014335@nixpkgs.nixlore.dev>
-In-Reply-To: <125180.rc643010683@nixpkgs.nixlore.dev>
-References: <125180@nixpkgs.nixlore.dev> <125180.rc643010683@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] igraph: 0.9.3 -> 0.9.4
+Date: Tue, 01 Jun 2021 11:25:42 +0000
+Message-ID: <125203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125180#discussion_r643014335
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125203
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
-> @@ -155,15 +156,38 @@ let
-> [...]
-> +          };
->  
-> -            exec ${gnome-session}/bin/gnome-session --session=gnome-flashback-${wmName} "$@"
-> -          '';
-> +          executable = stdenv.mkDerivation {
-> +            name = "gnome-flashback-${wmName}";
-> +            nativeBuildInputs = [ wrapGAppsHook ];
-> +            buildInputs = [ glib gnome-panel gnome-flashback ] ++ panelModulePackages;
+###### Motivation for this change
+https://github.com/igraph/igraph/releases/tag/0.9.4
 
-Yeah, but is that needed even with `enableGnomePanel`?
+###### Things done
 
-Also the reason that `XDG_DATA_DIRS` are for desktop files might be nice to mention in a comment next to it.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125203
+base-commit: 1c2986bbb806c57f9470bf3231d8da7250ab9091
