@@ -1,21 +1,21 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] GlobalProtect-OpenConnect: init at 1.2.6
-Date: Tue, 01 Jun 2021 17:22:52 +0000
-Message-ID: <106465.r673394622@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jun 2021 18:27:38 +0000
+Message-ID: <106465.rc643384456@nixpkgs.nixlore.dev>
 In-Reply-To: <106465@nixpkgs.nixlore.dev>
 References: <106465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106465#pullrequestreview-673394622
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106465#discussion_r643384456
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/.version b/.version
+> @@ -1 +1 @@
+> -21.11
+> \ No newline at end of file
+> +21.11
 
-@jerith666 Works on my Mac with Big Sur 11.4 and looks good to me.
-
-@SuperSandro2000 Ready to merge?
-
-Reviewed-by: tricktron <tricktron@users.noreply.github.com>
+Please revert this change.
