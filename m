@@ -1,17 +1,55 @@
-From: "luc65r" <luc65r@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moonlight-qt: add wayland to enable hardware accelerated video decode
-Date: Tue, 01 Jun 2021 21:04:35 +0000
-Message-ID: <125244.c852443959@nixpkgs.nixlore.dev>
-In-Reply-To: <125244@nixpkgs.nixlore.dev>
-References: <125244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sanic: disable more flaky tests
+Date: Tue, 01 Jun 2021 21:14:57 +0000
+Message-ID: <125287.c852450277@nixpkgs.nixlore.dev>
+In-Reply-To: <125287@nixpkgs.nixlore.dev>
+References: <125287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125244#issuecomment-852443959
-X-GitHub-Login: luc65r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125287#issuecomment-852450277
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh and I had a problem with it running on native wayland (about the same modifications to the package) on a hd7850 with radeon drivers. The stream quality has way worse at the same bitrate, even when using software decoding.
-I needed to run it with `-platform xcb` to have the same quality, so I guess the problem was with qt and my drivers, and that cannot be fixed in this PR.
-I do not have this computer on hand right now, so I can't provide more infos.
+Result of `nixpkgs-review pr 125287` at 7c304b11 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  15 packages built successfully:
+
+- dyndnsc
+- python38Packages.entrance
+- python38Packages.entrance-with-router-features
+- python38Packages.json-logging
+- python38Packages.pytest-sanic
+- python38Packages.sanic
+- python38Packages.sanic-auth
+- python38Packages.sanic-testing
+- python39Packages.entrance
+- python39Packages.entrance-with-router-features
+- python39Packages.json-logging
+- python39Packages.pytest-sanic
+- python39Packages.sanic
+- python39Packages.sanic-auth
+- python39Packages.sanic-testing
+
+--------
+
+Result of `nixpkgs-review pr 125287` at 7c304b11 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  15 packages built successfully:
+
+- dyndnsc
+- python38Packages.entrance
+- python38Packages.entrance-with-router-features
+- python38Packages.json-logging
+- python38Packages.pytest-sanic
+- python38Packages.sanic
+- python38Packages.sanic-auth
+- python38Packages.sanic-testing
+- python39Packages.entrance
+- python39Packages.entrance-with-router-features
+- python39Packages.json-logging
+- python39Packages.pytest-sanic
+- python39Packages.sanic
+- python39Packages.sanic-auth
+- python39Packages.sanic-testing
