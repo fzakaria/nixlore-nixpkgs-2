@@ -1,50 +1,27 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "devins2518" <devins2518@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] discord: fix runtime linking
-Date: Tue, 01 Jun 2021 11:38:39 +0000
-Message-ID: <125207.patch.a1d551b23b2c@nixpkgs.nixlore.dev>
-In-Reply-To: <125207@nixpkgs.nixlore.dev>
-References: <125207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kile-wl: unstable-2021-04-22 -> unstable-2021-06-01
+Date: Tue, 01 Jun 2021 11:40:23 +0000
+Message-ID: <125196.rc643023790@nixpkgs.nixlore.dev>
+In-Reply-To: <125196.rc643013095@nixpkgs.nixlore.dev>
+References: <125196@nixpkgs.nixlore.dev> <125196.rc643013095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125207/commits/a1d551b23b2cdefe3909ef5287f2a67d8a54a930
-X-GitHub-Login: shlevy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125196#discussion_r643023790
+X-GitHub-Login: devins2518
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c5bed409b29dfbf467a71fab9679cf189ccfa428)
----
- .../networking/instant-messengers/discord/base.nix          | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/misc/kile-wl/default.nix b/pkgs/applications/misc/kile-wl/default.nix
+> @@ -1,20 +1,27 @@
+> [...]
+> -  cargoSha256 = "sha256-TEgIiw/XTDUOe9K7agHWI86f88w+eDJ332V0CgNHtfo=";
+> +  cargoSha256 = "sha256-FcmYQ9e+oUz1WGE8pI/F8gm/y/nFS0O7W5FiUWpY3Js=";
+> +
+> +  nativeBuildInputs = [ scdoc ];
+> +
+> +  postInstall = ''
+> +    mkdir -p "$out/usr/share/man/man1"
+> +    install -Dm644 doc/*.1.gz "$out/share/man/man1/"
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/base.nix b/pkgs/applications/networking/instant-messengers/discord/base.nix
-index 841c979e97f9..a61ab254348b 100644
---- a/pkgs/applications/networking/instant-messengers/discord/base.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/base.nix
-@@ -23,7 +23,7 @@ in stdenv.mkDerivation rec {
-     libXScrnSaver
-     libXtst
-     libxcb
--    mesa.drivers
-+    mesa
-     nss
-     wrapGAppsHook
-   ];
-@@ -31,7 +31,7 @@ in stdenv.mkDerivation rec {
-   dontWrapGApps = true;
- 
-   libPath = lib.makeLibraryPath [
--    libcxx systemd libpulseaudio
-+    libcxx systemd libpulseaudio libdrm mesa
-     stdenv.cc.cc alsaLib atk at-spi2-atk at-spi2-core cairo cups dbus expat fontconfig freetype
-     gdk-pixbuf glib gtk3 libnotify libX11 libXcomposite libuuid
-     libXcursor libXdamage libXext libXfixes libXi libXrandr libXrender
-@@ -50,7 +50,7 @@ in stdenv.mkDerivation rec {
-     wrapProgram $out/opt/${binaryName}/${binaryName} \
-         "''${gappsWrapperArgs[@]}" \
-         --prefix XDG_DATA_DIRS : "${gtk3}/share/gsettings-schemas/${gtk3.name}/" \
--        --prefix LD_LIBRARY_PATH : ${libPath}
-+        --prefix LD_LIBRARY_PATH : ${libPath}:$out/opt/${binaryName}
- 
-     ln -s $out/opt/${binaryName}/${binaryName} $out/bin/
-     ln -s $out/opt/${binaryName}/discord.png $out/share/pixmaps/${pname}.png
+Fixed in 6729411.
