@@ -1,35 +1,32 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Danie=CC=88l_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: fix incorrect use of cargoDeps
-Date: Tue, 01 Jun 2021 11:16:10 +0000
-Message-ID: <125201@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: fix incorrect use of cargoDeps
+Date: Tue, 01 Jun 2021 11:16:11 +0000
+Message-ID: <125201.patch.9cca8ce44684@nixpkgs.nixlore.dev>
+In-Reply-To: <125201@nixpkgs.nixlore.dev>
+References: <125201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125201
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125201/commits/9cca8ce4468487962ecd28f3ad8d937857636963
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix incorrect `cargoDeps` which didn't use a function to get the vendored
-dependencies.
-
 Thanks to @bjornfor for reporting this error!
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125201
-base-commit: 1c2986bbb806c57f9470bf3231d8da7250ab9091
+ doc/languages-frameworks/rust.section.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index 008909e5c76a..5ff7a5edefd5 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -373,7 +373,7 @@ hashes need to be specified since they are not available through the
+ lock file. For example:
+ 
+ ```
+-cargoDeps = {
++cargoDeps = rustPlatform.importCargoLock {
+   lockFile = ./Cargo.lock;
+   outputHashes = {
+     "rand-0.8.3" = "0ya2hia3cn31qa8894s3av2s8j5bjwb6yq92k0jsnlx7jid0jwqa";
