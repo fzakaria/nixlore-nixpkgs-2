@@ -1,31 +1,68 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aenum: 3.0.0 -> 3.1.0
-Date: Tue, 01 Jun 2021 11:26:35 +0000
-Message-ID: <125204@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aenum: 3.0.0 -> 3.1.0
+Date: Tue, 01 Jun 2021 11:26:36 +0000
+Message-ID: <125204.patch.021e7611a234@nixpkgs.nixlore.dev>
+In-Reply-To: <125204@nixpkgs.nixlore.dev>
+References: <125204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125204/commits/021e7611a234d4d31066373d03606ad88e4b4d94
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.1.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125204
-base-commit: 1c2986bbb806c57f9470bf3231d8da7250ab9091
+ .../python-modules/aenum/default.nix          | 28 ++++++++++++-------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aenum/default.nix b/pkgs/development/python-modules/aenum/default.nix
+index b5fb2999c961..35ccf68808c3 100644
+--- a/pkgs/development/python-modules/aenum/default.nix
++++ b/pkgs/development/python-modules/aenum/default.nix
+@@ -1,27 +1,35 @@
+-{ lib, fetchPypi, buildPythonPackage, python, isPy3k, glibcLocales }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, isPy3k
++, pyparsing
++, python
++}:
+ 
+ buildPythonPackage rec {
+   pname = "aenum";
+-  version = "3.0.0";
++  version = "3.1.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "17cd8cfed1ee4b617198c9fabbabd70ebd8f01e54ac29cd6c3a92df14bd86656";
++    sha256 = "sha256-h/Dp70+ChXirBq8w5NeUQEO/Ts0/S3vRy+N+IXPN6Uo=";
+   };
+ 
+-  # For Python 3, locale has to be set to en_US.UTF-8 for
+-  # tests to pass
+-  checkInputs = if isPy3k then [ glibcLocales ] else [];
++  checkInputs = [
++    pyparsing
++  ] ;
+ 
+   # py2 likes to reorder tests
+   doCheck = isPy3k;
++
+   checkPhase = ''
+-  runHook preCheck
+-  ${if isPy3k then "export LC_ALL=en_US.UTF-8" else ""}
+-  PYTHONPATH=`pwd` ${python.interpreter} aenum/test.py
+-  runHook postCheck
++    runHook preCheck
++    ${python.interpreter} aenum/test.py
++    runHook postCheck
+   '';
+ 
++  pythonImportsCheck = [ "aenum" ];
++
+   meta = with lib; {
+     description = "Advanced Enumerations (compatible with Python's stdlib Enum), NamedTuples, and NamedConstants";
+     maintainers = with maintainers; [ vrthra ];
