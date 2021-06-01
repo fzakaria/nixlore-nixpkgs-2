@@ -1,27 +1,30 @@
-From: "tcbravo" <tcbravo@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] songrec: init at 0.1.8
-Date: Tue, 01 Jun 2021 19:08:59 +0000
-Message-ID: <125243.rc643410920@nixpkgs.nixlore.dev>
-In-Reply-To: <125243.rc643382676@nixpkgs.nixlore.dev>
-References: <125243@nixpkgs.nixlore.dev> <125243.rc643382676@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams: enable appindicator tray icon support
+Date: Tue, 01 Jun 2021 19:10:07 +0000
+Message-ID: <125276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125243#discussion_r643410920
-X-GitHub-Login: tcbravo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125276
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/songrec/default.nix b/pkgs/applications/audio/songrec/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    sha256 = "sha256-6siGLegNgvLdP7engwpKmhzWYqBXcMsfaXhJJ1tIqJg=";
-> +  };
-> +
-> +  cargoSha256 = "sha256-H4qJYcFjip71EVTGw50goj0HjKN9fmjQZqQDhaSKlaQ=";
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  buildInputs = [ alsaLib gtk3.dev openssl.dev ];
+###### Motivation for this change
 
-Thanks. I've updated the derivation to use `gtk3` and `openssl` alone.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125276
+base-commit: e49cbd90e3d250c40a8ba1026f654a119dea494d
