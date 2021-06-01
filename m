@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dconf2nix: 0.0.7 -> 0.0.8
-Date: Tue, 01 Jun 2021 00:04:54 +0000
-Message-ID: <124398.c851722853@nixpkgs.nixlore.dev>
-In-Reply-To: <124398@nixpkgs.nixlore.dev>
-References: <124398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wrapBintoolsWith: fix dynamic linker path on NetBSD
+Date: Tue, 01 Jun 2021 02:21:35 +0000
+Message-ID: <124499.c851758191@nixpkgs.nixlore.dev>
+In-Reply-To: <124499@nixpkgs.nixlore.dev>
+References: <124499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124398#issuecomment-851722853
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124499#issuecomment-851758191
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #125142 for `release-21.05`.
+Ah sorry I saw this and forgot. I was thinking it might be advantageous to move some of this logic to the callsites but I am not sure how well it will work. Maybe I'll make a PR.  Most important by far is we have this functionality :).
