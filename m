@@ -1,35 +1,29 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nix: 2.3.11 -> 2.3.12
-Date: Tue, 01 Jun 2021 17:16:41 +0000
-Message-ID: <125259.patch.ff50095bd412@nixpkgs.nixlore.dev>
-In-Reply-To: <125259@nixpkgs.nixlore.dev>
-References: <125259@nixpkgs.nixlore.dev>
+Subject: ruby: jit support
+Date: Tue, 01 Jun 2021 17:20:36 +0000
+Message-ID: <125260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125259/commits/ff50095bd4121f35e1ca73b4df68912db1bff2a4
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125260
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+In this PR: https://github.com/NixOS/nixpkgs/pull/119506 JIT support was disabled by default for ruby. This was done on the basis of the closure size, which grows significantly due to the inclusion of LLVM.
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 29a418f3c852..598d43bb8406 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -199,10 +199,10 @@ in rec {
- 
-   nixStable = callPackage common (rec {
-     pname = "nix";
--    version = "2.3.11";
-+    version = "2.3.12";
-     src = fetchurl {
-       url = "https://nixos.org/releases/nix/${pname}-${version}/${pname}-${version}.tar.xz";
--      sha256 = "89a8d7995305a78b1561e6670bbf1879c791fc4904eb094bc4f180775a61c128";
-+      sha256 = "sha256-ITp9ScRhB5syNh5NAI0kjX9o400syTR/Oo/5Ap+a+10=";
-     };
- 
-     inherit storeDir stateDir confDir boehmgc;
+There are some questions here:
+
+- Do we prioritize closure size or features?
+- Is there a middle ground that ensures we have binary substitution for both camps?
+
+I understand that some people want to keep closure size down, while others want all the features.
+
+In the case of @dasJ, it seems like gitlab performance has decreased to an unacceptable level, so for them it's very desirable to have JIT support enabled.
+
+What would be the 'right' decision here? Can we cater for both while having a sane default, or do we have to compromise and choose who has to 'rebuild the (ruby) world'?
+
+As far as I've seen within nixpkgs, typically there's a tendency to enable most or all features. I think that's most common within package management in general. But I might be mistaken and we might have some guidelines on this. I haven't checked, please let me know if there's some guidance.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/125260
