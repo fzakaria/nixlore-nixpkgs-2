@@ -1,19 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ceedubs" <ceedubs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlfluff: init at 0.6.0a2
-Date: Tue, 01 Jun 2021 22:06:24 +0000
-Message-ID: <125290.c852489613@nixpkgs.nixlore.dev>
-In-Reply-To: <125290@nixpkgs.nixlore.dev>
-References: <125290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] metals: 0.10.3 -> 0.10.4
+Date: Tue, 01 Jun 2021 22:09:48 +0000
+Message-ID: <125278.r673627096@nixpkgs.nixlore.dev>
+In-Reply-To: <125278@nixpkgs.nixlore.dev>
+References: <125278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125290#issuecomment-852489613
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125278#pullrequestreview-673627096
+X-GitHub-Login: ceedubs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125290` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- sqlfluff
+Reviewed-by: ceedubs <ceedubs@users.noreply.github.com>
