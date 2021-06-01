@@ -1,22 +1,29 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] warzone2100: fix build
-Date: Tue, 01 Jun 2021 16:07:14 +0000
-Message-ID: <125245.c852247844@nixpkgs.nixlore.dev>
-In-Reply-To: <125245@nixpkgs.nixlore.dev>
-References: <125245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i-pi: init at 2.4.0
+Date: Tue, 01 Jun 2021 16:07:36 +0000
+Message-ID: <125238.rc643245780@nixpkgs.nixlore.dev>
+In-Reply-To: <125238.patch.c48f92cb146e@nixpkgs.nixlore.dev>
+References: <125238@nixpkgs.nixlore.dev> <125238.patch.c48f92cb146e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125245#issuecomment-852247844
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125238#discussion_r643245780
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is where the failure happen:
-```
-[73/377] Generating base.wzbrary 3rdparty/discord-rpc/src/libdiscord-rpc.a/serialization.cpp.o.o
-FAILED: data/base.wz
-cd /build/warzone2100/build/data && /nix/store/zzqzl5lm59mc04fd8f1wbwl7nmxvv1bb-cmake-3.19.7/bin/cmake -E chdir /build/warzone2100/data/base /nix/store/zzqzl5lm59mc04fd8f1wbwl7nmxvv1bb-cmake-3.19.7/bin/cmake -E env LC_ALL=C LC_COLLATE=C /nix/store/r1x76znnx7zj9162l98k93ncmrxaax5n-zip-3.0/bin/zip a -tzip -mtc=off -mx=0 "-xr!.git*" /build/warzone2100/build/data/base.wz palette.txt audio campaigns components effects features gamedesc.lev ruleset.json images messages misc fonts script sequenceaudio shaders stats structs texpages tileset wrf && /nix/store/zzqzl5lm59mc04fd8f1wbwl7nmxvv1bb-cmake-3.19.7/bin/cmake -E chdir /build/warzone2100/build/data/base /nix/store/r1x76znnx7zj9162l98k93ncmrxaax5n-zip-3.0/bin/zip a -tzip -mtc=off -mx=0 "-xr!.git*" /build/warzone2100/build/data/base.wz shaders
+> diff --git a/pkgs/development/python-modules/i-pi/default.nix b/pkgs/development/python-modules/i-pi/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +  postFixup = ''
+> +    wrapProgram $out/bin/i-pi \
+> +      --set IPI_ROOT $out
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A universal force engine";
+> +    license = licenses.gpl3Only;
 
-zip error: Invalid command arguments (invalid date entered for -t option - use mmddyyyy or yyyy-mm-dd)
+```suggestion
+    license = with licenses; [ gpl3Only mit ];
 ```
