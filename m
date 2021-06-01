@@ -1,29 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sophrosyne97" <sophrosyne97@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pferd: init at 3.0.1
-Date: Tue, 01 Jun 2021 12:34:25 +0000
-Message-ID: <125210.rc643060268@nixpkgs.nixlore.dev>
-In-Reply-To: <125210.patch.793616b5e65a@nixpkgs.nixlore.dev>
-References: <125210@nixpkgs.nixlore.dev> <125210.patch.793616b5e65a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vhd2vl: fix build error
+Date: Tue, 01 Jun 2021 12:34:38 +0000
+Message-ID: <125133.c852088057@nixpkgs.nixlore.dev>
+In-Reply-To: <125133@nixpkgs.nixlore.dev>
+References: <125133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125210#discussion_r643060268
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125133#issuecomment-852088057
+X-GitHub-Login: sophrosyne97
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pferd/default.nix b/pkgs/tools/misc/pferd/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +, beautifulsoup4
-> +, rich
-> +, keyring
-> +, certifi
-> +}:
-> +
-> +buildPythonApplication rec {
-> +  pname = "PFERD";
-
-```suggestion
-  pname = "pferd";
-```
+Seems to work after applying the changes above, I'm not sure why the diff is giving an error in the build log you showed. Let me know if there is something useful I can show that might make the difference for your build to succeed like mine.
