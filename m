@@ -1,38 +1,48 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qutebrowser: 2.2.2 -> 2.2.3
-Date: Tue, 01 Jun 2021 21:27:01 +0000
-Message-ID: <125289.patch.29043644b011@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.adblock: fix build on Darwin
+Date: Tue, 01 Jun 2021 21:27:02 +0000
+Message-ID: <125289.patch.9f9de0069cf3@nixpkgs.nixlore.dev>
 In-Reply-To: <125289@nixpkgs.nixlore.dev>
 References: <125289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125289/commits/29043644b0119bd3c5e695fb90ea5e52b4656045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125289/commits/9f9de0069cf323533375286468e44f134c117234
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/qutebrowser/qutebrowser/releases/tag/v2.2.3
 ---
- pkgs/applications/networking/browsers/qutebrowser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/adblock/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/qutebrowser/default.nix b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-index 15e759c8b625..1f03184eeed4 100644
---- a/pkgs/applications/networking/browsers/qutebrowser/default.nix
-+++ b/pkgs/applications/networking/browsers/qutebrowser/default.nix
-@@ -31,12 +31,12 @@ let
+diff --git a/pkgs/development/python-modules/adblock/default.nix b/pkgs/development/python-modules/adblock/default.nix
+index 8fc697828f0a..59d1f2e4e7a8 100644
+--- a/pkgs/development/python-modules/adblock/default.nix
++++ b/pkgs/development/python-modules/adblock/default.nix
+@@ -8,6 +8,7 @@
+ , openssl
+ , publicsuffix-list
+ , isPy27
++, libiconv
+ , CoreFoundation
+ , Security
+ }:
+@@ -37,7 +38,7 @@ buildPythonPackage rec {
+     ++ (with rustPlatform; [ cargoSetupHook maturinBuildHook ]);
  
- in mkDerivationWith python3Packages.buildPythonApplication rec {
-   pname = "qutebrowser";
--  version = "2.2.2";
-+  version = "2.2.3";
+   buildInputs = [ openssl ]
+-    ++ lib.optionals stdenv.isDarwin [ CoreFoundation Security ];
++    ++ lib.optionals stdenv.isDarwin [ libiconv CoreFoundation Security ];
  
-   # the release tarballs are different from the git checkout!
-   src = fetchurl {
-     url = "https://github.com/qutebrowser/qutebrowser/releases/download/v${version}/${pname}-${version}.tar.gz";
--    sha256 = "11vjp20gzmdjj09b7wxzn7ar6viih0bk76y618yqsyqqkffylmbq";
-+    sha256 = "sha256-BoP168jxj94nvkrcgC83fPw/TPRsI2PbCooqzWNF62I=";
+   PSL_PATH = "${publicsuffix-list}/share/publicsuffix/public_suffix_list.dat";
+ 
+@@ -49,7 +50,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python wrapper for Brave's adblocking library, which is written in Rust";
+     homepage = "https://github.com/ArniDagur/python-adblock/";
+-    maintainers = with maintainers; [ petabyteboy ];
++    maintainers = with maintainers; [ petabyteboy dotlambda ];
+     license = with licenses; [ asl20 mit ];
    };
- 
-   # Needs tox
+ }
