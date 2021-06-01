@@ -1,71 +1,31 @@
-From: "be7a" <bela.stoyan@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pferd: init at 3.0.1
-Date: Tue, 01 Jun 2021 11:47:16 +0000
-Message-ID: <125210.patch.793616b5e65a@nixpkgs.nixlore.dev>
-In-Reply-To: <125210@nixpkgs.nixlore.dev>
-References: <125210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-flashback: add module support to gnome-panel for installing applets
+Date: Tue, 01 Jun 2021 11:50:33 +0000
+Message-ID: <125180.rc643029989@nixpkgs.nixlore.dev>
+In-Reply-To: <125180.patch.6bcd4fe4effb@nixpkgs.nixlore.dev>
+References: <125180@nixpkgs.nixlore.dev> <125180.patch.6bcd4fe4effb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125210/commits/793616b5e65a4682491b28160b6c7aff5694decf
-X-GitHub-Login: 0xbe7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125180#discussion_r643029989
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/pferd/default.nix | 32 +++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 34 insertions(+)
- create mode 100644 pkgs/tools/misc/pferd/default.nix
+> diff --git a/pkgs/desktops/gnome/misc/gnome-panel/default.nix b/pkgs/desktops/gnome/misc/gnome-panel/default.nix
+> @@ -32,6 +32,8 @@ stdenv.mkDerivation rec {
+>      hash = "sha256-nxNQde3GZs8rnKkd41xnA+KxdxwQp3B0FPtlbCilmzs=";
+>    };
+>  
+> +  patches = [ ./modulesdir-env-var.patch ];
 
-diff --git a/pkgs/tools/misc/pferd/default.nix b/pkgs/tools/misc/pferd/default.nix
-new file mode 100644
-index 000000000000..38d7355e946d
---- /dev/null
-+++ b/pkgs/tools/misc/pferd/default.nix
-@@ -0,0 +1,32 @@
-+{ lib
-+, python3Packages
-+, fetchFromGitHub
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "pferd";
-+  version = "3.0.1";
-+  format = "pyproject";
-+
-+  src = fetchFromGitHub {
-+    owner = "Garmelon";
-+    repo = "PFERD";
-+    rev = "v${version}";
-+    sha256 = "1s0z8yajy3n194pnlqb48hy2n5qvhkzwbpksrdyds79vfq0b9rdl";
-+  };
-+
-+  propagatedBuildInputs = with python3Packages; [
-+    aiohttp
-+    beautifulsoup4
-+    rich
-+    keyring
-+    certifi
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/Garmelon/PFERD";
-+    description = "Tool for downloading course-related files from ILIAS";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ _0xbe7a ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 519ed2700adb..8d5e194be1be 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -860,6 +860,8 @@ in
- 
-   metapixel = callPackage ../tools/graphics/metapixel { };
- 
-+  pferd = callPackage ../tools/misc/pferd {};
-+
-   quich = callPackage ../tools/misc/quich { } ;
- 
-   tfk8s = callPackage ../tools/misc/tfk8s { };
+As the bot suggests:
+
+```suggestion
+  patches = [
+    # Load modules from path in `NIX_GNOME_PANEL_MODULESDIR` environment variable
+    # instead of gnome-panel’s libdir so that the NixOS module can make gnome-panel
+    # load modules from other packages as well.
+    ./modulesdir-env-var.patch
+  ];
+```
