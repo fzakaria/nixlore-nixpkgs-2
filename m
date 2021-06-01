@@ -1,34 +1,38 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <cpcloud@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openimageio2: add giflib dependency
-Date: Tue, 01 Jun 2021 17:11:29 +0000
-Message-ID: <125258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openimageio2: add giflib dependency
+Date: Tue, 01 Jun 2021 17:11:30 +0000
+Message-ID: <125258.patch.c8ec847d487c@nixpkgs.nixlore.dev>
+In-Reply-To: <125258@nixpkgs.nixlore.dev>
+References: <125258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125258/commits/c8ec847d487c3685f898a1b92ca8ea109de472d1
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- openimageio2: add giflib dependency
-
-###### Motivation for this change
-
-This PR adds a `giflib` dependency to OpenImageIO, to enable reading GIFs.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125258
-base-commit: 1508c220f98d3166c8b4fda94a409e1c3a11cf79
+ pkgs/applications/graphics/openimageio/2.x.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/graphics/openimageio/2.x.nix b/pkgs/applications/graphics/openimageio/2.x.nix
+index 5982e4abe0f7..771af5133561 100644
+--- a/pkgs/applications/graphics/openimageio/2.x.nix
++++ b/pkgs/applications/graphics/openimageio/2.x.nix
+@@ -2,6 +2,7 @@
+ , fetchFromGitHub
+ , boost
+ , cmake
++, giflib
+ , ilmbase
+ , libjpeg
+ , libpng
+@@ -33,6 +34,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     boost
++    giflib
+     ilmbase
+     libjpeg
+     libpng
