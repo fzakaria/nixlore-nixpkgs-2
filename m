@@ -1,27 +1,35 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.junit: init 2.0.2
-Date: Tue, 01 Jun 2021 14:51:36 +0000
-Message-ID: <125218.rc643177737@nixpkgs.nixlore.dev>
-In-Reply-To: <125218.rc643145642@nixpkgs.nixlore.dev>
-References: <125218@nixpkgs.nixlore.dev> <125218.rc643145642@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] radare2: add patch for CVE-2021-32613
+Date: Tue, 01 Jun 2021 14:54:48 +0000
+Message-ID: <125233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125218#discussion_r643177737
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125233
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/junit/junit_alcotest.nix b/pkgs/development/ocaml-modules/junit/junit_alcotest.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +    ];
-> +
-> +    propagatedBuildInputs = [
-> +      junit
-> +      alcotest
-> +    ];
-> +
-> +    doCheck = false; # 2 tests fail: 1) "Test with unexpected exception"; 2) "with wrong result";
+###### Motivation for this change
+https://nvd.nist.gov/vuln/detail/CVE-2021-32613
 
-I don't know. I'm using junit library for reason-native, I actually use [reason-native](https://reason-native.com/) [rely](https://reason-native.com/docs/rely/). The package builds properly. As I'm not using these libraries (ounit and alcotest) and I'm not acquainted with their workings, I'd prefer to leave it as it is for now.
+Notionally a backport of #125066
+
+In the end the adjustments needed were mostly removal of irrelevant hunks in the patch. Included 5e16e2d1c9fe245e4c17005d779fde91ec0b9c05's fix while I was at it.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125233
+base-commit: 1232484e2bbd1c84f968010ea5043a73111f7549
