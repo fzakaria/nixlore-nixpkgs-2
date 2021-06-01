@@ -1,33 +1,17 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdk8: Remove default java.library.path
-Date: Tue, 01 Jun 2021 19:01:50 +0000
-Message-ID: <123708.rc643406206@nixpkgs.nixlore.dev>
-In-Reply-To: <123708.rc643403021@nixpkgs.nixlore.dev>
-References: <123708@nixpkgs.nixlore.dev> <123708.rc643403021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unscd: init at 0.53
+Date: Tue, 01 Jun 2021 19:19:03 +0000
+Message-ID: <124019.c852383329@nixpkgs.nixlore.dev>
+In-Reply-To: <124019@nixpkgs.nixlore.dev>
+References: <124019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123708#discussion_r643406206
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124019#issuecomment-852383329
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/fix-library-path-jdk8.patch b/pkgs/development/compilers/openjdk/fix-library-path-jdk8.patch
-> @@ -0,0 +1,37 @@
-> [...]
-> + #define ENDORSED_DIR    "/lib/endorsed"
-> + 
-> +@@ -437,13 +437,13 @@ void os::init_system_properties_values() {
-> +                                                      strlen(v) + 1 +
-> +                                                      sizeof(SYS_EXT_DIR) + sizeof("/lib/") + strlen(cpu_arch) + sizeof(DEFAULT_LIBPATH) + 1,
-> +                                                      mtInternal);
-> +-    sprintf(ld_library_path, "%s%s" SYS_EXT_DIR "/lib/%s:" DEFAULT_LIBPATH, v, v_colon, cpu_arch);
-> ++    sprintf(ld_library_path, "%s%s", v);
+Hold that.
 
-Um, you may be right. I'm staring at it.
-The JVM properly printed out:
-```
-java.library.path = (null)
-```
-
-Let me test it out.
+@petabyteboy if you're down for a rabbithole, if I set `services.nscd.package = pkgs.unscd;` in `nixos/tests/google-oslogin/server.nix`, the test fails. It seems `unscd` isn't entirely transparent - you're sure it also still picks up custom NSS modules?
