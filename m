@@ -1,29 +1,36 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ruby: jit support
-Date: Tue, 01 Jun 2021 17:20:36 +0000
-Message-ID: <125260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] obs-studio: 26.1.2 -> 27.0.0
+Date: Tue, 01 Jun 2021 17:21:33 +0000
+Message-ID: <125261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125260
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125261
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In this PR: https://github.com/NixOS/nixpkgs/pull/119506 JIT support was disabled by default for ruby. This was done on the basis of the closure size, which grows significantly due to the inclusion of LLVM.
+###### Motivation for this change
 
-There are some questions here:
+> [...]
+> Added support for Wayland on Linux. This includes a new PipeWire capture source when using Wayland
+> [...]
 
-- Do we prioritize closure size or features?
-- Is there a middle ground that ensures we have binary substitution for both camps?
+:eyes:
 
-I understand that some people want to keep closure size down, while others want all the features.
+###### Things done
 
-In the case of @dasJ, it seems like gitlab performance has decreased to an unacceptable level, so for them it's very desirable to have JIT support enabled.
-
-What would be the 'right' decision here? Can we cater for both while having a sane default, or do we have to compromise and choose who has to 'rebuild the (ruby) world'?
-
-As far as I've seen within nixpkgs, typically there's a tendency to enable most or all features. I think that's most common within package management in general. But I might be mistaken and we might have some guidelines on this. I haven't checked, please let me know if there's some guidance.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/125260
+GitHub: https://github.com/NixOS/nixpkgs/pull/125261
+base-commit: 1508c220f98d3166c8b4fda94a409e1c3a11cf79
