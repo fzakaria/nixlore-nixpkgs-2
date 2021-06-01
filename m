@@ -1,34 +1,30 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dockerTools: Fix passthru image tag
-Date: Tue, 01 Jun 2021 12:45:14 +0000
-Message-ID: <125216.patch.ff55c41facaa@nixpkgs.nixlore.dev>
-In-Reply-To: <125216@nixpkgs.nixlore.dev>
-References: <125216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sfm: init at 0.1
+Date: Tue, 01 Jun 2021 12:50:22 +0000
+Message-ID: <125217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125216/commits/ff55c41facaa6812f9cc879a49f6929321881d4f
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125217
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should match the actual image tag.
-This fixes the problem introduced in 00996b5e03f33bebafc2b17c41a175d3726a9bde
-https://github.com/NixOS/nixpkgs/pull/115491#pullrequestreview-672789901
----
- pkgs/build-support/docker/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+[**sfm**](https://github.com/afify/sfm) is a simple file manager for unix-like systems.
 
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 5bbf1b63f2b0..89510cd6330c 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -536,7 +536,7 @@ rec {
-         passthru.layer = layer;
-         passthru.imageTag =
-           if tag != null
--            then lib.toLower tag
-+            then tag
-             else
-               lib.head (lib.strings.splitString "-" (baseNameOf result.outPath));
-         # Docker can't be made to run darwin binaries
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125217
+base-commit: f78c3be0cdd43c92f60d4819645340c51cd9f850
