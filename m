@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frogatto: unstable-2018-12-18 -> unstable-2021-05-24, unbreak
-Date: Tue, 01 Jun 2021 18:11:09 +0000
-Message-ID: <125006.c852340085@nixpkgs.nixlore.dev>
-In-Reply-To: <125006@nixpkgs.nixlore.dev>
-References: <125006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: fix linking errors
+Date: Tue, 01 Jun 2021 18:47:38 +0000
+Message-ID: <124850.c852362342@nixpkgs.nixlore.dev>
+In-Reply-To: <124850@nixpkgs.nixlore.dev>
+References: <124850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125006#issuecomment-852340085
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124850#issuecomment-852362342
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we also need to remove https://github.com/NixOS/nixpkgs/blob/master/pkgs/games/frogatto/default.nix#L37.
+this could also just be related to nixUnstable issues... or my nix-daemon locally is causing me grief.
