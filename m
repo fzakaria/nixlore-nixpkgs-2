@@ -1,27 +1,30 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-flashback: add module support to gnome-panel for installing applets
-Date: Tue, 01 Jun 2021 11:31:43 +0000
-Message-ID: <125180.rc643018535@nixpkgs.nixlore.dev>
-In-Reply-To: <125180.patch.6bcd4fe4effb@nixpkgs.nixlore.dev>
-References: <125180@nixpkgs.nixlore.dev> <125180.patch.6bcd4fe4effb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] k3s: token file
+Date: Tue, 01 Jun 2021 11:35:35 +0000
+Message-ID: <125205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125180#discussion_r643018535
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125205
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/gnome/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
-> @@ -155,15 +155,38 @@ let
-> [...]
-> -            if [ -z $XDG_CURRENT_DESKTOP ]; then
-> -              export XDG_CURRENT_DESKTOP="GNOME-Flashback:GNOME"
-> -            fi
-> -
-> -            export XDG_DATA_DIRS=${wmApplication}/share:${gnomeSession}/share:${gnome-flashback}/share:${gnome-panel}/share:$XDG_DATA_DIRS
-> +          # gnome-panel will only look for applets in a single directory so symlink them into here.
-> +          panelModulesEnv = buildEnv {
-> +            name = "panel-modules-env";
+###### Motivation for this change
 
-probably should include gnome- prefix.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125205
+base-commit: 1c2986bbb806c57f9470bf3231d8da7250ab9091
