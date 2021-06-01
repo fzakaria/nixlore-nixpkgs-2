@@ -1,27 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] Introduce Arcan
-Date: Tue, 01 Jun 2021 13:28:11 +0000
-Message-ID: <123287.rc643102642@nixpkgs.nixlore.dev>
-In-Reply-To: <123287.patch.97f534609018@nixpkgs.nixlore.dev>
-References: <123287@nixpkgs.nixlore.dev> <123287.patch.97f534609018@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jun 2021 13:28:18 +0000
+Message-ID: <123287.rc643102777@nixpkgs.nixlore.dev>
+In-Reply-To: <123287.patch.090000c06422@nixpkgs.nixlore.dev>
+References: <123287@nixpkgs.nixlore.dev> <123287.patch.090000c06422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123287#discussion_r643102642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123287#discussion_r643102777
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/pipeworld/default.nix b/pkgs/applications/window-managers/pipeworld/default.nix
+> diff --git a/pkgs/desktops/durden/default.nix b/pkgs/desktops/durden/default.nix
 > @@ -0,0 +1,66 @@
 > [...]
-> +    # Copy appl's source
-> +    cp -r ./pipeworld/* $out/share/${pname}/
+> +, arcan
+> +, xarcan
+> +}:
 > +
-> +    # Add command
-> +    echo "#!${runtimeShell}
+> +stdenv.mkDerivation rec {
+> +  pname = "durden";
 > +
-> +    exec arcan $out/share/${pname}" > $out/bin/${pname}
-> +    chmod +x $out/bin/${pname}
+> +  version = "0.6.1";
 
-Is this missing a $@?
+```suggestion
+  pname = "durden";
+  version = "0.6.1";
+```
