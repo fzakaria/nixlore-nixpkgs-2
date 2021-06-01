@@ -1,37 +1,41 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_stagit:_0.9.5_=E2=86=92_0.9.6?=
-Date: Tue, 01 Jun 2021 00:48:28 +0000
-Message-ID: <125148.patch.dd068ab0e09f@nixpkgs.nixlore.dev>
-In-Reply-To: <125148@nixpkgs.nixlore.dev>
-References: <125148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] dconf2nix: 0.0.7 -> 0.0.8
+Date: Tue, 01 Jun 2021 00:51:42 +0000
+Message-ID: <125142.c851733844@nixpkgs.nixlore.dev>
+In-Reply-To: <125142@nixpkgs.nixlore.dev>
+References: <125142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125148/commits/dd068ab0e09ffb311d1ab43a25f390497bd26810
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125142#issuecomment-851733844
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/stagit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 125142` at a6a62cb3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/stagit/default.nix b/pkgs/development/tools/stagit/default.nix
-index 85d64890180e..cfbca2025688 100644
---- a/pkgs/development/tools/stagit/default.nix
-+++ b/pkgs/development/tools/stagit/default.nix
-@@ -2,12 +2,12 @@
- 
- stdenv.mkDerivation rec {
-   pname = "stagit";
--  version = "0.9.5";
-+  version = "0.9.6";
- 
-   src = fetchgit {
-     url = "git://git.codemadness.org/stagit";
-     rev = version;
--    sha256 = "1wlx5k0v464fr1ifjv04v7ccwb559s54xpsbxdda4whyx1v0fbq4";
-+    sha256 = "sha256-0vkdxtKZv7LyEHKGPrB4uOI2lD74+haelEanq2sOjkE=";
-   };
- 
-   makeFlags = [ "PREFIX=$(out)" ];
+  2 packages built successfully:
+
+- dconf2nix
+- haskellPackages.dconf2nix
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/haskell-modules/generic-builder.nix:646:3:
+```
+    |
+646 |   meta = { inherit homepage license platforms; }
+    |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 125142` at a6a62cb3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- dconf2nix
+- haskellPackages.dconf2nix
