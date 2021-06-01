@@ -1,15 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpxlab: fix localization
-Date: Tue, 01 Jun 2021 16:07:52 +0000
-Message-ID: <124012.c852248303@nixpkgs.nixlore.dev>
-In-Reply-To: <124012@nixpkgs.nixlore.dev>
-References: <124012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espanso: add runtime dependencies correctly, nixos/espanso remove path hack
+Date: Tue, 01 Jun 2021 17:44:22 +0000
+Message-ID: <123912.r673416122@nixpkgs.nixlore.dev>
+In-Reply-To: <123912@nixpkgs.nixlore.dev>
+References: <123912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124012#issuecomment-852248303
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123912#pullrequestreview-673416122
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #125250 for `release-21.05`.
+Approved.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
