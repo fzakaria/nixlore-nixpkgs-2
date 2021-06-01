@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.adext: 0.4.1 -> 0.4.2
-Date: Tue, 01 Jun 2021 08:46:28 +0000
-Message-ID: <125177.c851948543@nixpkgs.nixlore.dev>
-In-Reply-To: <125177@nixpkgs.nixlore.dev>
-References: <125177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] perl.perl-cross-src: 2021-03-21 -> 1.3.6
+Date: Tue, 01 Jun 2021 08:46:48 +0000
+Message-ID: <125182.c851948791@nixpkgs.nixlore.dev>
+In-Reply-To: <125182@nixpkgs.nixlore.dev>
+References: <125182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125177#issuecomment-851948543
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125182#issuecomment-851948791
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125177` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant
-- python38Packages.adext
-- python38Packages.alarmdecoder
-- python39Packages.adext
-- python39Packages.alarmdecoder
+@OfBorg build pkgsCross.aarch64-multiplatform.perl pkgsCross.x86_64-netbsd.perl
