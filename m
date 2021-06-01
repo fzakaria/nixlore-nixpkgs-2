@@ -1,26 +1,19 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "ztzg" <ztzg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddclient: 3.9.0 -> 3.9.1
-Date: Tue, 01 Jun 2021 18:54:03 +0000
-Message-ID: <125232.rc643401374@nixpkgs.nixlore.dev>
-In-Reply-To: <125232.rc643377870@nixpkgs.nixlore.dev>
-References: <125232@nixpkgs.nixlore.dev> <125232.rc643377870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/lib/make-ext4-fs: Fix: `resize2fs -M' can leave insufficient slack
+Date: Tue, 01 Jun 2021 18:55:00 +0000
+Message-ID: <125121.c852366613@nixpkgs.nixlore.dev>
+In-Reply-To: <125121@nixpkgs.nixlore.dev>
+References: <125121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125232#discussion_r643401374
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125121#issuecomment-852366613
+X-GitHub-Login: ztzg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ddclient/default.nix b/pkgs/tools/networking/ddclient/default.nix
-> @@ -2,11 +2,11 @@
->  
->  perlPackages.buildPerlPackage rec {
->    pname = "ddclient";
-> -  version = "3.9.0";
-> +  version = "3.9.1";
->  
->    src = fetchurl {
->      url = "mirror://sourceforge/ddclient/${pname}-${version}.tar.gz";
+@samueldr, @Mic92: Great; thanks!
 
-@Stunkymonkey can you make a new PR?
+Samuel, given your conclusions, and the fact that I agree with them, I ended up focusing on other things than that ext4 filesystem today.  I am still planning to experiment a bit with the SD image creation scripts, and will keep you posted as soon as I do.
+
+Cheers, -D
