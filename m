@@ -1,36 +1,45 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] warzone2100: fix build
-Date: Tue, 01 Jun 2021 16:00:22 +0000
-Message-ID: <125245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] warzone2100: fix build
+Date: Tue, 01 Jun 2021 16:00:23 +0000
+Message-ID: <125245.patch.302d6b1b8b94@nixpkgs.nixlore.dev>
+In-Reply-To: <125245@nixpkgs.nixlore.dev>
+References: <125245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125245/commits/302d6b1b8b94f2082f9937d04e27c2aaefb93aa2
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 I'm not sure how the build broke[1] or how it worked before, but
 the problem is zip is being used in place of p7zip, which obviously
 fail as the flags have different meanings.
 
 [1]: https://hydra.nixos.org/build/143354937
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change (just this one)
-- [x] Tested execution of all binary files
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125245
-base-commit: 01e24bd0ddf5d8dffd5238e9720a118447721991
+ pkgs/games/warzone2100/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/warzone2100/default.nix b/pkgs/games/warzone2100/default.nix
+index c0707ed5e864..7f2ad875d8cf 100644
+--- a/pkgs/games/warzone2100/default.nix
++++ b/pkgs/games/warzone2100/default.nix
+@@ -3,7 +3,7 @@
+ , fetchurl
+ , cmake
+ , ninja
+-, zip
++, p7zip
+ , pkg-config
+ , asciidoctor
+ , gettext
+@@ -68,7 +68,7 @@ stdenv.mkDerivation rec {
+     pkg-config
+     cmake
+     ninja
+-    zip
++    p7zip
+     asciidoctor
+     gettext
+     shaderc
