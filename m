@@ -1,29 +1,32 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "andreoss" <andreoss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] delve: disable source fortify at runtime
-Date: Tue, 01 Jun 2021 05:10:40 +0000
-Message-ID: <125160.rc642785391@nixpkgs.nixlore.dev>
-In-Reply-To: <125160.patch.c9927ba895f1@nixpkgs.nixlore.dev>
-References: <125160@nixpkgs.nixlore.dev> <125160.patch.c9927ba895f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bibletime: 2.11.2 -> 3.0
+Date: Tue, 01 Jun 2021 05:14:01 +0000
+Message-ID: <125162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125160#discussion_r642785391
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125162
+X-GitHub-Login: andreoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/delve/default.nix b/pkgs/development/tools/delve/default.nix
-> @@ -14,6 +14,16 @@ buildGoPackage rec {
-> [...]
-> +  subPackages = [ "cmd/dlv" ];
-> +
-> +  nativeBuildInputs = [ makeWrapper ];
-> +
-> +  postInstall = ''
-> +    # fortify source breaks build since delve compiles with -O0
-> +    wrapProgram $out/bin/dlv \
-> +      --set "disableHardening" fortify
+###### Motivation for this change
+Update to the newest version
 
-```suggestion
-      --prefix disableHardening " " fortify
-```
+###### Things done
+Bump version & fix build
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125162
+base-commit: f78c3be0cdd43c92f60d4819645340c51cd9f850
