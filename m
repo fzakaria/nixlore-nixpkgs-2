@@ -1,32 +1,42 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.tiehuis.zig: init 0.2.5
-Date: Tue, 01 Jun 2021 22:57:13 +0000
-Message-ID: <125299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.tiehuis.zig: init 0.2.5
+Date: Tue, 01 Jun 2021 22:57:14 +0000
+Message-ID: <125299.patch.23fe2860878f@nixpkgs.nixlore.dev>
+In-Reply-To: <125299@nixpkgs.nixlore.dev>
+References: <125299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125299/commits/23fe2860878f7a9215facb88090d178b5977c345
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-extension init
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125299
-base-commit: d9d422285c2183b68a49c01eda179bd48526e6f2
+ pkgs/misc/vscode-extensions/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 09365d188698..4b8fe2d89d85 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -1016,6 +1016,19 @@ let
+         };
+       };
+ 
++      tiehuis.zig = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "zig";
++          publisher = "tiehuis";
++          version = "0.2.5";
++          sha256 = "sha256-P8Sep0OtdchTfnudxFNvIK+SW++TyibGVI9zd+B5tu4=";
++        };
++        meta = {
++          license = lib.licenses.mit;
++        };
++      };
++
++
+       timonwong.shellcheck = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "shellcheck";
