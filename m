@@ -1,15 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-21.05] kbd: patch paths to decompressors
-Date: Tue, 01 Jun 2021 18:06:54 +0000
-Message-ID: <125143.merged.1622570814@nixpkgs.nixlore.dev>
-In-Reply-To: <125143@nixpkgs.nixlore.dev>
-References: <125143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick6: 6.9.12-12 -> 6.9.12-14
+Date: Tue, 01 Jun 2021 18:07:15 +0000
+Message-ID: <125120.c852337739@nixpkgs.nixlore.dev>
+In-Reply-To: <125120@nixpkgs.nixlore.dev>
+References: <125120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125143
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125120#issuecomment-852337739
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.05 as 890d9c809c3137a23dcea439dee5846534265f40.
+@risicle All of the CVEs left unchecked in the issue you linked just specify version bounds in the form of `< 7.x.x-x`. These are most likely false positives, that don't take upstreams backports of fixes into account. Also the [release notes](https://github.com/ImageMagick/ImageMagick6/releases/tag/6.9.12-14) don't mention any security fixes, but I'm not sure if they would though...
