@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-flashback: add module support to gnome-panel for installing applets
-Date: Tue, 01 Jun 2021 10:47:15 +0000
-Message-ID: <125180.rc642991357@nixpkgs.nixlore.dev>
-In-Reply-To: <125180.rc642889301@nixpkgs.nixlore.dev>
-References: <125180@nixpkgs.nixlore.dev> <125180.rc642889301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kile-wl: unstable-2021-04-22 -> unstable-2021-06-01
+Date: Tue, 01 Jun 2021 10:47:56 +0000
+Message-ID: <125196.rc642991789@nixpkgs.nixlore.dev>
+In-Reply-To: <125196.rc642985587@nixpkgs.nixlore.dev>
+References: <125196@nixpkgs.nixlore.dev> <125196.rc642985587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125180#discussion_r642991357
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125196#discussion_r642991789
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
-> @@ -312,13 +319,20 @@ in
+> diff --git a/pkgs/applications/misc/kile-wl/default.nix b/pkgs/applications/misc/kile-wl/default.nix
+> @@ -2,19 +2,19 @@
 > [...]
-> +            pathsToLink = [ "/share" "/lib/gnome-panel/modules" ];
-> +          };
->          in
->            assert (assertMsg namesAreUnique "Flashback WM names must be unique.");
->            map
->              (wm:
-> -              pkgs.gnome.gnome-flashback.mkSessionForWm {
-> -                inherit (wm) wmName wmLabel wmCommand enableGnomePanel;
+>    src = fetchFromGitLab {
+>      owner = "snakedye";
+>      repo = "kile";
+> -    rev = "b97b9f1e5b33862b33918efaf23fd1c0c5d7058a";
+> -    sha256 = "sha256-97qJd3o8nJt8IX5tyGWtAmJsIv5Gcw1xoBFwxAqk7I8=";
+> +    rev = "5d8dcbdb908e1f8bdc37a731c6e1c5d8c2ace3ba";
+> +    sha256 = "sha256-f3S91Ui6SKcbkmlHqqjlx4M/Te+2no75W3eAVKd769s=";
+>    };
 
-Also please remove the merging into `wm //`. That was really the potentially problematic part.
+yeah sure
