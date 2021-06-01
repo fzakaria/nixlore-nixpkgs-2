@@ -1,31 +1,30 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-21.05] kbd: patch paths to decompressors
-Date: Tue, 01 Jun 2021 00:24:25 +0000
-Message-ID: <125143.c851727442@nixpkgs.nixlore.dev>
-In-Reply-To: <125143@nixpkgs.nixlore.dev>
-References: <125143@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kalk: init at 0.5.4
+Date: Tue, 01 Jun 2021 00:29:05 +0000
+Message-ID: <125145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125143#issuecomment-851727442
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125145
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125143` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built:
+###### Things done
 
-- kbd
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Also ran keymap test.
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-125143/nixpkgs]$ nix-build -A nixosTests.keymap
-/nix/store/17nnacp1yd1i2aad4nh6wfpcjs06xycw-vm-test-run-keymap-azerty
-/nix/store/kgyg59bi0g32pv9im92r9i3imh9r175a-vm-test-run-keymap-bone
-/nix/store/cmid5k3xdsmblk6d6jy2z40nci8z2bwx-vm-test-run-keymap-colemak
-/nix/store/1b4as86bb4znz5ylvagg8whv3rdnkakd-vm-test-run-keymap-dvorak
-/nix/store/971r46rzw06haxks7krgabvsfff4gdnl-vm-test-run-keymap-dvorak-programmer
-/nix/store/a0plqa4ml2wxbj8pa0iygbq4vynb69h2-vm-test-run-keymap-neo
-/nix/store/v4zhk51nnmyhpnhcp6dl4dk57v2w50hf-vm-test-run-keymap-qwertz
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125145
+base-commit: 45ca60b340d8c7a84affb721d4ff9c28e44fccbf
