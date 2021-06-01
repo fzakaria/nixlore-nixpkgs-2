@@ -1,19 +1,19 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qdl: init at unstable-2021-05-06
-Date: Tue, 01 Jun 2021 15:15:04 +0000
-Message-ID: <125188.r673206639@nixpkgs.nixlore.dev>
-In-Reply-To: <125188@nixpkgs.nixlore.dev>
-References: <125188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] delve: disable source fortify at runtime
+Date: Tue, 01 Jun 2021 15:15:23 +0000
+Message-ID: <125164.r673206976@nixpkgs.nixlore.dev>
+In-Reply-To: <125164@nixpkgs.nixlore.dev>
+References: <125164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125188#pullrequestreview-673206639
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125164#pullrequestreview-673206976
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM 👍
+`nixpkgs-review` happy for me, macos 10.15 & nixos x86_64
 
-Reviewed-by: samuelgrf <samuelgrf@users.noreply.github.com>
+Reviewed-by: risicle <risicle@users.noreply.github.com>
