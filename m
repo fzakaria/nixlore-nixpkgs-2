@@ -1,29 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "andreoss" <andreoss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pferd: init at 3.0.1
-Date: Tue, 01 Jun 2021 12:39:43 +0000
-Message-ID: <125210.rc643064119@nixpkgs.nixlore.dev>
-In-Reply-To: <125210.patch.793616b5e65a@nixpkgs.nixlore.dev>
-References: <125210@nixpkgs.nixlore.dev> <125210.patch.793616b5e65a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bibletime: 2.11.2 -> 3.0
+Date: Tue, 01 Jun 2021 12:43:24 +0000
+Message-ID: <125162.rc643066900@nixpkgs.nixlore.dev>
+In-Reply-To: <125162.rc642789230@nixpkgs.nixlore.dev>
+References: <125162@nixpkgs.nixlore.dev> <125162.rc642789230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125210#discussion_r643064119
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125162#discussion_r643066900
+X-GitHub-Login: andreoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pferd/default.nix b/pkgs/tools/misc/pferd/default.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/pkgs/applications/misc/bibletime/default.nix b/pkgs/applications/misc/bibletime/default.nix
+> @@ -1,30 +1,45 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "Garmelon";
-> +    repo = "PFERD";
-> +    rev = "v${version}";
-> +    sha256 = "1s0z8yajy3n194pnlqb48hy2n5qvhkzwbpksrdyds79vfq0b9rdl";
-> +  };
-> +
-> +  propagatedBuildInputs = [
+> +  preConfigure = ''
+>      export CLUCENE_HOME=${clucene_core};
+>      export SWORD_HOME=${sword};
+>    '';
+>  
+> -  cmakeFlags = [ "-DUSE_QT_WEBKIT=ON" "-DCMAKE_BUILD_TYPE=Debug" ];
+> +  cmakeFlags = [
+> +    "-DUSE_QT_WEBKIT=ON"
 
-```suggestion
-  propagatedBuildInputs = with python3.pkgs; [
-```
+@veprbl Removed
