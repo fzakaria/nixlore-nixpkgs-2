@@ -1,44 +1,20 @@
-From: "musfay" <musfay@users.noreply.github.com>
+From: "danieldk" <danieldk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: init at 31.0.0p1
-Date: Tue, 01 Jun 2021 05:47:53 +0000
-Message-ID: <124992.rc642797695@nixpkgs.nixlore.dev>
-In-Reply-To: <124992.rc642148843@nixpkgs.nixlore.dev>
-References: <124992@nixpkgs.nixlore.dev> <124992.rc642148843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform: importCargoLock may accept lockText instead of lockFile as a param
+Date: Tue, 01 Jun 2021 05:56:27 +0000
+Message-ID: <124961.c851839409@nixpkgs.nixlore.dev>
+In-Reply-To: <124961@nixpkgs.nixlore.dev>
+References: <124961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124992#discussion_r642797695
-X-GitHub-Login: musfay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124961#issuecomment-851839409
+X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/android-tools/default.nix b/pkgs/tools/misc/android-tools/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +, protobuf, zlib, gtest, brotli, lz4, zstd, libusb1, pcre2
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "android-tools";
-> +  version = "31.0.0p1";
-> +
-> +  src = fetchurl {
+> so we will have to cpoy `Cargo.lock` to somewhere relative to `sources.nix` during running `nvfetcher`. This could be a workaround, but imagine that you have tons of Rust packages like that to be handled by `nvfetcher`, if we make a copy of each lock file, scattering generated files would be too annoying, i.e. we want to maintain only the `sources.nix`, the monolithic file which contains all we need to create drvs for a set of packages.
 
-> > I don't agree tarballs are opaque as you can reproduce them.
-> 
-> The problem with that is that the reproduction is not transparent and in this case probably not even reproducible at a different point in time.
-> You don't know anything about how CPack was made nor which version of the sources it fetched.
-> Google's repo doesn't have a single "revision" or an equivalent; it's an aggregation of whatever happens to be at the top of a few hundred repos at a certain point in time.
-> It'd only become transparent if the generation was declared in Nix because then you'd have to lock the exact revision and hash of every included repo.
+Thanks for the detailed description of your use case. I think the proposed change would be nicer if it would allow passing in the Cargo lock file as a Nix attrset rather than a TOML string. This would offer a more flexible interface and provide well-formedness guarantees. I am not sure if we could make this work easily:
 
-It makes sense now. Thanks for the definition!
-
-> As I said though, too many repos. I was hoping for, like, 5 which would've been a feasible amount to maintain ourselves.
-
-Yep there is lots of repos. 
-
-> > Is it legally OK if we mirror some of Google's repositories
-> 
-> The APL2 allows you to redistribute source code in any way you like but, why?
-
-Just asked, offtopic.
+* `nvfetcher` would have to convert the lock file to Nix.
+* Nix currently doesn't have a `toTOML` built-in. So, we'd have to use `builtins.toJSON` plus something like `json2toml` from `remarshal` to generate the lock file in the vendor directory. I am not sure if this roundtrip is lossless.
