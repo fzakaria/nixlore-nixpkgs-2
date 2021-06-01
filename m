@@ -1,25 +1,19 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/containers: add storage.conf
-Date: Tue, 01 Jun 2021 22:27:58 +0000
-Message-ID: <125206.rc643524012@nixpkgs.nixlore.dev>
-In-Reply-To: <125206.patch.ea47c2d3dafe@nixpkgs.nixlore.dev>
-References: <125206@nixpkgs.nixlore.dev> <125206.patch.ea47c2d3dafe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpscan: 3.7.5 -> 3.8.17
+Date: Tue, 01 Jun 2021 22:29:15 +0000
+Message-ID: <125293.c852524660@nixpkgs.nixlore.dev>
+In-Reply-To: <125293@nixpkgs.nixlore.dev>
+References: <125293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125206#discussion_r643524012
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125293#issuecomment-852524660
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
-> @@ -48,6 +48,12 @@ in
->        description = "containers.conf configuration";
->      };
->  
-> +    storageConf.settings = mkOption {
+Result of `nixpkgs-review pr 125293` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    storage.settings = mkOption {
-```
-To align this with `registries`. `containersConf` was used so the option wasn't `virtualisation.containers.containers.settings`
+  1 package built:
+
+- wpscan
