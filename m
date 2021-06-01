@@ -1,20 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiohomekit: 0.2.62 -> 0.2.66
-Date: Tue, 01 Jun 2021 08:45:30 +0000
-Message-ID: <124857.c851947809@nixpkgs.nixlore.dev>
-In-Reply-To: <124857@nixpkgs.nixlore.dev>
-References: <124857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: fix linking errors
+Date: Tue, 01 Jun 2021 08:47:55 +0000
+Message-ID: <124850.rc642907369@nixpkgs.nixlore.dev>
+In-Reply-To: <124850.patch.e2b66794a4a3@nixpkgs.nixlore.dev>
+References: <124850@nixpkgs.nixlore.dev> <124850.patch.e2b66794a4a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124857#issuecomment-851947809
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124850#discussion_r642907369
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124857` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+> @@ -14,7 +15,7 @@
+>  
+>  let
+>    inherit (stdenv.hostPlatform) system;
+> -  unwrapped = stdenv.mkDerivation {
+> +  unwrapped = stdenv.mkDerivation rec {
 
-  2 packages built:
-
-- home-assistant
-- python38Packages.aiohomekit
+Some people say that `rec` is an antipattern. I'm not sure what the nixpkgs consensus is.
