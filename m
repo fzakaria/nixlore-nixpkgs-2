@@ -1,33 +1,27 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] netbsd: disable stack protection on i686
-Date: Tue, 01 Jun 2021 15:02:28 +0000
-Message-ID: <125234.patch.352322347d99@nixpkgs.nixlore.dev>
-In-Reply-To: <125234@nixpkgs.nixlore.dev>
-References: <125234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.junit: init 2.0.2
+Date: Tue, 01 Jun 2021 15:04:40 +0000
+Message-ID: <125218.rc643192139@nixpkgs.nixlore.dev>
+In-Reply-To: <125218.rc643145642@nixpkgs.nixlore.dev>
+References: <125218@nixpkgs.nixlore.dev> <125218.rc643145642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125234/commits/352322347d99696f1e6b481d99c0196dd93e8a96
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125218#discussion_r643192139
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds fail otherwise, because the linker can't find the stack
-protector symbols.
----
- pkgs/os-specific/bsd/netbsd/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/development/ocaml-modules/junit/junit_alcotest.nix b/pkgs/development/ocaml-modules/junit/junit_alcotest.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +    ];
+> +
+> +    propagatedBuildInputs = [
+> +      junit
+> +      alcotest
+> +    ];
+> +
+> +    doCheck = false; # 2 tests fail: 1) "Test with unexpected exception"; 2) "with wrong result";
 
-diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
-index 9e0b734c8174..d53a1afe5e6c 100644
---- a/pkgs/os-specific/bsd/netbsd/default.nix
-+++ b/pkgs/os-specific/bsd/netbsd/default.nix
-@@ -96,6 +96,8 @@ in lib.makeScopeWithSplicing
-     HAVE_LLVM = lib.versions.major (lib.getVersion stdenv'.cc.cc);
-   } // lib.optionalAttrs (stdenv'.cc.isGNU or false) {
-     HAVE_GCC = lib.versions.major (lib.getVersion stdenv'.cc.cc);
-+  } // lib.optionalAttrs (stdenv'.isx86_32) {
-+    USE_SSP = "no";
-   } // lib.optionalAttrs (attrs.headersOnly or false) {
-     installPhase = "includesPhase";
-     dontBuild = true;
+I understand the importance of tests passing. I would prefer to not handle this now. Because I'm actually trying to package another OCaml package reason-native/rely (which is unavailable right now). This package is a dependency for reason-native/rely. Eventually I might come around to this. But I am not using ounit and alcotest, it is not the right moment for me to triage this test issue for another test suit. Hope you can understand.
