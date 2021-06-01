@@ -1,66 +1,55 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "xfnw" <xfnw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sfm: init at 0.1
-Date: Tue, 01 Jun 2021 12:50:23 +0000
-Message-ID: <125217.patch.0ac0332ce878@nixpkgs.nixlore.dev>
-In-Reply-To: <125217@nixpkgs.nixlore.dev>
-References: <125217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.dataset: init at 1.5.2
+Date: Tue, 01 Jun 2021 12:51:08 +0000
+Message-ID: <125144.rc643072826@nixpkgs.nixlore.dev>
+In-Reply-To: <125144.rc642776446@nixpkgs.nixlore.dev>
+References: <125144@nixpkgs.nixlore.dev> <125144.rc642776446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125217/commits/0ac0332ce878d7d0c3cf26a12288447edca7b0b6
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125144#discussion_r643072826
+X-GitHub-Login: xfnw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/sfm/default.nix | 27 ++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix        |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/applications/misc/sfm/default.nix
+> diff --git a/pkgs/development/python-modules/dataset/default.nix b/pkgs/development/python-modules/dataset/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    sha256 = "0q7gvs5dnhv2hah784gx2kqxzna20apphbc9k5j9vmxvn4k34ghc";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    sqlalchemy alembic banal
+> +  ];
+> +
+> +  doCheck = false;
 
-diff --git a/pkgs/applications/misc/sfm/default.nix b/pkgs/applications/misc/sfm/default.nix
-new file mode 100644
-index 000000000000..3bbcc939d2fb
---- /dev/null
-+++ b/pkgs/applications/misc/sfm/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, stdenv, fetchFromGitHub, conf ? null }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "sfm";
-+  version = "0.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "afify";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-i4WzYaJKityIt+LPWCbd6UsPBaYoaS397l5BInOXQQA=";
-+  };
-+
-+  configFile = lib.optionalString (conf!=null) (lib.writeText "config.def.h" conf);
-+
-+  postPatch = lib.optionalString (conf!=null) "cp ${configFile} config.def.h";
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = with lib; {
-+    description = "Simple file manager";
-+    homepage = "https://github.com/afify/sfm";
-+    license = licenses.isc;
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ sikmir ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 07af5632d9a7..290acdece8d4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7223,6 +7223,8 @@ in
- 
-   nnn = callPackage ../applications/misc/nnn { };
- 
-+  sfm = callPackage ../applications/misc/sfm { };
-+
-   shfm = callPackage ../applications/misc/shfm { };
- 
-   noise-repellent = callPackage ../applications/audio/noise-repellent { };
+@legendofmiracles the tests seem to try to import a non-existent module named `test.test`
+```
+running build_ext
+0:00:00 load avg: 0.19 Run tests sequentially
+0:00:00 load avg: 0.19 [1/1] test
+test test crashed -- Traceback (most recent call last):
+  File "/nix/store/q6gfck5czr67090pwm53xrdyhpg6bx67-python3-3.8.9/lib/python3.8/test/libregrtest/runtest.py", line 270, in _runtest_inner
+    refleak = _runtest_inner2(ns, test_name)
+  File "/nix/store/q6gfck5czr67090pwm53xrdyhpg6bx67-python3-3.8.9/lib/python3.8/test/libregrtest/runtest.py", line 221, in _runtest_inner2
+    the_module = importlib.import_module(abstest)
+  File "/nix/store/q6gfck5czr67090pwm53xrdyhpg6bx67-python3-3.8.9/lib/python3.8/importlib/__init__.py", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File "<frozen importlib._bootstrap>", line 1014, in _gcd_import
+  File "<frozen importlib._bootstrap>", line 991, in _find_and_load
+  File "<frozen importlib._bootstrap>", line 973, in _find_and_load_unlocked
+ModuleNotFoundError: No module named 'test.test'
+
+test failed
+
+== Tests result: FAILURE ==
+
+1 test failed:
+    test
+
+Total duration: 72 ms
+Tests result: FAILURE
+builder for '/nix/store/ina80yb0m2kk0cnw097m7rmcsr5f3anx-python3.8-dataset-1.5.0.drv' failed with exit code 2
+```
+the tests also add an additional dependency on `nose`, so i am not sure if it is worth it
