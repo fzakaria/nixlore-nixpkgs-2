@@ -1,27 +1,18 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php.packages.deployer: install shell completions
-Date: Tue, 01 Jun 2021 02:23:46 +0000
-Message-ID: <124817.rc642741250@nixpkgs.nixlore.dev>
-In-Reply-To: <124817.rc642381073@nixpkgs.nixlore.dev>
-References: <124817@nixpkgs.nixlore.dev> <124817.rc642381073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform: importCargoLock may accept lockText instead of lockFile as a param
+Date: Tue, 01 Jun 2021 03:33:48 +0000
+Message-ID: <124961.c851779687@nixpkgs.nixlore.dev>
+In-Reply-To: <124961@nixpkgs.nixlore.dev>
+References: <124961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124817#discussion_r642741250
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124961#issuecomment-851779687
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/deployer/default.nix b/pkgs/development/php-packages/deployer/default.nix
-> @@ -11,12 +11,17 @@ mkDerivation rec {
-> [...]
->      mkdir -p $out/bin
->      install -D $src $out/libexec/deployer/deployer.phar
->      makeWrapper ${php}/bin/php $out/bin/dep --add-flags "$out/libexec/deployer/deployer.phar"
-> +
-> +    # fish support currently broken: https://github.com/deployphp/deployer/issues/2527
-> +    installShellCompletion --cmd dep \
-> +      --bash <($out/bin/dep autocomplete --install) \
-> +      --zsh <($out/bin/dep autocomplete --install)
+@danieldk I tested myself and found that cargo will check wether `Cargo.lock` matches the vendor dir itself. Then what's the point of symlinking `Cargo.lock` into the vendor dir and checking it in `cargoSetupPostPatchHook`?
+Edit: git deps are not checked (nor locked by hash), that might be a problem and should be a cargo issue.
 
-Yes. This is listed in documentation... even for `fish` completion. Which explains why `fish` completion doesn't work :disappointed: I only tested the `bash` completion. I have never really dabbled around with `zsh` to know if it is realistic to expect this to actually work or not...
+ref: [cargoSetupPostPatchHook](https://github.com/danieldk/nixpkgs/blob/d3769e43c34fe16a263938c584e6cdc92b18f6d5/pkgs/build-support/rust/hooks/cargo-setup-hook.sh#L45)
