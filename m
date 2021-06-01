@@ -1,32 +1,83 @@
-From: "andreoss" <andreoss@users.noreply.github.com>
+From: "andreoss" <andreoss@sdf.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bibletime: 2.11.2 -> 3.0
-Date: Tue, 01 Jun 2021 05:14:01 +0000
-Message-ID: <125162@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bibletime: 2.11.2 -> 3.0
+Date: Tue, 01 Jun 2021 05:14:02 +0000
+Message-ID: <125162.patch.bfb256b591b9@nixpkgs.nixlore.dev>
+In-Reply-To: <125162@nixpkgs.nixlore.dev>
+References: <125162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125162/commits/bfb256b591b90af3aaf1295f69091e1b41dc6586
 X-GitHub-Login: andreoss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to the newest version
-
-###### Things done
-Bump version & fix build
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125162
-base-commit: f78c3be0cdd43c92f60d4819645340c51cd9f850
+ pkgs/applications/misc/bibletime/default.nix | 37 +++++++++++++-------
+ 1 file changed, 24 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/applications/misc/bibletime/default.nix b/pkgs/applications/misc/bibletime/default.nix
+index eb909155e4e1..aae4a960a371 100644
+--- a/pkgs/applications/misc/bibletime/default.nix
++++ b/pkgs/applications/misc/bibletime/default.nix
+@@ -1,36 +1,47 @@
+ { lib, mkDerivation, fetchurl, cmake, pkg-config, sword, boost, clucene_core
+-, qtbase, qttools, qtsvg, qtwebkit
+-}:
++, qtbase, qttools, qtsvg, perlPackages, docbook_xml_dtd_45
++, docbook_xsl_ns }:
+ 
+ mkDerivation rec {
+ 
+-  version = "2.11.2";
++  version = "3.0";
+ 
+   pname = "bibletime";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/bibletime/${pname}-${version}.tar.xz";
+-    sha256 = "1s5bvmwbz1gyp3ml8sghpc00h8nhdvx2iyq96iri30kwx1y1jy6i";
++    url =
++      "https://github.com/bibletime/bibletime/releases/download/v${version}/${pname}-${version}.tar.xz";
++    sha256 = "08i6nb9a7z0jpsq76q0kr62hw6ph9chqjpjcvkimbcj4mmifzgnn";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkg-config ];
++  nativeBuildInputs = [ cmake pkg-config docbook_xml_dtd_45 ];
+   buildInputs = [
+-   sword boost clucene_core
+-   qtbase qttools qtsvg qtwebkit
+- ];
+-
+-  preConfigure =  ''
++    sword
++    boost
++    clucene_core
++    qtbase
++    qttools
++    qtsvg
++    perlPackages.Po4a
++  ];
++
++  preConfigure = ''
+     export CLUCENE_HOME=${clucene_core};
+     export SWORD_HOME=${sword};
+   '';
+ 
+-  cmakeFlags = [ "-DUSE_QT_WEBKIT=ON" "-DCMAKE_BUILD_TYPE=Debug" ];
++  cmakeFlags = [
++    "-DBUILD_HOWTO_PDF=OFF"
++    "-DBUILD_HANDBOOK_PDF=OFF"
++    "-DBT_DOCBOOK_XSL_HTML_CHUNK_XSL=${docbook_xsl_ns}/share/xml/docbook-xsl-ns/html/chunk.xsl"
++    "-DBT_DOCBOOK_XSL_PDF_DOCBOOK_XSL=${docbook_xsl_ns}/share/xml/docbook-xsl-ns/html/chunk.xsl"
++  ];
+ 
+   meta = {
+     description = "A Qt4 Bible study tool";
+     homepage = "http://www.bibletime.info/";
+     platforms = lib.platforms.linux;
+-    license = lib.licenses.gpl2;
++    license = lib.licenses.gpl2Plus;
+     maintainers = [ lib.maintainers.piotr ];
+   };
+ }
