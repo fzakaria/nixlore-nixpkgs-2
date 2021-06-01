@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zthrottle: init
-Date: Tue, 01 Jun 2021 07:55:59 +0000
-Message-ID: <124523.merged.1622534159@nixpkgs.nixlore.dev>
-In-Reply-To: <124523@nixpkgs.nixlore.dev>
-References: <124523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiopvpc: 2.0.2 -> 2.1.2
+Date: Tue, 01 Jun 2021 09:46:51 +0000
+Message-ID: <124116.c851989072@nixpkgs.nixlore.dev>
+In-Reply-To: <124116@nixpkgs.nixlore.dev>
+References: <124116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124523
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124116#issuecomment-851989072
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b814fec724d072a0a3221cdb0675fe334db49f1.
+Result of `nixpkgs-review pr 124116` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant
+- python38Packages.aiopvpc
+- python39Packages.aiopvpc
