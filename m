@@ -1,32 +1,35 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions: allowAliases should default to true if unset
-Date: Tue, 01 Jun 2021 17:25:58 +0000
-Message-ID: <125263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions: allowAliases should default to true if unset
+Date: Tue, 01 Jun 2021 17:25:59 +0000
+Message-ID: <125263.patch.4f0cf23ea306@nixpkgs.nixlore.dev>
+In-Reply-To: <125263@nixpkgs.nixlore.dev>
+References: <125263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125263/commits/4f0cf23ea3067493b93cc422d52f9bc10abc1e04
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Make this use of config.allowAliases consistent with every other use
+in the tree.
 
-Make this use of `config.allowAliases` consistent with every other use in the tree.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125263
-base-commit: 1508c220f98d3166c8b4fda94a409e1c3a11cf79
+ pkgs/desktops/gnome/extensions/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/desktops/gnome/extensions/default.nix b/pkgs/desktops/gnome/extensions/default.nix
+index 1ca9a57eb990..0e1167561ebe 100644
+--- a/pkgs/desktops/gnome/extensions/default.nix
++++ b/pkgs/desktops/gnome/extensions/default.nix
+@@ -62,7 +62,7 @@ in rec {
+   gnomeExtensions = lib.recurseIntoAttrs (
+     (mapReadableNames (produceExtensionsList "40"))
+     // (callPackage ./manuallyPackaged.nix {})
+-    // lib.optionalAttrs (config.allowAliases or false) {
++    // lib.optionalAttrs (config.allowAliases or true) {
+       unite-shell = gnomeExtensions.unite; # added 2021-01-19
+       arc-menu = gnomeExtensions.arcmenu; # added 2021-02-14
+ 
