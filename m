@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "a12l" <a12l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.garages-amsterdam: init at 2.1.0
-Date: Tue, 01 Jun 2021 16:27:44 +0000
-Message-ID: <123177.merged.1622564864@nixpkgs.nixlore.dev>
-In-Reply-To: <123177@nixpkgs.nixlore.dev>
-References: <123177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Introduce Arcan
+Date: Tue, 01 Jun 2021 23:52:23 +0000
+Message-ID: <123287.rc643558623@nixpkgs.nixlore.dev>
+In-Reply-To: <123287.rc642106874@nixpkgs.nixlore.dev>
+References: <123287@nixpkgs.nixlore.dev> <123287.rc642106874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123177
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123287#discussion_r643558623
+X-GitHub-Login: a12l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38e88107f6e8dd0e2d88ca595e2131b96027e53a.
+> diff --git a/pkgs/applications/window-managers/pipeworld/default.nix b/pkgs/applications/window-managers/pipeworld/default.nix
+> @@ -22,15 +16,21 @@ stdenv.mkDerivation rec {
+> [...]
+>    applRoot = pname;
+>  
+> -  buildInputs = [
+> -    arcan
+> -    xarcan
+> -  ];
+> +  buildInputs = [ arcan xarcan ];
+> +
+
+Done
