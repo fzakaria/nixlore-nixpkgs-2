@@ -1,42 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bibletime: 2.11.2 -> 3.0
-Date: Tue, 01 Jun 2021 05:34:04 +0000
-Message-ID: <125162.c851824739@nixpkgs.nixlore.dev>
-In-Reply-To: <125162@nixpkgs.nixlore.dev>
-References: <125162@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wal-g: 0.2.21 -> 1.0
+Date: Tue, 01 Jun 2021 05:34:06 +0000
+Message-ID: <125163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125162#issuecomment-851824739
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125163
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125162` at 7c285ec8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+###### Motivation for this change
+https://github.com/wal-g/wal-g/releases/tag/v1.0
 
-- bibletime
+###### Things done
 
-  2 suggestions:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-docbook_xml_dtd_45 is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/applications/misc/bibletime/default.nix:18:3:
-```
-   |
-18 |   buildInputs = [
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/misc/bibletime/default.nix:48:5:
-```
-   |
-48 |     license = lib.licenses.gpl2;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125163
+base-commit: e88a7a6473bd3eb0c6e90bdb675f3c51983c99bc
