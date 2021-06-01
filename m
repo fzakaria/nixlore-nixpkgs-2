@@ -1,30 +1,69 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kiln: init at 0.2.1
-Date: Tue, 01 Jun 2021 18:15:20 +0000
-Message-ID: <125268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kiln: init at 0.2.1
+Date: Tue, 01 Jun 2021 18:15:21 +0000
+Message-ID: <125268.patch.40888fda3189@nixpkgs.nixlore.dev>
+In-Reply-To: <125268@nixpkgs.nixlore.dev>
+References: <125268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125268/commits/40888fda31896a5d43ba77380fb6df42890d8e83
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[**kiln**](https://git.sr.ht/~adnano/kiln) is a simple static site generator for Gemini.
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125268
-base-commit: 593494c220f9a64142437442d28cf5bb1423b9e9
+ pkgs/applications/misc/kiln/default.nix | 30 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/misc/kiln/default.nix
+
+diff --git a/pkgs/applications/misc/kiln/default.nix b/pkgs/applications/misc/kiln/default.nix
+new file mode 100644
+index 000000000000..dfa114f446a1
+--- /dev/null
++++ b/pkgs/applications/misc/kiln/default.nix
+@@ -0,0 +1,30 @@
++{ lib, buildGoModule, fetchFromSourcehut, scdoc }:
++
++buildGoModule rec {
++  pname = "kiln";
++  version = "0.2.1";
++
++  src = fetchFromSourcehut {
++    owner = "~adnano";
++    repo = pname;
++    rev = version;
++    hash = "sha256-c6ed62Nn++qw+U/DCiYeGwF77YsBxexWKZ7UQ3LE4fI=";
++  };
++
++  nativeBuildInputs = [ scdoc ];
++
++  vendorSha256 = "sha256-bMpzebwbVHAbBtw0uuGyWd4wnM9z6tlsEQN4S/iucgk=";
++
++  installPhase = ''
++    runHook preInstall
++    make PREFIX=$out install
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "A simple static site generator for Gemini";
++    homepage = "https://git.sr.ht/~adnano/kiln";
++    license = licenses.mit;
++    maintainers = with maintainers; [ sikmir ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5ff5b177760c..7a0c396e5e48 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25077,6 +25077,8 @@ in
+ 
+   kile-wl = callPackage ../applications/misc/kile-wl { };
+ 
++  kiln = callPackage ../applications/misc/kiln { };
++
+   kubernetes-helm = callPackage ../applications/networking/cluster/helm { };
+ 
+   wrapHelm = callPackage ../applications/networking/cluster/helm/wrapper.nix { };
