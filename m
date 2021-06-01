@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: add patches for CVE-2021-22897, CVE-2021-22898 & CVE-2021-22901
-Date: Tue, 01 Jun 2021 14:59:18 +0000
-Message-ID: <124982.c852196346@nixpkgs.nixlore.dev>
-In-Reply-To: <124982@nixpkgs.nixlore.dev>
-References: <124982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cacerts: Make updater script aware of the nss_latest attribute
+Date: Tue, 01 Jun 2021 15:17:11 +0000
+Message-ID: <124969.rc643203202@nixpkgs.nixlore.dev>
+In-Reply-To: <124969.rc642568602@nixpkgs.nixlore.dev>
+References: <124969@nixpkgs.nixlore.dev> <124969.rc642568602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124982#issuecomment-852196346
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124969#discussion_r643203202
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did we consider leaving an older version of curl just for darwin?
+> diff --git a/pkgs/data/misc/cacert/update.sh b/pkgs/data/misc/cacert/update.sh
+> @@ -20,7 +28,7 @@ BASEDIR="$(dirname "$0")/../../../.."
+>  
+>  
+>  CURRENT_PATH=$(nix-build --no-out-link -A cacert.out)
+> -PATCHED_PATH=$(nix-build --no-out-link -E "with import $BASEDIR {}; (cacert.overrideAttrs (_: { inherit (nss) src version; })).out")
+> +PATCHED_PATH=$(nix-build --no-out-link -E "with import $BASEDIR {}; let nss_pkg = pkgs.nss_latest or pkgs.nss; in (cacert.overrideAttrs (_: { inherit (nss_pkg) src version; })).out")
+
+Agreed.
