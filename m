@@ -1,44 +1,35 @@
-From: "fortuneteller2k" <lythe1107@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] papirus-icon-theme: 20210501 -> 20210601
-Date: Tue, 01 Jun 2021 17:22:46 +0000
-Message-ID: <125262.patch.886bb2388a12@nixpkgs.nixlore.dev>
-In-Reply-To: <125262@nixpkgs.nixlore.dev>
-References: <125262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbt: 1.5.1 -> 1.5.3
+Date: Tue, 01 Jun 2021 17:24:33 +0000
+Message-ID: <125251.c852303786@nixpkgs.nixlore.dev>
+In-Reply-To: <125251@nixpkgs.nixlore.dev>
+References: <125251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125262/commits/886bb2388a120a927052846ae1868883be95e316
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125251#issuecomment-852303786
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/icons/papirus-icon-theme/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 125251` at 7c742935 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/data/icons/papirus-icon-theme/default.nix b/pkgs/data/icons/papirus-icon-theme/default.nix
-index bd9ab1bb77b3..e7543aff6668 100644
---- a/pkgs/data/icons/papirus-icon-theme/default.nix
-+++ b/pkgs/data/icons/papirus-icon-theme/default.nix
-@@ -2,18 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "papirus-icon-theme";
--  version = "20210501";
-+  version = "20210601";
- 
-   src = fetchFromGitHub {
-     owner = "PapirusDevelopmentTeam";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-3KH0oLeCev7WuoIOh4KBTiHTn2/aQlVrW5dpO+LSRT4=";
-+    sha256 = "sha256-AX51udzIv/DO0n8ba2Gm6Leikep6x4tgUuRUdPX/Cds=";
-   };
- 
--  nativeBuildInputs = [
--    gtk3
--  ];
-+  nativeBuildInputs = [ gtk3 ];
- 
-   propagatedBuildInputs = [
-     pantheon.elementary-icon-theme
+  1 package failed to build:
+
+- sbt-with-scala-native <https://gist.github.com/8b0e5f64b332cbad2d1f107264ab045e>
+
+  1 package built successfully:
+
+- sbt (simpleBuildTool)
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 125251` at 7c742935 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- sbt (simpleBuildTool)
+- sbt-with-scala-native
