@@ -1,13 +1,13 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.qiskit: 0.25.0 -> 0.26.2
-Date: Tue, 01 Jun 2021 14:54:57 +0000
-Message-ID: <121606.rc643182324@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jun 2021 20:27:41 +0000
+Message-ID: <121606.rc643456530@nixpkgs.nixlore.dev>
 In-Reply-To: <121606.rc642372292@nixpkgs.nixlore.dev>
 References: <121606@nixpkgs.nixlore.dev> <121606.rc642372292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121606#discussion_r643182324
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121606#discussion_r643456530
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +, qiskit-nature ? null
 > +, qiskit-optimization ? null
 
-These packages (-finance, -ml, -nature, -optimization) aren't in nixpkgs yet, though they are available in my NUR https://github.com/drewrisinger/nur-packages. I was trying to leave them out of this PR to make it easier to review, and add them in later. I can remove the optional packages for now if you prefer.
+I guess it makes sense to leave them out cause it's almost as easy to override `propagatedBuildInputs`.
