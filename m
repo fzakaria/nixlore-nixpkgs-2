@@ -1,19 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] httpx: 1.0.8 -> 1.0.9
-Date: Tue, 01 Jun 2021 12:27:56 +0000
-Message-ID: <125209.c852083952@nixpkgs.nixlore.dev>
-In-Reply-To: <125209@nixpkgs.nixlore.dev>
-References: <125209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/docker: pass tlsVerify to support http registries
+Date: Tue, 01 Jun 2021 12:28:41 +0000
+Message-ID: <125211.rc643056090@nixpkgs.nixlore.dev>
+In-Reply-To: <125211.patch.ab4649e9d11f@nixpkgs.nixlore.dev>
+References: <125211@nixpkgs.nixlore.dev> <125211.patch.ab4649e9d11f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125209#issuecomment-852083952
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125211#discussion_r643056090
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125209` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+> @@ -86,6 +86,8 @@ rec {
+>      , finalImageName ? imageName
+>        # This used to set a tag to the pulled image
+>      , finalImageTag ? "latest"
+> +      # This is used to disable skopeo tls fetch
 
-  1 package built:
-
-- httpx
+```suggestion
+      # This is used to disable TLS certificate verification, allowing access to http registries on (hopefully) trusted networks
+```
