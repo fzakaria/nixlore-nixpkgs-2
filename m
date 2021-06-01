@@ -1,32 +1,30 @@
-From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/pam: use new plasma5Packages, fixes #124973
-Date: Tue, 01 Jun 2021 13:30:16 +0000
-Message-ID: <125224.patch.437b2bfe1823@nixpkgs.nixlore.dev>
-In-Reply-To: <125224@nixpkgs.nixlore.dev>
-References: <125224@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] changelog: fix typo
+Date: Tue, 01 Jun 2021 13:46:14 +0000
+Message-ID: <125225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125224/commits/437b2bfe1823368c249dfe57604d139472642d89
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125225
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 61654ca131c1431b172cc0464c83227c40331e16)
----
- nixos/modules/security/pam.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/nixos/modules/security/pam.nix b/nixos/modules/security/pam.nix
-index b5bd22f6ba7b..3cde7e951551 100644
---- a/nixos/modules/security/pam.nix
-+++ b/nixos/modules/security/pam.nix
-@@ -965,7 +965,7 @@ in
-         mr ${pkgs.apparmor-pam}/lib/security/pam_apparmor.so,
-       '' +
-       optionalString (isEnabled (cfg: cfg.enableKwallet)) ''
--        mr ${pkgs.plasma5.kwallet-pam}/lib/security/pam_kwallet5.so,
-+        mr ${pkgs.plasma5Packages.kwallet-pam}/lib/security/pam_kwallet5.so,
-       '' +
-       optionalString config.virtualisation.lxc.lxcfs.enable ''
-         mr ${pkgs.lxc}/lib/security/pam_cgfs.so
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125225
+base-commit: 5224314a6cf20f387cc418ed44a2f220026d4910
