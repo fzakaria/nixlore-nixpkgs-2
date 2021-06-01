@@ -1,41 +1,27 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] innernet: 1.3.0 -> 1.3.1
-Date: Tue, 01 Jun 2021 11:59:51 +0000
-Message-ID: <125212.patch.567ad1660aa2@nixpkgs.nixlore.dev>
-In-Reply-To: <125212@nixpkgs.nixlore.dev>
-References: <125212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-flashback: add module support to gnome-panel for installing applets
+Date: Tue, 01 Jun 2021 12:00:27 +0000
+Message-ID: <125180.rc643036576@nixpkgs.nixlore.dev>
+In-Reply-To: <125180.patch.6bcd4fe4effb@nixpkgs.nixlore.dev>
+References: <125180@nixpkgs.nixlore.dev> <125180.patch.6bcd4fe4effb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125212/commits/567ad1660aa2a863b8998357a60398f1f5f9a1bf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125180#discussion_r643036576
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/innernet/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/desktops/gnome/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
+> @@ -155,15 +155,39 @@ let
+> [...]
+> +          };
+>  
+> -            exec ${gnome-session}/bin/gnome-session --session=gnome-flashback-${wmName} "$@"
+> -          '';
+> +          executable = stdenv.mkDerivation {
+> +            name = "gnome-flashback-${wmName}";
+> +            nativeBuildInputs = [ glib wrapGAppsHook ];
+> +            buildInputs = [ gnome-panel gnome-flashback ] ++ panelModulePackages;
 
-diff --git a/pkgs/tools/networking/innernet/default.nix b/pkgs/tools/networking/innernet/default.nix
-index f260f1be5e04..7bedbb3a6dc5 100644
---- a/pkgs/tools/networking/innernet/default.nix
-+++ b/pkgs/tools/networking/innernet/default.nix
-@@ -2,15 +2,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "innernet";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "tonarino";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-WqUkl9NZMMQJknASadLJz3CslrplGuXLrlv6fiwWFoI=";
-+    sha256 = "sha256-Tnwq86gAbi24O8/26134gJCf9+wol1zma980t9iHEKY=";
-   };
--  cargoSha256 = "sha256-mexiI9EHL2L4RNXCk133vriI5IGpdxLVy6xnBIqEH30=";
-+  cargoSha256 = "sha256-Wy+i1lmXpsy0Sy0GF5XUfXsLQHeV7cQo9nUxUEFnHOU=";
- 
-   nativeBuildInputs = with llvmPackages; [
-     llvm
+The panel & panelModulePackages are still here unconditionally.
