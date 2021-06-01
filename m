@@ -1,13 +1,13 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jdk8: Remove default java.library.path
-Date: Tue, 01 Jun 2021 19:46:38 +0000
-Message-ID: <123708.rc643432817@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jun 2021 21:44:20 +0000
+Message-ID: <123708.rc643499376@nixpkgs.nixlore.dev>
 In-Reply-To: <123708.rc643403021@nixpkgs.nixlore.dev>
 References: <123708@nixpkgs.nixlore.dev> <123708.rc643403021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123708#discussion_r643432817
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123708#discussion_r643499376
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +-    sprintf(ld_library_path, "%s%s" SYS_EXT_DIR "/lib/%s:" DEFAULT_LIBPATH, v, v_colon, cpu_arch);
 > ++    sprintf(ld_library_path, "%s%s", v);
 
-Okay looks like it just ends up nulling out the string.
-http://cpp.sh/2nfe6
-
-Luckily that does what we want lol.
-We should fix this though for correctness
+It depends on the contents of uninitialised memory, so it could do nasty things if that uninitialised memory happens to contain an unfortunate address (i.e. we can't assume it will result in null). We definitely should fix it :)
