@@ -1,17 +1,15 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] synapse: 1.34.0 -> 1.35.0
-Date: Tue, 01 Jun 2021 14:23:54 +0000
-Message-ID: <124407.c852168244@nixpkgs.nixlore.dev>
-In-Reply-To: <124407@nixpkgs.nixlore.dev>
-References: <124407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python3Packages.pyroute2: 0.5.18 -> 0.6.1
+Date: Tue, 01 Jun 2021 14:36:25 +0000
+Message-ID: <124079.merged.1622558185@nixpkgs.nixlore.dev>
+In-Reply-To: <124079@nixpkgs.nixlore.dev>
+References: <124079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124407#issuecomment-852168244
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124079
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Might be worth to create a follow-up PR that updates our systemd units: https://github.com/matrix-org/synapse/pull/9803/files
-
-I'd like to get #120260 in before making those updates as there will be a lot of merge conflicts otherwise.
+Merged into master as d898fb282710c1be21ae9d9065d9241e6cb7acc7.
