@@ -1,48 +1,27 @@
-From: "fortuneteller2k" <lythe1107@gmail.com>
+From: "devins2518" <devins2518@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] river: 2021-05-07 -> 2021-06-06
-Date: Tue, 01 Jun 2021 10:54:13 +0000
-Message-ID: <125199.patch.e17840d7391c@nixpkgs.nixlore.dev>
-In-Reply-To: <125199@nixpkgs.nixlore.dev>
-References: <125199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kile-wl: unstable-2021-04-22 -> unstable-2021-06-01
+Date: Tue, 01 Jun 2021 10:56:00 +0000
+Message-ID: <125196.rc642996760@nixpkgs.nixlore.dev>
+In-Reply-To: <125196.rc642985587@nixpkgs.nixlore.dev>
+References: <125196@nixpkgs.nixlore.dev> <125196.rc642985587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125199/commits/e17840d7391cd969e62b113a8d5c7a2b617ff1a5
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125196#discussion_r642996760
+X-GitHub-Login: devins2518
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/river/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/applications/misc/kile-wl/default.nix b/pkgs/applications/misc/kile-wl/default.nix
+> @@ -2,19 +2,19 @@
+> [...]
+>    src = fetchFromGitLab {
+>      owner = "snakedye";
+>      repo = "kile";
+> -    rev = "b97b9f1e5b33862b33918efaf23fd1c0c5d7058a";
+> -    sha256 = "sha256-97qJd3o8nJt8IX5tyGWtAmJsIv5Gcw1xoBFwxAqk7I8=";
+> +    rev = "5d8dcbdb908e1f8bdc37a731c6e1c5d8c2ace3ba";
+> +    sha256 = "sha256-f3S91Ui6SKcbkmlHqqjlx4M/Te+2no75W3eAVKd769s=";
+>    };
 
-diff --git a/pkgs/applications/window-managers/river/default.nix b/pkgs/applications/window-managers/river/default.nix
-index 5c02484236c4..6fbcf1b28703 100644
---- a/pkgs/applications/window-managers/river/default.nix
-+++ b/pkgs/applications/window-managers/river/default.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "river";
--  version = "unstable-2021-05-07";
-+  version = "unstable-2021-06-06";
- 
-   src = fetchFromGitHub {
-     owner = "ifreund";
-     repo = pname;
--    rev = "7ffa2f4b9e7abf7d152134f555373c2b63ccfc1d";
--    sha256 = "1z5qjid73lfn654f2k74nwgvpr88fpdfpbzhihybx9cyy1mqfz7j";
-+    rev = "0e9dc089d14e2b5c923d483c62d342af29493cf0";
-+    sha256 = "sha256-2rIZYr9Y+IBrox5MVrPpHeI8OVSXHsMZmcCagsX56lU=";
-     fetchSubmodules = true;
-   };
- 
-@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     runHook preInstall
--    zig build -Drelease-safe -Dtarget=${stdenv.hostPlatform.parsed.cpu.name}-native -Dxwayland -Dman-pages --prefix $out install
-+    zig build -Drelease-safe -Dcpu=baseline -Dxwayland -Dman-pages --prefix $out install
-     runHook postInstall
-   '';
- 
+Fixed in 4d5788b. Also updated the Cargo.lock.
