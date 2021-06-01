@@ -1,23 +1,57 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome-flashback: add module support to gnome-panel for installing applets
-Date: Tue, 01 Jun 2021 09:17:09 +0000
-Message-ID: <125180.rc642929722@nixpkgs.nixlore.dev>
-In-Reply-To: <125180.rc642886306@nixpkgs.nixlore.dev>
-References: <125180@nixpkgs.nixlore.dev> <125180.rc642886306@nixpkgs.nixlore.dev>
+Subject: Cannot `import lldb` in lldb anymore
+Date: Tue, 01 Jun 2021 09:17:56 +0000
+Message-ID: <125183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125180#discussion_r642929722
-X-GitHub-Login: chpatrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125183
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
-> @@ -312,13 +319,20 @@ in
->          let
->            wmNames = map (wm: wm.wmName) flashbackWms;
->            namesAreUnique = lib.unique wmNames == wmNames;
-> +          panelModulesEnv = pkgs.buildEnv {
-> +            name = "gnome-panel-modules";
+**Describe the bug**
+After #111487, `import lldb` in lldb results in a ModuleNotFoundError.
 
-That's what the gnome-panel calls it (`MODULESDIR` not `APPLETSDIR`), maybe there's something else that can be installed this way?
+`vscode-extensions.vadimcn.vscode-lldb` is affected by this issue (#119945)
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. On current master, `nix-shell -p lldb_12` (Seems all versions of `lldb` are affected, but I only checked 11 and 12.)
+2. `lldb`
+3. `script import lldb`, see the error.
+
+**Expected behavior**
+Module successfully imported.
+
+**Additional context**
+Note that in `lldb_12.out`, `lib/python3.8/site-packages/lldb` DOES exist. Not sure why it failed to import.
+
+**Notify maintainers**
+
+@Ericson2314 @lovek323 @7c6f434c @dtzWill @primeos
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.37, NixOS, 21.11.20210528.540dccb (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210503_6d2553a`
+ - channels(root): `"nixos-21.03pre257339.83cbad92d73"`
+ - channels(oxa): `"home-manager"`
+ - nixpkgs: `/nix/store/49d2fsjglqa57cca9cwqy1rzgxcanjjl-source`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+- lldb_12
+- lldb_11
+- vscode-extensions.vadimcn.vscode-lldb
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/125183
