@@ -1,30 +1,40 @@
-From: "Tomahna" <Tomahna@users.noreply.github.com>
+From: "Kevin Rauscher" <kevin.rauscher@tomahna.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] metals: 0.10.3 -> 0.10.4
-Date: Tue, 01 Jun 2021 07:11:12 +0000
-Message-ID: <125172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] metals: 0.10.3 -> 0.10.4
+Date: Tue, 01 Jun 2021 07:11:13 +0000
+Message-ID: <125172.patch.7c6cfaa13c9b@nixpkgs.nixlore.dev>
+In-Reply-To: <125172@nixpkgs.nixlore.dev>
+References: <125172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125172/commits/7c6cfaa13c9b680767e346ca9745cb18ab4e5b59
 X-GitHub-Login: Tomahna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125172
-base-commit: 4542b54abd6ca91b1817294cfb67ccccdb72d3df
+ pkgs/development/tools/metals/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/metals/default.nix b/pkgs/development/tools/metals/default.nix
+index 88bbfda5c73f..b85ca99a9e60 100644
+--- a/pkgs/development/tools/metals/default.nix
++++ b/pkgs/development/tools/metals/default.nix
+@@ -2,7 +2,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "metals";
+-  version = "0.10.3";
++  version = "0.10.4";
+ 
+   deps = stdenv.mkDerivation {
+     name = "${pname}-deps-${version}";
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+     '';
+     outputHashMode = "recursive";
+     outputHashAlgo = "sha256";
+-    outputHash     = "1psmsiwd3xlbrvkdvr2zgs2b66kw8w2jvvqa399g7jhixh2fpbx4";
++    outputHash     = "0pjgnm5argmc92872vblsz0pw2wniggvkw4w2346ps09ybdv9r3q";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
