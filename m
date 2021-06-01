@@ -1,23 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.junit: init 2.0.2
-Date: Tue, 01 Jun 2021 20:29:15 +0000
-Message-ID: <125218.rc643457517@nixpkgs.nixlore.dev>
-In-Reply-To: <125218.rc643402573@nixpkgs.nixlore.dev>
-References: <125218@nixpkgs.nixlore.dev> <125218.rc643402573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Add Plasma Mobile Gear 21.05
+Date: Tue, 01 Jun 2021 20:29:38 +0000
+Message-ID: <125156.rc643457741@nixpkgs.nixlore.dev>
+In-Reply-To: <125156.rc642925351@nixpkgs.nixlore.dev>
+References: <125156@nixpkgs.nixlore.dev> <125156.rc642925351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125218#discussion_r643457517
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125156#discussion_r643457741
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/junit/default.nix b/pkgs/development/ocaml-modules/junit/default.nix
-> @@ -0,0 +1,17 @@
-> +{ lib, fetchFromGitHub, buildDunePackage, ptime, tyxml }:
+> diff --git a/pkgs/applications/graphics/plasma-camera/default.nix b/pkgs/applications/graphics/plasma-camera/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    rev = "d09ec725a6e89128d72c2c58d1a433744a867733";
+> +    sha256 = "082j4xvbx1y7glziwsc3zlvgixhs7pnfbac9lqjdn0kjibycy12b";
+> +  };
 > +
-> +let
-> +  shared = (import ./shared.nix) { inherit lib fetchFromGitHub; };
-> +in
+> +  nativeBuildInputs = [
+> +    cmake
+> +    extra-cmake-modules
+> +    wrapGAppsHook
 
-I don't want to replicate the data because on updates I'd have to touch several files.
+`qtWrapperArgs+=("''${gappsWrapperArgs[@]}")` should do the trick together with `dontWrapGApps = true`.
