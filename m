@@ -1,27 +1,22 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i-pi: init at 2.4.0
-Date: Tue, 01 Jun 2021 20:39:13 +0000
-Message-ID: <125238.rc643463180@nixpkgs.nixlore.dev>
-In-Reply-To: <125238.rc643383596@nixpkgs.nixlore.dev>
-References: <125238@nixpkgs.nixlore.dev> <125238.rc643383596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phosh: 0.10.2 -> 0.11.0
+Date: Tue, 01 Jun 2021 20:41:15 +0000
+Message-ID: <125281.c852431200@nixpkgs.nixlore.dev>
+In-Reply-To: <125281@nixpkgs.nixlore.dev>
+References: <125281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125238#discussion_r643463180
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125281#issuecomment-852431200
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/i-pi/default.nix b/pkgs/development/python-modules/i-pi/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    wrapProgram $out/bin/i-pi \
-> +      --set IPI_ROOT $out
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "A universal force engine";
-> +    license = licenses.gpl3Only;
-> +    homepage = "http://ipi-code.org/";
+Result of `nixpkgs-review pr 125281` at 1fa00db6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The https version is a little bit broken. All the CSS is messed up there (or something like this) and it's not like the http version. Should we still change to https?
+  1 package failed to build:
+
+- phosh <https://gist.github.com/47c79e0a00f03e483a5bd4538bc44435>
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
