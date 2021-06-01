@@ -1,36 +1,31 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.msldap: 0.3.29 -> 0.3.30
-Date: Tue, 01 Jun 2021 15:23:09 +0000
-Message-ID: <125237.patch.552be16fbfd5@nixpkgs.nixlore.dev>
-In-Reply-To: <125237@nixpkgs.nixlore.dev>
-References: <125237@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] i-pi: init at 2.4.0
+Date: Tue, 01 Jun 2021 15:24:35 +0000
+Message-ID: <125238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125237/commits/552be16fbfd5050063ae2d9db9b9d28ffa5d9bc6
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125238
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/msldap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Adds i-PI. This is a molecular dynamics engine for quantum chemistry written python. Part of the packages @markuskowa and me want to merge from markuskowa/NixOS-QChem#56.
 
-diff --git a/pkgs/development/python-modules/msldap/default.nix b/pkgs/development/python-modules/msldap/default.nix
-index 12bfb7d7603e..649276ef252f 100644
---- a/pkgs/development/python-modules/msldap/default.nix
-+++ b/pkgs/development/python-modules/msldap/default.nix
-@@ -12,11 +12,11 @@
- 
- buildPythonPackage rec {
-   pname = "msldap";
--  version = "0.3.29";
-+  version = "0.3.30";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0khwyhylh28qvz35pdckr5fdd82zsybv0xmzlzjbgcv99cyy1a94";
-+    sha256 = "sha256-fX+W1Bq4F0/6DyxWeA6zvoswFQCdDpSk29g7nq1cYYE=";
-   };
- 
-   propagatedBuildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125238
+base-commit: 57baa7efb78d8eda38ca8955bea1f14e144353b8
