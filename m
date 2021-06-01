@@ -1,32 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avocode: 4.14.0 -> 4.14.1
-Date: Tue, 01 Jun 2021 15:51:14 +0000
-Message-ID: <125239.c852236167@nixpkgs.nixlore.dev>
-In-Reply-To: <125239@nixpkgs.nixlore.dev>
-References: <125239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/containerd: improve zfs support
+Date: Tue, 01 Jun 2021 15:56:57 +0000
+Message-ID: <125169.rc643237494@nixpkgs.nixlore.dev>
+In-Reply-To: <125169.patch.f2e4cb7f20bc@nixpkgs.nixlore.dev>
+References: <125169@nixpkgs.nixlore.dev> <125169.patch.f2e4cb7f20bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125239#issuecomment-852236167
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125169#discussion_r643237494
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125239` at 7a8c9be6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/virtualisation/containerd.nix b/nixos/modules/virtualisation/containerd.nix
+> @@ -13,10 +15,21 @@ in
+>  
+>      configFile = lib.mkOption {
+>        default = null;
+> -      description = "path to containerd config file";
+> +      description = ''
+> +       Path to containerd config file.
+> +       Setting this option will override any configuration applied by the settings option.
 
-  1 package built successfully:
+Since this leaves room for user error, having `settings` set, I opine we don't need `configFile` other than for back-compat. Hence, maybe a deprecation + warning is in order?
 
-- avocode
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/graphics/avocode/default.nix:73:3:
-```
-   |
-73 |   installPhase = ''
-   |   ^
-```
+I don't think there is a good way to continue to support both config formats (into eternity).
