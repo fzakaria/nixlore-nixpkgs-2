@@ -1,12 +1,12 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] unscd: init at 0.53
-Date: Tue, 01 Jun 2021 14:43:19 +0000
-Message-ID: <124019.rc643169591@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jun 2021 15:06:41 +0000
+Message-ID: <124019.rc643193930@nixpkgs.nixlore.dev>
 In-Reply-To: <124019.rc637527107@nixpkgs.nixlore.dev>
 References: <124019@nixpkgs.nixlore.dev> <124019.rc637527107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124019#discussion_r643169591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124019#discussion_r643193930
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    })
 > +    ./remove-old-socket.diff
 
-http://lists.busybox.net/pipermail/busybox/2021-June/088866.html
+I have changed the patch to a less invasive workaround and added an extended description, including a link to the upstream discussion. Feel free to re-open if you see any improvements that could be made :)
