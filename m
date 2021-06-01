@@ -1,15 +1,31 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "cmars" <cmars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: fix incorrect use of cargoDeps
-Date: Tue, 01 Jun 2021 15:30:49 +0000
-Message-ID: <125201.merged.1622561449@nixpkgs.nixlore.dev>
-In-Reply-To: <125201@nixpkgs.nixlore.dev>
-References: <125201@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kubebuilder: init at 3.0.1
+Date: Tue, 01 Jun 2021 15:36:09 +0000
+Message-ID: <125242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125201
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125242
+X-GitHub-Login: cmars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb3bb3bdf721dc0230bea9f7de06e3dbd03a30eb.
+###### Motivation for this change
+kubebuilder is a common tool used for developing Kubernetes controllers.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125242
+base-commit: 084456aecdd14d6412193613d6bf689d541f6e2d
