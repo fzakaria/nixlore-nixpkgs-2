@@ -1,39 +1,71 @@
 From: "be7a" <bela.stoyan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: Add Bela Stoyan
-Date: Tue, 01 Jun 2021 11:47:15 +0000
-Message-ID: <125210.patch.326eb72c9d08@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pferd: init at 3.0.1
+Date: Tue, 01 Jun 2021 11:47:16 +0000
+Message-ID: <125210.patch.793616b5e65a@nixpkgs.nixlore.dev>
 In-Reply-To: <125210@nixpkgs.nixlore.dev>
 References: <125210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125210/commits/326eb72c9d083ece498c646d502b783f7ae521da
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125210/commits/793616b5e65a4682491b28160b6c7aff5694decf
 X-GitHub-Login: 0xbe7a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/tools/misc/pferd/default.nix | 32 +++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/tools/misc/pferd/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a0285a5e6e33..3dfc0c65a511 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -64,6 +64,16 @@
-       fingerprint = "F466 A548 AD3F C1F1 8C88  4576 8702 7528 B006 D66D";
-     }];
-   };
-+  _0xbe7a = {
-+    email = "nix@be7a.de";
-+    name = "Bela Stoyan";
-+    github = "0xbe7a";
-+    githubId = 6232980;
-+    keys = [{
-+      longkeyid = "rsa4096/0x6510870A77F49A99";
-+      fingerprint = "2536 9E86 1AA5 9EB7 4C47  B138 6510 870A 77F4 9A99";
-+    }];
+diff --git a/pkgs/tools/misc/pferd/default.nix b/pkgs/tools/misc/pferd/default.nix
+new file mode 100644
+index 000000000000..38d7355e946d
+--- /dev/null
++++ b/pkgs/tools/misc/pferd/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, python3Packages
++, fetchFromGitHub
++}:
++
++python3Packages.buildPythonApplication rec {
++  pname = "pferd";
++  version = "3.0.1";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "Garmelon";
++    repo = "PFERD";
++    rev = "v${version}";
++    sha256 = "1s0z8yajy3n194pnlqb48hy2n5qvhkzwbpksrdyds79vfq0b9rdl";
 +  };
-   _1000101 = {
-     email = "b1000101@pm.me";
-     github = "1000101";
++
++  propagatedBuildInputs = with python3Packages; [
++    aiohttp
++    beautifulsoup4
++    rich
++    keyring
++    certifi
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/Garmelon/PFERD";
++    description = "Tool for downloading course-related files from ILIAS";
++    license = licenses.mit;
++    maintainers = with maintainers; [ _0xbe7a ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 519ed2700adb..8d5e194be1be 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -860,6 +860,8 @@ in
+ 
+   metapixel = callPackage ../tools/graphics/metapixel { };
+ 
++  pferd = callPackage ../tools/misc/pferd {};
++
+   quich = callPackage ../tools/misc/quich { } ;
+ 
+   tfk8s = callPackage ../tools/misc/tfk8s { };
