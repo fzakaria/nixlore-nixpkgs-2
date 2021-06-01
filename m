@@ -1,31 +1,98 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "Phillip Seeber" <phillip.seeber@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] i-pi: init at 2.4.0
-Date: Tue, 01 Jun 2021 15:24:35 +0000
-Message-ID: <125238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] i-pi: init at 2.4.0
+Date: Tue, 01 Jun 2021 15:24:36 +0000
+Message-ID: <125238.patch.c48f92cb146e@nixpkgs.nixlore.dev>
+In-Reply-To: <125238@nixpkgs.nixlore.dev>
+References: <125238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125238/commits/c48f92cb146ee0bee9d1547aa60870d2c8681cde
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Adds i-PI. This is a molecular dynamics engine for quantum chemistry written python. Part of the packages @markuskowa and me want to merge from markuskowa/NixOS-QChem#56.
+i-pi: better meta description, fixing license
 
-###### Things done
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+i-pi: pname lowercase
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125238
-base-commit: 57baa7efb78d8eda38ca8955bea1f14e144353b8
+ .../python-modules/i-pi/default.nix           | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/i-pi/default.nix
+
+diff --git a/pkgs/development/python-modules/i-pi/default.nix b/pkgs/development/python-modules/i-pi/default.nix
+new file mode 100644
+index 000000000000..5f031197978a
+--- /dev/null
++++ b/pkgs/development/python-modules/i-pi/default.nix
+@@ -0,0 +1,41 @@
++{ buildPythonPackage, lib, fetchFromGitHub, gfortran
++, makeWrapper, numpy, pytest, mock, pytest-mock
++} :
++
++buildPythonPackage rec {
++  name = "i-pi";
++  version = "2.4.0";
++
++  src = fetchFromGitHub {
++    owner = "i-pi";
++    repo = "i-pi";
++    rev = "v${version}";
++    sha256 = "0d0ag57aa0fsqjwya27fyj8alimjvlxzgh6hxjqy1k4ap9h3n1cy";
++  };
++
++  nativeBuildInputs = [
++    gfortran
++    makeWrapper
++  ];
++
++  propagatedBuildInputs = [ numpy ];
++
++  checkInputs = [
++    pytest
++    mock
++    pytest-mock
++  ];
++
++  postFixup = ''
++    wrapProgram $out/bin/i-pi \
++      --set IPI_ROOT $out
++  '';
++
++  meta = with lib; {
++    description = "A universal force engine for ab initio and force field driven (path integral) molecular dynamics";
++    license = with licenses; [ gpl3Only mit ];
++    homepage = "http://ipi-code.org/";
++    platforms = platforms.linux;
++    maintainers = [ maintainers.sheepforce ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 372daa630cc7..e54008b85398 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5842,6 +5842,8 @@ in
+ 
+   ipget = callPackage ../applications/networking/ipget { };
+ 
++  i-pi = with python3Packages; toPythonApplication i-pi;
++
+   iptsd = callPackage ../applications/misc/iptsd { };
+ 
+   ipmitool = callPackage ../tools/system/ipmitool {};
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6d5de034b504..55f38219ce8d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3406,6 +3406,8 @@ in {
+ 
+   ipfshttpclient = callPackage ../development/python-modules/ipfshttpclient { };
+ 
++  i-pi = callPackage ../development/python-modules/i-pi { };
++
+   iptools = callPackage ../development/python-modules/iptools { };
+ 
+   ipy = callPackage ../development/python-modules/IPy { };
