@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "yurrriq" <yurrriq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.05]_stagit:_0.9.5_?= =?utf-8?q?=E2=86=92_0.9.6?=
-Date: Tue, 01 Jun 2021 21:37:25 +0000
-Message-ID: <125277.merged.1622583445@nixpkgs.nixlore.dev>
-In-Reply-To: <125277@nixpkgs.nixlore.dev>
-References: <125277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang: 24.0.1 -> 24.0.2
+Date: Tue, 01 Jun 2021 21:42:10 +0000
+Message-ID: <125186.r673604892@nixpkgs.nixlore.dev>
+In-Reply-To: <125186@nixpkgs.nixlore.dev>
+References: <125186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125277
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125186#pullrequestreview-673604892
+X-GitHub-Login: yurrriq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as adfdebe96c8a1d73a1609db4c6749420d138d1e1.
+Approved.
+
+Reviewed-by: yurrriq <yurrriq@users.noreply.github.com>
