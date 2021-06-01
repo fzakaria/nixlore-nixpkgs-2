@@ -1,12 +1,12 @@
 From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnome-flashback: add module support to gnome-panel for installing applets
-Date: Tue, 01 Jun 2021 11:25:49 +0000
-Message-ID: <125180.rc643014991@nixpkgs.nixlore.dev>
-In-Reply-To: <125180.rc643012221@nixpkgs.nixlore.dev>
-References: <125180@nixpkgs.nixlore.dev> <125180.rc643012221@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jun 2021 11:25:51 +0000
+Message-ID: <125180.rc643015015@nixpkgs.nixlore.dev>
+In-Reply-To: <125180.rc643011372@nixpkgs.nixlore.dev>
+References: <125180@nixpkgs.nixlore.dev> <125180.rc643011372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125180#discussion_r643014991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125180#discussion_r643015015
 X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
