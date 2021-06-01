@@ -1,30 +1,31 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] k3s: token file
-Date: Tue, 01 Jun 2021 11:35:35 +0000
-Message-ID: <125205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/k3s: add to environment.systemPackages for adminstration
+Date: Tue, 01 Jun 2021 11:35:36 +0000
+Message-ID: <125205.patch.852739337bd5@nixpkgs.nixlore.dev>
+In-Reply-To: <125205@nixpkgs.nixlore.dev>
+References: <125205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125205/commits/852739337bd5ab4c57fd1eab9e62e76ac2f1a7cc
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125205
-base-commit: 1c2986bbb806c57f9470bf3231d8da7250ab9091
+ nixos/modules/services/cluster/k3s/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
+index 5ab0286a38a8..b5506057db86 100644
+--- a/nixos/modules/services/cluster/k3s/default.nix
++++ b/nixos/modules/services/cluster/k3s/default.nix
+@@ -81,6 +81,8 @@ in
+     # supporting it, or their bundled containerd
+     systemd.enableUnifiedCgroupHierarchy = false;
+ 
++    environment.systemPackages = [ config.services.k3s.package ];
++
+     systemd.services.k3s = {
+       description = "k3s service";
+       after = [ "network.service" "firewall.service" ] ++ (optional cfg.docker "docker.service");
