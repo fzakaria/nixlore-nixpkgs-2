@@ -1,32 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] metals: 0.10.3 -> 0.10.4
-Date: Tue, 01 Jun 2021 19:40:19 +0000
-Message-ID: <125278.c852396319@nixpkgs.nixlore.dev>
-In-Reply-To: <125278@nixpkgs.nixlore.dev>
-References: <125278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight-qt: add wayland to enable hardware accelerated video decode
+Date: Tue, 01 Jun 2021 19:42:13 +0000
+Message-ID: <125244.r673515501@nixpkgs.nixlore.dev>
+In-Reply-To: <125244@nixpkgs.nixlore.dev>
+References: <125244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125278#issuecomment-852396319
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125244#pullrequestreview-673515501
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125278` at cd1db1c8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built successfully:
+Result of `nixpkgs-review pr 125244` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- metals
+  1 package built:
 
-  1 suggestion:
+- moonlight-qt
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+launches on sway and there is no warning, i dont use moonlight so i cant test more.
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/tools/metals/default.nix:29:3:
-```
-   |
-29 |   installPhase = ''
-   |   ^
-```
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
