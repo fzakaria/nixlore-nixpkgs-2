@@ -1,63 +1,30 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Add Plasma Mobile Gear 21.05
-Date: Tue, 01 Jun 2021 03:26:56 +0000
-Message-ID: <125156.c851777801@nixpkgs.nixlore.dev>
-In-Reply-To: <125156@nixpkgs.nixlore.dev>
-References: <125156@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] radare2: 5.2.1 -> 5.3.0
+Date: Tue, 01 Jun 2021 04:26:03 +0000
+Message-ID: <125158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125156#issuecomment-851777801
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125158
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125156` at 605cb65f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages skipped due to time constraints:
+###### Things done
 
-- kclock
-- kweather
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  10 packages built successfully:
-
-- alligator
-- calindori
-- kalk
-- kirigami-addons
-- krecorder
-- libqofono
-- plasma-camera
-- plasma-dialer
-- plasma-phonebook
-- spacebar-sms
-
-  3 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/networking/libqofono/default.nix:28:5:
-```
-   |
-28 |     ./0001-NixOS-Skip-tests-they-re-shock-full-of-hardcoded-FHS.patch
-   |     ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/tools/networking/libqofono/default.nix:24:5:
-```
-   |
-24 |     (substituteAll {
-   |     ^
-```
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/applications/science/math/kalk/default.nix:4:3:
-```
-  |
-4 | , fetchpatch
-  |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125158
+base-commit: 40b2ca35702182f5cd07f5577f00f7ed8334441e
