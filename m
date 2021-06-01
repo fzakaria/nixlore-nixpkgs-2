@@ -1,16 +1,22 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] openjfx-modular-sdk, openjfx-sdk: add OpenJFX SDK
-Date: Tue, 01 Jun 2021 09:01:29 +0000
-Message-ID: <114559.c851958912@nixpkgs.nixlore.dev>
-In-Reply-To: <114559@nixpkgs.nixlore.dev>
-References: <114559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune.cr: init at unstable-2021-04-30
+Date: Tue, 01 Jun 2021 14:33:55 +0000
+Message-ID: <115011.c852176305@nixpkgs.nixlore.dev>
+In-Reply-To: <115011@nixpkgs.nixlore.dev>
+References: <115011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114559#issuecomment-851958912
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115011#issuecomment-852176305
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for #125079.
-`ffmpeg_3` is now deprecated. Newer OpenJFX is required to use `ffmpeg`. Newer OpenJFX requires newer Gradle, which is broken on i686. We cannot compute hash of `deps`.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+
+Result of `nixpkgs-review pr 115011` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and are new build failure:
+
+- kakoune-cr: plain log <https://termbin.com/oiol>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/7abee71a2f40c7720eab3d928b54f5f5/raw/index.html>
