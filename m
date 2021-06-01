@@ -1,15 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [21.05] Update step certificates and cli #124347
-Date: Tue, 01 Jun 2021 08:01:00 +0000
-Message-ID: <124595.merged.1622534460@nixpkgs.nixlore.dev>
-In-Reply-To: <124595@nixpkgs.nixlore.dev>
-References: <124595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiohomekit: 0.2.62 -> 0.2.66
+Date: Tue, 01 Jun 2021 08:45:30 +0000
+Message-ID: <124857.c851947809@nixpkgs.nixlore.dev>
+In-Reply-To: <124857@nixpkgs.nixlore.dev>
+References: <124857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124595
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124857#issuecomment-851947809
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 4eb41db7d8f5aba19c0e05a99bc726476140fdb2.
+Result of `nixpkgs-review pr 124857` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- home-assistant
+- python38Packages.aiohomekit
