@@ -1,22 +1,18 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-20.09] firefox-bin: 88.0.1 -> 89.0
-Date: Tue, 01 Jun 2021 00:09:31 +0000
-Message-ID: <125140.c851724116@nixpkgs.nixlore.dev>
-In-Reply-To: <125140@nixpkgs.nixlore.dev>
-References: <125140@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport staging-21.05] kbd: patch paths to decompressors
+Date: Tue, 01 Jun 2021 00:13:58 +0000
+Message-ID: <125143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125140#issuecomment-851724116
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125143
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125140` at 50bbc2b3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+# Description
+Backport of #124971 to `staging-21.05`.
 
-  4 packages built successfully:
-
-- dropbox
-- dropbox-cli
-- firefox-bin-unwrapped
-- mate.caja-dropbox
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125143
+base-commit: 013a9ad03ba1a4d050b6a126e8ab0d47f633c952
