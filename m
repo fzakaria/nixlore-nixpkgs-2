@@ -1,68 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aenum: 3.0.0 -> 3.1.0
-Date: Tue, 01 Jun 2021 11:26:36 +0000
-Message-ID: <125204.patch.021e7611a234@nixpkgs.nixlore.dev>
-In-Reply-To: <125204@nixpkgs.nixlore.dev>
-References: <125204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome-flashback: add module support to gnome-panel for installing applets
+Date: Tue, 01 Jun 2021 11:27:39 +0000
+Message-ID: <125180.rc643016092@nixpkgs.nixlore.dev>
+In-Reply-To: <125180.rc643010834@nixpkgs.nixlore.dev>
+References: <125180@nixpkgs.nixlore.dev> <125180.rc643010834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125204/commits/021e7611a234d4d31066373d03606ad88e4b4d94
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125180#discussion_r643016092
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aenum/default.nix          | 28 ++++++++++++-------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+> diff --git a/pkgs/desktops/gnome/misc/gnome-flashback/default.nix b/pkgs/desktops/gnome/misc/gnome-flashback/default.nix
+> @@ -155,15 +156,38 @@ let
+> [...]
+> +          };
+>  
+> -            exec ${gnome-session}/bin/gnome-session --session=gnome-flashback-${wmName} "$@"
+> -          '';
+> +          executable = stdenv.mkDerivation {
+> +            name = "gnome-flashback-${wmName}";
+> +            nativeBuildInputs = [ wrapGAppsHook ];
+> +            buildInputs = [ glib gnome-panel gnome-flashback ] ++ panelModulePackages;
 
-diff --git a/pkgs/development/python-modules/aenum/default.nix b/pkgs/development/python-modules/aenum/default.nix
-index b5fb2999c961..35ccf68808c3 100644
---- a/pkgs/development/python-modules/aenum/default.nix
-+++ b/pkgs/development/python-modules/aenum/default.nix
-@@ -1,27 +1,35 @@
--{ lib, fetchPypi, buildPythonPackage, python, isPy3k, glibcLocales }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, isPy3k
-+, pyparsing
-+, python
-+}:
- 
- buildPythonPackage rec {
-   pname = "aenum";
--  version = "3.0.0";
-+  version = "3.1.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "17cd8cfed1ee4b617198c9fabbabd70ebd8f01e54ac29cd6c3a92df14bd86656";
-+    sha256 = "sha256-h/Dp70+ChXirBq8w5NeUQEO/Ts0/S3vRy+N+IXPN6Uo=";
-   };
- 
--  # For Python 3, locale has to be set to en_US.UTF-8 for
--  # tests to pass
--  checkInputs = if isPy3k then [ glibcLocales ] else [];
-+  checkInputs = [
-+    pyparsing
-+  ] ;
- 
-   # py2 likes to reorder tests
-   doCheck = isPy3k;
-+
-   checkPhase = ''
--  runHook preCheck
--  ${if isPy3k then "export LC_ALL=en_US.UTF-8" else ""}
--  PYTHONPATH=`pwd` ${python.interpreter} aenum/test.py
--  runHook postCheck
-+    runHook preCheck
-+    ${python.interpreter} aenum/test.py
-+    runHook postCheck
-   '';
- 
-+  pythonImportsCheck = [ "aenum" ];
-+
-   meta = with lib; {
-     description = "Advanced Enumerations (compatible with Python's stdlib Enum), NamedTuples, and NamedConstants";
-     maintainers = with maintainers; [ vrthra ];
+If you mean it's not necessary, I took it out.
