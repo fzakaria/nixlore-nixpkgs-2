@@ -1,31 +1,76 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/fcitx5: autostart with xserver
-Date: Tue, 01 Jun 2021 23:52:07 +0000
-Message-ID: <125303@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/fcitx5: autostart with xserver
+Date: Tue, 01 Jun 2021 23:52:08 +0000
+Message-ID: <125303.patch.195b26b95e2a@nixpkgs.nixlore.dev>
+In-Reply-To: <125303@nixpkgs.nixlore.dev>
+References: <125303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125303/commits/195b26b95e2ae8a0c9ee7cb9c1e3d9faf6222d03
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Currently, fcitx5 cannot autostart like fcitx on nixos.  This update is like to [fcitx module](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/i18n/input-method/fcitx.nix#L41).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125303
-base-commit: afdb5675a180f347bfa8ae909d4e419fb8b151bd
+ nixos/modules/i18n/input-method/fcitx5.nix | 45 ++++++++++++----------
+ 1 file changed, 25 insertions(+), 20 deletions(-)
+
+diff --git a/nixos/modules/i18n/input-method/fcitx5.nix b/nixos/modules/i18n/input-method/fcitx5.nix
+index 44962d202fe1..eecbe32fea49 100644
+--- a/nixos/modules/i18n/input-method/fcitx5.nix
++++ b/nixos/modules/i18n/input-method/fcitx5.nix
+@@ -6,28 +6,33 @@ let
+   im = config.i18n.inputMethod;
+   cfg = im.fcitx5;
+   fcitx5Package = pkgs.fcitx5-with-addons.override { inherit (cfg) addons; };
+-in
+-  {
+-    options = {
+-      i18n.inputMethod.fcitx5 = {
+-        addons = mkOption {
+-          type = with types; listOf package;
+-          default = [];
+-          example = with pkgs; [ fcitx5-rime ];
+-          description = ''
+-            Enabled Fcitx5 addons.
+-          '';
+-        };
++in {
++  options = {
++    i18n.inputMethod.fcitx5 = {
++      addons = mkOption {
++        type = with types; listOf package;
++        default = [];
++        example = with pkgs; [ fcitx5-rime ];
++        description = ''
++          Enabled Fcitx5 addons.
++        '';
+       };
+     };
++  };
+ 
+-    config = mkIf (im.enabled == "fcitx5") {
+-      i18n.inputMethod.package = fcitx5Package;
++  config = mkIf (im.enabled == "fcitx5") {
++    i18n.inputMethod.package = fcitx5Package;
+ 
+-      environment.variables = {
+-        GTK_IM_MODULE = "fcitx";
+-        QT_IM_MODULE = "fcitx";
+-        XMODIFIERS = "@im=fcitx";
+-      };
++    environment.variables = {
++      GTK_IM_MODULE = "fcitx";
++      QT_IM_MODULE = "fcitx";
++      XMODIFIERS = "@im=fcitx";
++    };
++
++    systemd.user.services.fcitx5-daemon = {
++      enable = true;
++      script = "${fcitx5Package}/bin/fcitx5";
++      wantedBy = [ "graphical-session.target" ];
+     };
+-  }
++  };
++}
