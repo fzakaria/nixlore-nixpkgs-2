@@ -1,30 +1,45 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] delve: disable source fortify at runtime
-Date: Tue, 01 Jun 2021 04:58:23 +0000
-Message-ID: <125160@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] delve: disable source fortify at runtime
+Date: Tue, 01 Jun 2021 04:58:24 +0000
+Message-ID: <125160.patch.b48e56c74634@nixpkgs.nixlore.dev>
+In-Reply-To: <125160@nixpkgs.nixlore.dev>
+References: <125160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125160/commits/b48e56c74634757b4f85e06377dd4f89c85d9a26
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125160
-base-commit: 049dc4c4528e4ba28050089a48bf4c1f1cdfb851
+ pkgs/development/tools/delve/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/delve/default.nix b/pkgs/development/tools/delve/default.nix
+index 62e51597055c..2d2eecd54122 100644
+--- a/pkgs/development/tools/delve/default.nix
++++ b/pkgs/development/tools/delve/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoPackage, fetchFromGitHub }:
++{ lib, buildGoPackage, fetchFromGitHub, makeWrapper }:
+ 
+ buildGoPackage rec {
+   pname = "delve";
+@@ -14,6 +14,16 @@ buildGoPackage rec {
+     sha256 = "sha256-bTVCasemE8Vyjcs8wZBiiXEsW3UBndjpPQ5bi+4vQkw=";
+   };
+ 
++  subPackages = [ "cmd/dlv" ];
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  postInstall = ''
++    # fortify source breaks build since delve compiles with -O0
++    wrapProgram $out/bin/dlv \
++      --set "disableHardening" fortify
++  '';
++
+   meta = with lib; {
+     description = "debugger for the Go programming language";
+     homepage = "https://github.com/derekparker/delve";
