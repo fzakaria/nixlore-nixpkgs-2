@@ -1,34 +1,46 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build-support/docker: pass tlsVerify to support http registries
-Date: Tue, 01 Jun 2021 11:50:33 +0000
-Message-ID: <125211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build-support/docker: pass tlsVerify to support http registries
+Date: Tue, 01 Jun 2021 11:50:34 +0000
+Message-ID: <125211.patch.ab4649e9d11f@nixpkgs.nixlore.dev>
+In-Reply-To: <125211@nixpkgs.nixlore.dev>
+References: <125211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125211/commits/ab4649e9d11f58e52fcb35c055ce57e763c8e882
 X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Disable TLS fetch for skopeo, default is unchanged and to use TLS.
-
-###### Motivation for this change
-
-Sometimes you have to deal with internal registries which do not have TLS *gasp*. In such cases this option should be useful.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125211
-base-commit: f78c3be0cdd43c92f60d4819645340c51cd9f850
+ pkgs/build-support/docker/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 54eb13d38ff3..292ab00cfd1e 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -86,6 +86,8 @@ rec {
+     , finalImageName ? imageName
+       # This used to set a tag to the pulled image
+     , finalImageTag ? "latest"
++      # This is used to disable TLS certificate verification, allowing access to http registries on (hopefully) trusted networks
++    , tlsVerify ? true
+ 
+     , name ? fixName "docker-image-${finalImageName}-${finalImageTag}.tar"
+     }:
+@@ -105,7 +107,13 @@ rec {
+       sourceURL = "docker://${imageName}@${imageDigest}";
+       destNameTag = "${finalImageName}:${finalImageTag}";
+     } ''
+-      skopeo --insecure-policy --tmpdir=$TMPDIR --override-os ${os} --override-arch ${arch} copy "$sourceURL" "docker-archive://$out:$destNameTag"
++      skopeo \
++        --src-tls-verify=${lib.boolToString tlsVerify} \
++        --insecure-policy \
++        --tmpdir=$TMPDIR \
++        --override-os ${os} \
++        --override-arch ${arch} \
++        copy "$sourceURL" "docker-archive://$out:$destNameTag"
+     '';
+ 
+   # We need to sum layer.tar, not a directory, hence tarsum instead of nix-hash.
