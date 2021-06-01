@@ -1,34 +1,45 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/containers: add storage.conf
-Date: Tue, 01 Jun 2021 11:36:30 +0000
-Message-ID: <125206@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/containers: add storage.conf
+Date: Tue, 01 Jun 2021 11:36:31 +0000
+Message-ID: <125206.patch.ea47c2d3dafe@nixpkgs.nixlore.dev>
+In-Reply-To: <125206@nixpkgs.nixlore.dev>
+References: <125206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125206
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125206/commits/ea47c2d3dafe4eaa303d8d4aafe4aad510b8da30
 X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Allow for containers-storage.conf configuration. For instance setting `storage.driver` to some non-default.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-@NixOS/podman
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125206
-base-commit: ea76dc26a257b90ba077c0dbb04b2dbb3df04c34
+ nixos/modules/virtualisation/containers.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+index 45d4f877ae5b..22f417e155a8 100644
+--- a/nixos/modules/virtualisation/containers.nix
++++ b/nixos/modules/virtualisation/containers.nix
+@@ -65,6 +65,12 @@ in
+       '';
+     };
+ 
++    storage.settings = mkOption {
++      type = toml.type;
++      default = {};
++      description = "storage.conf configuration";
++    };
++
+     registries = {
+       search = mkOption {
+         type = types.listOf types.str;
+@@ -129,6 +135,9 @@ in
+     environment.etc."containers/containers.conf".source =
+       toml.generate "containers.conf" cfg.containersConf.settings;
+ 
++    environment.etc."containers/storage.conf".source =
++      toml.generate "storage.conf" cfg.storage.settings;
++
+     environment.etc."containers/registries.conf".source = toml.generate "registries.conf" {
+       registries = lib.mapAttrs (n: v: { registries = v; }) cfg.registries;
+     };
