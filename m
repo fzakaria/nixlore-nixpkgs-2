@@ -1,17 +1,27 @@
 From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/matrix-synapse: migrate to generators.toYAML and other cleanup
-Date: Tue, 01 Jun 2021 11:46:27 +0000
-Message-ID: <120260.c852059158@nixpkgs.nixlore.dev>
-In-Reply-To: <120260@nixpkgs.nixlore.dev>
-References: <120260@nixpkgs.nixlore.dev>
+Date: Tue, 01 Jun 2021 11:48:12 +0000
+Message-ID: <120260.rc643028549@nixpkgs.nixlore.dev>
+In-Reply-To: <120260.patch.ce3c9b66eab2@nixpkgs.nixlore.dev>
+References: <120260@nixpkgs.nixlore.dev> <120260.patch.ce3c9b66eab2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120260#issuecomment-852059158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120260#discussion_r643028549
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @ajs124 how did you inspect the test machine and find the contents of the files?
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -674,6 +675,25 @@ rec {
+> [...]
+> +       => 1.2
+> +       toFloat "-4.2"
+> +       => -4
+> +       toFloat "1"
+> +       => error: Could not convert 1 to float.
+> +  */
+> +  # Obviously, it is a bit hacky to use fromJSON this way.
+> +  toFloat = str:
 
-I evaluated the test from master and with this PR applied. Then I used `nix-store -qR | grep homeserver.yaml` to get the config file derivations and then realized those drvs.
+I'm not sure I'm qualified to approve this, although I guess it seems fine?
