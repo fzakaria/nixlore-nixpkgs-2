@@ -1,41 +1,42 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] dconf2nix: 0.0.7 -> 0.0.8
-Date: Tue, 01 Jun 2021 00:51:42 +0000
-Message-ID: <125142.c851733844@nixpkgs.nixlore.dev>
-In-Reply-To: <125142@nixpkgs.nixlore.dev>
-References: <125142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] renoise: 3.3.1 -> 3.3.2
+Date: Tue, 01 Jun 2021 00:56:11 +0000
+Message-ID: <125135.c851734935@nixpkgs.nixlore.dev>
+In-Reply-To: <125135@nixpkgs.nixlore.dev>
+References: <125135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125142#issuecomment-851733844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125135#issuecomment-851734935
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125142` at a6a62cb3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 125135` at 78b11682 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  1 package built successfully:
 
-- dconf2nix
-- haskellPackages.dconf2nix
+- renoise
 
-  1 suggestion:
+  2 suggestions:
 
 - warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
 Package does not have a maintainer. Consider adding yourself?
 
-Near pkgs/development/haskell-modules/generic-builder.nix:646:3:
+Near pkgs/applications/audio/renoise/default.nix:83:5:
 ```
-    |
-646 |   meta = { inherit homepage license platforms; }
-    |   ^
+   |
+83 |     maintainers = [];
+   |     ^
 ```
---------
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Result of `nixpkgs-review pr 125142` at a6a62cb3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-  2 packages built successfully:
-
-- dconf2nix
-- haskellPackages.dconf2nix
+Near pkgs/applications/audio/renoise/default.nix:35:3:
+```
+   |
+35 |   installPhase = ''
+   |   ^
+```
