@@ -1,32 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix*: bump
-Date: Tue, 01 Jun 2021 18:18:02 +0000
-Message-ID: <125259.rc643378474@nixpkgs.nixlore.dev>
-In-Reply-To: <125259.patch.ff50095bd412@nixpkgs.nixlore.dev>
-References: <125259@nixpkgs.nixlore.dev> <125259.patch.ff50095bd412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kiln: init at 0.2.1
+Date: Tue, 01 Jun 2021 18:18:46 +0000
+Message-ID: <125268.rc643378896@nixpkgs.nixlore.dev>
+In-Reply-To: <125268.patch.40888fda3189@nixpkgs.nixlore.dev>
+References: <125268@nixpkgs.nixlore.dev> <125268.patch.40888fda3189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125259#discussion_r643378474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125268#discussion_r643378896
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-> @@ -119,9 +119,12 @@ common =
+> diff --git a/pkgs/applications/misc/kiln/default.nix b/pkgs/applications/misc/kiln/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> -          "--disable-init-state"
->            "--enable-gc"
->          ]
-> +        ++ lib.optionals (!is24) [
-> +          # option was removed in 2.4
-> +          "--disable-init-state"
-> +        ]
->          ++ lib.optionals stdenv.isLinux [
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "A simple static site generator for Gemini";
+> +    homepage = "https://git.sr.ht/~adnano/kiln";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ sikmir ];
+> +    platforms = platforms.unix;
 
 ```suggestion
-        ] ++ lib.optionals (!is24) [
-          # option was removed in 2.4
-          "--disable-init-state"
-        ] ++ lib.optionals stdenv.isLinux [
 ```
