@@ -1,19 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] antimony: add desktop item
-Date: Tue, 01 Jun 2021 20:29:32 +0000
-Message-ID: <124891.r673551691@nixpkgs.nixlore.dev>
-In-Reply-To: <124891@nixpkgs.nixlore.dev>
-References: <124891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rtorrent-jesec: 0.9.8-r13 -> 0.9.8-r14
+Date: Tue, 01 Jun 2021 21:13:29 +0000
+Message-ID: <125014.rc643482536@nixpkgs.nixlore.dev>
+In-Reply-To: <125014.rc642156410@nixpkgs.nixlore.dev>
+References: <125014@nixpkgs.nixlore.dev> <125014.rc642156410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124891#pullrequestreview-673551691
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125014#discussion_r643482536
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/networking/p2p/libtorrent-jesec/default.nix b/pkgs/tools/networking/p2p/libtorrent-jesec/default.nix
+> @@ -2,20 +2,19 @@
+> [...]
+>    };
+>  
+>    nativeBuildInputs = [ cmake ];
+>    buildInputs = [ openssl zlib ];
+>  
+> -  # https://github.com/jesec/libtorrent/issues/1
+> -  doCheck = false;
+> +  doCheck = true;
 
-Looks good to me: file associations, icon and desktop entry is working.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Done.
