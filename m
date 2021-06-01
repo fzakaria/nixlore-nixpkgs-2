@@ -1,40 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Shatur" <Shatur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.aiosmb: 0.2.41 -> 0.2.44
-Date: Tue, 01 Jun 2021 16:00:49 +0000
-Message-ID: <125237.c852243364@nixpkgs.nixlore.dev>
-In-Reply-To: <125237@nixpkgs.nixlore.dev>
-References: <125237@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_crow-translate:_2.8.1_=E2=86=92_2.8.4?=
+Date: Tue, 01 Jun 2021 16:00:50 +0000
+Message-ID: <125137.c852243375@nixpkgs.nixlore.dev>
+In-Reply-To: <125137@nixpkgs.nixlore.dev>
+References: <125137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125237#issuecomment-852243364
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125137#issuecomment-852243375
+X-GitHub-Login: Shatur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125237` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> But why there is no fallback to bundled icons when QT_QPA_PLATFORMTHEME is empty?
 
-  22 packages built:
-
-- python38Packages.aiosmb
-- python38Packages.certvalidator
-- python38Packages.lsassy
-- python38Packages.minikerberos
-- python38Packages.msldap
-- python38Packages.oscrypto
-- python38Packages.pypykatz
-- python38Packages.signify
-- python38Packages.snowflake-connector-python
-- python38Packages.snowflake-sqlalchemy
-- python38Packages.winsspi
-- python39Packages.aiosmb
-- python39Packages.certvalidator
-- python39Packages.lsassy
-- python39Packages.minikerberos
-- python39Packages.msldap
-- python39Packages.oscrypto
-- python39Packages.pypykatz
-- python39Packages.signify
-- python39Packages.snowflake-connector-python
-- python39Packages.snowflake-sqlalchemy
-- python39Packages.winsspi
+This is how Qt theming works.
