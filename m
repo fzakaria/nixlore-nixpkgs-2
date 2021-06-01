@@ -1,17 +1,27 @@
-From: "solson" <solson@users.noreply.github.com>
+From: "tcbravo" <tcbravo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.drumstick: 2.2.0 -> 2.2.1
-Date: Tue, 01 Jun 2021 19:08:19 +0000
-Message-ID: <125274.r673489127@nixpkgs.nixlore.dev>
-In-Reply-To: <125274@nixpkgs.nixlore.dev>
-References: <125274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] songrec: init at 0.1.8
+Date: Tue, 01 Jun 2021 19:08:59 +0000
+Message-ID: <125243.rc643410920@nixpkgs.nixlore.dev>
+In-Reply-To: <125243.rc643382676@nixpkgs.nixlore.dev>
+References: <125243@nixpkgs.nixlore.dev> <125243.rc643382676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125274#pullrequestreview-673489127
-X-GitHub-Login: solson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125243#discussion_r643410920
+X-GitHub-Login: tcbravo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/songrec/default.nix b/pkgs/applications/audio/songrec/default.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    sha256 = "sha256-6siGLegNgvLdP7engwpKmhzWYqBXcMsfaXhJJ1tIqJg=";
+> +  };
+> +
+> +  cargoSha256 = "sha256-H4qJYcFjip71EVTGw50goj0HjKN9fmjQZqQDhaSKlaQ=";
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +
+> +  buildInputs = [ alsaLib gtk3.dev openssl.dev ];
 
-Reviewed-by: solson <solson@users.noreply.github.com>
+Thanks. I've updated the derivation to use `gtk3` and `openssl` alone.
