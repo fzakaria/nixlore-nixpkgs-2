@@ -1,15 +1,27 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] radarr: 3.1.1.4954 -> 3.2.1.5070
-Date: Tue, 01 Jun 2021 13:27:32 +0000
-Message-ID: <123932.merged.1622554052@nixpkgs.nixlore.dev>
-In-Reply-To: <123932@nixpkgs.nixlore.dev>
-References: <123932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unscd: init at 0.53
+Date: Tue, 01 Jun 2021 14:43:19 +0000
+Message-ID: <124019.rc643169591@nixpkgs.nixlore.dev>
+In-Reply-To: <124019.rc637527107@nixpkgs.nixlore.dev>
+References: <124019@nixpkgs.nixlore.dev> <124019.rc637527107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123932
-X-GitHub-Login: edwtjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124019#discussion_r643169591
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29452a8b8b1dfdd9bbdd151bf5168c118cd6a6bf.
+> diff --git a/pkgs/os-specific/linux/unscd/default.nix b/pkgs/os-specific/linux/unscd/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +      url = "https://sources.debian.org/data/main/u/${pname}/${version}-1/debian/patches/no_debug_on_invalidate";
+> +      sha256 = "0znwzb522zgikb0mm7awzpvvmy0wf5z7l3jgjlkdpgj0scxgz86w";
+> +    })
+> +    (fetchpatch {
+> +      url = "https://sources.debian.org/data/main/u/${pname}/${version}-1/debian/patches/notify_systemd_about_successful_startup";
+> +      sha256 = "1ipwmbfwm65yisy74nig9960vxpjx683l3skgxfgssfx1jb9z2mc";
+> +    })
+> +    ./remove-old-socket.diff
+
+http://lists.busybox.net/pipermail/busybox/2021-June/088866.html
