@@ -1,40 +1,28 @@
-From: "lunik1" <13547699+lunik1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/video/mpv/scripts/youtube-quality.nix
-Date: Tue, 01 Jun 2021 20:54:13 +0000
-Message-ID: <125284.patch.5fec9ad6315c@nixpkgs.nixlore.dev>
-In-Reply-To: <125284@nixpkgs.nixlore.dev>
-References: <125284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zstd: patch test flakiness on i686
+Date: Tue, 01 Jun 2021 20:54:37 +0000
+Message-ID: <125185.rc643472114@nixpkgs.nixlore.dev>
+In-Reply-To: <125185.rc643414347@nixpkgs.nixlore.dev>
+References: <125185@nixpkgs.nixlore.dev> <125185.rc643414347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125284/commits/5fec9ad6315ce1d862b4f1fbfba003990c2da26c
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125185#discussion_r643472114
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- .../applications/video/mpv/scripts/youtube-quality.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
+> @@ -24,7 +24,13 @@ stdenv.mkDerivation rec {
+>      # This patches makes sure we do not attempt to use the MD5 implementation
+>      # of the host platform when running the tests
+>      ./playtests-darwin.patch
+> -  ];
+> +  ] ++ lib.optional stdenv.is32bit
+> +    (fetchpatch { # https://github.com/facebook/zstd/pull/2606
+> +      name = "test-memory-usage.diff";
+> +      url = "https://github.com/facebook/zstd/commit/6f40571a.diff";
 
-diff --git a/pkgs/applications/video/mpv/scripts/youtube-quality.nix b/pkgs/applications/video/mpv/scripts/youtube-quality.nix
-index 2722c642bd24..3c55a36d0a79 100644
---- a/pkgs/applications/video/mpv/scripts/youtube-quality.nix
-+++ b/pkgs/applications/video/mpv/scripts/youtube-quality.nix
-@@ -21,13 +21,9 @@ stdenvNoCC.mkDerivation rec {
-     runHook preInstall
-     mkdir -p $out/share/mpv/scripts
-     cp youtube-quality.lua $out/share/mpv/scripts
--  ''
--  + lib.optionalString oscSupport
--    ''
--      cp youtube-quality-osc.lua $out/share/mpv/scripts
--    ''
--  +
--  ''
-+  '' + lib.optionalString oscSupport ''
-+    cp youtube-quality-osc.lua $out/share/mpv/scripts
-+  '' + ''
-     runHook postInstall
-   '';
- 
+The problem is if an update causes the patch to not apply most likely no one will notice it.
+
+Also the problem with the short rev is that I could create a commit that begins with 6f40571a which causes the URL to return a 404 and essentially DOSing people who can't cache the file.
