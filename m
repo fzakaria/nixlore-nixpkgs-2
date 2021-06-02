@@ -1,33 +1,42 @@
-From: "dxops" <dxops@users.noreply.github.com>
+From: "Serhii Zhuravel" <1804871+dxops@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] php/generic: Allow to extend PHP_INI_SCAN_DIR
-Date: Wed, 02 Jun 2021 17:28:37 +0000
-Message-ID: <125405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Allow to extend PHP_INI_SCAN_DIR
+Date: Wed, 02 Jun 2021 17:28:38 +0000
+Message-ID: <125405.patch.9fb4d19c2ec8@nixpkgs.nixlore.dev>
+In-Reply-To: <125405@nixpkgs.nixlore.dev>
+References: <125405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125405/commits/9fb4d19c2ec8d86439457e4cc10bc12becdc7268
 X-GitHub-Login: dxops
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #109383
-21.05 #125407
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125405
-base-commit: 07dc073d755c2a6744c54a6aada9cfae29a5d4e4
+ pkgs/development/interpreters/php/generic.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
+index 558fa45a1fd9..d86ea48afe1a 100644
+--- a/pkgs/development/interpreters/php/generic.nix
++++ b/pkgs/development/interpreters/php/generic.nix
+@@ -124,15 +124,15 @@ let
+                 ln -s ${extraInit} $out/lib/php.ini
+ 
+                 if test -e $out/bin/php; then
+-                  wrapProgram $out/bin/php --set PHP_INI_SCAN_DIR $out/lib
++                  wrapProgram $out/bin/php --prefix PHP_INI_SCAN_DIR : $out/lib
+                 fi
+ 
+                 if test -e $out/bin/php-fpm; then
+-                  wrapProgram $out/bin/php-fpm --set PHP_INI_SCAN_DIR $out/lib
++                  wrapProgram $out/bin/php-fpm --prefix PHP_INI_SCAN_DIR : $out/lib
+                 fi
+ 
+                 if test -e $out/bin/phpdbg; then
+-                  wrapProgram $out/bin/phpdbg --set PHP_INI_SCAN_DIR $out/lib
++                  wrapProgram $out/bin/phpdbg --prefix PHP_INI_SCAN_DIR : $out/lib
+                 fi
+               '';
+             };
