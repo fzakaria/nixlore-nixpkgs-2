@@ -1,15 +1,15 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mpvScripts.youtube-quality: init at unstable-2020-02-11
-Date: Wed, 02 Jun 2021 18:28:36 +0000
-Message-ID: <125284.c853283404@nixpkgs.nixlore.dev>
-In-Reply-To: <125284@nixpkgs.nixlore.dev>
-References: <125284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] foot: install terminfo to separate output
+Date: Wed, 02 Jun 2021 18:28:40 +0000
+Message-ID: <125397.r674546267@nixpkgs.nixlore.dev>
+In-Reply-To: <125397@nixpkgs.nixlore.dev>
+References: <125397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125284#issuecomment-853283404
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125397#pullrequestreview-674546267
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After sleeping on this would it be a better approach to use multiple outputs instead of the `oscSupport` parameter?
+Changes requested.
