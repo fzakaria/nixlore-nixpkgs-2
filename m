@@ -1,29 +1,29 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pferd: init at 3.0.1
-Date: Wed, 02 Jun 2021 10:36:58 +0000
-Message-ID: <125210.rc643834593@nixpkgs.nixlore.dev>
-In-Reply-To: <125210.patch.793616b5e65a@nixpkgs.nixlore.dev>
-References: <125210@nixpkgs.nixlore.dev> <125210.patch.793616b5e65a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qdl: init at unstable-2021-05-06
+Date: Wed, 02 Jun 2021 10:38:24 +0000
+Message-ID: <125188.rc643835512@nixpkgs.nixlore.dev>
+In-Reply-To: <125188.patch.3e7a90626e5f@nixpkgs.nixlore.dev>
+References: <125188@nixpkgs.nixlore.dev> <125188.patch.3e7a90626e5f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125210#discussion_r643834593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125188#discussion_r643835512
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/pferd/default.nix b/pkgs/tools/misc/pferd/default.nix
-> @@ -0,0 +1,32 @@
+> diff --git a/pkgs/tools/misc/qdl/default.nix b/pkgs/tools/misc/qdl/default.nix
+> @@ -0,0 +1,29 @@
 > [...]
-> +    certifi
-> +  ];
+> +    sha256 = "0akrdca4jjdkfdya36vy1y5vzimrc4pp5jm24rmlw8hbqxvj72ri";
+> +  };
 > +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/Garmelon/PFERD";
-> +    description = "Tool for downloading course-related files from ILIAS";
-> +    license = licenses.mit;
-> +    maintainers = with lib.maintainers; [ _0xbe7a ];
+> +  buildInputs = [ systemd libxml2 ];
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm755 ./qdl $out/bin/qdl
 
 ```suggestion
-    maintainers = with maintainers; [ _0xbe7a ];
+    install -Dm755 ./qdl -t $out/bin
 ```
