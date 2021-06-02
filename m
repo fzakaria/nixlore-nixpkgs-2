@@ -1,22 +1,22 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Update python3Packages.{markupsafe,jinja2,itsdangerous,werkzeug,flask,click}
-Date: Wed, 02 Jun 2021 19:43:45 +0000
-Message-ID: <125414.r674611062@nixpkgs.nixlore.dev>
-In-Reply-To: <125414@nixpkgs.nixlore.dev>
-References: <125414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams: enable appindicator tray icon support
+Date: Wed, 02 Jun 2021 19:48:09 +0000
+Message-ID: <125276.rc644272786@nixpkgs.nixlore.dev>
+In-Reply-To: <125276.rc644250999@nixpkgs.nixlore.dev>
+References: <125276@nixpkgs.nixlore.dev> <125276.rc644250999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125414#pullrequestreview-674611062
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125276#discussion_r644272786
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
+> @@ -38,6 +39,7 @@ stdenv.mkDerivation rec {
+>  
+>    preFixup = ''
+>      gappsWrapperArgs+=(--prefix PATH : "${coreutils}/bin:${gawk}/bin:${xdg-utils}/bin")
+> +    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "${libappindicator-gtk3}/lib")
 
-* [x] Diff: Maybe use PyPi hashes (see below comment)
-* [x] Commits LGTM once the fixup is squashed
-* [ ] Build in progress, will take a while... reviewing on x86_64-linux
-* [x] Small build: built python3Packages.click & python3Packages.werkzeug cleanly.
-
-Thanks for doing this, I was just looking at submitting a PR for click b/c I just saw it got an update.
+That seems a better idea, changed.
