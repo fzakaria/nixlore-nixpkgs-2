@@ -1,33 +1,17 @@
-From: "V" <v@anomalous.eu>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vsce/MS-vsliveshare.vsliveshare: 1.0.4272 -> 1.0.4360
-Date: Wed, 02 Jun 2021 13:58:32 +0000
-Message-ID: <125379.patch.82dadfba46ae@nixpkgs.nixlore.dev>
-In-Reply-To: <125379@nixpkgs.nixlore.dev>
-References: <125379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/tests/test-driver: add shell_interact
+Date: Wed, 02 Jun 2021 14:01:07 +0000
+Message-ID: <125372.c853053861@nixpkgs.nixlore.dev>
+In-Reply-To: <125372@nixpkgs.nixlore.dev>
+References: <125372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125379/commits/82dadfba46aed57fd68320fbef2326fe60b72a96
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125372#issuecomment-853053861
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode-extensions/ms-vsliveshare-vsliveshare/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> @tfc Cool, please join them and yourself in the matrix room, above, too. 
 
-diff --git a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
-index eb215d0fd228..4ba984e102c9 100644
---- a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
-+++ b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
-@@ -38,8 +38,8 @@ in ((vscode-utils.override { stdenv = gccStdenv; }).buildVscodeMarketplaceExtens
-   mktplcRef = {
-     name = "vsliveshare";
-     publisher = "ms-vsliveshare";
--    version = "1.0.4272";
--    sha256 = "kH8ZiNzpAfR1BnKjYc+hcNMEmhBNyHlnOlj8fCdNGjY=";
-+    version = "1.0.4360";
-+    sha256 = "0d39b94nxp5brr8ljb5flfn49zms083vp5i7xlrqhz7pskb9dpz8";
-   };
- }).overrideAttrs({ nativeBuildInputs ? [], buildInputs ? [], ... }: {
-   nativeBuildInputs = nativeBuildInputs ++ [
+i am there already. unfortunately over the day i am often stuck in meetings and can only reply in the evenings or the day after, so such discussions are better for me to have in person in a videocall or some more asynchronous medium than chat.
