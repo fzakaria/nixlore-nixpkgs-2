@@ -1,56 +1,32 @@
-From: "Potato Hatsue" <1793913507@qq.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.arch-web: unbreak
-Date: Wed, 02 Jun 2021 03:29:45 +0000
-Message-ID: <125327.patch.471399b7729c@nixpkgs.nixlore.dev>
-In-Reply-To: <125327@nixpkgs.nixlore.dev>
-References: <125327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitRepo: fix hash
+Date: Wed, 02 Jun 2021 03:36:45 +0000
+Message-ID: <125317.c852690890@nixpkgs.nixlore.dev>
+In-Reply-To: <125317@nixpkgs.nixlore.dev>
+References: <125317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125327/commits/471399b7729c0a0f7b1bf0af484b70ca5153731d
-X-GitHub-Login: berberman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125317#issuecomment-852690890
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
- .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
- pkgs/development/haskell-modules/configuration-nix.nix           | 1 +
- 3 files changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 0356b46d0a96..da10af5b53d6 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -171,7 +171,6 @@ broken-packages:
-   - archiver
-   - archlinux
-   - archnews
--  - arch-web
-   - arena
-   - argon2
-   - argparser
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 742ab42fd73a..86edacf144ba 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -125,6 +125,7 @@ package-maintainers:
-     - Agda
-   berberman:
-     - nvfetcher
-+    - arch-web
-   bdesham:
-     - pinboard-notes-backup
-   cdepillabout:
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index d18f22c3e62d..a9f6263ab5dd 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -196,6 +196,7 @@ self: super: builtins.intersectAttrs super {
-   tcp-streams = dontCheck super.tcp-streams;
-   holy-project = dontCheck super.holy-project;
-   mustache = dontCheck super.mustache;
-+  arch-web = dontCheck super.arch-web;
- 
-   # Tries to mess with extended POSIX attributes, but can't in our chroot environment.
-   xattr = dontCheck super.xattr;
+It seems that `gitRepo` doesn't work after this change. This is what I get when downloading `amdvlk`'s sources:
+```
+Downloading Repo source from https://gerrit.googlesource.com/git-repo
+Traceback (most recent call last):
+  File "/nix/store/4qqhr7g9ri3n7v6ik9ahlpvyp18wcn4p-git-repo-2.15.3/bin/.repo-wrapped", line 1339, in <module>
+    main(sys.argv[1:])
+  File "/nix/store/4qqhr7g9ri3n7v6ik9ahlpvyp18wcn4p-git-repo-2.15.3/bin/.repo-wrapped", line 1304, in main
+    _Init(args, gitc_init=(cmd == 'gitc-init'))
+  File "/nix/store/4qqhr7g9ri3n7v6ik9ahlpvyp18wcn4p-git-repo-2.15.3/bin/.repo-wrapped", line 607, in _Init
+    _Clone(url, dst, opt.clone_bundle, opt.quiet, opt.verbose)
+  File "/nix/store/4qqhr7g9ri3n7v6ik9ahlpvyp18wcn4p-git-repo-2.15.3/bin/.repo-wrapped", line 912, in _Clone
+    if clone_bundle and _DownloadBundle(url, cwd, quiet, verbose):
+  File "/nix/store/4qqhr7g9ri3n7v6ik9ahlpvyp18wcn4p-git-repo-2.15.3/bin/.repo-wrapped", line 860, in _DownloadBundle
+    r = urllib.request.urlopen(url, context=ssl.create_default_context())
+NameError: name 'ssl' is not defined
+builder for '/nix/store/4hvds8fv8xmzlm86yg9cf1lj6hrya7sg-amdvlk-src.drv' failed with exit code 1
+```
+So either this needs to be fixed or the version update needs to be reverted...
