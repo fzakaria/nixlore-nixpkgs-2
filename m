@@ -1,36 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rrrnld" <rrrnld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jackett: 0.18.100 -> 0.18.225
-Date: Wed, 02 Jun 2021 15:51:20 +0000
-Message-ID: <125399.patch.a425b4fbe446@nixpkgs.nixlore.dev>
-In-Reply-To: <125399@nixpkgs.nixlore.dev>
-References: <125399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] libgweather: 3.36.1 -> 3.36.2
+Date: Wed, 02 Jun 2021 15:51:31 +0000
+Message-ID: <125398.c853143096@nixpkgs.nixlore.dev>
+In-Reply-To: <125398@nixpkgs.nixlore.dev>
+References: <125398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125399/commits/a425b4fbe446e53f7adce108e780522f3cc4d916
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125398#issuecomment-853143096
+X-GitHub-Login: rrrnld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/jackett/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Sorry, I don't know what happened to the commit history here, I'll try and clean this up.
 
-diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
-index d48043964978..600a5f67eb80 100644
---- a/pkgs/servers/jackett/default.nix
-+++ b/pkgs/servers/jackett/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jackett";
--  version = "0.18.100";
-+  version = "0.18.225";
- 
-   src = fetchurl {
-     url = "https://github.com/Jackett/Jackett/releases/download/v${version}/Jackett.Binaries.Mono.tar.gz";
--    sha256 = "sha256-qgIC1PCCEMmt83xqedwmiUttA85zE/frn/Qxo5Y1yoM=";
-+    sha256 = "sha256-EvFu+v1Ltot5zuDWcuG8Z00NHjWjZTrI0JKv+rgVB7U=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+**Edit:** Wrong base branch for the PR. :)
