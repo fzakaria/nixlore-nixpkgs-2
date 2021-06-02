@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: add terminfo output to foot
-Date: Wed, 02 Jun 2021 15:30:06 +0000
-Message-ID: <125390.c853126236@nixpkgs.nixlore.dev>
-In-Reply-To: <125390@nixpkgs.nixlore.dev>
-References: <125390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lasso: 2.6.1 -> 2.7.0
+Date: Wed, 02 Jun 2021 15:31:24 +0000
+Message-ID: <125381.c853127343@nixpkgs.nixlore.dev>
+In-Reply-To: <125381@nixpkgs.nixlore.dev>
+References: <125381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125390#issuecomment-853126236
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125381#issuecomment-853127343
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is a very good idea! Unfortunately it doesn't seem to be possible to specify a *separate* install directory for foot's terminfo so far (it is installed to `datadir` along with the license etc.). I'll open an upstream ticket, they are usually very helpful, and then we'll be hopefully be able to set this pretty soon.
+Hi my apologies, I had checked the changes on this PR and on the NEWS file ( https://git.entrouvert.org/lasso.git/tree/NEWS?id=v2.7.0 ) and it seemed like a minor release with backwards compatibility. (Mostly patches/fixes)
