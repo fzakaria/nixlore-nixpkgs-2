@@ -1,23 +1,34 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: 0.3.27 -> 0.3.30
-Date: Wed, 02 Jun 2021 01:04:49 +0000
-Message-ID: <125311.rc643581048@nixpkgs.nixlore.dev>
-In-Reply-To: <125311.patch.c702cc43213d@nixpkgs.nixlore.dev>
-References: <125311@nixpkgs.nixlore.dev> <125311.patch.c702cc43213d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] viber: use webarchive for a stable source
+Date: Wed, 02 Jun 2021 01:07:39 +0000
+Message-ID: <125312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125311#discussion_r643581048
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125312
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-> @@ -128,15 +134,15 @@ let
->  
->      postInstall = ''
->        pushd .
-> -      cd $out
-> +      cd $out/share
+Closes #71766 Closes #67185 Closes #96465 closes #116649
 
-Why not just pushd instead of cd?
+###### Motivation for this change
+Viber uploads new versions to the same url so hash changes
+
+###### Things done
+changed src to use a web.archive link
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125312
+base-commit: 126db3381e1bd3a793591181209f7a9d242ff782
