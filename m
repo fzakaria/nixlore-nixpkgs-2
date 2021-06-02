@@ -1,15 +1,15 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "mudrii" <mudrii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frogatto: unstable-2018-12-18 -> unstable-2021-05-24, unbreak
-Date: Wed, 02 Jun 2021 17:21:55 +0000
-Message-ID: <125006.c853237166@nixpkgs.nixlore.dev>
-In-Reply-To: <125006@nixpkgs.nixlore.dev>
-References: <125006@nixpkgs.nixlore.dev>
+Subject: Re: Nvidia drivers fail to build with latest stable (20.09)
+Date: Wed, 02 Jun 2021 17:28:41 +0000
+Message-ID: <124709.c853241991@nixpkgs.nixlore.dev>
+In-Reply-To: <124709@nixpkgs.nixlore.dev>
+References: <124709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125006#issuecomment-853237166
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124709#issuecomment-853241991
+X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, fixed
+tested under 21.05 and seems issue is solved
