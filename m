@@ -1,25 +1,15 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantalaimon: install manuals
-Date: Wed, 02 Jun 2021 08:13:57 +0000
-Message-ID: <125333.rc643754836@nixpkgs.nixlore.dev>
-In-Reply-To: <125333.rc643750601@nixpkgs.nixlore.dev>
-References: <125333@nixpkgs.nixlore.dev> <125333.rc643750601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matterbridge: 1.12.1 -> 1.12.2
+Date: Wed, 02 Jun 2021 08:13:59 +0000
+Message-ID: <125334.merged.1622621639@nixpkgs.nixlore.dev>
+In-Reply-To: <125334@nixpkgs.nixlore.dev>
+References: <125334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125333#discussion_r643754836
-X-GitHub-Login: jojosch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125334
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix b/pkgs/applications/networking/instant-messengers/pantalaimon/default.nix
-> @@ -63,6 +63,12 @@ buildPythonApplication rec {
->      pytest
->    '';
->  
-> +  postInstall = ''
-> +    install -Dm 0644 docs/man/pantalaimon.5 $out/share/man/man5/pantalaimon.5
-> +    install -Dm 0644 docs/man/pantalaimon.8 $out/share/man/man8/pantalaimon.8
-> +    install -Dm 0644 docs/man/panctl.1 $out/share/man/man1/panctl.1
-
-Didn't know that one yet - using it now.
+Merged into master as 2ec80a8b6cd5efc62aeb59e202b88332e9a74019.
