@@ -1,27 +1,15 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdk8: Remove default java.library.path
-Date: Wed, 02 Jun 2021 03:16:28 +0000
-Message-ID: <123708.rc643622196@nixpkgs.nixlore.dev>
-In-Reply-To: <123708.rc643403021@nixpkgs.nixlore.dev>
-References: <123708@nixpkgs.nixlore.dev> <123708.rc643403021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tiramisu: 1.0 -> unstable-2021-05-20
+Date: Wed, 02 Jun 2021 04:19:57 +0000
+Message-ID: <123703.c852708463@nixpkgs.nixlore.dev>
+In-Reply-To: <123703@nixpkgs.nixlore.dev>
+References: <123703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123708#discussion_r643622196
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123703#issuecomment-852708463
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/openjdk/fix-library-path-jdk8.patch b/pkgs/development/compilers/openjdk/fix-library-path-jdk8.patch
-> @@ -0,0 +1,37 @@
-> [...]
-> + #define ENDORSED_DIR    "/lib/endorsed"
-> + 
-> +@@ -437,13 +437,13 @@ void os::init_system_properties_values() {
-> +                                                      strlen(v) + 1 +
-> +                                                      sizeof(SYS_EXT_DIR) + sizeof("/lib/") + strlen(cpu_arch) + sizeof(DEFAULT_LIBPATH) + 1,
-> +                                                      mtInternal);
-> +-    sprintf(ld_library_path, "%s%s" SYS_EXT_DIR "/lib/%s:" DEFAULT_LIBPATH, v, v_colon, cpu_arch);
-> ++    sprintf(ld_library_path, "%s%s", v);
-
-Thanks follow up https://github.com/NixOS/nixpkgs/pull/125326/files
+Should be good to merge, since the bug was fixed upstream.
