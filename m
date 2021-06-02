@@ -1,46 +1,43 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] win-spice: say yes to all 7z dialogs
-Date: Wed, 02 Jun 2021 15:35:39 +0000
-Message-ID: <125394@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] win-spice: say yes to all 7z dialogs
+Date: Wed, 02 Jun 2021 15:35:40 +0000
+Message-ID: <125394.patch.0c245a39a9ab@nixpkgs.nixlore.dev>
+In-Reply-To: <125394@nixpkgs.nixlore.dev>
+References: <125394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125394
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125394/commits/0c245a39a9ab4eb0ed98892645ae5d726ee8c50c
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://hydra.nixos.org/build/143761095
-
-relevant log:
-```
-Would you like to replace the existing file:
-  Path:     ./vdagent_0_7_3_x86/vdagent.exe
-  Size:     0 bytes
-  Modified: 2021-05-24 22:39:03
-with the file from archive:
-  Path:     vdagent_0_7_3_x86/vdagent.exe
-  Size:     649216 bytes (634 KiB)
-  Modified: 2015-03-29 12:22:57
-? (Y)es / (N)o / (A)lways / (S)kip all / A(u)to rename all / (Q)uit? 
-ERROR:
-Unexpected end of input stream
-builder for '/nix/store/i0fa7cwp6vhfvdz8gcjpja39403ajxfb-win-spice-0.11.drv' failed with exit code 2
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125394
-base-commit: bf00839d045cde8c95239a424d36f5ac0af6b9fd
+ .../virtualization/driver/win-spice/default.nix        | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/driver/win-spice/default.nix b/pkgs/applications/virtualization/driver/win-spice/default.nix
+index ba823fa2a41c..67ba9b74fbb7 100644
+--- a/pkgs/applications/virtualization/driver/win-spice/default.nix
++++ b/pkgs/applications/virtualization/driver/win-spice/default.nix
+@@ -36,15 +36,15 @@ stdenv.mkDerivation  {
+ 
+   buildPhase = ''
+     mkdir -p usbdk/x86 usbdk/amd64
+-    (cd usbdk/x86; ${p7zip}/bin/7z x ${src_usbdk_x86})
+-    (cd usbdk/amd64; ${p7zip}/bin/7z x ${src_usbdk_amd64})
++    (cd usbdk/x86; ${p7zip}/bin/7z x -y ${src_usbdk_x86})
++    (cd usbdk/amd64; ${p7zip}/bin/7z x -y ${src_usbdk_amd64})
+ 
+     mkdir -p vdagent/x86 vdagent/amd64
+-    (cd vdagent/x86; ${p7zip}/bin/7z x ${src_vdagent_x86}; mv vdagent_0_7_3_x86/* .; rm -r vdagent_0_7_3_x86)
+-    (cd vdagent/amd64; ${p7zip}/bin/7z x ${src_vdagent_amd64}; mv vdagent_0_7_3_x64/* .; rm -r vdagent_0_7_3_x64)
++    (cd vdagent/x86; ${p7zip}/bin/7z x -y ${src_vdagent_x86}; mv vdagent_0_7_3_x86/* .; rm -r vdagent_0_7_3_x86)
++    (cd vdagent/amd64; ${p7zip}/bin/7z x -y ${src_vdagent_amd64}; mv vdagent_0_7_3_x64/* .; rm -r vdagent_0_7_3_x64)
+ 
+     mkdir -p qxlwddm
+-    (cd qxlwddm; ${p7zip}/bin/7z x ${src_qxlwddm}; mv Win8 w8.1; cd w8.1; mv x64 amd64)
++    (cd qxlwddm; ${p7zip}/bin/7z x -y ${src_qxlwddm}; mv Win8 w8.1; cd w8.1; mv x64 amd64)
+     '';
+ 
+   installPhase =
