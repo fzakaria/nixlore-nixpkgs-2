@@ -1,32 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] marvin: 21.3.0 -> 21.9.0
+Subject: [PATCH 1/1] foot: install terminfo to separate output
 Date: Wed, 02 Jun 2021 15:50:08 +0000
-Message-ID: <125389.c853142021@nixpkgs.nixlore.dev>
-In-Reply-To: <125389@nixpkgs.nixlore.dev>
-References: <125389@nixpkgs.nixlore.dev>
+Message-ID: <125397.patch.480cf635f1e0@nixpkgs.nixlore.dev>
+In-Reply-To: <125397@nixpkgs.nixlore.dev>
+References: <125397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125389#issuecomment-853142021
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125397/commits/480cf635f1e095eec02637b950805e88a7988cce
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125389` at c74399e7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+---
+ pkgs/applications/terminal-emulators/foot/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-  1 package built successfully:
-
-- marvin
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/applications/science/chemistry/marvin/default.nix:21:3:
-```
-   |
-21 |   installPhase = ''
-   |   ^
-```
+diff --git a/pkgs/applications/terminal-emulators/foot/default.nix b/pkgs/applications/terminal-emulators/foot/default.nix
+index 5062329834c4..8f36a1d68f7c 100644
+--- a/pkgs/applications/terminal-emulators/foot/default.nix
++++ b/pkgs/applications/terminal-emulators/foot/default.nix
+@@ -146,6 +146,14 @@ stdenv.mkDerivation rec {
+     llvm-profdata merge default_*profraw --output=default.profdata
+   '';
+ 
++  outputs = [ "out" "terminfo" ];
++
++  # have terminfo in own output, so it can be installed independently on servers
++  postInstall = ''
++    mkdir -p "$terminfo/share"
++    mv "$out/share/terminfo" "$terminfo/share/"
++  '';
++
+   passthru.tests = {
+     clang-default-compilation = foot.override {
+       inherit (llvmPackages) stdenv;
