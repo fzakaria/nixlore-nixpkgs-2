@@ -1,31 +1,33 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pyopengl: use secure pillow
-Date: Wed, 02 Jun 2021 09:49:10 +0000
-Message-ID: <125352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyopengl: use secure pillow
+Date: Wed, 02 Jun 2021 09:49:11 +0000
+Message-ID: <125352.patch.d072f0a8e376@nixpkgs.nixlore.dev>
+In-Reply-To: <125352@nixpkgs.nixlore.dev>
+References: <125352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125352/commits/d072f0a8e37653c0f380f6021ad1d7ca11e78edf
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fixes https://github.com/NixOS/nixpkgs/issues/124590
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125352
-base-commit: 99febc68c9bc7fe470233f7c116b8083abab6880
+ pkgs/top-level/python-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5444bff767c6..e2af2df01fed 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6045,7 +6045,9 @@ in {
+     mesa_drivers = pkgs.mesa.drivers;
+   };
+ 
+-  pyopengl = callPackage ../development/python-modules/pyopengl { };
++  pyopengl = callPackage ../development/python-modules/pyopengl {
++    inherit (pkgs.python3Packages) pillow;
++  };
+ 
+   pyopengl-accelerate = callPackage ../development/python-modules/pyopengl-accelerate { };
+ 
