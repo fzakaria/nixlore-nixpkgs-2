@@ -1,71 +1,40 @@
-From: "Michal Sojka" <michal.sojka@cvut.cz>
+From: "udif" <udif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cmake: Add man and info outputs
-Date: Wed, 02 Jun 2021 07:23:51 +0000
-Message-ID: <125337.patch.498b5e578a29@nixpkgs.nixlore.dev>
-In-Reply-To: <125337@nixpkgs.nixlore.dev>
-References: <125337@nixpkgs.nixlore.dev>
+Subject: Re: VSCode (installed from nixpkgs.vscode or nixpkgs.vscode-with-extensions) cannot access the extensions store
+Date: Wed, 02 Jun 2021 07:40:58 +0000
+Message-ID: <125222.c852816332@nixpkgs.nixlore.dev>
+In-Reply-To: <125222@nixpkgs.nixlore.dev>
+References: <125222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125337/commits/498b5e578a29d3b5a4e0cb155db6e02f8442d34b
-X-GitHub-Login: wentasah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125222#issuecomment-852816332
+X-GitHub-Login: udif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-By default, the cmake derivation contains the documentation in .rst
-format. This format is not well suited for interactive use. Therefore,
-we add both man and info outputs and convert the documentation to
-these formats using Sphinx.
+Thanks for your suggestion!
 
-These formats are enabled by default only in cmake versions for
-interactive use (ncurses, Qt), because using Sphinx in the basic
-version leads to circular dependency (infinite recursion). Namely,
-Sphinx has imagemagick in its checkInputs and imagemagick has several
-transitive dependencies, which have cmake in nativeBuildInputs.
----
- .../tools/build-managers/cmake/default.nix           | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+I've installed `cacert` :
+```
+[udif@udif-rh7 ~]$ nix-env -qa --installed "*" | grep cacert
+nss-cacert-3.63
+```
+Unfortunately, this doesn't seem to have any effect. Running `code --verbose` still yields the same error:
+```
+[2442:0602/101821.281355:INFO:CONSOLE(627)] "%cTRACE color: #888 RequestService#request https://marketplace.visualstudio.com/_apis/public/gallery/extensionquery", source: file:///nix/store/lxp9wx82zmdvmsrk204vv1jz329k4wni-vscode-1.56.2/lib/vscode/resources/app/out/vs/workbench/workbench.desktop.main.js (627)
+[2516:0602/101821.302839:ERROR:ssl_client_socket_impl.cc(924)] handshake failed; returned -1, SSL error code 1, net_error -202
+[2442:0602/101821.304280:INFO:CONSOLE(2701)] "Error querying extensions gallery XHR failed", source: file:///nix/store/lxp9wx82zmdvmsrk204vv1jz329k4wni-vscode-1.56.2/lib/vscode/resources/app/out/vs/workbench/workbench.desktop.main.js (2701)
+[main 2021-06-02T07:18:40.100Z] update#checkForUpdates, state =  idle
+[main 2021-06-02T07:18:40.101Z] update#setState checking for updates
+[main 2021-06-02T07:18:40.101Z] RequestService#request https://update.code.visualstudio.com/api/update/linux-x64/stable/054a9295330880ed74ceaedda236253b4f39a335
+[main 2021-06-02T07:18:40.101Z] resolveShellEnv(): skipped (VSCODE_CLI is set)
+[2516:0602/101840.255689:ERROR:ssl_client_socket_impl.cc(924)] handshake failed; returned -1, SSL error code 1, net_error -202
+[main 2021-06-02T07:18:40.256Z] Error: net::ERR_CERT_AUTHORITY_INVALID
+    at SimpleURLLoaderWrapper.<anonymous> (electron/js2c/browser_init.js:109:7029)
+```
+I even tried installing the `google-chrome` package assuming that if there are any missing certs it will complain as well, or bring in any missing pakcages.
+Unfortunately, google-chrome works fine after installing it, but vscode still doesn't :-(
 
-diff --git a/pkgs/development/tools/build-managers/cmake/default.nix b/pkgs/development/tools/build-managers/cmake/default.nix
-index b04eac35b05c..702652db878b 100644
---- a/pkgs/development/tools/build-managers/cmake/default.nix
-+++ b/pkgs/development/tools/build-managers/cmake/default.nix
-@@ -8,6 +8,7 @@
- , useOpenSSL ? !isBootstrap, openssl
- , useNcurses ? false, ncurses
- , withQt5 ? false, qtbase
-+, buildDocs ? (!isBootstrap && (useNcurses || withQt5)), sphinx, texinfo
- }:
- 
- stdenv.mkDerivation (rec {
-@@ -35,14 +36,16 @@ stdenv.mkDerivation (rec {
- 
-   ] ++ lib.optional stdenv.isCygwin ./3.2.2-cygwin.patch;
- 
--  outputs = [ "out" ];
-+  outputs = [ "out" ]
-+    ++ lib.optionals buildDocs [ "man" "info" ];
-   setOutputFlags = false;
- 
-   setupHook = ./setup-hook.sh;
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
- 
--  nativeBuildInputs = [ setupHook pkg-config ];
-+  nativeBuildInputs = [ setupHook pkg-config ]
-+    ++ lib.optionals buildDocs [ texinfo ];
- 
-   buildInputs = []
-     ++ lib.optionals useSharedLibraries [ bzip2 curlMinimal expat libarchive xz zlib libuv rhash ]
-@@ -68,6 +71,11 @@ stdenv.mkDerivation (rec {
-     "--docdir=share/doc/${pname}${version}"
-   ] ++ (if useSharedLibraries then [ "--no-system-jsoncpp" "--system-libs" ] else [ "--no-system-libs" ]) # FIXME: cleanup
-     ++ lib.optional withQt5 "--qt-gui"
-+    ++ lib.optionals buildDocs [
-+      "--sphinx-build=${sphinx}/bin/sphinx-build"
-+      "--sphinx-man"
-+      "--sphinx-info"
-+    ]
-     # Workaround https://gitlab.kitware.com/cmake/cmake/-/issues/20568
-     ++ lib.optionals stdenv.hostPlatform.is32bit [
-       "CFLAGS=-D_FILE_OFFSET_BITS=64"
+I then googleed for `ssl_client_socket_impl.cc(924)` from the error message and came up with [this](https://stackoverflow.com/questions/39457645/selenium-chromedriver-ssl-error-handshake-failed):
+I noticed that the suggestion to use the `--ignore-certificate-errors` flag, and surprisingly, it worked!
+I still don't know why there are certificate errors, but at least I now have a working system.
