@@ -1,23 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: 0.3.27 -> 0.3.30
-Date: Wed, 02 Jun 2021 02:19:38 +0000
-Message-ID: <125311.c852660738@nixpkgs.nixlore.dev>
-In-Reply-To: <125311@nixpkgs.nixlore.dev>
-References: <125311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.junit: init 2.0.2
+Date: Wed, 02 Jun 2021 02:19:46 +0000
+Message-ID: <125218.rc643604555@nixpkgs.nixlore.dev>
+In-Reply-To: <125218.rc643402573@nixpkgs.nixlore.dev>
+References: <125218@nixpkgs.nixlore.dev> <125218.rc643402573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125311#issuecomment-852660738
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125218#discussion_r643604555
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That introduces a new lib ↔ jack cycle (through out) but that is just in a comment so we can probably expunge that:
+> diff --git a/pkgs/development/ocaml-modules/junit/default.nix b/pkgs/development/ocaml-modules/junit/default.nix
+> @@ -0,0 +1,17 @@
+> +{ lib, fetchFromGitHub, buildDunePackage, ptime, tyxml }:
+> +
+> +let
+> +  shared = (import ./shared.nix) { inherit lib fetchFromGitHub; };
+> +in
 
-```
-$ rg -a /nix/store/b91fjjl21sga7myhia0y8kv1lxh513v5-pipewire-0.3.28 /nix/store/g6pciprhl061a1cwj2xr84ig1f55wb5c-pipewire-0.3.28-lib
-/nix/store/g6pciprhl061a1cwj2xr84ig1f55wb5c-pipewire-0.3.28-lib/lib/share/pipewire/pipewire.conf
-119:            #    /nix/store/b91fjjl21sga7myhia0y8kv1lxh513v5-pipewire-0.3.28/bin/pipewire-media-session
-223:    #{ path = "/nix/store/b91fjjl21sga7myhia0y8kv1lxh513v5-pipewire-0.3.28/bin/pipewire-media-session"  args = "" }
-230:    #{ path = "/nix/store/b91fjjl21sga7myhia0y8kv1lxh513v5-pipewire-0.3.28/bin/pipewire" args = "-c pipewire-pulse.conf" }
-```
+The data is written once in `default.nix` in the `junit` derivation. Both other packages depend on `junit` and can inherit the data from here.
