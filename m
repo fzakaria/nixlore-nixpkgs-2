@@ -1,17 +1,15 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS on RISC-V
-Date: Wed, 02 Jun 2021 05:28:40 +0000
-Message-ID: <101651.c852735494@nixpkgs.nixlore.dev>
-In-Reply-To: <101651@nixpkgs.nixlore.dev>
-References: <101651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/plasma5: Install default KDE apps for music, images and documents
+Date: Wed, 02 Jun 2021 16:04:45 +0000
+Message-ID: <101725.c853154015@nixpkgs.nixlore.dev>
+In-Reply-To: <101725@nixpkgs.nixlore.dev>
+References: <101725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101651#issuecomment-852735494
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101725#issuecomment-853154015
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Relatedly, any idea how to build just opensbi for riscv with nix? (I haven't looked deeply into this; I'm about to do a deep dive).
-
-I have packaged OpenSBI [here](https://github.com/zhaofengli/unmatched-nixos/blob/master/pkgs/opensbi/default.nix) which I plan to submit to Nixpkgs later.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
