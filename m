@@ -1,23 +1,24 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddclient: update source & homepage
-Date: Wed, 02 Jun 2021 23:06:34 +0000
-Message-ID: <125273.rc644375131@nixpkgs.nixlore.dev>
-In-Reply-To: <125273.patch.dbfd999f4f6a@nixpkgs.nixlore.dev>
-References: <125273@nixpkgs.nixlore.dev> <125273.patch.dbfd999f4f6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Pacakges.awscrt: only pull in GCC on aarch64-linux
+Date: Wed, 02 Jun 2021 23:11:13 +0000
+Message-ID: <125434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125273#discussion_r644375131
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125434
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/ddclient/default.nix b/pkgs/tools/networking/ddclient/default.nix
-> @@ -5,7 +5,7 @@ perlPackages.buildPerlPackage rec {
->    version = "3.9.1";
->  
->    src = fetchurl {
-> -    url = "mirror://sourceforge/ddclient/${pname}-${version}.tar.gz";
-> +    url = "https://github.com/ddclient/${pname}/archive/refs/tags/v${version}.tar.gz";
+###### Motivation for this change
 
-This should probably be using `fetchFromGitHub`
+On aarch64-darwin we can't build GCC10 (yet) and the LLVM version in the stdenv is good enough for this package anyway. This PR restricts that optional package dependency further.
+
+###### Things done
+
+- [x] tested on aarch64-darwin
+- [x] tested on aarch64-linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125434
+base-commit: 2a1c29ef4bacac06f9b677931027bf053952618c
