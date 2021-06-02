@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "juliosueiras" <juliosueiras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: add patches for CVE-2021-22897, CVE-2021-22898 & CVE-2021-22901
-Date: Wed, 02 Jun 2021 00:35:42 +0000
-Message-ID: <124982.c852602421@nixpkgs.nixlore.dev>
-In-Reply-To: <124982@nixpkgs.nixlore.dev>
-References: <124982@nixpkgs.nixlore.dev>
+Subject: Re: UE5 (Unreal Engine 5 Game Engine)
+Date: Wed, 02 Jun 2021 00:39:39 +0000
+Message-ID: <124963.c852606412@nixpkgs.nixlore.dev>
+In-Reply-To: <124963@nixpkgs.nixlore.dev>
+References: <124963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124982#issuecomment-852602421
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124963#issuecomment-852606412
+X-GitHub-Login: juliosueiras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #125309 for `staging-21.05`.
+so, the current big issue with both UE5 and latest UE4 is that everything is self-bundled(in a hardcoded fashion), currently trying buildFHSUserEnv approach(for now to get it building), will most likely have more progress mid june once getting new equipment, due to the high process power and storage space that UE5 need
