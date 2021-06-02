@@ -1,16 +1,34 @@
-From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter: 2.0.3 -> 2.2.1
-Date: Wed, 02 Jun 2021 11:28:26 +0000
-Message-ID: <125365.c852948494@nixpkgs.nixlore.dev>
-In-Reply-To: <125365@nixpkgs.nixlore.dev>
-References: <125365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/virtualbox-image: add exportParams
+Date: Wed, 02 Jun 2021 11:30:20 +0000
+Message-ID: <125366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125365#issuecomment-852948494
-X-GitHub-Login: NANASHI0X74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125366
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've decided I wanna have a go at this myself, but this would be my first major contribution to nixpkgs and I'm not exactly sure how to go about everything, maybe you can help me?
-So, I updated the version string and sha256, but a patch fails to apply. So next I tried to do `nix-shell -A flutter` at the root of my nixpkgs clone. As far as I understand that should drop me into an environment that's supposed to build the package so I can debug the build, but instead it just tries to build the package and fails. What do I do next? 😅
+
+###### Motivation for this change
+
+This allows the user to specify custom export
+parameters like adding a vendor to the exported VM
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125366
+base-commit: aa47d87c826d30543e0a528c26e7619e3b1e493a
