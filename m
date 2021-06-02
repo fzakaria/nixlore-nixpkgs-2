@@ -1,15 +1,24 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-task: 3.4.2 -> 3.4.3
-Date: Wed, 02 Jun 2021 02:41:24 +0000
-Message-ID: <125197.merged.1622601684@nixpkgs.nixlore.dev>
-In-Reply-To: <125197@nixpkgs.nixlore.dev>
-References: <125197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Aarch64 darwin eval
+Date: Wed, 02 Jun 2021 02:48:22 +0000
+Message-ID: <125184.rc643613473@nixpkgs.nixlore.dev>
+In-Reply-To: <125184.r673738977@nixpkgs.nixlore.dev>
+References: <125184@nixpkgs.nixlore.dev> <125184.r673738977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125197
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125184#discussion_r643613473
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as daf4b5e54ad2f9387c108084b1b765152d2caa22.
+> diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
+> @@ -151,6 +151,7 @@
+>    QuartzCore                       = { inherit ApplicationServices CoreImage CoreVideo Metal OpenCL libobjc; };
+>    QuickLook                        = { inherit ApplicationServices; };
+>    QuickLookThumbnailing            = {};
+> +  QuickTime                        = { inherit ApplicationServices AudioUnit Carbon CoreAudio CoreServices OpenGL QuartzCore; };
+
+This framework doesn't seem to exist, (`nix-build -A darwin.apple_sdk.frameworks.QuickTime` fails). I haven't found a canonical source, but it looks like this was removed around macOS 10.13.
+
+We could add `{ QuickTime = null; }` in `apple_sdk.nix`'s framework setup, which I think will fix the evaluation.
