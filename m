@@ -1,30 +1,31 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/tests/test-driver: mention drawback
-Date: Wed, 02 Jun 2021 12:31:05 +0000
-Message-ID: <125372.patch.287144273162@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/test-driver: make it clear when shell is ready
+Date: Wed, 02 Jun 2021 12:31:06 +0000
+Message-ID: <125372.patch.fd739c4dee12@nixpkgs.nixlore.dev>
 In-Reply-To: <125372@nixpkgs.nixlore.dev>
 References: <125372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125372/commits/287144273162acd869f514f7770a3daae4649d37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125372/commits/fd739c4dee12fbe57199f73c44ec22db2355028e
 X-GitHub-Login: Synthetica9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Domen Kožar <domen@enlambda.com>
 ---
- nixos/doc/manual/development/writing-nixos-tests.xml | 1 +
+ nixos/lib/test-driver/test-driver.py | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/nixos/doc/manual/development/writing-nixos-tests.xml b/nixos/doc/manual/development/writing-nixos-tests.xml
-index c29f2b01064c..32321deeddf9 100644
---- a/nixos/doc/manual/development/writing-nixos-tests.xml
-+++ b/nixos/doc/manual/development/writing-nixos-tests.xml
-@@ -444,6 +444,7 @@ machine.systemctl("list-jobs --no-pager", "any-user") # spawns a shell for `any-
-      <para>
-       Allows you to directly interact with the guest shell.
-       This should only be used during test development, not in production tests.
-+      Killing the interactive session with <literal>Ctrl-d</literal> or <literal>Ctrl-c</literal> also ends the guest session.
-      </para>
-     </listitem>
-    </varlistentry>
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index 6669c914f76e..fd5b91e6e4d8 100644
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -461,6 +461,7 @@ class Machine:
+ 
+         Should only be used during test development, not in the production test."""
+         self.connect()
++        self.log("Terminal is ready (there is no prompt):")
+         telnet = telnetlib.Telnet()
+         telnet.sock = self.shell  # type: ignore
+         telnet.interact()
