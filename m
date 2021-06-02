@@ -1,68 +1,144 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/36] python3Packages.aenum: 3.0.0 -> 3.1.0
-Date: Wed, 02 Jun 2021 02:50:52 +0000
-Message-ID: <125321.patch.021e7611a234@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/36] python3Packages.mechanicalsoup: 1.0.0 -> 1.1.0
+Date: Wed, 02 Jun 2021 02:50:53 +0000
+Message-ID: <125321.patch.794d93115634@nixpkgs.nixlore.dev>
 In-Reply-To: <125321@nixpkgs.nixlore.dev>
 References: <125321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125321/commits/021e7611a234d4d31066373d03606ad88e4b4d94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125321/commits/794d931156345b787f92051386bf5533b9088e1a
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aenum/default.nix          | 28 ++++++++++++-------
- 1 file changed, 18 insertions(+), 10 deletions(-)
+ .../python-modules/MechanicalSoup/default.nix | 33 ------------
+ .../python-modules/mechanicalsoup/default.nix | 53 +++++++++++++++++++
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 4 files changed, 55 insertions(+), 34 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/MechanicalSoup/default.nix
+ create mode 100644 pkgs/development/python-modules/mechanicalsoup/default.nix
 
-diff --git a/pkgs/development/python-modules/aenum/default.nix b/pkgs/development/python-modules/aenum/default.nix
-index b5fb2999c961..35ccf68808c3 100644
---- a/pkgs/development/python-modules/aenum/default.nix
-+++ b/pkgs/development/python-modules/aenum/default.nix
-@@ -1,27 +1,35 @@
--{ lib, fetchPypi, buildPythonPackage, python, isPy3k, glibcLocales }:
+diff --git a/pkgs/development/python-modules/MechanicalSoup/default.nix b/pkgs/development/python-modules/MechanicalSoup/default.nix
+deleted file mode 100644
+index e4ce48158f64..000000000000
+--- a/pkgs/development/python-modules/MechanicalSoup/default.nix
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ fetchPypi, buildPythonPackage, lib
+-, requests, beautifulsoup4, six, lxml
+-, pytestrunner, requests-mock, pytestcov, pytest
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "MechanicalSoup";
+-  version = "1.0.0";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "37d3b15c1957917d3ae171561e77f4dd4c08c35eb4500b8781f6e7e1bb6c4d07";
+-  };
+-
+-  checkInputs = [ pytest pytestrunner requests-mock pytestcov ];
+-
+-  propagatedBuildInputs = [ lxml requests beautifulsoup4 six ];
+-
+-  # Requires network
+-  doCheck = false;
+-
+-  postPatch = ''
+-    # Is in setup_requires but not used in setup.py...
+-    substituteInPlace setup.py --replace "'pytest-runner'" ""
+-  '';
+-
+-  meta = with lib; {
+-    description = "A Python library for automating interaction with websites";
+-    homepage = "https://github.com/hickford/MechanicalSoup";
+-    license = licenses.mit;
+-    maintainers = [ maintainers.jgillich ];
+-  };
+-}
+diff --git a/pkgs/development/python-modules/mechanicalsoup/default.nix b/pkgs/development/python-modules/mechanicalsoup/default.nix
+new file mode 100644
+index 000000000000..3bf1acb182c6
+--- /dev/null
++++ b/pkgs/development/python-modules/mechanicalsoup/default.nix
+@@ -0,0 +1,53 @@
 +{ lib
++, beautifulsoup4
 +, buildPythonPackage
-+, fetchPypi
-+, isPy3k
-+, pyparsing
-+, python
++, fetchFromGitHub
++, lxml
++, pytest-httpbin
++, pytest-mock
++, pytestCheckHook
++, requests
++, requests-mock
 +}:
- 
- buildPythonPackage rec {
-   pname = "aenum";
--  version = "3.0.0";
-+  version = "3.1.0";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "17cd8cfed1ee4b617198c9fabbabd70ebd8f01e54ac29cd6c3a92df14bd86656";
-+    sha256 = "sha256-h/Dp70+ChXirBq8w5NeUQEO/Ts0/S3vRy+N+IXPN6Uo=";
-   };
- 
--  # For Python 3, locale has to be set to en_US.UTF-8 for
--  # tests to pass
--  checkInputs = if isPy3k then [ glibcLocales ] else [];
++
++buildPythonPackage rec {
++  pname = "mechanicalsoup";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "MechanicalSoup";
++    repo = "MechanicalSoup";
++    rev = "v${version}";
++    sha256 = "1mly0ivai3rx64frk7a7ra6abhdxm9x3l6s6x7sgrl9qx1z8zsp3";
++  };
++
++  propagatedBuildInputs = [
++    beautifulsoup4
++    lxml
++    requests
++  ];
++
 +  checkInputs = [
-+    pyparsing
-+  ] ;
- 
-   # py2 likes to reorder tests
-   doCheck = isPy3k;
++    pytest-httpbin
++    pytest-mock
++    pytestCheckHook
++    requests-mock
++  ];
 +
-   checkPhase = ''
--  runHook preCheck
--  ${if isPy3k then "export LC_ALL=en_US.UTF-8" else ""}
--  PYTHONPATH=`pwd` ${python.interpreter} aenum/test.py
--  runHook postCheck
-+    runHook preCheck
-+    ${python.interpreter} aenum/test.py
-+    runHook postCheck
-   '';
- 
-+  pythonImportsCheck = [ "aenum" ];
++  postPatch = ''
++    # Is in setup_requires but not used in setup.py
++    substituteInPlace setup.py \
++      --replace "'pytest-runner'" ""
++    substituteInPlace setup.cfg \
++      --replace " --cov --cov-config .coveragerc --flake8" ""
++  '';
 +
-   meta = with lib; {
-     description = "Advanced Enumerations (compatible with Python's stdlib Enum), NamedTuples, and NamedConstants";
-     maintainers = with maintainers; [ vrthra ];
++  pythonImportsCheck = [ "mechanicalsoup" ];
++
++  meta = with lib; {
++    description = "Python library for automating interaction with websites";
++    homepage = "https://github.com/hickford/MechanicalSoup";
++    license = licenses.mit;
++    maintainers = with maintainers; [ jgillich fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 09773441e335..a4dba6a38772 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -36,4 +36,5 @@ mapAliases ({
+   smart_open = smart-open; # added 2021-03-14
+   google_api_python_client = google-api-python-client; # added 2021-03-19
+   googleapis_common_protos = googleapis-common-protos; # added 2021-03-19
++  mechanicalsoup = MechanicalSoup;  # added 2021-06-01
+ })
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 03ffc1a6bda4..880544401109 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4213,7 +4213,7 @@ in {
+ 
+   mecab-python3 = callPackage ../development/python-modules/mecab-python3 { };
+ 
+-  MechanicalSoup = callPackage ../development/python-modules/MechanicalSoup { };
++  mechanicalsoup = callPackage ../development/python-modules/mechanicalsoup { };
+ 
+   mechanize = callPackage ../development/python-modules/mechanize { };
+ 
