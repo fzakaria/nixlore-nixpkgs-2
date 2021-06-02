@@ -1,32 +1,39 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] i3lock-color: 2.13.c.2 -> 2.13.c.3
-Date: Wed, 02 Jun 2021 19:52:33 +0000
-Message-ID: <125417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] i3lock-color: 2.13.c.2 -> 2.13.c.3
+Date: Wed, 02 Jun 2021 19:52:34 +0000
+Message-ID: <125417.patch.659c0ea79413@nixpkgs.nixlore.dev>
+In-Reply-To: <125417@nixpkgs.nixlore.dev>
+References: <125417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125417/commits/659c0ea7941366fda5c871539fe642637e6f1c9a
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Needed changes to parameter-style
-
-###### Things done
-Update version, hash
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking - Where to do?
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125417
-base-commit: e49cbd90e3d250c40a8ba1026f654a119dea494d
+ pkgs/applications/window-managers/i3/lock-color.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/window-managers/i3/lock-color.nix b/pkgs/applications/window-managers/i3/lock-color.nix
+index 3581e4749431..4182c8689ed2 100644
+--- a/pkgs/applications/window-managers/i3/lock-color.nix
++++ b/pkgs/applications/window-managers/i3/lock-color.nix
+@@ -4,14 +4,14 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.13.c.2";
++  version = "2.13.c.3";
+   pname = "i3lock-color";
+ 
+   src = fetchFromGitHub {
+     owner = "PandorasFox";
+     repo = "i3lock-color";
+     rev = version;
+-    sha256 = "sha256-cMj1uB2Hf7v5Rukw9c5YeUmwbdTn1+PV13bUaOWzBp0=";
++    sha256 = "0spldmis8fvnclwwi9xvnq2rq3hmpbiv3ck5p9pjf40ismvsi16k";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
