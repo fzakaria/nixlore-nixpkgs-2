@@ -1,13 +1,13 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qcelemental: backport upstream patch
-Date: Wed, 02 Jun 2021 16:00:33 +0000
-Message-ID: <125396.rc644106259@nixpkgs.nixlore.dev>
-In-Reply-To: <125396.patch.9c162827e78a@nixpkgs.nixlore.dev>
-References: <125396@nixpkgs.nixlore.dev> <125396.patch.9c162827e78a@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jun 2021 16:02:37 +0000
+Message-ID: <125396.rc644107936@nixpkgs.nixlore.dev>
+In-Reply-To: <125396.rc644106259@nixpkgs.nixlore.dev>
+References: <125396@nixpkgs.nixlore.dev> <125396.rc644106259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125396#discussion_r644106259
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125396#discussion_r644107936
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  # See https://github.com/MolSSI/QCElemental/pull/265
 > +  patches = [ ./SearchPath.patch ];
 
-Please use `fetchpatch` here pull the diff directly from GitHub instead of adding an explicit patch file to nixpkgs (go to the PR look at the diff and add `.diff` to the URL to get a URL for the patch).
+I am afraid this can't be done here. There is an additional change to a file upstream to fix their CI. This file does not exist on the release version and therefore the patch from the PR fails.
