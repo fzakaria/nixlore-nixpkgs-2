@@ -1,27 +1,21 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Aarch64 darwin eval
-Date: Wed, 02 Jun 2021 22:44:58 +0000
-Message-ID: <125184.rc644367172@nixpkgs.nixlore.dev>
-In-Reply-To: <125184.patch.9e6417f2a4e0@nixpkgs.nixlore.dev>
-References: <125184@nixpkgs.nixlore.dev> <125184.patch.9e6417f2a4e0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: 13.12.0 -> 13.12.2
+Date: Wed, 02 Jun 2021 22:47:11 +0000
+Message-ID: <125271.r674740986@nixpkgs.nixlore.dev>
+In-Reply-To: <125271@nixpkgs.nixlore.dev>
+References: <125271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125184#discussion_r644367172
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125271#pullrequestreview-674740986
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/11/default.nix b/pkgs/development/compilers/llvm/11/default.nix
-> @@ -72,12 +72,26 @@ let
-> [...]
->      };
->  
-> +    libllvm-polly = callPackage ./llvm {
-> +      inherit llvm_meta;
-> +      enablePolly = true;
-> +    };
-> +
-> +    llvm-polly = tools.libllvm-polly.lib // { outputUnspecified = true; };
+Approved.
 
-so the cross-version diff is minimized, can this be moved up? I was comparing the overall default.nix for LLVM 7, fwiw.
+CVE-2021-22181 and more awaiting IDs.
+
+`nixpkgs-review` passes for me, nixos x86_64, including `nixosTests.gitlab` (my *god* that takes a long time)
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
