@@ -1,66 +1,46 @@
 From: "David Arnold" <dar@xoe.solutions>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/23] fixup! nixos/test-driver: refactor logging adapter
-Date: Wed, 02 Jun 2021 19:54:44 +0000
-Message-ID: <125418.patch.545d19947f04@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/23] some fixups /cc @Synthetica9
+Date: Wed, 02 Jun 2021 19:54:45 +0000
+Message-ID: <125418.patch.e8dc1a984ccf@nixpkgs.nixlore.dev>
 In-Reply-To: <125418@nixpkgs.nixlore.dev>
 References: <125418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125418/commits/545d19947f0492e05d281013b346e72ee709e5d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125418/commits/e8dc1a984ccfa3378cef657c113825c5fb52aa24
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/test-driver/lib/logger.py | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ nixos/lib/test-driver/lib/driver.py | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-diff --git a/nixos/lib/test-driver/lib/logger.py b/nixos/lib/test-driver/lib/logger.py
-index 9ad2fcb46cc0..77a2f29ac818 100644
---- a/nixos/lib/test-driver/lib/logger.py
-+++ b/nixos/lib/test-driver/lib/logger.py
-@@ -33,6 +33,10 @@ class Logger:
-         yield
- 
- 
-+def sanitise(message: str) -> str:
-+    return "".join(ch for ch in message if unicodedata.category(ch)[0] != "C")
-+
-+
- class XmlLogger(Logger):
-     def __init__(self) -> None:
-         Logger.__init__(self)
-@@ -53,9 +57,6 @@ class XmlLogger(Logger):
-         self.xml.endDocument()
-         self.logfile_handle.close()
- 
--    def _sanitise(self, message: str) -> str:
--        return "".join(ch for ch in message if unicodedata.category(ch)[0] != "C")
+diff --git a/nixos/lib/test-driver/lib/driver.py b/nixos/lib/test-driver/lib/driver.py
+index d8159f0ca544..419c8eb84f21 100644
+--- a/nixos/lib/test-driver/lib/driver.py
++++ b/nixos/lib/test-driver/lib/driver.py
+@@ -112,11 +112,9 @@ class Driver():
+             try:
+                 yield
+                 return True
+-            except Exception as e:
+-                self.log(f'Test "{name}" failed with error: "{e}"')
+-                raise e
 -
-     def _log_line(self, message: str, attributes: Dict[str, str]) -> None:
-         self.xml.startElement("line", attributes)
-         self.xml.characters(message)
-@@ -79,7 +80,7 @@ class XmlLogger(Logger):
-             while True:
-                 item = self.queue.get_nowait()
-                 (msg, attributes) = item
--                self.log_line(self._sanitise(msg), attributes)
-+                self._log_line(sanitise(msg), attributes)
-         except Empty:
-             pass
+-        return False
++            except:
++                self.log(f'Test "{name}" failed with error:')
++                raise
  
-@@ -93,10 +94,10 @@ class XmlLogger(Logger):
-         self.xml.endElement("head")
+     def export_symbols(self):
+         global machines
+@@ -141,7 +139,7 @@ class Driver():
+             exec(os.environ["testScript"])
  
-         tic = time.time()
--        self.drain_log_queue()
-+        self._drain_log_queue()
-         yield
--        self.drain_log_queue()
-+        self._drain_log_queue()
-         toc = time.time()
--        self.log("({:.2f} seconds)".format(toc - tic))
-+        self.log_machinestate(f"({(toc-tic):.2f} seconds)")
- 
-         self.xml.endElement("nest")
+     def run_tests(self) -> None:
+-        tests = os.environ.get("tests", None)
++        tests = os.environ.get("tests")
+         if tests is not None:
+             with self.log.nested("running the VM test script"):
+                 try:
