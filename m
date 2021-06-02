@@ -1,38 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marvin: 21.3.0 -> 21.9.0
-Date: Wed, 02 Jun 2021 15:10:51 +0000
-Message-ID: <125389.patch.c74399e7f476@nixpkgs.nixlore.dev>
-In-Reply-To: <125389@nixpkgs.nixlore.dev>
-References: <125389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-21.05] curl: add patches for CVE-2021-22897, CVE-2021-22898 & CVE-2021-22901
+Date: Wed, 02 Jun 2021 15:12:13 +0000
+Message-ID: <125309.merged.1622646733@nixpkgs.nixlore.dev>
+In-Reply-To: <125309@nixpkgs.nixlore.dev>
+References: <125309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125389/commits/c74399e7f47698380820400738c55c0c4b90a168
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125309
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cb70ce62ab26553c9174244bdc37a847cfa28151)
----
- pkgs/applications/science/chemistry/marvin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/science/chemistry/marvin/default.nix b/pkgs/applications/science/chemistry/marvin/default.nix
-index b4f0d955d6b2..c806db74ff3c 100644
---- a/pkgs/applications/science/chemistry/marvin/default.nix
-+++ b/pkgs/applications/science/chemistry/marvin/default.nix
-@@ -4,12 +4,12 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "marvin";
--  version = "21.3.0";
-+  version = "21.9.0";
- 
-   src = fetchurl {
-     name = "marvin-${version}.deb";
-     url = "http://dl.chemaxon.com/marvin/${version}/marvin_linux_${versions.majorMinor version}.deb";
--    sha256 = "sha256-PM4Exi4YD6WibxqtewLzE4dDRgSVHiTT36p68uoQP4g=";
-+    sha256 = "sha256-T94SoHAZmBfbGaFiuYAKhuKgHaXcDZix//YTTq1oFIk=";
-   };
- 
-   nativeBuildInputs = [ dpkg makeWrapper ];
+Merged into staging-21.05 as bbdaa7f504c11b94ab8b8fc2c37fd446c11c046b.
