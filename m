@@ -1,60 +1,84 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] python3Packages.click: 7.1.2 -> 8.0.1
-Date: Wed, 02 Jun 2021 19:20:47 +0000
-Message-ID: <125414.patch.c405b17666c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] python3Packages.flask-restful: 0.3.8 -> 0.3.9
+Date: Wed, 02 Jun 2021 19:20:48 +0000
+Message-ID: <125414.patch.80b763bf2af7@nixpkgs.nixlore.dev>
 In-Reply-To: <125414@nixpkgs.nixlore.dev>
 References: <125414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125414/commits/c405b17666c265f5cce0114755ef852814c998bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125414/commits/80b763bf2af7ca1842b3a6a28b9e4bc57ab9d588
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/click/default.nix          | 21 +++++++++++++++----
- 1 file changed, 17 insertions(+), 4 deletions(-)
+ .../python-modules/flask-restful/default.nix  | 46 +++++++++++++------
+ 1 file changed, 31 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
-index fcbd4d0981af..d20322e3b843 100644
---- a/pkgs/development/python-modules/click/default.nix
-+++ b/pkgs/development/python-modules/click/default.nix
-@@ -1,12 +1,19 @@
--{ lib, buildPythonPackage, fetchPypi, locale, pytestCheckHook }:
+diff --git a/pkgs/development/python-modules/flask-restful/default.nix b/pkgs/development/python-modules/flask-restful/default.nix
+index d5b48fd0428a..db7a63c5ed4a 100644
+--- a/pkgs/development/python-modules/flask-restful/default.nix
++++ b/pkgs/development/python-modules/flask-restful/default.nix
+@@ -1,30 +1,46 @@
+-{ lib, buildPythonPackage, fetchPypi, fetchpatch, isPy3k
+-, nose, mock, blinker, pytest
+-, flask, six, pytz, aniso8601, pycrypto
 +{ lib
 +, buildPythonPackage
-+, pythonOlder
 +, fetchPypi
-+, importlib-metadata
-+, locale
++, aniso8601
++, flask
++, pytz
++, six
++, blinker
++, mock
++, nose
 +, pytestCheckHook
-+}:
+ }:
  
  buildPythonPackage rec {
-   pname = "click";
--  version = "7.1.2";
-+  version = "8.0.1";
+   pname = "Flask-RESTful";
+-  version = "0.3.8";
++  version = "0.3.9";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "d2b5255c7c6349bc1bd1e59e08cd12acbbd63ce649f2588755783aa94dfb6b1a";
-+    sha256 = "0ymdyf37acq4qxh038q0xx44qgj6y2kf0jd0ivvix6qij88w214c";
+-    sha256 = "05b9lzx5yc3wgml2bcq50lq35h66m8zpj6dc9advcb5z3acsbaay";
++    sha256 = "0gm5dz088v3d2k1dkcp9b3nnqpkk0fp2jly870hijj2xhc5nbv6c";
    };
  
-   postPatch = ''
-@@ -14,7 +21,13 @@ buildPythonPackage rec {
-       --replace "'locale'" "'${locale}/bin/locale'"
-   '';
- 
--  checkInputs = [ pytestCheckHook ];
-+  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [
-+    importlib-metadata
+-  propagatedBuildInputs = [ flask six pytz aniso8601 pycrypto ];
++  propagatedBuildInputs = [
++    aniso8601
++    flask
++    pytz
++    six
 +  ];
-+
+ 
+-  checkInputs = [ pytest nose mock blinker ];
+-
+-  # test_reqparse.py: werkzeug move Multidict location (only imported in tests)
+-  # handle_non_api_error isn't updated for addition encoding argument
+-  checkPhase = ''
+-    pytest --ignore=tests/test_reqparse.py -k 'not handle_non_api_error'
+-  '';
 +  checkInputs = [
 +    pytestCheckHook
++    mock
++    nose
++    blinker
 +  ];
  
    meta = with lib; {
-     homepage = "https://click.palletsprojects.com/";
+-    homepage = "https://flask-restful.readthedocs.io/";
+-    description = "REST API building blocks for Flask";
++    homepage = "https://flask-restful.readthedocs.io";
++    description = "Simple framework for creating REST APIs";
++    longDescription = ''
++      Flask-RESTful provides the building blocks for creating a great
++      REST API.
++    '';
+     license = licenses.bsd3;
+   };
+ }
