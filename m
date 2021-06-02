@@ -1,34 +1,39 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] platforms: Update RISC-V kernel configs
-Date: Wed, 02 Jun 2021 02:55:21 +0000
-Message-ID: <125323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] platforms: Build flat kernel image for RISC-V
+Date: Wed, 02 Jun 2021 02:55:22 +0000
+Message-ID: <125323.patch.805e9ce9ea37@nixpkgs.nixlore.dev>
+In-Reply-To: <125323@nixpkgs.nixlore.dev>
+References: <125323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125323/commits/805e9ce9ea37953e319251fb2f814d9ee8f250b3
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Newer bootloaders for RISC-V (i.e., OpenSBI + U-Boot) support
+flat and compressed kernel images but not vmlinux. Therefore,
+let's build "Image" like what we do with aarch64.
 
-One of the final pieces to make the whole thing work :)
-
-Tested to boot on QEMU and on HiFive Unmatched ([config](https://github.com/zhaofengli/unmatched-nixos/blob/master/pkgs/linux/default.nix)). You can quickly test with [this script](https://gist.github.com/zhaofengli/275d1a0de14eceba90fd4e399af34b5c). Run the script as root to mount host /nix/store as well as PWD into the VM.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Also copy DTBs while we are at it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125323
-base-commit: daf4b5e54ad2f9387c108084b1b765152d2caa22
+ lib/systems/platforms.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
+index 445144439caf..73a61d6d9845 100644
+--- a/lib/systems/platforms.nix
++++ b/lib/systems/platforms.nix
+@@ -481,9 +481,10 @@ rec {
+   riscv-multiplatform = {
+     linux-kernel = {
+       name = "riscv-multiplatform";
+-      target = "vmlinux";
++      target = "Image";
+       autoModules = true;
+       baseConfig = "defconfig";
++      DTB = true;
+       extraConfig = ''
+         FTRACE n
+         SERIAL_OF_PLATFORM y
