@@ -1,19 +1,27 @@
-From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
+From: "pwetzel" <pwetzel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.31.0 -> 0.32.0
-Date: Wed, 02 Jun 2021 21:04:23 +0000
-Message-ID: <125325.c853381571@nixpkgs.nixlore.dev>
-In-Reply-To: <125325@nixpkgs.nixlore.dev>
-References: <125325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mwprocapture: 1.2.4177 -> 1.3.0.4236
+Date: Wed, 02 Jun 2021 21:07:13 +0000
+Message-ID: <125110.rc644320738@nixpkgs.nixlore.dev>
+In-Reply-To: <125110.rc644155738@nixpkgs.nixlore.dev>
+References: <125110@nixpkgs.nixlore.dev> <125110.rc644155738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125325#issuecomment-853381571
-X-GitHub-Login: iAmMrinal0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125110#discussion_r644320738
+X-GitHub-Login: pwetzel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125325` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/mwprocapture/default.nix b/pkgs/os-specific/linux/mwprocapture/default.nix
+> @@ -14,12 +11,12 @@ let
+> [...]
+>  
+>    src = fetchurl {
+>      url = "http://www.magewell.com/files/drivers/ProCaptureForLinux_${version}.tar.gz";
+> -    sha256 = "1nf51w9yixpvr767k49sfdb9n9rv5qc72f5yki1mkghbmabw7vys";
+> +    sha256 = "1mfgj84km276sq5i8dny1vqp2ycqpvgplrmpbqwnk230d0w3qs74";
+>    };
+>  
+>    nativeBuildInputs = [ kernel.moduleBuildDependencies ];
 
-  1 package built:
-
-- nushell
+Thanks!
