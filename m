@@ -1,10 +1,12 @@
-From: "wentasah" <wentasah@users.noreply.github.com>
+From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/mailman: Fix mailman-settings.service configuration
-Date: Wed, 02 Jun 2021 06:25:18 +0000
-Message-ID: <125331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/mailman: Fix mailman-settings.service configuration
+Date: Wed, 02 Jun 2021 06:25:19 +0000
+Message-ID: <125331.patch.2a4755e1d4be@nixpkgs.nixlore.dev>
+In-Reply-To: <125331@nixpkgs.nixlore.dev>
+References: <125331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125331/commits/2a4755e1d4be477f00ce6b068a2c45d8212b8ba4
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,24 +17,19 @@ complete before dependent services. This can lead to various errors
 like:
 
     mailman-web-setup.service: Changing to the requested working directory failed: No such file or directory
-
-###### Motivation for this change
-
-Fixes an error.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125331
-base-commit: d9e45124431c887bedf665169d20d98e5854d113
+ nixos/modules/services/mail/mailman.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
+index f75d6183c3e3..831175d5625f 100644
+--- a/nixos/modules/services/mail/mailman.nix
++++ b/nixos/modules/services/mail/mailman.nix
+@@ -333,6 +333,7 @@ in {
+         before = [ "mailman.service" "mailman-web-setup.service" "mailman-uwsgi.service" "hyperkitty.service" ];
+         requiredBy = [ "mailman.service" "mailman-web-setup.service" "mailman-uwsgi.service" "hyperkitty.service" ];
+         path = with pkgs; [ jq ];
++        serviceConfig.Type = "oneshot";
+         script = ''
+           mailmanDir=/var/lib/mailman
+           mailmanWebDir=/var/lib/mailman-web
