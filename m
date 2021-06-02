@@ -1,23 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.junit: init 2.0.2
-Date: Wed, 02 Jun 2021 14:23:57 +0000
-Message-ID: <125218.rc644014921@nixpkgs.nixlore.dev>
-In-Reply-To: <125218.rc643402573@nixpkgs.nixlore.dev>
-References: <125218@nixpkgs.nixlore.dev> <125218.rc643402573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.aws: 3.39.0 -> 3.43.0
+Date: Wed, 02 Jun 2021 14:26:06 +0000
+Message-ID: <125371.merged.1622643966@nixpkgs.nixlore.dev>
+In-Reply-To: <125371@nixpkgs.nixlore.dev>
+References: <125371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125218#discussion_r644014921
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125371
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/junit/default.nix b/pkgs/development/ocaml-modules/junit/default.nix
-> @@ -0,0 +1,17 @@
-> +{ lib, fetchFromGitHub, buildDunePackage, ptime, tyxml }:
-> +
-> +let
-> +  shared = (import ./shared.nix) { inherit lib fetchFromGitHub; };
-> +in
-
-Done.
+Merged into master as aa9abd33842082a7fe935dacbd88a5780830293e.
