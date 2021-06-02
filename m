@@ -1,67 +1,67 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] python2Packages.click. reinit at 7.1.2
-Date: Wed, 02 Jun 2021 19:20:53 +0000
-Message-ID: <125414.patch.bdfd05616b6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] python2Packages.flask: reinit at 1.1.2
+Date: Wed, 02 Jun 2021 19:20:54 +0000
+Message-ID: <125414.patch.2aa330d9d058@nixpkgs.nixlore.dev>
 In-Reply-To: <125414@nixpkgs.nixlore.dev>
 References: <125414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125414/commits/bdfd05616b6fb70d426d3b64bafbdc5e22a24417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125414/commits/2aa330d9d058f5ef9efa0db5bbd4d4767387035a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/click/7.nix | 28 +++++++++++++++++++++
+ pkgs/development/python-modules/flask/1.nix | 28 +++++++++++++++++++++
  pkgs/top-level/python2-packages.nix         |  2 ++
  2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/click/7.nix
+ create mode 100644 pkgs/development/python-modules/flask/1.nix
 
-diff --git a/pkgs/development/python-modules/click/7.nix b/pkgs/development/python-modules/click/7.nix
+diff --git a/pkgs/development/python-modules/flask/1.nix b/pkgs/development/python-modules/flask/1.nix
 new file mode 100644
-index 000000000000..fcbd4d0981af
+index 000000000000..27f436c3c53c
 --- /dev/null
-+++ b/pkgs/development/python-modules/click/7.nix
++++ b/pkgs/development/python-modules/flask/1.nix
 @@ -0,0 +1,28 @@
-+{ lib, buildPythonPackage, fetchPypi, locale, pytestCheckHook }:
++{ lib, buildPythonPackage, fetchPypi
++, itsdangerous, click, werkzeug, jinja2, pytest }:
 +
 +buildPythonPackage rec {
-+  pname = "click";
-+  version = "7.1.2";
++  version = "1.1.2";
++  pname = "Flask";
 +
 +  src = fetchPypi {
 +    inherit pname version;
-+    sha256 = "d2b5255c7c6349bc1bd1e59e08cd12acbbd63ce649f2588755783aa94dfb6b1a";
++    sha256 = "4efa1ae2d7c9865af48986de8aeb8504bf32c7f3d6fdc9353d34b21f4b127060";
 +  };
 +
-+  postPatch = ''
-+    substituteInPlace src/click/_unicodefun.py \
-+      --replace "'locale'" "'${locale}/bin/locale'"
++  checkInputs = [ pytest ];
++  propagatedBuildInputs = [ itsdangerous click werkzeug jinja2 ];
++
++  checkPhase = ''
++    py.test
 +  '';
 +
-+  checkInputs = [ pytestCheckHook ];
++  # Tests require extra dependencies
++  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = "https://click.palletsprojects.com/";
-+    description = "Create beautiful command line interfaces in Python";
-+    longDescription = ''
-+      A Python package for creating beautiful command line interfaces in a
-+      composable way, with as little code as necessary.
-+    '';
++    homepage = "http://flask.pocoo.org/";
++    description = "A microframework based on Werkzeug, Jinja 2, and good intentions";
 +    license = licenses.bsd3;
 +  };
 +}
 diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
-index f013140ce02c..2ea6940b8452 100644
+index 2ea6940b8452..87112bd49bbe 100644
 --- a/pkgs/top-level/python2-packages.nix
 +++ b/pkgs/top-level/python2-packages.nix
-@@ -56,6 +56,8 @@ with self; with super; {
+@@ -100,6 +100,8 @@ with self; with super; {
  
-   cliapp = callPackage ../development/python-modules/cliapp { };
+   feedparser = callPackage ../development/python-modules/feedparser/5.nix { };
  
-+  click = callPackage ../development/python-modules/click/7.nix { };
++  flask = callPackage ../development/python-modules/flask/1.nix { };
 +
-   closure-linter = callPackage ../development/python-modules/closure-linter { };
+   flask_ldap_login = callPackage ../development/python-modules/flask-ldap-login { };
  
-   cmdtest = callPackage ../development/python-modules/cmdtest { };
+   flit = disabled super.flit;
