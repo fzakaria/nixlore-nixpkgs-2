@@ -1,32 +1,15 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] viber: use webarchive for a stable source
-Date: Wed, 02 Jun 2021 01:07:40 +0000
-Message-ID: <125312.patch.24ba97a40beb@nixpkgs.nixlore.dev>
-In-Reply-To: <125312@nixpkgs.nixlore.dev>
-References: <125312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 0.3.27 -> 0.3.30
+Date: Wed, 02 Jun 2021 01:10:51 +0000
+Message-ID: <125311.c852632496@nixpkgs.nixlore.dev>
+In-Reply-To: <125311@nixpkgs.nixlore.dev>
+References: <125311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125312/commits/24ba97a40beb3bc913ab724c8e66b97a06d52db1
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125311#issuecomment-852632496
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/viber/default.nix            | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/viber/default.nix b/pkgs/applications/networking/instant-messengers/viber/default.nix
-index 0224edc652fa..7496063c58ee 100644
---- a/pkgs/applications/networking/instant-messengers/viber/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/viber/default.nix
-@@ -9,7 +9,8 @@ stdenv.mkDerivation {
-   version = "13.3.1.22";
- 
-   src = fetchurl {
--    url = "https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb";
-+    # Official link: https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb
-+    url = "http://web.archive.org/web/20210602004133/https://download.cdn.viber.com/cdn/desktop/Linux/viber.deb";
-     sha256 = "0rs26x0lycavybn6k1hbb5kzms0zzcmxlrmi4g8k7vyafj6s8dqh";
-   };
- 
+~~Do you have a config patch that applies?~~ Actually, should not be needed, we can just take the configs from datadir.
