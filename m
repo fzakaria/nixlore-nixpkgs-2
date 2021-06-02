@@ -1,42 +1,41 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.django_3: 3.2.2 -> 3.2.4
-Date: Wed, 02 Jun 2021 13:27:12 +0000
-Message-ID: <125375.patch.794c6633b639@nixpkgs.nixlore.dev>
-In-Reply-To: <125375@nixpkgs.nixlore.dev>
-References: <125375@nixpkgs.nixlore.dev>
+Subject: Re: flutter: 2.0.3 -> 2.2.1
+Date: Wed, 02 Jun 2021 13:28:15 +0000
+Message-ID: <125365.c853027875@nixpkgs.nixlore.dev>
+In-Reply-To: <125365@nixpkgs.nixlore.dev>
+References: <125365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125375/commits/794c6633b6396a0a3c2a5d54c52e629403f0672e
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125365#issuecomment-853027875
+X-GitHub-Login: NANASHI0X74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/dev/releases/3.2.4/
-https://www.djangoproject.com/weblog/2021/jun/02/security-releases/
+huh strange, the next comment by jonringer mentions the nix-shell method as
+well 😅🤔
+but I'll look into that breakpointhook thing
 
-Fixes: CVE-2021-33203, CVE-2021-33571
----
- pkgs/development/python-modules/django/3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+On Wed, Jun 2, 2021, 2:54 PM SCOTT-HAMILTON ***@***.***>
+wrote:
 
-diff --git a/pkgs/development/python-modules/django/3.nix b/pkgs/development/python-modules/django/3.nix
-index 321582946b3b..ae6187e207e9 100644
---- a/pkgs/development/python-modules/django/3.nix
-+++ b/pkgs/development/python-modules/django/3.nix
-@@ -13,13 +13,13 @@
- 
- buildPythonPackage rec {
-   pname = "Django";
--  version = "3.2.2";
-+  version = "3.2.4";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0a1d195ad65c52bf275b8277b3d49680bd1137a5f55039a806f25f6b9752ce3d";
-+    sha256 = "15pjwyvrx4n8gi8n51b14wp54bg4jqapr25p52597zn6ikdxijb6";
-   };
- 
-   patches = lib.optional withGdal
+> nix-shell -A flutter isn't going to drop you in the build env of flutter.
+> It's going to build flutter and drop you in a shell with flutter available,
+> as if you would have installed it with nix-env -iA nixpkgs.flutter. To
+> enter the build env, you probably would use the breakpointHook cf
+> https://discourse.nixos.org/t/debug-a-failed-derivation-with-breakpointhook-and-cntr/8669
+> .
+>
+> That said, I wouldn't use it to fix the patch. First I would see what the
+> patch does, then I'd check wether it's needed or not. And if needed, I
+> would copy the sources, patch them manually by looking at the broken patch
+> and remake the new patch.
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/issues/125365#issuecomment-853002206>,
+> or unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AEF3ZHXXQIOOE5M47Y26BI3TQYSYDANCNFSM456QXLJQ>
+> .
+>
