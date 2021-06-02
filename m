@@ -1,22 +1,31 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: enable appindicator tray icon support
-Date: Wed, 02 Jun 2021 19:11:36 +0000
-Message-ID: <125276.rc644250999@nixpkgs.nixlore.dev>
-In-Reply-To: <125276.patch.de7986d7afd9@nixpkgs.nixlore.dev>
-References: <125276@nixpkgs.nixlore.dev> <125276.patch.de7986d7afd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/openrgb: init
+Date: Wed, 02 Jun 2021 19:11:37 +0000
+Message-ID: <125413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125276#discussion_r644250999
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125413
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
-> @@ -38,6 +39,7 @@ stdenv.mkDerivation rec {
->  
->    preFixup = ''
->      gappsWrapperArgs+=(--prefix PATH : "${coreutils}/bin:${gawk}/bin:${xdg-utils}/bin")
-> +    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "${libappindicator-gtk3}/lib")
+###### Motivation for this change
+Add module
 
-Would this work if this was added to `runtimeDependencies` instead? Pulseaudio and udev use that mechanism already.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125413
+base-commit: 3cf17240f014282a1f40bc27e5fc7b21868f517a
