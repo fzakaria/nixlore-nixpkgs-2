@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] plausible: init at 1.3.0
-Date: Wed, 02 Jun 2021 10:21:41 +0000
-Message-ID: <124055.c852908173@nixpkgs.nixlore.dev>
-In-Reply-To: <124055@nixpkgs.nixlore.dev>
-References: <124055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] comby: init at 1.5.1
+Date: Wed, 02 Jun 2021 13:31:25 +0000
+Message-ID: <123986.rc643964891@nixpkgs.nixlore.dev>
+In-Reply-To: <123986.rc637954417@nixpkgs.nixlore.dev>
+References: <123986@nixpkgs.nixlore.dev> <123986.rc637954417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124055#issuecomment-852908173
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123986#discussion_r643964891
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for doing this!
+> diff --git a/pkgs/development/tools/comby/default.nix b/pkgs/development/tools/comby/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +        ocamlPackages.ppx_deriving_yojson
+> +        ocamlPackages.ppx_sexp_conv
+> +        ocamlPackages.ppx_jane
+> +        ocamlPackages.ppx_expect
+> +        ocamlPackages.dune-configurator
+> +      ];
+> +
+> +      buildInputs = [
+
+I usually check the ones it lists in its `.opam` file.
