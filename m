@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matterbridge: 1.12.1 -> 1.12.2
-Date: Wed, 02 Jun 2021 08:14:31 +0000
-Message-ID: <125334.c852838372@nixpkgs.nixlore.dev>
-In-Reply-To: <125334@nixpkgs.nixlore.dev>
-References: <125334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qutebrowser: 2.2.2 -> 2.2.3
+Date: Wed, 02 Jun 2021 08:14:36 +0000
+Message-ID: <125289.c852838438@nixpkgs.nixlore.dev>
+In-Reply-To: <125289@nixpkgs.nixlore.dev>
+References: <125289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125334#issuecomment-852838372
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125289#issuecomment-852838438
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice you could add tgs support which is required when bridging telegram stickers https://github.com/42wim/matterbridge/blob/master/tgs.Dockerfile#L28
+Uhm, looks like adblock doesn't build on darwin, we should only enable that conditionally.
