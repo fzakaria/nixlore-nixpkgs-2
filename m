@@ -1,27 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "bgamari" <bgamari@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/metricbeat: init
-Date: Tue, 01 Jun 2021 07:49:12 +0000
-Message-ID: <117379.rc642863796@nixpkgs.nixlore.dev>
-In-Reply-To: <117379.rc642624018@nixpkgs.nixlore.dev>
-References: <117379@nixpkgs.nixlore.dev> <117379.rc642624018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gitlab: Always restart gitlab.service
+Date: Wed, 02 Jun 2021 04:38:54 +0000
+Message-ID: <117261.c852715501@nixpkgs.nixlore.dev>
+In-Reply-To: <117261@nixpkgs.nixlore.dev>
+References: <117261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117379#discussion_r642863796
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117261#issuecomment-852715501
+X-GitHub-Login: bgamari
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/metricbeat.nix b/nixos/modules/services/monitoring/metricbeat.nix
-> @@ -0,0 +1,152 @@
-> [...]
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig = {
-> +        ExecStart = ''
-> +          ${cfg.package}/bin/metricbeat \
-> +            -c ${settingsFormat.generate "metricbeat.yml" cfg.settings} \
-> +            --path.data $STATE_DIRECTORY \
-> +            --path.logs $LOGS_DIRECTORY \
-> +            ;
+> systemd.services.gitlab.environment.DISABLE_PUMA_WORKER_KILLER = "1"
 
-It's for the backslash. This style of multi-line statement produces smaller diffs, making it easier to merge.
+Thanks for the advice, @talyz. I've given this a try. We'll see whether it helps.
