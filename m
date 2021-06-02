@@ -1,36 +1,33 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "V" <v@anomalous.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vsce/MS-vsliveshare.vsliveshare: 1.0.4272 -> 1.0.4360
-Date: Wed, 02 Jun 2021 13:58:31 +0000
-Message-ID: <125379@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vsce/MS-vsliveshare.vsliveshare: 1.0.4272 -> 1.0.4360
+Date: Wed, 02 Jun 2021 13:58:32 +0000
+Message-ID: <125379.patch.82dadfba46ae@nixpkgs.nixlore.dev>
+In-Reply-To: <125379@nixpkgs.nixlore.dev>
+References: <125379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125379/commits/82dadfba46aed57fd68320fbef2326fe60b72a96
 X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the release notes (emphasis mine):
-
-- Fix VS Code bug where follow to the side results in following the user in all editors
-- Remove legacy "Browser + Login code" auth flow. Use native VSCode authentication. **Minimum version of supported VSCode is 1.53.**
-
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125379
-base-commit: ed08b8dbf9c1d8c065436bb25dd77befecbb0eec
+ .../vscode-extensions/ms-vsliveshare-vsliveshare/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
+index eb215d0fd228..4ba984e102c9 100644
+--- a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
++++ b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
+@@ -38,8 +38,8 @@ in ((vscode-utils.override { stdenv = gccStdenv; }).buildVscodeMarketplaceExtens
+   mktplcRef = {
+     name = "vsliveshare";
+     publisher = "ms-vsliveshare";
+-    version = "1.0.4272";
+-    sha256 = "kH8ZiNzpAfR1BnKjYc+hcNMEmhBNyHlnOlj8fCdNGjY=";
++    version = "1.0.4360";
++    sha256 = "0d39b94nxp5brr8ljb5flfn49zms083vp5i7xlrqhz7pskb9dpz8";
+   };
+ }).overrideAttrs({ nativeBuildInputs ? [], buildInputs ? [], ... }: {
+   nativeBuildInputs = nativeBuildInputs ++ [
