@@ -1,474 +1,452 @@
 From: "David Arnold" <dar@xoe.solutions>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/23] nixos/test-driver: fix type checking
-Date: Wed, 02 Jun 2021 19:54:53 +0000
-Message-ID: <125418.patch.de6fe16f4606@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/23] nixos/test-driver: fix black style checking
+Date: Wed, 02 Jun 2021 19:54:54 +0000
+Message-ID: <125418.patch.4fb56ea0b03e@nixpkgs.nixlore.dev>
 In-Reply-To: <125418@nixpkgs.nixlore.dev>
 References: <125418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125418/commits/de6fe16f460670150f5a574aeb2af118d5fe1e7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125418/commits/4fb56ea0b03e94dee5f6ffeded5309baacd158f9
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/lib/test-driver/lib/__init__.py |   0
- nixos/lib/test-driver/lib/driver.py   |  51 ++++++++-----
- nixos/lib/test-driver/lib/logger.py   |   4 +-
- nixos/lib/test-driver/lib/machine.py  | 106 ++++++++++++++++----------
- nixos/lib/testing-python.nix          |   8 +-
- 5 files changed, 102 insertions(+), 67 deletions(-)
- delete mode 100644 nixos/lib/test-driver/lib/__init__.py
+ nixos/lib/test-driver/lib/driver.py  |  33 ++++-----
+ nixos/lib/test-driver/lib/logger.py  |   3 +-
+ nixos/lib/test-driver/lib/machine.py | 106 +++++++++++----------------
+ 3 files changed, 60 insertions(+), 82 deletions(-)
 
-diff --git a/nixos/lib/test-driver/lib/__init__.py b/nixos/lib/test-driver/lib/__init__.py
-deleted file mode 100644
-index e69de29bb2d1..000000000000
 diff --git a/nixos/lib/test-driver/lib/driver.py b/nixos/lib/test-driver/lib/driver.py
-index c013f056368b..6e78b293fe87 100644
+index 6e78b293fe87..3555cec12ef9 100644
 --- a/nixos/lib/test-driver/lib/driver.py
 +++ b/nixos/lib/test-driver/lib/driver.py
-@@ -1,7 +1,8 @@
- from contextlib import contextmanager
--from typing import Iterator, Optional, Callable
-+from typing import Iterator, Optional, Callable, List, Dict, Any, Type
- import atexit
- import os
-+import io
- import ptpython.repl
- import pty
- import subprocess
-@@ -11,23 +12,31 @@ from pathlib import Path
+@@ -12,11 +12,12 @@ from pathlib import Path
  from pprint import pprint
  
  from machine import Machine, NixStartScript
-+# for typing
-+from logger import Logger
++
+ # for typing
+ from logger import Logger
  
  
- class VLan ():
-+    nr: int
-+    socket_dir: Path
-+    log: Callable
-+
-+    process: Optional[subprocess.Popen]
-+    pid: Optional[int]
-+    fd: Optional[io.TextIOBase]
-+
-     def __init__(self, nr: int, tmp_dir: Path, log: Callable):
+-class VLan ():
++class VLan:
+     nr: int
+     socket_dir: Path
+     log: Callable
+@@ -29,8 +30,8 @@ class VLan ():
          self.nr = nr
          self.socket_dir = tmp_dir / f"vde{self.nr}.ctl"
--        self.log = lambda msg: log(
-+        # setattr workaround for mypy type checking, see: https://git.io/JGyNT
-+        setattr(self, "log", lambda msg: log(
-             f"[VLAN NR {self.nr}] {msg}", {"vde": self.nr})
--
--        self.process: Optional[subprocess.Popen] = None
--        self.pid: Optional[int] = None
--        self.fd: Optional[os.file] = None
-+        )
+         # setattr workaround for mypy type checking, see: https://git.io/JGyNT
+-        setattr(self, "log", lambda msg: log(
+-            f"[VLAN NR {self.nr}] {msg}", {"vde": self.nr})
++        setattr(
++            self, "log", lambda msg: log(f"[VLAN NR {self.nr}] {msg}", {"vde": self.nr})
+         )
  
          # TODO: don't side-effect environment here
-         os.environ[f"QEMU_VDE_SOCKET_{self.nr}"] = str(self.socket_dir)
+@@ -71,7 +72,7 @@ class VLan ():
+             self.process.terminate()
  
--    def start(self):
-+    def start(self) -> None:
  
-         self.log("start")
-         pty_master, pty_slave = pty.openpty()
-@@ -52,7 +61,7 @@ class VLan ():
- 
-         self.log(f"running (pid {self.pid})")
- 
--    def release(self):
-+    def release(self) -> None:
-         if self.pid is None:
-             return
-         self.log(f"kill me (pid {self.pid})")
-@@ -65,12 +74,12 @@ class VLan ():
- class Driver():
+-class Driver():
++class Driver:
      def __init__(
          self,
--        logger,
--        vm_scripts,
--        keep_vm_state=False,
--        configure_python_repl=id,
--        machine_class=Machine,
--        vlan_class=VLan,
-+        logger: Logger,
-+        vm_scripts: List[str],
-+        keep_vm_state: bool = False,
-+        configure_python_repl: Callable = id,
-+        machine_class: Type[Machine] = Machine,
-+        vlan_class: Type[VLan] = VLan,
-     ):
-         """
-         Args:
-@@ -83,11 +92,11 @@ class Driver():
+         logger: Logger,
+@@ -92,8 +93,8 @@ class Driver():
          tmp_dir.mkdir(mode=0o700, exist_ok=True)
  
          self.vlans = [
--            vlan_class(nr, tmp_dir, logger.log_machinestate) for nr in
-+            vlan_class(int(nr), tmp_dir, logger.log_machinestate) for nr in
-             list(dict.fromkeys(os.environ.get("VLANS", "").split()))
+-            vlan_class(int(nr), tmp_dir, logger.log_machinestate) for nr in
+-            list(dict.fromkeys(os.environ.get("VLANS", "").split()))
++            vlan_class(int(nr), tmp_dir, logger.log_machinestate)
++            for nr in list(dict.fromkeys(os.environ.get("VLANS", "").split()))
          ]
  
--        def cmd(scripts):
-+        def cmd(scripts: List[str]) -> Iterator[NixStartScript]:
-             for s in scripts:
-                 yield NixStartScript(s)
+         def cmd(scripts: List[str]) -> Iterator[NixStartScript]:
+@@ -108,7 +109,8 @@ class Driver():
+                 log_serial=logger.log_serial,
+                 log_machinestate=logger.log_machinestate,
+                 tmp_dir=tmp_dir,
+-            ) for cmd in cmd(vm_scripts)
++            )
++            for cmd in cmd(vm_scripts)
+         ]
  
-@@ -111,7 +120,6 @@ class Driver():
-                     vlan.release()
+         @atexit.register
+@@ -121,8 +123,7 @@ class Driver():
              self.log.release()
  
--    @contextmanager
      def subtest(self, name: str) -> Iterator[None]:
-         """Group logs under a given test name
-         """
-@@ -123,10 +131,11 @@ class Driver():
-                 self.log(f'Test "{name}" failed with error:')
+-        """Group logs under a given test name
+-        """
++        """Group logs under a given test name"""
+         with self.log.nested(name):
+             try:
+                 yield
+@@ -132,7 +133,6 @@ class Driver():
                  raise
  
--    def test_symbols(self):
-+    def test_symbols(self) -> Dict[str, Any]:
+     def test_symbols(self) -> Dict[str, Any]:
+-
+         @contextmanager
+         def subtest(name: str) -> Iterator[None]:
+             return self.subtest(name)
+@@ -165,8 +165,7 @@ class Driver():
+         return {**general_symbols, **machine_symbols, **vlan_symbols}
  
--        def subtest(name):
--            self.subtest(name)
-+        @contextmanager
-+        def subtest(name: str) -> Iterator[None]:
-+            return self.subtest(name)
+     def test_script(self) -> None:
+-        """Run the test script from the environment ('testScript')
+-        """
++        """Run the test script from the environment ('testScript')"""
+         with self.log.nested("run the VM test script"):
+             exec(os.environ["testScript"])
  
-         general_symbols = dict(
-             pprint=pprint,
-@@ -195,4 +204,4 @@ class Driver():
-         """
+@@ -180,8 +179,8 @@ class Driver():
+                 exec(tests, self.test_symbols())
+         else:
+             ptpython.repl.embed(
+-                self.test_symbols(), {},
+-                configure=self.configure_python_repl)
++                self.test_symbols(), {}, configure=self.configure_python_repl
++            )
+ 
+         # TODO: Collect coverage data
+ 
+@@ -190,8 +189,7 @@ class Driver():
+                 machine.execute("sync")
+ 
+     def start_all(self) -> None:
+-        """Start all machines
+-        """
++        """Start all machines"""
+         with self.log.nested("start all VLans"):
+             for vlan in self.vlans:
+                 vlan.start()
+@@ -200,8 +198,7 @@ class Driver():
+                 machine.start()
+ 
+     def join_all(self) -> None:
+-        """Wait for all machines to shut down
+-        """
++        """Wait for all machines to shut down"""
          with self.log.nested("wait for all VMs to finish"):
              for machine in self.machines:
--                machine.wait_for_shutdown()
-+                machine._wait_for_shutdown()
+                 machine._wait_for_shutdown()
 diff --git a/nixos/lib/test-driver/lib/logger.py b/nixos/lib/test-driver/lib/logger.py
-index 77a2f29ac818..86ebf8d374cf 100644
+index 86ebf8d374cf..ce1a4fbf10cf 100644
 --- a/nixos/lib/test-driver/lib/logger.py
 +++ b/nixos/lib/test-driver/lib/logger.py
-@@ -70,9 +70,9 @@ class XmlLogger(Logger):
-     def log_serial(self, message: str, attributes: Dict[str, str] = {}) -> None:
-         self._enqueue((message, {"type": "serial"}))
-         if self.enable_serial_logs:
--            common.print(Style.DIM + message + Style.RESET_ALL)
-+            common.eprint(Style.DIM + message + Style.RESET_ALL)
+@@ -43,8 +43,7 @@ class XmlLogger(Logger):
  
--    def _enqueue(self, message: Dict[str, str]) -> None:
-+    def _enqueue(self, message: Tuple[str, Dict[str, str]]) -> None:
-         self.queue.put(message)
- 
-     def _drain_log_queue(self) -> None:
+         self.logfile = os.environ.get("LOGFILE")
+         if self.logfile is None:
+-            raise Exception(
+-                "Using XmlLogger, but LOGFILE env variable not defined")
++            raise Exception("Using XmlLogger, but LOGFILE env variable not defined")
+         self.logfile_handle = codecs.open(self.logfile, "wb")
+         self.xml = XMLGenerator(self.logfile_handle, encoding="utf-8")
+         self.queue: "Queue[Tuple[str,Dict[str, str]]]" = Queue()
 diff --git a/nixos/lib/test-driver/lib/machine.py b/nixos/lib/test-driver/lib/machine.py
-index 02391b28c9f7..7d7f8d385d0f 100644
+index 7d7f8d385d0f..a50313bbc6d2 100644
 --- a/nixos/lib/test-driver/lib/machine.py
 +++ b/nixos/lib/test-driver/lib/machine.py
-@@ -1,6 +1,8 @@
--from contextlib import contextmanager, _GeneratorContextManager
-+from contextlib import contextmanager
+@@ -1,8 +1,6 @@
+ from contextlib import contextmanager
  from queue import Queue
--from typing import Tuple, Any, Callable, Dict, Optional, List, Iterable
-+from typing import (
-+    Tuple, Any, Callable, Dict, Optional, List, Iterable, Iterator
-+)
+-from typing import (
+-    Tuple, Any, Callable, Dict, Optional, List, Iterable, Iterator
+-)
++from typing import Tuple, Any, Callable, Dict, Optional, List, Iterable, Iterator
  import queue
  import io
  import _thread
-@@ -16,7 +18,6 @@ import tempfile
- import telnetlib
- import time
+@@ -150,15 +148,16 @@ class BaseStartCommand:
+                 " -device virtconsole,chardev=console"
+             )
+         display_opts = ""
+-        display_available = any(
+-            x in os.environ for x in ["DISPLAY", "WAYLAND_DISPLAY"])
++        display_available = any(x in os.environ for x in ["DISPLAY", "WAYLAND_DISPLAY"])
+         if display_available:
+             display_opts += " -nographic"
  
--from pprint import pprint
- from pathlib import Path
- 
- CHAR_TO_KEY = {
-@@ -102,7 +103,7 @@ def retry(fn: Callable, timeout: int = 900) -> None:
- 
- 
- def _perform_ocr_on_screenshot(
--    screenshot_path: str, model_ids: Iterable[int]
-+    screenshot_path: Path, model_ids: Iterable[int]
- ) -> List[str]:
-     if shutil.which("tesseract") is None:
-         raise Exception("OCR requested but enableOCR is false")
-@@ -133,8 +134,7 @@ def _perform_ocr_on_screenshot(
+         # qemu options
+         qemu_opts = ""
+         qemu_opts += (
+-            "" if allow_reboot else " -no-reboot"
++            ""
++            if allow_reboot
++            else " -no-reboot"
+             " -device virtio-serial"
+             " -device virtconsole,chardev=shell"
+             " -serial stdio"
+@@ -226,8 +225,8 @@ class NixStartScript(BaseStartCommand):
  
  
- class BaseStartCommand:
--    def __init__(self):
--        pass
-+    _cmd: str
- 
-     def cmd(
-         self,
-@@ -142,7 +142,7 @@ class BaseStartCommand:
-         shell_socket_path: Path,
-         allow_reboot: bool = False,  # TODO: unused, legacy?
-         tty_path: Optional[Path] = None,  # TODO: currently unused
--    ):
-+    ) -> str:
-         tty_opts = ""
-         if tty_path is not None:
-             tty_opts += (
-@@ -177,14 +177,16 @@ class BaseStartCommand:
-     def build_environment(
-         state_dir: Path,
-         shared_dir: Path,
--    ):
--        return dict(os.environ).update(
-+    ) -> os._Environ:
-+        env = os.environ
-+        env.update(
-             {
--                "TMPDIR": state_dir,
--                "SHARED_DIR": shared_dir,
-+                "TMPDIR": str(state_dir),
-+                "SHARED_DIR": str(shared_dir),
-                 "USE_TMPDIR": "1",
-             }
-         )
-+        return env
- 
-     def run(
-         self,
-@@ -192,7 +194,7 @@ class BaseStartCommand:
-         shared_dir: Path,
-         monitor_socket_path: Path,
-         shell_socket_path: Path,
--    ):
-+    ) -> subprocess.Popen:
-         return subprocess.Popen(
-             self.cmd(monitor_socket_path, shell_socket_path),
-             stdin=subprocess.DEVNULL,
-@@ -215,7 +217,7 @@ class NixStartScript(BaseStartCommand):
-         self._cmd = script
- 
-     @property
--    def machine_name(self):
-+    def machine_name(self) -> str:
-         match = re.search("run-(.+)-vm$", self._cmd)
-         name = "machine"
-         if match:
-@@ -226,6 +228,31 @@ class NixStartScript(BaseStartCommand):
  class Machine:
-     """A handle to the machine with this name
-     """
-+    name: str
-+    log_serial: Callable
-+    log_machinestate: Callable
-+    nested: Callable
-+    tmp_dir: Path
-+    shared_dir: Path
-+    state_dir: Path
-+    monitor_path: Path
-+    shell_path: Path
+-    """A handle to the machine with this name
+-    """
++    """A handle to the machine with this name"""
 +
-+    start_command: BaseStartCommand
-+    keep_vm_state: bool
-+    allow_reboot: bool
-+
-+    process: Optional[subprocess.Popen]
-+    pid: Optional[int]
-+    monitor: Optional[socket.socket]
-+    shell: Optional[socket.socket]
-+
-+    booted: bool = False
-+    connected: bool = False
-+    # Store last serial console lines for use
-+    # of wait_for_console_text
-+    last_lines: Queue = Queue()
-+
-     def __init__(
-         self,
-         log_serial: Callable,
-@@ -236,10 +263,13 @@ class Machine:
-         keep_vm_state: bool = False,
+     name: str
+     log_serial: Callable
+     log_machinestate: Callable
+@@ -264,11 +263,15 @@ class Machine:
          allow_reboot: bool = False,
      ) -> None:
--        self.log_serial = lambda msg: log_serial(
-+        # setattr workaround for mypy type checking, see: https://git.io/JGyNT
-+        setattr(self, "log_serial", lambda msg: log_serial(
-             f"[{name} LOG] {msg}", {"machine": name})
--        self.log_machinestate = lambda msg: log_machinestate(
-+        )
-+        setattr(self, "log_machinestate", lambda msg: log_machinestate(
-             f"[{name} MCS] {msg}", {"machine": name})
-+        )
+         # setattr workaround for mypy type checking, see: https://git.io/JGyNT
+-        setattr(self, "log_serial", lambda msg: log_serial(
+-            f"[{name} LOG] {msg}", {"machine": name})
++        setattr(
++            self,
++            "log_serial",
++            lambda msg: log_serial(f"[{name} LOG] {msg}", {"machine": name}),
+         )
+-        setattr(self, "log_machinestate", lambda msg: log_machinestate(
+-            f"[{name} MCS] {msg}", {"machine": name})
++        setattr(
++            self,
++            "log_machinestate",
++            lambda msg: log_machinestate(f"[{name} MCS] {msg}", {"machine": name}),
+         )
          self.tmp_dir = tmp_dir
          self.keep_vm_state = keep_vm_state
-         self.allow_reboot = allow_reboot
-@@ -252,15 +282,12 @@ class Machine:
-         # Ideally, just remove this logic long term and make it as  easy as
-         # possible for the user of `Machine` to provide plain standard loggers
-         @contextmanager
--        def dummy_nest(message: str) -> _GeneratorContextManager:
-+        def dummy_nest(message: str) -> Iterator[None]:
-             self.log_machinestate(message)
-             yield
- 
-         nest_op = getattr(self.log_machinestate, "nested", None)
--        if callable(nest_op):
--            self.nested = nest_op
--        else:
--            self.nested = dummy_nest
-+        setattr(self, "nested", (callable(nest_op) and nest_op or dummy_nest))
+@@ -290,7 +293,7 @@ class Machine:
+         setattr(self, "nested", (callable(nest_op) and nest_op or dummy_nest))
  
          # set up directories
-         self.shared_dir = (self.tmp_dir / "shared-xchg")
-@@ -276,19 +303,8 @@ class Machine:
+-        self.shared_dir = (self.tmp_dir / "shared-xchg")
++        self.shared_dir = self.tmp_dir / "shared-xchg"
+         self.shared_dir.mkdir(mode=0o700, exist_ok=True)
+ 
+         self.state_dir = self.tmp_dir / f"vm-state-{self.name}"
+@@ -299,7 +302,7 @@ class Machine:
+         if (not self.keep_vm_state) and self.state_dir.exists():
+             shutil.rmtree(self.state_dir)
+             log_machinestate(  # trick: shouldn't be a machine specific log
+-               f"    -> delete state @ {self.state_dir}"
++                f"    -> delete state @ {self.state_dir}"
              )
          self.state_dir.mkdir(mode=0o700, exist_ok=True)
  
--        self.process: Optional[subprocess.Popen] = None
--        self.pid: Optional[int] = None
--        self.monitor: Optional[socket.socket] = None
--        self.shell: Optional[socket.socket] = None
--
--        self.booted = False
--        self.connected = False
--        # Store last serial console lines for use
--        # of wait_for_console_text
--        self.last_lines: Queue = Queue()
--
-     def _wait_for_monitor_prompt(self) -> str:
--        assert self.monitor is not None
-+        assert self.monitor
-         answer = ""
-         while True:
-             undecoded_answer = self.monitor.recv(1024)
-@@ -303,6 +319,7 @@ class Machine:
-         if not self.booted:
+@@ -329,8 +332,7 @@ class Machine:
+             self.connected = False
+ 
+     def start(self) -> None:
+-        """Start this machine
+-        """
++        """Start this machine"""
+         if self.booted:
              return
  
-+        assert self.process
-         with self.nested("wait for the VM to power off"):
-             sys.stdout.flush()
-             self.process.wait()
-@@ -340,7 +357,8 @@ class Machine:
+@@ -350,8 +352,10 @@ class Machine:
+         monitor_socket = create_socket(clear(self.monitor_path))
+         shell_socket = create_socket(clear(self.shell_path))
+         self.process = self.start_command.run(
+-            self.state_dir, self.shared_dir,
+-            self.monitor_path, self.shell_path,
++            self.state_dir,
++            self.shared_dir,
++            self.monitor_path,
++            self.shell_path,
+         )
+         self.monitor, _ = monitor_socket.accept()
          self.shell, _ = shell_socket.accept()
- 
-         def process_serial_output() -> None:
--            assert self.process.stdout is not None
-+            assert self.process
-+            assert self.process.stdout
-             for _line in self.process.stdout:
-                 # Ignore undecodable bytes that may occur in boot menus
-                 line = _line.decode(errors="ignore").replace("\r", "").rstrip()
-@@ -356,11 +374,12 @@ class Machine:
- 
+@@ -375,8 +379,7 @@ class Machine:
          self.log_machinestate(f"QEMU running (pid {self.pid})")
  
--    def release(self) -> bool:
-+    def release(self) -> None:
-         """Kill this machine
-         """
+     def release(self) -> None:
+-        """Kill this machine
+-        """
++        """Kill this machine"""
          if self.pid is None:
              return
-+        assert self.process
-         self.log_machinestate(f"kill me (pid {self.pid})")
+         assert self.process
+@@ -384,8 +387,7 @@ class Machine:
          self.process.kill()
  
-@@ -373,6 +392,7 @@ class Machine:
-         with self.nested("wait for the VM to finish booting"):
-             self.start()
+     def connect(self) -> None:
+-        """Connect to this machine's root shell
+-        """
++        """Connect to this machine's root shell"""
+         if self.connected:
+             return
  
-+            assert self.shell
-             self.log_machinestate("connect to guest root shell")
-             tic = time.time()
-             self.shell.recv(1024)
-@@ -387,6 +407,7 @@ class Machine:
+@@ -402,8 +404,7 @@ class Machine:
+             self.connected = True
+ 
+     def shutdown(self) -> None:
+-        """Shut down this machine
+-        """
++        """Shut down this machine"""
          if not self.booted:
              return
  
-+        assert self.shell
-         self.log_machinestate("regular shutdown")
-         self.shell.send("poweroff\n".encode())
+@@ -413,8 +414,7 @@ class Machine:
          self._wait_for_shutdown()
-@@ -423,7 +444,7 @@ class Machine:
-         """
+ 
+     def crash(self) -> None:
+-        """Simulate to crash this machine
+-        """
++        """Simulate to crash this machine"""
+         if not self.booted:
+             return
+ 
+@@ -430,18 +430,15 @@ class Machine:
+         self.send_monitor_command("set_link virtio-net-pci.1 off")
+ 
+     def unblock(self) -> None:
+-        """Make this machine reachable.
+-        """
++        """Make this machine reachable."""
+         self.send_monitor_command("set_link virtio-net-pci.1 on")
+ 
+     def is_up(self) -> bool:
+-        """Wether this machine is booted and it's root shell is connected
+-        """
++        """Wether this machine is booted and it's root shell is connected"""
+         return self.booted and self.connected
+ 
+     def send_monitor_command(self, command: str) -> str:
+-        """Send a low level monitor command to this machine
+-        """
++        """Send a low level monitor command to this machine"""
          message = (f"{command}\n").encode()
          self.log_machinestate("send monitor command: {command}")
--        assert self.monitor is not None
-+        assert self.monitor
-         self.monitor.send(message)
-         return self._wait_for_monitor_prompt()
+         assert self.monitor
+@@ -515,11 +512,8 @@ class Machine:
+         return self.execute(f"systemctl {q}")
  
-@@ -469,7 +490,7 @@ class Machine:
+     def require_unit_state(self, unit: str, require_state: str = "active") -> None:
+-        """Wether a unit has reached a specified state ("active" by default)
+-        """
+-        with self.nested(
+-            f"check if unit ‘{unit}’ has reached state '{require_state}'"
+-        ):
++        """Wether a unit has reached a specified state ("active" by default)"""
++        with self.nested(f"check if unit ‘{unit}’ has reached state '{require_state}'"):
+             info = self.get_unit_info(unit)
+             state = info["ActiveState"]
+             if state != require_state:
+@@ -529,8 +523,7 @@ class Machine:
+                 )
  
-         def tuple_from_line(line: str) -> Tuple[str, str]:
-             match = line_pattern.match(line)
--            assert match is not None
-+            assert match
-             return match[1], match[2]
- 
-         return dict(
-@@ -512,6 +533,7 @@ class Machine:
-         """
+     def execute(self, command: str) -> Tuple[int, str]:
+-        """Execute a shell command on this machine.
+-        """
++        """Execute a shell command on this machine."""
          self.connect()
  
-+        assert self.shell
-         out_command = f"( {command} ); echo '|!=EOF' $?\n"
-         self.shell.send(out_command.encode())
+         assert self.shell
+@@ -566,9 +559,7 @@ class Machine:
+                 status, out = self.execute(command)
+                 if status != 0:
+                     self.log_machinestate(f"output: {out}")
+-                    raise Exception(
+-                        f"command `{command}` failed (exit code {status})"
+-                    )
++                    raise Exception(f"command `{command}` failed (exit code {status})")
+                 output += out
+         return output
  
-@@ -524,7 +546,7 @@ class Machine:
-             if match:
-                 output += match[1]
-                 status_code = int(match[2])
--                return (status_code, pprint(output))
-+                return (status_code, output)
-             output += chunk
+@@ -579,9 +570,7 @@ class Machine:
+             with self.nested(f"must fail: {command}"):
+                 (status, out) = self.execute(command)
+                 if status == 0:
+-                    raise Exception(
+-                        f"command `{command}` unexpectedly succeeded"
+-                    )
++                    raise Exception(f"command `{command}` unexpectedly succeeded")
+                 output += out
+         return output
  
-     def shell_interact(self) -> None:
-@@ -672,15 +694,17 @@ class Machine:
-         """
+@@ -616,8 +605,7 @@ class Machine:
+         return output
+ 
+     def get_tty_text(self, tty: str) -> str:
+-        """Obtain text from a specified tty of this machine
+-        """
++        """Obtain text from a specified tty of this machine"""
+         status, output = self.execute(
+             f"fold -w$(stty -F /dev/tty{tty} size | "
+             f"awk '{{print $2}}') /dev/vcs{tty}"
+@@ -646,8 +634,7 @@ class Machine:
+             retry(tty_matches)
+ 
+     def send_chars(self, chars: List[str]) -> None:
+-        """Send characters to this machine
+-        """
++        """Send characters to this machine"""
+         with self.nested(f"send keys ‘{chars}‘"):
+             for char in chars:
+                 self.send_key(char)
+@@ -664,6 +651,7 @@ class Machine:
+ 
+     def wait_for_open_port(self, port: int) -> None:
+         """Waits until the specified port is opened on this machine."""
++
+         def port_is_open(_: Any) -> bool:
+             status, _ = self.execute(f"nc -z localhost {port}")
+             return status == 0
+@@ -673,6 +661,7 @@ class Machine:
+ 
+     def wait_for_closed_port(self, port: int) -> None:
+         """Waits until the specified port is closed on this machine."""
++
+         def port_is_closed(_: Any) -> bool:
+             status, _ = self.execute(f"nc -z localhost {port}")
+             return status != 0
+@@ -680,18 +669,15 @@ class Machine:
+         retry(port_is_closed)
+ 
+     def start_job(self, jobname: str, user: Optional[str] = None) -> Tuple[int, str]:
+-        """Starts a systemctl job on this machine
+-        """
++        """Starts a systemctl job on this machine"""
+         return self.systemctl(f"start {jobname}", user)
+ 
+     def stop_job(self, jobname: str, user: Optional[str] = None) -> Tuple[int, str]:
+-        """Stops a systemctl job on this machine
+-        """
++        """Stops a systemctl job on this machine"""
+         return self.systemctl(f"stop {jobname}", user)
+ 
+     def wait_for_job(self, jobname: str) -> None:
+-        """Alias as wait for units
+-        """
++        """Alias as wait for units"""
          self.wait_for_unit(jobname)
  
--    def screenshot(self, filename: str) -> None:
-+    def screenshot(self, name: str) -> None:
-         """Take a screenshot from this machine and place it in
-         the current directory under the specified filename
-         (or into $out when called from within a derivation)
-         """
-         out_dir = Path(os.environ.get("out", Path.cwd()))
-         word_pattern = re.compile(r"^\w+$")
--        if word_pattern.match(filename):
--            filename = out_dir / f"{filename}.png"
-+        if word_pattern.match(name):
-+            filename = out_dir / f"{name}.png"
-+        else:
-+            filename = Path(name)
-         tmp = Path(f"{filename}.ppm")
+     def screenshot(self, name: str) -> None:
+@@ -775,8 +761,7 @@ class Machine:
+                 shutil.copy(intermediate, abs_target)
  
-         with self.nested(
-@@ -757,7 +781,7 @@ class Machine:
+     def dump_tty_contents(self, tty: str) -> None:
+-        """Debugging: Dump the contents of the TTY<n>
+-        """
++        """Debugging: Dump the contents of the TTY<n>"""
+         self.execute(f"fold -w 80 /dev/vcs{tty} | systemd-cat")
  
      def _get_screen_text_variants(self, model_ids: Iterable[int]) -> List[str]:
-         with tempfile.TemporaryDirectory() as tmpdir:
--            screenshot_path = tmpdir / "ppm"
-+            screenshot_path = Path(tmpdir) / "ppm"
-             self.send_monitor_command(f"screendump {screenshot_path}")
-             return _perform_ocr_on_screenshot(screenshot_path, model_ids)
+@@ -886,8 +871,7 @@ class Machine:
+             retry(window_is_visible)
  
-diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
-index c3985348b412..ca125d7540b9 100644
---- a/nixos/lib/testing-python.nix
-+++ b/nixos/lib/testing-python.nix
-@@ -51,9 +51,11 @@ rec {
-         PYTHONPATH="${testDriverLib}:$PYTHONPATH"
-         mypy --disallow-untyped-defs \
-              --no-implicit-optional \
--             --ignore-missing-imports ${testDriverScript}
--        pylint --errors-only ${testDriverScript}
--        black --check --diff ${testDriverScript}
-+             --ignore-missing-imports \
-+             ${testDriverScript} $(find ${testDriverLib} -type f)
-+
-+        pylint --errors-only ${testDriverScript} $(find ${testDriverLib} -type f)
-+        black --check --diff ${testDriverScript} $(find ${testDriverLib} -type f)
-       '';
+     def sleep(self, secs: int) -> None:
+-        """Sleep the machine for x nr of seconds
+-        """
++        """Sleep the machine for x nr of seconds"""
+         # We want to sleep in *guest* time, not *host* time.
+         self.succeed(f"sleep {secs}")
  
-       installPhase =
+@@ -895,6 +879,4 @@ class Machine:
+         """Forward a TCP port on the host to a TCP port on the guest.
+         Useful during interactive testing.
+         """
+-        self.send_monitor_command(
+-            f"hostfwd_add tcp::{host_port}-:{guest_port}"
+-        )
++        self.send_monitor_command(f"hostfwd_add tcp::{host_port}-:{guest_port}")
