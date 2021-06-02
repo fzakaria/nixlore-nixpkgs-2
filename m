@@ -1,22 +1,27 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: enable appindicator tray icon support
-Date: Wed, 02 Jun 2021 19:48:09 +0000
-Message-ID: <125276.rc644272786@nixpkgs.nixlore.dev>
-In-Reply-To: <125276.rc644250999@nixpkgs.nixlore.dev>
-References: <125276@nixpkgs.nixlore.dev> <125276.rc644250999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] Update python3Packages.{markupsafe,jinja2,itsdangerous,werkzeug,flask,click}
+Date: Wed, 02 Jun 2021 19:48:19 +0000
+Message-ID: <125414.rc644272898@nixpkgs.nixlore.dev>
+In-Reply-To: <125414.rc644267166@nixpkgs.nixlore.dev>
+References: <125414@nixpkgs.nixlore.dev> <125414.rc644267166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125276#discussion_r644272786
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125414#discussion_r644272898
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
-> @@ -38,6 +39,7 @@ stdenv.mkDerivation rec {
->  
->    preFixup = ''
->      gappsWrapperArgs+=(--prefix PATH : "${coreutils}/bin:${gawk}/bin:${xdg-utils}/bin")
-> +    gappsWrapperArgs+=(--prefix LD_LIBRARY_PATH : "${libappindicator-gtk3}/lib")
+> diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
+> @@ -1,30 +1,56 @@
+> [...]
+> +  ] ++ lib.optionals (pythonOlder "3.7") [
+> +    dataclasses
+> +  ];
+> +
+> +  checkInputs = [
+> +    pytest-timeout
+> +    pytest-xprocess
+> +    pytestCheckHook
 
-That seems a better idea, changed.
+Alphabetically sorted
