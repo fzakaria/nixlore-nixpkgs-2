@@ -1,32 +1,39 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crun: 0.19.1 -> 0.20
-Date: Wed, 02 Jun 2021 01:21:20 +0000
-Message-ID: <125313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crun: 0.19.1 -> 0.20
+Date: Wed, 02 Jun 2021 01:21:21 +0000
+Message-ID: <125313.patch.2489d71bd9f4@nixpkgs.nixlore.dev>
+In-Reply-To: <125313@nixpkgs.nixlore.dev>
+References: <125313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125313/commits/2489d71bd9f40a125bb2ba1d49d702b22f47b43a
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/containers/crun/releases/tag/0.20
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125313
-base-commit: 126db3381e1bd3a793591181209f7a9d242ff782
+ pkgs/applications/virtualization/crun/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/crun/default.nix b/pkgs/applications/virtualization/crun/default.nix
+index a6bf559a41a7..2e7700d855c9 100644
+--- a/pkgs/applications/virtualization/crun/default.nix
++++ b/pkgs/applications/virtualization/crun/default.nix
+@@ -38,13 +38,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "crun";
+-  version = "0.19.1";
++  version = "0.20";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-v5uESTEspIc8rhZXrQqLEVMDvvPcfHuFoj6lI4M5z70=";
++    sha256 = "sha256-NlpgdRizQFt5T3CRxt0DVXTVPUbge9uPc9B7LuR3o1k=";
+     fetchSubmodules = true;
+   };
+ 
