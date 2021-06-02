@@ -1,26 +1,38 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zstd: patch test flakiness on i686
-Date: Wed, 02 Jun 2021 05:58:11 +0000
-Message-ID: <125185.rc643673722@nixpkgs.nixlore.dev>
-In-Reply-To: <125185.rc643414347@nixpkgs.nixlore.dev>
-References: <125185@nixpkgs.nixlore.dev> <125185.rc643414347@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mailman: Fix mailman-settings.service configuration
+Date: Wed, 02 Jun 2021 06:25:18 +0000
+Message-ID: <125331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125185#discussion_r643673722
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125331
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
-> @@ -24,7 +24,13 @@ stdenv.mkDerivation rec {
->      # This patches makes sure we do not attempt to use the MD5 implementation
->      # of the host platform when running the tests
->      ./playtests-darwin.patch
-> -  ];
-> +  ] ++ lib.optional stdenv.is32bit
-> +    (fetchpatch { # https://github.com/facebook/zstd/pull/2606
-> +      name = "test-memory-usage.diff";
-> +      url = "https://github.com/facebook/zstd/commit/6f40571a.diff";
+Without this change, mailman-settings.service is not guaranteed to
+complete before dependent services. This can lead to various errors
+like:
 
-Yes, neither felt that bad to me: relatively unlikely and easy to fix when they happen.  So let's fix them (as you seem to care more than me); it's mainly that the big rebuild isn't very practical at _this_ moment.
+    mailman-web-setup.service: Changing to the requested working directory failed: No such file or directory
+
+###### Motivation for this change
+
+Fixes an error.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125331
+base-commit: d9e45124431c887bedf665169d20d98e5854d113
