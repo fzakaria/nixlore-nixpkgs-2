@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome extension "ddterm" does not work
-Date: Wed, 02 Jun 2021 11:31:25 +0000
-Message-ID: <125363.c852950266@nixpkgs.nixlore.dev>
-In-Reply-To: <125363@nixpkgs.nixlore.dev>
-References: <125363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extentions.kahole.magit: init 0.6.13
+Date: Wed, 02 Jun 2021 11:34:35 +0000
+Message-ID: <125295.merged.1622633675@nixpkgs.nixlore.dev>
+In-Reply-To: <125295@nixpkgs.nixlore.dev>
+References: <125295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125363#issuecomment-852950266
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125295
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, will need at least `wrapGAppsHook` in `nativeBuildInputs` and `glib`, `gtk3`, `pango` and `vte` in `buildInputs`.
+Merged into master as a38d9eee54dd8d2e8179308454fe142af988ac3f.
