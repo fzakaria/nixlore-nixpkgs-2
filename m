@@ -1,35 +1,43 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.05] cacert: 3.63 -> 3.66
-Date: Wed, 02 Jun 2021 09:01:56 +0000
-Message-ID: <125344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cacert: 3.63 -> 3.66
+Date: Wed, 02 Jun 2021 09:01:57 +0000
+Message-ID: <125344.patch.ffcb3c66fafa@nixpkgs.nixlore.dev>
+In-Reply-To: <125344@nixpkgs.nixlore.dev>
+References: <125344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125344/commits/ffcb3c66fafa1cbbf04ea56a310a5a53ee559bd0
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 mozilla says this is CA version 2.50, up from 2.48 in nss 3.63
 
 (cherry picked from commit e579e93b6517c29af8b84641d2ec16a064d34c8b)
-
-Partial backport of #123048
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125344
-base-commit: 890d9c809c3137a23dcea439dee5846534265f40
+ pkgs/data/misc/cacert/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
+index 17bb30a54b85..b4a8ebc4ef27 100644
+--- a/pkgs/data/misc/cacert/default.nix
++++ b/pkgs/data/misc/cacert/default.nix
+@@ -10,7 +10,7 @@
+ with lib;
+ 
+ let
+-  version = "3.63";
++  version = "3.66";
+ 
+   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
+ in
+@@ -20,7 +20,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/nss-${version}.tar.gz";
+-    sha256 = "0892xbjcaw6g4rd2rs4qa37nbda248cjrgxa4faaw0licbpjyb8q";
++    sha256 = "1jfdnh5l4k57r2vb07s06hqi7m2qzk0d9x25lsdsrw3cflx9x9w9";
+   };
+ 
+   certdata2pem = fetchurl {
