@@ -1,15 +1,15 @@
-From: "musfay" <musfay@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-tools: init at 31.0.0p1
-Date: Wed, 02 Jun 2021 05:53:57 +0000
-Message-ID: <124992.c852753238@nixpkgs.nixlore.dev>
-In-Reply-To: <124992@nixpkgs.nixlore.dev>
-References: <124992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/podman-dnsname: init
+Date: Wed, 02 Jun 2021 06:18:48 +0000
+Message-ID: <124589.merged.1622614728@nixpkgs.nixlore.dev>
+In-Reply-To: <124589@nixpkgs.nixlore.dev>
+References: <124589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124992#issuecomment-852753238
-X-GitHub-Login: musfay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124589
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can confirm that everything works as expected. Flashed some images via fastboot. Tested adb through WiFi, pushed some files, had no issues.
+Merged into master as d9e45124431c887bedf665169d20d98e5854d113.
