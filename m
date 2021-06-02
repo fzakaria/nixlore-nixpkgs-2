@@ -1,15 +1,31 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] gitlab: 13.12.0 -> 13.12.2
-Date: Wed, 02 Jun 2021 20:14:09 +0000
-Message-ID: <125353.c853352650@nixpkgs.nixlore.dev>
-In-Reply-To: <125353@nixpkgs.nixlore.dev>
-References: <125353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pull_request_template: Add release note criteria
+Date: Wed, 02 Jun 2021 20:25:28 +0000
+Message-ID: <125421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125353#issuecomment-853352650
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125421
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The master PR is open as well (#125271) , I had to deploy this *security* release to some production systems running the release branch anyways, but I can force-push a version mentioning the master commit once the master PR is merged.
+###### Motivation for this change
+Doing release notes last minute isn't fun. And generally the release notes won't be of great quality, as I don't have context on the 100+ modules added. However, this can be crowd sourced when the modules are added.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125421
+base-commit: e49cbd90e3d250c40a8ba1026f654a119dea494d
