@@ -1,31 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openrgb: 0.5 -> 0.6
-Date: Wed, 02 Jun 2021 17:08:31 +0000
-Message-ID: <125403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openrgb: 0.5 -> 0.6
+Date: Wed, 02 Jun 2021 17:08:32 +0000
+Message-ID: <125403.patch.b4daf5c91035@nixpkgs.nixlore.dev>
+In-Reply-To: <125403@nixpkgs.nixlore.dev>
+References: <125403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125403/commits/b4daf5c91035cdac3f8a1aa0d9df2a0b69f5c530
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update this wonderful package
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125403
-base-commit: 7db379d016a9bad7b7da9b81103ab7454faa3344
+ pkgs/applications/misc/openrgb/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/openrgb/default.nix b/pkgs/applications/misc/openrgb/default.nix
+index df9e149d9a7c..728a2048bc3d 100644
+--- a/pkgs/applications/misc/openrgb/default.nix
++++ b/pkgs/applications/misc/openrgb/default.nix
+@@ -2,13 +2,13 @@
+ 
+ mkDerivation rec {
+   pname = "openrgb";
+-  version = "0.5";
++  version = "0.6";
+ 
+   src = fetchFromGitLab {
+     owner = "CalcProgrammer1";
+     repo = "OpenRGB";
+     rev = "release_${version}";
+-    sha256 = "001x2ycfmlb9s21sp91aw5gxizcn6kzm8x7bvkps4b1iq0ap5fzv";
++    sha256 = "sha256-x/wGD39Jm/kmcTEZP3BnLXxyv/jkPOJd6mLCO0dp5wM=";
+   };
+ 
+   nativeBuildInputs = [ qmake pkg-config ];
