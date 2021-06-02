@@ -1,27 +1,27 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] Update python3Packages.{markupsafe,jinja2,itsdangerous,werkzeug,flask,click}
-Date: Wed, 02 Jun 2021 19:48:19 +0000
-Message-ID: <125414.rc644272898@nixpkgs.nixlore.dev>
-In-Reply-To: <125414.rc644267166@nixpkgs.nixlore.dev>
-References: <125414@nixpkgs.nixlore.dev> <125414.rc644267166@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jun 2021 19:49:37 +0000
+Message-ID: <125414.rc644273689@nixpkgs.nixlore.dev>
+In-Reply-To: <125414.rc644266145@nixpkgs.nixlore.dev>
+References: <125414@nixpkgs.nixlore.dev> <125414.rc644266145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125414#discussion_r644272898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125414#discussion_r644273689
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/werkzeug/default.nix b/pkgs/development/python-modules/werkzeug/default.nix
-> @@ -1,30 +1,56 @@
+> diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
+> @@ -1,20 +1,33 @@
 > [...]
-> +  ] ++ lib.optionals (pythonOlder "3.7") [
-> +    dataclasses
-> +  ];
-> +
-> +  checkInputs = [
-> +    pytest-timeout
-> +    pytest-xprocess
-> +    pytestCheckHook
+>    pname = "click";
+> -  version = "7.1.2";
+> +  version = "8.0.1";
+>  
+>    src = fetchPypi {
+>      inherit pname version;
+> -    sha256 = "d2b5255c7c6349bc1bd1e59e08cd12acbbd63ce649f2588755783aa94dfb6b1a";
+> +    sha256 = "0ymdyf37acq4qxh038q0xx44qgj6y2kf0jd0ivvix6qij88w214c";
 
-Alphabetically sorted
+Actually used `nix-update`, question is: Are you going to make the case for everyone touching these packages? Because there is no such policy in the python section. Maybe there should be, but then it should be discussed at a policy level (and possibly reflected in tooling).
