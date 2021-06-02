@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] certbot: 1.15.0 -> 1.16.0
-Date: Wed, 02 Jun 2021 12:09:16 +0000
-Message-ID: <125369.patch.33f87ba6d17a@nixpkgs.nixlore.dev>
-In-Reply-To: <125369@nixpkgs.nixlore.dev>
-References: <125369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.boschshcpy: init at 0.2.18
+Date: Wed, 02 Jun 2021 12:09:22 +0000
+Message-ID: <125370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125369/commits/33f87ba6d17a1b2ee150c599ff7d061256479d43
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125370
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/certbot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Python module to work with the Bosch Smart Home Controller API
 
-diff --git a/pkgs/development/python-modules/certbot/default.nix b/pkgs/development/python-modules/certbot/default.nix
-index 12e541d9007a..6f92899a404c 100644
---- a/pkgs/development/python-modules/certbot/default.nix
-+++ b/pkgs/development/python-modules/certbot/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "certbot";
--  version = "1.15.0";
-+  version = "1.16.0";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Z5ZIA0ib+N7La6Z0Taf6DovCF6fXnEDppPQt6Vgwl0c=";
-+    sha256 = "sha256-pHUKrVqVPnAiNmYzbMnyROONw/X4FDQQ6cKpg/c1uEk=";
-   };
- 
-   sourceRoot = "source/${pname}";
+https://github.com/tschamm/boschshcpy
+
+This is a Home Assistant dependency.
+
+- Target Home Assistant release: 2021.6.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125370
+base-commit: 7484c90d57525d1b4363604ce4f29cace1aa4488
