@@ -1,37 +1,2128 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "David Arnold" <dar@xoe.solutions>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/23] nixos-vm/tests: Refactor nixos-vm tests
-Date: Wed, 02 Jun 2021 19:54:39 +0000
-Message-ID: <125418@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/23] nixos/test-driver: refactor in preparation of tmux test driver
+Date: Wed, 02 Jun 2021 19:54:40 +0000
+Message-ID: <125418.patch.8006c04f034c@nixpkgs.nixlore.dev>
+In-Reply-To: <125418@nixpkgs.nixlore.dev>
+References: <125418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125418/commits/8006c04f034c51c5f771e3d39f4e3efba20504aa
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A bunch of people gathered to implement something like https://github.com/tfc/nixpkgs/blob/tmux-test-driver/nixos/lib/test-driver/test-driver-tmux.py.
-
-Before shooting at that goal, we agreed to first procure an idempotent refactoring of the python testing driver.
-
-Since this is an independent improvement in code maintainability, this is submitted in advance for reivew and acceptance, while we continue working on a tmux driver.
-
-Shamelessly adapted from https://github.com/tfc/nixpkgs/commit/eafc77c98fa7883d61b9de9629fa927690e4e837#diff-b0756a2bc95ebcb644596094becb6af4b26970f2f8ffbd9f760ff3ddc42a0aa7
-
-###### Background:
-- https://matrix.to/#/#nixpkgs-pr-125372:matrix.org &larr; please join for back channel talk on this PR
-- #125372
-- https://discourse.nixos.org/t/brainstorming-improve-nixos-test-vm-logging/13400
-- /cc @nlewo @tfc @Synthetica9 @domenkozar @andir @flokli
-
-###### Things done
-
-- [x] tested if `mkTestDriver` builds (black, mypy, pylint)
-- [x] tested with `nix build --impure --expr '((import ./. {}) { registry = "docker.io/gatehub"; }).runtime.nixos-k8s.driver' && ./result/bin/nixos-test-driver` (+ manually setting correct nixpkgs in the top level `flake.nix`) in [this `kubenix`'s test folder](https://github.com/blaggacao/kubenix/tree/806a3d759e10deb20266896fb36ce82fd7f6c4d8/tests)
-   - `start_all()` et al.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125418
-base-commit: e977f0f112ad2c0212526e84791c178db7830187
+ nixos/lib/test-driver/lib/__init__.py |    0
+ nixos/lib/test-driver/lib/common.py   |    6 +
+ nixos/lib/test-driver/lib/driver.py   |  227 ++++++
+ nixos/lib/test-driver/lib/machine.py  |  798 ++++++++++++++++++++
+ nixos/lib/test-driver/test-driver.py  | 1001 +------------------------
+ nixos/lib/testing-python.nix          |    4 +-
+ 6 files changed, 1039 insertions(+), 997 deletions(-)
+ create mode 100644 nixos/lib/test-driver/lib/__init__.py
+ create mode 100644 nixos/lib/test-driver/lib/common.py
+ create mode 100644 nixos/lib/test-driver/lib/driver.py
+ create mode 100644 nixos/lib/test-driver/lib/machine.py
+
+diff --git a/nixos/lib/test-driver/lib/__init__.py b/nixos/lib/test-driver/lib/__init__.py
+new file mode 100644
+index 000000000000..e69de29bb2d1
+diff --git a/nixos/lib/test-driver/lib/common.py b/nixos/lib/test-driver/lib/common.py
+new file mode 100644
+index 000000000000..184c2f8e29b7
+--- /dev/null
++++ b/nixos/lib/test-driver/lib/common.py
+@@ -0,0 +1,6 @@
++from typing import Any
++import sys
++
++
++def eprint(*args: object, **kwargs: Any) -> None:
++    print(*args, file=sys.stderr, **kwargs)
+diff --git a/nixos/lib/test-driver/lib/driver.py b/nixos/lib/test-driver/lib/driver.py
+new file mode 100644
+index 000000000000..925a60bc4185
+--- /dev/null
++++ b/nixos/lib/test-driver/lib/driver.py
+@@ -0,0 +1,227 @@
++from contextlib import contextmanager
++from queue import Queue, Empty
++from typing import Tuple, Any, Dict, Iterator
++from xml.sax.saxutils import XMLGenerator
++from colorama import Style
++import atexit
++import codecs
++import os
++import ptpython.repl
++import pty
++import re
++import subprocess
++import sys
++import tempfile
++import time
++import traceback
++import unicodedata
++
++import common
++
++
++def test_script() -> None:
++    exec(os.environ["testScript"])
++
++
++class Driver():
++    def __init__(self, machine_class, log, vm_scripts, keep_vm_state,
++                 configure_python_repl=id,
++                 machine_config_modifier=lambda x: x):
++        """
++        Args:
++            - configure_python_repl: a function to configure the ptpython.repl
++        """
++        self.log = log
++        self.machine_class = machine_class
++        self.vm_scripts = vm_scripts
++        self.configure_python_repl = configure_python_repl
++
++        tmp_dir = os.environ.get("TMPDIR", tempfile.gettempdir())
++        os.makedirs(tmp_dir, mode=0o700, exist_ok=True)
++
++        vlan_nrs = list(dict.fromkeys(os.environ.get("VLANS", "").split()))
++        vde_sockets = [self.create_vlan(v) for v in vlan_nrs]
++        for nr, vde_socket, _, _ in vde_sockets:
++            os.environ["QEMU_VDE_SOCKET_{}".format(nr)] = vde_socket
++
++        def create_machine(command):
++            name = "machine"
++            match = re.search("run-(.+)-vm$", command)
++            if match:
++                name = match.group(1)
++            args = {
++                "startCommand": command,
++                "keepVmState": keep_vm_state,
++                "name": name,
++                "redirectSerial": os.environ.get("USE_SERIAL", "0") == "1",
++                "log": self.log,
++                "tmp_dir": tmp_dir,
++            }
++            return self.machine_class(machine_config_modifier(args))
++
++        self.machines = [create_machine(s) for s in self.vm_scripts]
++
++        @atexit.register
++        def clean_up() -> None:
++            with self.log.nested("cleaning up"):
++                for machine in machines:
++                    machine.release()
++                for _, _, process, _ in vde_sockets:
++                    process.terminate()
++            self.log.close()
++
++    @contextmanager
++    def subtest(self, name: str) -> Iterator[None]:
++        with self.log.nested(name):
++            try:
++                yield
++                return True
++            except Exception as e:
++                self.log.log(f'Test "{name}" failed with error: "{e}"')
++                raise e
++
++        return False
++
++    def export_symbols(self):
++        global machines
++        machines = self.machines
++        machine_eval = [
++            "global {0}; {0} = machines[{1}]".format(m.name, idx) for idx, m in enumerate(machines)
++        ]
++
++        exec("\n".join(machine_eval))
++
++        global start_all, test_script
++        start_all = self.start_all
++
++        global subtest
++
++        def subtest(name):
++            self.subtest(name)
++
++    def run_tests(self) -> None:
++        tests = os.environ.get("tests", None)
++        if tests is not None:
++            with self.log.nested("running the VM test script"):
++                try:
++                    exec(tests, globals())
++                except Exception:
++                    common.eprint("error: ")
++                    traceback.print_exc()
++                    sys.exit(1)
++        else:
++            ptpython.repl.embed(
++                locals(), globals(),
++                configure=self.configure_python_repl)
++
++        # TODO: Collect coverage data
++
++        for machine in self.machines:
++            if machine.is_up():
++                machine.execute("sync")
++
++    def start_all(self) -> None:
++        with self.log.nested("starting all VMs"):
++            for machine in self.machines:
++                machine.start()
++
++    def join_all(self) -> None:
++        with self.log.nested("waiting for all VMs to finish"):
++            for machine in self.machines:
++                machine.wait_for_shutdown()
++
++    def create_vlan(self, vlan_nr: str) -> Tuple[str, str, "subprocess.Popen[bytes]", Any]:
++        self.log.log("starting VDE switch for network {}".format(vlan_nr))
++        vde_socket = tempfile.mkdtemp(
++            prefix="nixos-test-vde-", suffix="-vde{}.ctl".format(vlan_nr)
++        )
++        pty_master, pty_slave = pty.openpty()
++        vde_process = subprocess.Popen(
++            ["vde_switch", "-s", vde_socket, "--dirmode", "0700"],
++            stdin=pty_slave,
++            stdout=subprocess.PIPE,
++            stderr=subprocess.PIPE,
++            shell=False,
++        )
++        fd = os.fdopen(pty_master, "w")
++        fd.write("version\n")
++        # TODO: perl version checks if this can be read from
++        # an if not, dies. we could hang here forever. Fix it.
++        assert vde_process.stdout is not None
++        vde_process.stdout.readline()
++        if not os.path.exists(os.path.join(vde_socket, "ctl")):
++            raise Exception("cannot start vde_switch")
++
++        return (vlan_nr, vde_socket, vde_process, fd)
++
++
++class Logger:
++    def __init__(self) -> None:
++        self.logfile = os.environ.get("LOGFILE", "/dev/null")
++        self.logfile_handle = codecs.open(self.logfile, "wb")
++        self.xml = XMLGenerator(self.logfile_handle, encoding="utf-8")
++        self.queue: "Queue[Dict[str, str]]" = Queue()
++
++        self.xml.startDocument()
++        self.xml.startElement("logfile", attrs={})
++
++        self.enable_serial_logs = True  # switchable at runtime
++
++    def close(self) -> None:
++        self.xml.endElement("logfile")
++        self.xml.endDocument()
++        self.logfile_handle.close()
++
++    def sanitise(self, message: str) -> str:
++        return "".join(ch for ch in message if unicodedata.category(ch)[0] != "C")
++
++    def maybe_prefix(self, message: str, attributes: Dict[str, str]) -> str:
++        if "machine" in attributes:
++            return "{}: {}".format(attributes["machine"], message)
++        return message
++
++    def log_line(self, message: str, attributes: Dict[str, str]) -> None:
++        self.xml.startElement("line", attributes)
++        self.xml.characters(message)
++        self.xml.endElement("line")
++
++    def log(self, message: str, attributes: Dict[str, str] = {}) -> None:
++        common.eprint(self.maybe_prefix(message, attributes))
++        self.drain_log_queue()
++        self.log_line(message, attributes)
++
++    def log_serial(self, message: str, machine: str) -> None:
++        self.enqueue({"msg": message, "machine": machine, "type": "serial"})
++        if self._print_serial_logs:
++            common.eprint(Style.DIM + "{} # {}".format(machine, message) + Style.RESET_ALL)
++
++    def enqueue(self, item: Dict[str, str]) -> None:
++        self.queue.put(item)
++
++    def drain_log_queue(self) -> None:
++        try:
++            while True:
++                item = self.queue.get_nowait()
++                msg = self.sanitise(item["msg"])
++                del item["msg"]
++                self.log_line(msg, item)
++        except Empty:
++            pass
++
++    @contextmanager
++    def nested(self, message: str, attributes: Dict[str, str] = {}) -> Iterator[None]:
++        common.eprint(self.maybe_prefix(message, attributes))
++
++        self.xml.startElement("nest", attrs={})
++        self.xml.startElement("head", attributes)
++        self.xml.characters(message)
++        self.xml.endElement("head")
++
++        tic = time.time()
++        self.drain_log_queue()
++        yield
++        self.drain_log_queue()
++        toc = time.time()
++        self.log("({:.2f} seconds)".format(toc - tic))
++
++        self.xml.endElement("nest")
+diff --git a/nixos/lib/test-driver/lib/machine.py b/nixos/lib/test-driver/lib/machine.py
+new file mode 100644
+index 000000000000..256ce3ab477a
+--- /dev/null
++++ b/nixos/lib/test-driver/lib/machine.py
+@@ -0,0 +1,798 @@
++from contextlib import _GeneratorContextManager
++from queue import Queue
++from typing import Tuple, Any, Callable, Dict, Optional, List, Iterable
++import queue
++import io
++import _thread
++import base64
++import os
++import pathlib
++import re
++import shlex
++import shutil
++import socket
++import subprocess
++import sys
++import tempfile
++import telnetlib
++import time
++
++CHAR_TO_KEY = {
++    "A": "shift-a",
++    "N": "shift-n",
++    "-": "0x0C",
++    "_": "shift-0x0C",
++    "B": "shift-b",
++    "O": "shift-o",
++    "=": "0x0D",
++    "+": "shift-0x0D",
++    "C": "shift-c",
++    "P": "shift-p",
++    "[": "0x1A",
++    "{": "shift-0x1A",
++    "D": "shift-d",
++    "Q": "shift-q",
++    "]": "0x1B",
++    "}": "shift-0x1B",
++    "E": "shift-e",
++    "R": "shift-r",
++    ";": "0x27",
++    ":": "shift-0x27",
++    "F": "shift-f",
++    "S": "shift-s",
++    "'": "0x28",
++    '"': "shift-0x28",
++    "G": "shift-g",
++    "T": "shift-t",
++    "`": "0x29",
++    "~": "shift-0x29",
++    "H": "shift-h",
++    "U": "shift-u",
++    "\\": "0x2B",
++    "|": "shift-0x2B",
++    "I": "shift-i",
++    "V": "shift-v",
++    ",": "0x33",
++    "<": "shift-0x33",
++    "J": "shift-j",
++    "W": "shift-w",
++    ".": "0x34",
++    ">": "shift-0x34",
++    "K": "shift-k",
++    "X": "shift-x",
++    "/": "0x35",
++    "?": "shift-0x35",
++    "L": "shift-l",
++    "Y": "shift-y",
++    " ": "spc",
++    "M": "shift-m",
++    "Z": "shift-z",
++    "\n": "ret",
++    "!": "shift-0x02",
++    "@": "shift-0x03",
++    "#": "shift-0x04",
++    "$": "shift-0x05",
++    "%": "shift-0x06",
++    "^": "shift-0x07",
++    "&": "shift-0x08",
++    "*": "shift-0x09",
++    "(": "shift-0x0A",
++    ")": "shift-0x0B",
++}
++
++
++def make_command(args: list) -> str:
++    return " ".join(map(shlex.quote, (map(str, args))))
++
++
++def retry(fn: Callable, timeout: int = 900) -> None:
++    """Call the given function repeatedly, with 1 second intervals,
++    until it returns True or a timeout is reached.
++    """
++
++    for _ in range(timeout):
++        if fn(False):
++            return
++        time.sleep(1)
++
++    if not fn(True):
++        raise Exception(f"action timed out after {timeout} seconds")
++
++
++def _perform_ocr_on_screenshot(
++    screenshot_path: str, model_ids: Iterable[int]
++) -> List[str]:
++    if shutil.which("tesseract") is None:
++        raise Exception("OCR requested but enableOCR is false")
++
++    magick_args = (
++        "-filter Catrom -density 72 -resample 300 "
++        + "-contrast -normalize -despeckle -type grayscale "
++        + "-sharpen 1 -posterize 3 -negate -gamma 100 "
++        + "-blur 1x65535"
++    )
++
++    tess_args = f"-c debug_file=/dev/null --psm 11"
++
++    cmd = f"convert {magick_args} {screenshot_path} tiff:{screenshot_path}.tiff"
++    ret = subprocess.run(cmd, shell=True, capture_output=True)
++    if ret.returncode != 0:
++        raise Exception(f"TIFF conversion failed with exit code {ret.returncode}")
++
++    model_results = []
++    for model_id in model_ids:
++        cmd = f"tesseract {screenshot_path}.tiff - {tess_args} --oem {model_id}"
++        ret = subprocess.run(cmd, shell=True, capture_output=True)
++        if ret.returncode != 0:
++            raise Exception(f"OCR failed with exit code {ret.returncode}")
++        model_results.append(ret.stdout.decode("utf-8"))
++
++    return model_results
++
++
++class Machine:
++    def __init__(self, args: Dict[str, Any]) -> None:
++        self.name = args.get("name") or "machine"
++        self.logger = args["log"]
++        self.script = args.get("startCommand", self.create_startcommand(args))
++
++        # Can be used in child classes
++        self.tmp_dir = args["tmp_dir"]
++
++        def create_dir(name: str) -> str:
++            path = os.path.join(self.tmp_dir, name)
++            os.makedirs(path, mode=0o700, exist_ok=True)
++            return path
++
++        self.state_dir = os.path.join(self.tmp_dir, f"vm-state-{self.name}")
++        if not args.get("keepVmState", False):
++            self.cleanup_statedir()
++        os.makedirs(self.state_dir, mode=0o700, exist_ok=True)
++        self.shared_dir = create_dir("shared-xchg")
++
++        self.booted = False
++        self.connected = False
++        self.pid: Optional[int] = None
++        self.socket = None
++        self.monitor: Optional[socket.socket] = None
++        self.allow_reboot = args.get("allowReboot", False)
++        self.tty_path = args.get("tty_path")
++
++    def release(self):
++        if self.pid is not None:
++            self.process.kill()
++            self.logger.log("killing {} (pid {})".format(self.name, self.pid))
++
++    @staticmethod
++    def create_startcommand(args: Dict[str, str]) -> str:
++        net_backend = "-netdev user,id=net0"
++        net_frontend = "-device virtio-net-pci,netdev=net0"
++
++        if "netBackendArgs" in args:
++            net_backend += "," + args["netBackendArgs"]
++
++        if "netFrontendArgs" in args:
++            net_frontend += "," + args["netFrontendArgs"]
++
++        start_command = (
++            "qemu-kvm -m 384 " + net_backend + " " + net_frontend + " $QEMU_OPTS "
++        )
++
++        if "hda" in args:
++            hda_path = os.path.abspath(args["hda"])
++            if args.get("hdaInterface", "") == "scsi":
++                start_command += (
++                    "-drive id=hda,file="
++                    + hda_path
++                    + ",werror=report,if=none "
++                    + "-device scsi-hd,drive=hda "
++                )
++            else:
++                start_command += (
++                    "-drive file="
++                    + hda_path
++                    + ",if="
++                    + args["hdaInterface"]
++                    + ",werror=report "
++                )
++
++        if "cdrom" in args:
++            start_command += "-cdrom " + args["cdrom"] + " "
++
++        if "usb" in args:
++            # https://github.com/qemu/qemu/blob/master/docs/usb2.txt
++            start_command += (
++                "-device usb-ehci -drive "
++                + "id=usbdisk,file="
++                + args["usb"]
++                + ",if=none,readonly "
++                + "-device usb-storage,drive=usbdisk "
++            )
++        if "bios" in args:
++            start_command += "-bios " + args["bios"] + " "
++
++        start_command += args.get("qemuFlags", "")
++
++        return start_command
++
++    def is_up(self) -> bool:
++        return self.booted and self.connected
++
++    def log(self, msg: str) -> None:
++        self.logger.log(msg, {"machine": self.name})
++
++    def log_serial(self, msg: str) -> None:
++        self.logger.log_serial(msg, self.name)
++
++    def nested(self, msg: str, attrs: Dict[str, str] = {}) -> _GeneratorContextManager:
++        my_attrs = {"machine": self.name}
++        my_attrs.update(attrs)
++        return self.logger.nested(msg, my_attrs)
++
++    def wait_for_monitor_prompt(self) -> str:
++        assert self.monitor is not None
++        answer = ""
++        while True:
++            undecoded_answer = self.monitor.recv(1024)
++            if not undecoded_answer:
++                break
++            answer += undecoded_answer.decode()
++            if answer.endswith("(qemu) "):
++                break
++        return answer
++
++    def send_monitor_command(self, command: str) -> str:
++        message = ("{}\n".format(command)).encode()
++        self.log("sending monitor command: {}".format(command))
++        assert self.monitor is not None
++        self.monitor.send(message)
++        return self.wait_for_monitor_prompt()
++
++    def wait_for_unit(self, unit: str, user: Optional[str] = None) -> None:
++        """Wait for a systemd unit to get into "active" state.
++        Throws exceptions on "failed" and "inactive" states as well as
++        after timing out.
++        """
++
++        def check_active(_: Any) -> bool:
++            info = self.get_unit_info(unit, user)
++            state = info["ActiveState"]
++            if state == "failed":
++                raise Exception('unit "{}" reached state "{}"'.format(unit, state))
++
++            if state == "inactive":
++                status, jobs = self.systemctl("list-jobs --full 2>&1", user)
++                if "No jobs" in jobs:
++                    info = self.get_unit_info(unit, user)
++                    if info["ActiveState"] == state:
++                        raise Exception(
++                            (
++                                'unit "{}" is inactive and there ' "are no pending jobs"
++                            ).format(unit)
++                        )
++
++            return state == "active"
++
++        retry(check_active)
++
++    def get_unit_info(self, unit: str, user: Optional[str] = None) -> Dict[str, str]:
++        status, lines = self.systemctl('--no-pager show "{}"'.format(unit), user)
++        if status != 0:
++            raise Exception(
++                'retrieving systemctl info for unit "{}" {} failed with exit code {}'.format(
++                    unit, "" if user is None else 'under user "{}"'.format(user), status
++                )
++            )
++
++        line_pattern = re.compile(r"^([^=]+)=(.*)$")
++
++        def tuple_from_line(line: str) -> Tuple[str, str]:
++            match = line_pattern.match(line)
++            assert match is not None
++            return match[1], match[2]
++
++        return dict(
++            tuple_from_line(line)
++            for line in lines.split("\n")
++            if line_pattern.match(line)
++        )
++
++    def systemctl(self, q: str, user: Optional[str] = None) -> Tuple[int, str]:
++        if user is not None:
++            q = q.replace("'", "\\'")
++            return self.execute(
++                (
++                    "su -l {} --shell /bin/sh -c "
++                    "$'XDG_RUNTIME_DIR=/run/user/`id -u` "
++                    "systemctl --user {}'"
++                ).format(user, q)
++            )
++        return self.execute("systemctl {}".format(q))
++
++    def require_unit_state(self, unit: str, require_state: str = "active") -> None:
++        with self.nested(
++            "checking if unit ‘{}’ has reached state '{}'".format(unit, require_state)
++        ):
++            info = self.get_unit_info(unit)
++            state = info["ActiveState"]
++            if state != require_state:
++                raise Exception(
++                    "Expected unit ‘{}’ to to be in state ".format(unit)
++                    + "'{}' but it is in state ‘{}’".format(require_state, state)
++                )
++
++    def execute(self, command: str) -> Tuple[int, str]:
++        self.connect()
++
++        out_command = "( {} ); echo '|!=EOF' $?\n".format(command)
++        self.shell.send(out_command.encode())
++
++        output = ""
++        status_code_pattern = re.compile(r"(.*)\|\!=EOF\s+(\d+)")
++
++        while True:
++            chunk = self.shell.recv(4096).decode(errors="ignore")
++            match = status_code_pattern.match(chunk)
++            if match:
++                output += match[1]
++                status_code = int(match[2])
++                return (status_code, output)
++            output += chunk
++
++    def shell_interact(self) -> None:
++        """Allows you to interact with the guest shell
++        Should only be used during testing, not in the production test."""
++        self.connect()
++        assert self.shell
++        telnet = telnetlib.Telnet()
++        telnet.sock = self.shell
++        telnet.interact()
++
++    def succeed(self, *commands: str) -> str:
++        """Execute each command and check that it succeeds."""
++        output = ""
++        for command in commands:
++            with self.nested("must succeed: {}".format(command)):
++                (status, out) = self.execute(command)
++                if status != 0:
++                    self.log("output: {}".format(out))
++                    raise Exception(
++                        "command `{}` failed (exit code {})".format(command, status)
++                    )
++                output += out
++        return output
++
++    def fail(self, *commands: str) -> str:
++        """Execute each command and check that it fails."""
++        output = ""
++        for command in commands:
++            with self.nested("must fail: {}".format(command)):
++                (status, out) = self.execute(command)
++                if status == 0:
++                    raise Exception(
++                        "command `{}` unexpectedly succeeded".format(command)
++                    )
++                output += out
++        return output
++
++    def wait_until_succeeds(self, command: str) -> str:
++        """Wait until a command returns success and return its output.
++        Throws an exception on timeout.
++        """
++        output = ""
++
++        def check_success(_: Any) -> bool:
++            nonlocal output
++            status, output = self.execute(command)
++            return status == 0
++
++        with self.nested("waiting for success: {}".format(command)):
++            retry(check_success)
++        return output
++
++    def wait_until_fails(self, command: str) -> str:
++        """Wait until a command returns failure.
++        Throws an exception on timeout.
++        """
++        output = ""
++
++        def check_failure(_: Any) -> bool:
++            nonlocal output
++            status, output = self.execute(command)
++            return status != 0
++
++        with self.nested("waiting for failure: {}".format(command)):
++            retry(check_failure)
++        return output
++
++    def wait_for_shutdown(self) -> None:
++        if not self.booted:
++            return
++
++        with self.nested("waiting for the VM to power off"):
++            sys.stdout.flush()
++            self.process.wait()
++
++            self.pid = None
++            self.booted = False
++            self.connected = False
++
++    def get_tty_text(self, tty: str) -> str:
++        status, output = self.execute(
++            "fold -w$(stty -F /dev/tty{0} size | "
++            "awk '{{print $2}}') /dev/vcs{0}".format(tty)
++        )
++        return output
++
++    def wait_until_tty_matches(self, tty: str, regexp: str) -> None:
++        """Wait until the visible output on the chosen TTY matches regular
++        expression. Throws an exception on timeout.
++        """
++        matcher = re.compile(regexp)
++
++        def tty_matches(last: bool) -> bool:
++            text = self.get_tty_text(tty)
++            if last:
++                self.log(
++                    f"Last chance to match /{regexp}/ on TTY{tty}, "
++                    f"which currently contains: {text}"
++                )
++            return len(matcher.findall(text)) > 0
++
++        with self.nested("waiting for {} to appear on tty {}".format(regexp, tty)):
++            retry(tty_matches)
++
++    def send_chars(self, chars: List[str]) -> None:
++        with self.nested("sending keys ‘{}‘".format(chars)):
++            for char in chars:
++                self.send_key(char)
++
++    def wait_for_file(self, filename: str) -> None:
++        """Waits until the file exists in machine's file system."""
++
++        def check_file(_: Any) -> bool:
++            status, _ = self.execute("test -e {}".format(filename))
++            return status == 0
++
++        with self.nested("waiting for file ‘{}‘".format(filename)):
++            retry(check_file)
++
++    def wait_for_open_port(self, port: int) -> None:
++        def port_is_open(_: Any) -> bool:
++            status, _ = self.execute("nc -z localhost {}".format(port))
++            return status == 0
++
++        with self.nested("waiting for TCP port {}".format(port)):
++            retry(port_is_open)
++
++    def wait_for_closed_port(self, port: int) -> None:
++        def port_is_closed(_: Any) -> bool:
++            status, _ = self.execute("nc -z localhost {}".format(port))
++            return status != 0
++
++        retry(port_is_closed)
++
++    def start_job(self, jobname: str, user: Optional[str] = None) -> Tuple[int, str]:
++        return self.systemctl("start {}".format(jobname), user)
++
++    def stop_job(self, jobname: str, user: Optional[str] = None) -> Tuple[int, str]:
++        return self.systemctl("stop {}".format(jobname), user)
++
++    def wait_for_job(self, jobname: str) -> None:
++        self.wait_for_unit(jobname)
++
++    def connect(self) -> None:
++        if self.connected:
++            return
++
++        with self.nested("waiting for the VM to finish booting"):
++            self.start()
++
++            tic = time.time()
++            self.shell.recv(1024)
++            # TODO: Timeout
++            toc = time.time()
++
++            self.log("connected to guest root shell")
++            self.log("(connecting took {:.2f} seconds)".format(toc - tic))
++            self.connected = True
++
++    def screenshot(self, filename: str) -> None:
++        out_dir = os.environ.get("out", os.getcwd())
++        word_pattern = re.compile(r"^\w+$")
++        if word_pattern.match(filename):
++            filename = os.path.join(out_dir, "{}.png".format(filename))
++        tmp = "{}.ppm".format(filename)
++
++        with self.nested(
++            "making screenshot {}".format(filename),
++            {"image": os.path.basename(filename)},
++        ):
++            self.send_monitor_command("screendump {}".format(tmp))
++            ret = subprocess.run("pnmtopng {} > {}".format(tmp, filename), shell=True)
++            os.unlink(tmp)
++            if ret.returncode != 0:
++                raise Exception("Cannot convert screenshot")
++
++    def copy_from_host_via_shell(self, source: str, target: str) -> None:
++        """Copy a file from the host into the guest by piping it over the
++        shell into the destination file. Works without host-guest shared folder.
++        Prefer copy_from_host for whenever possible.
++        """
++        with open(source, "rb") as fh:
++            content_b64 = base64.b64encode(fh.read()).decode()
++            self.succeed(
++                f"mkdir -p $(dirname {target})",
++                f"echo -n {content_b64} | base64 -d > {target}",
++            )
++
++    def copy_from_host(self, source: str, target: str) -> None:
++        """Copy a file from the host into the guest via the `shared_dir` shared
++        among all the VMs (using a temporary directory).
++        """
++        host_src = pathlib.Path(source)
++        vm_target = pathlib.Path(target)
++        with tempfile.TemporaryDirectory(dir=self.shared_dir) as shared_td:
++            shared_temp = pathlib.Path(shared_td)
++            host_intermediate = shared_temp / host_src.name
++            vm_shared_temp = pathlib.Path("/tmp/shared") / shared_temp.name
++            vm_intermediate = vm_shared_temp / host_src.name
++
++            self.succeed(make_command(["mkdir", "-p", vm_shared_temp]))
++            if host_src.is_dir():
++                shutil.copytree(host_src, host_intermediate)
++            else:
++                shutil.copy(host_src, host_intermediate)
++            self.succeed(make_command(["mkdir", "-p", vm_target.parent]))
++            self.succeed(make_command(["cp", "-r", vm_intermediate, vm_target]))
++
++    def copy_from_vm(self, source: str, target_dir: str = "") -> None:
++        """Copy a file from the VM (specified by an in-VM source path) to a path
++        relative to `$out`. The file is copied via the `shared_dir` shared among
++        all the VMs (using a temporary directory).
++        """
++        # Compute the source, target, and intermediate shared file names
++        out_dir = pathlib.Path(os.environ.get("out", os.getcwd()))
++        vm_src = pathlib.Path(source)
++        with tempfile.TemporaryDirectory(dir=self.shared_dir) as shared_td:
++            shared_temp = pathlib.Path(shared_td)
++            vm_shared_temp = pathlib.Path("/tmp/shared") / shared_temp.name
++            vm_intermediate = vm_shared_temp / vm_src.name
++            intermediate = shared_temp / vm_src.name
++            # Copy the file to the shared directory inside VM
++            self.succeed(make_command(["mkdir", "-p", vm_shared_temp]))
++            self.succeed(make_command(["cp", "-r", vm_src, vm_intermediate]))
++            abs_target = out_dir / target_dir / vm_src.name
++            abs_target.parent.mkdir(exist_ok=True, parents=True)
++            # Copy the file from the shared directory outside VM
++            if intermediate.is_dir():
++                shutil.copytree(intermediate, abs_target)
++            else:
++                shutil.copy(intermediate, abs_target)
++
++    def dump_tty_contents(self, tty: str) -> None:
++        """Debugging: Dump the contents of the TTY<n>
++        """
++        self.execute("fold -w 80 /dev/vcs{} | systemd-cat".format(tty))
++
++    def _get_screen_text_variants(self, model_ids: Iterable[int]) -> List[str]:
++        with tempfile.TemporaryDirectory() as tmpdir:
++            screenshot_path = os.path.join(tmpdir, "ppm")
++            self.send_monitor_command(f"screendump {screenshot_path}")
++            return _perform_ocr_on_screenshot(screenshot_path, model_ids)
++
++    def get_screen_text_variants(self) -> List[str]:
++        return self._get_screen_text_variants([0, 1, 2])
++
++    def get_screen_text(self) -> str:
++        return self._get_screen_text_variants([2])[0]
++
++    def wait_for_text(self, regex: str) -> None:
++        def screen_matches(last: bool) -> bool:
++            variants = self.get_screen_text_variants()
++            for text in variants:
++                if re.search(regex, text) is not None:
++                    return True
++
++            if last:
++                self.log("Last OCR attempt failed. Text was: {}".format(variants))
++
++            return False
++
++        with self.nested("waiting for {} to appear on screen".format(regex)):
++            retry(screen_matches)
++
++    def wait_for_console_text(self, regex: str) -> None:
++        self.log("waiting for {} to appear on console".format(regex))
++        # Buffer the console output, this is needed
++        # to match multiline regexes.
++        console = io.StringIO()
++        while True:
++            try:
++                console.write(self.last_lines.get())
++            except queue.Empty:
++                self.sleep(1)
++                continue
++            console.seek(0)
++            matches = re.search(regex, console.read())
++            if matches is not None:
++                return
++
++    def send_key(self, key: str) -> None:
++        key = CHAR_TO_KEY.get(key, key)
++        self.send_monitor_command("sendkey {}".format(key))
++
++    def start(self) -> None:
++        if self.booted:
++            return
++
++        self.log("starting vm")
++
++        def create_socket(path: str) -> socket.socket:
++            if os.path.exists(path):
++                os.unlink(path)
++            s = socket.socket(family=socket.AF_UNIX, type=socket.SOCK_STREAM)
++            s.bind(path)
++            s.listen(1)
++            return s
++
++        monitor_path = os.path.join(self.state_dir, "monitor")
++        self.monitor_socket = create_socket(monitor_path)
++
++        shell_path = os.path.join(self.state_dir, "shell")
++        self.shell_socket = create_socket(shell_path)
++
++        qemu_tty_options = ""
++        if self.tty_path is not None:
++            qemu_tty_options = " ".join(
++                [
++                    f"-chardev socket,server,nowait,id=console,path={self.tty_path}",
++                    "-device virtconsole,chardev=console",
++                ]
++            )
++
++        display_available = any(x in os.environ for x in ["DISPLAY", "WAYLAND_DISPLAY"])
++        qemu_options = (
++            " ".join(
++                [
++                    "" if self.allow_reboot else "-no-reboot",
++                    "-monitor unix:{}".format(monitor_path),
++                    "-chardev socket,id=shell,path={}".format(shell_path),
++                    "-device virtio-serial",
++                    "-device virtconsole,chardev=shell",
++                    "-device virtio-rng-pci",
++                    "-serial stdio" if display_available else "-nographic",
++                    qemu_tty_options,
++                ]
++            )
++            + " "
++            + os.environ.get("QEMU_OPTS", "")
++        )
++
++        environment = dict(os.environ)
++        environment.update(
++            {
++                "TMPDIR": self.state_dir,
++                "SHARED_DIR": self.shared_dir,
++                "USE_TMPDIR": "1",
++                "QEMU_OPTS": qemu_options,
++            }
++        )
++
++        self.process = subprocess.Popen(
++            self.script,
++            stdin=subprocess.DEVNULL,
++            stdout=subprocess.PIPE,
++            stderr=subprocess.STDOUT,
++            shell=True,
++            cwd=self.state_dir,
++            env=environment,
++        )
++        self.monitor, _ = self.monitor_socket.accept()
++        self.shell, _ = self.shell_socket.accept()
++
++        # Store last serial console lines for use
++        # of wait_for_console_text
++        self.last_lines: Queue = Queue()
++
++        def process_serial_output() -> None:
++            assert self.process.stdout is not None
++            for _line in self.process.stdout:
++                # Ignore undecodable bytes that may occur in boot menus
++                line = _line.decode(errors="ignore").replace("\r", "").rstrip()
++                self.last_lines.put(line)
++                self.log_serial(line)
++
++        _thread.start_new_thread(process_serial_output, ())
++
++        self.wait_for_monitor_prompt()
++
++        self.pid = self.process.pid
++        self.booted = True
++
++        self.log("QEMU running (pid {})".format(self.pid))
++
++    def cleanup_statedir(self) -> None:
++        if os.path.isdir(self.state_dir):
++            shutil.rmtree(self.state_dir)
++            self.logger.log(f"deleting VM state directory {self.state_dir}")
++            self.logger.log("if you want to keep the VM state, pass --keep-vm-state")
++
++    def shutdown(self) -> None:
++        if not self.booted:
++            return
++
++        self.shell.send("poweroff\n".encode())
++        self.wait_for_shutdown()
++
++    def crash(self) -> None:
++        if not self.booted:
++            return
++
++        self.log("forced crash")
++        self.send_monitor_command("quit")
++        self.wait_for_shutdown()
++
++    def wait_for_x(self) -> None:
++        """Wait until it is possible to connect to the X server.  Note that
++        testing the existence of /tmp/.X11-unix/X0 is insufficient.
++        """
++
++        def check_x(_: Any) -> bool:
++            cmd = (
++                "journalctl -b SYSLOG_IDENTIFIER=systemd | "
++                + 'grep "Reached target Current graphical"'
++            )
++            status, _ = self.execute(cmd)
++            if status != 0:
++                return False
++            status, _ = self.execute("[ -e /tmp/.X11-unix/X0 ]")
++            return status == 0
++
++        with self.nested("waiting for the X11 server"):
++            retry(check_x)
++
++    def get_window_names(self) -> List[str]:
++        return self.succeed(
++            r"xwininfo -root -tree | sed 's/.*0x[0-9a-f]* \"\([^\"]*\)\".*/\1/; t; d'"
++        ).splitlines()
++
++    def wait_for_window(self, regexp: str) -> None:
++        pattern = re.compile(regexp)
++
++        def window_is_visible(last_try: bool) -> bool:
++            names = self.get_window_names()
++            if last_try:
++                self.log(
++                    "Last chance to match {} on the window list,".format(regexp)
++                    + " which currently contains: "
++                    + ", ".join(names)
++                )
++            return any(pattern.search(name) for name in names)
++
++        with self.nested("Waiting for a window to appear"):
++            retry(window_is_visible)
++
++    def sleep(self, secs: int) -> None:
++        # We want to sleep in *guest* time, not *host* time.
++        self.succeed(f"sleep {secs}")
++
++    def forward_port(self, host_port: int = 8080, guest_port: int = 80) -> None:
++        """Forward a TCP port on the host to a TCP port on the guest.
++        Useful during interactive testing.
++        """
++        self.send_monitor_command(
++            "hostfwd_add tcp::{}-:{}".format(host_port, guest_port)
++        )
++
++    def block(self) -> None:
++        """Make the machine unreachable by shutting down eth1 (the multicast
++        interface used to talk to the other VMs).  We keep eth0 up so that
++        the test driver can continue to talk to the machine.
++        """
++        self.send_monitor_command("set_link virtio-net-pci.1 off")
++
++    def unblock(self) -> None:
++        """Make the machine reachable.
++        """
++        self.send_monitor_command("set_link virtio-net-pci.1 on")
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index e0e8b0fb71f4..d01191b04bcc 100644
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -1,976 +1,8 @@
+ #! /somewhere/python3
+-from contextlib import contextmanager, _GeneratorContextManager
+-from queue import Queue, Empty
+-from typing import Tuple, Any, Callable, Dict, Iterator, Optional, List, Iterable
+-from xml.sax.saxutils import XMLGenerator
+-from colorama import Style
+-import queue
+-import io
+-import _thread
+ import argparse
+-import atexit
+-import base64
+-import codecs
+-import os
+-import pathlib
+-import ptpython.repl
+-import pty
+-import re
+-import shlex
+-import shutil
+-import socket
+-import subprocess
+-import sys
+-import telnetlib
+-import tempfile
+ import time
+-import traceback
+-import unicodedata
+-
+-CHAR_TO_KEY = {
+-    "A": "shift-a",
+-    "N": "shift-n",
+-    "-": "0x0C",
+-    "_": "shift-0x0C",
+-    "B": "shift-b",
+-    "O": "shift-o",
+-    "=": "0x0D",
+-    "+": "shift-0x0D",
+-    "C": "shift-c",
+-    "P": "shift-p",
+-    "[": "0x1A",
+-    "{": "shift-0x1A",
+-    "D": "shift-d",
+-    "Q": "shift-q",
+-    "]": "0x1B",
+-    "}": "shift-0x1B",
+-    "E": "shift-e",
+-    "R": "shift-r",
+-    ";": "0x27",
+-    ":": "shift-0x27",
+-    "F": "shift-f",
+-    "S": "shift-s",
+-    "'": "0x28",
+-    '"': "shift-0x28",
+-    "G": "shift-g",
+-    "T": "shift-t",
+-    "`": "0x29",
+-    "~": "shift-0x29",
+-    "H": "shift-h",
+-    "U": "shift-u",
+-    "\\": "0x2B",
+-    "|": "shift-0x2B",
+-    "I": "shift-i",
+-    "V": "shift-v",
+-    ",": "0x33",
+-    "<": "shift-0x33",
+-    "J": "shift-j",
+-    "W": "shift-w",
+-    ".": "0x34",
+-    ">": "shift-0x34",
+-    "K": "shift-k",
+-    "X": "shift-x",
+-    "/": "0x35",
+-    "?": "shift-0x35",
+-    "L": "shift-l",
+-    "Y": "shift-y",
+-    " ": "spc",
+-    "M": "shift-m",
+-    "Z": "shift-z",
+-    "\n": "ret",
+-    "!": "shift-0x02",
+-    "@": "shift-0x03",
+-    "#": "shift-0x04",
+-    "$": "shift-0x05",
+-    "%": "shift-0x06",
+-    "^": "shift-0x07",
+-    "&": "shift-0x08",
+-    "*": "shift-0x09",
+-    "(": "shift-0x0A",
+-    ")": "shift-0x0B",
+-}
+-
+-# Forward references
+-log: "Logger"
+-machines: "List[Machine]"
+-
+-
+-def eprint(*args: object, **kwargs: Any) -> None:
+-    print(*args, file=sys.stderr, **kwargs)
+-
+-
+-def make_command(args: list) -> str:
+-    return " ".join(map(shlex.quote, (map(str, args))))
+-
+-
+-def create_vlan(vlan_nr: str) -> Tuple[str, str, "subprocess.Popen[bytes]", Any]:
+-    global log
+-    log.log("starting VDE switch for network {}".format(vlan_nr))
+-    vde_socket = tempfile.mkdtemp(
+-        prefix="nixos-test-vde-", suffix="-vde{}.ctl".format(vlan_nr)
+-    )
+-    pty_master, pty_slave = pty.openpty()
+-    vde_process = subprocess.Popen(
+-        ["vde_switch", "-s", vde_socket, "--dirmode", "0700"],
+-        stdin=pty_slave,
+-        stdout=subprocess.PIPE,
+-        stderr=subprocess.PIPE,
+-        shell=False,
+-    )
+-    fd = os.fdopen(pty_master, "w")
+-    fd.write("version\n")
+-    # TODO: perl version checks if this can be read from
+-    # an if not, dies. we could hang here forever. Fix it.
+-    assert vde_process.stdout is not None
+-    vde_process.stdout.readline()
+-    if not os.path.exists(os.path.join(vde_socket, "ctl")):
+-        raise Exception("cannot start vde_switch")
+-
+-    return (vlan_nr, vde_socket, vde_process, fd)
+-
+-
+-def retry(fn: Callable, timeout: int = 900) -> None:
+-    """Call the given function repeatedly, with 1 second intervals,
+-    until it returns True or a timeout is reached.
+-    """
+-
+-    for _ in range(timeout):
+-        if fn(False):
+-            return
+-        time.sleep(1)
+-
+-    if not fn(True):
+-        raise Exception(f"action timed out after {timeout} seconds")
+-
+-
+-class Logger:
+-    def __init__(self) -> None:
+-        self.logfile = os.environ.get("LOGFILE", "/dev/null")
+-        self.logfile_handle = codecs.open(self.logfile, "wb")
+-        self.xml = XMLGenerator(self.logfile_handle, encoding="utf-8")
+-        self.queue: "Queue[Dict[str, str]]" = Queue()
+-
+-        self.xml.startDocument()
+-        self.xml.startElement("logfile", attrs={})
+-
+-        self._print_serial_logs = True
+-
+-    def close(self) -> None:
+-        self.xml.endElement("logfile")
+-        self.xml.endDocument()
+-        self.logfile_handle.close()
+-
+-    def sanitise(self, message: str) -> str:
+-        return "".join(ch for ch in message if unicodedata.category(ch)[0] != "C")
+-
+-    def maybe_prefix(self, message: str, attributes: Dict[str, str]) -> str:
+-        if "machine" in attributes:
+-            return "{}: {}".format(attributes["machine"], message)
+-        return message
+-
+-    def log_line(self, message: str, attributes: Dict[str, str]) -> None:
+-        self.xml.startElement("line", attributes)
+-        self.xml.characters(message)
+-        self.xml.endElement("line")
+-
+-    def log(self, message: str, attributes: Dict[str, str] = {}) -> None:
+-        eprint(self.maybe_prefix(message, attributes))
+-        self.drain_log_queue()
+-        self.log_line(message, attributes)
+-
+-    def log_serial(self, message: str, machine: str) -> None:
+-        self.enqueue({"msg": message, "machine": machine, "type": "serial"})
+-        if self._print_serial_logs:
+-            eprint(Style.DIM + "{} # {}".format(machine, message) + Style.RESET_ALL)
+-
+-    def enqueue(self, item: Dict[str, str]) -> None:
+-        self.queue.put(item)
+-
+-    def drain_log_queue(self) -> None:
+-        try:
+-            while True:
+-                item = self.queue.get_nowait()
+-                msg = self.sanitise(item["msg"])
+-                del item["msg"]
+-                self.log_line(msg, item)
+-        except Empty:
+-            pass
+-
+-    @contextmanager
+-    def nested(self, message: str, attributes: Dict[str, str] = {}) -> Iterator[None]:
+-        eprint(self.maybe_prefix(message, attributes))
+-
+-        self.xml.startElement("nest", attrs={})
+-        self.xml.startElement("head", attributes)
+-        self.xml.characters(message)
+-        self.xml.endElement("head")
+-
+-        tic = time.time()
+-        self.drain_log_queue()
+-        yield
+-        self.drain_log_queue()
+-        toc = time.time()
+-        self.log("({:.2f} seconds)".format(toc - tic))
+-
+-        self.xml.endElement("nest")
+-
+-
+-def _perform_ocr_on_screenshot(
+-    screenshot_path: str, model_ids: Iterable[int]
+-) -> List[str]:
+-    if shutil.which("tesseract") is None:
+-        raise Exception("OCR requested but enableOCR is false")
+-
+-    magick_args = (
+-        "-filter Catrom -density 72 -resample 300 "
+-        + "-contrast -normalize -despeckle -type grayscale "
+-        + "-sharpen 1 -posterize 3 -negate -gamma 100 "
+-        + "-blur 1x65535"
+-    )
+-
+-    tess_args = f"-c debug_file=/dev/null --psm 11"
+-
+-    cmd = f"convert {magick_args} {screenshot_path} tiff:{screenshot_path}.tiff"
+-    ret = subprocess.run(cmd, shell=True, capture_output=True)
+-    if ret.returncode != 0:
+-        raise Exception(f"TIFF conversion failed with exit code {ret.returncode}")
+-
+-    model_results = []
+-    for model_id in model_ids:
+-        cmd = f"tesseract {screenshot_path}.tiff - {tess_args} --oem {model_id}"
+-        ret = subprocess.run(cmd, shell=True, capture_output=True)
+-        if ret.returncode != 0:
+-            raise Exception(f"OCR failed with exit code {ret.returncode}")
+-        model_results.append(ret.stdout.decode("utf-8"))
+-
+-    return model_results
+-
+-
+-class Machine:
+-    def __init__(self, args: Dict[str, Any]) -> None:
+-        if "name" in args:
+-            self.name = args["name"]
+-        else:
+-            self.name = "machine"
+-            cmd = args.get("startCommand", None)
+-            if cmd:
+-                match = re.search("run-(.+)-vm$", cmd)
+-                if match:
+-                    self.name = match.group(1)
+-        self.logger = args["log"]
+-        self.script = args.get("startCommand", self.create_startcommand(args))
+-
+-        tmp_dir = os.environ.get("TMPDIR", tempfile.gettempdir())
+-
+-        def create_dir(name: str) -> str:
+-            path = os.path.join(tmp_dir, name)
+-            os.makedirs(path, mode=0o700, exist_ok=True)
+-            return path
+-
+-        self.state_dir = os.path.join(tmp_dir, f"vm-state-{self.name}")
+-        if not args.get("keepVmState", False):
+-            self.cleanup_statedir()
+-        os.makedirs(self.state_dir, mode=0o700, exist_ok=True)
+-        self.shared_dir = create_dir("shared-xchg")
+-
+-        self.booted = False
+-        self.connected = False
+-        self.pid: Optional[int] = None
+-        self.socket = None
+-        self.monitor: Optional[socket.socket] = None
+-        self.allow_reboot = args.get("allowReboot", False)
+-
+-    @staticmethod
+-    def create_startcommand(args: Dict[str, str]) -> str:
+-        net_backend = "-netdev user,id=net0"
+-        net_frontend = "-device virtio-net-pci,netdev=net0"
+-
+-        if "netBackendArgs" in args:
+-            net_backend += "," + args["netBackendArgs"]
+-
+-        if "netFrontendArgs" in args:
+-            net_frontend += "," + args["netFrontendArgs"]
+-
+-        start_command = (
+-            "qemu-kvm -m 384 " + net_backend + " " + net_frontend + " $QEMU_OPTS "
+-        )
+-
+-        if "hda" in args:
+-            hda_path = os.path.abspath(args["hda"])
+-            if args.get("hdaInterface", "") == "scsi":
+-                start_command += (
+-                    "-drive id=hda,file="
+-                    + hda_path
+-                    + ",werror=report,if=none "
+-                    + "-device scsi-hd,drive=hda "
+-                )
+-            else:
+-                start_command += (
+-                    "-drive file="
+-                    + hda_path
+-                    + ",if="
+-                    + args["hdaInterface"]
+-                    + ",werror=report "
+-                )
+-
+-        if "cdrom" in args:
+-            start_command += "-cdrom " + args["cdrom"] + " "
+-
+-        if "usb" in args:
+-            # https://github.com/qemu/qemu/blob/master/docs/usb2.txt
+-            start_command += (
+-                "-device usb-ehci -drive "
+-                + "id=usbdisk,file="
+-                + args["usb"]
+-                + ",if=none,readonly "
+-                + "-device usb-storage,drive=usbdisk "
+-            )
+-        if "bios" in args:
+-            start_command += "-bios " + args["bios"] + " "
+-
+-        start_command += args.get("qemuFlags", "")
+-
+-        return start_command
+-
+-    def is_up(self) -> bool:
+-        return self.booted and self.connected
+-
+-    def log(self, msg: str) -> None:
+-        self.logger.log(msg, {"machine": self.name})
+-
+-    def log_serial(self, msg: str) -> None:
+-        self.logger.log_serial(msg, self.name)
+-
+-    def nested(self, msg: str, attrs: Dict[str, str] = {}) -> _GeneratorContextManager:
+-        my_attrs = {"machine": self.name}
+-        my_attrs.update(attrs)
+-        return self.logger.nested(msg, my_attrs)
+-
+-    def wait_for_monitor_prompt(self) -> str:
+-        assert self.monitor is not None
+-        answer = ""
+-        while True:
+-            undecoded_answer = self.monitor.recv(1024)
+-            if not undecoded_answer:
+-                break
+-            answer += undecoded_answer.decode()
+-            if answer.endswith("(qemu) "):
+-                break
+-        return answer
+-
+-    def send_monitor_command(self, command: str) -> str:
+-        message = ("{}\n".format(command)).encode()
+-        self.log("sending monitor command: {}".format(command))
+-        assert self.monitor is not None
+-        self.monitor.send(message)
+-        return self.wait_for_monitor_prompt()
+-
+-    def wait_for_unit(self, unit: str, user: Optional[str] = None) -> None:
+-        """Wait for a systemd unit to get into "active" state.
+-        Throws exceptions on "failed" and "inactive" states as well as
+-        after timing out.
+-        """
+-
+-        def check_active(_: Any) -> bool:
+-            info = self.get_unit_info(unit, user)
+-            state = info["ActiveState"]
+-            if state == "failed":
+-                raise Exception('unit "{}" reached state "{}"'.format(unit, state))
+-
+-            if state == "inactive":
+-                status, jobs = self.systemctl("list-jobs --full 2>&1", user)
+-                if "No jobs" in jobs:
+-                    info = self.get_unit_info(unit, user)
+-                    if info["ActiveState"] == state:
+-                        raise Exception(
+-                            (
+-                                'unit "{}" is inactive and there ' "are no pending jobs"
+-                            ).format(unit)
+-                        )
+-
+-            return state == "active"
+-
+-        retry(check_active)
+-
+-    def get_unit_info(self, unit: str, user: Optional[str] = None) -> Dict[str, str]:
+-        status, lines = self.systemctl('--no-pager show "{}"'.format(unit), user)
+-        if status != 0:
+-            raise Exception(
+-                'retrieving systemctl info for unit "{}" {} failed with exit code {}'.format(
+-                    unit, "" if user is None else 'under user "{}"'.format(user), status
+-                )
+-            )
+-
+-        line_pattern = re.compile(r"^([^=]+)=(.*)$")
+-
+-        def tuple_from_line(line: str) -> Tuple[str, str]:
+-            match = line_pattern.match(line)
+-            assert match is not None
+-            return match[1], match[2]
+-
+-        return dict(
+-            tuple_from_line(line)
+-            for line in lines.split("\n")
+-            if line_pattern.match(line)
+-        )
+-
+-    def systemctl(self, q: str, user: Optional[str] = None) -> Tuple[int, str]:
+-        if user is not None:
+-            q = q.replace("'", "\\'")
+-            return self.execute(
+-                (
+-                    "su -l {} --shell /bin/sh -c "
+-                    "$'XDG_RUNTIME_DIR=/run/user/`id -u` "
+-                    "systemctl --user {}'"
+-                ).format(user, q)
+-            )
+-        return self.execute("systemctl {}".format(q))
+-
+-    def require_unit_state(self, unit: str, require_state: str = "active") -> None:
+-        with self.nested(
+-            "checking if unit ‘{}’ has reached state '{}'".format(unit, require_state)
+-        ):
+-            info = self.get_unit_info(unit)
+-            state = info["ActiveState"]
+-            if state != require_state:
+-                raise Exception(
+-                    "Expected unit ‘{}’ to to be in state ".format(unit)
+-                    + "'{}' but it is in state ‘{}’".format(require_state, state)
+-                )
+-
+-    def execute(self, command: str) -> Tuple[int, str]:
+-        self.connect()
+-
+-        out_command = "( {} ); echo '|!=EOF' $?\n".format(command)
+-        self.shell.send(out_command.encode())
+-
+-        output = ""
+-        status_code_pattern = re.compile(r"(.*)\|\!=EOF\s+(\d+)")
+-
+-        while True:
+-            chunk = self.shell.recv(4096).decode(errors="ignore")
+-            match = status_code_pattern.match(chunk)
+-            if match:
+-                output += match[1]
+-                status_code = int(match[2])
+-                return (status_code, output)
+-            output += chunk
+-
+-    def shell_interact(self) -> None:
+-        """Allows you to interact with the guest shell
+-
+-        Should only be used during test development, not in the production test."""
+-        self.connect()
+-        self.log("Terminal is ready (there is no prompt):")
+-        telnet = telnetlib.Telnet()
+-        telnet.sock = self.shell  # type: ignore
+-        telnet.interact()
+-
+-    def succeed(self, *commands: str) -> str:
+-        """Execute each command and check that it succeeds."""
+-        output = ""
+-        for command in commands:
+-            with self.nested("must succeed: {}".format(command)):
+-                (status, out) = self.execute(command)
+-                if status != 0:
+-                    self.log("output: {}".format(out))
+-                    raise Exception(
+-                        "command `{}` failed (exit code {})".format(command, status)
+-                    )
+-                output += out
+-        return output
+-
+-    def fail(self, *commands: str) -> str:
+-        """Execute each command and check that it fails."""
+-        output = ""
+-        for command in commands:
+-            with self.nested("must fail: {}".format(command)):
+-                (status, out) = self.execute(command)
+-                if status == 0:
+-                    raise Exception(
+-                        "command `{}` unexpectedly succeeded".format(command)
+-                    )
+-                output += out
+-        return output
+-
+-    def wait_until_succeeds(self, command: str) -> str:
+-        """Wait until a command returns success and return its output.
+-        Throws an exception on timeout.
+-        """
+-        output = ""
+-
+-        def check_success(_: Any) -> bool:
+-            nonlocal output
+-            status, output = self.execute(command)
+-            return status == 0
+-
+-        with self.nested("waiting for success: {}".format(command)):
+-            retry(check_success)
+-            return output
+-
+-    def wait_until_fails(self, command: str) -> str:
+-        """Wait until a command returns failure.
+-        Throws an exception on timeout.
+-        """
+-        output = ""
+-
+-        def check_failure(_: Any) -> bool:
+-            nonlocal output
+-            status, output = self.execute(command)
+-            return status != 0
+-
+-        with self.nested("waiting for failure: {}".format(command)):
+-            retry(check_failure)
+-            return output
+-
+-    def wait_for_shutdown(self) -> None:
+-        if not self.booted:
+-            return
+-
+-        with self.nested("waiting for the VM to power off"):
+-            sys.stdout.flush()
+-            self.process.wait()
+-
+-            self.pid = None
+-            self.booted = False
+-            self.connected = False
+-
+-    def get_tty_text(self, tty: str) -> str:
+-        status, output = self.execute(
+-            "fold -w$(stty -F /dev/tty{0} size | "
+-            "awk '{{print $2}}') /dev/vcs{0}".format(tty)
+-        )
+-        return output
+-
+-    def wait_until_tty_matches(self, tty: str, regexp: str) -> None:
+-        """Wait until the visible output on the chosen TTY matches regular
+-        expression. Throws an exception on timeout.
+-        """
+-        matcher = re.compile(regexp)
+-
+-        def tty_matches(last: bool) -> bool:
+-            text = self.get_tty_text(tty)
+-            if last:
+-                self.log(
+-                    f"Last chance to match /{regexp}/ on TTY{tty}, "
+-                    f"which currently contains: {text}"
+-                )
+-            return len(matcher.findall(text)) > 0
+-
+-        with self.nested("waiting for {} to appear on tty {}".format(regexp, tty)):
+-            retry(tty_matches)
+-
+-    def send_chars(self, chars: List[str]) -> None:
+-        with self.nested("sending keys ‘{}‘".format(chars)):
+-            for char in chars:
+-                self.send_key(char)
+-
+-    def wait_for_file(self, filename: str) -> None:
+-        """Waits until the file exists in machine's file system."""
+-
+-        def check_file(_: Any) -> bool:
+-            status, _ = self.execute("test -e {}".format(filename))
+-            return status == 0
+-
+-        with self.nested("waiting for file ‘{}‘".format(filename)):
+-            retry(check_file)
+-
+-    def wait_for_open_port(self, port: int) -> None:
+-        def port_is_open(_: Any) -> bool:
+-            status, _ = self.execute("nc -z localhost {}".format(port))
+-            return status == 0
+-
+-        with self.nested("waiting for TCP port {}".format(port)):
+-            retry(port_is_open)
+-
+-    def wait_for_closed_port(self, port: int) -> None:
+-        def port_is_closed(_: Any) -> bool:
+-            status, _ = self.execute("nc -z localhost {}".format(port))
+-            return status != 0
+-
+-        retry(port_is_closed)
+-
+-    def start_job(self, jobname: str, user: Optional[str] = None) -> Tuple[int, str]:
+-        return self.systemctl("start {}".format(jobname), user)
+-
+-    def stop_job(self, jobname: str, user: Optional[str] = None) -> Tuple[int, str]:
+-        return self.systemctl("stop {}".format(jobname), user)
+-
+-    def wait_for_job(self, jobname: str) -> None:
+-        self.wait_for_unit(jobname)
+-
+-    def connect(self) -> None:
+-        if self.connected:
+-            return
+-
+-        with self.nested("waiting for the VM to finish booting"):
+-            self.start()
+-
+-            tic = time.time()
+-            self.shell.recv(1024)
+-            # TODO: Timeout
+-            toc = time.time()
+-
+-            self.log("connected to guest root shell")
+-            self.log("(connecting took {:.2f} seconds)".format(toc - tic))
+-            self.connected = True
+-
+-    def screenshot(self, filename: str) -> None:
+-        out_dir = os.environ.get("out", os.getcwd())
+-        word_pattern = re.compile(r"^\w+$")
+-        if word_pattern.match(filename):
+-            filename = os.path.join(out_dir, "{}.png".format(filename))
+-        tmp = "{}.ppm".format(filename)
+-
+-        with self.nested(
+-            "making screenshot {}".format(filename),
+-            {"image": os.path.basename(filename)},
+-        ):
+-            self.send_monitor_command("screendump {}".format(tmp))
+-            ret = subprocess.run("pnmtopng {} > {}".format(tmp, filename), shell=True)
+-            os.unlink(tmp)
+-            if ret.returncode != 0:
+-                raise Exception("Cannot convert screenshot")
+-
+-    def copy_from_host_via_shell(self, source: str, target: str) -> None:
+-        """Copy a file from the host into the guest by piping it over the
+-        shell into the destination file. Works without host-guest shared folder.
+-        Prefer copy_from_host for whenever possible.
+-        """
+-        with open(source, "rb") as fh:
+-            content_b64 = base64.b64encode(fh.read()).decode()
+-            self.succeed(
+-                f"mkdir -p $(dirname {target})",
+-                f"echo -n {content_b64} | base64 -d > {target}",
+-            )
+-
+-    def copy_from_host(self, source: str, target: str) -> None:
+-        """Copy a file from the host into the guest via the `shared_dir` shared
+-        among all the VMs (using a temporary directory).
+-        """
+-        host_src = pathlib.Path(source)
+-        vm_target = pathlib.Path(target)
+-        with tempfile.TemporaryDirectory(dir=self.shared_dir) as shared_td:
+-            shared_temp = pathlib.Path(shared_td)
+-            host_intermediate = shared_temp / host_src.name
+-            vm_shared_temp = pathlib.Path("/tmp/shared") / shared_temp.name
+-            vm_intermediate = vm_shared_temp / host_src.name
+-
+-            self.succeed(make_command(["mkdir", "-p", vm_shared_temp]))
+-            if host_src.is_dir():
+-                shutil.copytree(host_src, host_intermediate)
+-            else:
+-                shutil.copy(host_src, host_intermediate)
+-            self.succeed(make_command(["mkdir", "-p", vm_target.parent]))
+-            self.succeed(make_command(["cp", "-r", vm_intermediate, vm_target]))
+-
+-    def copy_from_vm(self, source: str, target_dir: str = "") -> None:
+-        """Copy a file from the VM (specified by an in-VM source path) to a path
+-        relative to `$out`. The file is copied via the `shared_dir` shared among
+-        all the VMs (using a temporary directory).
+-        """
+-        # Compute the source, target, and intermediate shared file names
+-        out_dir = pathlib.Path(os.environ.get("out", os.getcwd()))
+-        vm_src = pathlib.Path(source)
+-        with tempfile.TemporaryDirectory(dir=self.shared_dir) as shared_td:
+-            shared_temp = pathlib.Path(shared_td)
+-            vm_shared_temp = pathlib.Path("/tmp/shared") / shared_temp.name
+-            vm_intermediate = vm_shared_temp / vm_src.name
+-            intermediate = shared_temp / vm_src.name
+-            # Copy the file to the shared directory inside VM
+-            self.succeed(make_command(["mkdir", "-p", vm_shared_temp]))
+-            self.succeed(make_command(["cp", "-r", vm_src, vm_intermediate]))
+-            abs_target = out_dir / target_dir / vm_src.name
+-            abs_target.parent.mkdir(exist_ok=True, parents=True)
+-            # Copy the file from the shared directory outside VM
+-            if intermediate.is_dir():
+-                shutil.copytree(intermediate, abs_target)
+-            else:
+-                shutil.copy(intermediate, abs_target)
+-
+-    def dump_tty_contents(self, tty: str) -> None:
+-        """Debugging: Dump the contents of the TTY<n>"""
+-        self.execute("fold -w 80 /dev/vcs{} | systemd-cat".format(tty))
+-
+-    def _get_screen_text_variants(self, model_ids: Iterable[int]) -> List[str]:
+-        with tempfile.TemporaryDirectory() as tmpdir:
+-            screenshot_path = os.path.join(tmpdir, "ppm")
+-            self.send_monitor_command(f"screendump {screenshot_path}")
+-            return _perform_ocr_on_screenshot(screenshot_path, model_ids)
+-
+-    def get_screen_text_variants(self) -> List[str]:
+-        return self._get_screen_text_variants([0, 1, 2])
+-
+-    def get_screen_text(self) -> str:
+-        return self._get_screen_text_variants([2])[0]
+-
+-    def wait_for_text(self, regex: str) -> None:
+-        def screen_matches(last: bool) -> bool:
+-            variants = self.get_screen_text_variants()
+-            for text in variants:
+-                if re.search(regex, text) is not None:
+-                    return True
+-
+-            if last:
+-                self.log("Last OCR attempt failed. Text was: {}".format(variants))
+-
+-            return False
+-
+-        with self.nested("waiting for {} to appear on screen".format(regex)):
+-            retry(screen_matches)
+-
+-    def wait_for_console_text(self, regex: str) -> None:
+-        self.log("waiting for {} to appear on console".format(regex))
+-        # Buffer the console output, this is needed
+-        # to match multiline regexes.
+-        console = io.StringIO()
+-        while True:
+-            try:
+-                console.write(self.last_lines.get())
+-            except queue.Empty:
+-                self.sleep(1)
+-                continue
+-            console.seek(0)
+-            matches = re.search(regex, console.read())
+-            if matches is not None:
+-                return
+-
+-    def send_key(self, key: str) -> None:
+-        key = CHAR_TO_KEY.get(key, key)
+-        self.send_monitor_command("sendkey {}".format(key))
+-
+-    def start(self) -> None:
+-        if self.booted:
+-            return
+-
+-        self.log("starting vm")
+-
+-        def create_socket(path: str) -> socket.socket:
+-            if os.path.exists(path):
+-                os.unlink(path)
+-            s = socket.socket(family=socket.AF_UNIX, type=socket.SOCK_STREAM)
+-            s.bind(path)
+-            s.listen(1)
+-            return s
+-
+-        monitor_path = os.path.join(self.state_dir, "monitor")
+-        self.monitor_socket = create_socket(monitor_path)
+-
+-        shell_path = os.path.join(self.state_dir, "shell")
+-        self.shell_socket = create_socket(shell_path)
+-
+-        display_available = any(x in os.environ for x in ["DISPLAY", "WAYLAND_DISPLAY"])
+-        qemu_options = (
+-            " ".join(
+-                [
+-                    "" if self.allow_reboot else "-no-reboot",
+-                    "-monitor unix:{}".format(monitor_path),
+-                    "-chardev socket,id=shell,path={}".format(shell_path),
+-                    "-device virtio-serial",
+-                    "-device virtconsole,chardev=shell",
+-                    "-device virtio-rng-pci",
+-                    "-serial stdio" if display_available else "-nographic",
+-                ]
+-            )
+-            + " "
+-            + os.environ.get("QEMU_OPTS", "")
+-        )
+-
+-        environment = dict(os.environ)
+-        environment.update(
+-            {
+-                "TMPDIR": self.state_dir,
+-                "SHARED_DIR": self.shared_dir,
+-                "USE_TMPDIR": "1",
+-                "QEMU_OPTS": qemu_options,
+-            }
+-        )
+-
+-        self.process = subprocess.Popen(
+-            self.script,
+-            stdin=subprocess.DEVNULL,
+-            stdout=subprocess.PIPE,
+-            stderr=subprocess.STDOUT,
+-            shell=True,
+-            cwd=self.state_dir,
+-            env=environment,
+-        )
+-        self.monitor, _ = self.monitor_socket.accept()
+-        self.shell, _ = self.shell_socket.accept()
+-
+-        # Store last serial console lines for use
+-        # of wait_for_console_text
+-        self.last_lines: Queue = Queue()
+-
+-        def process_serial_output() -> None:
+-            assert self.process.stdout is not None
+-            for _line in self.process.stdout:
+-                # Ignore undecodable bytes that may occur in boot menus
+-                line = _line.decode(errors="ignore").replace("\r", "").rstrip()
+-                self.last_lines.put(line)
+-                self.log_serial(line)
+-
+-        _thread.start_new_thread(process_serial_output, ())
+-
+-        self.wait_for_monitor_prompt()
+-
+-        self.pid = self.process.pid
+-        self.booted = True
+-
+-        self.log("QEMU running (pid {})".format(self.pid))
+-
+-    def cleanup_statedir(self) -> None:
+-        if os.path.isdir(self.state_dir):
+-            shutil.rmtree(self.state_dir)
+-            self.logger.log(f"deleting VM state directory {self.state_dir}")
+-            self.logger.log("if you want to keep the VM state, pass --keep-vm-state")
+-
+-    def shutdown(self) -> None:
+-        if not self.booted:
+-            return
+-
+-        self.shell.send("poweroff\n".encode())
+-        self.wait_for_shutdown()
+-
+-    def crash(self) -> None:
+-        if not self.booted:
+-            return
+-
+-        self.log("forced crash")
+-        self.send_monitor_command("quit")
+-        self.wait_for_shutdown()
+-
+-    def wait_for_x(self) -> None:
+-        """Wait until it is possible to connect to the X server.  Note that
+-        testing the existence of /tmp/.X11-unix/X0 is insufficient.
+-        """
+-
+-        def check_x(_: Any) -> bool:
+-            cmd = (
+-                "journalctl -b SYSLOG_IDENTIFIER=systemd | "
+-                + 'grep "Reached target Current graphical"'
+-            )
+-            status, _ = self.execute(cmd)
+-            if status != 0:
+-                return False
+-            status, _ = self.execute("[ -e /tmp/.X11-unix/X0 ]")
+-            return status == 0
+-
+-        with self.nested("waiting for the X11 server"):
+-            retry(check_x)
+-
+-    def get_window_names(self) -> List[str]:
+-        return self.succeed(
+-            r"xwininfo -root -tree | sed 's/.*0x[0-9a-f]* \"\([^\"]*\)\".*/\1/; t; d'"
+-        ).splitlines()
+-
+-    def wait_for_window(self, regexp: str) -> None:
+-        pattern = re.compile(regexp)
+-
+-        def window_is_visible(last_try: bool) -> bool:
+-            names = self.get_window_names()
+-            if last_try:
+-                self.log(
+-                    "Last chance to match {} on the window list,".format(regexp)
+-                    + " which currently contains: "
+-                    + ", ".join(names)
+-                )
+-            return any(pattern.search(name) for name in names)
+-
+-        with self.nested("Waiting for a window to appear"):
+-            retry(window_is_visible)
+-
+-    def sleep(self, secs: int) -> None:
+-        # We want to sleep in *guest* time, not *host* time.
+-        self.succeed(f"sleep {secs}")
+-
+-    def forward_port(self, host_port: int = 8080, guest_port: int = 80) -> None:
+-        """Forward a TCP port on the host to a TCP port on the guest.
+-        Useful during interactive testing.
+-        """
+-        self.send_monitor_command(
+-            "hostfwd_add tcp::{}-:{}".format(host_port, guest_port)
+-        )
+-
+-    def block(self) -> None:
+-        """Make the machine unreachable by shutting down eth1 (the multicast
+-        interface used to talk to the other VMs).  We keep eth0 up so that
+-        the test driver can continue to talk to the machine.
+-        """
+-        self.send_monitor_command("set_link virtio-net-pci.1 off")
+-
+-    def unblock(self) -> None:
+-        """Make the machine reachable."""
+-        self.send_monitor_command("set_link virtio-net-pci.1 on")
+-
+-
+-def create_machine(args: Dict[str, Any]) -> Machine:
+-    global log
+-    args["log"] = log
+-    args["redirectSerial"] = os.environ.get("USE_SERIAL", "0") == "1"
+-    return Machine(args)
+-
+-
+-def start_all() -> None:
+-    global machines
+-    with log.nested("starting all VMs"):
+-        for machine in machines:
+-            machine.start()
+-
+-
+-def join_all() -> None:
+-    global machines
+-    with log.nested("waiting for all VMs to finish"):
+-        for machine in machines:
+-            machine.wait_for_shutdown()
+-
+-
+-def test_script() -> None:
+-    exec(os.environ["testScript"])
+-
+-
+-def run_tests() -> None:
+-    global machines
+-    tests = os.environ.get("tests", None)
+-    if tests is not None:
+-        with log.nested("running the VM test script"):
+-            try:
+-                exec(tests, globals())
+-            except Exception as e:
+-                eprint("error: ")
+-                traceback.print_exc()
+-                sys.exit(1)
+-    else:
+-        ptpython.repl.embed(locals(), globals())
+-
+-    # TODO: Collect coverage data
+-
+-    for machine in machines:
+-        if machine.is_up():
+-            machine.execute("sync")
+-
+-
+-def serial_stdout_on() -> None:
+-    global log
+-    log._print_serial_logs = True
+-
+-
+-def serial_stdout_off() -> None:
+-    global log
+-    log._print_serial_logs = False
+-
+-
+-@contextmanager
+-def subtest(name: str) -> Iterator[None]:
+-    with log.nested(name):
+-        try:
+-            yield
+-            return True
+-        except Exception as e:
+-            log.log(f'Test "{name}" failed with error: "{e}"')
+-            raise e
+-
+-    return False
++from machine import Machine
++from driver import Logger, Driver
+ 
+ 
+ if __name__ == "__main__":
+@@ -985,33 +17,10 @@ if __name__ == "__main__":
+ 
+     log = Logger()
+ 
+-    vlan_nrs = list(dict.fromkeys(os.environ.get("VLANS", "").split()))
+-    vde_sockets = [create_vlan(v) for v in vlan_nrs]
+-    for nr, vde_socket, _, _ in vde_sockets:
+-        os.environ["QEMU_VDE_SOCKET_{}".format(nr)] = vde_socket
+-
+-    machines = [
+-        create_machine({"startCommand": s, "keepVmState": cli_args.keep_vm_state})
+-        for s in vm_scripts
+-    ]
+-    machine_eval = [
+-        "{0} = machines[{1}]".format(m.name, idx) for idx, m in enumerate(machines)
+-    ]
+-    exec("\n".join(machine_eval))
+-
+-    @atexit.register
+-    def clean_up() -> None:
+-        with log.nested("cleaning up"):
+-            for machine in machines:
+-                if machine.pid is None:
+-                    continue
+-                log.log("killing {} (pid {})".format(machine.name, machine.pid))
+-                machine.process.kill()
+-            for _, _, process, _ in vde_sockets:
+-                process.terminate()
+-        log.close()
++    driver = Driver(Machine, log, vm_scripts, cli_args.keep_vm_state)
++    driver.export_symbols()
+ 
+     tic = time.time()
+-    run_tests()
++    driver.run_tests()
+     toc = time.time()
+     print("test script finished in {:.2f}s".format(toc - tic))
+diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+index 99d0a9a0bfaf..283f7d461918 100644
+--- a/nixos/lib/testing-python.nix
++++ b/nixos/lib/testing-python.nix
+@@ -20,6 +20,7 @@ rec {
+   mkTestDriver =
+     let
+       testDriverScript = ./test-driver/test-driver.py;
++      testDriverLib = ./test-driver/lib;
+     in
+     qemu_pkg: stdenv.mkDerivation {
+       name = "nixos-test-driver";
+@@ -57,6 +58,7 @@ rec {
+           # TODO: copy user script part into this file (append)
+ 
+           wrapProgram $out/bin/nixos-test-driver \
++            --prefix PYTHONPATH : ${testDriverLib} \
+             --prefix PATH : "${lib.makeBinPath [ qemu_pkg vde2 netpbm coreutils ]}" \
+ 
+           install -m 0644 -vD driver-exports $out/nix-support/driver-exports
+@@ -195,7 +197,7 @@ rec {
+             wrapProgram $out/bin/nixos-run-vms \
+               --add-flags "''${vms[*]}" \
+               ${lib.optionalString enableOCR "--prefix PATH : '${ocrProg}/bin'"} \
+-              --set tests 'start_all(); join_all();' \
++              --set tests 'driver.start_all(); driver.join_all();' \
+               --set VLANS '${toString vlans}' \
+               ${lib.optionalString (builtins.length vms == 1) "--set USE_SERIAL 1"}
+           ''); # "
