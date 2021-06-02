@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] dockerTools: Allow omitting all store paths
-Date: Wed, 02 Jun 2021 08:23:01 +0000
-Message-ID: <125338.merged.1622622181@nixpkgs.nixlore.dev>
-In-Reply-To: <125338@nixpkgs.nixlore.dev>
-References: <125338@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix (cross) i686-netbsd
+Date: Wed, 02 Jun 2021 08:45:10 +0000
+Message-ID: <125234.c852844486@nixpkgs.nixlore.dev>
+In-Reply-To: <125234@nixpkgs.nixlore.dev>
+References: <125234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125338
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125234#issuecomment-852844486
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as eaba7870ffc3400eca4407baa24184b7fe337ec1.
+i686-unknown-netbsdelf works.  @sternenseemann I'm guessing your problem is that you're specifying the triple, so we won't generate one?  I tested with crossSystem.system = i686-netbsd.
