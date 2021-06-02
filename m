@@ -1,17 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pull_request_template: Add release note criteria
-Date: Wed, 02 Jun 2021 20:56:04 +0000
-Message-ID: <125421.r674673371@nixpkgs.nixlore.dev>
-In-Reply-To: <125421@nixpkgs.nixlore.dev>
-References: <125421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jackett: 0.18.100 -> 0.18.225
+Date: Wed, 02 Jun 2021 20:59:31 +0000
+Message-ID: <125399.r674675999@nixpkgs.nixlore.dev>
+In-Reply-To: <125399@nixpkgs.nixlore.dev>
+References: <125399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125421#pullrequestreview-674673371
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125399#pullrequestreview-674675999
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ryantm <ryantm@users.noreply.github.com>
+Reviewed-by: purcell <purcell@users.noreply.github.com>
