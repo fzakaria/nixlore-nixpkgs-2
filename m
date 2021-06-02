@@ -1,15 +1,19 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tensorflow 2.4 depends on h5py 2.10 but is packaged with h5py 3.2
-Date: Wed, 02 Jun 2021 04:24:05 +0000
-Message-ID: <124599.c852709939@nixpkgs.nixlore.dev>
-In-Reply-To: <124599@nixpkgs.nixlore.dev>
-References: <124599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goreleaser: 0.166.0 -> 0.166.2
+Date: Wed, 02 Jun 2021 04:42:14 +0000
+Message-ID: <125035.c852716645@nixpkgs.nixlore.dev>
+In-Reply-To: <125035@nixpkgs.nixlore.dev>
+References: <125035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124599#issuecomment-852709939
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125035#issuecomment-852716645
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrading to 2.5 TF is probably the best way. Hoping to look into this later.
+Result of `nixpkgs-review pr 125035` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- goreleaser
