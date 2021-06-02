@@ -1,22 +1,42 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passerine: init at 0.9.2
-Date: Tue, 01 Jun 2021 18:13:35 +0000
-Message-ID: <119054.c852341653@nixpkgs.nixlore.dev>
-In-Reply-To: <119054@nixpkgs.nixlore.dev>
-References: <119054@nixpkgs.nixlore.dev>
+Subject: Re: Notifications and other popups are treated like "normal" windows on Plasma Wayland
+Date: Wed, 02 Jun 2021 05:43:48 +0000
+Message-ID: <118650.c852743509@nixpkgs.nixlore.dev>
+In-Reply-To: <118650@nixpkgs.nixlore.dev>
+References: <118650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119054#issuecomment-852341653
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118650#issuecomment-852743509
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
-If you have any questions or problems please reach out to SuperSandro2000 on IRC.
+(All looked at under Plasma Mobile...)
 
-Result of `nixpkgs-review pr 119054` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+My current line of thoughts is that the window role is lost for some reason. This is supported by your previous screenshots, and my testing under Plasma Mobile shows me the same issue where window type is *Normal*.
 
-  1 package failed to build and are new build failure:
+AFAICT this condition is never true:
 
-- passerine: plain log <https://termbin.com/tng1>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/6e5c481c23e765d32806f8ecc215634d/raw/index.html>
+ * https://invent.kde.org/plasma/kwin/-/blob/98424da878e69048eaf1ca8a097fdc44d8090392/xdgshellclient.cpp#L927-930
+
+But if I force any `m_plasmaShellSurface` clients to not accept focus, while it breaks some things, the notification *does* stop taking over the focus.
+
+```diff
+--- a/xdgshellclient.cpp
++++ b/xdgshellclient.cpp
+@@ -926,6 +926,7 @@ bool XdgToplevelClient::acceptsFocus() const
+         }
+         if (m_plasmaShellSurface->role() == PlasmaShellSurfaceInterface::Role::Notification ||
+             m_plasmaShellSurface->role() == PlasmaShellSurfaceInterface::Role::CriticalNotification) {
++       return false;
+             return m_plasmaShellSurface->panelTakesFocus();
+         }
+     }
+```
+
+This is not a solution, far from it. I simply don't know how to debug this kind of issues, and am learning along the way how all of this is setup within kwin, plasma, and friends.
+
+This also does not affect the window sizing in Plasma Mobile, **but** it changes something for sure since it won't put the notification halfway off-screen.
+
+I would assume if the window never lost it
