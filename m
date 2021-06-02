@@ -1,42 +1,58 @@
-From: "kittywitch" <kittywitch@users.noreply.github.com>
+From: "kat witch" <kat@kittywit.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wezterm: Add terminfo output
-Date: Wed, 02 Jun 2021 02:38:40 +0000
-Message-ID: <125320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wezterm: Add terminfo output
+Date: Wed, 02 Jun 2021 02:38:41 +0000
+Message-ID: <125320.patch.d54bff11fd06@nixpkgs.nixlore.dev>
+In-Reply-To: <125320@nixpkgs.nixlore.dev>
+References: <125320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125320/commits/d54bff11fd065c8ce805b10fe9ec3493b89058c0
 X-GitHub-Login: kittywitch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-As part of wezterm's documentation, the usage of terminfo to enable specific features (curly and coloured underlines) for it is mentioned [here](https://wezfurlong.org/wezterm/faq.html#how-do-i-enable-undercurl-curly-underlines). To use this terminfo, in configuration a user must have (at least as a minimal config, potentially placed at `$XDG_CONFIG_HOME/wezterm/wezterm.lua`):
-```lua
-local wezterm = require 'wezterm';
-
-return {
-	term = "wezterm",
-}
-```
-Alternatively, the TERM variable may be overrode as specified in the documentation.
-
-This change installs that terminfo automatically and provides it as an output.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125320
-base-commit: b21b75786db414da726a03e32a1892e97470aa97
+ .../terminal-emulators/wezterm/default.nix            | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
+index b6d7dd763ed0..f32cd3720baa 100644
+--- a/pkgs/applications/terminal-emulators/wezterm/default.nix
++++ b/pkgs/applications/terminal-emulators/wezterm/default.nix
+@@ -2,6 +2,7 @@
+ , rustPlatform
+ , lib
+ , fetchFromGitHub
++, ncurses
+ , pkg-config
+ , fontconfig
+ , python3
+@@ -68,6 +69,8 @@ rustPlatform.buildRustPackage rec {
+     fetchSubmodules = true;
+   };
+ 
++  outputs = [ "out" "terminfo" ];
++
+   postPatch = ''
+     echo ${version} > .tag
+   '';
+@@ -78,10 +81,18 @@ rustPlatform.buildRustPackage rec {
+     pkg-config
+     python3
+     perl
++    ncurses
+   ];
+ 
+   buildInputs = runtimeDeps;
+ 
++  postInstall = ''
++    mkdir -p $terminfo/share/terminfo/w
++    tic -x -o $terminfo/share/terminfo termwiz/data/wezterm.terminfo
++    mkdir -p $out/nix-support
++    echo "$terminfo" >> $out/nix-support/propagated-user-env-packages
++  '';
++
+   preFixup = lib.optionalString stdenv.isLinux ''
+     for artifact in wezterm wezterm-gui wezterm-mux-server strip-ansi-escapes; do
+       patchelf --set-rpath "${lib.makeLibraryPath runtimeDeps}" $out/bin/$artifact
