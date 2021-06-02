@@ -1,27 +1,17 @@
-From: "pwetzel" <pwetzel@users.noreply.github.com>
+From: "ursi" <ursi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mwprocapture: 1.2.4177 -> 1.3.0.4236
-Date: Wed, 02 Jun 2021 21:07:13 +0000
-Message-ID: <125110.rc644320738@nixpkgs.nixlore.dev>
-In-Reply-To: <125110.rc644155738@nixpkgs.nixlore.dev>
-References: <125110@nixpkgs.nixlore.dev> <125110.rc644155738@nixpkgs.nixlore.dev>
+Subject: Can't use `init.vim` with neovim
+Date: Wed, 02 Jun 2021 21:10:20 +0000
+Message-ID: <125423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125110#discussion_r644320738
-X-GitHub-Login: pwetzel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125423
+X-GitHub-Login: ursi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/mwprocapture/default.nix b/pkgs/os-specific/linux/mwprocapture/default.nix
-> @@ -14,12 +11,12 @@ let
-> [...]
->  
->    src = fetchurl {
->      url = "http://www.magewell.com/files/drivers/ProCaptureForLinux_${version}.tar.gz";
-> -    sha256 = "1nf51w9yixpvr767k49sfdb9n9rv5qc72f5yki1mkghbmabw7vys";
-> +    sha256 = "1mfgj84km276sq5i8dny1vqp2ycqpvgplrmpbqwnk230d0w3qs74";
->    };
->  
->    nativeBuildInputs = [ kernel.moduleBuildDependencies ];
+@teto With this change, I am no longer able to configure my neovim with my `init.vim`. I tried using `nevom.override { wrapRc = false; }` but it doesn't work because, well, when you look at `all-packages.nix`, `neovim` actually doesn't use the wrapper in this file - or so it seems. But somehow it does use it. If I build neovim changing that default to `false`, then I can use my normal `init.vim` config again. I tried using `wrapNeovimUnstable` manually but it kept breaking so I gave up and just built my system on the commit before the one that introduced this argument. Can you help me figure out what's going on? thanks
+https://github.com/NixOS/nixpkgs/blob/6933d068c5d2fcff398e802f7c4e271bbdab6705/pkgs/applications/editors/neovim/wrapper.nix#L29
 
-Thanks!
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/125423
