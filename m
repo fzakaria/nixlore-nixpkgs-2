@@ -1,34 +1,44 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] lasso: Fix signature verification in AuthnResponse messages
-Date: Wed, 02 Jun 2021 14:52:11 +0000
-Message-ID: <125385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lasso: Fix signature verification in AuthnResponse messages
+Date: Wed, 02 Jun 2021 14:52:12 +0000
+Message-ID: <125385.patch.bdf95a994e4a@nixpkgs.nixlore.dev>
+In-Reply-To: <125385@nixpkgs.nixlore.dev>
+References: <125385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125385/commits/bdf95a994e4af4237843ed4fe2b791c3387e32ff
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-Related: #125381
 Fixes: CVE-2021-28091
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125385
-base-commit: 5285a51c2e0b62c11211ee07692c3a2226f1a4b1
+ pkgs/development/libraries/lasso/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/lasso/default.nix b/pkgs/development/libraries/lasso/default.nix
+index 24efa689c581..eaea748c7148 100644
+--- a/pkgs/development/libraries/lasso/default.nix
++++ b/pkgs/development/libraries/lasso/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, autoconf, automake, autoreconfHook, fetchurl, glib, gobject-introspection, gtk-doc, libtool, libxml2, libxslt, openssl, pkg-config, python27Packages, xmlsec, zlib }:
++{ lib, stdenv, autoconf, automake, autoreconfHook, fetchurl, fetchpatch, glib, gobject-introspection, gtk-doc, libtool, libxml2, libxslt, openssl, pkg-config, python27Packages, xmlsec, zlib }:
+ 
+ stdenv.mkDerivation rec {
+ 
+@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
+ 
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2021-28091.patch";
++      url = "https://git.entrouvert.org/lasso.git/patch/?id=ea7e5efe9741e1b1787a58af16cb15b40c23be5a";
++      sha256 = "0070x01pir30hsb21mp69pf9pxingadl3y4w0afw07a5c57drhn4";
++    })
++  ];
++
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
+   buildInputs = [ autoconf automake glib gobject-introspection gtk-doc libtool libxml2 libxslt openssl python27Packages.six xmlsec zlib ];
+ 
