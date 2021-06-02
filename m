@@ -1,27 +1,30 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "ajeetdsouza" <ajeetdsouza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Aarch64 darwin eval
-Date: Wed, 02 Jun 2021 02:59:38 +0000
-Message-ID: <125184.rc643617124@nixpkgs.nixlore.dev>
-In-Reply-To: <125184.patch.9e6417f2a4e0@nixpkgs.nixlore.dev>
-References: <125184@nixpkgs.nixlore.dev> <125184.patch.9e6417f2a4e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nushell: 0.31.0 -> 0.32.0
+Date: Wed, 02 Jun 2021 03:04:11 +0000
+Message-ID: <125325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125184#discussion_r643617124
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125325
+X-GitHub-Login: ajeetdsouza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/acme-client/default.nix b/pkgs/tools/networking/acme-client/default.nix
-> @@ -18,7 +18,7 @@ stdenv.mkDerivation rec {
->    };
->  
->    nativeBuildInputs = [ pkg-config ];
-> -  buildInputs = [ libbsd libressl ] ++ optional stdenv.isDarwin apple_sdk.sdk;
-> +  buildInputs = [ libbsd libressl ] ++ optional stdenv.isDarwin (assert stdenv.isx86_64; apple_sdk.sdk);
+###### Motivation for this change
 
-```suggestion
-  buildInputs = [ libbsd libressl ];
-```
+###### Things done
 
-The `sdk` attribute is intended to be private. This builds for me without it. The reference has been there since the package was added (#33996), and I don't see any explanation for why it's required.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125325
+base-commit: 5202c40989fa94c563f1373a36df04e18d647587
