@@ -1,34 +1,54 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/virtualbox-image: add exportParams
-Date: Wed, 02 Jun 2021 11:30:20 +0000
-Message-ID: <125366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/virtualbox-image: add exportParams
+Date: Wed, 02 Jun 2021 11:30:21 +0000
+Message-ID: <125366.patch.5faa7056f9ee@nixpkgs.nixlore.dev>
+In-Reply-To: <125366@nixpkgs.nixlore.dev>
+References: <125366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125366/commits/5faa7056f9ee3dc11096742da4d2eda627b6514f
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 This allows the user to specify custom export
 parameters like adding a vendor to the exported VM
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125366
-base-commit: aa47d87c826d30543e0a528c26e7619e3b1e493a
+ .../modules/virtualisation/virtualbox-image.nix  | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/virtualisation/virtualbox-image.nix b/nixos/modules/virtualisation/virtualbox-image.nix
+index 071edda82693..272c696807aa 100644
+--- a/nixos/modules/virtualisation/virtualbox-image.nix
++++ b/nixos/modules/virtualisation/virtualbox-image.nix
+@@ -58,7 +58,19 @@ in {
+ 
+           Run <literal>VBoxManage modifyvm --help</literal> to see more options.
+         '';
+-     };
++      };
++      exportParams = mkOption {
++        type = with types; listOf (oneOf [ str int bool (listOf str) ]);
++        example = [
++          "--vsys" "0" "--vendor" "ACME Inc."
++        ];
++        default = [];
++        description = ''
++          Parameters passed to the Virtualbox export command.
++
++          Run <literal>VBoxManage export --help</literal> to see more options.
++        '';
++      };
+       extraDisk = mkOption {
+         description = ''
+           Optional extra disk/hdd configuration.
+@@ -158,7 +170,7 @@ in {
+           echo "exporting VirtualBox VM..."
+           mkdir -p $out
+           fn="$out/${cfg.vmFileName}"
+-          VBoxManage export "$vmName" --output "$fn" --options manifest
++          VBoxManage export "$vmName" --output "$fn" --options manifest ${escapeShellArgs cfg.exportParams}
+ 
+           rm -v $diskImage
+ 
