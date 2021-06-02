@@ -1,43 +1,45 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/36] .github/workflows/nixos-manual.yml: add permisssions so action runs don't require approval
-Date: Wed, 02 Jun 2021 02:51:04 +0000
-Message-ID: <125321.patch.0d2757302c75@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/36] nixos/containers: add storage.conf
+Date: Wed, 02 Jun 2021 02:51:05 +0000
+Message-ID: <125321.patch.7a4de9a98396@nixpkgs.nixlore.dev>
 In-Reply-To: <125321@nixpkgs.nixlore.dev>
 References: <125321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125321/commits/0d2757302c75375dffe4dfec347d014559f7fcff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125321/commits/7a4de9a9839617f62874df57f31bc77d708604bc
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/workflows/nixos-manual.yml | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ nixos/modules/virtualisation/containers.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/.github/workflows/nixos-manual.yml b/.github/workflows/nixos-manual.yml
-index 80ffc9c12be4..2a1c1c29738e 100644
---- a/.github/workflows/nixos-manual.yml
-+++ b/.github/workflows/nixos-manual.yml
-@@ -1,7 +1,9 @@
- name: NixOS manual checks
+diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+index 45d4f877ae5b..22f417e155a8 100644
+--- a/nixos/modules/virtualisation/containers.nix
++++ b/nixos/modules/virtualisation/containers.nix
+@@ -65,6 +65,12 @@ in
+       '';
+     };
  
-+permissions: read-all
++    storage.settings = mkOption {
++      type = toml.type;
++      default = {};
++      description = "storage.conf configuration";
++    };
 +
- on:
--  pull_request:
-+  pull_request_target:
-     branches-ignore:
-       - 'release-**'
-     paths:
-@@ -14,6 +16,9 @@ jobs:
-     if: github.repository_owner == 'NixOS'
-     steps:
-     - uses: actions/checkout@v2
-+      with:
-+        # pull_request_target checks out the base branch by default
-+        ref: refs/pull/${{ github.event.pull_request.number }}/merge
-     - uses: cachix/install-nix-action@v12
-     - name: Check DocBook files generated from Markdown are consistent
-       run: |
+     registries = {
+       search = mkOption {
+         type = types.listOf types.str;
+@@ -129,6 +135,9 @@ in
+     environment.etc."containers/containers.conf".source =
+       toml.generate "containers.conf" cfg.containersConf.settings;
+ 
++    environment.etc."containers/storage.conf".source =
++      toml.generate "storage.conf" cfg.storage.settings;
++
+     environment.etc."containers/registries.conf".source = toml.generate "registries.conf" {
+       registries = lib.mapAttrs (n: v: { registries = v; }) cfg.registries;
+     };
