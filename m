@@ -1,32 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] horizon-eda: 1.4.0 -> 2.0.0
-Date: Wed, 02 Jun 2021 16:20:10 +0000
-Message-ID: <125391.c853166208@nixpkgs.nixlore.dev>
-In-Reply-To: <125391@nixpkgs.nixlore.dev>
-References: <125391@nixpkgs.nixlore.dev>
+Subject: Re: flutter: 2.0.3 -> 2.2.1
+Date: Wed, 02 Jun 2021 16:22:28 +0000
+Message-ID: <125365.c853167824@nixpkgs.nixlore.dev>
+In-Reply-To: <125365@nixpkgs.nixlore.dev>
+References: <125365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125391#issuecomment-853166208
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125365#issuecomment-853167824
+X-GitHub-Login: NANASHI0X74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125391` at 8d49cec1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- horizon-eda
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/applications/science/electronics/horizon-eda/default.nix:72:5:
-```
-   |
-72 |     license = licenses.gpl3;
-   |     ^
-```
+what my intuition would tell me is that either I'm not understanding and using nix-shell wrong somehow or the flutter attribute of nixpkgs is a distinct derivation that takes the already built flutter as an input. Might that be  because of the FHSEnv stuff?
