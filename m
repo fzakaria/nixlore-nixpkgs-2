@@ -1,52 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bash_unit: 1.7.1 -> 1.7.2
-Date: Wed, 02 Jun 2021 11:56:39 +0000
-Message-ID: <125362.c852965235@nixpkgs.nixlore.dev>
-In-Reply-To: <125362@nixpkgs.nixlore.dev>
-References: <125362@nixpkgs.nixlore.dev>
+Subject: Re: gnome extension "ddterm" does not work
+Date: Wed, 02 Jun 2021 12:00:51 +0000
+Message-ID: <125363.c852967774@nixpkgs.nixlore.dev>
+In-Reply-To: <125363@nixpkgs.nixlore.dev>
+References: <125363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125362#issuecomment-852965235
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125363#issuecomment-852967774
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125362` at a26fcc18 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- bash_unit
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/misc/bash_unit/default.nix:16:3:
-```
-   |
-16 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 125362` at a26fcc18 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- bash_unit
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/misc/bash_unit/default.nix:16:3:
-```
-   |
-16 |   installPhase = ''
-   |   ^
-```
+still cannot find the Vte typelib, whatever that is.  I'll have to let the experts sort it out :)
