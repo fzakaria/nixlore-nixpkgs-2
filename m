@@ -1,15 +1,31 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi device tree overlays do not apply on 21.05
-Date: Wed, 02 Jun 2021 13:52:09 +0000
-Message-ID: <125354.c853046551@nixpkgs.nixlore.dev>
-In-Reply-To: <125354@nixpkgs.nixlore.dev>
-References: <125354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] purescript: add meta.mainProgram
+Date: Wed, 02 Jun 2021 13:56:01 +0000
+Message-ID: <125378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125354#issuecomment-853046551
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125378
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The overlay is directly from nixpkgs, so this is a bug in nixpkgs.
+###### Motivation for this change
+
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125378
+base-commit: ed08b8dbf9c1d8c065436bb25dd77befecbb0eec
