@@ -1,17 +1,19 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi device tree overlays do not apply on 21.05
-Date: Wed, 02 Jun 2021 12:53:38 +0000
-Message-ID: <125354.c853001868@nixpkgs.nixlore.dev>
-In-Reply-To: <125354@nixpkgs.nixlore.dev>
-References: <125354@nixpkgs.nixlore.dev>
+Subject: Re: flutter: 2.0.3 -> 2.2.1
+Date: Wed, 02 Jun 2021 12:54:10 +0000
+Message-ID: <125365.c853002206@nixpkgs.nixlore.dev>
+In-Reply-To: <125365@nixpkgs.nixlore.dev>
+References: <125365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125354#issuecomment-853001868
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125365#issuecomment-853002206
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's actually not straightforward at all since the overlays distributed by RPi foundation (part of `device-tree_rpi` work with their kernel but we're using the upstream one by default. The most important bit is the `compatible = "brcm,bcm2711";` line, which governs where the overlay is actually applied.
+`nix-shell -A flutter` isn't going to drop you in the build env of flutter. It's going to build flutter and drop you in a shell with flutter available, as if you would have installed it with `nix-env -iA nixpkgs.flutter`. To enter the build env, you probably would use the breakpointHook cf https://discourse.nixos.org/t/debug-a-failed-derivation-with-breakpointhook-and-cntr/8669.
 
-Try the `nixos-hardware` solution and if it doesn't work we can debug further. Also please add which `linuxPackages` you're using.
+That said, I wouldn't use it to fix the patch. First I would see what the patch does, then I'd check wether it's needed or not. And if needed, I would copy the sources, patch them manually by looking at the broken patch and remake the new patch.
+
+NB : the path to the sources or the sources' tar file is generally given at the top of the build logs.
