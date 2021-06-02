@@ -1,23 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.junit: init 2.0.2
-Date: Wed, 02 Jun 2021 12:52:03 +0000
-Message-ID: <125218.rc643930761@nixpkgs.nixlore.dev>
-In-Reply-To: <125218.rc643402573@nixpkgs.nixlore.dev>
-References: <125218@nixpkgs.nixlore.dev> <125218.rc643402573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromiumDev: 92.0.4515.20 -> 92.0.4515.40
+Date: Wed, 02 Jun 2021 12:52:50 +0000
+Message-ID: <125357.merged.1622638370@nixpkgs.nixlore.dev>
+In-Reply-To: <125357@nixpkgs.nixlore.dev>
+References: <125357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125218#discussion_r643930761
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125357
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/junit/default.nix b/pkgs/development/ocaml-modules/junit/default.nix
-> @@ -0,0 +1,17 @@
-> +{ lib, fetchFromGitHub, buildDunePackage, ptime, tyxml }:
-> +
-> +let
-> +  shared = (import ./shared.nix) { inherit lib fetchFromGitHub; };
-> +in
-
-It is exactly what you had before, except that instead of `inherit (shared) src version…` you have `inherit (junit) src version …`.
+Merged into master as 031dddf5eca1e0c8ed224e386b0f87e4d7f40198.
