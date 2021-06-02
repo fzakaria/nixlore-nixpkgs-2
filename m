@@ -1,18 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] plausible: init at 1.3.0
-Date: Wed, 02 Jun 2021 01:51:44 +0000
-Message-ID: <124055.r673718801@nixpkgs.nixlore.dev>
-In-Reply-To: <124055@nixpkgs.nixlore.dev>
-References: <124055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdk8: Remove default java.library.path
+Date: Wed, 02 Jun 2021 03:16:28 +0000
+Message-ID: <123708.rc643622196@nixpkgs.nixlore.dev>
+In-Reply-To: <123708.rc643403021@nixpkgs.nixlore.dev>
+References: <123708@nixpkgs.nixlore.dev> <123708.rc643403021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124055#pullrequestreview-673718801
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123708#discussion_r643622196
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mostly looks good to me.
-A couple of comments added would be great but not an unbendable requirement.
+> diff --git a/pkgs/development/compilers/openjdk/fix-library-path-jdk8.patch b/pkgs/development/compilers/openjdk/fix-library-path-jdk8.patch
+> @@ -0,0 +1,37 @@
+> [...]
+> + #define ENDORSED_DIR    "/lib/endorsed"
+> + 
+> +@@ -437,13 +437,13 @@ void os::init_system_properties_values() {
+> +                                                      strlen(v) + 1 +
+> +                                                      sizeof(SYS_EXT_DIR) + sizeof("/lib/") + strlen(cpu_arch) + sizeof(DEFAULT_LIBPATH) + 1,
+> +                                                      mtInternal);
+> +-    sprintf(ld_library_path, "%s%s" SYS_EXT_DIR "/lib/%s:" DEFAULT_LIBPATH, v, v_colon, cpu_arch);
+> ++    sprintf(ld_library_path, "%s%s", v);
 
-What about the doc issue? I don't know anything about xml vs markdown, I'm willing to go either way, do we want to address the issue in this PR?
+Thanks follow up https://github.com/NixOS/nixpkgs/pull/125326/files
