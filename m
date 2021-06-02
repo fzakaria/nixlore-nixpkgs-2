@@ -1,32 +1,41 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.vspacecode.whichkey: ini 0.8.5
-Date: Wed, 02 Jun 2021 02:54:50 +0000
-Message-ID: <125322@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.vspacecode.whichkey: init 0.8.5
+Date: Wed, 02 Jun 2021 02:54:51 +0000
+Message-ID: <125322.patch.34cc856645a4@nixpkgs.nixlore.dev>
+In-Reply-To: <125322@nixpkgs.nixlore.dev>
+References: <125322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125322/commits/34cc856645a49f82c6d1c9210ddede20ccc1d765
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-add vscode extension
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125322
-base-commit: 7484c90d57525d1b4363604ce4f29cace1aa4488
+ pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index b95f5735da43..4e7713bdc5fd 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -1153,6 +1153,18 @@ let
+         };
+       };
+ 
++      VSpaceCode.whichkey = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "whichkey";
++          publisher = "VSpaceCode";
++          version = "0.8.5";
++          sha256 = "sha256-p5fukIfk/tZFQrkf6VuT4fjmeGtKAqHDh6r6ky847ks=";
++        };
++        meta = {
++          license = lib.licenses.mit;
++        };
++      };
++
+       xaver.clang-format = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "clang-format";
