@@ -1,31 +1,64 @@
-From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <sgn.hamilton+github@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mutt-wizard: init at 3.2.1
-Date: Wed, 02 Jun 2021 09:59:21 +0000
-Message-ID: <125355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mutt-wizard: init at 3.2.1
+Date: Wed, 02 Jun 2021 09:59:22 +0000
+Message-ID: <125355.patch.2e4df1d5c4c6@nixpkgs.nixlore.dev>
+In-Reply-To: <125355@nixpkgs.nixlore.dev>
+References: <125355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125355/commits/2e4df1d5c4c68d85a403ec19b56557e8fb816f05
 X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes https://github.com/NixOS/nixpkgs/issues/125319
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125355
-base-commit: cdbf7da30199d924f9564a3b06151b862b5feb03
+ pkgs/tools/misc/mutt-wizard/default.nix | 26 +++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix         |  1 +
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/tools/misc/mutt-wizard/default.nix
+
+diff --git a/pkgs/tools/misc/mutt-wizard/default.nix b/pkgs/tools/misc/mutt-wizard/default.nix
+new file mode 100644
+index 000000000000..1a63730d31e4
+--- /dev/null
++++ b/pkgs/tools/misc/mutt-wizard/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "mutt-wizard";
++  version = "3.2.1";
++
++  src = fetchFromGitHub {
++    owner = "LukeSmithxyz";
++    repo = "mutt-wizard";
++    rev = "v${version}";
++    sha256 = "1m4s0vj57hh38rdgdc28p10vnsq80dh708imvdgxbj1i96nq41r8";
++  };
++
++  makeFlags = [ "PREFIX=$(out)" ];
++
++  meta = with lib; {
++    description = "System for automatically configuring mutt and isync";
++    homepage = "https://github.com/LukeSmithxyz/mutt-wizard";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ shamilton ];
++    platforms = platforms.unix;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4387b8583f56..30ab485684c1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25346,6 +25346,7 @@ in
+   mutt-with-sidebar = mutt.override {
+     withSidebar = true;
+   };
++  mutt-wizard = callPackage ../tools/misc/mutt-wizard { };
+ 
+   mwic = callPackage ../applications/misc/mwic {
+     pythonPackages = python3Packages;
