@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [20.09] cacert: 3.56 -> 3.66
-Date: Wed, 02 Jun 2021 13:48:03 +0000
-Message-ID: <125346.merged.1622641683@nixpkgs.nixlore.dev>
-In-Reply-To: <125346@nixpkgs.nixlore.dev>
-References: <125346@nixpkgs.nixlore.dev>
+Subject: Re: Raspberry Pi device tree overlays do not apply on 21.05
+Date: Wed, 02 Jun 2021 13:51:08 +0000
+Message-ID: <125354.c853045688@nixpkgs.nixlore.dev>
+In-Reply-To: <125354@nixpkgs.nixlore.dev>
+References: <125354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125346
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125354#issuecomment-853045688
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-20.09 as 15ded3a0ad6eaa119b20662f6ab745fb5e3868a2.
+Nice, looks like you need to adjust the overlay to have to only have `raspberrypi` in compatible. I'm open to suggestion how to make this less cranky to diagnose / override the compatible string.
