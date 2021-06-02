@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mudrii" <mudrii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] comby: init at 1.5.1
-Date: Wed, 02 Jun 2021 14:14:03 +0000
-Message-ID: <123986.c853064419@nixpkgs.nixlore.dev>
-In-Reply-To: <123986@nixpkgs.nixlore.dev>
-References: <123986@nixpkgs.nixlore.dev>
+Subject: Re: error: ati drivers are no longer supported by any kernel >=4.1
+Date: Wed, 02 Jun 2021 16:51:57 +0000
+Message-ID: <123972.c853204788@nixpkgs.nixlore.dev>
+In-Reply-To: <123972@nixpkgs.nixlore.dev>
+References: <123972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123986#issuecomment-853064419
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123972#issuecomment-853204788
+X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you tried running the tests for comby-kernel?
+Post updating to 21.05 issue went away
