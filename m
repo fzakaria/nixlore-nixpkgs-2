@@ -1,41 +1,34 @@
-From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
+From: "bb2020" <bb2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter: 2.0.3 -> 2.2.1
-Date: Wed, 02 Jun 2021 13:28:15 +0000
-Message-ID: <125365.c853027875@nixpkgs.nixlore.dev>
-In-Reply-To: <125365@nixpkgs.nixlore.dev>
-References: <125365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/mbpfan: set aggressive default values
+Date: Wed, 02 Jun 2021 13:28:36 +0000
+Message-ID: <125376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125365#issuecomment-853027875
-X-GitHub-Login: NANASHI0X74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125376
+X-GitHub-Login: bb2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-huh strange, the next comment by jonringer mentions the nix-shell method as
-well 😅🤔
-but I'll look into that breakpointhook thing
+###### Motivation for this change
 
-On Wed, Jun 2, 2021, 2:54 PM SCOTT-HAMILTON ***@***.***>
-wrote:
+This PR changes default values for `mbpfan` module. When current defaults are used, the fan does not kick in because of CPU frequency scaling. Even with high stress (`stress -c 4`), CPU slows down a lot, but the fan remains inactive.
 
-> nix-shell -A flutter isn't going to drop you in the build env of flutter.
-> It's going to build flutter and drop you in a shell with flutter available,
-> as if you would have installed it with nix-env -iA nixpkgs.flutter. To
-> enter the build env, you probably would use the breakpointHook cf
-> https://discourse.nixos.org/t/debug-a-failed-derivation-with-breakpointhook-and-cntr/8669
-> .
->
-> That said, I wouldn't use it to fix the patch. First I would see what the
-> patch does, then I'd check wether it's needed or not. And if needed, I
-> would copy the sources, patch them manually by looking at the broken patch
-> and remake the new patch.
->
-> —
-> You are receiving this because you authored the thread.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/issues/125365#issuecomment-853002206>,
-> or unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AEF3ZHXXQIOOE5M47Y26BI3TQYSYDANCNFSM456QXLJQ>
-> .
->
+Documentation about the temps is [here](https://github.com/linux-on-mac/mbpfan/blob/dd2c305593e43778f072f48e3f6331ba151548c9/mbpfan.conf). It is from an old revision as comments are removed now. Default polling interval has been changed and documented on the same page.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125376
+base-commit: ed08b8dbf9c1d8c065436bb25dd77befecbb0eec
