@@ -1,35 +1,34 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "Farid Zakaria" <fmzakari@google.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jdk8: fix sprintf patch
-Date: Wed, 02 Jun 2021 03:16:10 +0000
-Message-ID: <125326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jdk8: fix sprintf patch
+Date: Wed, 02 Jun 2021 03:16:11 +0000
+Message-ID: <125326.patch.fa44962db910@nixpkgs.nixlore.dev>
+In-Reply-To: <125326@nixpkgs.nixlore.dev>
+References: <125326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125326/commits/fa44962db910f362c0df0da5b8103d87e2d8ce92
 X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 This fixes a recent commit via #123708
-The patch itself had an additional '%s' in the sprintf which is unsafe depending on the surrounding memory.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-CC @lheckemann
-
+The patch itself had an additional '%s' in the sprintf which is unsafe
+depending on the surrounding memory.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125326
-base-commit: daf4b5e54ad2f9387c108084b1b765152d2caa22
+ pkgs/development/compilers/openjdk/fix-library-path-jdk8.patch | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/openjdk/fix-library-path-jdk8.patch b/pkgs/development/compilers/openjdk/fix-library-path-jdk8.patch
+index 0664e745f57f..3780e95ea5b6 100644
+--- a/pkgs/development/compilers/openjdk/fix-library-path-jdk8.patch
++++ b/pkgs/development/compilers/openjdk/fix-library-path-jdk8.patch
+@@ -24,7 +24,7 @@ index c477851c1b..ff5e28d95b 100644
+                                                       sizeof(SYS_EXT_DIR) + sizeof("/lib/") + strlen(cpu_arch) + sizeof(DEFAULT_LIBPATH) + 1,
+                                                       mtInternal);
+ -    sprintf(ld_library_path, "%s%s" SYS_EXT_DIR "/lib/%s:" DEFAULT_LIBPATH, v, v_colon, cpu_arch);
+-+    sprintf(ld_library_path, "%s%s", v);
+++    sprintf(ld_library_path, "%s", v);
+      Arguments::set_library_path(ld_library_path);
+      FREE_C_HEAP_ARRAY(char, ld_library_path, mtInternal);
+    }
