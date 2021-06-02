@@ -1,54 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible: 2.11.0 -> 2.11.1
-Date: Wed, 02 Jun 2021 18:01:28 +0000
-Message-ID: <125401.c853266138@nixpkgs.nixlore.dev>
-In-Reply-To: <125401@nixpkgs.nixlore.dev>
-References: <125401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lasso: 2.6.1 -> 2.7.0
+Date: Wed, 02 Jun 2021 18:12:04 +0000
+Message-ID: <125381.r674532888@nixpkgs.nixlore.dev>
+In-Reply-To: <125381@nixpkgs.nixlore.dev>
+References: <125381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125401#issuecomment-853266138
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125381#pullrequestreview-674532888
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125401` at 41f507b1 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built successfully:
+`nixpkgs-review` happy for me, nixos x86_64.
 
-- ansible (ansible_2_11 ,python38Packages.ansible-core)
-- python39Packages.ansible-core
-
-  1 suggestion:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/ansible/core.nix:78:0:
-```
-   |
-78 |     description = "Radically simple IT automation";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 125401` at 41f507b1 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- ansible (ansible_2_11 ,python38Packages.ansible-core)
-- python39Packages.ansible-core
-
-  1 suggestion:
-
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/ansible/core.nix:78:0:
-```
-   |
-78 |     description = "Radically simple IT automation";
-   | ^
-```
+Reviewed-by: risicle <risicle@users.noreply.github.com>
