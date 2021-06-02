@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/podman-dnsname: init
-Date: Wed, 02 Jun 2021 06:18:48 +0000
-Message-ID: <124589.merged.1622614728@nixpkgs.nixlore.dev>
-In-Reply-To: <124589@nixpkgs.nixlore.dev>
-References: <124589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update URL of apple-sdk-11
+Date: Wed, 02 Jun 2021 07:37:37 +0000
+Message-ID: <125032.c852814225@nixpkgs.nixlore.dev>
+In-Reply-To: <125032@nixpkgs.nixlore.dev>
+References: <125032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124589
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125032#issuecomment-852814225
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9e45124431c887bedf665169d20d98e5854d113.
+Change LGTM, commit message needs to follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes)
