@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Aarch64 darwin eval
-Date: Wed, 02 Jun 2021 15:05:47 +0000
-Message-ID: <125184.c853106673@nixpkgs.nixlore.dev>
-In-Reply-To: <125184@nixpkgs.nixlore.dev>
-References: <125184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vocal: fix build
+Date: Wed, 02 Jun 2021 15:09:33 +0000
+Message-ID: <125386.c853109707@nixpkgs.nixlore.dev>
+In-Reply-To: <125386@nixpkgs.nixlore.dev>
+References: <125386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125184#issuecomment-853106673
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125386#issuecomment-853109707
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This exception handling is certainly more generic than just in Hydra, e.g. `nix-env -qa` does it as well.  `throw` and failed `assert` make the package to be skipped , and we use these also for `meta.broken`, `meta.platforms`.  You get a hard error on `builtins.abort` or various language errors (e.g. accessing nonexistent attribute without `or` fallback).
+Result of `nixpkgs-review pr 125386` [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- vocal
