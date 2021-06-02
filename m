@@ -1,15 +1,29 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extentions.kahole.magit: init 0.6.13
-Date: Wed, 02 Jun 2021 11:34:35 +0000
-Message-ID: <125295.merged.1622633675@nixpkgs.nixlore.dev>
-In-Reply-To: <125295@nixpkgs.nixlore.dev>
-References: <125295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onionshare: 2.3.1 -> 2.3.2
+Date: Wed, 02 Jun 2021 11:34:39 +0000
+Message-ID: <125339.c852952176@nixpkgs.nixlore.dev>
+In-Reply-To: <125339@nixpkgs.nixlore.dev>
+References: <125339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125295
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125339#issuecomment-852952176
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a38d9eee54dd8d2e8179308454fe142af988ac3f.
+Result of `nixpkgs-review pr 125339` at e946a376 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- onionshare
+- onionshare-gui
+
+--------
+
+Result of `nixpkgs-review pr 125339` at e946a376 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- onionshare
+- onionshare-gui
