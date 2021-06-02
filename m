@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome extension "ddterm" does not work
-Date: Wed, 02 Jun 2021 12:21:58 +0000
-Message-ID: <125363.c852980956@nixpkgs.nixlore.dev>
-In-Reply-To: <125363@nixpkgs.nixlore.dev>
-References: <125363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [20.09] cacert: 3.56 -> 3.66
+Date: Wed, 02 Jun 2021 12:30:09 +0000
+Message-ID: <125346.c852986268@nixpkgs.nixlore.dev>
+In-Reply-To: <125346@nixpkgs.nixlore.dev>
+References: <125346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125363#issuecomment-852980956
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125346#issuecomment-852986268
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If vte is used by the extension itself, not just by the program it executes, it will need something like https://nixos.org/manual/nixpkgs/stable/#ssec-gnome-common-issues-unwrappable-package-gnome-shell-ext.
+LGTM but perhaps also pick https://github.com/NixOS/nixpkgs/pull/124969 to make updating it nicer (for the time being).
