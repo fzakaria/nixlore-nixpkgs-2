@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ckauhaus" <ckauhaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.mechanicalsoup: 1.0.0 -> 1.1.0
-Date: Wed, 02 Jun 2021 09:07:04 +0000
-Message-ID: <124978.merged.1622624824@nixpkgs.nixlore.dev>
-In-Reply-To: <124978@nixpkgs.nixlore.dev>
-References: <124978@nixpkgs.nixlore.dev>
+Subject: Re: Vulnerability roundup 102: bitcoin-0.20.1: 1 advisory [6.5]
+Date: Wed, 02 Jun 2021 09:23:09 +0000
+Message-ID: <124612.c852861937@nixpkgs.nixlore.dev>
+In-Reply-To: <124612@nixpkgs.nixlore.dev>
+References: <124612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124978
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124612#issuecomment-852861937
+X-GitHub-Login: ckauhaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f3e68c164630435cc3eba5a0f439d8ba14b2cf4.
+@AndersonTorres This notification appeared because you're mentioned as maintainer in the 20.09 branch. Of course, the current maintainers (@prusnak @roconnor) should take care of this.
