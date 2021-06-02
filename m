@@ -1,34 +1,40 @@
 From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] gitRepo: fix hash
-Date: Wed, 02 Jun 2021 12:36:14 +0000
-Message-ID: <125373.patch.320dadf3f832@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] gitRepo: add openssh to the wrapper's $PATH
+Date: Wed, 02 Jun 2021 12:36:15 +0000
+Message-ID: <125373.patch.4192cca6efd6@nixpkgs.nixlore.dev>
 In-Reply-To: <125373@nixpkgs.nixlore.dev>
 References: <125373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125373/commits/320dadf3f832f79c73c1b6444a2ced95cfb4f59a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125373/commits/4192cca6efd6b447c23ea4ecc0db210ad870f0c6
 X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The version was changed in a51efd1bb47a49f71654f213c46fa416b2d5716b,
-which updated from 2.14.5 -> 2.15.3. However, the hash wasn't updated,
-so it was wrong.
+gitRepo parses the ssh's command version even if ssh isn't used. If the
+ssh command is not available, gitRepo fails with an exception.
 ---
- pkgs/applications/version-management/git-repo/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/version-management/git-repo/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/version-management/git-repo/default.nix b/pkgs/applications/version-management/git-repo/default.nix
-index 29efe7471a89..b79b2269d062 100644
+index b79b2269d062..75a9fe377649 100644
 --- a/pkgs/applications/version-management/git-repo/default.nix
 +++ b/pkgs/applications/version-management/git-repo/default.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-     owner = "android";
-     repo = "tools_repo";
-     rev = "v${version}";
--    sha256 = "sha256-3FSkWpHda1jVhy/633B+ippWcbKd83IlQcJYS9Qx5wQ=";
-+    sha256 = "sha256-SuHp6C5ueUErvRiWDQNEmCybFIa7Iu7C/FtnHys9XqU=";
-   };
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchFromGitHub, makeWrapper, nix-update-script
+-, python3, git, gnupg, less
++, python3, git, gnupg, less, openssh
+ }:
  
-   # Fix 'NameError: name 'ssl' is not defined'
+ stdenv.mkDerivation rec {
+@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
+   # Important runtime dependencies
+   postFixup = ''
+     wrapProgram $out/bin/repo --prefix PATH ":" \
+-      "${lib.makeBinPath [ git gnupg less ]}"
++      "${lib.makeBinPath [ git gnupg less openssh ]}"
+   '';
+ 
+   passthru = {
