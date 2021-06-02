@@ -1,15 +1,15 @@
 From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tk-8_6: fix hash after tcl-8_6 update
-Date: Wed, 02 Jun 2021 00:16:37 +0000
-Message-ID: <125307.c852584845@nixpkgs.nixlore.dev>
+Date: Wed, 02 Jun 2021 00:18:45 +0000
+Message-ID: <125307.c852586871@nixpkgs.nixlore.dev>
 In-Reply-To: <125307@nixpkgs.nixlore.dev>
 References: <125307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125307#issuecomment-852584845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125307#issuecomment-852586871
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added comments so people don't forget to update tk's hashes.
+cc @siraben @FRidh
