@@ -1,64 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/36] mubeng: init at 0.4.5
-Date: Wed, 02 Jun 2021 02:50:42 +0000
-Message-ID: <125321.patch.45f20b85679f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/36] goreleaser: 0.166.0 -> 0.166.2
+Date: Wed, 02 Jun 2021 02:50:43 +0000
+Message-ID: <125321.patch.5d64abee44f4@nixpkgs.nixlore.dev>
 In-Reply-To: <125321@nixpkgs.nixlore.dev>
 References: <125321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125321/commits/45f20b85679f1b99f3c06d3bd76b5cda2e4010f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125321/commits/5d64abee44f4b7b13e16ea910eadcb79c998c2e7
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/mubeng/default.nix | 25 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 ++
- 2 files changed, 27 insertions(+)
- create mode 100644 pkgs/tools/networking/mubeng/default.nix
+ pkgs/tools/misc/goreleaser/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/mubeng/default.nix b/pkgs/tools/networking/mubeng/default.nix
-new file mode 100644
-index 000000000000..11ebe338c90b
---- /dev/null
-+++ b/pkgs/tools/networking/mubeng/default.nix
-@@ -0,0 +1,25 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "mubeng";
-+  version = "0.4.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "kitabisa";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "03hm4wqlvsbi06g0ijrhvbk9i2ahmd1m8l80wbcijznhbdl5msl8";
-+  };
-+
-+  vendorSha256 = "1qcxix6724ly0klsr8bw3nv6pxn0wixqiqcgqkcp6sia4dxbbg14";
-+
-+  meta = with lib; {
-+    description = "Proxy checker and IP rotator";
-+    homepage = "https://github.com/kitabisa/mubeng";
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e4f1a3d25583..220d88a74445 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -6914,6 +6914,8 @@ in
+diff --git a/pkgs/tools/misc/goreleaser/default.nix b/pkgs/tools/misc/goreleaser/default.nix
+index fb7bb2f9648d..a5c3fbad32d9 100644
+--- a/pkgs/tools/misc/goreleaser/default.nix
++++ b/pkgs/tools/misc/goreleaser/default.nix
+@@ -2,16 +2,16 @@
  
-   mt-st = callPackage ../tools/backup/mt-st {};
+ buildGoModule rec {
+   pname = "goreleaser";
+-  version = "0.166.0";
++  version = "0.166.2";
  
-+  mubeng = callPackage ../tools/networking/mubeng { };
-+
-   multitime = callPackage ../tools/misc/multitime { };
+   src = fetchFromGitHub {
+     owner = "goreleaser";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-4D8KiTGuiJ0y1w3NdWcOs5q61kuIIZ49ys18wMb3fXI=";
++    sha256 = "sha256-+8hh4BR6sTpQyNeiaXgcp/ezPptvbZESky6VAAg1dfI=";
+   };
  
-   sta = callPackage ../tools/misc/sta {};
+-  vendorSha256 = "sha256-UI/cz9xZYi6BU/4MK/Qup55Kc1yv6DQHCEJM/I5oMec=";
++  vendorSha256 = "sha256-PkSvdpP9SuftxdcZMA5xG1zSb87e1Ui/oX+HdLBEW0E=";
+ 
+   buildFlagsArray = [
+     "-ldflags="
