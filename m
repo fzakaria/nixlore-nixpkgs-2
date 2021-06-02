@@ -1,25 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goreleaser: 0.166.0 -> 0.166.2
-Date: Wed, 02 Jun 2021 08:20:55 +0000
-Message-ID: <125035.c852842838@nixpkgs.nixlore.dev>
-In-Reply-To: <125035@nixpkgs.nixlore.dev>
-References: <125035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/nixos-manual.yml: add permisssions so action runs don't require approval
+Date: Wed, 02 Jun 2021 09:02:51 +0000
+Message-ID: <124586.merged.1622624571@nixpkgs.nixlore.dev>
+In-Reply-To: <124586@nixpkgs.nixlore.dev>
+References: <124586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125035#issuecomment-852842838
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124586
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally:
-```bash
-git fetch origin release-21.05
-git worktree add -d .worktree/backport-125035-to-release-21.05 origin/release-21.05
-cd .worktree/backport-125035-to-release-21.05
-git checkout -b backport-125035-to-release-21.05
-ancref=$(git merge-base f924460e91cba6473c5dc4b8ccb1a1cfc05bc2d7 5d64abee44f4b7b13e16ea910eadcb79c998c2e7)
-git cherry-pick -x $ancref..5d64abee44f4b7b13e16ea910eadcb79c998c2e7
-```
+Merged into master as 0d2757302c75375dffe4dfec347d014559f7fcff.
