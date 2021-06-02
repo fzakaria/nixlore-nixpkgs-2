@@ -1,19 +1,15 @@
-From: "lheckemann" <lheckemann@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests/test-driver: add shell_interact
-Date: Wed, 02 Jun 2021 12:37:40 +0000
-Message-ID: <125372.c852991267@nixpkgs.nixlore.dev>
-In-Reply-To: <125372@nixpkgs.nixlore.dev>
-References: <125372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitRepo: fix hash
+Date: Wed, 02 Jun 2021 12:37:55 +0000
+Message-ID: <125317.c852991432@nixpkgs.nixlore.dev>
+In-Reply-To: <125317@nixpkgs.nixlore.dev>
+References: <125317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125372#issuecomment-852991267
-X-GitHub-Login: lheckemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125317#issuecomment-852991432
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->Currently, there was no easy way to drop into a guest shell from the test driver.
-
-I used vncviewer to connect to the VNC display exposed by qemu.
-
-Regardless, this is nice! Things like the clipboard are nice to have :)
+@wizeman do you want me to pick the hash fix?
