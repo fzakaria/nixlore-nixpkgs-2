@@ -1,60 +1,38 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python3Packages.libusb1 broken on aarch64-darwin
-Date: Wed, 02 Jun 2021 16:45:03 +0000
-Message-ID: <125400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mwprocapture: 1.2.4177 -> 1.3.0.4236
+Date: Wed, 02 Jun 2021 16:57:53 +0000
+Message-ID: <125110.rc644155738@nixpkgs.nixlore.dev>
+In-Reply-To: <125110.patch.92d2a0ddeeb5@nixpkgs.nixlore.dev>
+References: <125110@nixpkgs.nixlore.dev> <125110.patch.92d2a0ddeeb5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125400
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125110#discussion_r644155738
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-build fails with:
-```
-______________________ ERROR collecting usb1/testUSB1.py _______________________
-/nix/store/iklkh4c168gr82m9shqzbjcgcacd4zpn-python3-3.8.9/lib/python3.8/importlib/__init__.py:127: in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-<frozen importlib._bootstrap>:1014: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:991: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:961: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:219: in _call_with_frames_removed
-    ???
-<frozen importlib._bootstrap>:1014: in _gcd_import
-    ???
-<frozen importlib._bootstrap>:991: in _find_and_load
-    ???
-<frozen importlib._bootstrap>:975: in _find_and_load_unlocked
-    ???
-<frozen importlib._bootstrap>:671: in _load_unlocked
-    ???
-<frozen importlib._bootstrap_external>:783: in exec_module
-    ???
-<frozen importlib._bootstrap>:219: in _call_with_frames_removed
-    ???
-usb1/__init__.py:806: in <module>
-    USBTransfer._USBTransfer__ctypesCallbackWrapper = libusb1.libusb_transfer_cb_fn_p(
-E   MemoryError
-```
-same with importing the module with the check disabled:
-```
-$ python3
-Python 3.8.9 (default, May 19 2021, 05:04:28) 
-[Clang 11.1.0 ] on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> import libusb1
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "/nix/store/sdg1gp8vrgzv9cc34mm88jrshn3vgv9k-python3.8-libusb1-1.9.2/lib/python3.8/site-packages/libusb1.py", line 8, in <module>
-    from usb1.libusb1 import *
-  File "/nix/store/sdg1gp8vrgzv9cc34mm88jrshn3vgv9k-python3.8-libusb1-1.9.2/lib/python3.8/site-packages/usb1/__init__.py", line 806, in <module>
-    USBTransfer._USBTransfer__ctypesCallbackWrapper = libusb1.libusb_transfer_cb_fn_p(
-MemoryError
-```
-x86_64-darwin works fine
+> diff --git a/pkgs/os-specific/linux/mwprocapture/default.nix b/pkgs/os-specific/linux/mwprocapture/default.nix
+> @@ -14,12 +11,12 @@ let
+> [...]
+>  
+>    src = fetchurl {
+>      url = "http://www.magewell.com/files/drivers/ProCaptureForLinux_${version}.tar.gz";
+> -    sha256 = "1nf51w9yixpvr767k49sfdb9n9rv5qc72f5yki1mkghbmabw7vys";
+> +    sha256 = "1mfgj84km276sq5i8dny1vqp2ycqpvgplrmpbqwnk230d0w3qs74";
+>    };
+>  
+>    nativeBuildInputs = [ kernel.moduleBuildDependencies ];
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/125400
+not related to changes
+```suggestion
+  nativeBuildInputs = kernel.moduleBuildDependencies;
+```
+it's already a list
+```
+nix-repl> :l
+Added 14203 variables.
+
+nix-repl> linuxPackages.kernel.moduleBuildDependencies
+[ «derivation /nix/store/nn99rfl37w94yn8ripdmlh4ar3iixvmn-libelf-0.8.13.drv» ]
+```
