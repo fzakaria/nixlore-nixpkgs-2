@@ -1,49 +1,31 @@
-From: "Pamplemousse" <xav.maso@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ptags: Add `ctags` to the PATH
-Date: Wed, 02 Jun 2021 17:08:26 +0000
-Message-ID: <125402.patch.c10391366135@nixpkgs.nixlore.dev>
-In-Reply-To: <125402@nixpkgs.nixlore.dev>
-References: <125402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openrgb: 0.5 -> 0.6
+Date: Wed, 02 Jun 2021 17:08:31 +0000
+Message-ID: <125403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125402/commits/c10391366135b842d70b3d1a9dbc0eab9a1e346a
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125403
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Pamplemousse <xav.maso@gmail.com>
----
- pkgs/development/tools/misc/ptags/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+###### Motivation for this change
+Update this wonderful package
 
-diff --git a/pkgs/development/tools/misc/ptags/default.nix b/pkgs/development/tools/misc/ptags/default.nix
-index c17bfd67358a..b8be0ee3dc6d 100644
---- a/pkgs/development/tools/misc/ptags/default.nix
-+++ b/pkgs/development/tools/misc/ptags/default.nix
-@@ -1,8 +1,9 @@
- { fetchFromGitHub
- , cargo
-+, ctags
- , lib
-+, makeWrapper
- , rustPlatform
--
- }:
- 
- rustPlatform.buildRustPackage rec {
-@@ -18,6 +19,14 @@ rustPlatform.buildRustPackage rec {
- 
-   cargoSha256 = "1pz5hvn1iq26i8c2cmqavhnri8h0sn40khrxvcdkj9q47nsj5wcx";
- 
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  postInstall = ''
-+    # `ctags` must be accessible in `PATH` for `ptags` to work.
-+    wrapProgram "$out/bin/ptags" \
-+      --prefix PATH : "${lib.makeBinPath [ ctags ]}"
-+  '';
-+
-   # Sanity check.
-   checkPhase = ''
-     $releaseDir/ptags --help > /dev/null
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125403
+base-commit: 7db379d016a9bad7b7da9b81103ab7454faa3344
