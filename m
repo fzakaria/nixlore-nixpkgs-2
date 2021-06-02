@@ -1,37 +1,32 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "rrrnld" <rrrnld@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] foot: install terminfo to separate output
-Date: Wed, 02 Jun 2021 15:50:08 +0000
-Message-ID: <125397.patch.480cf635f1e0@nixpkgs.nixlore.dev>
-In-Reply-To: <125397@nixpkgs.nixlore.dev>
-References: <125397@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] libgweather: 3.36.1 -> 3.36.2
+Date: Wed, 02 Jun 2021 15:50:20 +0000
+Message-ID: <125398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125397/commits/480cf635f1e095eec02637b950805e88a7988cce
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125398
+X-GitHub-Login: rrrnld
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/terminal-emulators/foot/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/terminal-emulators/foot/default.nix b/pkgs/applications/terminal-emulators/foot/default.nix
-index 5062329834c4..8f36a1d68f7c 100644
---- a/pkgs/applications/terminal-emulators/foot/default.nix
-+++ b/pkgs/applications/terminal-emulators/foot/default.nix
-@@ -146,6 +146,14 @@ stdenv.mkDerivation rec {
-     llvm-profdata merge default_*profraw --output=default.profdata
-   '';
- 
-+  outputs = [ "out" "terminfo" ];
-+
-+  # have terminfo in own output, so it can be installed independently on servers
-+  postInstall = ''
-+    mkdir -p "$terminfo/share"
-+    mv "$out/share/terminfo" "$terminfo/share/"
-+  '';
-+
-   passthru.tests = {
-     clang-default-compilation = foot.override {
-       inherit (llvmPackages) stdenv;
+Version bump. Fixes a bug where gnome-weather couldn't fetch the current forecast: https://gitlab.gnome.org/GNOME/libgweather/-/issues/82
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125398
+base-commit: 47e580e291ff40bbde191e9fed35128727963b0c
