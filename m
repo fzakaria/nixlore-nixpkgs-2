@@ -1,30 +1,56 @@
-From: "berberman" <berberman@users.noreply.github.com>
+From: "Potato Hatsue" <1793913507@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.arch-web: unbreak
-Date: Wed, 02 Jun 2021 03:29:44 +0000
-Message-ID: <125327@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.arch-web: unbreak
+Date: Wed, 02 Jun 2021 03:29:45 +0000
+Message-ID: <125327.patch.471399b7729c@nixpkgs.nixlore.dev>
+In-Reply-To: <125327@nixpkgs.nixlore.dev>
+References: <125327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125327/commits/471399b7729c0a0f7b1bf0af484b70ca5153731d
 X-GitHub-Login: berberman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125327
-base-commit: e342bd59870854ef699ecd3346459a4441710667
+ .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
+ .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
+ pkgs/development/haskell-modules/configuration-nix.nix           | 1 +
+ 3 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 0356b46d0a96..da10af5b53d6 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -171,7 +171,6 @@ broken-packages:
+   - archiver
+   - archlinux
+   - archnews
+-  - arch-web
+   - arena
+   - argon2
+   - argparser
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 742ab42fd73a..86edacf144ba 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -125,6 +125,7 @@ package-maintainers:
+     - Agda
+   berberman:
+     - nvfetcher
++    - arch-web
+   bdesham:
+     - pinboard-notes-backup
+   cdepillabout:
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index d18f22c3e62d..a9f6263ab5dd 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -196,6 +196,7 @@ self: super: builtins.intersectAttrs super {
+   tcp-streams = dontCheck super.tcp-streams;
+   holy-project = dontCheck super.holy-project;
+   mustache = dontCheck super.mustache;
++  arch-web = dontCheck super.arch-web;
+ 
+   # Tries to mess with extended POSIX attributes, but can't in our chroot environment.
+   xattr = dontCheck super.xattr;
