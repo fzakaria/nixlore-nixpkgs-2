@@ -1,31 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/libraries/sundials/default.nix
-Date: Wed, 02 Jun 2021 02:03:38 +0000
-Message-ID: <125316.patch.248748e0408d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sundials: fix download URL and hash
+Date: Wed, 02 Jun 2021 02:04:03 +0000
+Message-ID: <125316.c852654344@nixpkgs.nixlore.dev>
 In-Reply-To: <125316@nixpkgs.nixlore.dev>
 References: <125316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125316/commits/248748e0408d1d9a8d43e4df0dc18bfe297c4887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125316#issuecomment-852654344
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/sundials/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/sundials/default.nix b/pkgs/development/libraries/sundials/default.nix
-index daba200d08b1..f04b22abe8c6 100644
---- a/pkgs/development/libraries/sundials/default.nix
-+++ b/pkgs/development/libraries/sundials/default.nix
-@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "examples" ];
- 
-   src = fetchurl {
--    url = "https://github.com/LLNL/${pname}/releases/download/v${version}/${pname}-${version}.tar.gz";
-+    url = "https://github.com/LLNL/sundials/releases/download/v${version}/sundials-${version}.tar.gz";
-     hash = "sha256-SNp7qoFS3bIq7RsC2C0du0+/6iKs9nY0ARqgMDoQCkM=";
-   };
- 
+This should be backported to 21.05.
