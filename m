@@ -1,33 +1,31 @@
-From: "sbourdeauducq" <sbourdeauducq@users.noreply.github.com>
+From: "SCOTT-HAMILTON" <SCOTT-HAMILTON@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Raspberry Pi device tree overlays do not apply on 21.05
-Date: Wed, 02 Jun 2021 09:59:04 +0000
-Message-ID: <125354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mutt-wizard: init at 3.2.1
+Date: Wed, 02 Jun 2021 09:59:21 +0000
+Message-ID: <125355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125354
-X-GitHub-Login: sbourdeauducq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125355
+X-GitHub-Login: SCOTT-HAMILTON
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In NixOS 21.05, the ``hardware.deviceTree.base`` option can no longer be used. After trying to do some research, I figured out that the lines that I was using successfully:
+###### Motivation for this change
+Closes https://github.com/NixOS/nixpkgs/issues/125319
 
-```
- hardware.deviceTree.enable = true;
- hardware.deviceTree.base = pkgs.device-tree_rpi;
- hardware.deviceTree.overlays = [ "${pkgs.device-tree_rpi.overlays}/rpi-poe.dtbo" ];
-```
+###### Things done
 
-could be replaced with:
-```
-  hardware.deviceTree.enable = true;
-  hardware.deviceTree.filter = "*rpi*.dtb";
-  hardware.deviceTree.overlays = [ { name = "poe"; dtboFile = "${pkgs.device-tree_rpi.overlays}/rpi-poe.dtbo"; } ];
-```
-
-However this did not work, the device tree overlay is no longer applied.
-
-I suppose this is a straightforward problem for who made the change. Could the documentation be updated to explain how to migrate from ``hardware.deviceTree.base`` ?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/125354
+GitHub: https://github.com/NixOS/nixpkgs/pull/125355
+base-commit: cdbf7da30199d924f9564a3b06151b862b5feb03
