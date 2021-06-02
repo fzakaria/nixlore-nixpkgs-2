@@ -1,34 +1,26 @@
-From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
+From: "12Boti" <12Boti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dr14_tmeter: use ffmpeg 4
-Date: Wed, 02 Jun 2021 17:41:10 +0000
-Message-ID: <125406.patch.aedd9a2dc686@nixpkgs.nixlore.dev>
-In-Reply-To: <125406@nixpkgs.nixlore.dev>
-References: <125406@nixpkgs.nixlore.dev>
+Subject: Re: Cannot `import lldb` in lldb anymore
+Date: Wed, 02 Jun 2021 17:44:09 +0000
+Message-ID: <125183.c853252872@nixpkgs.nixlore.dev>
+In-Reply-To: <125183@nixpkgs.nixlore.dev>
+References: <125183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125406/commits/aedd9a2dc68694c7b863406aa89f00362fb92332
-X-GitHub-Login: eduardosm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125183#issuecomment-853252872
+X-GitHub-Login: 12Boti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrate away from ffmpeg_3 (https://github.com/NixOS/nixpkgs/issues/120705)
-
-(cherry picked from commit 0b32978596d24542e6561a31b5f134ddcc6b811c)
----
- pkgs/applications/audio/dr14_tmeter/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/audio/dr14_tmeter/default.nix b/pkgs/applications/audio/dr14_tmeter/default.nix
-index 80b2cff3ce03..649c0f39097f 100644
---- a/pkgs/applications/audio/dr14_tmeter/default.nix
-+++ b/pkgs/applications/audio/dr14_tmeter/default.nix
-@@ -14,7 +14,7 @@ python3Packages.buildPythonApplication rec {
-   };
- 
-   propagatedBuildInputs = with pkgs; [
--    python3Packages.numpy flac vorbis-tools ffmpeg_3 faad2 lame
-+    python3Packages.numpy flac vorbis-tools ffmpeg faad2 lame
-   ];
- 
-   # There are no tests
+I think I've found the cause of the problem:
+```sh
+❯ ls -l /nix/store/rc1fg987w2ykxqi342hz9hxvanj484d1-lldb-11.1.0/lib/python3.8/site-packages/lldb/
+total 179
+-r--r--r-- 2 root root   4415 Jan  1  1970 embedded_interpreter.py
+dr-xr-xr-x 3 root root      9 Jan  1  1970 formatters
+-r--r--r-- 3 root root 619556 Jan  1  1970 __init__.py
+lrwxrwxrwx 4 root root     30 Jan  1  1970 lldb-argdumper -> ../../../../bin/lldb-argdumper
+lrwxrwxrwx 3 root root     19 Jan  1  1970 _lldb.so -> ../../../liblldb.so
+dr-xr-xr-x 2 root root      5 Jan  1  1970 utils
+```
+`_lldb.so` is a broken symlink, because `liblldb.so` is now in a different output, in `lldb.lib` (instead of `lldb.out`). A solution might be to move the python library to `lldb.lib` too.
