@@ -1,27 +1,35 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "fzakaria" <fzakaria@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Aarch64 darwin eval
-Date: Wed, 02 Jun 2021 03:08:25 +0000
-Message-ID: <125184.rc643619822@nixpkgs.nixlore.dev>
-In-Reply-To: <125184.patch.9e6417f2a4e0@nixpkgs.nixlore.dev>
-References: <125184@nixpkgs.nixlore.dev> <125184.patch.9e6417f2a4e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jdk8: fix sprintf patch
+Date: Wed, 02 Jun 2021 03:16:10 +0000
+Message-ID: <125326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125184#discussion_r643619822
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125326
+X-GitHub-Login: fzakaria
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/11/default.nix b/pkgs/development/compilers/llvm/11/default.nix
-> @@ -72,12 +72,27 @@ let
-> [...]
-> +    clang-polly-unwrapped = callPackage ./clang {
-> +      inherit llvm_meta;
-> +      inherit clang-tools-extra_src;
-> +      libllvm = tools.libllvm-polly;
-> +      enablePolly = true;
-> +    };
-> +
->      # disabled until recommonmark supports sphinx 3
+###### Motivation for this change
 
-Comment no longer matches contents. Looks like upstream no longer requires recommonmark for building manpages ([D83161](https://reviews.llvm.org/D83161)), so we should remove it from `llvm/default.nix`. `llvm-manpages` builds for me :+1:
+This fixes a recent commit via #123708
+The patch itself had an additional '%s' in the sprintf which is unsafe depending on the surrounding memory.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+CC @lheckemann
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125326
+base-commit: daf4b5e54ad2f9387c108084b1b765152d2caa22
