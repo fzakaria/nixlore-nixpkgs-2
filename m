@@ -1,43 +1,46 @@
-From: "Ricardo M. Correia" <rcorreia@wizy.org>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] replace: fix URL and hash
-Date: Wed, 02 Jun 2021 22:24:10 +0000
-Message-ID: <125431.patch.908569cf06be@nixpkgs.nixlore.dev>
-In-Reply-To: <125431@nixpkgs.nixlore.dev>
-References: <125431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ponyc: 0.38.3 -> 0.41.1
+Date: Wed, 02 Jun 2021 22:28:08 +0000
+Message-ID: <125432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125431/commits/908569cf06beed517f5f0f3038ab044aae2e5d76
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125432
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The old URL wasn't available anymore.
+###### Motivation for this change
 
-There is a minor version change but it's only an unimportant change to
-the Makefile and some changes to the documentation.
+* Fix NullablePointer type constraint check being omitted in FFI declarations
+* Change to Steed's model of subtyping
+* Fix memory corruption with Array.chop and String.chop
+* Improve error message for match on structs
+* RFC 68: Mandatory FFI declarations
+* Change return type of String.add to String iso^
+* Improve error message on destructuring of non-tuple types
+* Use built-in offset argument to cpointer
+* Add IsPrime checker to math package
+* Fix compiler crash related to type parameter references
+* Fix literal inference through partial function
+* Fix partial FFI declarations ignoring partial annotation
+* Fix symbol table patching for overriding default methods
+* Fix tuple related compiler segfaults
+* Create a standalone libponyc on Linux
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/tools/text/replace/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/text/replace/default.nix b/pkgs/tools/text/replace/default.nix
-index 117fb737aa06..a0873d1c8d2b 100644
---- a/pkgs/tools/text/replace/default.nix
-+++ b/pkgs/tools/text/replace/default.nix
-@@ -1,11 +1,12 @@
- { lib, stdenv, fetchurl }:
- 
--stdenv.mkDerivation {
--  name = "replace-2.24";
-+stdenv.mkDerivation rec {
-+  pname = "replace";
-+  version = "2.24";
- 
-   src = fetchurl {
--    url = "ftp://hpux.connect.org.uk/hpux/Users/replace-2.24/replace-2.24-src-11.11.tar.gz";
--    sha256 = "1c2nkxx83vmlh1v3ib6r2xqh121gdb1rharwsimcb2h0xwc558dm";
-+    url = "http://hpux.connect.org.uk/ftp/hpux/Users/replace-${version}/replace-${version}-src-11.31.tar.gz";
-+    sha256 = "18hkwhaz25s6209n5mpx9hmkyznlzygqj488p2l7nvp9zrlxb9sf";
-   };
- 
-   outputs = [ "out" "man" ];
+GitHub: https://github.com/NixOS/nixpkgs/pull/125432
+base-commit: 16f5b7fc9264287d565ee432bf7cd5231f0fc3ff
