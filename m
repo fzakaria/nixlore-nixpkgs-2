@@ -1,41 +1,47 @@
-From: "Nikolay Korotkiy" <sikmir@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_josm:_17833_=E2=86=92_17919?=
-Date: Wed, 02 Jun 2021 22:15:09 +0000
-Message-ID: <125428.patch.cad76c256195@nixpkgs.nixlore.dev>
-In-Reply-To: <125428@nixpkgs.nixlore.dev>
-References: <125428@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/31] haskell.packages: update
+Date: Wed, 02 Jun 2021 22:19:18 +0000
+Message-ID: <125429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125428/commits/cad76c256195ba4c8392f2e273d0f3835028a850
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125429
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### This Merge
+ 
+This PR is the regular merge of the `haskell-updates` branch into `master`.
+ 
+This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates.
+ 
+I will aim to merge this PR **by 2021-06-11**. If I can merge it earlier, there might be successor PRs in that time window. As part of our rotation @maralorn will continue these merges from 2021-06-12 to 2021-06-26.
+ 
+### haskellPackages Workflow Summary
+ 
+Our workflow is currently described in
+[`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
+ 
+The short version is this:
+* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
+* The community fixes builds of Haskell packages on that branch.
+* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
+* We only do the merge if the `mergeable` job is succeeding on hydra.
+* If a maintained package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
+ 
 ---
- pkgs/applications/misc/josm/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ 
+This is the follow-up to #123682. I have the following additional plans to work towards improvements of mostly our GHC derivation, but they are not a hard requirement for merging this PR:
 
-diff --git a/pkgs/applications/misc/josm/default.nix b/pkgs/applications/misc/josm/default.nix
-index aa1ef4f8eff0..96ea01f53740 100644
---- a/pkgs/applications/misc/josm/default.nix
-+++ b/pkgs/applications/misc/josm/default.nix
-@@ -3,15 +3,15 @@
- }:
- let
-   pname = "josm";
--  version = "17833";
-+  version = "17919";
-   srcs = {
-     jar = fetchurl {
-       url = "https://josm.openstreetmap.de/download/josm-snapshot-${version}.jar";
--      sha256 = "sha256-i3seRVfCLXNvUkWAAPZK0XloRHuXWCNp1tqnVr7CQ7Y=";
-+      sha256 = "sha256-Bj1s3vFSHPiZNTjp7hQhu1X2v8nlynC37Cm6sMNOi3g=";
-     };
-     macosx = fetchurl {
-       url = "https://josm.openstreetmap.de/download/macosx/josm-macos-${version}-java16.zip";
--      sha256 = "sha256-PM/wNXqtEwalhorWHqVHWsaiGv60SFrHXZrb1Mw/QqQ=";
-+      sha256 = "sha256-W+s6ARA5lyRwTuRD89wm4HChb2Up5AXQwh5uk0U7pQk=";
-     };
-     pkg = fetchsvn {
-       url = "https://josm.openstreetmap.de/svn/trunk/native/linux/tested";
+* [ ] Add GHC 9.2 (#124999)
+* [ ] Improve GHC on Darwin (#125367) and get `tests.writers.x86_64-darwin` to work again
+* [ ] Bonus points: Refactor GHC nix expressions
+    * [ ] binary
+    * [ ] source-built
+* [ ] Add a way to specify test flags in a clean way in `generic-builder.nix`
+* [ ] Clean up some failing `x86_64-darwin` and `aarch64-linux` builds by updating `unsupported-platforms`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125429
+base-commit: 20b3d65d34eea0070c991ce169f06d600ec6e1fd
