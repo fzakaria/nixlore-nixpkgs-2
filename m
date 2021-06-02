@@ -1,42 +1,34 @@
-From: "Serhii Zhuravel" <1804871+dxops@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Allow to extend PHP_INI_SCAN_DIR
-Date: Wed, 02 Jun 2021 17:28:38 +0000
-Message-ID: <125405.patch.9fb4d19c2ec8@nixpkgs.nixlore.dev>
-In-Reply-To: <125405@nixpkgs.nixlore.dev>
-References: <125405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] dr14_tmeter: use ffmpeg 4
+Date: Wed, 02 Jun 2021 17:41:09 +0000
+Message-ID: <125406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125405/commits/9fb4d19c2ec8d86439457e4cc10bc12becdc7268
-X-GitHub-Login: dxops
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125406
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #109383
----
- pkgs/development/interpreters/php/generic.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
-index 558fa45a1fd9..d86ea48afe1a 100644
---- a/pkgs/development/interpreters/php/generic.nix
-+++ b/pkgs/development/interpreters/php/generic.nix
-@@ -124,15 +124,15 @@ let
-                 ln -s ${extraInit} $out/lib/php.ini
- 
-                 if test -e $out/bin/php; then
--                  wrapProgram $out/bin/php --set PHP_INI_SCAN_DIR $out/lib
-+                  wrapProgram $out/bin/php --prefix PHP_INI_SCAN_DIR : $out/lib
-                 fi
- 
-                 if test -e $out/bin/php-fpm; then
--                  wrapProgram $out/bin/php-fpm --set PHP_INI_SCAN_DIR $out/lib
-+                  wrapProgram $out/bin/php-fpm --prefix PHP_INI_SCAN_DIR : $out/lib
-                 fi
- 
-                 if test -e $out/bin/phpdbg; then
--                  wrapProgram $out/bin/phpdbg --set PHP_INI_SCAN_DIR $out/lib
-+                  wrapProgram $out/bin/phpdbg --prefix PHP_INI_SCAN_DIR : $out/lib
-                 fi
-               '';
-             };
+migrate away from ffmpeg_3 (https://github.com/NixOS/nixpkgs/issues/120705)
+
+(cherry picked from commit 0b32978596d24542e6561a31b5f134ddcc6b811c)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125406
+base-commit: 297970378b9437541c065f3fef26871397edd2d4
