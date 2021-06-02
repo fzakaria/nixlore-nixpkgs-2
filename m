@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.simplisafe-python: 9.6.10 -> 10.0.0
-Date: Wed, 02 Jun 2021 23:05:41 +0000
-Message-ID: <121990.closed.1622675141@nixpkgs.nixlore.dev>
-In-Reply-To: <121990@nixpkgs.nixlore.dev>
-References: <121990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.openhomedevice: 1.0.0 -> 2.0.1
+Date: Wed, 02 Jun 2021 23:32:59 +0000
+Message-ID: <122011.c853448810@nixpkgs.nixlore.dev>
+In-Reply-To: <122011@nixpkgs.nixlore.dev>
+References: <122011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122011#issuecomment-853448810
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I have cherry-picked this change into my staging tree, thank you!
