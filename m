@@ -1,42 +1,45 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/36] goreleaser: 0.166.0 -> 0.166.2
-Date: Wed, 02 Jun 2021 02:50:43 +0000
-Message-ID: <125321.patch.5d64abee44f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/36] python3Packages.pymata-express: 1.19 -> 1.20
+Date: Wed, 02 Jun 2021 02:50:44 +0000
+Message-ID: <125321.patch.15aa45fe70ff@nixpkgs.nixlore.dev>
 In-Reply-To: <125321@nixpkgs.nixlore.dev>
 References: <125321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125321/commits/5d64abee44f4b7b13e16ea910eadcb79c998c2e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125321/commits/15aa45fe70ffc7359623c16c3a76f5e22a8917e2
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/misc/goreleaser/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pymata-express/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/goreleaser/default.nix b/pkgs/tools/misc/goreleaser/default.nix
-index fb7bb2f9648d..a5c3fbad32d9 100644
---- a/pkgs/tools/misc/goreleaser/default.nix
-+++ b/pkgs/tools/misc/goreleaser/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/development/python-modules/pymata-express/default.nix b/pkgs/development/python-modules/pymata-express/default.nix
+index 1a50a91a3092..69d7585e8a5d 100644
+--- a/pkgs/development/python-modules/pymata-express/default.nix
++++ b/pkgs/development/python-modules/pymata-express/default.nix
+@@ -2,20 +2,19 @@
+ , buildPythonPackage
+ , fetchFromGitHub
+ , pyserial
+-, pytestCheckHook
+ , pythonOlder
+ }:
  
- buildGoModule rec {
-   pname = "goreleaser";
--  version = "0.166.0";
-+  version = "0.166.2";
+ buildPythonPackage rec {
+   pname = "pymata-express";
+-  version = "1.19";
++  version = "1.20";
+   disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
-     owner = "goreleaser";
+     owner = "MrYsLab";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-4D8KiTGuiJ0y1w3NdWcOs5q61kuIIZ49ys18wMb3fXI=";
-+    sha256 = "sha256-+8hh4BR6sTpQyNeiaXgcp/ezPptvbZESky6VAAg1dfI=";
+-    sha256 = "0gfjmqcxwsnfjgll6ql5xd1n3xp4klf4fcaajaivh053i02p0a79";
++    sha256 = "sha256-spYmd+Cb7Ej5FmniuJYAVVmq0mhOz5fu4+2UUXctRWs=";
    };
  
--  vendorSha256 = "sha256-UI/cz9xZYi6BU/4MK/Qup55Kc1yv6DQHCEJM/I5oMec=";
-+  vendorSha256 = "sha256-PkSvdpP9SuftxdcZMA5xG1zSb87e1Ui/oX+HdLBEW0E=";
- 
-   buildFlagsArray = [
-     "-ldflags="
+   propagatedBuildInputs = [ pyserial ];
