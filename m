@@ -1,46 +1,41 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] cacert: fix blacklist
-Date: Wed, 02 Jun 2021 09:18:47 +0000
-Message-ID: <125346.patch.1edf0c52f870@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] cacert: 3.57 -> 3.60
+Date: Wed, 02 Jun 2021 09:18:48 +0000
+Message-ID: <125346.patch.c617658898d8@nixpkgs.nixlore.dev>
 In-Reply-To: <125346@nixpkgs.nixlore.dev>
 References: <125346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125346/commits/1edf0c52f87044e2f5b16739ddd88f32241ebf42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125346/commits/c617658898d8edef22cb74fbc0cb1c9fa57e3373
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's broken under Python 3, ironically due to the patch we're carrying.
-Fix it, and add a test to check it works.
-
-Fixes #93230.
-
-(cherry picked from commit b1f9e9c25935b3fbc02c23331315b75d8e43cc93)
+(cherry picked from commit 11d63553084076be269bd27ecd96e00561d78191)
 ---
- pkgs/data/misc/cacert/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/data/misc/cacert/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
-index 0545c0e5efae..1f4a8c461392 100644
+index 1f4a8c461392..6e532df0949d 100644
 --- a/pkgs/data/misc/cacert/default.nix
 +++ b/pkgs/data/misc/cacert/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, fetchurl, nss, python3
- , blacklist ? []
-+, includeEmail ? false
+@@ -18,7 +18,7 @@ let
+     sha256 = "1d4q27j1gss0186a5m8bs5dk786w07ccyq0qi6xmd2zr1a8q16wy";
+   };
  
- # Used for tests only
- , runCommand
-@@ -41,6 +42,10 @@ stdenv.mkDerivation {
-     EOF
+-  version = "3.57";
++  version = "3.60";
+   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
+ in
  
-     cat ${certdata2pem} > certdata2pem.py
-+    ${optionalString includeEmail ''
-+      # Disable CAs used for mail signing
-+      substituteInPlace certdata2pem.py --replace \[\'CKA_TRUST_EMAIL_PROTECTION\'\] '''
-+    ''}
-   '';
+@@ -27,7 +27,7 @@ stdenv.mkDerivation {
  
-   buildPhase = ''
+   src = fetchurl {
+     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/nss-${version}.tar.gz";
+-    sha256 = "55a86c01be860381d64bb4e5b94eb198df9b0f098a8af0e58c014df398bdc382";
++    sha256 = "hKvVV1q4dMU65RG9Rh5dCGjRobOE7kB1MVTN0dWQ/j0=";
+   };
+ 
+   outputs = [ "out" "unbundled" ];
