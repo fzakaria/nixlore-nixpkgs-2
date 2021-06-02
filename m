@@ -1,15 +1,26 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport staging-21.05] curl: add patches for CVE-2021-22897, CVE-2021-22898 & CVE-2021-22901
-Date: Wed, 02 Jun 2021 15:12:13 +0000
-Message-ID: <125309.merged.1622646733@nixpkgs.nixlore.dev>
-In-Reply-To: <125309@nixpkgs.nixlore.dev>
-References: <125309@nixpkgs.nixlore.dev>
+Subject: add terminfo output to foot
+Date: Wed, 02 Jun 2021 15:13:07 +0000
+Message-ID: <125390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125309
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125390
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.05 as bbdaa7f504c11b94ab8b8fc2c37fd446c11c046b.
+**Project description**
+The `foot` terminal is already packaged in nixpkgs. As foot uses its own terminfo, this terminfo is needed on any remote servers you connect to using foot. It would be useful to have this terminfo packaged as its own output as with other terminals: alacritty, kitty, rxvt-unicode to name a few.
+
+ping foot maintainer @sternenseemann for feedback 
+
+**Metadata**
+
+* homepage URL: https://codeberg.org/dnkl/foot
+* source URL: https://codeberg.org/dnkl/foot
+* license: mit
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/125390
