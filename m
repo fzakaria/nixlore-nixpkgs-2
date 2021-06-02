@@ -1,31 +1,32 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] platforms: Enable ftrace support for RISC-V
-Date: Wed, 02 Jun 2021 02:55:23 +0000
-Message-ID: <125323.patch.e2aee93caf06@nixpkgs.nixlore.dev>
-In-Reply-To: <125323@nixpkgs.nixlore.dev>
-References: <125323@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.jackebecker.elixir-ls: init 0.7.0
+Date: Wed, 02 Jun 2021 02:59:29 +0000
+Message-ID: <125324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125323/commits/e2aee93caf067159c18634466c46913b28ec6394
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125324
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Support has landed in mainline for a while.
----
- lib/systems/platforms.nix | 1 -
- 1 file changed, 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/lib/systems/platforms.nix b/lib/systems/platforms.nix
-index 73a61d6d9845..92285346f754 100644
---- a/lib/systems/platforms.nix
-+++ b/lib/systems/platforms.nix
-@@ -486,7 +486,6 @@ rec {
-       baseConfig = "defconfig";
-       DTB = true;
-       extraConfig = ''
--        FTRACE n
-         SERIAL_OF_PLATFORM y
-       '';
-     };
+add vscode-extention elixir-ls
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125324
+base-commit: daf4b5e54ad2f9387c108084b1b765152d2caa22
