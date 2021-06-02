@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qutebrowser: 2.2.2 -> 2.2.3
-Date: Wed, 02 Jun 2021 08:14:36 +0000
-Message-ID: <125289.c852838438@nixpkgs.nixlore.dev>
-In-Reply-To: <125289@nixpkgs.nixlore.dev>
-References: <125289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dockerTools: Fix passthru image tag
+Date: Wed, 02 Jun 2021 08:17:29 +0000
+Message-ID: <125216.c852840470@nixpkgs.nixlore.dev>
+In-Reply-To: <125216@nixpkgs.nixlore.dev>
+References: <125216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125289#issuecomment-852838438
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125216#issuecomment-852840470
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Uhm, looks like adblock doesn't build on darwin, we should only enable that conditionally.
+@GrahamcOfBorg test docker-tools
