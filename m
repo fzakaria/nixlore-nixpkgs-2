@@ -1,31 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/acme: Allow using lego's built-in web server
-Date: Wed, 02 Jun 2021 01:26:36 +0000
-Message-ID: <125256.rc643587704@nixpkgs.nixlore.dev>
-In-Reply-To: <125256.rc643575196@nixpkgs.nixlore.dev>
-References: <125256@nixpkgs.nixlore.dev> <125256.rc643575196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] procs: 0.11.4 -> 0.11.8
+Date: Wed, 02 Jun 2021 01:34:30 +0000
+Message-ID: <125314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125256#discussion_r643587704
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125314
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/acme.nix b/nixos/modules/security/acme.nix
-> @@ -268,6 +269,8 @@ let
->              ${data.postRun}
->            fi
->          '');
-> +      } // optionalAttrs (!useDns && data.webroot == null) {
-> +        AmbientCapabilities = "CAP_NET_BIND_SERVICE";
+###### Motivation for this change
 
-> Our implementation of the HTTP-01 challenge follows redirects, up to 10 redirects deep. It only accepts redirects to “http:” or “https:”, and only to ports 80 or 443.
+New upstream release
 
-(https://letsencrypt.org/docs/challenge-types/)
+###### Things done
 
-So it's basically reverse proxying lego (requires local networking) or serving a static directory (requires file/directory permissions), got it. Guess we should expose the http.port as an option then, given that it would default to `:80` and that likely wouldn't work with other webservers in place.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
-    --http.port value            Set the port and interface to use for HTTP based challenges to listen on.Supported: interface:port or :port. (default: ":80")
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125314
+base-commit: 126db3381e1bd3a793591181209f7a9d242ff782
