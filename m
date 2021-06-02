@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mblaze: fix mcom to use file utility.
-Date: Mon, 31 May 2021 01:01:55 +0000
-Message-ID: <94881.c851101427@nixpkgs.nixlore.dev>
-In-Reply-To: <94881@nixpkgs.nixlore.dev>
-References: <94881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Explicitly require Polkit in the libvirtd module in the form of an assertion
+Date: Wed, 02 Jun 2021 16:05:02 +0000
+Message-ID: <94926.c853154278@nixpkgs.nixlore.dev>
+In-Reply-To: <94926@nixpkgs.nixlore.dev>
+References: <94926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94881#issuecomment-851101427
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94926#issuecomment-853154278
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #125015 for `release-21.05`.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
