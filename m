@@ -1,41 +1,34 @@
-From: "happysalada" <raphael@megzari.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.vspacecode.whichkey: init 0.8.5
-Date: Wed, 02 Jun 2021 02:54:51 +0000
-Message-ID: <125322.patch.34cc856645a4@nixpkgs.nixlore.dev>
-In-Reply-To: <125322@nixpkgs.nixlore.dev>
-References: <125322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] platforms: Update RISC-V kernel configs
+Date: Wed, 02 Jun 2021 02:55:21 +0000
+Message-ID: <125323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125322/commits/34cc856645a49f82c6d1c9210ddede20ccc1d765
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125323
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index b95f5735da43..4e7713bdc5fd 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -1153,6 +1153,18 @@ let
-         };
-       };
- 
-+      VSpaceCode.whichkey = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "whichkey";
-+          publisher = "VSpaceCode";
-+          version = "0.8.5";
-+          sha256 = "sha256-p5fukIfk/tZFQrkf6VuT4fjmeGtKAqHDh6r6ky847ks=";
-+        };
-+        meta = {
-+          license = lib.licenses.mit;
-+        };
-+      };
-+
-       xaver.clang-format = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "clang-format";
+One of the final pieces to make the whole thing work :)
+
+Tested to boot on QEMU and on HiFive Unmatched ([config](https://github.com/zhaofengli/unmatched-nixos/blob/master/pkgs/linux/default.nix)). You can quickly test with [this script](https://gist.github.com/zhaofengli/275d1a0de14eceba90fd4e399af34b5c). Run the script as root to mount host /nix/store as well as PWD into the VM.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125323
+base-commit: daf4b5e54ad2f9387c108084b1b765152d2caa22
