@@ -1,27 +1,52 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] nixos-vm/tests: Refactor nixos-vm tests
-Date: Thu, 03 Jun 2021 06:34:51 +0000
-Message-ID: <125418.rc644522372@nixpkgs.nixlore.dev>
-In-Reply-To: <125418.rc644510832@nixpkgs.nixlore.dev>
-References: <125418@nixpkgs.nixlore.dev> <125418.rc644510832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydra: init at 1.10.2
+Date: Thu, 03 Jun 2021 06:35:38 +0000
+Message-ID: <125466.c853608721@nixpkgs.nixlore.dev>
+In-Reply-To: <125466@nixpkgs.nixlore.dev>
+References: <125466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125418#discussion_r644522372
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125466#issuecomment-853608721
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/lib/driver.py b/nixos/lib/test-driver/lib/driver.py
-> @@ -0,0 +1,256 @@
-> [...]
-> +def test_script() -> None:
-> +    exec(os.environ["testScript"])
-> +
-> +
-> +class Driver():
-> +    def __init__(self, machine_class, log, vm_scripts, keep_vm_state,
-> +                 configure_python_repl=id,
-> +                 machine_config_modifier=lambda x: x):
+Result of `nixpkgs-review pr 125466` at f8a18f13 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-id isn't the identity function even though it _does_ work in this case
+  1 package built successfully:
+
+- hydra
+
+  1 suggestion:
+
+- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
+
+`buildFlags` cannot contain spaces, please use `buildFlagsArray` in Bash.
+
+Near pkgs/applications/misc/hydra/default.nix:18:3:
+```
+   |
+18 |   buildFlags = [ "-tags sqlite" ];
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 125466` at f8a18f13 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- hydra
+
+  1 suggestion:
+
+- error: no-flags-spaces <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-flags-spaces.md>
+
+`buildFlags` cannot contain spaces, please use `buildFlagsArray` in Bash.
+
+Near pkgs/applications/misc/hydra/default.nix:18:3:
+```
+   |
+18 |   buildFlags = [ "-tags sqlite" ];
+   |   ^
+```
