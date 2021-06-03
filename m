@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] feat/ Added nb
-Date: Thu, 03 Jun 2021 19:34:43 +0000
-Message-ID: <100019.c854124757@nixpkgs.nixlore.dev>
-In-Reply-To: <100019@nixpkgs.nixlore.dev>
-References: <100019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python: gatt: new package
+Date: Thu, 03 Jun 2021 19:34:49 +0000
+Message-ID: <99669.c854124809@nixpkgs.nixlore.dev>
+In-Reply-To: <99669@nixpkgs.nixlore.dev>
+References: <99669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100019#issuecomment-854124757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99669#issuecomment-854124809
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
