@@ -1,19 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grype: 0.12.1 -> 0.13.0
-Date: Thu, 03 Jun 2021 07:32:11 +0000
-Message-ID: <125384.c853647770@nixpkgs.nixlore.dev>
-In-Reply-To: <125384@nixpkgs.nixlore.dev>
-References: <125384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Adding TypeDB
+Date: Thu, 03 Jun 2021 07:32:35 +0000
+Message-ID: <125350.rc644555557@nixpkgs.nixlore.dev>
+In-Reply-To: <125350.patch.a774de59a858@nixpkgs.nixlore.dev>
+References: <125350@nixpkgs.nixlore.dev> <125350.patch.a774de59a858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125384#issuecomment-853647770
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125350#discussion_r644555557
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125384` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/typedb/default.nix b/pkgs/servers/typedb/default.nix
+> @@ -0,0 +1,99 @@
+> +{ stdenv, lib, openjdk,typedbHome ? "~/.typedb_home", fetchzip, fetchurl}:
 
-  1 package built:
+```suggestion
+{ stdenv, lib, openjdk, system, typedbHome ? "~/.typedb_home", fetchzip, fetchurl}:
+```
 
-- grype
+Needed below.
