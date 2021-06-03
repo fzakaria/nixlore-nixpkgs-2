@@ -1,17 +1,30 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_factorio:_1.1.32_=E2=86=92_1.1.34?=
-Date: Thu, 03 Jun 2021 16:30:18 +0000
-Message-ID: <125523.c854008007@nixpkgs.nixlore.dev>
-In-Reply-To: <125523@nixpkgs.nixlore.dev>
-References: <125523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] perl.perl-cross-src: 2021-03-21 -> 1.3.6
+Date: Thu, 03 Jun 2021 16:31:18 +0000
+Message-ID: <125182.r675496802@nixpkgs.nixlore.dev>
+In-Reply-To: <125182@nixpkgs.nixlore.dev>
+References: <125182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125523#issuecomment-854008007
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125182#pullrequestreview-675496802
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't merge and also appears to break the build.
+Approved.
 
-In general, we leave the experimental build there even if it matches stable so people can just leave it in their system configs and get updated whenever there's an update (I actually have a cronjob that updates a branch with Factorio changes, but I haven't automated creating a PR for it)
+LGTM
+
+```
+$ $(nix-build -A pkgsCross.aarch64-multiplatform.perldevel)/bin/perl -V | head
+Summary of my perl5 (revision 5 version 35 subversion 0) configuration:
+   
+  Platform:
+    osname=linux
+    osvers=current
+    archname=aarch64-linux
+
+```
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
