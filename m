@@ -1,29 +1,32 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ivan-tkatchev" <ivan-tkatchev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.meteo-lt-pkg: 0.7.3 -> 0.7.4
-Date: Sun, 13 Dec 2026 20:56:22 +0000
-Message-ID: <601152.c7680209566@nixpkgs.nixlore.dev>
-In-Reply-To: <601152@nixpkgs.nixlore.dev>
-References: <601152@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rhdf5: fix build (#125101)
+Date: Thu, 03 Jun 2021 19:31:37 +0000
+Message-ID: <125556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601152#issuecomment-7680209566
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125556
+X-GitHub-Login: ivan-tkatchev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+###### Motivation for this change
+Fixes build of rhdf5 R library. (#125101)
 
-Command: `nixpkgs-review pr 601152`
-Commit: `e90ffd8389bf6e9a567aaecab06f1681dbfe2af5`
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
-
-  ✅ 3 packages built:
-
-- python314Packages.meteo-lt-pkg
-- python313Packages.meteo-lt-pkg
-- tests.home-assistant-components.meteo_lt
+GitHub: https://github.com/NixOS/nixpkgs/pull/125556
+base-commit: bd1630ed0a688bd02129d3a9e687f5ac89dc9d49
