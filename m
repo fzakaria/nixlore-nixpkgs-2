@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-folder2channel: init
-Date: Wed, 02 Jun 2021 16:04:43 +0000
-Message-ID: <101524.c853153981@nixpkgs.nixlore.dev>
-In-Reply-To: <101524@nixpkgs.nixlore.dev>
-References: <101524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix 32 bit mysql mariadb test using MyRocks
+Date: Thu, 03 Jun 2021 19:34:38 +0000
+Message-ID: <101504.c854124703@nixpkgs.nixlore.dev>
+In-Reply-To: <101504@nixpkgs.nixlore.dev>
+References: <101504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101524#issuecomment-853153981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101504#issuecomment-854124703
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
