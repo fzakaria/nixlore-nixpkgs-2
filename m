@@ -1,36 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.homematicip: 1.0.0 -> 1.0.1
-Date: Thu, 03 Jun 2021 21:53:20 +0000
-Message-ID: <125574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.homematicip: 1.0.0 -> 1.0.1
+Date: Thu, 03 Jun 2021 21:53:21 +0000
+Message-ID: <125574.patch.16cb8cb7294e@nixpkgs.nixlore.dev>
+In-Reply-To: <125574@nixpkgs.nixlore.dev>
+References: <125574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125574/commits/16cb8cb7294e4252b8169d2431c434d51324baed
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.0.1
-
-Change log: https://github.com/coreGreenberet/homematicip-rest-api/releases/tag/1.0.1
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/51407
-- Target Home Assistant release: 2021.8.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125574
-base-commit: 5579dbbfcbe0ce141e19810967b006f5ee5c59be
+ pkgs/development/python-modules/homematicip/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/homematicip/default.nix b/pkgs/development/python-modules/homematicip/default.nix
+index c8cc21278b66..9c15cecf5ef3 100644
+--- a/pkgs/development/python-modules/homematicip/default.nix
++++ b/pkgs/development/python-modules/homematicip/default.nix
+@@ -16,14 +16,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "homematicip";
+-  version = "1.0.0";
++  version = "1.0.1";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "coreGreenberet";
+     repo = "homematicip-rest-api";
+     rev = version;
+-    sha256 = "0bgvrjcf10kiqqkbl56sxx3jydd722b08q2j9c8sxpk0qdrmrinv";
++    sha256 = "sha256-AvZfcFvtn90FXJ8iRpNE2qNMYLYrXNSnDPfuh7IK3ck=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -53,6 +53,7 @@ buildPythonPackage rec {
+     "test_pluggable_switch_measuring"
+     "test_rotary_handle_sensor"
+     "test_security_group"
++    "test_security_zone"
+     "test_shutter_device"
+     "test_smoke_detector"
+     "test_switching_group"
