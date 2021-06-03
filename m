@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "kini" <kini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installation Iso dropping into grub prompt on boot
-Date: Thu, 03 Jun 2021 15:24:55 +0000
-Message-ID: <123376.c853955379@nixpkgs.nixlore.dev>
-In-Reply-To: <123376@nixpkgs.nixlore.dev>
-References: <123376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.requests: patch in CA bundles
+Date: Thu, 03 Jun 2021 15:24:57 +0000
+Message-ID: <123318.c853955393@nixpkgs.nixlore.dev>
+In-Reply-To: <123318@nixpkgs.nixlore.dev>
+References: <123318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123376#issuecomment-853955379
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123318#issuecomment-853955393
+X-GitHub-Login: kini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nixpk.gs/pr-tracker.html?pr=125508 for people wondering about status
+@FRidh Could you please take a look? Thanks.
