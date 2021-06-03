@@ -1,122 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform_0_15: 0.15.4 -> 0.15.5
-Date: Thu, 03 Jun 2021 01:23:17 +0000
-Message-ID: <125438.c853489603@nixpkgs.nixlore.dev>
-In-Reply-To: <125438@nixpkgs.nixlore.dev>
-References: <125438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tzdata: 2020f -> 2021a
+Date: Thu, 03 Jun 2021 01:30:16 +0000
+Message-ID: <125440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125438#issuecomment-853489603
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125440
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125438` at f953a604 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package built successfully:
+Update tzdata to newest release.
 
-- terraform_0_15
+Enable tests in python3Packages.backports-zoneinfo package by setting PYTHONTPATH and including `python3Packages.tzdata` (https://zoneinfo.readthedocs.io/en/latest/zoneinfo.html#envvar-PYTHONTZPATH)
 
-  5 suggestions:
+###### Things done
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:154:17:
-```
-    |
-154 |     patches = [ ./provider-path.patch ];
-    |                 ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:170:17:
-```
-    |
-170 |     patches = [ ./provider-path-0_15.patch ];
-    |                 ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:143:9:
-```
-    |
-143 |         (fetchpatch {
-    |         ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:142:9:
-```
-    |
-142 |         ./provider-path.patch
-    |         ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:162:17:
-```
-    |
-162 |     patches = [ ./provider-path.patch ];
-    |                 ^
-```
---------
-
-Result of `nixpkgs-review pr 125438` at f953a604 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- terraform_0_15
-
-  5 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:142:9:
-```
-    |
-142 |         ./provider-path.patch
-    |         ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:154:17:
-```
-    |
-154 |     patches = [ ./provider-path.patch ];
-    |                 ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:143:9:
-```
-    |
-143 |         (fetchpatch {
-    |         ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:162:17:
-```
-    |
-162 |     patches = [ ./provider-path.patch ];
-    |                 ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:170:17:
-```
-    |
-170 |     patches = [ ./provider-path-0_15.patch ];
-    |                 ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125440
+base-commit: b18e90bf2707875ea7afd2fb36bddce09a5ce488
