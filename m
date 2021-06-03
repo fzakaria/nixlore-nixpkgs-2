@@ -1,19 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] php: php upgrades
-Date: Thu, 03 Jun 2021 22:54:36 +0000
-Message-ID: <125513.r675795081@nixpkgs.nixlore.dev>
-In-Reply-To: <125513@nixpkgs.nixlore.dev>
-References: <125513@nixpkgs.nixlore.dev>
+Subject: Re: Polybar fails to build
+Date: Thu, 03 Jun 2021 23:08:17 +0000
+Message-ID: <125551.c854242978@nixpkgs.nixlore.dev>
+In-Reply-To: <125551@nixpkgs.nixlore.dev>
+References: <125551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125513#pullrequestreview-675795081
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125551#issuecomment-854242978
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-`nixpkgs-review` reveals no (new) breakage, nixos x86_64 & macos 10.15
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+builds for me. update your channels
