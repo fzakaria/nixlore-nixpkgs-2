@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_12.compiler-rt: fix build on darwin
-Date: Thu, 03 Jun 2021 09:56:22 +0000
-Message-ID: <125472.c853745555@nixpkgs.nixlore.dev>
-In-Reply-To: <125472@nixpkgs.nixlore.dev>
-References: <125472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-21.05] nixos/tests/test-driver: add shell_interact
+Date: Thu, 03 Jun 2021 09:58:15 +0000
+Message-ID: <125475.c853746742@nixpkgs.nixlore.dev>
+In-Reply-To: <125475@nixpkgs.nixlore.dev>
+References: <125475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125472#issuecomment-853745555
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125475#issuecomment-853746742
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Before anyone asks, IIRC Phabricator doesn't support stable downloads for patches.
+I'd like to backport this as it only adds a new API method for testing framework, which shouldn't break anything.
