@@ -1,38 +1,76 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3packages.meteoalertapi: init at 0.1.8
-Date: Thu, 03 Jun 2021 20:18:48 +0000
-Message-ID: <125559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3packages.meteoalertapi: init at 0.1.8
+Date: Thu, 03 Jun 2021 20:18:49 +0000
+Message-ID: <125559.patch.ccdea38d354f@nixpkgs.nixlore.dev>
+In-Reply-To: <125559@nixpkgs.nixlore.dev>
+References: <125559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125559/commits/ccdea38d354fc0af488a679604a754861b128044
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python wrapper for MeteoAlarm.org
-
-https://github.com/rolfberkenbosch/meteoalert-api
-
-This is a Home Assistant dependency.
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/51383
-- Target Home Assistant release: current (only dependency update, no code changes)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125559
-base-commit: b73c304dce1593a279a683094d7ccfc07c4fa3b8
+ .../python-modules/meteoalertapi/default.nix  | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/meteoalertapi/default.nix
+
+diff --git a/pkgs/development/python-modules/meteoalertapi/default.nix b/pkgs/development/python-modules/meteoalertapi/default.nix
+new file mode 100644
+index 000000000000..6ad2fae98688
+--- /dev/null
++++ b/pkgs/development/python-modules/meteoalertapi/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++, requests
++, xmltodict
++}:
++
++buildPythonPackage rec {
++  pname = "meteoalertapi";
++  version = "0.1.8";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "rolfberkenbosch";
++    repo = "meteoalert-api";
++    rev = "v${version}";
++    sha256 = "1l66vsd77g5hqkp2c3qrrxz4mr7liwq96apg8km80qyqsjmma9yy";
++  };
++
++  propagatedBuildInputs = [
++    requests
++    xmltodict
++  ];
++
++  # Tests require network access
++  doCheck = false;
++
++  pythonImportsCheck = [ "meteoalertapi" ];
++
++  meta = with lib; {
++    description = "Python wrapper for MeteoAlarm.org";
++    homepage = "https://github.com/rolfberkenbosch/meteoalert-api";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f8743eeed35e..999e56b74dd6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4301,6 +4301,8 @@ in {
+ 
+   metar = callPackage ../development/python-modules/metar { };
+ 
++  meteoalertapi = callPackage ../development/python-modules/meteoalertapi { };
++
+   mezzanine = callPackage ../development/python-modules/mezzanine { };
+ 
+   micawber = callPackage ../development/python-modules/micawber { };
