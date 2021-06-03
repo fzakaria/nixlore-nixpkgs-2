@@ -1,19 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql_14: init at beta 1
-Date: Thu, 03 Jun 2021 10:52:55 +0000
-Message-ID: <125456.rc644692294@nixpkgs.nixlore.dev>
-In-Reply-To: <125456.patch.285fa468b19d@nixpkgs.nixlore.dev>
-References: <125456@nixpkgs.nixlore.dev> <125456.patch.285fa468b19d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.keras-tuner : init at 1.0.2
+Date: Thu, 03 Jun 2021 10:53:07 +0000
+Message-ID: <125202.rc644692451@nixpkgs.nixlore.dev>
+In-Reply-To: <125202.patch.da96817564f1@nixpkgs.nixlore.dev>
+References: <125202@nixpkgs.nixlore.dev> <125202.patch.da96817564f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125456#discussion_r644692294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125202#discussion_r644692451
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -19636,6 +19636,7 @@ in
->      postgresql_11
+> diff --git a/pkgs/development/python-modules/keras-tuner/default.nix b/pkgs/development/python-modules/keras-tuner/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    requests
+> +    tabulate
+> +    terminaltables
+> +    tensorflow_2
+> +    tensorflow-tensorboard_2
+> +  ];
+> +  checkInputs = [
+> +    pytest
 
-Maybe we want to drop some older version(s)?
+```suggestion
+```
