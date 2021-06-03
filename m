@@ -1,36 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ergo: 4.0.11 -> 4.0.12
-Date: Thu, 03 Jun 2021 16:06:12 +0000
-Message-ID: <125522.patch.16da0a6e6a50@nixpkgs.nixlore.dev>
-In-Reply-To: <125522@nixpkgs.nixlore.dev>
-References: <125522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.37.4 -> 0.37.5
+Date: Thu, 03 Jun 2021 16:06:15 +0000
+Message-ID: <125518.c853987153@nixpkgs.nixlore.dev>
+In-Reply-To: <125518@nixpkgs.nixlore.dev>
+References: <125518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125522/commits/16da0a6e6a505181426b9386638fc4018f6e0f4c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125518#issuecomment-853987153
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/ergo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 125518` at 14abe127 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/blockchains/ergo/default.nix b/pkgs/applications/blockchains/ergo/default.nix
-index 4f61be7dcee5..8b8ff3f48ba4 100644
---- a/pkgs/applications/blockchains/ergo/default.nix
-+++ b/pkgs/applications/blockchains/ergo/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ergo";
--  version = "4.0.11";
-+  version = "4.0.12";
- 
-   src = fetchurl {
-     url = "https://github.com/ergoplatform/ergo/releases/download/v${version}/ergo-${version}.jar";
--    sha256 = "sha256-GzpYwytkWZBEIVmsOmK5RTJ7lPUfDeC1204FbK4O+XQ=";
-+    sha256 = "sha256-cIMaCouzuI7UQ6UY4caGcTzA+Xp7vLdoOwIfGG+ahsU=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+  1 package built successfully:
+
+- dnsproxy
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/networking/dnsproxy/default.nix:21:5:
+```
+   |
+21 |     license = licenses.gpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 125518` at 14abe127 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- dnsproxy
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/networking/dnsproxy/default.nix:21:5:
+```
+   |
+21 |     license = licenses.gpl3;
+   |     ^
+```
