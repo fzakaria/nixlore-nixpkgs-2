@@ -1,53 +1,94 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/34] python3Packages.bravia-tv: 1.0.8 -> 1.0.11
-Date: Thu, 03 Jun 2021 01:44:47 +0000
-Message-ID: <125445.patch.5a819352ad66@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/34] python3Packages.gios: init at 1.0.1
+Date: Thu, 03 Jun 2021 01:44:48 +0000
+Message-ID: <125445.patch.115316892792@nixpkgs.nixlore.dev>
 In-Reply-To: <125445@nixpkgs.nixlore.dev>
 References: <125445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125445/commits/5a819352ad668f08fc06b8aa558c5878fa1ec78c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125445/commits/11531689279217163f89c6d50240e7b04599547b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/bravia-tv/default.nix          | 15 ++++++++++-----
- 1 file changed, 10 insertions(+), 5 deletions(-)
+ .../python-modules/gios/default.nix           | 55 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 57 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gios/default.nix
 
-diff --git a/pkgs/development/python-modules/bravia-tv/default.nix b/pkgs/development/python-modules/bravia-tv/default.nix
-index 15f292953b67..849f7e0b0a73 100644
---- a/pkgs/development/python-modules/bravia-tv/default.nix
-+++ b/pkgs/development/python-modules/bravia-tv/default.nix
-@@ -1,20 +1,25 @@
--{ lib, fetchFromGitHub, buildPythonPackage, isPy27, requests }:
+diff --git a/pkgs/development/python-modules/gios/default.nix b/pkgs/development/python-modules/gios/default.nix
+new file mode 100644
+index 000000000000..71aae7b66ad9
+--- /dev/null
++++ b/pkgs/development/python-modules/gios/default.nix
+@@ -0,0 +1,55 @@
 +{ lib
++, aiohttp
++, aioresponses
 +, buildPythonPackage
 +, fetchFromGitHub
++, pytest-asyncio
++, pytest-error-for-skips
++, pytestCheckHook
 +, pythonOlder
-+, requests
 +}:
++
++buildPythonPackage rec {
++  pname = "gios";
++  version = "1.0.1";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "bieniu";
++    repo = pname;
++    rev = version;
++    sha256 = "031z5j1j961pcw8s4ajj5z2xn2jxb2hyfn3x3bxbaagwl9a5qkvn";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++  ];
++
++  checkInputs = [
++    aioresponses
++    pytest-asyncio
++    pytest-error-for-skips
++    pytestCheckHook
++  ];
++
++  postPatch = ''
++    substituteInPlace setup.cfg \
++      --replace "--cov --cov-report term-missing " ""
++    substituteInPlace setup.py \
++      --replace "pytest-runner" ""
++  '';
++
++  disabledTests = [
++    # Test requires network access
++    "test_invalid_station_id"
++  ];
++
++  pythonImportsCheck = [ "gios" ];
++
++  meta = with lib; {
++    description = "Python client for getting air quality data from GIOS";
++    homepage = "https://github.com/bieniu/gios";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c59c142713ae..bda7bf671851 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2786,6 +2786,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "bravia-tv";
--  version = "1.0.8";
--  disabled = isPy27;
-+  version = "1.0.11";
-+  disabled = pythonOlder "3.6";
+   gin-config = callPackage ../development/python-modules/gin-config { };
  
-   src = fetchFromGitHub {
-     owner = "dcnielsen90";
-     repo = "python-bravia-tv";
-     rev = "v${version}";
--    sha256 = "0djwy4z1y173q3mnbngp754yrwzmm6h3x0rshvrvd64b78x1bsmp";
-+    sha256 = "sha256-g47bDd5bZl0jad3o6T1jJLcnZj8nx944kz3Vxv8gD2U=";
-   };
++  gios = callPackage ../development/python-modules/gios { };
++
+   gipc = callPackage ../development/python-modules/gipc { };
  
-   propagatedBuildInputs = [ requests ];
- 
--  # package does not include tests
-+  # Package does not include tests
-   doCheck = false;
- 
-   pythonImportsCheck = [ "bravia_tv" ];
+   git-annex-adapter =
