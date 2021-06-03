@@ -1,15 +1,27 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] libgweather: 3.36.1 -> 3.36.2
-Date: Thu, 03 Jun 2021 04:41:06 +0000
-Message-ID: <125398.c853556758@nixpkgs.nixlore.dev>
-In-Reply-To: <125398@nixpkgs.nixlore.dev>
-References: <125398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openrgb: init
+Date: Thu, 03 Jun 2021 04:42:53 +0000
+Message-ID: <125413.rc644479517@nixpkgs.nixlore.dev>
+In-Reply-To: <125413.rc644353446@nixpkgs.nixlore.dev>
+References: <125413@nixpkgs.nixlore.dev> <125413.rc644353446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125398#issuecomment-853556758
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125413#discussion_r644479517
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-closed / re-open to restart CI
+> diff --git a/nixos/modules/hardware/openrgb.nix b/nixos/modules/hardware/openrgb.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +      OpenRGB support. Will install udev rules to allow for more devices
+> +      to be shown, and optionally run OpenRGB as a server.
+> +    '';
+> +
+> +    package = mkOption {
+> +      type = types.package;
+> +      default = pkgs.openrgb;
+> +      description = "The port the OpenRGB server will listen.";
+
+yes, it is
