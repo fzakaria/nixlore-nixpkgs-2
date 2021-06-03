@@ -1,39 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] vocal: fix build
-Date: Thu, 03 Jun 2021 16:27:53 +0000
-Message-ID: <125515.c854006385@nixpkgs.nixlore.dev>
-In-Reply-To: <125515@nixpkgs.nixlore.dev>
-References: <125515@nixpkgs.nixlore.dev>
+Subject: Re: flutter: 2.0.3 -> 2.2.1
+Date: Thu, 03 Jun 2021 16:27:57 +0000
+Message-ID: <125365.c854006435@nixpkgs.nixlore.dev>
+In-Reply-To: <125365@nixpkgs.nixlore.dev>
+References: <125365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125515#issuecomment-854006385
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125365#issuecomment-854006435
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125515` at c1227015 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- vocal
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/audio/vocal/default.nix:89:5:
-```
-   |
-89 |     maintainers = with maintainers; [ ];
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 125515` at c1227015 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- vocal
+Yes @NANASHI0X74, unfortunately we need to migrate the dart derivation to something similar to how flutter derivation works ATM, using an `mkFlutter` where you can easily build flutter specifying a version. So for now, you need to bump the dart derivation as well
