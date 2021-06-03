@@ -1,32 +1,31 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/release-notes: Fix link to GNOME 40 release notes
-Date: Thu, 03 Jun 2021 17:15:40 +0000
-Message-ID: <125537.patch.a68195190263@nixpkgs.nixlore.dev>
-In-Reply-To: <125537@nixpkgs.nixlore.dev>
-References: <125537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] tdesktop: 2.7.4 -> 2.7.5
+Date: Thu, 03 Jun 2021 17:16:54 +0000
+Message-ID: <125538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125537/commits/a681951902631d20e439fc60f53100967ba1cc72
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125538
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
----
- nixos/doc/manual/release-notes/rl-2105.xml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+closes: https://github.com/NixOS/nixpkgs/issues/125533
 
-diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
-index d76d7446e6b2..487b69041828 100644
---- a/nixos/doc/manual/release-notes/rl-2105.xml
-+++ b/nixos/doc/manual/release-notes/rl-2105.xml
-@@ -56,7 +56,7 @@
-     <itemizedlist>
-      <listitem>
-       <para>
--        Gnome: 3.36 -> 3.40, see its <link xlink:href="https://help.gnome.org/misc/release-notes/3.40/">release notes</link>
-+        GNOME: 3.36 -> 40, see its <link xlink:href="https://help.gnome.org/misc/release-notes/40.0/">release notes</link>
-       </para>
-      </listitem>
-      <listitem>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125538
+base-commit: 1e5e12d73532d926f43f0ecec6869d40f0cbc77c
