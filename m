@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gsl: 2.6 -> 2.7
-Date: Thu, 03 Jun 2021 02:53:44 +0000
-Message-ID: <125453.patch.e5e91af069e8@nixpkgs.nixlore.dev>
-In-Reply-To: <125453@nixpkgs.nixlore.dev>
-References: <125453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi.packages.inputstream-adaptive: 2.6.14 -> 2.6.16
+Date: Thu, 03 Jun 2021 02:56:39 +0000
+Message-ID: <125154.merged.1622688999@nixpkgs.nixlore.dev>
+In-Reply-To: <125154@nixpkgs.nixlore.dev>
+References: <125154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125453/commits/e5e91af069e8f0e2f9e21ab59f0c2f38c3aafe79
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125154
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gsl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/gsl/default.nix b/pkgs/development/libraries/gsl/default.nix
-index 2dc47a93be3c..fc5f689e0d90 100644
---- a/pkgs/development/libraries/gsl/default.nix
-+++ b/pkgs/development/libraries/gsl/default.nix
-@@ -1,11 +1,11 @@
- { fetchurl, lib, stdenv }:
- 
- stdenv.mkDerivation rec {
--  name = "gsl-2.6";
-+  name = "gsl-2.7";
- 
-   src = fetchurl {
-     url = "mirror://gnu/gsl/${name}.tar.gz";
--    sha256 = "1a460zj9xmbgvcymkdhqh313c4l29mn9cffbi5vf33x3qygk70mp";
-+    sha256 = "sha256-77vzeF2g5TA4vnkHUAYotGYVLbw8FzqH3hteui4jYCs=";
-   };
- 
-   preConfigure = if (lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11" && stdenv.isDarwin) then ''
+Merged into master as 789ffa23afd11dceb629beff5d6207c1f8d43f56.
