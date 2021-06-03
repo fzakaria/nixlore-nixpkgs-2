@@ -1,15 +1,15 @@
-From: "Hyzual" <Hyzual@users.noreply.github.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dgoss: init at 0.3.16
-Date: Thu, 03 Jun 2021 17:48:51 +0000
-Message-ID: <124077.c854063131@nixpkgs.nixlore.dev>
-In-Reply-To: <124077@nixpkgs.nixlore.dev>
-References: <124077@nixpkgs.nixlore.dev>
+Subject: Re: nixos-unstable: console.font not applied; systemd-vconsole-setup fails
+Date: Thu, 03 Jun 2021 18:32:16 +0000
+Message-ID: <124170.c854088305@nixpkgs.nixlore.dev>
+In-Reply-To: <124170@nixpkgs.nixlore.dev>
+References: <124170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124077#issuecomment-854063131
-X-GitHub-Login: Hyzual
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124170#issuecomment-854088305
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review !
+This should be fixed with https://github.com/NixOS/nixpkgs/pull/124971. Please reopen if there is still an issue.
