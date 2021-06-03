@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treesitter: include CXX headers compiling with clang Darwin
-Date: Thu, 03 Jun 2021 19:40:27 +0000
-Message-ID: <125100.c854128275@nixpkgs.nixlore.dev>
-In-Reply-To: <125100@nixpkgs.nixlore.dev>
-References: <125100@nixpkgs.nixlore.dev>
+Subject: Re: greenclip is broken on 21.05
+Date: Thu, 03 Jun 2021 19:42:30 +0000
+Message-ID: <125228.c854129436@nixpkgs.nixlore.dev>
+In-Reply-To: <125228@nixpkgs.nixlore.dev>
+References: <125228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125100#issuecomment-854128275
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125228#issuecomment-854129436
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, could you either squash your commits or prefix the second one with the package name (treesitter) too?
+backported in https://github.com/NixOS/nixpkgs/pull/125433
