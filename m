@@ -1,29 +1,33 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "jonascarpay" <jonascarpay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Update python3Packages.{markupsafe,jinja2,itsdangerous,werkzeug,flask,click}
-Date: Thu, 03 Jun 2021 01:32:29 +0000
-Message-ID: <125414.rc644421775@nixpkgs.nixlore.dev>
-In-Reply-To: <125414.rc644266145@nixpkgs.nixlore.dev>
-References: <125414@nixpkgs.nixlore.dev> <125414.rc644266145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] blender: 2.92.0 -> 2.93.0
+Date: Thu, 03 Jun 2021 01:32:52 +0000
+Message-ID: <125442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125414#discussion_r644421775
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125442
+X-GitHub-Login: jonascarpay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/click/default.nix b/pkgs/development/python-modules/click/default.nix
-> @@ -1,20 +1,33 @@
-> [...]
->    pname = "click";
-> -  version = "7.1.2";
-> +  version = "8.0.1";
->  
->    src = fetchPypi {
->      inherit pname version;
-> -    sha256 = "d2b5255c7c6349bc1bd1e59e08cd12acbbd63ce649f2588755783aa94dfb6b1a";
-> +    sha256 = "0ymdyf37acq4qxh038q0xx44qgj6y2kf0jd0ivvix6qij88w214c";
+###### Motivation for this change
 
-I would probably make that case, but I don't feel strongly enough about it to hold up this particular PR.
+Blender has released 2.93, which is intended for LTS support.
+Build-wise, the only real change is that it now requires python 3.9.
 
-Whether there's a policy or not, my de facto understanding was that ``fetchPypi`` sources use the PyPi Sha256, based on many auto-updates that it seems @FRidh does. I'm fine with it as-is for this PR
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125442
+base-commit: 928ed6f2c76fdb6552864f31d22b11d871f9a245
