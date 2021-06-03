@@ -1,15 +1,31 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitRepo: Add import to ssl module to avoid runtime error
-Date: Thu, 03 Jun 2021 11:46:16 +0000
-Message-ID: <125373.c853807680@nixpkgs.nixlore.dev>
-In-Reply-To: <125373@nixpkgs.nixlore.dev>
-References: <125373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] logseq: 0.0.16 -> 0.1.3
+Date: Thu, 03 Jun 2021 11:46:54 +0000
+Message-ID: <125489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125373#issuecomment-853807680
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125489
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@otavio You are totally correct. I've fixed it in commit https://github.com/wizeman/nixpkgs/commit/90dfe330d4a6ef4c46fc64fb4cc31c1566f05126 and verified it to work correctly. Thanks!
+###### Motivation for this change
+upgrade logseq: 0.0.16 -> 0.1.3, which needs upgrade electron_11 to electron_12.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125489
+base-commit: 3791538f1d4665c38cbe324d784f8a476840588a
