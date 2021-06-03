@@ -1,31 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Adding TypeDB
-Date: Thu, 03 Jun 2021 15:37:27 +0000
-Message-ID: <125350.rc644900965@nixpkgs.nixlore.dev>
-In-Reply-To: <125350.patch.a774de59a858@nixpkgs.nixlore.dev>
-References: <125350@nixpkgs.nixlore.dev> <125350.patch.a774de59a858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vgmstream: init at r1050-3738-g7cfa1f29
+Date: Thu, 03 Jun 2021 15:38:24 +0000
+Message-ID: <125492.rc644902204@nixpkgs.nixlore.dev>
+In-Reply-To: <125492.rc644847897@nixpkgs.nixlore.dev>
+References: <125492@nixpkgs.nixlore.dev> <125492.rc644847897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125350#discussion_r644900965
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125492#discussion_r644902204
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/typedb/default.nix b/pkgs/servers/typedb/default.nix
-> @@ -0,0 +1,97 @@
-> [...]
-> +        url = "https://github.com/vaticle/typedb/releases/download/2.1.1/typedb-all-windows-2.1.1.zip";
-> +        sha256 = "0vd66gfshkg697z07nhy957mwqzlli4r4pmn67hx58n9mkg024kq";
-> +      };
-> +      dir = "typedb-all-windows-${typedbVersion}";
-> +    };
-> +  };
-> +
-> +  currentSystem = systems.${system} or throw "unsupported system ${system}";
+> diff --git a/pkgs/applications/audio/vgmstream/default.nix b/pkgs/applications/audio/vgmstream/default.nix
+> @@ -0,0 +1,36 @@
+> +{ stdenv, lib, fetchFromGitHub, cmake, pkg-config
+> +, mpg123, ffmpeg, libvorbis, libao, jansson
+> +}:
+> +stdenv.mkDerivation rec {
+> +  pname   = "vgmstream";
+> +  version = "r1050-3738-g7cfa1f29";
 
-My bad. I always get this wrong. `x . y or z` is tighter than function application.
-
-```suggestion
-  currentSystem = systems.${system} or (throw "unsupported system ${system}");
-```
+That's not a tag, that's a `git describe` on the latest commit at time of submission (also coincidentally the name that's used for tags). Users are expected to use the nightlies from the website.
