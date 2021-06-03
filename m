@@ -1,33 +1,52 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] python3Packages.websockets: add patch for CVE-2021-33880
-Date: Thu, 03 Jun 2021 21:16:03 +0000
-Message-ID: <125567@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.websockets: add patch for CVE-2021-33880
+Date: Thu, 03 Jun 2021 21:16:04 +0000
+Message-ID: <125567.patch.a1446cc63db7@nixpkgs.nixlore.dev>
+In-Reply-To: <125567@nixpkgs.nixlore.dev>
+References: <125567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125567
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125567/commits/a1446cc63db75aadf0bb1bb156b706d395163e06
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This is a bit of an odd one because it's actually a _forward_ port of #125098 to 21.05. Why? Because I fully expected #123283 to make it in to 21.05, but now that doesn't look like it's going to happen.
+this is a reintroduction of CVE-2018-1000518 which i had been calling
+CVE-2018-1000518-redux before it got its own CVE assigned
 
-So here's the patch from 20.09.
+(cherry picked from commit aba83e7f878d6c48e781a3934a79f98b072bb659)
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(yes, a forward cherry-pick because i fully expected the websockets
+9.1 to make it into 21.05)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125567
-base-commit: 86d8a4876235f9600439401efad8b957ea3a5c26
+ pkgs/development/python-modules/websockets/default.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/pkgs/development/python-modules/websockets/default.nix b/pkgs/development/python-modules/websockets/default.nix
+index eeb12bd5b75b..c979b97be695 100644
+--- a/pkgs/development/python-modules/websockets/default.nix
++++ b/pkgs/development/python-modules/websockets/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , fetchFromGitHub
++, fetchpatch
+ , buildPythonPackage
+ , pythonOlder
+ , pytest
+@@ -17,6 +18,15 @@ buildPythonPackage rec {
+     sha256 = "05jbqcbjg50ydwl0fijhdlqcq7fl6v99kjva66kmmzzza7vwa872";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2021-33880.patch";
++      url = "https://github.com/aaugustin/websockets/commit/547a26b685d08cac0aa64e5e65f7867ac0ea9bc0.patch";
++      excludes = [ "docs/changelog.rst" ];
++      sha256 = "1wgsvza53ga8ldrylb3rqc17yxcrchwsihbq6i6ldpycq83q5akq";
++    })
++  ];
++
+   disabled = pythonOlder "3.3";
+ 
+   # Tests fail on Darwin with `OSError: AF_UNIX path too long`
