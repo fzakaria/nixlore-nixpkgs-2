@@ -1,31 +1,63 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prometheus-script-exporter: init at 1.2.0
-Date: Thu, 03 Jun 2021 21:44:03 +0000
-Message-ID: <125573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prometheus-script-exporter: init at 1.2.0
+Date: Thu, 03 Jun 2021 21:44:04 +0000
+Message-ID: <125573.patch.d83bd16a2eab@nixpkgs.nixlore.dev>
+In-Reply-To: <125573@nixpkgs.nixlore.dev>
+References: <125573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125573/commits/d83bd16a2eab64e3e1b67cd5689807ec844450ba
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add prometheus script exporter: https://github.com/adhocteam/script_exporter
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125573
-base-commit: 114f9bccb527383bb4064ee88af3aa3530153246
+ .../monitoring/prometheus/script-exporter.nix | 25 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/servers/monitoring/prometheus/script-exporter.nix
+
+diff --git a/pkgs/servers/monitoring/prometheus/script-exporter.nix b/pkgs/servers/monitoring/prometheus/script-exporter.nix
+new file mode 100644
+index 000000000000..d0806b6c5fa4
+--- /dev/null
++++ b/pkgs/servers/monitoring/prometheus/script-exporter.nix
+@@ -0,0 +1,25 @@
++{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
++
++buildGoModule rec {
++  pname = "script_exporter";
++  version = "1.2.0";
++
++  src = fetchFromGitHub {
++    owner = "adhocteam";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "t/xgRalcHxEcT1peU1ePJUItD02rQdfz1uWpXDBo6C0=";
++  };
++
++  vendorSha256 = "Hs1SNpC+t1OCcoF3FBgpVGkhR97ulq6zYhi8BQlgfVc=";
++
++  passthru.tests = { inherit (nixosTests.prometheus-exporters) script; };
++
++  meta = with lib; {
++    description = "Shell script prometheus exporter";
++    homepage = "https://github.com/adhocteam/script_exporter";
++    license = licenses.mit;
++    maintainers = with maintainers; [ Flakebi ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 88e6731df859..5cdce3509045 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19701,6 +19701,7 @@ in
+   prometheus-redis-exporter = callPackage ../servers/monitoring/prometheus/redis-exporter.nix { };
+   prometheus-rabbitmq-exporter = callPackage ../servers/monitoring/prometheus/rabbitmq-exporter.nix { };
+   prometheus-rtl_433-exporter = callPackage ../servers/monitoring/prometheus/rtl_433-exporter.nix { };
++  prometheus-script-exporter = callPackage ../servers/monitoring/prometheus/script-exporter.nix { };
+   prometheus-smokeping-prober = callPackage ../servers/monitoring/prometheus/smokeping-prober.nix { };
+   prometheus-snmp-exporter = callPackage ../servers/monitoring/prometheus/snmp-exporter.nix { };
+   prometheus-statsd-exporter = callPackage ../servers/monitoring/prometheus/statsd-exporter.nix { };
