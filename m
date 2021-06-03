@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snapcast: 0.24.0 -> 0.25.0
-Date: Thu, 03 Jun 2021 18:41:53 +0000
-Message-ID: <125532.merged.1622745713@nixpkgs.nixlore.dev>
-In-Reply-To: <125532@nixpkgs.nixlore.dev>
-References: <125532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild --fast: Don't imply --show-trace
+Date: Thu, 03 Jun 2021 18:44:26 +0000
+Message-ID: <125535.r675618442@nixpkgs.nixlore.dev>
+In-Reply-To: <125535@nixpkgs.nixlore.dev>
+References: <125535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125532
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125535#pullrequestreview-675618442
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 64f125424841bb8242623f9e42673b973f2bdaf4.
+Approved.
+
+Reviewed-by: ryantm <ryantm@users.noreply.github.com>
