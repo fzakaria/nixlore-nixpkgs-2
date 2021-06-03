@@ -1,27 +1,23 @@
 From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.notify-py: fix build on Darwin
-Date: Thu, 03 Jun 2021 02:30:43 +0000
-Message-ID: <120289.rc644440057@nixpkgs.nixlore.dev>
-In-Reply-To: <120289.rc619559389@nixpkgs.nixlore.dev>
-References: <120289@nixpkgs.nixlore.dev> <120289.rc619559389@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jun 2021 02:32:56 +0000
+Message-ID: <120289.c853514394@nixpkgs.nixlore.dev>
+In-Reply-To: <120289@nixpkgs.nixlore.dev>
+References: <120289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120289#discussion_r644440057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120289#issuecomment-853514394
 X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/notify-py/default.nix b/pkgs/development/python-modules/notify-py/default.nix
-> @@ -1,33 +1,38 @@
-> [...]
->  
-> -  checkPhase = ''
-> -    pytest
-> +  # Tests search for "afplay" binary which is built in to MacOS and not available in nixpkgs
-> +  preCheck = ''
-> +    mkdir $TMP/bin
-> +    cp /usr/bin/afplay $TMP/bin
-> +    export PATH="$TMP/bin:$PATH"
+Result of `nixpkgs-review pr 120289` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Changed to that method.
+  1 package failed to build:
+
+- python38Packages.toggl-cli
+
+  1 package built:
+
+- python38Packages.notify-py
