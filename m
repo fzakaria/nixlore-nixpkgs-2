@@ -1,32 +1,32 @@
-From: "haskie-lambda" <haskie-lambda@users.noreply.github.com>
+From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Adding TypeDB
-Date: Thu, 03 Jun 2021 11:40:51 +0000
-Message-ID: <125350.rc644720396@nixpkgs.nixlore.dev>
-In-Reply-To: <125350.rc644549296@nixpkgs.nixlore.dev>
-References: <125350@nixpkgs.nixlore.dev> <125350.rc644549296@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] flutter 2.0.3 -> 2.2.1
+Date: Thu, 03 Jun 2021 11:42:12 +0000
+Message-ID: <125488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125350#discussion_r644720396
-X-GitHub-Login: haskie-lambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125488
+X-GitHub-Login: NANASHI0X74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/typedb/default.nix b/pkgs/servers/typedb/default.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +let 
-> +  typedbVersion = "2.1.1";
-> +  typedbDirLinux = "typedb-all-linux-${typedbVersion}";
-> +  typedbDirMac = "typedb-all-mac-${typedbVersion}";
-> +  typedbDirWindows = "typedb-all-windows-${typedbVersion}";
-> +  typedbDir = if stdenv.hostPlatform.isWindows then typedbDirWindows
-> +              else if stdenv.isDarwin          then typedbDirMac
-> +                                               else typedbDirLinux;
+###### Motivation for this change
+upgrade, contains a bugfix that I personally need and some new features I guess :p
 
-However, line 8 throws an error:
-```
-error: attempt to call something which is not a function but a set, at /home/faebl/programming/grakn_haskell/lastStart/nixpkgs/pkgs/servers/typedb/default.nix:28:19
-(use '--show-trace' to show detailed location information)
-```
-why can't I do this 'dynamic selection' from an attribute set here? (see the new code in the commit)
+This is a work in progress... I've updated the patches but realized that apparently to build flutter dart 2.13 is now required, so that will need to bumped from 2.12 as well
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125488
+base-commit: 3ed3aa08840e7c8a67068122e54a3e680f723100
