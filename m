@@ -1,21 +1,22 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] earthly: add missing buildFlags and tags
-Date: Thu, 03 Jun 2021 18:04:04 +0000
-Message-ID: <125530.c854072265@nixpkgs.nixlore.dev>
-In-Reply-To: <125530@nixpkgs.nixlore.dev>
-References: <125530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] RFC42 style knot config
+Date: Thu, 03 Jun 2021 18:06:57 +0000
+Message-ID: <125543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125530#issuecomment-854072265
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125543
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does not work yet, I have an idea why, but can only check when at home *and* kids are sleeping.
+###### Motivation for this change
+An alternative approach to #81460 (closes #81460), using RFC42 style (defining a format) and with tests on the format.
 
-If someone else has time and opportunity to dig into this, please remove the quotes around the image name, rebuild and run an arbitrary example image.
+Currently blocked on the test failing (see commit message de5b12a988e72fa6d4241f2d1d5c11134ab21acd for details)
 
-Even `earthly +foo` should "work". It is fine if it doesn't error because of an invalid reference format.
+cc co-authors @elseym, @Ma27
 
-Just paste error here.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125543
+base-commit: 3edde6562e19698da69a499881e0a2e4f5a497a2
