@@ -1,37 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: setuptools_scm -> setuptools-scm
-Date: Thu, 03 Jun 2021 10:39:40 +0000
-Message-ID: <125477.c853772101@nixpkgs.nixlore.dev>
-In-Reply-To: <125477@nixpkgs.nixlore.dev>
-References: <125477@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] routinator: 0.8.3 -> 0.9.0
+Date: Thu, 03 Jun 2021 10:45:07 +0000
+Message-ID: <125479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125477#issuecomment-853772101
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125479
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125477` at 1bd18da7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Upgrade to [0.9.0](https://github.com/NLnetLabs/routinator/releases/tag/0.9.0).
 
-  3 packages failed to build:
+###### Things done
 
-- dyndnsc <https://gist.github.com/9f52992517b2bae32c44d568ae7c6a1d>
-- python38Packages.pytest-console-scripts <https://gist.github.com/61315c4952e85f42b9b77e9981873fe6>
-- python39Packages.pytest-console-scripts <https://gist.github.com/05992c434914d7f7a25efb26773cbe20>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 125477` at 1bd18da7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages failed to build:
-
-- dyndnsc <https://gist.github.com/1613fb7e65ba3105e3ae08076536b325>
-- python38Packages.pytest-console-scripts <https://gist.github.com/34288ead06e6f6aaee4cf1347265df6a>
-- python39Packages.pytest-console-scripts <https://gist.github.com/b79e9e45ace03cf9e8cf7c1af777cd07>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125479
+base-commit: 6d0f8c801534c9f8f90daa385ddf010692bab310
