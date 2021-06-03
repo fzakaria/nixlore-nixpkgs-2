@@ -1,42 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "marin-m" <marin-m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildGoModule: Introduce ldflags argument
-Date: Thu, 03 Jun 2021 16:59:24 +0000
-Message-ID: <125520.c854030639@nixpkgs.nixlore.dev>
-In-Reply-To: <125520@nixpkgs.nixlore.dev>
-References: <125520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] songrec: init at 0.1.8
+Date: Thu, 03 Jun 2021 17:01:04 +0000
+Message-ID: <125243.c854031678@nixpkgs.nixlore.dev>
+In-Reply-To: <125243@nixpkgs.nixlore.dev>
+References: <125243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125520#issuecomment-854030639
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125243#issuecomment-854031678
+X-GitHub-Login: marin-m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125520` at be257e24 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages marked as broken and skipped:
-
-- gb-backup
-- linuxPackages_testing_bcachefs.oci-seccomp-bpf-hook
-- secretscanner
-
-  696 packages skipped due to time constraints:
-
-- _3mux
-- act
-- age
-- air
-- alertmanager-bot
-- alertmanager-irc-relay
-- amass
-- amfora
-- antibody
-- archiver
-- ...
-
-  4 packages built successfully:
-
-- nixopsUnstable
-- poetry
-- rmfuse
-- yj
+Looks good to me. Thanks!
