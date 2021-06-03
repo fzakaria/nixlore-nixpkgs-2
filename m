@@ -1,15 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: earthly is missing some compile time flags
-Date: Thu, 03 Jun 2021 15:22:11 +0000
-Message-ID: <125463.c853953559@nixpkgs.nixlore.dev>
-In-Reply-To: <125463@nixpkgs.nixlore.dev>
-References: <125463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] fcitx5*: update fcitx5 and its addons
+Date: Thu, 03 Jun 2021 15:22:31 +0000
+Message-ID: <125374.r675409207@nixpkgs.nixlore.dev>
+In-Reply-To: <125374@nixpkgs.nixlore.dev>
+References: <125374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125463#issuecomment-853953559
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125374#pullrequestreview-675409207
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-okay i will when i make it
+Approved.
+
+diff LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
