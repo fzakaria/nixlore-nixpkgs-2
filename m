@@ -1,89 +1,31 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.nettigo-air-monitor: init at 0.2.6
-Date: Thu, 03 Jun 2021 13:27:04 +0000
-Message-ID: <125497.patch.65693820a98d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] home-assistant: update component-packages
+Date: Thu, 03 Jun 2021 13:27:05 +0000
+Message-ID: <125497.patch.76ccb3595e0d@nixpkgs.nixlore.dev>
 In-Reply-To: <125497@nixpkgs.nixlore.dev>
 References: <125497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125497/commits/65693820a98d667874a14424a9ff8bb59fce5eb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125497/commits/76ccb3595e0ddba04d11a1d65bbc43b97475b135
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../nettigo-air-monitor/default.nix           | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/nettigo-air-monitor/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/nettigo-air-monitor/default.nix b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
-new file mode 100644
-index 000000000000..9cf8618bb301
---- /dev/null
-+++ b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
-@@ -0,0 +1,50 @@
-+{ lib
-+, aiohttp
-+, aioresponses
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytest-asyncio
-+, pytest-error-for-skips
-+, pytestCheckHook
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "nettigo-air-monitor";
-+  version = "0.2.6";
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "bieniu";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0zs14g02m1ahyrhl2ihk74fp390g4672r1jjiaawmkxrvib07dvp";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+  ];
-+
-+  checkInputs = [
-+    aioresponses
-+    pytest-asyncio
-+    pytest-error-for-skips
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "pytest-runner" ""
-+    substituteInPlace setup.cfg \
-+      --replace "--cov --cov-report term-missing " ""
-+  '';
-+
-+  pythonImportsCheck = [ "nettigo_air_monitor" ];
-+
-+  meta = with lib; {
-+    description = "Python module to get air quality data from Nettigo Air Monitor devices";
-+    homepage = "https://github.com/bieniu/nettigo-air-monitor";
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e4e072dce936..9c153c5b246f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4596,6 +4596,8 @@ in {
- 
-   netifaces = callPackage ../development/python-modules/netifaces { };
- 
-+  nettigo-air-monitor = callPackage ../development/python-modules/nettigo-air-monitor { };
-+
-   networkx = callPackage ../development/python-modules/networkx { };
- 
-   neuron-mpi = pkgs.neuron-mpi.override { inherit python; };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 06d4d195dd7f..4954330b8a86 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -544,7 +544,7 @@
+     "mystrom" = ps: with ps; [ aiohttp-cors python-mystrom ];
+     "mythicbeastsdns" = ps: with ps; [ ]; # missing inputs: mbddns
+     "nad" = ps: with ps; [ nad-receiver ];
+-    "nam" = ps: with ps; [ ]; # missing inputs: nettigo-air-monitor
++    "nam" = ps: with ps; [ nettigo-air-monitor ];
+     "namecheapdns" = ps: with ps; [ defusedxml ];
+     "nanoleaf" = ps: with ps; [ pynanoleaf ];
+     "neato" = ps: with ps; [ aiohttp-cors pybotvac ];
