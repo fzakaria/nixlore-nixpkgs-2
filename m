@@ -1,15 +1,27 @@
-From: "ckauhaus" <ckauhaus@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 101: htmldoc-1.8.29: 1 advisory [9.8]
-Date: Wed, 02 Jun 2021 09:52:03 +0000
-Message-ID: <120384.closed.1622627523@nixpkgs.nixlore.dev>
-In-Reply-To: <120384@nixpkgs.nixlore.dev>
-References: <120384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.notify-py: fix build on Darwin
+Date: Thu, 03 Jun 2021 02:30:43 +0000
+Message-ID: <120289.rc644440057@nixpkgs.nixlore.dev>
+In-Reply-To: <120289.rc619559389@nixpkgs.nixlore.dev>
+References: <120289@nixpkgs.nixlore.dev> <120289.rc619559389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120384
-X-GitHub-Login: ckauhaus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120289#discussion_r644440057
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/notify-py/default.nix b/pkgs/development/python-modules/notify-py/default.nix
+> @@ -1,33 +1,38 @@
+> [...]
+>  
+> -  checkPhase = ''
+> -    pytest
+> +  # Tests search for "afplay" binary which is built in to MacOS and not available in nixpkgs
+> +  preCheck = ''
+> +    mkdir $TMP/bin
+> +    cp /usr/bin/afplay $TMP/bin
+> +    export PATH="$TMP/bin:$PATH"
+
+Changed to that method.
