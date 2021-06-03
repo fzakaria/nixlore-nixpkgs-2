@@ -1,23 +1,28 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: build in release mode instead of debug mode
-Date: Thu, 03 Jun 2021 14:26:48 +0000
-Message-ID: <125505.rc644840944@nixpkgs.nixlore.dev>
-In-Reply-To: <125505.patch.23f7568839df@nixpkgs.nixlore.dev>
-References: <125505@nixpkgs.nixlore.dev> <125505.patch.23f7568839df@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] picotool: init at 1.0.1
+Date: Thu, 03 Jun 2021 14:27:53 +0000
+Message-ID: <125501.rc644841971@nixpkgs.nixlore.dev>
+In-Reply-To: <125501.patch.be267abcad87@nixpkgs.nixlore.dev>
+References: <125501@nixpkgs.nixlore.dev> <125501.patch.be267abcad87@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125505#discussion_r644840944
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125501#discussion_r644841971
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
-> @@ -65,6 +65,7 @@ stdenv.mkDerivation rec {
->    ];
->  
->    cmakeFlags = [
-> +    "-DCMAKE_BUILD_TYPE=Release"
->      "-DKEEPASSXC_BUILD_TYPE=Release"
+> diff --git a/pkgs/development/tools/picotool/default.nix b/pkgs/development/tools/picotool/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    rev = version;
+> +    sha256 = "1k5j742sj91akdrgnd3wa5csqb638dgaz0c09zsr22fcqz0qhzig";
+> +  };
+> +
+> +  pico-sdk = fetchFromGitHub {
+> +    owner = "raspberrypi";
+> +    repo = "pico-sdk";
+> +    name = "pico-sdk";
 
-Why do we need both?
+```suggestion
+```
