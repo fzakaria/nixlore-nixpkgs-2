@@ -1,33 +1,19 @@
-From: "arcnmx" <arcnmx@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] poco: propagate required build inputs
-Date: Thu, 03 Jun 2021 06:19:50 +0000
-Message-ID: <125468.patch.c7c49f8bc93d@nixpkgs.nixlore.dev>
-In-Reply-To: <125468@nixpkgs.nixlore.dev>
-References: <125468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.reason-native: init 2020-07-18-a33f152
+Date: Thu, 03 Jun 2021 06:21:29 +0000
+Message-ID: <125427.rc644515683@nixpkgs.nixlore.dev>
+In-Reply-To: <125427.patch.a3194b32c5a8@nixpkgs.nixlore.dev>
+References: <125427@nixpkgs.nixlore.dev> <125427.patch.a3194b32c5a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125468/commits/c7c49f8bc93dbf6eba7c02ea6a2ff5ffc4f5b5bc
-X-GitHub-Login: arcnmx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125427#discussion_r644515683
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-make sure poco's cmake scripts can find them
----
- pkgs/development/libraries/poco/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/ocaml-modules/reason-native/default.nix b/pkgs/development/ocaml-modules/reason-native/default.nix
+> @@ -0,0 +1,183 @@
+> +{ lib, fetchFromGitHub, buildDunePackage, ocamlPackages }:
 
-diff --git a/pkgs/development/libraries/poco/default.nix b/pkgs/development/libraries/poco/default.nix
-index 8f963bb366a9..24dfdd5c490c 100644
---- a/pkgs/development/libraries/poco/default.nix
-+++ b/pkgs/development/libraries/poco/default.nix
-@@ -12,7 +12,8 @@ stdenv.mkDerivation rec {
- 
-   nativeBuildInputs = [ cmake pkg-config ];
- 
--  buildInputs = [ zlib pcre expat sqlite openssl unixODBC libmysqlclient ];
-+  buildInputs = [ expat sqlite openssl unixODBC libmysqlclient ];
-+  propagatedBuildInputs = [ zlib pcre ];
- 
-   MYSQL_DIR = libmysqlclient;
-   MYSQL_INCLUDE_DIR = "${MYSQL_DIR}/include/mysql";
+Since this is part of `ocamlPackages`, you should take each OCaml dependency as a separate argument (instead of the whole `ocamlPackages` set).
