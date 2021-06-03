@@ -1,21 +1,30 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] lasso: Fix signature verification in AuthnResponse messages
-Date: Thu, 03 Jun 2021 21:03:10 +0000
-Message-ID: <125560.r675721602@nixpkgs.nixlore.dev>
-In-Reply-To: <125560@nixpkgs.nixlore.dev>
-References: <125560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mastodon: 3.4.0 -> 3.4.1
+Date: Thu, 03 Jun 2021 21:07:54 +0000
+Message-ID: <125565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125560#pullrequestreview-675721602
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125565
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+[Release notes](https://github.com/tootsuite/mastodon/releases/tag/v3.4.1)
 
-`nixpkgs-review` happy for me, nixos x86_64. Should all be effectively the same as 21.05 so :+1:
+If I understand the release notes correctly, no additional action is needed when upgrading from 3.4.0
 
-Except of course we don't seem to have `mod_auth_mellon` in 20.09, which was our route to testing this better. So I guess this is the best we can do.
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125565
+base-commit: 1e5e12d73532d926f43f0ecec6869d40f0cbc77c
