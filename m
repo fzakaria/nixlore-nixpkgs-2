@@ -1,27 +1,31 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Adding TypeDB
-Date: Thu, 03 Jun 2021 07:32:58 +0000
-Message-ID: <125350.rc644555804@nixpkgs.nixlore.dev>
-In-Reply-To: <125350.patch.a774de59a858@nixpkgs.nixlore.dev>
-References: <125350@nixpkgs.nixlore.dev> <125350.patch.a774de59a858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grype: 0.12.1 -> 0.13.0
+Date: Thu, 03 Jun 2021 07:33:18 +0000
+Message-ID: <125384.r674964383@nixpkgs.nixlore.dev>
+In-Reply-To: <125384@nixpkgs.nixlore.dev>
+References: <125384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125350#discussion_r644555804
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125384#pullrequestreview-674964383
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/typedb/default.nix b/pkgs/servers/typedb/default.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +  typedbVersion = "2.1.1";
-> +  typedbDirLinux = "typedb-all-linux-${typedbVersion}";
-> +  typedbDirMac = "typedb-all-mac-${typedbVersion}";
-> +  typedbDirWindows = "typedb-all-windows-${typedbVersion}";
-> +  typedbDir = if stdenv.hostPlatform.isWindows then typedbDirWindows
-> +              else if stdenv.isDarwin          then typedbDirMac
-> +                                               else typedbDirLinux;
-> +  linuxSrc = builtins.fetchTarball {
+Approved.
 
-Unused.
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/125384#issuecomment-853647770)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-125384]$ ./results/grype/bin/grype 
+Error: 
+Usage:
+  grype [IMAGE] [flags]
+[...]
+```
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
