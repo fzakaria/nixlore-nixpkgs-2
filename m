@@ -1,17 +1,15 @@
-From: "davidak" <davidak@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't set console font in 21.05
-Date: Thu, 03 Jun 2021 18:31:17 +0000
-Message-ID: <125521.c854087760@nixpkgs.nixlore.dev>
-In-Reply-To: <125521@nixpkgs.nixlore.dev>
-References: <125521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdesktop: 2.7.4 -> 2.7.5
+Date: Thu, 03 Jun 2021 18:31:26 +0000
+Message-ID: <125538.c854087850@nixpkgs.nixlore.dev>
+In-Reply-To: <125538@nixpkgs.nixlore.dev>
+References: <125538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125521#issuecomment-854087760
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125538#issuecomment-854087850
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your report.
-
-This is probably already fixed with https://github.com/NixOS/nixpkgs/pull/124971.
+interesting, both I and ofborg were able to build it.
