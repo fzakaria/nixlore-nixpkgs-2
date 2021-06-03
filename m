@@ -1,27 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Adding TypeDB
-Date: Thu, 03 Jun 2021 15:44:21 +0000
-Message-ID: <125350.rc644908871@nixpkgs.nixlore.dev>
-In-Reply-To: <125350.rc644549296@nixpkgs.nixlore.dev>
-References: <125350@nixpkgs.nixlore.dev> <125350.rc644549296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openimageio2: add giflib dependency
+Date: Thu, 03 Jun 2021 15:47:24 +0000
+Message-ID: <125258.merged.1622735244@nixpkgs.nixlore.dev>
+In-Reply-To: <125258@nixpkgs.nixlore.dev>
+References: <125258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125350#discussion_r644908871
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125258
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/typedb/default.nix b/pkgs/servers/typedb/default.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +let 
-> +  typedbVersion = "2.1.1";
-> +  typedbDirLinux = "typedb-all-linux-${typedbVersion}";
-> +  typedbDirMac = "typedb-all-mac-${typedbVersion}";
-> +  typedbDirWindows = "typedb-all-windows-${typedbVersion}";
-> +  typedbDir = if stdenv.hostPlatform.isWindows then typedbDirWindows
-> +              else if stdenv.isDarwin          then typedbDirMac
-> +                                               else typedbDirLinux;
-
-Explained in new comment
+Merged into master as 46cd89039e85c352b547dc4ebc5aaada7155a88e.
