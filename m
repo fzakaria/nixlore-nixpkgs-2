@@ -1,28 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ponyc: 0.38.3 -> 0.41.1
-Date: Thu, 03 Jun 2021 15:19:59 +0000
-Message-ID: <125432.rc644886331@nixpkgs.nixlore.dev>
-In-Reply-To: <125432.patch.ed22a2a78dba@nixpkgs.nixlore.dev>
-References: <125432@nixpkgs.nixlore.dev> <125432.patch.ed22a2a78dba@nixpkgs.nixlore.dev>
+Subject: Re: earthly is missing some compile time flags
+Date: Thu, 03 Jun 2021 15:20:59 +0000
+Message-ID: <125463.c853952493@nixpkgs.nixlore.dev>
+In-Reply-To: <125463@nixpkgs.nixlore.dev>
+References: <125463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125432#discussion_r644886331
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125463#issuecomment-853952493
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-> @@ -24,9 +24,9 @@ stdenv.mkDerivation (rec {
-> [...]
->  
->    ponygbenchmark = fetchurl {
-> -    url = "https://github.com/google/benchmark/archive/v1.5.0.tar.gz";
-> -    sha256 = "06i2cr4rj126m1zfz0x1rbxv1mw1l7a11mzal5kqk56cdrdicsiw";
-> -    name = "v1.5.0.tar.gz";
-> +    url = "https://github.com/google/benchmark/archive/v1.5.2.tar.gz";
-> +    sha256 = "033hgsc76bcii1gwd8hdc7z1iqdnggk4f8cq0hzh98dsjsvxmjyw";
-> +    name = "v1.5.2.tar.gz";
-
-```suggestion
-```
+Do you mind mentioning me in the PR? Sadly GitHub doesn't notify me about mentions of my tickets :(
