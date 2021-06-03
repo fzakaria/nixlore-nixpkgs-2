@@ -1,15 +1,29 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i-pi: init at 2.4.0
-Date: Thu, 03 Jun 2021 11:40:12 +0000
-Message-ID: <125238.merged.1622720412@nixpkgs.nixlore.dev>
-In-Reply-To: <125238@nixpkgs.nixlore.dev>
-References: <125238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pymeteoclimatic: init at 0.0.6
+Date: Thu, 03 Jun 2021 11:40:45 +0000
+Message-ID: <125485.c853804728@nixpkgs.nixlore.dev>
+In-Reply-To: <125485@nixpkgs.nixlore.dev>
+References: <125485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125238
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125485#issuecomment-853804728
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3791538f1d4665c38cbe324d784f8a476840588a.
+Result of `nixpkgs-review pr 125485` at b5b079c2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.pymeteoclimatic
+- python39Packages.pymeteoclimatic
+
+--------
+
+Result of `nixpkgs-review pr 125485` at b5b079c2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.pymeteoclimatic
+- python39Packages.pymeteoclimatic
