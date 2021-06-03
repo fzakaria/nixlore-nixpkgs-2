@@ -1,23 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: 0.0.16 -> 0.1.3
-Date: Thu, 03 Jun 2021 14:33:26 +0000
-Message-ID: <125489.rc644846841@nixpkgs.nixlore.dev>
-In-Reply-To: <125489.patch.8636b19ce649@nixpkgs.nixlore.dev>
-References: <125489@nixpkgs.nixlore.dev> <125489.patch.8636b19ce649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vgmstream: init at r1050-3738-g7cfa1f29
+Date: Thu, 03 Jun 2021 14:34:35 +0000
+Message-ID: <125492.rc644847897@nixpkgs.nixlore.dev>
+In-Reply-To: <125492.patch.f944cc7668d9@nixpkgs.nixlore.dev>
+References: <125492@nixpkgs.nixlore.dev> <125492.patch.f944cc7668d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125489#discussion_r644846841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125492#discussion_r644847897
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -933,7 +933,7 @@ in
->    };
->  
->    logseq = callPackage ../applications/misc/logseq {
-> -    electron = electron_11;
-> +    electron = electron_12;
+> diff --git a/pkgs/applications/audio/vgmstream/default.nix b/pkgs/applications/audio/vgmstream/default.nix
+> @@ -0,0 +1,36 @@
+> +{ stdenv, lib, fetchFromGitHub, cmake, pkg-config
+> +, mpg123, ffmpeg, libvorbis, libao, jansson
+> +}:
+> +stdenv.mkDerivation rec {
+> +  pname   = "vgmstream";
+> +  version = "r1050-3738-g7cfa1f29";
 
-Can we use the latest?
+Are the tags continuously updated?
