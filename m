@@ -1,34 +1,19 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/audio/vgmstream/default.nix
-Date: Thu, 03 Jun 2021 12:18:31 +0000
-Message-ID: <125492.patch.f944cc7668d9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vgmstream: init at r1050-3738-g7cfa1f29
+Date: Thu, 03 Jun 2021 12:18:42 +0000
+Message-ID: <125492.c853825199@nixpkgs.nixlore.dev>
 In-Reply-To: <125492@nixpkgs.nixlore.dev>
 References: <125492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125492/commits/f944cc7668d9f53e6e556f5e968be321e7b6b9ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125492#issuecomment-853825199
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/vgmstream/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/vgmstream/default.nix b/pkgs/applications/audio/vgmstream/default.nix
-index bd2332db9c25..a3518f23984b 100644
---- a/pkgs/applications/audio/vgmstream/default.nix
-+++ b/pkgs/applications/audio/vgmstream/default.nix
-@@ -16,10 +16,7 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ mpg123 ffmpeg libvorbis libao jansson ];
- 
--  ##
--  # There's no nice way to build the audacious plugin without
--  # a circular dependency.
--  ##
-+  # There's no nice way to build the audacious plugin without a circular dependency
-   cmakeFlags = [ "-DBUILD_AUDACIOUS=OFF" ];
- 
-   preConfigure = ''
+  1 package built:
+
+- vgmstream
