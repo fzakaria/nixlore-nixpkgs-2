@@ -1,30 +1,50 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linux_xanmod: 5.12.8 -> 5.12.10
-Date: Thu, 03 Jun 2021 19:24:35 +0000
-Message-ID: <125553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_xanmod: 5.12.8 -> 5.12.10
+Date: Thu, 03 Jun 2021 19:24:36 +0000
+Message-ID: <125553.patch.0e4ade244d0f@nixpkgs.nixlore.dev>
+In-Reply-To: <125553@nixpkgs.nixlore.dev>
+References: <125553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125553/commits/0e4ade244d0f1b01a378aa58c235a1576778c1fd
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125553
-base-commit: f6984fbe37d8a1dfc540aa05a3a95425bfc063f6
+ pkgs/os-specific/linux/kernel/linux-xanmod.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-xanmod.nix b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
+index aa8988fae8e1..fafa0e538102 100644
+--- a/pkgs/os-specific/linux/kernel/linux-xanmod.nix
++++ b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, buildLinux, fetchFromGitHub, ... } @ args:
+ 
+ let
+-  version = "5.12.8";
++  version = "5.12.10";
+   suffix = "xanmod1-cacule";
+ in
+ buildLinux (args // rec {
+@@ -12,16 +12,13 @@ buildLinux (args // rec {
+     owner = "xanmod";
+     repo = "linux";
+     rev = modDirVersion;
+-    sha256 = "sha256-i3exBrEKyTHM2Iq8AJEIHwaw6KJarfcahlm/pPxAhmo=";
+-    extraPostFetch = ''
+-      rm $out/.config
+-    '';
++    sha256 = "sha256-DxWkknL8kgFmdI+jb5chVnWCz6oDKOw6iuT69zDaDNs=";
+   };
+ 
+   extraMeta = {
+     branch = "5.12-cacule";
+     maintainers = with lib.maintainers; [ fortuneteller2k ];
+     description = "Built with custom settings and new features built to provide a stable, responsive and smooth desktop experience";
+-    broken = stdenv.hostPlatform.isAarch64;
++    broken = stdenv.isAarch64;
+   };
+ } // (args.argsOverride or { }))
