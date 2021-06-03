@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgresql: Support include directives
-Date: Thu, 03 Jun 2021 20:34:53 +0000
-Message-ID: <104790.c854160550@nixpkgs.nixlore.dev>
-In-Reply-To: <104790@nixpkgs.nixlore.dev>
-References: <104790@nixpkgs.nixlore.dev>
+Subject: Re: openconnect: hardcoded paths in vpnc script makes resolvconf is always using the fallback
+Date: Thu, 03 Jun 2021 20:35:46 +0000
+Message-ID: <105020.c854161083@nixpkgs.nixlore.dev>
+In-Reply-To: <105020@nixpkgs.nixlore.dev>
+References: <105020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104790#issuecomment-854160550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105020#issuecomment-854161083
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
