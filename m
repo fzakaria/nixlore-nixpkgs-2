@@ -1,65 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiohomekit: 0.2.66 -> 0.2.67
-Date: Thu, 03 Jun 2021 19:00:52 +0000
-Message-ID: <125529.c854104615@nixpkgs.nixlore.dev>
-In-Reply-To: <125529@nixpkgs.nixlore.dev>
-References: <125529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earthly: add missing buildFlags and tags
+Date: Thu, 03 Jun 2021 19:02:45 +0000
+Message-ID: <125530.c854105874@nixpkgs.nixlore.dev>
+In-Reply-To: <125530@nixpkgs.nixlore.dev>
+References: <125530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125529#issuecomment-854104615
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125530#issuecomment-854105874
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fails to build for me.
+works now 
+
 ```
-________________________ test_receiving_events[pyloop] _________________________
-
-pairings = (<aiohomekit.controller.ip.pairing.IpPairing object at 0x7ffff53a90a0>, <aiohomekit.controller.ip.pairing.IpPairing object at 0x7ffff51ec640>)
-
-    async def test_receiving_events(pairings):
-        """
-        Test that can receive events when change happens in another session.
-
-        We set up 2 controllers both with active secure sessions. One
-        subscribes and then other does put() calls.
-
-        This test is currently skipped because accessory server doesnt
-        support events.
-        """
-        left, right = pairings
-
-        event_value = None
-        ev = asyncio.Event()
-
-        def handler(data):
-            print(data)
-            nonlocal event_value
-            event_value = data
-            ev.set()
-
-        # Set where to send events
-        right.dispatcher_connect(handler)
-
-        # Set what events to get
-        await right.subscribe([(1, 9)])
-
-        # Trigger an event by writing a change on the other connection
-        await left.put_characteristics([(1, 9, True)])
-
-        # Wait for event to be received for up to 5s
-        await asyncio.wait_for(ev.wait(), 5)
-
->       assert event_value == {(1, 9): {"value": True}}
-E       AssertionError: assert {} == {(1, 9): {'value': True}}
-E         Right contains 1 more item:
-E         {(1, 9): {'value': True}}
-E         Use -v to get the full diff
-
-tests/test_ip_pairing.py:185: AssertionError
-
-=========================== short test summary info ============================
-FAILED tests/test_ip_pairing.py::test_receiving_events[pyloop] - AssertionErr...
-================= 1 failed, 141 passed, 4 deselected in 13.08s =================
+$ earthly github.com/earthly/hello-world:main+hello
+           buildkitd | Starting buildkit daemon as a docker container (earthly-buildkitd)...
+      buildkitd-pull | Pulling buildkitd image...
+      buildkitd-pull | ...Done
+           buildkitd | ...Done
+             ongoing | internal (5 seconds ago)
+             context | --> git context github.com/earthly/hello-world:main+hello
+      busybox:1.32.0 | --> Load metadata linux/amd64
+g/e/hello-world:main+base | --> FROM busybox:1.32.0
+g/e/hello-world:main+base | [          ] resolve docker.io/library/busybox:1.32.0@sha256:bde48e1751173b709090c2539fdf12d6ba64e88ec7a4301591227ce925f3c678 ... 0%         [██████████] resolve docker.io/library/busybox:1.32.0@sha256:bde48e1751173b709090c2539fdf12d6ba64e88ec7a4301591227ce925f3c678 ... 100%
+g/e/hello-world:main+base | [██████████] sha256:ea97eb0eb3ec0bbe00d90be500431050af63c31dc0706c2e8fb53e16cff7761f ... 100%
+g/e/hello-world:main+base | [██████████] extracting sha256:ea97eb0eb3ec0bbe00d90be500431050af63c31dc0706c2e8fb53e16cff7761f ... 100%
+g/e/hello-world:main+hello | --> RUN echo 'Hello, world!'
+g/e/hello-world:main+hello | Hello, world!
+              output | --> exporting outputs
+              output | [██████████] sending tarballs ... 100%
+=================================== SUCCESS ====================================
 ```
