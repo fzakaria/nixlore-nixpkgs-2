@@ -1,15 +1,39 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gitRepo: Add import to ssl module to avoid runtime error
-Date: Thu, 03 Jun 2021 02:11:23 +0000
-Message-ID: <125373.c853506027@nixpkgs.nixlore.dev>
-In-Reply-To: <125373@nixpkgs.nixlore.dev>
-References: <125373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redis: 6.2.3 -> 6.2.4
+Date: Thu, 03 Jun 2021 02:13:22 +0000
+Message-ID: <125444.c853506682@nixpkgs.nixlore.dev>
+In-Reply-To: <125444@nixpkgs.nixlore.dev>
+References: <125444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125373#issuecomment-853506027
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125444#issuecomment-853506682
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, it seems I've fixed (or at least worked around) the issue in my previous comment with this commit: https://github.com/wizeman/nixpkgs/commit/e0db4913f67d4a5b19cce795780f77b4e5b428c5
+Result of `nixpkgs-review pr 125444` at 313a9020 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built successfully:
+
+- discourse
+- python38Packages.pyres
+- python38Packages.python-redis-lock
+- python39Packages.pyres
+- python39Packages.python-redis-lock
+- redis
+- suricata
+
+--------
+
+Result of `nixpkgs-review pr 125444` at 313a9020 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built successfully:
+
+- discourse
+- python38Packages.pyres
+- python38Packages.python-redis-lock
+- python39Packages.pyres
+- python39Packages.python-redis-lock
+- redis
+- suricata
