@@ -1,30 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Adding TypeDB
-Date: Thu, 03 Jun 2021 07:27:54 +0000
-Message-ID: <125350.rc644552478@nixpkgs.nixlore.dev>
-In-Reply-To: <125350.patch.a774de59a858@nixpkgs.nixlore.dev>
-References: <125350@nixpkgs.nixlore.dev> <125350.patch.a774de59a858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncspot: 0.7.2 -> 0.7.3
+Date: Thu, 03 Jun 2021 07:28:23 +0000
+Message-ID: <125441.c853644879@nixpkgs.nixlore.dev>
+In-Reply-To: <125441@nixpkgs.nixlore.dev>
+References: <125441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125350#discussion_r644552478
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125441#issuecomment-853644879
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/typedb/default.nix b/pkgs/servers/typedb/default.nix
-> @@ -0,0 +1,99 @@
-> [...]
-> +  pname = "typedb";
-> +  version = typedbVersion;
-> +
-> +  src = srcFolder;
-> +
-> +  phases = [ "installPhase" "installCheckPhase" ];
-> +
-> +  buildDepends = [ openjdk ];
+Result of `nixpkgs-review pr 125441` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-```
+  1 package built:
 
-Seems to be unused. `buildDepends` does not have a special meaning in `stdenv`.
+- ncspot
