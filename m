@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "dansbandit" <dansbandit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockerTools: Do not lowercase image tag in buildImage
-Date: Tue, 01 Jun 2021 08:22:27 +0000
-Message-ID: <115491.r672789901@nixpkgs.nixlore.dev>
-In-Reply-To: <115491@nixpkgs.nixlore.dev>
-References: <115491@nixpkgs.nixlore.dev>
+Subject: Re: Update polar-bookshelf to 1.100.14
+Date: Thu, 03 Jun 2021 04:00:32 +0000
+Message-ID: <115163.c853543497@nixpkgs.nixlore.dev>
+In-Reply-To: <115163@nixpkgs.nixlore.dev>
+References: <115163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115491#pullrequestreview-672789901
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/115163#issuecomment-853543497
+X-GitHub-Login: dansbandit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think you forgot the bit in `passthru.imageTag` @NasaGeek
+@noneucat Maybe it's better to create a `polar-bookshelf1` for version 1?
