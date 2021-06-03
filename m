@@ -1,32 +1,31 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libraspberrypi: fix URL
-Date: Thu, 03 Jun 2021 14:13:34 +0000
-Message-ID: <125504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libraspberrypi: fix URL
+Date: Thu, 03 Jun 2021 14:13:35 +0000
+Message-ID: <125504.patch.3915d2fd27e2@nixpkgs.nixlore.dev>
+In-Reply-To: <125504@nixpkgs.nixlore.dev>
+References: <125504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125504/commits/3915d2fd27e2d8a62cff752bd1e4146317c76f31
 X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix non-existent URL.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125504
-base-commit: af0844c7a2992b7d653a879e1cb1f7257e5957c0
+ pkgs/development/libraries/libraspberrypi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/libraspberrypi/default.nix b/pkgs/development/libraries/libraspberrypi/default.nix
+index 8ffe8f488b25..8a8f41981aae 100644
+--- a/pkgs/development/libraries/libraspberrypi/default.nix
++++ b/pkgs/development/libraries/libraspberrypi/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   patches = [
+     (fetchpatch {
+       # https://github.com/raspberrypi/userland/pull/670
+-      url = "https://github.com/raspberrypi/userland/pull/670/commits/37cb44f314ab1209fe2a0a2449ef78893b1e5f62.patch";
++      url = "https://github.com/raspberrypi/userland/commit/37cb44f314ab1209fe2a0a2449ef78893b1e5f62.patch";
+       sha256 = "1fbrbkpc4cc010ji8z4ll63g17n6jl67kdy62m74bhlxn72gg9rw";
+     })
+   ];
