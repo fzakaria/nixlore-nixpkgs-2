@@ -1,32 +1,50 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: NixOS + Steam discussion thread
-Date: Thu, 03 Jun 2021 00:39:41 +0000
-Message-ID: <108598.c853473098@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jun 2021 01:11:29 +0000
+Message-ID: <108598.c853485595@nixpkgs.nixlore.dev>
 In-Reply-To: <108598@nixpkgs.nixlore.dev>
 References: <108598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108598#issuecomment-853473098
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108598#issuecomment-853485595
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The presence of
+I found a workaround:
 
+```diff
+diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+index 44bee8ff11a..75a319db4f5 100644
+--- a/pkgs/games/steam/fhsenv.nix
++++ b/pkgs/games/steam/fhsenv.nix
+@@ -281,7 +281,8 @@ in buildFHSUserEnv rec {
+ 
+     export STEAM_RUNTIME=${if nativeOnly then "0" else "/steamrt"}
+ 
+-    export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/intel_icd.x86_64.json:/usr/share/vulkan/icd.d/intel_icd.i686.json:/usr/share/vulkan/icd.d/lvp_icd.x86_64.json:/usr/share/vulkan/icd.d/lvp_icd.i686.json:/usr/share/vulkan/icd.d/nvidia_icd.json:/usr/share/vulkan/icd.d/nvidia_icd32.json:/usr/share/vulkan/icd.d/radeon_icd.x86_64.json:/usr/share/vulkan/icd.d/radeon_icd.i686.json
++    export VK_ICD_FILENAMES=/nix/store/d6qsiyg6vwfvrzdr0m3vsbirwnzp6yw9-nvidia-x11-460.73.01-5.10.37-lib32/share/vulkan/icd.d/nvidia_icd.json:/nix/store/20g202m9ap5wxrdl7spifv8n2hhnnfcx-nvidia-x11-460.73.01-5.10.37/share/vulkan/icd.d/nvidia_icd.json
+   '' + extraProfile;
+ 
+   runScript = writeScript "steam-wrapper.sh" ''
 ```
-MESA-INTEL: warning: Performance support disabled, consider sysctl dev.i915.perf_stream_paranoid=0
 
-WARNING: lavapipe is not a conformant vulkan implementation, testing use only.
-MESA-INTEL: warning: Performance support disabled, consider sysctl dev.i915.perf_stream_paranoid=0
+Simply removing the line also fixes it:
 
-WARNING: lavapipe is not a conformant vulkan implementation, testing use only.
+```diff
+diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+index 44bee8ff11a..75a319db4f5 100644
+--- a/pkgs/games/steam/fhsenv.nix
++++ b/pkgs/games/steam/fhsenv.nix
+@@ -281,7 +281,8 @@ in buildFHSUserEnv rec {
+ 
+     export STEAM_RUNTIME=${if nativeOnly then "0" else "/steamrt"}
+ 
+-    export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/intel_icd.x86_64.json:/usr/share/vulkan/icd.d/intel_icd.i686.json:/usr/share/vulkan/icd.d/lvp_icd.x86_64.json:/usr/share/vulkan/icd.d/lvp_icd.i686.json:/usr/share/vulkan/icd.d/nvidia_icd.json:/usr/share/vulkan/icd.d/nvidia_icd32.json:/usr/share/vulkan/icd.d/radeon_icd.x86_64.json:/usr/share/vulkan/icd.d/radeon_icd.i686.json
+   '' + extraProfile;
+ 
+   runScript = writeScript "steam-wrapper.sh" ''
 ```
 
-(However these are emitted by Steam, before I click the Play button to launch of the `dota2` binary.)
-
-In the output makes me suspicious that in my hybrid Intel+Nvidia laptop, on 21.05 it tries to use software Vulkan via Mesa somehow instead of Nvidia.
-
-I also found this thread from May, which suggests something in that direction: https://forum.garudalinux.org/t/most-vulkan-applications-broken-due-to-llvmpipe/8599
-
-Is there a way I can force Vulkan to consider Nvidia only?
+The line was introduced recently in PR #114024: https://github.com/NixOS/nixpkgs/pull/114024/files#diff-eb71ed3d7ca411e2ad9a8390f457a0959489417d26e8140ce7e39d35cc439a01R269
