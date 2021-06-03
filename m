@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: asciidoctor: include html5s backend
-Date: Thu, 03 Jun 2021 20:36:04 +0000
-Message-ID: <104831.c854161262@nixpkgs.nixlore.dev>
-In-Reply-To: <104831@nixpkgs.nixlore.dev>
-References: <104831@nixpkgs.nixlore.dev>
+Subject: Re: asciidoctor missing tilt
+Date: Thu, 03 Jun 2021 20:36:05 +0000
+Message-ID: <104815.c854161271@nixpkgs.nixlore.dev>
+In-Reply-To: <104815@nixpkgs.nixlore.dev>
+References: <104815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104831#issuecomment-854161262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104815#issuecomment-854161271
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
