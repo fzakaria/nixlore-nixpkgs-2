@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: timeshift (System restore tool for Linux)
-Date: Wed, 02 Jun 2021 16:06:06 +0000
-Message-ID: <89348.c853155290@nixpkgs.nixlore.dev>
-In-Reply-To: <89348@nixpkgs.nixlore.dev>
-References: <89348@nixpkgs.nixlore.dev>
+Subject: Re: Add support for zfs's mount generator
+Date: Thu, 03 Jun 2021 02:37:27 +0000
+Message-ID: <89396.c853516298@nixpkgs.nixlore.dev>
+In-Reply-To: <89396@nixpkgs.nixlore.dev>
+References: <89396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89348#issuecomment-853155290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89396#issuecomment-853516298
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
