@@ -1,15 +1,21 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [21.05] haskellPackages.greenclip: unbreak
-Date: Thu, 03 Jun 2021 00:30:14 +0000
-Message-ID: <125433.merged.1622680214@nixpkgs.nixlore.dev>
-In-Reply-To: <125433@nixpkgs.nixlore.dev>
-References: <125433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlangR23: 23.3.4.1 -> 23.3.4.2
+Date: Thu, 03 Jun 2021 00:30:27 +0000
+Message-ID: <125430.c853469902@nixpkgs.nixlore.dev>
+In-Reply-To: <125430@nixpkgs.nixlore.dev>
+References: <125430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125433
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125430#issuecomment-853469902
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as e5e05cd00f3b7af22cc1fe69faa8e27419e48748.
+Result of `nixpkgs-review pr 125430` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- elixir_1_8
+- erlangR23
+- rabbitmq-server
