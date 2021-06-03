@@ -1,15 +1,15 @@
-From: "roedals" <roedals@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Explicitly require Polkit in the libvirtd module in the form of an assertion
-Date: Thu, 03 Jun 2021 06:29:08 +0000
-Message-ID: <94926.c853605145@nixpkgs.nixlore.dev>
-In-Reply-To: <94926@nixpkgs.nixlore.dev>
-References: <94926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osm-cli: init at 0.1.0
+Date: Thu, 03 Jun 2021 19:35:01 +0000
+Message-ID: <94748.c854124942@nixpkgs.nixlore.dev>
+In-Reply-To: <94748@nixpkgs.nixlore.dev>
+References: <94748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94926#issuecomment-853605145
-X-GitHub-Login: roedals
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94748#issuecomment-854124942
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, that's a fair point. However, in that case someone else would have to implement it (since I don't have enough motivation to work on this as I'm not even using libvirt at the moment). Although it would be possible to use this until someone else eventually decides to implement non-polkit-based auth.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
