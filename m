@@ -1,31 +1,51 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "Mihai Fufezan" <fufexan@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] helvum: add desktop entry
-Date: Thu, 03 Jun 2021 14:23:14 +0000
-Message-ID: <125506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] helvum: add desktop entry
+Date: Thu, 03 Jun 2021 14:23:15 +0000
+Message-ID: <125506.patch.6db4bb17e7c2@nixpkgs.nixlore.dev>
+In-Reply-To: <125506@nixpkgs.nixlore.dev>
+References: <125506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125506/commits/6db4bb17e7c2b760065e36b96a7aee26da4cc7c7
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add a .desktop entry to Helvum. Icon is not available yet though. This should probably be backported to 21.05.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125506
-base-commit: 6cafa9f06ae51e09341dd344d4aca0b4225dc92c
+ pkgs/applications/audio/helvum/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/audio/helvum/default.nix b/pkgs/applications/audio/helvum/default.nix
+index 1c2acb36f00d..1ecf9c56e861 100644
+--- a/pkgs/applications/audio/helvum/default.nix
++++ b/pkgs/applications/audio/helvum/default.nix
+@@ -1,5 +1,7 @@
+ { lib
+ , fetchFromGitLab
++, makeDesktopItem
++, copyDesktopItems
+ , rustPlatform
+ , pkg-config
+ , clang
+@@ -23,11 +25,19 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoSha256 = "sha256-uNTSU06Fz/ud04K40e98rb7o/uAht0DsiJOXeHX72vw=";
+ 
+-  nativeBuildInputs = [ clang pkg-config ];
++  nativeBuildInputs = [ clang copyDesktopItems pkg-config ];
+   buildInputs = [ glib gtk4 pipewire ];
+ 
+   LIBCLANG_PATH = "${libclang.lib}/lib";
+ 
++  desktopItems = makeDesktopItem {
++    name = "Helvum";
++    exec = pname;
++    desktopName = "Helvum";
++    genericName = "Helvum";
++    categories = "AudioVideo;";
++  };
++
+   meta = with lib; {
+     description = "A GTK patchbay for pipewire";
+     homepage = "https://gitlab.freedesktop.org/ryuukyu/helvum";
