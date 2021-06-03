@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [21.05] iso-image: Fix issues with UEFI installer image
-Date: Thu, 03 Jun 2021 14:36:17 +0000
-Message-ID: <125508.c853919269@nixpkgs.nixlore.dev>
-In-Reply-To: <125508@nixpkgs.nixlore.dev>
-References: <125508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] liquidwar: fix build
+Date: Thu, 03 Jun 2021 14:36:26 +0000
+Message-ID: <125480.merged.1622730986@nixpkgs.nixlore.dev>
+In-Reply-To: <125480@nixpkgs.nixlore.dev>
+References: <125480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125508#issuecomment-853919269
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125480
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test installer
+Merged into master as 388bc58b7f572e6e9f94541d496764d69a037bbd.
