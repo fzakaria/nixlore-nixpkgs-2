@@ -1,32 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dnsdist: 1.5.2 -> 1.7.0
-Date: Thu, 03 Jun 2021 10:38:59 +0000
-Message-ID: <125474.c853771713@nixpkgs.nixlore.dev>
-In-Reply-To: <125474@nixpkgs.nixlore.dev>
-References: <125474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tensorflow: 2.4.1 -> 2.5.0
+Date: Thu, 03 Jun 2021 10:39:28 +0000
+Message-ID: <125328.rc644684339@nixpkgs.nixlore.dev>
+In-Reply-To: <125328.rc643648558@nixpkgs.nixlore.dev>
+References: <125328@nixpkgs.nixlore.dev> <125328.rc643648558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125474#issuecomment-853771713
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125328#discussion_r644684339
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125474` at 4f022de7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/tensorflow/default.nix b/pkgs/development/python-modules/tensorflow/default.nix
+> @@ -110,7 +110,7 @@ let
+>        owner = "tensorflow";
+>        repo = "tensorflow";
+>        rev = "v${version}";
+> -      sha256 = "sha256-J62QfP45g5nxN9Nqa1tAGyc4vD2JKh50ddHLrd6/qsY=";
+> +      sha256 = "0v5qfzkfj9p7z50kp6zfq584n4pzyvjhsajbf5mpydgw4zm7af13";
 
-  1 package built successfully:
+> If there is any option to mark this PR as WIP(Work in Progress)?
 
-- dnsdist
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/servers/dns/dnsdist/default.nix:49:5:
-```
-   |
-49 |     license = licenses.gpl2;
-   |     ^
-```
+Look for "Still in progress? Convert to draft" link on this page.
