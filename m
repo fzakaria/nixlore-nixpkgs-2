@@ -1,32 +1,51 @@
-From: "edwtjo" <edwtjo@users.noreply.github.com>
+From: =?utf-8?q?Edward_Tj=C3=B6rnhammar?= <ed@cflags.cc>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/containers: add storage.conf
-Date: Thu, 03 Jun 2021 20:55:17 +0000
-Message-ID: <125562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/containers: add storage.conf
+Date: Thu, 03 Jun 2021 20:55:18 +0000
+Message-ID: <125562.patch.2f262bb7c521@nixpkgs.nixlore.dev>
+In-Reply-To: <125562@nixpkgs.nixlore.dev>
+References: <125562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125562/commits/2f262bb7c5214ae996045a9f1799a4bc7aed90a3
 X-GitHub-Login: edwtjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Same as #125206 but with defaults and a manual podman test run.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125562
-base-commit: 26b3751de79105836a68195bb5bcd70d608c1d3f
+ nixos/modules/virtualisation/containers.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
+
+diff --git a/nixos/modules/virtualisation/containers.nix b/nixos/modules/virtualisation/containers.nix
+index 45d4f877ae5b..84824e2f90f0 100644
+--- a/nixos/modules/virtualisation/containers.nix
++++ b/nixos/modules/virtualisation/containers.nix
+@@ -65,6 +65,18 @@ in
+       '';
+     };
+ 
++    storage.settings = mkOption {
++      type = toml.type;
++      default = {
++        storage = {
++          driver = "overlay";
++          graphroot = "/var/lib/containers/storage";
++          runroot = "/run/containers/storage";
++        };
++      };
++      description = "storage.conf configuration";
++    };
++
+     registries = {
+       search = mkOption {
+         type = types.listOf types.str;
+@@ -129,6 +141,9 @@ in
+     environment.etc."containers/containers.conf".source =
+       toml.generate "containers.conf" cfg.containersConf.settings;
+ 
++    environment.etc."containers/storage.conf".source =
++      toml.generate "storage.conf" cfg.storage.settings;
++
+     environment.etc."containers/registries.conf".source = toml.generate "registries.conf" {
+       registries = lib.mapAttrs (n: v: { registries = v; }) cfg.registries;
+     };
