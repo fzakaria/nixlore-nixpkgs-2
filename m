@@ -1,17 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Keij0" <Keij0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lwt:_5.4.0_=E2=86=92_5.4.1?=
-Date: Thu, 03 Jun 2021 21:13:36 +0000
-Message-ID: <125332.r675728817@nixpkgs.nixlore.dev>
-In-Reply-To: <125332@nixpkgs.nixlore.dev>
-References: <125332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdesktop: 2.7.4 -> 2.7.5
+Date: Thu, 03 Jun 2021 21:30:59 +0000
+Message-ID: <125538.c854193902@nixpkgs.nixlore.dev>
+In-Reply-To: <125538@nixpkgs.nixlore.dev>
+References: <125538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125332#pullrequestreview-675728817
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125538#issuecomment-854193902
+X-GitHub-Login: Keij0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+I can confirm this patch fixes voice message recording, but it seems now that stickers aren't working, but it might just be my internet, @udf could you check this out please?
