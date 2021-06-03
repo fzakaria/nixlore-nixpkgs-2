@@ -1,27 +1,32 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tzdata: 2020f -> 2021a
-Date: Thu, 03 Jun 2021 18:21:56 +0000
-Message-ID: <125440.rc645030546@nixpkgs.nixlore.dev>
-In-Reply-To: <125440.rc644843405@nixpkgs.nixlore.dev>
-References: <125440@nixpkgs.nixlore.dev> <125440.rc644843405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gemrb: 0.8.7 -> 0.8.8
+Date: Thu, 03 Jun 2021 18:22:26 +0000
+Message-ID: <125534.c854082674@nixpkgs.nixlore.dev>
+In-Reply-To: <125534@nixpkgs.nixlore.dev>
+References: <125534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125440#discussion_r645030546
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125534#issuecomment-854082674
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/backports-zoneinfo/default.nix b/pkgs/development/python-modules/backports-zoneinfo/default.nix
-> @@ -16,19 +18,31 @@ buildPythonPackage rec {
-> [...]
-> +  ] ++ lib.optionals (pythonOlder "3.7") [
->      importlib-resources
->    ];
->  
->    pythonImportsCheck = [ "backports.zoneinfo" ];
->  
-> +  preCheck = ''
-> +    export PYTHONTZPATH=${pkgs.tzdata}/share/zoneinfo
+Result of `nixpkgs-review pr 125534` at 9d92543c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Does this look better? https://github.com/NixOS/nixpkgs/pull/125440/commits/ec68123b8419a2fb9dab9c77106fb1e42b5f4663
+  1 package built successfully:
+
+- gemrb
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/games/gemrb/default.nix:39:5:
+```
+   |
+39 |     license = licenses.gpl2;
+   |     ^
+```
