@@ -1,13 +1,13 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
-Date: Thu, 03 Jun 2021 17:48:33 +0000
-Message-ID: <123046.rc645009350@nixpkgs.nixlore.dev>
-In-Reply-To: <123046.patch.6e1421013a29@nixpkgs.nixlore.dev>
-References: <123046@nixpkgs.nixlore.dev> <123046.patch.6e1421013a29@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jun 2021 18:07:15 +0000
+Message-ID: <123046.rc645021533@nixpkgs.nixlore.dev>
+In-Reply-To: <123046.rc645009350@nixpkgs.nixlore.dev>
+References: <123046@nixpkgs.nixlore.dev> <123046.rc645009350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r645009350
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r645021533
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  archived](https://github.com/the-paperless-project/paperless/commit/9b0063c9731f7c5f65b1852cb8caff97f5e40ba4)
 > +  and advices all users to use `Paperless-ng` instead.
 
-Thanks @andir!
-
-(Looks good, just one nitpick: I think this should be ‘advi**s**es’)
+Oh, good catch. I'll update
