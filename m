@@ -1,27 +1,419 @@
-From: "Rakesh4G" <Rakesh4G@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.keras-tuner : init at 1.0.2
-Date: Thu, 03 Jun 2021 04:47:59 +0000
-Message-ID: <125202.rc644481086@nixpkgs.nixlore.dev>
-In-Reply-To: <125202.rc643074455@nixpkgs.nixlore.dev>
-References: <125202@nixpkgs.nixlore.dev> <125202.rc643074455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tzdata: 2020f -> 2021a
+Date: Thu, 03 Jun 2021 04:49:59 +0000
+Message-ID: <125440.c853559606@nixpkgs.nixlore.dev>
+In-Reply-To: <125440@nixpkgs.nixlore.dev>
+References: <125440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125202#discussion_r644481086
-X-GitHub-Login: Rakesh4G
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125440#issuecomment-853559606
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/keras-tuner/default.nix b/pkgs/development/python-modules/keras-tuner/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    requests
-> +    tabulate
-> +    terminaltables
-> +    tensorflow_2
-> +    tensorflow-tensorboard_2
-> +  ];
-> +  checkInputs = [
-> +    pytest
+Result of `nixpkgs-review pr 125440` at 03eb05e4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Done
+  40 packages marked as broken and skipped:
+
+- clickshare-csc1
+- gitin
+- gnuradio3_7
+- gnuradio3_7Packages.ais
+- gnuradio3_7Packages.gnuradio
+- gnuradio3_7Packages.gsm
+- gnuradio3_7Packages.limesdr
+- gnuradio3_7Packages.nacl
+- gnuradio3_7Packages.osmosdr
+- gnuradio3_7Packages.rds
+- go_1_14
+- googleearth-pro
+- grass
+- gvisor
+- hplipWithPlugin_3_16_11
+- hplipWithPlugin_3_18_5
+- hplip_3_16_11
+- hplip_3_18_5
+- hydrus
+- invoice2data
+- keyfinder
+- linuxPackages_hardkernel_4_14.akvcam
+- linuxPackages_hardkernel_4_14.virtualbox
+- linuxPackages_hardkernel_4_14.xpadneo
+- linuxPackages_hardkernel_latest.akvcam
+- linuxPackages_hardkernel_latest.virtualbox
+- linuxPackages_hardkernel_latest.xpadneo
+- natron
+- nomad_0_12
+- odpdown
+- pdfdiff
+- pgadmin
+- scribus
+- spark
+- termplay
+- tvheadend
+- twinkle
+- unicap
+- xpdf
+- yaxg
+
+  1 package failed to build:
+
+- python39Packages.typing-inspect <https://gist.github.com/150bfebb406c14eb6b08e460fc56b241>
+
+  8130 packages skipped due to time constraints:
+
+- AusweisApp2
+- Literate
+- OSCAR
+- R
+- _3mux
+- acoustidFingerprinter
+- act
+- adapta-gtk-theme
+- adminer
+- adoptopenjdk-icedtea-web
+- ...
+
+  325 packages built successfully:
+
+- libical
+- python38Packages.backports-zoneinfo
+- python39 (python39Packages.python)
+- python39Packages.Babel
+- python39Packages.CommonMark
+- python39Packages.PasteDeploy
+- python39Packages.PyStemmer
+- python39Packages.XlsxWriter
+- python39Packages.absl-py
+- python39Packages.aiofiles
+- python39Packages.alabaster
+- python39Packages.aniso8601
+- python39Packages.apipkg
+- python39Packages.appdirs
+- python39Packages.argh
+- python39Packages.arrow
+- python39Packages.asn1crypto
+- python39Packages.astor
+- python39Packages.astroid
+- python39Packages.astropy-helpers
+- python39Packages.async-timeout
+- python39Packages.async_generator
+- python39Packages.asynctest
+- python39Packages.atomicwrites
+- python39Packages.attrs
+- python39Packages.automat
+- python39Packages.azure-common
+- python39Packages.azure-mgmt-nspkg
+- python39Packages.azure-nspkg
+- python39Packages.backcall
+- python39Packages.backports-entry-points-selectable
+- python39Packages.backports-zoneinfo
+- python39Packages.beautifulsoup4
+- python39Packages.betamax
+- python39Packages.blinker
+- python39Packages.bootstrapped-pip
+- python39Packages.brotli
+- python39Packages.cachecontrol
+- python39Packages.cachetools
+- python39Packages.cachy
+- python39Packages.certifi
+- python39Packages.chardet
+- python39Packages.cleo
+- python39Packages.click
+- python39Packages.clikit
+- python39Packages.cloudpickle
+- python39Packages.cmdline
+- python39Packages.codecov
+- python39Packages.colorama
+- python39Packages.configparser
+- python39Packages.constantly
+- python39Packages.contextlib2
+- python39Packages.cookies
+- python39Packages.coverage
+- python39Packages.cppy
+- python39Packages.crashtest
+- python39Packages.cryptography_vectors
+- python39Packages.cssselect
+- python39Packages.cycler
+- python39Packages.cython
+- python39Packages.dateutil (python39Packages.python-dateutil)
+- python39Packages.ddt
+- python39Packages.decorator
+- python39Packages.defusedxml
+- python39Packages.deprecation
+- python39Packages.dill
+- python39Packages.distlib
+- python39Packages.distro
+- python39Packages.django (python39Packages.django_2)
+- python39Packages.dns (python39Packages.dnspython)
+- python39Packages.docopt
+- python39Packages.docutils
+- python39Packages.ecdsa
+- python39Packages.email_validator
+- python39Packages.entrypoints
+- python39Packages.eradicate
+- python39Packages.execnet
+- python39Packages.extras
+- python39Packages.filelock
+- python39Packages.fixtures
+- python39Packages.flake8
+- python39Packages.flaky
+- python39Packages.flask
+- python39Packages.flatbuffers
+- python39Packages.flit
+- python39Packages.flit-core
+- python39Packages.flitBuildHook
+- python39Packages.freezegun
+- python39Packages.future
+- python39Packages.greenlet
+- python39Packages.gunicorn
+- python39Packages.gviz-api
+- python39Packages.h11
+- python39Packages.hiro
+- python39Packages.hpack
+- python39Packages.hyperframe
+- python39Packages.hyperlink
+- python39Packages.hypothesis
+- python39Packages.idna
+- python39Packages.ifaddr
+- python39Packages.imageio-ffmpeg
+- python39Packages.imagesize
+- python39Packages.importlib-metadata
+- python39Packages.incremental
+- python39Packages.iniconfig
+- python39Packages.intreehooks
+- python39Packages.invoke
+- python39Packages.iocapture
+- python39Packages.ipython
+- python39Packages.ipython_genutils
+- python39Packages.iso8601
+- python39Packages.isodate
+- python39Packages.isort
+- python39Packages.itsdangerous
+- python39Packages.jdcal
+- python39Packages.jedi
+- python39Packages.jinja2
+- python39Packages.jmespath
+- python39Packages.jupyter-packaging
+- python39Packages.jupyter_core
+- python39Packages.jupyterlab-pygments
+- python39Packages.jupyterlab-widgets
+- python39Packages.kiwisolver
+- python39Packages.lazy-object-proxy
+- python39Packages.limits
+- python39Packages.linecache2
+- python39Packages.locket
+- python39Packages.m2r
+- python39Packages.markdown
+- python39Packages.markupsafe
+- python39Packages.mccabe
+- python39Packages.memcached
+- python39Packages.mistune (python39Packages.mistune_0_8)
+- python39Packages.mock
+- python39Packages.mongoengine
+- python39Packages.more-itertools
+- python39Packages.mpmath
+- python39Packages.msgpack
+- python39Packages.multidict
+- python39Packages.mypy-extensions
+- python39Packages.nest-asyncio
+- python39Packages.nose
+- python39Packages.nose-exclude
+- python39Packages.nose_warnings_filters
+- python39Packages.nosexcover
+- python39Packages.olefile
+- python39Packages.ordereddict
+- python39Packages.outcome
+- python39Packages.packaging
+- python39Packages.pandocfilters
+- python39Packages.parameterized
+- python39Packages.parso
+- python39Packages.pastel
+- python39Packages.pathpy
+- python39Packages.pathspec
+- python39Packages.pathtools
+- python39Packages.pbr
+- python39Packages.pep517
+- python39Packages.pep8
+- python39Packages.pexpect
+- python39Packages.pickleshare
+- python39Packages.pip
+- python39Packages.pipBuildHook
+- python39Packages.pipInstallHook
+- python39Packages.pkgconfig
+- python39Packages.pkginfo
+- python39Packages.pluggy
+- python39Packages.ply
+- python39Packages.poetry-core
+- python39Packages.pretend
+- python39Packages.prometheus_client
+- python39Packages.prompt_toolkit
+- python39Packages.psutil
+- python39Packages.ptyprocess
+- python39Packages.purl
+- python39Packages.py
+- python39Packages.py-cpuinfo
+- python39Packages.pyasn1
+- python39Packages.pyasn1-modules
+- python39Packages.pycairo
+- python39Packages.pycodestyle
+- python39Packages.pycparser
+- python39Packages.pydocstyle
+- python39Packages.pyext
+- python39Packages.pyflakes
+- python39Packages.pygments
+- python39Packages.pyhamcrest
+- python39Packages.pylama
+- python39Packages.pylev
+- python39Packages.pymemcache
+- python39Packages.pymongo
+- python39Packages.pyparsing
+- python39Packages.pyperf
+- python39Packages.pyroma
+- python39Packages.pysocks
+- python39Packages.pytest (python39Packages.pytest_6)
+- python39Packages.pytest-asyncio
+- python39Packages.pytest-benchmark
+- python39Packages.pytestcov (python39Packages.pytest-cov)
+- python39Packages.pytest-django
+- python39Packages.pytest-expect
+- python39Packages.pytest-fixture-config
+- python39Packages.pytest-flake8
+- python39Packages.pytest-forked
+- python39Packages.pytest-freezegun
+- python39Packages.pytest-localserver
+- python39Packages.pytest-mock
+- python39Packages.pytest-relaxed
+- python39Packages.pytestrunner (python39Packages.pytest-runner)
+- python39Packages.pytest-subtests
+- python39Packages.pytest-timeout
+- python39Packages.pytest-xdist (python39Packages.pytest_xdist)
+- python39Packages.pytestCheckHook
+- python39Packages.pytestCheckHook_6_1
+- python39Packages.pytest_6_1
+- python39Packages.python-editor
+- python39Packages.pythonCatchConflictsHook
+- python39Packages.pythonImportsCheckHook
+- python39Packages.pythonRecompileBytecodeHook
+- python39Packages.python_mimeparse
+- python39Packages.pytoml
+- python39Packages.pytz
+- python39Packages.pyyaml
+- python39Packages.raven
+- python39Packages.re-assert
+- python39Packages.recursivePthLoader
+- python39Packages.redis
+- python39Packages.rednose
+- python39Packages.regex
+- python39Packages.requests
+- python39Packages.requests-mock
+- python39Packages.requests_download
+- python39Packages.responses
+- python39Packages.retrying
+- python39Packages.rsa
+- python39Packages.ruamel-base (python39Packages.ruamel_base)
+- python39Packages.ruamel-yaml (python39Packages.ruamel_yaml)
+- python39Packages.ruamel-yaml-clib (python39Packages.ruamel_yaml_clib)
+- python39Packages.semantic-version
+- python39Packages.send2trash
+- python39Packages.setuptools
+- python39Packages.setuptools-git
+- python39Packages.setuptools-rust
+- python39Packages.setuptools-scm (python39Packages.setuptools_scm)
+- python39Packages.setuptoolsBuildHook
+- python39Packages.setuptoolsCheckHook
+- python39Packages.simplejson
+- python39Packages.six
+- python39Packages.snowballstemmer
+- python39Packages.sortedcontainers
+- python39Packages.soupsieve
+- python39Packages.sphinxcontrib-applehelp
+- python39Packages.sphinxcontrib-devhelp
+- python39Packages.sphinxcontrib-htmlhelp
+- python39Packages.sphinxcontrib-jsmath
+- python39Packages.sphinxcontrib-qthelp
+- python39Packages.sphinxcontrib-serializinghtml
+- python39Packages.sphinxcontrib-websupport
+- python39Packages.sqlparse
+- python39Packages.subunit
+- python39Packages.sure
+- python39Packages.tabulate
+- python39Packages.tensorboard-plugin-wit
+- python39Packages.termcolor
+- python39Packages.terminado
+- python39Packages.termstyle
+- python39Packages.testpath
+- python39Packages.testrepository
+- python39Packages.testresources
+- python39Packages.testscenarios
+- python39Packages.testtools
+- python39Packages.text-unidecode
+- python39Packages.toml
+- python39Packages.tomlkit
+- python39Packages.toolz
+- python39Packages.tornado
+- python39Packages.traceback2
+- python39Packages.traitlets
+- python39Packages.twisted
+- python39Packages.typing-extensions
+- python39Packages.tzdata
+- python39Packages.tzlocal
+- python39Packages.u-msgpack-python
+- python39Packages.ukpostcodeparser
+- python39Packages.unittest2
+- python39Packages.urllib3
+- python39Packages.validators
+- python39Packages.vcversioner
+- python39Packages.virtualenv
+- python39Packages.voluptuous
+- python39Packages.waitress
+- python39Packages.wcwidth
+- python39Packages.webencodings
+- python39Packages.webob
+- python39Packages.websocket_client
+- python39Packages.websockets
+- python39Packages.werkzeug
+- python39Packages.wheel
+- python39Packages.wheelUnpackHook
+- python39Packages.wrapPython
+- python39Packages.wrapt
+- python39Packages.wsgiproxy2
+- python39Packages.wsproto
+- python39Packages.xlrd
+- python39Packages.xlwt
+- python39Packages.xmltodict
+- python39Packages.yarl
+- python39Packages.zipp
+- python39Packages.zope-deferredimport
+- python39Packages.zope-hookable
+- python39Packages.zope_component
+- python39Packages.zope_configuration
+- python39Packages.zope_deprecation
+- python39Packages.zope_event
+- python39Packages.zope_exceptions
+- python39Packages.zope_i18nmessageid
+- python39Packages.zope_interface
+- python39Packages.zope_location
+- python39Packages.zope_proxy
+- python39Packages.zope_schema
+- python39Packages.zope_testing
+- python39Packages.zope_testrunner
+- rubyPackages.activesupport (rubyPackages_2_7.activesupport)
+- rubyPackages.tzinfo (rubyPackages_2_7.tzinfo)
+- tzdata
+
+  1 suggestion:
+
+- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+
+Package is missing a license.
+
+Near pkgs/data/misc/tzdata/default.nix:67:3:
+```
+   |
+67 |   meta = with lib; {
+   |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
