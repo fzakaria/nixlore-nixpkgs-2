@@ -1,34 +1,32 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tzdata: add licenses
-Date: Thu, 03 Jun 2021 01:30:18 +0000
-Message-ID: <125440.patch.99b4d189e2d5@nixpkgs.nixlore.dev>
-In-Reply-To: <125440@nixpkgs.nixlore.dev>
-References: <125440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ncspot: 0.7.2 -> 0.7.3
+Date: Thu, 03 Jun 2021 01:31:26 +0000
+Message-ID: <125441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125440/commits/99b4d189e2d58e32984e42de75651d2b24f49abc
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125441
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/eggert/tz/blob/main/LICENSE
----
- pkgs/data/misc/tzdata/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
-index 01500b96682c..aa3d9e787b68 100644
---- a/pkgs/data/misc/tzdata/default.nix
-+++ b/pkgs/data/misc/tzdata/default.nix
-@@ -68,6 +68,10 @@ stdenv.mkDerivation rec {
-     homepage = "http://www.iana.org/time-zones";
-     description = "Database of current and historical time zones";
-     changelog = "https://github.com/eggert/tz/blob/${version}/NEWS";
-+    license = with licenses; [
-+      bsd3 # tzcode
-+      publicDomain # tzdata
-+    ];
-     platforms = platforms.all;
-     maintainers = with maintainers; [ fpletz ];
-   };
+###### Motivation for this change
+https://github.com/hrkfdn/ncspot/releases/tag/v0.7.3
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125441
+base-commit: 928ed6f2c76fdb6552864f31d22b11d871f9a245
