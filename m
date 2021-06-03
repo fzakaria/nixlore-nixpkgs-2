@@ -1,23 +1,31 @@
-From: "Keij0" <Keij0@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdesktop: 2.7.4 -> 2.7.5
-Date: Thu, 03 Jun 2021 19:24:52 +0000
-Message-ID: <125538.c854119254@nixpkgs.nixlore.dev>
-In-Reply-To: <125538@nixpkgs.nixlore.dev>
-References: <125538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.38.3 -> 0.41.1
+Date: Thu, 03 Jun 2021 19:25:07 +0000
+Message-ID: <125432.rc645068448@nixpkgs.nixlore.dev>
+In-Reply-To: <125432.rc644886331@nixpkgs.nixlore.dev>
+References: <125432@nixpkgs.nixlore.dev> <125432.rc644886331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125538#issuecomment-854119254
-X-GitHub-Login: Keij0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125432#discussion_r645068448
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It built for me too after killing firefox and all the things I had running on my machine (maybe too much CPU time was consumed and things happened™), but 2.7.5 doesn't fix the issue mentioned in my issue. It seems to occur in the same place, but I can't confirm that until I get the package to build with debug symbols, someone on IRC recommended me to build it like this
+> diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+> @@ -24,9 +24,9 @@ stdenv.mkDerivation (rec {
+> [...]
+>  
+>    ponygbenchmark = fetchurl {
+> -    url = "https://github.com/google/benchmark/archive/v1.5.0.tar.gz";
+> -    sha256 = "06i2cr4rj126m1zfz0x1rbxv1mw1l7a11mzal5kqk56cdrdicsiw";
+> -    name = "v1.5.0.tar.gz";
+> +    url = "https://github.com/google/benchmark/archive/v1.5.2.tar.gz";
+> +    sha256 = "033hgsc76bcii1gwd8hdc7z1iqdnggk4f8cq0hzh98dsjsvxmjyw";
+> +    name = "v1.5.2.tar.gz";
 
-`nix-build -E 'with import <nixpkgs> {}; enableDebugging tdesktop'`
+Ah, because name: isn't used I'm guessing?
 
-but that nix-build command fails like this
+If that's the case I can also remove the one on L108.
 
-`error: anonymous function at /nix/store/idviyxp663y0sn6zprl3bjqjy1lm9mly-nixos-21.05.641.5237039cc1e/nixos/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix:1:1 called with unexpected argument 'stdenv', at /nix/store/idviyxp663y0sn6zprl3bjqjy1lm9mly-nixos-21.05.641.5237039cc1e/nixos/lib/customisation.nix:69:16`
-
-So I can't really confirm my findings with full confidence.
+I'll update both of those and push - thanks.
