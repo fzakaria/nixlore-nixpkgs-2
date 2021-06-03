@@ -1,21 +1,31 @@
-From: "fadenb" <fadenb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] parsedmarc: Add package and NixOS module
-Date: Thu, 03 Jun 2021 07:56:43 +0000
-Message-ID: <125404.r674984789@nixpkgs.nixlore.dev>
-In-Reply-To: <125404@nixpkgs.nixlore.dev>
-References: <125404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.hstspreload: 2021.5.24 -> 2021.5.31
+Date: Thu, 03 Jun 2021 08:03:52 +0000
+Message-ID: <125473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125404#pullrequestreview-674984789
-X-GitHub-Login: fadenb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125473
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update to latest upstream release 2021.5.31
 
-Soo much more comprehensive than what I built a while ago 👍
+###### Things done
 
-Is the elastic version available on NixOS by now new enough to work with the Dashboards?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: fadenb <fadenb@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125473
+base-commit: 7e4c4da3dff7edb61573b557f5f216fd879ec492
