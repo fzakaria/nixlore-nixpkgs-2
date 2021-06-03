@@ -1,54 +1,61 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "peterhil" <peterhil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ubootQemuRiscv64Smode: init
-Date: Thu, 03 Jun 2021 02:22:18 +0000
-Message-ID: <125448.patch.62d8844a0451@nixpkgs.nixlore.dev>
-In-Reply-To: <125448@nixpkgs.nixlore.dev>
-References: <125448@nixpkgs.nixlore.dev>
+Subject: llvmPackages_12.compiler-rt fails to build on MacOS Mojave
+Date: Thu, 03 Jun 2021 02:25:34 +0000
+Message-ID: <125449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125448/commits/62d8844a045122063f10b3c3b1d8176a9f72fecb
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125449
+X-GitHub-Login: peterhil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/uboot/default.nix     | 12 ++++++++++++
- pkgs/top-level/all-packages.nix |  1 +
- 2 files changed, 13 insertions(+)
+**Describe the bug**
+Building `clang_12` or `llvmPackage_12.compiler-rt` fails with:
+```
+[ 67%] Built target clang_rt.builtins_x86_64_osx
+[ 67%] Built target RTfuzzer.osx
+make: *** [Makefile:149: all] Error 2
+builder for '/nix/store/lllxgbd4k1jr0msbjmi22vl3j15lwj22-compiler-rt-12.0.0.drv' failed with exit code 2
+cannot build derivation '/nix/store/g5y336if01gag8vi1mdlsq3l95hsz956-clang-wrapper-12.0.0.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/g5y336if01gag8vi1mdlsq3l95hsz956-clang-wrapper-12.0.0.drv' failed
+```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `nix-env -iA nixpkgs.clang_12`
+2. wait until approximately 70% (sometimes a few percent earlier)
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index cd401907125b..80503d8a1345 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -323,6 +323,18 @@ in {
-     filesToInstall = ["u-boot.bin"];
-   };
- 
-+  ubootQemuRiscv64Smode = buildUBoot {
-+    defconfig = "qemu-riscv64_smode_defconfig";
-+    extraMeta.platforms = ["riscv64-linux"];
-+    extraPatches = [
-+      (fetchpatch {
-+        url = "https://salsa.debian.org/debian/u-boot/-/raw/5219e7584aab62650153bc73b3a98bbd2d950995/debian/patches/riscv64/qemu-riscv64_smode-sifive-fu540-fix-extlinux-define-.patch";
-+        sha256 = "0vf9v8zd6k1hlglfk29mzcsz9dxsfp112llhwx627wzbsy6hrcgm";
-+      })
-+    ];
-+    filesToInstall = ["u-boot.bin"];
-+  };
-+
-   ubootRaspberryPi = buildUBoot {
-     defconfig = "rpi_defconfig";
-     extraMeta.platforms = ["armv6l-linux"];
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 043d76347418..2df2836350ec 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -21452,6 +21452,7 @@ in
-     ubootPinebookPro
-     ubootQemuAarch64
-     ubootQemuArm
-+    ubootQemuRiscv64Smode
-     ubootRaspberryPi
-     ubootRaspberryPi2
-     ubootRaspberryPi3_32bit
+**Additional context**
+Compilation log for `nix-shell --pure` with only `clang_12`:
+[clang_12.txt](https://github.com/NixOS/nixpkgs/files/6588426/clang_12.txt)
+
+Compilation log for `nix-shell --pure` with only `llvmPackages_12.compiler-rt`:
+[rt-compiler.txt](https://github.com/NixOS/nixpkgs/files/6588427/rt-compiler.txt)
+
+I had this problem with Sierra with XCode 9.2 also.
+I just upgraded to Mojave 10.14.6 and XCode 11.13.1.
+
+**Notify maintainers**
+
+@lovek323 @dtzWill @primeos @matthewbauer
+
+**Metadata**
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 18.7.0, macOS 10.14.6`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.11`
+ - channels(peterhil): `"darwin"`
+ - channels(root): `"nixpkgs-21.05pre290801.7013a0f2791"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: llvmPackages_12.compiler-rt
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/125449
