@@ -1,17 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: minio: allow declarative bucket creation
-Date: Thu, 20 May 2021 21:06:53 +0000
-Message-ID: <89559.c845477077@nixpkgs.nixlore.dev>
-In-Reply-To: <89559@nixpkgs.nixlore.dev>
-References: <89559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] micropro: init at 0.4
+Date: Thu, 03 Jun 2021 19:34:35 +0000
+Message-ID: <89689.c854124661@nixpkgs.nixlore.dev>
+In-Reply-To: <89689@nixpkgs.nixlore.dev>
+References: <89689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89559#issuecomment-845477077
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89689#issuecomment-854124661
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@expipiplus1 Sorry for the late response.
-
-If somebody comes up with a PR to I'm more than happy to review and add declarative user and bucket creation.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
