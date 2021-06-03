@@ -1,15 +1,16 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pmbootstrap: init at 1.30.0
-Date: Thu, 27 May 2021 18:26:05 +0000
-Message-ID: <118444.c849846594@nixpkgs.nixlore.dev>
-In-Reply-To: <118444@nixpkgs.nixlore.dev>
-References: <118444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/networkmanager: Add connectionConfig.
+Date: Thu, 03 Jun 2021 17:35:25 +0000
+Message-ID: <118308.c854054078@nixpkgs.nixlore.dev>
+In-Reply-To: <118308@nixpkgs.nixlore.dev>
+References: <118308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118444#issuecomment-849846594
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118308#issuecomment-854054078
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-just wanted to make @samueldr aware of this
+/marvin opt-in
+/status needs_reviewer
