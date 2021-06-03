@@ -1,44 +1,27 @@
-From: "0x4A6F" <0x4A6F@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] routinator: 0.8.3 -> 0.9.0
-Date: Thu, 03 Jun 2021 10:45:08 +0000
-Message-ID: <125479.patch.ffae5e3650d1@nixpkgs.nixlore.dev>
-In-Reply-To: <125479@nixpkgs.nixlore.dev>
-References: <125479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protobuf: 3.16.0 -> 3.17.3
+Date: Thu, 03 Jun 2021 10:45:39 +0000
+Message-ID: <125446.rc644688062@nixpkgs.nixlore.dev>
+In-Reply-To: <125446.patch.5a53419e234f@nixpkgs.nixlore.dev>
+References: <125446@nixpkgs.nixlore.dev> <125446.patch.5a53419e234f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125479/commits/ffae5e3650d160c39d84b790bf46d26a2a264a7b
-X-GitHub-Login: 0x4A6F
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125446#discussion_r644688062
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/routinator/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17548,8 +17548,9 @@ in
+> [...]
+>  
+> -  protobuf = protobuf3_16;
+> +  protobuf = protobuf3_17;
+>  
+> +  protobuf3_17 = callPackage ../development/libraries/protobuf/3.17.nix { };
+>    protobuf3_16 = callPackage ../development/libraries/protobuf/3.16.nix { };
+>    protobuf3_15 = callPackage ../development/libraries/protobuf/3.15.nix { };
+>    protobuf3_14 = callPackage ../development/libraries/protobuf/3.14.nix { };
 
-diff --git a/pkgs/servers/routinator/default.nix b/pkgs/servers/routinator/default.nix
-index c874a9309afe..8412d0069c7d 100644
---- a/pkgs/servers/routinator/default.nix
-+++ b/pkgs/servers/routinator/default.nix
-@@ -2,17 +2,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "routinator";
--  version = "0.8.3";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "NLnetLabs";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-JwPAwhD+Pkx8Kx24m7z/RbEvDnI2YR8dnTgAV7TMsFE=";
-+    rev = version;
-+    sha256 = "sha256-8CBsLOAF0JnRMe7qLod6UDPGLMPwqDm0Z5BjB4KCkBc=";
-   };
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ Security ];
--  cargoSha256 = "sha256-NtugqvaickcEowxGwotGuh6jb2NTK95csJxtjezy90s=";
-+  cargoSha256 = "sha256-S/RAt3tCIlaSqIHqP5C+QK9aQq+4CO/MW2toUo9kVKk=";
- 
-   meta = with lib; {
-     description = "An RPKI Validator written in Rust";
+We can probably drop 3.14 now.
