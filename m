@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/services/torrent/transmission.nix:_add_th?= =?utf-8?q?e_web_UI_files_to_appa=E2=80=A6?=
-Date: Thu, 03 Jun 2021 16:05:11 +0000
-Message-ID: <124179.merged.1622736311@nixpkgs.nixlore.dev>
-In-Reply-To: <124179@nixpkgs.nixlore.dev>
-References: <124179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiopvpc: 2.0.2 -> 2.1.2
+Date: Thu, 03 Jun 2021 16:41:04 +0000
+Message-ID: <124116.merged.1622738464@nixpkgs.nixlore.dev>
+In-Reply-To: <124116@nixpkgs.nixlore.dev>
+References: <124116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124116
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58702853c6738e4c037231a9a7ee3002e29990f3.
+Merged into master as 53bc86a9ad2bbeb80f7dcace209b4ca9e01f0e98.
