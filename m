@@ -1,17 +1,15 @@
-From: "zanculmarktum" <zanculmarktum@users.noreply.github.com>
+From: "udf" <udf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't set console font in 21.05
-Date: Thu, 03 Jun 2021 19:07:37 +0000
-Message-ID: <125521.c854109027@nixpkgs.nixlore.dev>
-In-Reply-To: <125521@nixpkgs.nixlore.dev>
-References: <125521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdesktop: 2.7.4 -> 2.7.5
+Date: Thu, 03 Jun 2021 19:15:07 +0000
+Message-ID: <125538.c854113459@nixpkgs.nixlore.dev>
+In-Reply-To: <125538@nixpkgs.nixlore.dev>
+References: <125538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125521#issuecomment-854109027
-X-GitHub-Login: zanculmarktum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125538#issuecomment-854113459
+X-GitHub-Login: udf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sure, but I'm not too familiar with this.
-
-What's this nixpkgs-review stuff?
+Builds fine over here, however 2.7.5 does not fix the crash in #125533
