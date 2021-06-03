@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matrix-synapse: preload jemalloc
-Date: Thu, 03 Jun 2021 03:17:14 +0000
-Message-ID: <124566.c853530583@nixpkgs.nixlore.dev>
-In-Reply-To: <124566@nixpkgs.nixlore.dev>
-References: <124566@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] .github/workflows/dispatch.yml: add slash-command-dispatch
+Date: Thu, 03 Jun 2021 04:40:07 +0000
+Message-ID: <124560.c853556450@nixpkgs.nixlore.dev>
+In-Reply-To: <124560@nixpkgs.nixlore.dev>
+References: <124560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124566#issuecomment-853530583
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124560#issuecomment-853556450
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, let's compromise: Add the option, default to false, so more people can give this a try if they want to.
+ping @NixOS/security, re: token.
