@@ -1,17 +1,15 @@
-From: "greizgh" <greizgh@users.noreply.github.com>
+From: "musfay" <musfay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] sqlx-cli: 0.5.2 -> 0.5.5
-Date: Thu, 03 Jun 2021 06:37:01 +0000
-Message-ID: <125340.r674922675@nixpkgs.nixlore.dev>
-In-Reply-To: <125340@nixpkgs.nixlore.dev>
-References: <125340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fritzing: 0.9.4-498 -> 0.9.6
+Date: Thu, 03 Jun 2021 06:37:22 +0000
+Message-ID: <125395.c853610313@nixpkgs.nixlore.dev>
+In-Reply-To: <125395@nixpkgs.nixlore.dev>
+References: <125395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125340#pullrequestreview-674922675
-X-GitHub-Login: greizgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125395#issuecomment-853610313
+X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: greizgh <greizgh@users.noreply.github.com>
+I added `cc-by-sa-30` as most of the parts are licensed under CC-BY-SA.
