@@ -1,30 +1,44 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "Mario Rodas" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] protobuf: 3.16.0 -> 3.17.3
-Date: Thu, 03 Jun 2021 01:55:08 +0000
-Message-ID: <125446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] protobuf3_17: init at 3.17.3
+Date: Thu, 03 Jun 2021 01:55:09 +0000
+Message-ID: <125446.patch.c9e55f1c9037@nixpkgs.nixlore.dev>
+In-Reply-To: <125446@nixpkgs.nixlore.dev>
+References: <125446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125446/commits/c9e55f1c903798f4167aa21920daf001c00a1b52
 X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125446
-base-commit: 593a9cc7a3c3517f97132fdf4128d89b32ce5433
+ pkgs/development/libraries/protobuf/3.17.nix | 6 ++++++
+ pkgs/top-level/all-packages.nix              | 1 +
+ 2 files changed, 7 insertions(+)
+ create mode 100644 pkgs/development/libraries/protobuf/3.17.nix
+
+diff --git a/pkgs/development/libraries/protobuf/3.17.nix b/pkgs/development/libraries/protobuf/3.17.nix
+new file mode 100644
+index 000000000000..d869b9ce76ef
+--- /dev/null
++++ b/pkgs/development/libraries/protobuf/3.17.nix
+@@ -0,0 +1,6 @@
++{ callPackage, ... }:
++
++callPackage ./generic-v3.nix {
++  version = "3.17.3";
++  sha256 = "08644kaxhpjs38q5q4fp01yr0wakg1ijha4g3lzp2ifg7y3c465d";
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f3f9300bc16e..0b6fc613207a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17696,6 +17696,7 @@ in
+ 
+   protobuf = protobuf3_16;
+ 
++  protobuf3_17 = callPackage ../development/libraries/protobuf/3.17.nix { };
+   protobuf3_16 = callPackage ../development/libraries/protobuf/3.16.nix { };
+   protobuf3_15 = callPackage ../development/libraries/protobuf/3.15.nix { };
+   protobuf3_14 = callPackage ../development/libraries/protobuf/3.14.nix { };
