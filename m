@@ -1,38 +1,29 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] astc-encoder: 2.5 -> 3.0
-Date: Thu, 03 Jun 2021 13:46:31 +0000
-Message-ID: <125499.patch.fc4848763761@nixpkgs.nixlore.dev>
-In-Reply-To: <125499@nixpkgs.nixlore.dev>
-References: <125499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adwaita-qt: 1.3.0 -> 1.3.1
+Date: Thu, 03 Jun 2021 13:50:17 +0000
+Message-ID: <125496.c853885217@nixpkgs.nixlore.dev>
+In-Reply-To: <125496@nixpkgs.nixlore.dev>
+References: <125496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125499/commits/fc4848763761f022c272f9f4763be5d133e4e15a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125496#issuecomment-853885217
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/astc-encoder/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 125496` at b0a6343b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/graphics/astc-encoder/default.nix b/pkgs/tools/graphics/astc-encoder/default.nix
-index 859d6f1eee0d..8cf35b36c0c1 100644
---- a/pkgs/tools/graphics/astc-encoder/default.nix
-+++ b/pkgs/tools/graphics/astc-encoder/default.nix
-@@ -31,13 +31,13 @@ with rec {
- 
- gccStdenv.mkDerivation rec {
-   pname = "astc-encoder";
--  version = "2.5";
-+  version = "3.0";
- 
-   src = fetchFromGitHub {
-     owner = "ARM-software";
-     repo = "astc-encoder";
-     rev = version;
--    sha256 = "0ff5jh40w942dz7hmgvznmpa9yhr1j4i9qqj5wy6icm2jb9j4pak";
-+    sha256 = "sha256-+vYEO2zS144ZuVN8b4/EpvTcakC9U0uc/eV4pB7lHiY=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+  2 packages built successfully:
+
+- adwaita-qt
+- nixos-install-tools
+
+--------
+
+Result of `nixpkgs-review pr 125496` at b0a6343b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- adwaita-qt
+- nixos-install-tools
