@@ -1,15 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] darwin bootstrap-tools bump LLVM to 11
-Date: Wed, 02 Jun 2021 20:52:19 +0000
-Message-ID: <121055.c853374731@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jun 2021 10:39:19 +0000
+Message-ID: <121055.c853771891@nixpkgs.nixlore.dev>
 In-Reply-To: <121055@nixpkgs.nixlore.dev>
 References: <121055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121055#issuecomment-853374731
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121055#issuecomment-853771891
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@domenkozar, ah, thanks. I had the weirdest case of déjá vu because of the "recommonmark." It's because I saw that PR earlier.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/nix-macos-monthly/12330/4
