@@ -1,32 +1,39 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.clldutils: 3.8.0 -> 3.9.0
-Date: Thu, 03 Jun 2021 18:11:13 +0000
-Message-ID: <125544@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.clldutils: 3.8.0 -> 3.9.0
+Date: Thu, 03 Jun 2021 18:11:14 +0000
+Message-ID: <125544.patch.f93f4c7d94b1@nixpkgs.nixlore.dev>
+In-Reply-To: <125544@nixpkgs.nixlore.dev>
+References: <125544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125544
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125544/commits/f93f4c7d94b1fd8a7bfe177fadd53d58c67b50c4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/clld/clldutils/blob/master/CHANGES.md#390
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125544
-base-commit: 3edde6562e19698da69a499881e0a2e4f5a497a2
+ pkgs/development/python-modules/clldutils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/clldutils/default.nix b/pkgs/development/python-modules/clldutils/default.nix
+index 2271337dc986..2622c974ea74 100644
+--- a/pkgs/development/python-modules/clldutils/default.nix
++++ b/pkgs/development/python-modules/clldutils/default.nix
+@@ -15,14 +15,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "clldutils";
+-  version = "3.8.0";
++  version = "3.9.0";
+   disabled = isPy27;
+ 
+   src = fetchFromGitHub {
+     owner = "clld";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "18sjcqzprf96s7bkn5zm3lh83hxfxj56nycxyldrwz7ndgkgxxx2";
++    sha256 = "07ljq7v1zvaxyl6xn4a2p4097lgd5j9bz71lf05y5bz8k024mxbr";
+   };
+ 
+   patchPhase = ''
