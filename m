@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdesktop: 2.7.4 -> 2.7.5
-Date: Thu, 03 Jun 2021 18:31:26 +0000
-Message-ID: <125538.c854087850@nixpkgs.nixlore.dev>
-In-Reply-To: <125538@nixpkgs.nixlore.dev>
-References: <125538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] teams: enable appindicator tray icon support
+Date: Thu, 03 Jun 2021 18:32:04 +0000
+Message-ID: <125540.r675608801@nixpkgs.nixlore.dev>
+In-Reply-To: <125540@nixpkgs.nixlore.dev>
+References: <125540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125538#issuecomment-854087850
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125540#pullrequestreview-675608801
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-interesting, both I and ofborg were able to build it.
+Approved.
+
+Reviewed-by: liff <liff@users.noreply.github.com>
