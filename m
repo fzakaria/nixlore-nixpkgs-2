@@ -1,21 +1,17 @@
-From: "zanculmarktum" <zanculmarktum@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't set console font in 21.05
-Date: Thu, 03 Jun 2021 16:24:44 +0000
-Message-ID: <125521.c854004115@nixpkgs.nixlore.dev>
-In-Reply-To: <125521@nixpkgs.nixlore.dev>
-References: <125521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lasso: 2.6.1 -> 2.7.0
+Date: Thu, 03 Jun 2021 16:25:13 +0000
+Message-ID: <125381.c854004545@nixpkgs.nixlore.dev>
+In-Reply-To: <125381@nixpkgs.nixlore.dev>
+References: <125381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125521#issuecomment-854004115
-X-GitHub-Login: zanculmarktum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125381#issuecomment-854004545
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently it works with `setfont` from `20.09`, i.e.
+@SuperSandro2000 Applying backport labels without reading up on the previous comments. Wow, you annoy me to no end right now.
 
-```
-# $(nix-build --no-out-link -E 'with import (builtins.fetchTarball { name = "source"; url = "https://releases.nixos.org/nixos/20.09/nixos-20.09.4215.85960bea533/nixexprs.tar.xz"; sha256 = "03zx29f7n1m2n6q8jp2lq5nyfm4w92wmrxrif11liw2am01qy6bi"; }) {}; kbd')/bin/setfont ter-112n
-```
-
-Very interesting.
+The backport is here and only applies the patch required. https://github.com/NixOS/nixpkgs/pull/125385
