@@ -1,17 +1,21 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "fadenb" <fadenb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/tests/test-driver: add shell_interact
-Date: Thu, 03 Jun 2021 07:54:02 +0000
-Message-ID: <125372.c853664252@nixpkgs.nixlore.dev>
-In-Reply-To: <125372@nixpkgs.nixlore.dev>
-References: <125372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] parsedmarc: Add package and NixOS module
+Date: Thu, 03 Jun 2021 07:56:43 +0000
+Message-ID: <125404.r674984789@nixpkgs.nixlore.dev>
+In-Reply-To: <125404@nixpkgs.nixlore.dev>
+References: <125404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125372#issuecomment-853664252
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125404#pullrequestreview-674984789
+X-GitHub-Login: fadenb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd still like to merge this as tmux is not exactly beginner-friendly (not everyone knows how to use tmux). 
+Approved.
 
-@Synthetica9 do you plan to implement the prompt or do we merge it as-is?
+Soo much more comprehensive than what I built a while ago 👍
+
+Is the elastic version available on NixOS by now new enough to work with the Dashboards?
+
+Reviewed-by: fadenb <fadenb@users.noreply.github.com>
