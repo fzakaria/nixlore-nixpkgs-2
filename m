@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] matterbridge: 1.12.1 -> 1.12.2
-Date: Thu, 03 Jun 2021 14:42:44 +0000
-Message-ID: <125342.merged.1622731364@nixpkgs.nixlore.dev>
-In-Reply-To: <125342@nixpkgs.nixlore.dev>
-References: <125342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] php: post-release spring cleaning and upgrade to 8.0 as default
+Date: Thu, 03 Jun 2021 14:43:13 +0000
+Message-ID: <125500.rc644855244@nixpkgs.nixlore.dev>
+In-Reply-To: <125500.rc644840637@nixpkgs.nixlore.dev>
+References: <125500@nixpkgs.nixlore.dev> <125500.rc644840637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125342
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125500#discussion_r644855244
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 91afc72d9e858f35579155710767a9468eea328f.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12296,13 +12296,6 @@ in
+>    php74Extensions = recurseIntoAttrs php74.extensions;
+>    php74Packages = recurseIntoAttrs php74.packages;
+>  
+> -  # Import PHP73 interpreter, extensions and packages
+> -  php73 = callPackage ../development/interpreters/php/7.3.nix {
+
+Added to aliases :slightly_smiling_face:
