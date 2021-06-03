@@ -1,37 +1,31 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Fix Qt 5.15 on Darwin, make it default
-Date: Thu, 03 Jun 2021 18:39:03 +0000
-Message-ID: <125548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] qt5: don't use dontUseXcbuild in qtwebengine
+Date: Thu, 03 Jun 2021 18:39:04 +0000
+Message-ID: <125548.patch.3107b2ddebc8@nixpkgs.nixlore.dev>
+In-Reply-To: <125548@nixpkgs.nixlore.dev>
+References: <125548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125548/commits/3107b2ddebc847df4daf57128638a9f64e36b6e2
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-* Fix builds of Qt 5.14 and Qt 5.15 on Darwin by using xcbuild  https://github.com/NixOS/nixpkgs/issues/95199
-* Make Qt 5.15 default on Darwin
-
-I tried building `qt512.qtbase`, `qt514.qtbase` and `qt515.qtbase` on x86_64-darwin and it built successfully.
-
-Coming up next: `qt512.full`, `qt514.full` and `qt515.full` ...
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+dontUseXcbuild was dropped in 0534ceac816cb708434b126e38e98b925516498a
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125548
-base-commit: 4241512688bd75a5f0755fb38d22c3003754b5f7
+ pkgs/development/libraries/qt-5/modules/qtwebengine.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+index 13ab7e35c5a4..d13bc6387da4 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+@@ -220,7 +220,6 @@ qtModule {
+ 
+   dontUseNinjaBuild = true;
+   dontUseNinjaInstall = true;
+-  dontUseXcbuild = true;
+ 
+   postInstall = lib.optionalString stdenv.isLinux ''
+     cat > $out/libexec/qt.conf <<EOF
