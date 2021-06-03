@@ -1,36 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/34] python3Packages.aiohue: 2.3.1 -> 2.5.0
-Date: Thu, 03 Jun 2021 01:44:58 +0000
-Message-ID: <125445.patch.bb9615fce46d@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/34] python3Packages.openhomedevice: 1.0.0 -> 2.0.1
+Date: Thu, 03 Jun 2021 01:44:59 +0000
+Message-ID: <125445.patch.00b196112253@nixpkgs.nixlore.dev>
 In-Reply-To: <125445@nixpkgs.nixlore.dev>
 References: <125445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125445/commits/bb9615fce46dccfc62776d0deb86a9a79a9023ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125445/commits/00b196112253c4da4eb45a39139b4784f4e2e294
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiohue/default.nix | 4 ++--
+ pkgs/development/python-modules/openhomedevice/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohue/default.nix b/pkgs/development/python-modules/aiohue/default.nix
-index 65baaec37190..7072e9249dab 100644
---- a/pkgs/development/python-modules/aiohue/default.nix
-+++ b/pkgs/development/python-modules/aiohue/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/openhomedevice/default.nix b/pkgs/development/python-modules/openhomedevice/default.nix
+index 625980b3b9db..57c0182abd78 100644
+--- a/pkgs/development/python-modules/openhomedevice/default.nix
++++ b/pkgs/development/python-modules/openhomedevice/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "aiohue";
--  version = "2.3.1";
-+  version = "2.5.0";
+   pname = "openhomedevice";
+-  version = "1.0.0";
++  version = "2.0.1";
+   disabled = pythonOlder "3.5";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1qxvqqsflcn263yg7r8vvfc2c2fl3rh4dkzwzh926ijnbc2sk4nm";
-+    sha256 = "sha256-4q5JvkUmEoOomcwblXhvB/5Qdr6aMR0lDb4t4bjDjw8=";
+   src = fetchFromGitHub {
+     owner = "bazwilliams";
+     repo = pname;
+     rev = version;
+-    sha256 = "04qdlyzc8xsk7qxyn9l59pbwnlw49zknw0r5lqwx402va12g4ra0";
++    sha256 = "sha256-BQgwXg15+xEGfPm0HJWpKXbNuCgc0VcAD5AuVSDXd8g=";
    };
  
    propagatedBuildInputs = [
