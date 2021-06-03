@@ -1,38 +1,42 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adwaita-qt: 1.3.0 -> 1.3.1
-Date: Thu, 03 Jun 2021 13:26:18 +0000
-Message-ID: <125496.patch.b0a6343baabc@nixpkgs.nixlore.dev>
-In-Reply-To: <125496@nixpkgs.nixlore.dev>
-References: <125496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.nettigo-air-monitor: init at 0.2.6
+Date: Thu, 03 Jun 2021 13:27:03 +0000
+Message-ID: <125497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125496/commits/b0a6343baabc5b937fd618add1fe9c20fb459bec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125497
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/themes/adwaita-qt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Python module to get air quality data from Nettigo Air Monitor devices
 
-diff --git a/pkgs/data/themes/adwaita-qt/default.nix b/pkgs/data/themes/adwaita-qt/default.nix
-index 2722c4fe20c9..fa69afe50c5e 100644
---- a/pkgs/data/themes/adwaita-qt/default.nix
-+++ b/pkgs/data/themes/adwaita-qt/default.nix
-@@ -12,13 +12,13 @@
- 
- mkDerivation rec {
-   pname = "adwaita-qt";
--  version = "1.3.0";
-+  version = "1.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "FedoraQt";
-     repo = pname;
-     rev = version;
--    sha256 = "1fkivdiz4al84nhgg1srj33l109j9si63biw3asy339cyyzj28c9";
-+    sha256 = "sha256-3uHa7veLzaSIm9WSR/Z0X+aSdXziO1TnI/CQgccrKYg=";
-   };
- 
-   nativeBuildInputs = [
+https://github.com/bieniu/nettigo-air-monitor
+
+This is a Home Assistant dependency.
+
+- Target Home Assistant release: 2021.6.0
+
+ToDo:
+
+- [x] Update `component-packages`
+- [x] Enable tests in Home Assistant
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125497
+base-commit: b94e1977e0c89060d3ba63bbfa6372e0f0d231b3
