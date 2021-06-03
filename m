@@ -1,21 +1,36 @@
-From: "tcbravo" <tcbravo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] songrec: init at 0.1.8
-Date: Thu, 03 Jun 2021 16:35:55 +0000
-Message-ID: <125243.c854011782@nixpkgs.nixlore.dev>
-In-Reply-To: <125243@nixpkgs.nixlore.dev>
-References: <125243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiohomekit: 0.2.66 -> 0.2.67
+Date: Thu, 03 Jun 2021 16:36:24 +0000
+Message-ID: <125529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125243#issuecomment-854011782
-X-GitHub-Login: tcbravo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125529
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hello,
-> 
-> FYI, including `ffmpeg` in the package dependencies is suggested, if not a problem. Being able to call the external `ffmpeg` binary allows the GUI to decode more audio formats, when decoding from a file rather than from the device's microphone.
+###### Motivation for this change
+Update to latest upstream release 0.2.67
 
-Thanks, I added a dependency on `ffmpeg` in the latest commit. I tested `songrec audio-file-to-recognized-song` and it works, at least with FLAC, MP3, and WAV.
+Change log: https://github.com/Jc2k/aiohomekit/releases/tag/0.2.67
 
-Any other packaging suggestions?
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/51418
+- Target Home Assistant release: 2021.6.1 (or after 2021.6.0)
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125529
+base-commit: b421690ee98b2b0d04512c3b002932c8a41639c8
