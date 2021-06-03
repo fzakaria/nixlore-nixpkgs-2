@@ -1,66 +1,80 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] sd-image-x86_64: init
-Date: Thu, 03 Jun 2021 02:44:24 +0000
-Message-ID: <125451.patch.2cb7743e9c0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] nixos/tests/boot: Add ubootExtlinux test
+Date: Thu, 03 Jun 2021 02:44:25 +0000
+Message-ID: <125451.patch.048cb042d61d@nixpkgs.nixlore.dev>
 In-Reply-To: <125451@nixpkgs.nixlore.dev>
 References: <125451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125451/commits/2cb7743e9c0f5c525c33ae2bccc7af30aefd97f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125451/commits/048cb042d61d00543d8b03985dd7d0128d85469c
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sd-card/sd-image-riscv64-qemu.nix         |  2 +-
- .../installer/sd-card/sd-image-x86_64.nix     | 27 +++++++++++++++++++
- 2 files changed, 28 insertions(+), 1 deletion(-)
- create mode 100644 nixos/modules/installer/sd-card/sd-image-x86_64.nix
+ nixos/tests/boot.nix | 44 ++++++++++++++++++++++++++++++++++++++++----
+ 1 file changed, 40 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/modules/installer/sd-card/sd-image-riscv64-qemu.nix b/nixos/modules/installer/sd-card/sd-image-riscv64-qemu.nix
-index bd2722af8ab8..a3e30768da45 100644
---- a/nixos/modules/installer/sd-card/sd-image-riscv64-qemu.nix
-+++ b/nixos/modules/installer/sd-card/sd-image-riscv64-qemu.nix
-@@ -20,7 +20,7 @@
-   };
+diff --git a/nixos/tests/boot.nix b/nixos/tests/boot.nix
+index 9945a1dcd62f..cf5565667131 100644
+--- a/nixos/tests/boot.nix
++++ b/nixos/tests/boot.nix
+@@ -12,12 +12,22 @@ let
+   iso =
+     (import ../lib/eval-config.nix {
+       inherit system;
+-      modules =
+-        [ ../modules/installer/cd-dvd/installation-cd-minimal.nix
+-          ../modules/testing/test-instrumentation.nix
+-        ];
++      modules = [
++        ../modules/installer/cd-dvd/installation-cd-minimal.nix
++        ../modules/testing/test-instrumentation.nix
++      ];
+     }).config.system.build.isoImage;
  
-   boot.consoleLogLevel = lib.mkDefault 7;
--  boot.kernelParams = ["console=tty0" "console=ttyS0,115200n8"];
-+  boot.kernelParams = [ "console=tty0" "console=ttyS0,115200n8" ];
++  sd =
++    (import ../lib/eval-config.nix {
++      inherit system;
++      modules = [
++        ../modules/installer/sd-card/sd-image-x86_64.nix
++        ../modules/testing/test-instrumentation.nix
++        { sdImage.compressImage = false; }
++      ];
++    }).config.system.build.sdImage;
++
+   pythonDict = params: "\n    {\n        ${concatStringsSep ",\n        " (mapAttrsToList (name: param: "\"${name}\": \"${param}\"") params)},\n    }\n";
  
-   sdImage = {
-     populateFirmwareCommands = "";
-diff --git a/nixos/modules/installer/sd-card/sd-image-x86_64.nix b/nixos/modules/installer/sd-card/sd-image-x86_64.nix
-new file mode 100644
-index 000000000000..b44c0a4eeca5
---- /dev/null
-+++ b/nixos/modules/installer/sd-card/sd-image-x86_64.nix
-@@ -0,0 +1,27 @@
-+# To build, use:
-+# nix-build nixos -I nixos-config=nixos/modules/installer/sd-card/sd-image-x86_64.nix -A config.system.build.sdImage
+   makeBootTest = name: extraConfig:
+@@ -110,4 +120,30 @@ in {
+     };
+ 
+     biosNetboot = makeNetbootTest "bios" {};
 +
-+# This image is primarily used in NixOS tests (boot.nix) to test `boot.loader.generic-extlinux-compatible`.
-+{ config, lib, pkgs, ... }:
++    ubootExtlinux = let
++      sdImage = "${sd}/sd-image/${sd.imageName}";
++      mutableImage = "/tmp/linked-image.qcow2";
 +
-+{
-+  imports = [
-+    ../../profiles/base.nix
-+    ./sd-image.nix
-+  ];
++      machineConfig = pythonDict {
++        bios = "${pkgs.ubootQemuX86}/u-boot.rom";
++        qemuFlags = "-m 768 -machine type=pc,accel=tcg -drive file=${mutableImage},if=ide,format=qcow2";
++      };
++    in makeTest {
++      name = "boot-uboot-extlinux";
++      nodes = { };
++      testScript = ''
++        import os
 +
-+  boot.loader = {
-+    grub.enable = false;
-+    generic-extlinux-compatible.enable = true;
-+  };
++        # Create a mutable linked image backed by the read-only SD image
++        if os.system("qemu-img create -f qcow2 -F raw -b ${sdImage} ${mutableImage}") != 0:
++            raise RuntimeError("Could not create mutable linked image")
 +
-+  boot.consoleLogLevel = lib.mkDefault 7;
-+
-+  sdImage = {
-+    populateFirmwareCommands = "";
-+    populateRootCommands = ''
-+      mkdir -p ./files/boot
-+      ${config.boot.loader.generic-extlinux-compatible.populateCmd} -c ${config.system.build.toplevel} -d ./files/boot
-+    '';
-+  };
-+}
++        machine = create_machine(${machineConfig})
++        machine.start()
++        machine.wait_for_unit("multi-user.target")
++        machine.succeed("nix store verify -r --no-trust --option experimental-features nix-command /run/current-system")
++        machine.shutdown()
++      '';
++    };
+ }
