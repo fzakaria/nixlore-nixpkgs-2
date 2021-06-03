@@ -1,25 +1,32 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: build in release mode instead of debug mode
-Date: Thu, 03 Jun 2021 14:44:55 +0000
-Message-ID: <125505.rc644856716@nixpkgs.nixlore.dev>
-In-Reply-To: <125505.rc644840944@nixpkgs.nixlore.dev>
-References: <125505@nixpkgs.nixlore.dev> <125505.rc644840944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddclient: update source & homepage
+Date: Thu, 03 Jun 2021 14:45:26 +0000
+Message-ID: <125273.rc644857218@nixpkgs.nixlore.dev>
+In-Reply-To: <125273.patch.dbfd999f4f6a@nixpkgs.nixlore.dev>
+References: <125273@nixpkgs.nixlore.dev> <125273.patch.dbfd999f4f6a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125505#discussion_r644856716
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125273#discussion_r644857218
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/keepassx/community.nix b/pkgs/applications/misc/keepassx/community.nix
-> @@ -65,6 +65,7 @@ stdenv.mkDerivation rec {
->    ];
->  
->    cmakeFlags = [
-> +    "-DCMAKE_BUILD_TYPE=Release"
->      "-DKEEPASSXC_BUILD_TYPE=Release"
+> diff --git a/pkgs/tools/networking/ddclient/default.nix b/pkgs/tools/networking/ddclient/default.nix
+> @@ -38,9 +38,9 @@ perlPackages.buildPerlPackage rec {
+> [...]
+>      description = "Client for updating dynamic DNS service entries";
+> -    homepage    = "https://sourceforge.net/p/ddclient/wiki/Home/";
+> -    license     = licenses.gpl2Plus;
+> +    homepage = "https://ddclient.net/";
+> +    license = licenses.gpl2Plus;
+>      # Mostly since `iproute` is Linux only.
+> -    platforms   = platforms.linux;
+> +    platforms = platforms.linux;
 
-As far as I can see from the code, if `-DKEEPASSXC_BUILD_TYPE=Release` is not set, then `CMakelists.txt` may append `-snapshot` to the version string and it may show a warning dialog to the user saying that it's a pre-release.
+```suggestion
+    platforms = platforms.linux;
+    maintainers = with maintainers; [ SuperSandro2000 ];
+```
 
-It appears the above flag is orthogonal to `-DCMAKE_BUILD_TYPE=Release`, which changes the compilation flags.
+I am one of the upstream devs but currently a bit inactive. Nevertheless.
