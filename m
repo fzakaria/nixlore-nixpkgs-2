@@ -1,15 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papi: 5.6.0 -> 6.0.0.1
-Date: Thu, 03 Jun 2021 15:33:20 +0000
-Message-ID: <124223.merged.1622734400@nixpkgs.nixlore.dev>
-In-Reply-To: <124223@nixpkgs.nixlore.dev>
-References: <124223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Conduit
+Date: Thu, 03 Jun 2021 15:54:52 +0000
+Message-ID: <124435.rc644917241@nixpkgs.nixlore.dev>
+In-Reply-To: <124435.patch.ebce1ba5acdc@nixpkgs.nixlore.dev>
+References: <124435@nixpkgs.nixlore.dev> <124435.patch.ebce1ba5acdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r644917241
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c24fd2efa773f65e231a51b46785487b8133408.
+> diff --git a/pkgs/servers/matrix-conduit/default.nix b/pkgs/servers/matrix-conduit/default.nix
+> @@ -0,0 +1,21 @@
+> +{ stdenv, lib, fetchFromGitLab, rustPlatform, }:
+> +rustPlatform.buildRustPackage rec {
+
+```suggestion
+{ stdenv, lib, fetchFromGitLab, rustPlatform, }:
+
+rustPlatform.buildRustPackage rec {
+```
