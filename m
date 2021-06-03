@@ -1,23 +1,27 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] php: post-release spring cleaning and upgrade to 8.0 as default
-Date: Thu, 03 Jun 2021 14:29:05 +0000
-Message-ID: <125500.rc644842988@nixpkgs.nixlore.dev>
-In-Reply-To: <125500.rc644839787@nixpkgs.nixlore.dev>
-References: <125500@nixpkgs.nixlore.dev> <125500.rc644839787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tzdata: 2020f -> 2021a
+Date: Thu, 03 Jun 2021 14:29:35 +0000
+Message-ID: <125440.rc644843405@nixpkgs.nixlore.dev>
+In-Reply-To: <125440@nixpkgs.nixlore.dev>
+References: <125440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125500#discussion_r644842988
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125440#discussion_r644843405
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/lsp-plugins/default.nix b/pkgs/applications/audio/lsp-plugins/default.nix
-> @@ -1,7 +1,7 @@
->  { lib, stdenv, fetchFromGitHub, pkg-config, makeWrapper
->  , libsndfile, jack2
->  , libGLU, libGL, lv2, cairo
-> -, ladspaH, php }:
-> +, ladspaH, php74 }:
+> diff --git a/pkgs/development/python-modules/backports-zoneinfo/default.nix b/pkgs/development/python-modules/backports-zoneinfo/default.nix
+> @@ -16,19 +18,31 @@ buildPythonPackage rec {
+> [...]
+> +  ] ++ lib.optionals (pythonOlder "3.7") [
+>      importlib-resources
+>    ];
+>  
+>    pythonImportsCheck = [ "backports.zoneinfo" ];
+>  
+> +  preCheck = ''
+> +    export PYTHONTZPATH=${pkgs.tzdata}/share/zoneinfo
 
-Sure, moved it :slightly_smiling_face:
+Wasn't there some change in python 3.10 that is not compatible with this? Can't remember the details right now.
