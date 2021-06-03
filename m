@@ -1,15 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 99: imagemagick-6.9.11-60: 79 advisories [9.8]
-Date: Mon, 31 May 2021 09:18:01 +0000
-Message-ID: <113454.closed.1622452681@nixpkgs.nixlore.dev>
-In-Reply-To: <113454@nixpkgs.nixlore.dev>
-References: <113454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zasm: 4.2.6 -> 4.4.7, fix darwin build and cross-compilation
+Date: Thu, 03 Jun 2021 14:58:19 +0000
+Message-ID: <113402.merged.1622732299@nixpkgs.nixlore.dev>
+In-Reply-To: <113402@nixpkgs.nixlore.dev>
+References: <113402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113454
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113402
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 6a9a6b95c80c52b82dfe3c6b7e0d9afbecd072a2.
