@@ -1,41 +1,21 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.ati_drivers_x11: move to alias set
-Date: Thu, 03 Jun 2021 21:01:26 +0000
-Message-ID: <125564.patch.095e6fdd126c@nixpkgs.nixlore.dev>
-In-Reply-To: <125564@nixpkgs.nixlore.dev>
-References: <125564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] lasso: Fix signature verification in AuthnResponse messages
+Date: Thu, 03 Jun 2021 21:03:10 +0000
+Message-ID: <125560.r675721602@nixpkgs.nixlore.dev>
+In-Reply-To: <125560@nixpkgs.nixlore.dev>
+References: <125560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125564/commits/095e6fdd126c91f3196bf19cbbc5caf8d6c292a9
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125560#pullrequestreview-675721602
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/all-packages.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 88e6731df859..70bfe8415734 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20625,8 +20625,6 @@ in
- 
-     bbswitch = callPackage ../os-specific/linux/bbswitch {};
- 
--    ati_drivers_x11 = throw "ati drivers are no longer supported by any kernel >=4.1"; # added 2021-05-18
--
-     chipsec = callPackage ../tools/security/chipsec {
-       inherit kernel;
-       withDriver = true;
-@@ -20798,6 +20796,9 @@ in
-     zfs = zfsStable;
- 
-     can-isotp = callPackage ../os-specific/linux/can-isotp { };
-+  } // lib.optionalAttrs (config.allowAliases or false) {
-+    # aliases or removed packages
-+    ati_drivers_x11 = throw "ati drivers are no longer supported by any kernel >=4.1"; # added 2021-05-18
-   });
- 
-   # The current default kernel / kernel modules.
+`nixpkgs-review` happy for me, nixos x86_64. Should all be effectively the same as 21.05 so :+1:
+
+Except of course we don't seem to have `mod_auth_mellon` in 20.09, which was our route to testing this better. So I guess this is the best we can do.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
