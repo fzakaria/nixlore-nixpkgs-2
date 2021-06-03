@@ -1,30 +1,31 @@
-From: "ggreif" <ggreif@users.noreply.github.com>
+From: "Gabor Greif" <ggreif@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] all-packages.nix: typo in comment
-Date: Thu, 03 Jun 2021 05:38:59 +0000
-Message-ID: <125464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] all-packages.nix: typo in comment
+Date: Thu, 03 Jun 2021 05:39:00 +0000
+Message-ID: <125464.patch.791896bbf441@nixpkgs.nixlore.dev>
+In-Reply-To: <125464@nixpkgs.nixlore.dev>
+References: <125464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125464/commits/791896bbf4418986b956c3e2602629ddc796cdba
 X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125464
-base-commit: 3cf17240f014282a1f40bc27e5fc7b21868f517a
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 043d76347418..b39120e921d8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11415,7 +11415,7 @@ in
+   llvm_5  = llvmPackages_5.llvm;
+ 
+   llvmPackages = let
+-    # This returns the minimum suported version for the platform. The
++    # This returns the minimum supported version for the platform. The
+     # assumption is that or any later version is good.
+     choose = platform:
+       /**/ if platform.isDarwin then (if platform.isAarch64 then 11 else 7)
