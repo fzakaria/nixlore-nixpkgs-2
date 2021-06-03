@@ -1,31 +1,66 @@
 From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] sd-image: Propagate imageName to derivation
-Date: Thu, 03 Jun 2021 02:44:23 +0000
-Message-ID: <125451.patch.b70c23ea61e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] sd-image-x86_64: init
+Date: Thu, 03 Jun 2021 02:44:24 +0000
+Message-ID: <125451.patch.2cb7743e9c0f@nixpkgs.nixlore.dev>
 In-Reply-To: <125451@nixpkgs.nixlore.dev>
 References: <125451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125451/commits/b70c23ea61e88f6e6de55f3fb9c9c09ebb308e2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125451/commits/2cb7743e9c0f5c525c33ae2bccc7af30aefd97f0
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/installer/sd-card/sd-image.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../sd-card/sd-image-riscv64-qemu.nix         |  2 +-
+ .../installer/sd-card/sd-image-x86_64.nix     | 27 +++++++++++++++++++
+ 2 files changed, 28 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/installer/sd-card/sd-image-x86_64.nix
 
-diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
-index a964cf2d6f85..7560c682517a 100644
---- a/nixos/modules/installer/sd-card/sd-image.nix
-+++ b/nixos/modules/installer/sd-card/sd-image.nix
-@@ -176,7 +176,7 @@ in
+diff --git a/nixos/modules/installer/sd-card/sd-image-riscv64-qemu.nix b/nixos/modules/installer/sd-card/sd-image-riscv64-qemu.nix
+index bd2722af8ab8..a3e30768da45 100644
+--- a/nixos/modules/installer/sd-card/sd-image-riscv64-qemu.nix
++++ b/nixos/modules/installer/sd-card/sd-image-riscv64-qemu.nix
+@@ -20,7 +20,7 @@
+   };
  
-       nativeBuildInputs = [ dosfstools e2fsprogs mtools libfaketime util-linux zstd ];
+   boot.consoleLogLevel = lib.mkDefault 7;
+-  boot.kernelParams = ["console=tty0" "console=ttyS0,115200n8"];
++  boot.kernelParams = [ "console=tty0" "console=ttyS0,115200n8" ];
  
--      inherit (config.sdImage) compressImage;
-+      inherit (config.sdImage) imageName compressImage;
- 
-       buildCommand = ''
-         mkdir -p $out/nix-support $out/sd-image
+   sdImage = {
+     populateFirmwareCommands = "";
+diff --git a/nixos/modules/installer/sd-card/sd-image-x86_64.nix b/nixos/modules/installer/sd-card/sd-image-x86_64.nix
+new file mode 100644
+index 000000000000..b44c0a4eeca5
+--- /dev/null
++++ b/nixos/modules/installer/sd-card/sd-image-x86_64.nix
+@@ -0,0 +1,27 @@
++# To build, use:
++# nix-build nixos -I nixos-config=nixos/modules/installer/sd-card/sd-image-x86_64.nix -A config.system.build.sdImage
++
++# This image is primarily used in NixOS tests (boot.nix) to test `boot.loader.generic-extlinux-compatible`.
++{ config, lib, pkgs, ... }:
++
++{
++  imports = [
++    ../../profiles/base.nix
++    ./sd-image.nix
++  ];
++
++  boot.loader = {
++    grub.enable = false;
++    generic-extlinux-compatible.enable = true;
++  };
++
++  boot.consoleLogLevel = lib.mkDefault 7;
++
++  sdImage = {
++    populateFirmwareCommands = "";
++    populateRootCommands = ''
++      mkdir -p ./files/boot
++      ${config.boot.loader.generic-extlinux-compatible.populateCmd} -c ${config.system.build.toplevel} -d ./files/boot
++    '';
++  };
++}
