@@ -1,33 +1,30 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epson-alc1100: switch to a working source
-Date: Thu, 03 Jun 2021 23:20:32 +0000
-Message-ID: <125584.patch.616ba3526a3a@nixpkgs.nixlore.dev>
-In-Reply-To: <125584@nixpkgs.nixlore.dev>
-References: <125584@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_micro:_2.0.8_=E2=86=92_2.0.9?=
+Date: Thu, 03 Jun 2021 23:24:12 +0000
+Message-ID: <125585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125584/commits/616ba3526a3a2d1baa51f7facd08e4f07488ce9c
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125585
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/drivers/epson-alc1100/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+[Changelog](https://github.com/zyedidia/micro/releases/tag/v2.0.9)
 
-diff --git a/pkgs/misc/drivers/epson-alc1100/default.nix b/pkgs/misc/drivers/epson-alc1100/default.nix
-index 2a0fd92867ee..5551f734138c 100644
---- a/pkgs/misc/drivers/epson-alc1100/default.nix
-+++ b/pkgs/misc/drivers/epson-alc1100/default.nix
-@@ -13,8 +13,8 @@ in
-     inherit version;
- 
-     src = fetchurl {
--      url = "http://a1227.g.akamai.net/f/1227/40484/7d/download.ebz.epson.net/dsc/f/01/00/01/58/65/cd71929d2bf41ebf7e96f68fa9f1279556545ef1/Epson-ALC1100-filter-1.2.tar.gz";
--      sha256 = "0q0bf4dfm4v69l7xg6sgkh7rwb0h77i8j9kplq1dfkd208g7y81p";
-+      url = "https://download3.ebz.epson.net/dsc/f/03/00/11/33/07/4027e99517b5c388d444b8444d719b4b77f7e9db/Epson-ALC1100-filter-1.2.tar.gz";
-+      sha256 = "1dfw75a3kj2aa4iicvlk9kz3jarrsikpnpd4cdpw79scfc5mwm2p";
-     };
- 
-     patches = [ ./cups-data-dir.patch ./ppd.patch ];
+###### Things done
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125585
+base-commit: 9c8916a7df42c9709d83006a9f5af2ed25bc5391
