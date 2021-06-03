@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sshd: disable trigger limit for systemd socket
-Date: Thu, 03 Jun 2021 20:34:56 +0000
-Message-ID: <103946.c854160586@nixpkgs.nixlore.dev>
-In-Reply-To: <103946@nixpkgs.nixlore.dev>
-References: <103946@nixpkgs.nixlore.dev>
+Subject: Re: Broken srcs
+Date: Thu, 03 Jun 2021 20:36:02 +0000
+Message-ID: <104048.c854161243@nixpkgs.nixlore.dev>
+In-Reply-To: <104048@nixpkgs.nixlore.dev>
+References: <104048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103946#issuecomment-854160586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104048#issuecomment-854161243
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
