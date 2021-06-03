@@ -1,32 +1,55 @@
-From: "sophrosyne97" <joshuaortiz@tutanota.com>
+From: "rushmorem" <rushmorem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gns3-server: fix build error
-Date: Thu, 03 Jun 2021 22:40:31 +0000
-Message-ID: <125580.patch.fb9ad3bd7abd@nixpkgs.nixlore.dev>
-In-Reply-To: <125580@nixpkgs.nixlore.dev>
-References: <125580@nixpkgs.nixlore.dev>
+Subject: Incorrect assertion for vault storagePath
+Date: Thu, 03 Jun 2021 22:43:34 +0000
+Message-ID: <125581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125580/commits/fb9ad3bd7abd478be203518f978a30ca3e6d2e75
-X-GitHub-Login: sophrosyne97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125581
+X-GitHub-Login: rushmorem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/gns3/server.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+**Describe the bug**
 
-diff --git a/pkgs/applications/networking/gns3/server.nix b/pkgs/applications/networking/gns3/server.nix
-index b0d215c47bb4..47bf0eb106bf 100644
---- a/pkgs/applications/networking/gns3/server.nix
-+++ b/pkgs/applications/networking/gns3/server.nix
-@@ -24,7 +24,8 @@ in python.pkgs.buildPythonPackage {
- 
-   postPatch = ''
-     substituteInPlace requirements.txt \
--      --replace "aiohttp==3.6.2" "aiohttp>=3.6.2"
-+      --replace "aiohttp==3.6.2" "aiohttp>=3.6.2" \
-+      --replace "py-cpuinfo==7.0.0" "py-cpuinfo>=8.0.0"
-   '';
- 
-   propagatedBuildInputs = with python.pkgs; [
+When configuring the Vault module if one selects `raft` as storage backend and sets `storagePath`, they get the following error message:
+
+```text
+You must set services.vault.storagePath only when using the "file" backend
+```
+This is not correct as the integrated storage backed (raft) also persists to disk. See https://www.vaultproject.io/docs/configuration/storage/raft.
+
+**To Reproduce**
+
+1. Enable vault (`services.vault.enable = true;`)
+2. Set `services.vault.storageBackend = "raft";`
+3. Set `services.vault.storagePath = "/var/db/vault";`
+
+**Expected behavior**
+
+The configuration should be evaluated without any errors.
+
+**Notify maintainers**
+
+@Volth
+
+**Metadata**
+
+```text
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.37, NixOS, 21.05.650.eaba7870ffc (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210503_6d2553a`
+ - channels(root): `"nixos-21.05.650.eaba7870ffc"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+
+```yaml
+module: nixos/modules/services/security/vault.nix
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/125581
