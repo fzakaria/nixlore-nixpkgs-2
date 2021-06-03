@@ -1,29 +1,41 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3packages.meteoalertapi: init at 0.1.8
-Date: Thu, 03 Jun 2021 21:08:25 +0000
-Message-ID: <125559.c854181056@nixpkgs.nixlore.dev>
-In-Reply-To: <125559@nixpkgs.nixlore.dev>
-References: <125559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pam_u2f: 1.1.0 -> 1.1.1
+Date: Thu, 03 Jun 2021 21:11:05 +0000
+Message-ID: <125566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125559#issuecomment-854181056
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125566
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125559` at 10458d7a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  2 packages built successfully:
+Fixes CVE-2021-31924
+https://www.yubico.com/support/security-advisories/ysa-2021-03/
 
-- python38Packages.meteoalertapi
-- python39Packages.meteoalertapi
+Changelog: https://github.com/Yubico/pam-u2f/blob/pam_u2f-1.1.1/NEWS
 
---------
+###### Things done
 
-Result of `nixpkgs-review pr 125559` at 10458d7a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  2 packages built successfully:
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- python38Packages.meteoalertapi
-- python39Packages.meteoalertapi
+  1 package built:
+
+- pam_u2f
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125566
+base-commit: 6fdb73a3b4ad4def8d8c3ca3578c06270f07cb9f
