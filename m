@@ -1,34 +1,42 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tzdata: 2020f -> 2021a
-Date: Thu, 03 Jun 2021 01:30:16 +0000
-Message-ID: <125440@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tzdata: 2020f -> 2021a
+Date: Thu, 03 Jun 2021 01:30:17 +0000
+Message-ID: <125440.patch.5b485337cf5a@nixpkgs.nixlore.dev>
+In-Reply-To: <125440@nixpkgs.nixlore.dev>
+References: <125440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125440
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125440/commits/5b485337cf5a5c5144de5be11f1a74380aae6766
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update tzdata to newest release.
-
-Enable tests in python3Packages.backports-zoneinfo package by setting PYTHONTPATH and including `python3Packages.tzdata` (https://zoneinfo.readthedocs.io/en/latest/zoneinfo.html#envvar-PYTHONTZPATH)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125440
-base-commit: b18e90bf2707875ea7afd2fb36bddce09a5ce488
+ pkgs/data/misc/tzdata/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/misc/tzdata/default.nix b/pkgs/data/misc/tzdata/default.nix
+index 7ab25da3cc43..01500b96682c 100644
+--- a/pkgs/data/misc/tzdata/default.nix
++++ b/pkgs/data/misc/tzdata/default.nix
+@@ -2,16 +2,16 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tzdata";
+-  version = "2020f";
++  version = "2021a";
+ 
+   srcs =
+     [ (fetchurl {
+         url = "https://data.iana.org/time-zones/releases/tzdata${version}.tar.gz";
+-        sha256 = "10b8cr55x6ji14n3kqkn3avj1s9b79b8gszh81fxrrisij8k248j";
++        sha256 = "022fn6gkmp7pamlgab04x0dm5hnyn2m2fcnyr3pvm36612xd5rrr";
+       })
+       (fetchurl {
+         url = "https://data.iana.org/time-zones/releases/tzcode${version}.tar.gz";
+-        sha256 = "1i998crd9fxdfhv4jd241j1arx0ng7j7cvczpmj4y5j5fwmfmvng";
++        sha256 = "1l02b0jiwp3fl0xd6227i69d26rmx3yrnq0ssq9vvdmm4jhvyipb";
+       })
+     ];
+ 
