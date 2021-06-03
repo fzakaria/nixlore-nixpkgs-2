@@ -1,52 +1,45 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.websockets: add patch for CVE-2021-33880
-Date: Thu, 03 Jun 2021 21:16:04 +0000
-Message-ID: <125567.patch.a1446cc63db7@nixpkgs.nixlore.dev>
-In-Reply-To: <125567@nixpkgs.nixlore.dev>
-References: <125567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.ati_drivers_x11: move to alias set
+Date: Thu, 03 Jun 2021 21:16:34 +0000
+Message-ID: <125564.c854185491@nixpkgs.nixlore.dev>
+In-Reply-To: <125564@nixpkgs.nixlore.dev>
+References: <125564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125567/commits/a1446cc63db75aadf0bb1bb156b706d395163e06
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125564#issuecomment-854185491
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is a reintroduction of CVE-2018-1000518 which i had been calling
-CVE-2018-1000518-redux before it got its own CVE assigned
+works as expected:
+```
+[13:55:54] jon@jon-desktop /home/jon/projects/nixpkgs (master)
+$ nix-build -E 'with import ./. { config.allowAliases = false; }; linuxPackages.ati_drivers_x11'
+error: attribute 'ati_drivers_x11' missing
 
-(cherry picked from commit aba83e7f878d6c48e781a3934a79f98b072bb659)
+       at «string»:1:51:
 
-(yes, a forward cherry-pick because i fully expected the websockets
-9.1 to make it into 21.05)
----
- pkgs/development/python-modules/websockets/default.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+            1| with import ./. { config.allowAliases = false; }; linuxPackages.ati_drivers_x11
+             |                                                   ^
+[13:56:31] jon@jon-desktop /home/jon/projects/nixpkgs (master)
+$ nix-build -E 'with import ./. { config.allowAliases = true; }; linuxPackages.ati_drivers_x11'
+error: ati drivers are no longer supported by any kernel >=4.1
 
-diff --git a/pkgs/development/python-modules/websockets/default.nix b/pkgs/development/python-modules/websockets/default.nix
-index eeb12bd5b75b..c979b97be695 100644
---- a/pkgs/development/python-modules/websockets/default.nix
-+++ b/pkgs/development/python-modules/websockets/default.nix
-@@ -1,5 +1,6 @@
- { lib
- , fetchFromGitHub
-+, fetchpatch
- , buildPythonPackage
- , pythonOlder
- , pytest
-@@ -17,6 +18,15 @@ buildPythonPackage rec {
-     sha256 = "05jbqcbjg50ydwl0fijhdlqcq7fl6v99kjva66kmmzzza7vwa872";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2021-33880.patch";
-+      url = "https://github.com/aaugustin/websockets/commit/547a26b685d08cac0aa64e5e65f7867ac0ea9bc0.patch";
-+      excludes = [ "docs/changelog.rst" ];
-+      sha256 = "1wgsvza53ga8ldrylb3rqc17yxcrchwsihbq6i6ldpycq83q5akq";
-+    })
-+  ];
-+
-   disabled = pythonOlder "3.3";
- 
-   # Tests fail on Darwin with `OSError: AF_UNIX path too long`
+       … while evaluating the attribute 'ati_drivers_x11'
+
+       at /home/jon/projects/nixpkgs/pkgs/top-level/all-packages.nix:20801:5:
+
+        20800|     # aliases or removed packages
+        20801|     ati_drivers_x11 = throw "ati drivers are no longer supported by any kernel >=4.1"; # added 2021-05-18
+             |     ^
+        20802|   });
+$ nix-build -E 'with import ./. { }; linuxPackages.ati_drivers_x11'
+error: attribute 'ati_drivers_x11' missing
+
+       at «string»:1:22:
+
+            1| with import ./. { }; linuxPackages.ati_drivers_x11
+```
+
+Unless people have `config.allowAliases = true;` and in a scenario where `linuxPackages` gets inspected on its contents, then this should fix their issues.
