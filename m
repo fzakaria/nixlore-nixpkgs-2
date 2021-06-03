@@ -1,31 +1,17 @@
-From: "Thomas Gerbet" <thomas.gerbet@enalean.com>
+From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: fix pkgsStatic build
-Date: Thu, 03 Jun 2021 10:09:24 +0000
-Message-ID: <125476.patch.fc1c4bab77a0@nixpkgs.nixlore.dev>
-In-Reply-To: <125476@nixpkgs.nixlore.dev>
-References: <125476@nixpkgs.nixlore.dev>
+Subject: Re: flutter: 2.0.3 -> 2.2.1
+Date: Thu, 03 Jun 2021 10:10:10 +0000
+Message-ID: <125365.c853754717@nixpkgs.nixlore.dev>
+In-Reply-To: <125365@nixpkgs.nixlore.dev>
+References: <125365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125476/commits/fc1c4bab77a00e831a0c22438b86f3cb910e5712
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125365#issuecomment-853754717
+X-GitHub-Login: NANASHI0X74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/git/default.nix            | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Hey I just figured I could look at the derivation with `nix show-derivation` and confirm what I suspected. So in my case, if I evaluate the pkgs.flutter attribute of my nixpkgs fork in the nix repl, I get this drv: `$DRV=/nix/store/kr5m6l5apvrq7j9igra55wflcayfqvkm-flutter-2.2.1.drv` and if I do `nix show-derivation $DRV` I see that it gets another drv `/nix/store/1wdsrfa2gy74w6wqy8xgknky7aph3fcb-flutter-2.2.1-unwrapped.drv` in its inputDrvs and if I do nix-shell with the latter drv, then I get dropped into the build environment for flutter with unpackPhase and patchPhase etc defined.
 
-diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
-index 8ad150f13060..90505091d29c 100644
---- a/pkgs/applications/version-management/git-and-tools/git/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/git/default.nix
-@@ -78,7 +78,7 @@ stdenv.mkDerivation {
-     ++ lib.optionals withLibsecret [ pkg-config glib libsecret ];
- 
-   # required to support pthread_cancel()
--  NIX_LDFLAGS = lib.optionalString (!stdenv.cc.isClang) "-lgcc_s"
-+  NIX_LDFLAGS = lib.optionalString (stdenv.cc.isGNU && stdenv.hostPlatform.libc == "glibc") "-lgcc_s"
-               + lib.optionalString (stdenv.isFreeBSD) "-lthr";
- 
-   configureFlags = lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+Yay, I'm learning stuff ^^
