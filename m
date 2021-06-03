@@ -1,33 +1,137 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Flakebi" <flakebi@t-online.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus: add process exporter
-Date: Thu, 03 Jun 2021 21:29:35 +0000
-Message-ID: <125570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus: add process exporter
+Date: Thu, 03 Jun 2021 21:29:36 +0000
+Message-ID: <125570.patch.f7a6a35bf17b@nixpkgs.nixlore.dev>
+In-Reply-To: <125570@nixpkgs.nixlore.dev>
+References: <125570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125570/commits/f7a6a35bf17b054829f60e6bcc69e56ab8021e04
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The package already exists for a while, this just adds it as `services.prometheus.exporters.process`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @1000101
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125570
-base-commit: 7935dbda8a83f798c131b737f7778fb773a3bac2
+ .../monitoring/prometheus/exporters.nix       |  1 +
+ .../prometheus/exporters/process.nix          | 48 +++++++++++++++++++
+ nixos/tests/prometheus-exporters.nix          | 19 ++++++++
+ .../prometheus/process-exporter.nix           |  4 +-
+ 4 files changed, 71 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/process.nix
+
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index 9fcfe7b52e08..212ba06ef757 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -51,6 +51,7 @@ let
+     "pihole"
+     "postfix"
+     "postgres"
++    "process"
+     "py-air-control"
+     "redis"
+     "rspamd"
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/process.nix b/nixos/modules/services/monitoring/prometheus/exporters/process.nix
+new file mode 100644
+index 000000000000..e3b3d18367fd
+--- /dev/null
++++ b/nixos/modules/services/monitoring/prometheus/exporters/process.nix
+@@ -0,0 +1,48 @@
++{ config, lib, pkgs, options }:
++
++with lib;
++
++let
++  cfg = config.services.prometheus.exporters.process;
++  configFile = pkgs.writeText "process-exporter.yaml" (builtins.toJSON cfg.settings);
++in
++{
++  port = 9256;
++  extraOpts = {
++    settings.process_names = mkOption {
++      type = types.listOf types.anything;
++      default = {};
++      example = literalExample ''
++        {
++          process_names = [
++            # Remove nix store path from process name
++            { name = "{{.Matches.Wrapped}} {{ .Matches.Args }}"; cmdline = [ "^/nix/store[^ ]*/(?P<Wrapped>[^ /]*) (?P<Args>.*)" ]; }
++          ];
++        }
++      '';
++      description = ''
++        All settings expressed as an Nix attrset.
++
++        Check the official documentation for the corresponding YAML
++        settings that can all be used here: <link xlink:href="https://github.com/ncabatoff/process-exporter" />
++      '';
++    };
++  };
++  serviceOpts = {
++    serviceConfig = {
++      DynamicUser = false;
++      ExecStart = ''
++        ${pkgs.prometheus-process-exporter}/bin/process-exporter \
++          --web.listen-address ${cfg.listenAddress}:${toString cfg.port} \
++          --config.path ${configFile} \
++          ${concatStringsSep " \\\n  " cfg.extraFlags}
++      '';
++      NoNewPrivileges = true;
++      ProtectHome = true;
++      ProtectSystem = true;
++      ProtectKernelTunables = true;
++      ProtectKernelModules = true;
++      ProtectControlGroups = true;
++    };
++  };
++}
+diff --git a/nixos/tests/prometheus-exporters.nix b/nixos/tests/prometheus-exporters.nix
+index e3bfff218adb..d13058dff4c3 100644
+--- a/nixos/tests/prometheus-exporters.nix
++++ b/nixos/tests/prometheus-exporters.nix
+@@ -864,6 +864,25 @@ let
+       '';
+     };
+ 
++    process = {
++      exporterConfig = {
++        enable = true;
++        settings.process_names = [
++          # Remove nix store path from process name
++          { name = "{{.Matches.Wrapped}} {{ .Matches.Args }}"; cmdline = [ "^/nix/store[^ ]*/(?P<Wrapped>[^ /]*) (?P<Args>.*)" ]; }
++        ];
++      };
++      exporterTest = ''
++        wait_for_unit("prometheus-process-exporter.service")
++        wait_for_open_port(9256)
++        wait_until_succeeds(
++            "curl -sSf localhost:9256/metrics | grep -q '{}'".format(
++                'namedprocess_namegroup_cpu_seconds_total{groupname="process-exporter '
++            )
++        )
++      '';
++    };
++
+     py-air-control = {
+       nodeName = "py_air_control";
+       exporterConfig = {
+diff --git a/pkgs/servers/monitoring/prometheus/process-exporter.nix b/pkgs/servers/monitoring/prometheus/process-exporter.nix
+index 048a3ff264c4..e4bfed9821b7 100644
+--- a/pkgs/servers/monitoring/prometheus/process-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/process-exporter.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
+ 
+ buildGoModule rec {
+   pname = "process-exporter";
+@@ -19,6 +19,8 @@ buildGoModule rec {
+ 
+   doCheck = true;
+ 
++  passthru.tests = { inherit (nixosTests.prometheus-exporters) process; };
++
+   meta = with lib; {
+     description = "Prometheus exporter that mines /proc to report on selected processes";
+     homepage = "https://github.com/ncabatoff/process-exporter";
