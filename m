@@ -1,23 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: 0.0.16 -> 0.1.3
-Date: Thu, 03 Jun 2021 17:33:42 +0000
-Message-ID: <125489.rc644997112@nixpkgs.nixlore.dev>
-In-Reply-To: <125489.rc644846841@nixpkgs.nixlore.dev>
-References: <125489@nixpkgs.nixlore.dev> <125489.rc644846841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdesktop: 2.7.4 -> 2.7.5
+Date: Thu, 03 Jun 2021 17:35:17 +0000
+Message-ID: <125538.c854054000@nixpkgs.nixlore.dev>
+In-Reply-To: <125538@nixpkgs.nixlore.dev>
+References: <125538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125489#discussion_r644997112
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125538#issuecomment-854054000
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -933,7 +933,7 @@ in
->    };
->  
->    logseq = callPackage ../applications/misc/logseq {
-> -    electron = electron_11;
-> +    electron = electron_12;
+> @jonringer is the sha256 correct in your patch? the previous version doesn't have sha256 prefix
 
-latest electron(electron-13.0.1) doesn't work, would hit the same issue as in #124434
+nix can accept 4 different hash formats. previous one was a base-32 sha256, the new one is a base-64 sri hash.
