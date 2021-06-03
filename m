@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.openhomedevice: 1.0.0 -> 2.0.1
-Date: Wed, 02 Jun 2021 23:33:00 +0000
-Message-ID: <122011.closed.1622676780@nixpkgs.nixlore.dev>
-In-Reply-To: <122011@nixpkgs.nixlore.dev>
-References: <122011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix derivations setting `createFindlibDestdir` in `nix-shell`
+Date: Thu, 03 Jun 2021 10:06:48 +0000
+Message-ID: <121992.c853752392@nixpkgs.nixlore.dev>
+In-Reply-To: <121992@nixpkgs.nixlore.dev>
+References: <121992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122011
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121992#issuecomment-853752392
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@vbgl what do you think?
