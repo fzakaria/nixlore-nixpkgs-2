@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux_hardkernel_4_14: 4.14.165-172 -> 4.14.180-176
-Date: Wed, 02 Jun 2021 16:05:08 +0000
-Message-ID: <93017.c853154364@nixpkgs.nixlore.dev>
-In-Reply-To: <93017@nixpkgs.nixlore.dev>
-References: <93017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] create_ap: init at 0.4.6
+Date: Thu, 03 Jun 2021 02:36:10 +0000
+Message-ID: <92787.c853515774@nixpkgs.nixlore.dev>
+In-Reply-To: <92787@nixpkgs.nixlore.dev>
+References: <92787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93017#issuecomment-853154364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92787#issuecomment-853515774
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
