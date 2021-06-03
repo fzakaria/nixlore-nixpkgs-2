@@ -1,32 +1,38 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] janet: 1.15.5 -> 1.16.0
-Date: Thu, 03 Jun 2021 04:32:06 +0000
-Message-ID: <125458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] janet: 1.15.5 -> 1.16.0
+Date: Thu, 03 Jun 2021 04:32:07 +0000
+Message-ID: <125458.patch.26666f4ab7c5@nixpkgs.nixlore.dev>
+In-Reply-To: <125458@nixpkgs.nixlore.dev>
+References: <125458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125458/commits/26666f4ab7c58aac550be23ca4bc8c8b6525dd07
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/janet-lang/janet/releases/tag/v1.16.0
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125458
-base-commit: 3cf17240f014282a1f40bc27e5fc7b21868f517a
+ pkgs/development/interpreters/janet/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/janet/default.nix b/pkgs/development/interpreters/janet/default.nix
+index b55c4b613a24..4c836264017b 100644
+--- a/pkgs/development/interpreters/janet/default.nix
++++ b/pkgs/development/interpreters/janet/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "janet";
+-  version = "1.15.5";
++  version = "1.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "janet-lang";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-szqH2Qqc+AKTuoZjYHhTmiHcFQ+PMsljh0RSD/q4gD4=";
++    sha256 = "sha256-Wrr2zie251oB+uhsLMmkPBV0b3MwTmcPTgNJOsgCems=";
+   };
+ 
+   nativeBuildInputs = [ meson ninja ];
