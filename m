@@ -1,55 +1,30 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "ggreif" <ggreif@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: earthly is missing some compile time flags
-Date: Thu, 03 Jun 2021 05:30:34 +0000
-Message-ID: <125463@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] all-packages.nix: typo in comment
+Date: Thu, 03 Jun 2021 05:38:59 +0000
+Message-ID: <125464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125463
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125464
+X-GitHub-Login: ggreif
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-1. `earthly --verrsion` prints some information that misses the actual version
-2. `earhly +$target` can't do anything as it doesn't know what buildkit image to use
+###### Things done
 
-**Expected behavior**
-
-1. The version is properly printed
-2. `earthly` knows the default image
-
-**Additional context**
-
-earthly/earthly#1025
-
-**Notify maintainers**
-
-@Mdsp9070
-@kalbasit
-
-**Metadata**
-
-```plain
-$ nix-shell -p nix-info --run "nix-info -m" -I nixpkgs=channel:nixos-unstable
- - system: `0`
- - host os: `Linux 5.4.119, NixOS, 20.09.20210530.eae0cab (Nightingale)`
- - multi-user?: `no`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210531_e8f585b`
- - channels(root): `""`
- - channels(aroemer): `"nixpkgs-20.09.4025.dc326c78a93"`
- - channels(nmelzer): `""`
- - nixpkgs: `0`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- earthly
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/125463
+GitHub: https://github.com/NixOS/nixpkgs/pull/125464
+base-commit: 3cf17240f014282a1f40bc27e5fc7b21868f517a
