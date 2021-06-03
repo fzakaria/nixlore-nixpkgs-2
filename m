@@ -1,19 +1,30 @@
-From: "Synthetica9" <Synthetica9@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/tests/test-driver: add shell_interact
-Date: Thu, 03 Jun 2021 09:06:27 +0000
-Message-ID: <125372.c853713910@nixpkgs.nixlore.dev>
-In-Reply-To: <125372@nixpkgs.nixlore.dev>
-References: <125372@nixpkgs.nixlore.dev>
+Date: Thu, 03 Jun 2021 09:12:45 +0000
+Message-ID: <125372.rc644626555@nixpkgs.nixlore.dev>
+In-Reply-To: <125372.patch.fd739c4dee12@nixpkgs.nixlore.dev>
+References: <125372@nixpkgs.nixlore.dev> <125372.patch.fd739c4dee12@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125372#issuecomment-853713910
-X-GitHub-Login: Synthetica9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125372#discussion_r644626555
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'd still like to merge this as tmux is not exactly beginner-friendly (not everyone knows how to use tmux).
-> 
-> @Synthetica9 do you plan to implement the prompt or do we merge it as-is?
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -455,6 +456,15 @@ def execute(self, command: str) -> Tuple[int, str]:
+>                  return (status_code, output)
+>              output += chunk
+>  
+> +    def shell_interact(self) -> None:
+> +        """Allows you to interact with the guest shell
+> +
+> +        Should only be used during test development, not in the production test."""
+> +        self.connect()
 
-I think a merge as-is is fine, if we want proper shell support we should probably do it on a different backend (maybe we can plug into the tmux backend even if not using tmux?)
+```suggestion
+        self.connect()
+        self.log("Terminal is ready (there is no prompt):")
+```
+```
