@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openconnect: hardcoded paths in vpnc script makes resolvconf is always using the fallback
-Date: Thu, 03 Jun 2021 20:35:46 +0000
-Message-ID: <105020.c854161083@nixpkgs.nixlore.dev>
-In-Reply-To: <105020@nixpkgs.nixlore.dev>
-References: <105020@nixpkgs.nixlore.dev>
+Subject: Re: Broken librt.so.1 in Glibc
+Date: Thu, 03 Jun 2021 20:35:48 +0000
+Message-ID: <105051.c854161103@nixpkgs.nixlore.dev>
+In-Reply-To: <105051@nixpkgs.nixlore.dev>
+References: <105051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105020#issuecomment-854161083
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105051#issuecomment-854161103
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
