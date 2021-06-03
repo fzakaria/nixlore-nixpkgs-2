@@ -1,67 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/34] python3Packages.pyatmo: 4.2.3 -> 5.0.1
-Date: Thu, 03 Jun 2021 01:45:01 +0000
-Message-ID: <125445.patch.552184431bcc@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/34] python3Packages.pydroid-ipcam: unstable-2021-04-16 -> unstable-2021-06-01
+Date: Thu, 03 Jun 2021 01:45:02 +0000
+Message-ID: <125445.patch.5684cd0c64cf@nixpkgs.nixlore.dev>
 In-Reply-To: <125445@nixpkgs.nixlore.dev>
 References: <125445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125445/commits/552184431bcc3b93dccc64a44f35af9518c002ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125445/commits/5684cd0c64cf2624408fdb3c7b4581061823036e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyatmo/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pydroid-ipcam/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyatmo/default.nix b/pkgs/development/python-modules/pyatmo/default.nix
-index ea6e85221776..12449d4fa2ba 100644
---- a/pkgs/development/python-modules/pyatmo/default.nix
-+++ b/pkgs/development/python-modules/pyatmo/default.nix
-@@ -2,24 +2,26 @@
- , buildPythonPackage
- , pythonOlder
- , fetchFromGitHub
-+, aiohttp
- , oauthlib
- , requests
- , requests_oauthlib
- , freezegun
-+, pytest-asyncio
- , pytestCheckHook
- , requests-mock
- }:
+diff --git a/pkgs/development/python-modules/pydroid-ipcam/default.nix b/pkgs/development/python-modules/pydroid-ipcam/default.nix
+index ca171edde44d..3d9b4188172b 100644
+--- a/pkgs/development/python-modules/pydroid-ipcam/default.nix
++++ b/pkgs/development/python-modules/pydroid-ipcam/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "pyatmo";
--  version = "4.2.3";
-+  version = "5.0.1";
+   pname = "pydroid-ipcam";
+-  version = "unstable-2021-04-16";
++  version = "unstable-2021-06-01";
    disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
-     owner = "jabesq";
-     repo = "pyatmo";
-     rev = "v${version}";
--    sha256 = "sha256-hbs+1x/pwv00dhm+1Yj1effddJZHDjs2K3oeBmdCY+k=";
-+    sha256 = "0can9v602iqfn0l01fd7gr63qzvcngfm0qka4s1x0pldh6avxmfh";
+     owner = "home-assistant-libs";
+     repo = pname;
+-    rev = "9f22682c6f9182aa5e42762f52223337b8b6909c";
+-    sha256 = "1lvppyzmwg0fp8zch11j51an4sb074yl9shzanakvjmbqpnif6s6";
++    rev = "3ca14ff178f3506a6a91d8736deea8f06e9ad1c1";
++    sha256 = "0w81pl5fya17hg5xgba2vgxnylfd8jc70il575wdz2pw6z6ihj3s";
    };
  
-   postPatch = ''
-@@ -29,6 +31,7 @@ buildPythonPackage rec {
-   '';
- 
    propagatedBuildInputs = [
-+    aiohttp
-     oauthlib
-     requests
-     requests_oauthlib
-@@ -36,6 +39,7 @@ buildPythonPackage rec {
- 
-   checkInputs = [
-     freezegun
-+    pytest-asyncio
-     pytestCheckHook
-     requests-mock
-   ];
