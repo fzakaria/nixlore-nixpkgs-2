@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] gitlab: 13.12.0 -> 13.12.2
-Date: Thu, 03 Jun 2021 21:33:35 +0000
-Message-ID: <125353.merged.1622756015@nixpkgs.nixlore.dev>
-In-Reply-To: <125353@nixpkgs.nixlore.dev>
-References: <125353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] nixos-vm/tests: Refactor nixos-vm tests
+Date: Thu, 03 Jun 2021 21:33:41 +0000
+Message-ID: <125418.rc645139537@nixpkgs.nixlore.dev>
+In-Reply-To: <125418.rc644518534@nixpkgs.nixlore.dev>
+References: <125418@nixpkgs.nixlore.dev> <125418.rc644518534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125353
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125418#discussion_r645139537
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 9cfa9a79cc62626d7fc872429cbe322154de8226.
+> diff --git a/nixos/lib/test-driver/lib/machine.py b/nixos/lib/test-driver/lib/machine.py
+> @@ -0,0 +1,794 @@
+> [...]
+> +
+> +        nest_op = getattr(self.log_machinestate, "nested", None)
+> +        if callable(nest_op):
+> +            self.nested = nest_op
+> +        else:
+> +            self.nested = dummy_nest
+> +
+> +        # Can be used in child classes
+
+This is now currently gone. We'll see how the tmux driver fits in, when we come to it.
