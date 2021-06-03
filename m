@@ -1,20 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hstspreload: 2021.5.24 -> 2021.5.31
-Date: Thu, 03 Jun 2021 08:08:14 +0000
-Message-ID: <125473.c853673965@nixpkgs.nixlore.dev>
-In-Reply-To: <125473@nixpkgs.nixlore.dev>
-References: <125473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Aarch64 darwin eval
+Date: Thu, 03 Jun 2021 08:12:46 +0000
+Message-ID: <125184.rc644582782@nixpkgs.nixlore.dev>
+In-Reply-To: <125184@nixpkgs.nixlore.dev>
+References: <125184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125473#issuecomment-853673965
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125184#discussion_r644582782
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125473` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
+> @@ -151,6 +151,7 @@
+>    QuartzCore                       = { inherit ApplicationServices CoreImage CoreVideo Metal OpenCL libobjc; };
+>    QuickLook                        = { inherit ApplicationServices; };
+>    QuickLookThumbnailing            = {};
+> +  QuickTime                        = {}; # it doesn't exist
 
-  2 packages built:
+Slightly hard to convey in text what I had in mind. Here's the patch I had in mind.
 
-- python38Packages.hstspreload
-- python39Packages.hstspreload
+```diff
+diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/apple_sdk.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/apple_sdk.nix
+index 3a20846276f..638ab86fb52 100644
+--- a/pkgs/os-specific/darwin/apple-sdk-11.0/apple_sdk.nix
++++ b/pkgs/os-specific/darwin/apple-sdk-11.0/apple_sdk.nix
+@@ -147,6 +147,10 @@ in rec {
+     CoreFoundation = lib.overrideDerivation super.CoreFoundation (drv: {
+       setupHook = ./cf-setup-hook.sh;
+     });
++
++    # This framework doesn't exist in newer SDKs (somewhere around 10.13), but
++    # there are references to it in nixpkgs.
++    QuickTime = throw "QuickTime framework not available";
+   };
+
+   bareFrameworks = (
+diff --git a/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix b/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
+index 5b41d571de2..c8f8ccc4a08 100644
+--- a/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
++++ b/pkgs/os-specific/darwin/apple-sdk-11.0/frameworks.nix
+@@ -151,7 +151,6 @@
+   QuartzCore                       = { inherit ApplicationServices CoreImage CoreVideo Metal OpenCL libobjc; };
+   QuickLook                        = { inherit ApplicationServices; };
+   QuickLookThumbnailing            = {};
+-  QuickTime                        = {}; # it doesn't exist
+   RealityKit                       = {};
+   ReplayKit                        = {};
+   Ruby                             = {};```
