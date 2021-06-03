@@ -1,39 +1,39 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/34] python3Packages.openhomedevice: 1.0.0 -> 2.0.1
-Date: Thu, 03 Jun 2021 01:44:59 +0000
-Message-ID: <125445.patch.00b196112253@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/34] python3Packages.garages-amsterdam: 2.1.0 -> 2.1.1
+Date: Thu, 03 Jun 2021 01:45:00 +0000
+Message-ID: <125445.patch.eac2367067ac@nixpkgs.nixlore.dev>
 In-Reply-To: <125445@nixpkgs.nixlore.dev>
 References: <125445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125445/commits/00b196112253c4da4eb45a39139b4784f4e2e294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125445/commits/eac2367067aca1438388a8cbdaa419edff3565ea
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/openhomedevice/default.nix | 4 ++--
+ pkgs/development/python-modules/garages-amsterdam/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/openhomedevice/default.nix b/pkgs/development/python-modules/openhomedevice/default.nix
-index 625980b3b9db..57c0182abd78 100644
---- a/pkgs/development/python-modules/openhomedevice/default.nix
-+++ b/pkgs/development/python-modules/openhomedevice/default.nix
-@@ -8,14 +8,14 @@
+diff --git a/pkgs/development/python-modules/garages-amsterdam/default.nix b/pkgs/development/python-modules/garages-amsterdam/default.nix
+index eeb68b9bbbd0..08a687d70601 100644
+--- a/pkgs/development/python-modules/garages-amsterdam/default.nix
++++ b/pkgs/development/python-modules/garages-amsterdam/default.nix
+@@ -7,14 +7,14 @@
  
  buildPythonPackage rec {
-   pname = "openhomedevice";
--  version = "1.0.0";
-+  version = "2.0.1";
-   disabled = pythonOlder "3.5";
+   pname = "garages-amsterdam";
+-  version = "2.1.0";
++  version = "2.1.1";
+   disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
-     owner = "bazwilliams";
-     repo = pname;
+     owner = "klaasnicolaas";
+     repo = "garages_amsterdam";
      rev = version;
--    sha256 = "04qdlyzc8xsk7qxyn9l59pbwnlw49zknw0r5lqwx402va12g4ra0";
-+    sha256 = "sha256-BQgwXg15+xEGfPm0HJWpKXbNuCgc0VcAD5AuVSDXd8g=";
+-    sha256 = "1lg66g0im6v0m294j82229n2b7bhs6kkrp0d9nh87k2rz7zgllil";
++    sha256 = "1m0bc3bzb83apprk412s7k5r2g6p5br2hrak2a976lh9ifk1d8hj";
    };
  
    propagatedBuildInputs = [
