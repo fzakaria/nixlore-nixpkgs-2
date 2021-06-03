@@ -1,21 +1,19 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cloudflared: init
-Date: Thu, 03 Jun 2021 17:35:32 +0000
-Message-ID: <123432.c854054153@nixpkgs.nixlore.dev>
-In-Reply-To: <123432@nixpkgs.nixlore.dev>
-References: <123432@nixpkgs.nixlore.dev>
+Subject: Re: Mesa 21.0: VAAPI recording broken
+Date: Thu, 03 Jun 2021 22:13:29 +0000
+Message-ID: <123446.c854220147@nixpkgs.nixlore.dev>
+In-Reply-To: <123446@nixpkgs.nixlore.dev>
+References: <123446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123432#issuecomment-854054153
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123446#issuecomment-854220147
+X-GitHub-Login: FlorianFranzen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+This will not be the only bug people will have to deal with on 21.05 unless we backport a more recent mesa (>=21.1). Alternative we could also start to includes [this patch](https://gitlab.freedesktop.org/mesa/mesa/-/commit/960c86d6787437b643825baa230bc0cd7f9f7540) as well.
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+Without it, this will lead to crashes in wine (incl. steam proton) when [initializing a GL context](https://bugs.winehq.org/show_bug.cgi?id=50859) on some hardware (`GLXBadFBConfig` for reference). While one can set `MESA_GL_VERSION_OVERRIDE=4.5` as a workaround, it is hardly ideal and difficult to diagnose from within steam alone.
 
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+@NixOS/backports Would it be possible to backport the mesa update currently in staging-next ([#124095](https://github.com/NixOS/nixpkgs/pull/124095)) once it is merged?
