@@ -1,27 +1,32 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] nixos-vm/tests: Refactor nixos-vm tests
-Date: Thu, 03 Jun 2021 12:16:47 +0000
-Message-ID: <125418.rc644741994@nixpkgs.nixlore.dev>
-In-Reply-To: <125418.rc644549262@nixpkgs.nixlore.dev>
-References: <125418@nixpkgs.nixlore.dev> <125418.rc644549262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vgmstream: init at r1050-3738-g7cfa1f29
+Date: Thu, 03 Jun 2021 12:18:29 +0000
+Message-ID: <125492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125418#discussion_r644741994
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125492
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/lib/driver.py b/nixos/lib/test-driver/lib/driver.py
-> @@ -0,0 +1,256 @@
-> [...]
-> +                machine.start()
-> +
-> +    def join_all(self) -> None:
-> +        with self.log.nested("waiting for all VMs to finish"):
-> +            for machine in self.machines:
-> +                machine.wait_for_shutdown()
-> +
-> +    def create_vlan(self, vlan_nr: str) -> Tuple[str, str, "subprocess.Popen[bytes]", Any]:
+###### Motivation for this change
 
-There are other such cases, I'll review them, too, and decide case by case.
+Add vgmstream.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125492
+base-commit: 3bdf7170096e7e682de6e57fe37a207607fe351b
