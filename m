@@ -1,32 +1,22 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Keij0" <Keij0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.clldutils: stop maintaining the package
-Date: Thu, 03 Jun 2021 18:11:15 +0000
-Message-ID: <125544.patch.ca135416ce8d@nixpkgs.nixlore.dev>
-In-Reply-To: <125544@nixpkgs.nixlore.dev>
-References: <125544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tdesktop: 2.7.4 -> 2.7.5
+Date: Thu, 03 Jun 2021 18:11:17 +0000
+Message-ID: <125538.c854076486@nixpkgs.nixlore.dev>
+In-Reply-To: <125538@nixpkgs.nixlore.dev>
+References: <125538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125544/commits/ca135416ce8dbe7298c999db4bc8fddaf0929169
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125538#issuecomment-854076486
+X-GitHub-Login: Keij0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was part of the old dependency chain for the tts package which has
-been dropped due to license incompatibilities.
----
- pkgs/development/python-modules/clldutils/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+@jonringer build fails, attaching log
 
-diff --git a/pkgs/development/python-modules/clldutils/default.nix b/pkgs/development/python-modules/clldutils/default.nix
-index 2622c974ea74..318354786b56 100644
---- a/pkgs/development/python-modules/clldutils/default.nix
-+++ b/pkgs/development/python-modules/clldutils/default.nix
-@@ -48,6 +48,6 @@ buildPythonPackage rec {
-     description = "CSV on the Web";
-     homepage = "https://github.com/cldf/csvw";
-     license = licenses.asl20;
--    maintainers = with maintainers; [ hexa ];
-+    maintainers = with maintainers; [ ];
-   };
- }
+[moved to pastebin for better readability](https://pastebin.com/XP3EMAgU)
+
+I guess the upstream source is broken then?
+
+there's the full builder log as well
+[tdesktop.log](https://github.com/NixOS/nixpkgs/files/6593558/tdesktop.log)
