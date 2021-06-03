@@ -1,10 +1,12 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] llvmPackages: Extract the latest LLVM version from llvmPackages_latest
-Date: Thu, 03 Jun 2021 10:23:06 +0000
-Message-ID: <125478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] llvmPackages: Extract the latest LLVM version from llvmPackages_latest
+Date: Thu, 03 Jun 2021 10:23:07 +0000
+Message-ID: <125478.patch.df88d517d3af@nixpkgs.nixlore.dev>
+In-Reply-To: <125478@nixpkgs.nixlore.dev>
+References: <125478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125478/commits/df88d517d3af7defcd882f113a8ac78e63ecac68
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,22 +14,29 @@ Content-Transfer-Encoding: 8bit
 
 That way we only have to bump the latest LLVM version in one place and
 avoid forgetting about the second occurrence like I did in #116646.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125478
-base-commit: 7b3fe5e16a34ee9ab5f886247e809f886873374b
+ pkgs/top-level/all-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 224e650d2e26..61653848507e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11415,6 +11415,8 @@ in
+   llvm_5  = llvmPackages_5.llvm;
+ 
+   llvmPackages = let
++    latest_version = lib.toInt
++      (lib.versions.major llvmPackages_latest.llvm.version);
+     # This returns the minimum supported version for the platform. The
+     # assumption is that or any later version is good.
+     choose = platform:
+@@ -11423,7 +11425,7 @@ in
+       else if platform.isAndroid then 12
+       else if platform.isLinux then (if platform.isRiscV then 9 else 7)
+       else if platform.isWasm then 8
+-      else 11; # latest
++      else latest_version;
+     # We take the "max of the mins". Why? Since those are lower bounds of the
+     # supported version set, this is like intersecting those sets and then
+     # taking the min bound of that.
