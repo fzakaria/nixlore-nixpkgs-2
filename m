@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] create_ap: init at 0.4.6
-Date: Thu, 03 Jun 2021 02:36:10 +0000
-Message-ID: <92787.c853515774@nixpkgs.nixlore.dev>
-In-Reply-To: <92787@nixpkgs.nixlore.dev>
-References: <92787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrapQtAppsHook: wrap binaries in all outputs
+Date: Thu, 03 Jun 2021 19:34:44 +0000
+Message-ID: <92710.c854124765@nixpkgs.nixlore.dev>
+In-Reply-To: <92710@nixpkgs.nixlore.dev>
+References: <92710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92787#issuecomment-853515774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92710#issuecomment-854124765
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
