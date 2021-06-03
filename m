@@ -1,31 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/34] home-assistant: update component-packages
-Date: Thu, 03 Jun 2021 01:44:52 +0000
-Message-ID: <125445.patch.b2c343ef6fdb@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/34] home-assistant: enable growatt_server tests
+Date: Thu, 03 Jun 2021 01:44:53 +0000
+Message-ID: <125445.patch.d94868a441b2@nixpkgs.nixlore.dev>
 In-Reply-To: <125445@nixpkgs.nixlore.dev>
 References: <125445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125445/commits/b2c343ef6fdb75c4c31af7e3e984a758a08eb26f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125445/commits/d94868a441b219ecfc7b53af71d85f31148b6c53
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index a7dcd9894b2b..fac50abe82c1 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -331,7 +331,7 @@
-     "greeneye_monitor" = ps: with ps; [ ]; # missing inputs: greeneye_monitor
-     "greenwave" = ps: with ps; [ ]; # missing inputs: greenwavereality
-     "group" = ps: with ps; [ ];
--    "growatt_server" = ps: with ps; [ ]; # missing inputs: growattServer
-+    "growatt_server" = ps: with ps; [ growattserver ];
-     "gstreamer" = ps: with ps; [ ]; # missing inputs: gstreamer-player
-     "gtfs" = ps: with ps; [ pygtfs ];
-     "guardian" = ps: with ps; [ aioguardian ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 9bed35bddeec..b6f3d9129f99 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -370,6 +370,7 @@ in with py.pkgs; buildPythonApplication rec {
+     "gpslogger"
+     "graphite"
+     "group"
++    "growatt_server"
+     "guardian"
+     "harmony"
+     "hassio"
