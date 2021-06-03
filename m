@@ -1,21 +1,32 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ivan-tkatchev" <ivan-tkatchev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdesktop: 2.7.4 -> 2.7.5
-Date: Thu, 03 Jun 2021 18:46:32 +0000
-Message-ID: <125538.c854096431@nixpkgs.nixlore.dev>
-In-Reply-To: <125538@nixpkgs.nixlore.dev>
-References: <125538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rPackages.hdf5r: add missing depedency on pkgs.hdf5
+Date: Thu, 03 Jun 2021 18:47:34 +0000
+Message-ID: <125549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125538#issuecomment-854096431
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125549
+X-GitHub-Login: ivan-tkatchev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't see a reason for it to fail that way and the tarball should be verified after download, right?
+###### Motivation for this change
 
-correct, or else you would get a sha mismatch
+Fix for broken build of hdf5r R library (closes #125114)
 
->  I'll close everything and try to build again, brb
+###### Things done
 
-I mean, it looks like it was a concurrency issue. doing `--cores 1` for the build should make it more deterministic.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125549
+base-commit: 64f125424841bb8242623f9e42673b973f2bdaf4
