@@ -1,31 +1,19 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/games/liquidwar/default.nix
-Date: Thu, 03 Jun 2021 10:48:05 +0000
-Message-ID: <125480.patch.ced07f41360e@nixpkgs.nixlore.dev>
-In-Reply-To: <125480@nixpkgs.nixlore.dev>
-References: <125480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pferd: init at 3.0.1
+Date: Thu, 03 Jun 2021 10:49:03 +0000
+Message-ID: <125210.c853776991@nixpkgs.nixlore.dev>
+In-Reply-To: <125210@nixpkgs.nixlore.dev>
+References: <125210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125480/commits/ced07f41360e3b40fc9f60a1c9f909a73d597e1e
-X-GitHub-Login: polygon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125210#issuecomment-853776991
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/liquidwar/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 125210` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/games/liquidwar/default.nix b/pkgs/games/liquidwar/default.nix
-index 66ad919c51ed..827c7d696c77 100644
---- a/pkgs/games/liquidwar/default.nix
-+++ b/pkgs/games/liquidwar/default.nix
-@@ -4,7 +4,7 @@
- , SDL, SDL_image, SDL_mixer, SDL_ttf
- , curl, sqlite, libtool, readline
- , libogg, libvorbis, libcaca, csound, cunit
--, pkg-config } :
-+, pkg-config }:
- 
- stdenv.mkDerivation rec {
-   pname = "liquidwar6";
+  1 package built:
+
+- pferd
