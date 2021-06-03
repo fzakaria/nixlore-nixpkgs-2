@@ -1,31 +1,36 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] stdenv: remove lib
-Date: Thu, 03 Jun 2021 12:52:05 +0000
-Message-ID: <125494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] stdenv: remove lib
+Date: Thu, 03 Jun 2021 12:52:06 +0000
+Message-ID: <125494.patch.d2c9f816e3e8@nixpkgs.nixlore.dev>
+In-Reply-To: <125494@nixpkgs.nixlore.dev>
+References: <125494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125494/commits/d2c9f816e3e8dd1bcb2069276206c19688b62baf
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Completion of #108938
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125494
-base-commit: bd683bb1ef7a96fbf2fb2e7d45e667009bd99791
+ pkgs/stdenv/generic/default.nix | 7 -------
+ 1 file changed, 7 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+index 4cfdb6e4c17d..88ca1b2c7903 100644
+--- a/pkgs/stdenv/generic/default.nix
++++ b/pkgs/stdenv/generic/default.nix
+@@ -159,13 +159,6 @@ let
+         inherit lib config stdenv;
+       }) mkDerivation;
+ 
+-      # Slated for removal in 21.11
+-      lib = if config.allowAliases or true then builtins.trace
+-        ( "Warning: `stdenv.lib` is deprecated and will be removed in the next release."
+-         + " Please use `lib` instead."
+-         + " For more information see https://github.com/NixOS/nixpkgs/issues/108938")
+-        lib else throw "`stdenv.lib` is a deprecated alias for `lib`";
+-
+       inherit fetchurlBoot;
+ 
+       inherit overrides;
