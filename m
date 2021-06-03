@@ -1,27 +1,19 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] nixos-vm/tests: Refactor nixos-vm tests
-Date: Thu, 03 Jun 2021 21:53:29 +0000
-Message-ID: <125418.rc645152215@nixpkgs.nixlore.dev>
-In-Reply-To: <125418.rc645146698@nixpkgs.nixlore.dev>
-References: <125418@nixpkgs.nixlore.dev> <125418.rc645146698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkit: Fix authentication bypass vulnerability
+Date: Thu, 03 Jun 2021 21:59:57 +0000
+Message-ID: <125554.r675769271@nixpkgs.nixlore.dev>
+In-Reply-To: <125554@nixpkgs.nixlore.dev>
+References: <125554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125418#discussion_r645152215
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125554#pullrequestreview-675769271
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/lib/driver.py b/nixos/lib/test-driver/lib/driver.py
-> @@ -0,0 +1,175 @@
-> [...]
-> +        ]
-> +
-> +        def cmd(scripts):
-> +            for s in scripts:
-> +                yield NixStartScript(s)
-> +
-> +        self.machines = [
-> +            self.log(f"creating VM '{cmd.machine_name}'") and
+Approved.
 
-It's still the machine controller who's logging here, there are actually other instances of that pattern and they are still within machine. I'll have to clean them up, too.
+😱
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
