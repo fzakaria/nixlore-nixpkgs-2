@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dgoss: init at 0.3.16
-Date: Thu, 03 Jun 2021 14:55:04 +0000
-Message-ID: <124077.merged.1622732104@nixpkgs.nixlore.dev>
-In-Reply-To: <124077@nixpkgs.nixlore.dev>
-References: <124077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] expat: 2.2.10 -> 2.4.1 (CVE-2013-0340)
+Date: Thu, 03 Jun 2021 15:04:17 +0000
+Message-ID: <124212.c853940322@nixpkgs.nixlore.dev>
+In-Reply-To: <124212@nixpkgs.nixlore.dev>
+References: <124212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124212#issuecomment-853940322
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 78881e7095fc394f4b4ba05a295a7be9a3d3018d.
+@ofborg build expat
