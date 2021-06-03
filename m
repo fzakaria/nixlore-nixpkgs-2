@@ -1,15 +1,29 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "nlewo" <nlewo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra: init at 1.10.2
-Date: Thu, 03 Jun 2021 06:08:40 +0000
-Message-ID: <125466.c853594134@nixpkgs.nixlore.dev>
-In-Reply-To: <125466@nixpkgs.nixlore.dev>
-References: <125466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] nixos-vm/tests: Refactor nixos-vm tests
+Date: Thu, 03 Jun 2021 06:10:13 +0000
+Message-ID: <125418.rc644510832@nixpkgs.nixlore.dev>
+In-Reply-To: <125418.patch.75750bc905bd@nixpkgs.nixlore.dev>
+References: <125418@nixpkgs.nixlore.dev> <125418.patch.75750bc905bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125466#issuecomment-853594134
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125418#discussion_r644510832
+X-GitHub-Login: nlewo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ory hydra is called "hydra". I know that there's a Nix hydra system as well, but nothing is occupying `pkgs.hydra` as a name. Perhaps this should all be part of something like `pkgs.ory-hydra` and `pkgs.ory-kratos`?
+> diff --git a/nixos/lib/test-driver/lib/driver.py b/nixos/lib/test-driver/lib/driver.py
+> @@ -0,0 +1,256 @@
+> [...]
+> +def test_script() -> None:
+> +    exec(os.environ["testScript"])
+> +
+> +
+> +class Driver():
+> +    def __init__(self, machine_class, log, vm_scripts, keep_vm_state,
+> +                 configure_python_repl=id,
+> +                 machine_config_modifier=lambda x: x):
+
+```suggestion
+                 machine_config_modifier=id):
+```
