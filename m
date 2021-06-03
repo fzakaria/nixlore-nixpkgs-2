@@ -1,27 +1,15 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] nixos-vm/tests: Refactor nixos-vm tests
-Date: Thu, 03 Jun 2021 22:06:29 +0000
-Message-ID: <125418.rc645162590@nixpkgs.nixlore.dev>
-In-Reply-To: <125418.rc645148535@nixpkgs.nixlore.dev>
-References: <125418@nixpkgs.nixlore.dev> <125418.rc645148535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkit: Fix authentication bypass vulnerability
+Date: Thu, 03 Jun 2021 22:14:29 +0000
+Message-ID: <125554.c854220539@nixpkgs.nixlore.dev>
+In-Reply-To: <125554@nixpkgs.nixlore.dev>
+References: <125554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125418#discussion_r645162590
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125554#issuecomment-854220539
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/lib/driver.py b/nixos/lib/test-driver/lib/driver.py
-> @@ -0,0 +1,175 @@
-> [...]
-> +
-> +    def run_tests(self) -> None:
-> +        tests = os.environ.get("tests", None)
-> +        if tests is not None:
-> +            with self.log.nested("running the VM test script"):
-> +                try:
-> +                    exec(tests, globals())
-> +                except Exception:
-
-done, not sure though. We can always revert if somebody comes up with a good argument. :smile:
+Would recommend straight to master due to high severity.
