@@ -1,41 +1,69 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyflic: init at 2.0.3
-Date: Thu, 03 Jun 2021 15:33:10 +0000
-Message-ID: <125516@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyflic: init at 2.0.3
+Date: Thu, 03 Jun 2021 15:33:11 +0000
+Message-ID: <125516.patch.48416e1d7893@nixpkgs.nixlore.dev>
+In-Reply-To: <125516@nixpkgs.nixlore.dev>
+References: <125516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125516/commits/48416e1d789314500060670f0d1c6e062c6ca481
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module to interact with Flic buttons
-
-https://github.com/soldag/pyflic
-
-This is a Home Assistant dependency.
-
-- Target Home Assistant release: 2021.6.0
-- [ ] Update `component-packages`
-- [ ] Enable tests in Home Assistant
-
-Best would be to hold back with this one for a little as the update of Home Assistant 2021.6.0 is in process.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125516
-base-commit: 932a08e95c2c56f9a48534fa7da869ecf31407c9
+ .../python-modules/pyflic/default.nix         | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyflic/default.nix
+
+diff --git a/pkgs/development/python-modules/pyflic/default.nix b/pkgs/development/python-modules/pyflic/default.nix
+new file mode 100644
+index 000000000000..ead4b33929d8
+--- /dev/null
++++ b/pkgs/development/python-modules/pyflic/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pythonOlder
++}:
++
++buildPythonPackage rec {
++  pname = "pyflic";
++  version = "2.0.3";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "soldag";
++    repo = pname;
++    rev = version;
++    sha256 = "0adf4k191138jmbsfhkhhbgaxcq97d1hr5w48ryxr1fig64sjqy2";
++  };
++
++  # Projec thas no tests
++  doCheck = false;
++
++  pythonImportsCheck = [ "pyflic" ];
++
++  meta = with lib; {
++    description = "Python module to interact with Flic buttons";
++    homepage = "https://github.com/soldag/pyflic";
++    license = with licenses; [ cc0 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 5444bff767c6..b411d4a0e603 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5699,6 +5699,8 @@ in {
+ 
+   pyflakes = callPackage ../development/python-modules/pyflakes { };
+ 
++  pyflic = callPackage ../development/python-modules/pyflic { };
++
+   pyflume = callPackage ../development/python-modules/pyflume { };
+ 
+   pyflunearyou = callPackage ../development/python-modules/pyflunearyou { };
