@@ -1,27 +1,34 @@
-From: "nlewo" <nlewo@users.noreply.github.com>
+From: "arcnmx" <arcnmx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] nixos-vm/tests: Refactor nixos-vm tests
-Date: Thu, 03 Jun 2021 06:11:01 +0000
-Message-ID: <125418.rc644511176@nixpkgs.nixlore.dev>
-In-Reply-To: <125418.patch.75750bc905bd@nixpkgs.nixlore.dev>
-References: <125418@nixpkgs.nixlore.dev> <125418.patch.75750bc905bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] terraform-providers.acme: 1.5.0-patched -> 2.5.2
+Date: Thu, 03 Jun 2021 06:13:50 +0000
+Message-ID: <125467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125418#discussion_r644511176
-X-GitHub-Login: nlewo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125467
+X-GitHub-Login: arcnmx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/lib/driver.py b/nixos/lib/test-driver/lib/driver.py
-> @@ -0,0 +1,256 @@
-> [...]
-> +
-> +class Driver():
-> +    def __init__(self, machine_class, log, vm_scripts, keep_vm_state,
-> +                 configure_python_repl=id,
-> +                 machine_config_modifier=lambda x: x):
-> +        """
-> +        Args:
-> +            - configure_python_repl: a function to configure the ptpython.repl
+Updated and moving to upstream source because [the README claims the fork is inactive and tells you to avoid using it](https://github.com/getstackhead/terraform-provider-acme/blob/feature/http01-challenge/README.md). If the fork is still needed, it might make sense to add the patched version under another attr such as `acme-http01`?
 
-We need to document other args, especially `machine_config_modifier`.
+###### Motivation for this change
+
+`1.5.0` is outdated and [doesn't seem to work anymore](https://github.com/vancluever/terraform-provider-acme/issues/154).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125467
+base-commit: c7b3272ca9541392c73525967a5bffd2f08965d2
