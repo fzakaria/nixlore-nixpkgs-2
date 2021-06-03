@@ -1,137 +1,39 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] llvmPackages_12.compiler-rt: fix build on darwin
-Date: Thu, 03 Jun 2021 07:09:48 +0000
-Message-ID: <125472.patch.cf4e1b9e62ab@nixpkgs.nixlore.dev>
-In-Reply-To: <125472@nixpkgs.nixlore.dev>
-References: <125472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zeek: 4.0.1 -> 4.0.2
+Date: Thu, 03 Jun 2021 07:15:25 +0000
+Message-ID: <125443.r674949755@nixpkgs.nixlore.dev>
+In-Reply-To: <125443@nixpkgs.nixlore.dev>
+References: <125443@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125472/commits/cf4e1b9e62ab987552eb676f7618ea085f12a751
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125443#pullrequestreview-674949755
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-/tmp/nix-build-compiler-rt-libc-12.0.0.drv-0/compiler-rt-12.0.0.src/lib/sanitizer_common/sanitizer_mac.cpp:617:7: error: use of undeclared
-      identifier 'TARGET_OS_IOS'
-  if (TARGET_OS_IOS || TARGET_OS_TV) return 6;
-      ^
-/tmp/nix-build-compiler-rt-libc-12.0.0.drv-0/compiler-rt-12.0.0.src/lib/sanitizer_common/sanitizer_mac.cpp:617:24: error: use of undeclared
-      identifier 'TARGET_OS_TV'
-  if (TARGET_OS_IOS || TARGET_OS_TV) return 6;
-                       ^
-/tmp/nix-build-compiler-rt-libc-12.0.0.drv-0/compiler-rt-12.0.0.src/lib/sanitizer_common/sanitizer_mac.cpp:618:7: error: use of undeclared
-      identifier 'TARGET_OS_WATCH'
-  if (TARGET_OS_WATCH) return 13;
-      ^
-/tmp/nix-build-compiler-rt-libc-12.0.0.drv-0/compiler-rt-12.0.0.src/lib/sanitizer_common/sanitizer_mac.cpp:687:7: error: use of undeclared
-      identifier 'TARGET_OS_IOS'
-  if (TARGET_OS_IOS || TARGET_OS_TV)
-      ^
-/tmp/nix-build-compiler-rt-libc-12.0.0.drv-0/compiler-rt-12.0.0.src/lib/sanitizer_common/sanitizer_mac.cpp:687:24: error: use of undeclared
-      identifier 'TARGET_OS_TV'
-  if (TARGET_OS_IOS || TARGET_OS_TV)
-                       ^
-/tmp/nix-build-compiler-rt-libc-12.0.0.drv-0/compiler-rt-12.0.0.src/lib/sanitizer_common/sanitizer_mac.cpp:689:12: error: use of undeclared
-      identifier 'TARGET_OS_WATCH'
-  else if (TARGET_OS_WATCH)
-           ^
-6 errors generated.
-```
----
- .../darwin-targetconditionals.patch           | 71 +++++++++++++++++++
- .../compilers/llvm/12/compiler-rt/default.nix |  2 +
- 2 files changed, 73 insertions(+)
- create mode 100644 pkgs/development/compilers/llvm/12/compiler-rt/darwin-targetconditionals.patch
+Approved.
 
-diff --git a/pkgs/development/compilers/llvm/12/compiler-rt/darwin-targetconditionals.patch b/pkgs/development/compilers/llvm/12/compiler-rt/darwin-targetconditionals.patch
-new file mode 100644
-index 000000000000..425dc2af01e7
---- /dev/null
-+++ b/pkgs/development/compilers/llvm/12/compiler-rt/darwin-targetconditionals.patch
-@@ -0,0 +1,71 @@
-+diff --git a/lib/sanitizer_common/sanitizer_mac.cpp b/lib/sanitizer_common/sanitizer_mac.cpp
-+--- a/lib/sanitizer_common/sanitizer_mac.cpp
-++++ b/lib/sanitizer_common/sanitizer_mac.cpp
-+@@ -613,9 +613,15 @@ HandleSignalMode GetHandleSignalMode(int signum) {
-+ // Offset example:
-+ // XNU 17 -- macOS 10.13 -- iOS 11 -- tvOS 11 -- watchOS 4
-+ constexpr u16 GetOSMajorKernelOffset() {
-+-  if (TARGET_OS_OSX) return 4;
-+-  if (TARGET_OS_IOS || TARGET_OS_TV) return 6;
-+-  if (TARGET_OS_WATCH) return 13;
-++#if TARGET_OS_OSX
-++  return 4;
-++#endif
-++#if TARGET_OS_IOS || TARGET_OS_TV
-++  return 6;
-++#endif
-++#if TARGET_OS_WATCH
-++  return 13;
-++#endif
-+ }
-+ 
-+ using VersStr = char[64];
-+@@ -627,13 +633,13 @@ static uptr ApproximateOSVersionViaKernelVersion(VersStr vers) {
-+   u16 os_major = kernel_major - offset;
-+ 
-+   const char *format = "%d.0";
-+-  if (TARGET_OS_OSX) {
-+-    if (os_major >= 16) {  // macOS 11+
-+-      os_major -= 5;
-+-    } else {  // macOS 10.15 and below
-+-      format = "10.%d";
-+-    }
-++#if TARGET_OS_OSX
-++  if (os_major >= 16) {  // macOS 11+
-++    os_major -= 5;
-++  } else {  // macOS 10.15 and below
-++    format = "10.%d";
-+   }
-++#endif
-+   return internal_snprintf(vers, sizeof(VersStr), format, os_major);
-+ }
-+ 
-+@@ -681,15 +687,14 @@ void ParseVersion(const char *vers, u16 *major, u16 *minor) {
-+ // Aligned versions example:
-+ // macOS 10.15 -- iOS 13 -- tvOS 13 -- watchOS 6
-+ static void MapToMacos(u16 *major, u16 *minor) {
-+-  if (TARGET_OS_OSX)
-+-    return;
-+-
-+-  if (TARGET_OS_IOS || TARGET_OS_TV)
-++#if !TARGET_OS_OSX
-++#if TARGET_OS_IOS || TARGET_OS_TV
-+     *major += 2;
-+-  else if (TARGET_OS_WATCH)
-++#elif TARGET_OS_WATCH
-+     *major += 9;
-+-  else
-++#else
-+     UNREACHABLE("unsupported platform");
-++#endif
-+ 
-+   if (*major >= 16) {  // macOS 11+
-+     *major -= 5;
-+@@ -697,6 +702,7 @@ static void MapToMacos(u16 *major, u16 *minor) {
-+     *minor = *major;
-+     *major = 10;
-+   }
-++#endif
-+ }
-+ 
-+ static MacosVersion GetMacosAlignedVersionInternal() {
-diff --git a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
-index 895af8f2f020..cde1317ca35d 100644
---- a/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/12/compiler-rt/default.nix
-@@ -59,6 +59,8 @@ stdenv.mkDerivation {
-     # extra `/`.
-     ./normalize-var.patch
-   ]# ++ lib.optional stdenv.hostPlatform.isMusl ./sanitizers-nongnu.patch
-+    # Prevent a compilation error on darwin
-+    ++ lib.optional stdenv.hostPlatform.isDarwin ./darwin-targetconditionals.patch
-     ++ lib.optional stdenv.hostPlatform.isAarch32 ./armv7l.patch;
- 
-   # TSAN requires XPC on Darwin, which we have no public/free source files for. We can depend on the Apple frameworks
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/125443#issuecomment-853629412)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-125443]$ ./results/zeek/bin/zeek -r /home/fab/nixpkgs/mini.pcapng 
+1622704220.033659 warning in /nix/store/qm14qg127k2gkyfyxpawz4qbv45yvvvr-zeek-4.0.2/share/zeek/base/misc/find-checksum-offloading.zeek, line 54: Your trace file likely has invalid TCP and UDP checksums, ...
+...ew/pr-125443]$ head dns.log 
+#separator \x09
+#set_separator  ,
+#empty_field    (empty)
+#unset_field    -
+#path   dns
+#open   2021-06-03-09-12-48
+#fields ts      uid     id.orig_h       id.orig_p       id.resp_h       id.resp_p       proto   trans_id        rtt     query   qclass  qclass_name     qtype   qtype_name      rcode   rcode_name      AA      TC      RD      RA  Zanswers TTLs    rejected
+#types  time    string  addr    port    addr    port    enum    count   interval        string  count   string  count   string  count   string  bool    bool    bool    bool    count   vector[string]  vector[interval]        bool
+1622704212.857242       Ceufr916jqdbiQduKb      192.168.1.113   5353    224.0.0.251     5353    udp     0       -       _services._dns-sd._udp.local    -       -       -       -       0       NOERROR T       F       F       F   0_rtsp._tcp.local        4500.000000     F
+1622704212.868260       CqYIK91OzZVd5J93i6      192.168.1.192   5353    224.0.0.251     5353    udp     0       -       _services._dns-sd._udp.local    -       -       -       -       0       NOERROR T       F       F       F   0_pmcd._tcp.local        4500.000000     F
+```
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
