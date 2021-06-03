@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_josm:_17833_=E2=86=92_17919?=
-Date: Thu, 03 Jun 2021 14:36:39 +0000
-Message-ID: <125428.merged.1622730999@nixpkgs.nixlore.dev>
-In-Reply-To: <125428@nixpkgs.nixlore.dev>
-References: <125428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] php: post-release spring cleaning and upgrade to 8.0 as default
+Date: Thu, 03 Jun 2021 14:37:17 +0000
+Message-ID: <125500.c853920004@nixpkgs.nixlore.dev>
+In-Reply-To: <125500@nixpkgs.nixlore.dev>
+References: <125500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125428
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125500#issuecomment-853920004
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4793c07d77c9053d1ed64bb3b2342906adf246b.
+```
+nix-shell -p nixpkgs-review --run "nixpkgs-review pr 125500"
+```
+
+Just passed for me, so nothing should fail evalulation at least.
