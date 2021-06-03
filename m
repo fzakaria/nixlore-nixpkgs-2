@@ -1,31 +1,30 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] home-assistant: update component-packages
-Date: Thu, 03 Jun 2021 11:50:03 +0000
-Message-ID: <125490.patch.0c5e7123cd36@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: enable kulersky tests
+Date: Thu, 03 Jun 2021 11:50:04 +0000
+Message-ID: <125490.patch.a3deb659879f@nixpkgs.nixlore.dev>
 In-Reply-To: <125490@nixpkgs.nixlore.dev>
 References: <125490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125490/commits/0c5e7123cd36d9a9614b8cdea9b6250bb262d7e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125490/commits/a3deb659879f1bce05fc763c79177a028a577230
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 06d4d195dd7f..977a974a354d 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -433,7 +433,7 @@
-     "konnected" = ps: with ps; [ aiohttp-cors ]; # missing inputs: konnected
-     "kostal_plenticore" = ps: with ps; [ ]; # missing inputs: kostal_plenticore
-     "kraken" = ps: with ps; [ ]; # missing inputs: krakenex pykrakenapi
--    "kulersky" = ps: with ps; [ ]; # missing inputs: pykulersky
-+    "kulersky" = ps: with ps; [ pykulersky ];
-     "kwb" = ps: with ps; [ ]; # missing inputs: pykwb
-     "lacrosse" = ps: with ps; [ pylacrosse ];
-     "lametric" = ps: with ps; [ ]; # missing inputs: lmnotify
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 6f06ec0a823c..e53ff16aa4d1 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -446,6 +446,7 @@ in with py.pkgs; buildPythonApplication rec {
+     "kmtronic"
+     "knx"
+     "kodi"
++    "kulersky"
+     "lastfm"
+     "lcn"
+     "light"
