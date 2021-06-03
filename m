@@ -1,39 +1,32 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python38Packages.python-redis-lock: fix build on darwin
-Date: Thu, 03 Jun 2021 05:05:53 +0000
-Message-ID: <125460.patch.4af9ec199f0b@nixpkgs.nixlore.dev>
-In-Reply-To: <125460@nixpkgs.nixlore.dev>
-References: <125460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postgresql_14: init at beta 1
+Date: Thu, 03 Jun 2021 05:06:32 +0000
+Message-ID: <125456.c853565518@nixpkgs.nixlore.dev>
+In-Reply-To: <125456@nixpkgs.nixlore.dev>
+References: <125456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125460/commits/4af9ec199f0b09ce74996cce9e135af7445555d6
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125456#issuecomment-853565518
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/python-redis-lock/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Result of `nixpkgs-review pr 125456` at 285fa468 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/python-redis-lock/default.nix b/pkgs/development/python-modules/python-redis-lock/default.nix
-index 49113dfad5ef..bd8933be824c 100644
---- a/pkgs/development/python-modules/python-redis-lock/default.nix
-+++ b/pkgs/development/python-modules/python-redis-lock/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , buildPythonPackage
- , fetchPypi
- , redis
-@@ -30,6 +31,10 @@ buildPythonPackage rec {
-   disabledTests = [
-     # https://github.com/ionelmc/python-redis-lock/issues/86
-     "test_no_overlap2"
-+  ] ++ lib.optionals stdenv.isDarwin [
-+    # fail on Darwin because it defaults to multiprocessing `spawn`
-+    "test_reset_signalizes"
-+    "test_reset_all_signalizes"
-   ];
- 
-   meta = with lib; {
+  1 package built successfully:
+
+- postgresql_14
+
+  1 suggestion:
+
+- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+
+Stale substituteInPlace detected.
+substituteStream(): WARNING: pattern '/nix/store/35pnk5kwi26m3ph2bc7dxwjnavpzl8cn-gcc-wrapper-10.3.0/bin/ld' doesn't match anything in file '/nix/store/wqx1qpw4y754rkc1mp2dqbg33ar322ni-postgresql-14beta1/lib/pgxs/src/Makefile.global'
+Near pkgs/servers/sql/postgresql/default.nix:158:0:
+```
+    |
+158 |       description = "A powerful, open source object-relational database system";
+    | ^
+```
