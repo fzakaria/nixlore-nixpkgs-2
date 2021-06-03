@@ -1,24 +1,19 @@
-From: "sheepforce" <sheepforce@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qcelemental: backport upstream patch
-Date: Thu, 03 Jun 2021 08:20:26 +0000
-Message-ID: <125396.rc644588190@nixpkgs.nixlore.dev>
-In-Reply-To: <125396.rc644106259@nixpkgs.nixlore.dev>
-References: <125396@nixpkgs.nixlore.dev> <125396.rc644106259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] blender: 2.92.0 -> 2.93.0
+Date: Thu, 03 Jun 2021 08:23:01 +0000
+Message-ID: <125471.c853684021@nixpkgs.nixlore.dev>
+In-Reply-To: <125471@nixpkgs.nixlore.dev>
+References: <125471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125396#discussion_r644588190
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125471#issuecomment-853684021
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/qcelemental/default.nix b/pkgs/development/python-modules/qcelemental/default.nix
-> @@ -14,10 +14,14 @@ buildPythonPackage rec {
->      sha256 = "141vw36fmacj897q26kq2bl9l0d23lyqjfry6q46aa9087dcs7ni";
->    };
->  
-> +  # FIXME: Fixed upstream but not released yet. Nevertheless critical for correct behaviour.
-> +  # See https://github.com/MolSSI/QCElemental/pull/265
-> +  patches = [ ./SearchPath.patch ];
+Result of `nixpkgs-review pr 125471` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Uh, i didn't know that this also works for individual commits but this makes a lot of sense. Has been changed.
+  1 package built:
+
+- blender
