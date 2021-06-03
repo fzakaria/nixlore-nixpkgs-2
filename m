@@ -1,17 +1,25 @@
-From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter: 2.0.3 -> 2.2.1
-Date: Thu, 03 Jun 2021 10:10:10 +0000
-Message-ID: <125365.c853754717@nixpkgs.nixlore.dev>
-In-Reply-To: <125365@nixpkgs.nixlore.dev>
-References: <125365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hstspreload: 2021.5.24 -> 2021.5.31
+Date: Thu, 03 Jun 2021 10:11:02 +0000
+Message-ID: <125473.c853755277@nixpkgs.nixlore.dev>
+In-Reply-To: <125473@nixpkgs.nixlore.dev>
+References: <125473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125365#issuecomment-853754717
-X-GitHub-Login: NANASHI0X74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125473#issuecomment-853755277
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey I just figured I could look at the derivation with `nix show-derivation` and confirm what I suspected. So in my case, if I evaluate the pkgs.flutter attribute of my nixpkgs fork in the nix repl, I get this drv: `$DRV=/nix/store/kr5m6l5apvrq7j9igra55wflcayfqvkm-flutter-2.2.1.drv` and if I do `nix show-derivation $DRV` I see that it gets another drv `/nix/store/1wdsrfa2gy74w6wqy8xgknky7aph3fcb-flutter-2.2.1-unwrapped.drv` in its inputDrvs and if I do nix-shell with the latter drv, then I get dropped into the build environment for flutter with unpackPhase and patchPhase etc defined.
+Backport failed for `release-21.05`, because it was unable to cherry-pick the commit(s).
 
-Yay, I'm learning stuff ^^
+Please cherry-pick the changes locally:
+```bash
+git fetch origin release-21.05
+git worktree add -d .worktree/backport-125473-to-release-21.05 origin/release-21.05
+cd .worktree/backport-125473-to-release-21.05
+git checkout -b backport-125473-to-release-21.05
+ancref=$(git merge-base 7e4c4da3dff7edb61573b557f5f216fd879ec492 f914eb78cdcc4bbd5730256c5a9acd6d133f1b26)
+git cherry-pick -x $ancref..f914eb78cdcc4bbd5730256c5a9acd6d133f1b26
+```
