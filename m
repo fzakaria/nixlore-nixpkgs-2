@@ -1,20 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Keij0" <Keij0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdesktop: 2.7.4 -> 2.7.5
-Date: Thu, 03 Jun 2021 17:17:49 +0000
-Message-ID: <125538.c854042252@nixpkgs.nixlore.dev>
-In-Reply-To: <125538@nixpkgs.nixlore.dev>
-References: <125538@nixpkgs.nixlore.dev>
+Subject: Re: [21.05] tdesktop: 2.7.4 -> 2.7.6 required to remove a segfault on voice message recording
+Date: Thu, 03 Jun 2021 17:19:00 +0000
+Message-ID: <125533.c854042982@nixpkgs.nixlore.dev>
+In-Reply-To: <125533@nixpkgs.nixlore.dev>
+References: <125533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125538#issuecomment-854042252
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125533#issuecomment-854042982
+X-GitHub-Login: Keij0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Keij0 can you test this? 
-
-```
-nix-shell -p nixpkgs-review --run "nixpkgs-review pr 125538"
-./results/tdesktop/bin/tdesktop
-```
+Sorry, the issue from telegram's bug tracker mentioned 2.7.6, I didn't check versioning properly, also 2.7.5 is marked as pre-release at this point on their releases page, this bug just didn't exist with 2.4.4 and the original bug tracker seems to ignore bugs coming from things packaged by distros
