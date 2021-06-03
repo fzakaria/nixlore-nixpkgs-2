@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdesktop: 2.7.4 -> 2.7.5
-Date: Thu, 03 Jun 2021 21:02:58 +0000
-Message-ID: <125538.c854177746@nixpkgs.nixlore.dev>
-In-Reply-To: <125538@nixpkgs.nixlore.dev>
-References: <125538@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lwt:_5.4.0_=E2=86=92_5.4.1?=
+Date: Thu, 03 Jun 2021 21:13:36 +0000
+Message-ID: <125332.r675728817@nixpkgs.nixlore.dev>
+In-Reply-To: <125332@nixpkgs.nixlore.dev>
+References: <125332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125538#issuecomment-854177746
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125332#pullrequestreview-675728817
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-should i revert the bump? it's a pre-release, but the changelog looks like they fixed a few other crashes
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>
