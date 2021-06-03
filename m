@@ -1,32 +1,95 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/prometheus-exporters: improve docs & fix rspamd exporter
-Date: Thu, 03 Jun 2021 11:14:47 +0000
-Message-ID: <125483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixos/rspamd-exporter: fix metrics
+Date: Thu, 03 Jun 2021 11:14:48 +0000
+Message-ID: <125483.patch.976d668e5c55@nixpkgs.nixlore.dev>
+In-Reply-To: <125483@nixpkgs.nixlore.dev>
+References: <125483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125483/commits/976d668e5c5566c3e96b17d667830a0f3ed1bbb5
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+In 0.3.0 of the json-exporter[1] it was switched to a different jsonpath
+library which made some changes - especially for spaces in keys -
+necessary. Also I decided to remove the pretty-printed JSON as this
+would interfere with the bash quoting too much. If one needs
+pretty-printed output, they can still pipe the output to `jq`.
 
-While improving the monitoring of my self-hosted mailserver a bit, I found a few issues with the current prometheus exporters here. The `rspamd` exporter needed further adjustment to work with the json-exporter 0.3.0, for the dovecot & mail exporters I decided to improve the documentation a bit.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+[1] https://github.com/prometheus-community/json_exporter/releases/tag/v0.3.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125483
-base-commit: 5202c40989fa94c563f1373a36df04e18d647587
+ .../prometheus/exporters/rspamd.nix           | 36 +++++++++----------
+ 1 file changed, 17 insertions(+), 19 deletions(-)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/rspamd.nix b/nixos/modules/services/monitoring/prometheus/exporters/rspamd.nix
+index d95e5ed9e83c..994670a376e7 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/rspamd.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/rspamd.nix
+@@ -5,21 +5,19 @@ with lib;
+ let
+   cfg = config.services.prometheus.exporters.rspamd;
+ 
+-  prettyJSON = conf:
+-    pkgs.runCommand "rspamd-exporter-config.yml" { } ''
+-      echo '${builtins.toJSON conf}' | ${pkgs.buildPackages.jq}/bin/jq '.' > $out
+-    '';
++  mkFile = conf:
++    pkgs.writeText "rspamd-exporter-config.yml" (builtins.toJSON conf);
+ 
+   generateConfig = extraLabels: {
+     metrics = (map (path: {
+-      name = "rspamd_${replaceStrings [ "." " " ] [ "_" "_" ] path}";
++      name = "rspamd_${replaceStrings [ "[" "." " " "]" "\\" "'" ] [ "_" "_" "_" "" "" "" ] path}";
+       path = "{ .${path} }";
+       labels = extraLabels;
+     }) [
+-      "actions.'add header'"
+-      "actions.'no action'"
+-      "actions.'rewrite subject'"
+-      "actions.'soft reject'"
++      "actions['add\\ header']"
++      "actions['no\\ action']"
++      "actions['rewrite\\ subject']"
++      "actions['soft\\ reject']"
+       "actions.greylist"
+       "actions.reject"
+       "bytes_allocated"
+@@ -40,18 +38,18 @@ let
+     ]) ++ [{
+       name = "rspamd_statfiles";
+       type = "object";
+-      path = "$.statfiles[*]";
++      path = "{.statfiles[*]}";
+       labels = recursiveUpdate {
+-        symbol = "$.symbol";
+-        type = "$.type";
++        symbol = "{.symbol}";
++        type = "{.type}";
+       } extraLabels;
+       values = {
+-        revision = "$.revision";
+-        size = "$.size";
+-        total = "$.total";
+-        used = "$.used";
+-        languages = "$.languages";
+-        users = "$.users";
++        revision = "{.revision}";
++        size = "{.size}";
++        total = "{.total}";
++        used = "{.used}";
++        languages = "{.languages}";
++        users = "{.users}";
+       };
+     }];
+   };
+@@ -76,7 +74,7 @@ in
+   };
+   serviceOpts.serviceConfig.ExecStart = ''
+     ${pkgs.prometheus-json-exporter}/bin/json_exporter \
+-      --config.file ${prettyJSON (generateConfig cfg.extraLabels)} \
++      --config.file ${mkFile (generateConfig cfg.extraLabels)} \
+       --web.listen-address "${cfg.listenAddress}:${toString cfg.port}" \
+       ${concatStringsSep " \\\n  " cfg.extraFlags}
+   '';
