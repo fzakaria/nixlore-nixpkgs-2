@@ -1,34 +1,39 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] teams: enable appindicator tray icon support
-Date: Thu, 03 Jun 2021 17:29:49 +0000
-Message-ID: <125540@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams: enable appindicator tray icon support
+Date: Thu, 03 Jun 2021 17:29:50 +0000
+Message-ID: <125540.patch.bd1bd698cb7e@nixpkgs.nixlore.dev>
+In-Reply-To: <125540@nixpkgs.nixlore.dev>
+References: <125540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125540/commits/bd1bd698cb7ef661d36a9b5be5b999477304756b
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit de7986d7afd9f140ebc43e8a95bdb7f1f7ed08af)
-
-###### Motivation for this change
-
-Needed to have tray icon on GNOME 40 with the appindicator extension.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125540
-base-commit: 592df52aa1537460064b5176b3fe5c01db10fe6d
+ .../networking/instant-messengers/teams/default.nix             | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
+index 498bee8aafc5..cd7efb7ad89c 100644
+--- a/pkgs/applications/networking/instant-messengers/teams/default.nix
++++ b/pkgs/applications/networking/instant-messengers/teams/default.nix
+@@ -6,6 +6,7 @@
+ , dpkg
+ , atomEnv
+ , libuuid
++, libappindicator-gtk3
+ , pulseaudio
+ , at-spi2-atk
+ , coreutils
+@@ -34,6 +35,7 @@ stdenv.mkDerivation rec {
+   runtimeDependencies = [
+     (lib.getLib systemd)
+     pulseaudio
++    libappindicator-gtk3
+   ];
+ 
+   preFixup = ''
