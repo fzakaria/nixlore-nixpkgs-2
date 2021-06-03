@@ -1,27 +1,19 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] nixos-vm/tests: Refactor nixos-vm tests
-Date: Thu, 03 Jun 2021 21:31:18 +0000
-Message-ID: <125418.rc645138359@nixpkgs.nixlore.dev>
-In-Reply-To: <125418.rc644513311@nixpkgs.nixlore.dev>
-References: <125418@nixpkgs.nixlore.dev> <125418.rc644513311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] gitlab: 13.12.0 -> 13.12.2
+Date: Thu, 03 Jun 2021 21:33:14 +0000
+Message-ID: <125353.r675741266@nixpkgs.nixlore.dev>
+In-Reply-To: <125353@nixpkgs.nixlore.dev>
+References: <125353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125418#discussion_r645138359
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125353#pullrequestreview-675741266
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/lib/machine.py b/nixos/lib/test-driver/lib/machine.py
-> @@ -0,0 +1,794 @@
-> [...]
-> +            raise Exception(f"OCR failed with exit code {ret.returncode}")
-> +        model_results.append(ret.stdout.decode("utf-8"))
-> +
-> +    return model_results
-> +
-> +
-> +class Machine:
-> +    def __init__(self, args: Dict[str, Any]) -> None:
+Approved.
 
-done
+`nixpkgs-review` inc `nixosTests.gitlab` passes for me, nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
