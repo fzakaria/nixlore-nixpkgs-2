@@ -1,27 +1,33 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: 0.9.1 -> 0.9.4
-Date: Fri, 04 Jun 2021 15:52:56 +0000
-Message-ID: <125653.rc645680480@nixpkgs.nixlore.dev>
-In-Reply-To: <125653.rc645645866@nixpkgs.nixlore.dev>
-References: <125653@nixpkgs.nixlore.dev> <125653.rc645645866@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] verilator: 4.110 -> 4.202
+Date: Fri, 04 Jun 2021 15:54:04 +0000
+Message-ID: <125697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125653#discussion_r645680480
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125697
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/just/default.nix b/pkgs/development/tools/just/default.nix
-> @@ -38,22 +38,25 @@ rustPlatform.buildRustPackage rec {
-> [...]
->    '';
->  
-> -  # Skip "edit" when running "cargo test", since this test case needs "cat" and "vim".
-> -  # Skip "choose" when running "cargo test", since this test case needs "fzf".
-> -  checkFlags = [ "--skip=choose" "--skip=edit" ];
-> +  checkFlags = [
-> +    "--skip=choose" # test case needs "cat" and "vim"
-> +    "--skip=edit" # test case needs "fzf"
+###### Motivation for this change
 
-yeah I can try add them in. Is there a concern that it'd bloat the closure size or is it fine as they're added through checkInputs?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125697
+base-commit: 8960c09eede575198902b2bc6c93f202e891975b
