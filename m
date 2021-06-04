@@ -1,36 +1,36 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ubootRockPro64: Fix boot hanging
-Date: Fri, 04 Jun 2021 20:50:20 +0000
-Message-ID: <125730@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ubootRockPro64: Fix boot hanging
+Date: Fri, 04 Jun 2021 20:50:21 +0000
+Message-ID: <125730.patch.1dec71e52a2e@nixpkgs.nixlore.dev>
+In-Reply-To: <125730@nixpkgs.nixlore.dev>
+References: <125730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125730/commits/1dec71e52a2e71974d01a525f82a34f7c83869cd
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix hanging boot by applying proposed patch from:
-
-https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=973323
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125730
-base-commit: 15586a40557a9d3b1822ed4a9241b3c797d8a52a
+ pkgs/misc/uboot/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
+index 3d7e9e48eb35..71f3e13fc906 100644
+--- a/pkgs/misc/uboot/default.nix
++++ b/pkgs/misc/uboot/default.nix
+@@ -401,6 +401,13 @@ in {
+ 
+   ubootRockPro64 = buildUBoot {
+     extraMakeFlags = [ "all" "u-boot.itb" ];
++    extraPatches = [
++      # https://patchwork.ozlabs.org/project/uboot/list/?series=237654&archive=both&state=*
++      (fetchpatch {
++        url = "https://patchwork.ozlabs.org/series/237654/mbox/";
++        sha256 = "0aiw9zk8w4msd3v8nndhkspjify0yq6a5f0zdy6mhzs0ilq896c3";
++      })
++    ];
+     defconfig = "rockpro64-rk3399_defconfig";
+     extraMeta.platforms = ["aarch64-linux"];
+     BL31="${armTrustedFirmwareRK3399}/bl31.elf";
