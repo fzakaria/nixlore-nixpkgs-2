@@ -1,122 +1,152 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/podman/tests: add workaround for broken import
-Date: Fri, 04 Jun 2021 02:17:41 +0000
-Message-ID: <125598.patch.9edf2e0ffd4e@nixpkgs.nixlore.dev>
-In-Reply-To: <125598@nixpkgs.nixlore.dev>
-References: <125598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [21.05] python3Packages.websockets: add patch for CVE-2021-33880
+Date: Fri, 04 Jun 2021 02:19:06 +0000
+Message-ID: <125567.c854307202@nixpkgs.nixlore.dev>
+In-Reply-To: <125567@nixpkgs.nixlore.dev>
+References: <125567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125598/commits/9edf2e0ffd4ed8147fdd41ce3086290d4c0a2f30
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125567#issuecomment-854307202
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/podman-dnsname.nix        |  2 +-
- nixos/tests/podman-tls-ghostunnel.nix |  2 +-
- nixos/tests/podman.nix                | 16 ++++++++--------
- 3 files changed, 10 insertions(+), 10 deletions(-)
+Result of `nixpkgs-review pr 125567` at 968e9531 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/tests/podman-dnsname.nix b/nixos/tests/podman-dnsname.nix
-index dd352f754dcf..9e4e8fdb08a2 100644
---- a/nixos/tests/podman-dnsname.nix
-+++ b/nixos/tests/podman-dnsname.nix
-@@ -21,7 +21,7 @@ import ./make-test-python.nix (
-       podman.wait_for_unit("sockets.target")
- 
-       with subtest("DNS works"): # also tests inter-container tcp routing
--        podman.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
-+        podman.succeed("tar cvf scratchimg.tar --files-from /dev/null && podman import scratchimg.tar scratchimg")
-         podman.succeed(
-           "podman run -d --name=webserver -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin -w ${webroot} scratchimg ${python3}/bin/python -m http.server 8000"
-         )
-diff --git a/nixos/tests/podman-tls-ghostunnel.nix b/nixos/tests/podman-tls-ghostunnel.nix
-index 0e687b199b26..b5836c436497 100644
---- a/nixos/tests/podman-tls-ghostunnel.nix
-+++ b/nixos/tests/podman-tls-ghostunnel.nix
-@@ -126,7 +126,7 @@ import ./make-test-python.nix (
-           client.succeed("docker version")
- 
-           # via socket would be nicer
--          podman.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
-+          podman.succeed("tar cvf scratchimg.tar --files-from /dev/null && podman import scratchimg.tar scratchimg")
- 
-           client.succeed(
-             "docker run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
-diff --git a/nixos/tests/podman.nix b/nixos/tests/podman.nix
-index 7eae575fd7f0..6184561e6ddd 100644
---- a/nixos/tests/podman.nix
-+++ b/nixos/tests/podman.nix
-@@ -48,7 +48,7 @@ import ./make-test-python.nix (
-       start_all()
- 
-       with subtest("Run container as root with runc"):
--          podman.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
-+          podman.succeed("tar cvf scratchimg.tar --files-from /dev/null && podman import scratchimg.tar scratchimg")
-           podman.succeed(
-               "podman run --runtime=runc -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
-           )
-@@ -57,7 +57,7 @@ import ./make-test-python.nix (
-           podman.succeed("podman rm sleeping")
- 
-       with subtest("Run container as root with crun"):
--          podman.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
-+          podman.succeed("tar cvf scratchimg.tar --files-from /dev/null && podman import scratchimg.tar scratchimg")
-           podman.succeed(
-               "podman run --runtime=crun -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
-           )
-@@ -66,7 +66,7 @@ import ./make-test-python.nix (
-           podman.succeed("podman rm sleeping")
- 
-       with subtest("Run container as root with the default backend"):
--          podman.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
-+          podman.succeed("tar cvf scratchimg.tar --files-from /dev/null && podman import scratchimg.tar scratchimg")
-           podman.succeed(
-               "podman run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
-           )
-@@ -78,7 +78,7 @@ import ./make-test-python.nix (
-       podman.succeed("loginctl enable-linger alice")
- 
-       with subtest("Run container rootless with runc"):
--          podman.succeed(su_cmd("tar cv --files-from /dev/null | podman import - scratchimg"))
-+          podman.succeed(su_cmd("tar cvf scratchimg.tar --files-from /dev/null && podman import scratchimg.tar scratchimg"))
-           podman.succeed(
-               su_cmd(
-                   "podman run --runtime=runc -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
-@@ -89,7 +89,7 @@ import ./make-test-python.nix (
-           podman.succeed(su_cmd("podman rm sleeping"))
- 
-       with subtest("Run container rootless with crun"):
--          podman.succeed(su_cmd("tar cv --files-from /dev/null | podman import - scratchimg"))
-+          podman.succeed(su_cmd("tar cvf scratchimg.tar --files-from /dev/null && podman import scratchimg.tar scratchimg"))
-           podman.succeed(
-               su_cmd(
-                   "podman run --runtime=crun -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
-@@ -100,7 +100,7 @@ import ./make-test-python.nix (
-           podman.succeed(su_cmd("podman rm sleeping"))
- 
-       with subtest("Run container rootless with the default backend"):
--          podman.succeed(su_cmd("tar cv --files-from /dev/null | podman import - scratchimg"))
-+          podman.succeed(su_cmd("tar cvf scratchimg.tar --files-from /dev/null && podman import scratchimg.tar scratchimg"))
-           podman.succeed(
-               su_cmd(
-                   "podman run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
-@@ -112,7 +112,7 @@ import ./make-test-python.nix (
- 
-       with subtest("Run container with init"):
-           podman.succeed(
--              "tar cv -C ${pkgs.pkgsStatic.busybox} . | podman import - busybox"
-+              "tar cvf busybox.tar -C ${pkgs.pkgsStatic.busybox} . && podman import busybox.tar busybox"
-           )
-           pid = podman.succeed("podman run --rm busybox readlink /proc/self").strip()
-           assert pid == "1"
-@@ -124,7 +124,7 @@ import ./make-test-python.nix (
- 
-       with subtest("Run container via docker cli"):
-           podman.succeed("docker network create default")
--          podman.succeed("tar cv --files-from /dev/null | podman import - scratchimg")
-+          podman.succeed("tar cvf scratchimg.tar --files-from /dev/null && podman import scratchimg.tar scratchimg")
-           podman.succeed(
-             "docker run -d --name=sleeping -v /nix/store:/nix/store -v /run/current-system/sw/bin:/bin scratchimg /bin/sleep 10"
-           )
+  5 packages failed to build:
+
+- python38Packages.pytest-sanic <https://gist.github.com/b3a36c51d3929feea56d500bc36a27dc>
+- python39Packages.authcaptureproxy <https://gist.github.com/f12f25189397bbc2dce44f8032403aa4>
+- python39Packages.pytest-sanic <https://gist.github.com/ba61d46a444f75f28138bd219a4e18a3>
+- python39Packages.qiskit <https://gist.github.com/1ae73d1011330077eeec96cef7dcc92c>
+- python39Packages.qiskit-ibmq-provider <https://gist.github.com/98715ce4d063066ae740d1359753d71c>
+
+  6 packages skipped due to time constraints:
+
+- python38Packages.qiskit
+- python38Packages.qiskit-ibmq-provider
+- python38Packages.slack-sdk
+- python39Packages.slack-sdk
+- python39Packages.teslajsonpy
+- theharvester
+
+  84 packages built successfully:
+
+- appdaemon
+- chia
+- datasette (python38Packages.datasette)
+- dyndnsc
+- grab-site
+- home-assistant
+- onionshare
+- onionshare-gui
+- opsdroid
+- python38Packages.PyRMVtransport
+- python38Packages.aioambient
+- python38Packages.aiopylgtv
+- python38Packages.amqtt
+- python38Packages.authcaptureproxy
+- python38Packages.axis
+- python38Packages.denonavr
+- python38Packages.dependency-injector
+- python38Packages.elmax
+- python38Packages.entrance
+- python38Packages.entrance-with-router-features
+- python38Packages.fastapi
+- python38Packages.flask-socketio
+- python38Packages.ha-philipsjs
+- python38Packages.hbmqtt
+- python38Packages.homematicip
+- python38Packages.httpcore
+- python38Packages.httpx
+- python38Packages.ipfshttpclient
+- python38Packages.json-logging
+- python38Packages.mattermostdriver
+- python38Packages.pylitterbot
+- python38Packages.pyppeteer
+- python38Packages.pytest-httpx
+- python38Packages.python-binance
+- python38Packages.python-engineio
+- python38Packages.python-engineio_3
+- python38Packages.python-socketio
+- python38Packages.python-socketio_4
+- python38Packages.respx
+- python38Packages.roombapy
+- python38Packages.sanic
+- python38Packages.sanic-auth
+- python38Packages.sanic-testing
+- python38Packages.simplisafe-python
+- python38Packages.teslajsonpy
+- python38Packages.uvicorn
+- python38Packages.websockets
+- python39Packages.PyRMVtransport
+- python39Packages.aioambient
+- python39Packages.aiopylgtv
+- python39Packages.amqtt
+- python39Packages.axis
+- python39Packages.datasette
+- python39Packages.denonavr
+- python39Packages.dependency-injector
+- python39Packages.elmax
+- python39Packages.entrance
+- python39Packages.entrance-with-router-features
+- python39Packages.fastapi
+- python39Packages.flask-socketio
+- python39Packages.ha-philipsjs
+- python39Packages.homematicip
+- python39Packages.httpcore
+- python39Packages.httpx
+- python39Packages.ipfshttpclient
+- python39Packages.json-logging
+- python39Packages.mattermostdriver
+- python39Packages.pylitterbot
+- python39Packages.pyppeteer
+- python39Packages.pytest-httpx
+- python39Packages.python-binance
+- python39Packages.python-engineio
+- python39Packages.python-engineio_3
+- python39Packages.python-socketio
+- python39Packages.python-socketio_4
+- python39Packages.respx
+- python39Packages.roombapy
+- python39Packages.sanic
+- python39Packages.sanic-auth
+- python39Packages.sanic-testing
+- python39Packages.simplisafe-python
+- python39Packages.uvicorn
+- python39Packages.websockets
+- urlwatch
+
+  3 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/websockets/default.nix:42:3:
+```
+   |
+42 |   meta = with lib; {
+   |   ^
+```
+- warning: unused-argument
+
+Unused argument: `pytest`.
+Near pkgs/development/python-modules/websockets/default.nix:6:3:
+```
+  |
+6 | , pytest
+  |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/development/python-modules/websockets/default.nix:22:5:
+```
+   |
+22 |     (fetchpatch {
+   |     ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
