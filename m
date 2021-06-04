@@ -1,50 +1,64 @@
-From: "Malte Voos" <malte@malvo.org>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/soju: add 21.11 release notes entry
-Date: Fri, 04 Jun 2021 14:31:20 +0000
-Message-ID: <125687.patch.9d822d20472f@nixpkgs.nixlore.dev>
-In-Reply-To: <125687@nixpkgs.nixlore.dev>
-References: <125687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmbim: 1.24.6 -> 1.24.8
+Date: Fri, 04 Jun 2021 14:36:59 +0000
+Message-ID: <125675.c854777632@nixpkgs.nixlore.dev>
+In-Reply-To: <125675@nixpkgs.nixlore.dev>
+References: <125675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125687/commits/9d822d20472fd53b3f521e2780322446055bf010
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125675#issuecomment-854777632
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/from_md/release-notes/rl-2111.section.xml | 7 +++++++
- nixos/doc/manual/release-notes/rl-2111.section.md          | 2 ++
- 2 files changed, 9 insertions(+)
+Result of `nixpkgs-review pr 125675` at dff06674 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index b922f9f12082..e4c765361d72 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -207,6 +207,13 @@
-           <link linkend="opt-services.postfixadmin.enable">postfixadmin</link>.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <link xlink:href="https://sr.ht/~emersion/soju">soju</link>, a
-+          user-friendly IRC bouncer. Available as
-+          <link xlink:href="options.html#opt-services.soju.enable">services.soju</link>.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-21.11-incompatibilities">
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index c7e5afb7d0af..14c51d418e69 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -62,6 +62,8 @@ subsonic-compatible api. Available as [navidrome](#opt-services.navidrome.enable
- 
- - [postfixadmin](https://postfixadmin.sourceforge.io/), a web based virtual user administration interface for Postfix mail servers. Available as [postfixadmin](#opt-services.postfixadmin.enable).
- 
-+- [soju](https://sr.ht/~emersion/soju), a user-friendly IRC bouncer. Available as [services.soju](options.html#opt-services.soju.enable).
-+
- ## Backward Incompatibilities {#sec-release-21.11-incompatibilities}
- 
- 
+  1 package marked as broken and skipped:
+
+- googleearth-pro
+
+  460 packages skipped due to time constraints:
+
+- adapta-gtk-theme
+- almanah
+- apostrophe
+- appgate-sdp
+- arc-theme
+- areca
+- arx-libertatis
+- asciidoc-full
+- asciidoc-full-with-plugins
+- astroid
+- ...
+
+  5 packages built successfully:
+
+- libmbim
+- libnma
+- libqmi
+- modemmanager
+- networkmanager
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/libraries/libmbim/default.nix:41:3:
+```
+   |
+41 |   meta = with lib; {
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/libraries/libmbim/default.nix:45:5:
+```
+   |
+45 |     license = licenses.gpl2;
+   |     ^
+```
