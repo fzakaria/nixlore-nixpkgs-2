@@ -1,34 +1,36 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/engelsystem: don't rely on `mysql` alias
-Date: Fri, 04 Jun 2021 08:45:19 +0000
-Message-ID: <125630@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/engelsystem: don't rely on `mysql` alias
+Date: Fri, 04 Jun 2021 08:45:20 +0000
+Message-ID: <125630.patch.39e225b0f437@nixpkgs.nixlore.dev>
+In-Reply-To: <125630@nixpkgs.nixlore.dev>
+References: <125630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125630
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125630/commits/39e225b0f43771d2cc2ee4422613500267f5e778
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fixing evaluation at master so we can get polkit out the door.
-
-cc @FRidh @jonringer since this was broken (somewhat deliberately) by #103074
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Since 3edde6562e19698da69a499881e0a2e4f5a497a2, we can no longer use
+aliases inside the test framework. This has the implication that we can
+no longer use aliases in any NixOS modules used by the test framework as
+well (which is good), but does mean we need to clean up any instances
+where this is the case.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125630
-base-commit: 9e682d9133fa90ddb066361a56eb111356007860
+ nixos/modules/services/web-apps/engelsystem.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/web-apps/engelsystem.nix b/nixos/modules/services/web-apps/engelsystem.nix
+index 2e755ae9d523..b87fecae65f2 100644
+--- a/nixos/modules/services/web-apps/engelsystem.nix
++++ b/nixos/modules/services/web-apps/engelsystem.nix
+@@ -89,7 +89,7 @@ in {
+     # create database
+     services.mysql = mkIf cfg.createDatabase {
+       enable = true;
+-      package = mkDefault pkgs.mysql;
++      package = mkDefault pkgs.mariadb;
+       ensureUsers = [{
+         name = "engelsystem";
+         ensurePermissions = { "engelsystem.*" = "ALL PRIVILEGES"; };
