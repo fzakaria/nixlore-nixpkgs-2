@@ -1,20 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3packages.ruyaml: init at 0.90.0.2
-Date: Fri, 04 Jun 2021 21:11:20 +0000
-Message-ID: <125734.c854999676@nixpkgs.nixlore.dev>
-In-Reply-To: <125734@nixpkgs.nixlore.dev>
-References: <125734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubootRockPro64: Fix boot hanging
+Date: Fri, 04 Jun 2021 21:13:42 +0000
+Message-ID: <125730.c855000535@nixpkgs.nixlore.dev>
+In-Reply-To: <125730@nixpkgs.nixlore.dev>
+References: <125730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125734#issuecomment-854999676
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125730#issuecomment-855000535
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125734` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I don't know about this.
 
-  2 packages built:
+This will break USB keyboard support entirely for the RockPro64. Which means selecting an alternate generation to boot from will be needlessly harder.
 
-- python38Packages.ruyaml
-- python39Packages.ruyaml
+~~The [upstream report](https://lists.denx.de/pipermail/u-boot/2021-January/438098.html) states this is an issue for the Pinebook Pro too. I have had no such issues with the Pinebook Pro.~~
+
+It is also unclear whether this was a ~2021.01-era issue only, and fixed in 2021.04, or not.
+
+Do you have more details to look at?
