@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rambox: unmaintain & mark as insecure
-Date: Fri, 04 Jun 2021 20:53:47 +0000
-Message-ID: <125732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rambox: unmaintain & mark as insecure
+Date: Fri, 04 Jun 2021 20:53:48 +0000
+Message-ID: <125732.patch.e2a15cd395f1@nixpkgs.nixlore.dev>
+In-Reply-To: <125732@nixpkgs.nixlore.dev>
+References: <125732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125732/commits/e2a15cd395f1e137c680d22f83cd195caf3d6c14
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Rambox hasn't had a stable release in a while and an increasing number
 of issues which is why I don't intend to use this anymore.
 
@@ -30,23 +30,24 @@ other ones.
 [1] https://github.com/ramboxapp/community-edition/blob/0.7.7/package.json#L70
 [2] https://www.electronjs.org/docs/tutorial/support#currently-supported-versions
 [3] https://www.electronjs.org/releases/stable?version=7
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125732
-base-commit: b10af30846f2fedc0a50a7c84ba9ad7045630847
+ .../networking/instant-messengers/rambox/default.nix         | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/rambox/default.nix b/pkgs/applications/networking/instant-messengers/rambox/default.nix
+index cbec6babec3b..8782a4bc5beb 100644
+--- a/pkgs/applications/networking/instant-messengers/rambox/default.nix
++++ b/pkgs/applications/networking/instant-messengers/rambox/default.nix
+@@ -21,8 +21,11 @@ in mkRambox rec {
+     description = "Free and Open Source messaging and emailing app that combines common web applications into one";
+     homepage = "https://rambox.pro";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ ma27 ];
++    maintainers = with maintainers; [ ];
+     platforms = ["i686-linux" "x86_64-linux"];
+     hydraPlatforms = [];
++    knownVulnerabilities = [
++      "Electron 7.2.4 is EOL and contains at least the following vulnerabilities: CVE-2020-6458, CVE-2020-6460 and more (https://www.electronjs.org/releases/stable?version=7). Consider using an alternative such as `ferdi'."
++    ];
+   };
+ }
