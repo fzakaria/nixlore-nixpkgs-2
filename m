@@ -1,47 +1,19 @@
-From: "upkeep-bot" <foo@bar.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plexamp: 3.4.6 -> 3.4.7
-Date: Fri, 04 Jun 2021 09:19:16 +0000
-Message-ID: <125634.patch.69e6ec23d2e4@nixpkgs.nixlore.dev>
-In-Reply-To: <125634@nixpkgs.nixlore.dev>
-References: <125634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arion: 0.1.2.0 -> 0.1.3.0
+Date: Fri, 04 Jun 2021 09:20:36 +0000
+Message-ID: <125563.c854524498@nixpkgs.nixlore.dev>
+In-Reply-To: <125563@nixpkgs.nixlore.dev>
+References: <125563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125634/commits/69e6ec23d2e49949e547eadafd372172084f2c31
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125563#issuecomment-854524498
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/plexamp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Huh, I'm surprised this works. I didn't realize you could just completely override existing packages in `pkgs/development/haskell-modules/non-hackage-packages.nix`.
 
-diff --git a/pkgs/applications/audio/plexamp/default.nix b/pkgs/applications/audio/plexamp/default.nix
-index 5a266580cf75..a7289cc35c81 100644
---- a/pkgs/applications/audio/plexamp/default.nix
-+++ b/pkgs/applications/audio/plexamp/default.nix
-@@ -2,13 +2,13 @@
- 
- let
-   pname = "plexamp";
--  version = "3.4.6";
-+  version = "3.4.7";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://plexamp.plex.tv/plexamp.plex.tv/desktop/Plexamp-${version}.AppImage";
-     name="${pname}-${version}.AppImage";
--    sha512 = "M2iLJxpufycxnUfdn9f85l47W8HCsi/K0SPVsxyyaeKloV3g6yTyOg1luMwHBLDeXEKwR9jtuvPlIMNyBCFm8w==";
-+    sha512 = "+jmx4X9KiK1Tv2Cjb/445MY9G2b7pLdKxFtBFMaQwRhqTItA33MfHqKBwmytmbEhxhy0LDTU2woJvEMPQCmnvg==";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
-@@ -34,7 +34,7 @@ in appimageTools.wrapType2 {
-   meta = with lib; {
-     description = "A beautiful Plex music player for audiophiles, curators, and hipsters";
-     homepage = "https://plexamp.com/";
--    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/28";
-+    changelog = "https://forums.plex.tv/t/plexamp-release-notes/221280/29";
-     license = licenses.unfree;
-     maintainers = with maintainers; [ killercup synthetica ];
-     platforms = [ "x86_64-linux" ];
+It works because the non hackage packages are added to the package set in the form of an overlay: https://github.com/NixOS/nixpkgs/blob/b382a5e61366a3e0b96945ced22fd24685c91cf4/pkgs/development/haskell-modules/default.nix#L31-L39
+
+I think the approach makes a lot of sense for now, it is one that will always work regardless how much a package's cabal file changes between the version we have and the version we need.
