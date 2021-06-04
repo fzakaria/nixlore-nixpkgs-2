@@ -1,35 +1,33 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: Clean up generated media directory
-Date: Fri, 04 Jun 2021 13:06:20 +0000
-Message-ID: <125671@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: Clean up generated media directory
+Date: Fri, 04 Jun 2021 13:06:21 +0000
+Message-ID: <125671.patch.c9ecf037ecd2@nixpkgs.nixlore.dev>
+In-Reply-To: <125671@nixpkgs.nixlore.dev>
+References: <125671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125671/commits/c9ecf037ecd2e5ab84294d955a344ccf981e17b0
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-`make clean` for doc leaves this directory behind.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+pandoc uses ./media to extract media files - add it to the list
+of directories that need to be removed by `make clean`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125671
-base-commit: f36a65f6e2e9f3641f12c7d6e48a5ec4b5c5394b
+ doc/Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/Makefile b/doc/Makefile
+index 7affbb0bb51c..4308da148be9 100644
+--- a/doc/Makefile
++++ b/doc/Makefile
+@@ -22,7 +22,7 @@ fix-misc-xml:
+ .PHONY: clean
+ clean:
+ 	rm -f ${MD_TARGETS} doc-support/result .version manual-full.xml functions/library/locations.xml functions/library/generated
+-	rm -rf ./out/ ./highlightjs
++	rm -rf ./out/ ./highlightjs ./media
+ 
+ .PHONY: validate
+ validate: manual-full.xml doc-support/result
