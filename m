@@ -1,44 +1,32 @@
-From: "Nicolas B. Pierron" <nicolas.b.pierron@nbp.name>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-bin: Avoid including both the wrapped and unwrapped version when using nix run command.
+Subject: Convert nix-gitignore from Docbook to CommonMark
 Date: Fri, 04 Jun 2021 13:06:08 +0000
-Message-ID: <125669.patch.efef092ba592@nixpkgs.nixlore.dev>
-In-Reply-To: <125669@nixpkgs.nixlore.dev>
-References: <125669@nixpkgs.nixlore.dev>
+Message-ID: <125670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125669/commits/efef092ba59259fb2654038bbd952baca5c8bab7
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125670
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In order to make the man pages accessible, the previous code used
-nix-support/propagated-user-env-packages. However this file is also used to set
-the PATH when the application is executed with `nix run`, thus including the
-wrapped and the wrappee in the environment.
+This issue tracks the conversion of `/doc/functions/nix-gitignore.xml` from Docbook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
 
-Having the wrappee enumerated first in the environment caused `firefox` to
-default to the wrappee, and as such not being able to find a proper GTK. This
-was a source of failures while opening a file-picker.
+If you intend to work on this conversion, please comment below!
 
-This change removes the code to propagate the wrappe in the environment, as the
-man pages are already linked in the wrapper output.
+# Conversion instructions
+
+1. Comment here that you intend to work on it. (Please also post if you stop working on it.)
+2. Checkout a new branch of nixpkgs master.
+3. Edit `/doc/functions.xml`: change `nix-gitignore.xml` to `nix-gitignore.section.xml`.
+4. Rename `/doc/functions/nix-gitignore.xml` to `nix-gitignore.section.md`.
+5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Follow [conversion best practices](https://github.com/NixOS/nixpkgs/issues/105243). Use existing `.md` sections for inspiration.
+6. Use `nix-build` from the `doc/` folder to build the manual.
+7. Preview the manual on your computer at `http://0.0.0.0:8000/manual.html` after running from `doc/` folder:
+  ```
+  nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixpkgs'
+  ```
+8. When it looks good, submit a PR and reference this issue.
+
 ---
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 4 ----
- 1 file changed, 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 793e8688a5fa..13becfc4f629 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -303,10 +303,6 @@ let
-             ln -sLt $out/lib/mozilla/pkcs11-modules $ext/lib/mozilla/pkcs11-modules/*
-         done
- 
--        # For manpages, in case the program supplies them
--        mkdir -p $out/nix-support
--        echo ${browser} > $out/nix-support/propagated-user-env-packages
--
- 
-         #########################
-         #                       #
+GitHub: https://github.com/NixOS/nixpkgs/issues/125670
