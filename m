@@ -1,29 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3packages.ruyaml: init at 0.90.0.2
-Date: Fri, 04 Jun 2021 21:22:24 +0000
-Message-ID: <125734.c855004639@nixpkgs.nixlore.dev>
-In-Reply-To: <125734@nixpkgs.nixlore.dev>
-References: <125734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dotnetCorePackages.*_5*: 5.0.0 -> 5.0.6
+Date: Fri, 04 Jun 2021 21:23:32 +0000
+Message-ID: <125736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125734#issuecomment-855004639
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125736
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125734` at 18118ea9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+closes: https://github.com/NixOS/nixpkgs/issues/125735
+closes: https://github.com/NixOS/nixpkgs/pull/112582
 
-  2 packages built successfully:
+###### Things done
 
-- python38Packages.ruyaml
-- python39Packages.ruyaml
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
---------
-
-Result of `nixpkgs-review pr 125734` at 18118ea9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.ruyaml
-- python39Packages.ruyaml
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125736
+base-commit: c11aaff283211929bc1f990f55350be9656e6a8f
