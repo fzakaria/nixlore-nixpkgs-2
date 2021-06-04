@@ -1,22 +1,35 @@
-From: "cmacrae" <cmacrae@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] seaweedfs: 2.36 -> 2.50
-Date: Fri, 04 Jun 2021 19:47:20 +0000
-Message-ID: <125707.c854962560@nixpkgs.nixlore.dev>
-In-Reply-To: <125707@nixpkgs.nixlore.dev>
-References: <125707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zig: 0.7.1 -> 0.8.0
+Date: Fri, 04 Jun 2021 19:47:34 +0000
+Message-ID: <125722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125707#issuecomment-854962560
-X-GitHub-Login: cmacrae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125722
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Did it work before? I've never  tested (I don't have a macOS machine).
+###### Motivation for this change
 
-_That_ is a good question! Building without cache at the moment. Needless to say, it's taking a while, but I'll report back
+New zig on the block!
 
+###### Things done
 
-> Welcome to the maintainer list ;)
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Thanks! 🙌🏻 I've got a module I've been using privately to run master/volume/filer servers which I'll be submitting soon :)
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125722
+base-commit: c11aaff283211929bc1f990f55350be9656e6a8f
