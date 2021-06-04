@@ -1,15 +1,19 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "obadz" <obadz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-21.05] python3Packages.django: 2.2.22 -> 2.2.24; python3Packages.django3_: 3.2.2 -> 3.2.4
-Date: Fri, 04 Jun 2021 11:03:03 +0000
-Message-ID: <125436.merged.1622804583@nixpkgs.nixlore.dev>
-In-Reply-To: <125436@nixpkgs.nixlore.dev>
-References: <125436@nixpkgs.nixlore.dev>
+Subject: Re: xscreensaver 6.00 no longer shows the "New Login" button
+Date: Fri, 04 Jun 2021 11:26:05 +0000
+Message-ID: <125420.c854632475@nixpkgs.nixlore.dev>
+In-Reply-To: <125420@nixpkgs.nixlore.dev>
+References: <125420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125436
-X-GitHub-Login: lsix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125420#issuecomment-854632475
+X-GitHub-Login: obadz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.05 as 65a1f5fbdc7fa7ed1bd1bbb6468cea5a5bb2b480.
+> It now autodetects the login manager at build time and presumably finds none…
+
+What do you base this on?
+
+The only upstream diff I could find is massive so it's hard to find the culprit in there: https://github.com/Zygo/xscreensaver/commit/a7be2fd2981da28322be0872b11e1059d6571e6d#diff-530fbc6b5b68181323187e3c46b37f107ea455d04fea2476924b3d456031bdefR1503-R1514
