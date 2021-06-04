@@ -1,17 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix (cross) i686-netbsd
-Date: Fri, 04 Jun 2021 16:21:44 +0000
-Message-ID: <125234.c854854405@nixpkgs.nixlore.dev>
-In-Reply-To: <125234@nixpkgs.nixlore.dev>
-References: <125234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] nixos-vm/tests: Refactor nixos-vm tests
+Date: Fri, 04 Jun 2021 16:57:27 +0000
+Message-ID: <125418.c854874732@nixpkgs.nixlore.dev>
+In-Reply-To: <125418@nixpkgs.nixlore.dev>
+References: <125418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125234#issuecomment-854854405
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125418#issuecomment-854874732
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Every single thing that uses a GNU build system would break.
+> When in doubt, let's agree on optimizing for UX, please.
 
-Would it?  As far as I can tell, the GNU build system understands "netbsdelf" and "netbsd" identically on all platforms that use elf by default?  configure scripts I've looked at seem to all check for `*-*-netbsd*`.
+Ok. what is the UX of doing `machine.start()` (not doing `start_all()`) and then having qemu assume a network that simply was not created yet?
