@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus.openvpn exporter module: init
-Date: Fri, 04 Jun 2021 08:55:57 +0000
-Message-ID: <98735.c854496361@nixpkgs.nixlore.dev>
-In-Reply-To: <98735@nixpkgs.nixlore.dev>
-References: <98735@nixpkgs.nixlore.dev>
+Subject: Re: gstreamer 1.18.0: Build documentation?
+Date: Fri, 04 Jun 2021 23:56:57 +0000
+Message-ID: <98769.c855140015@nixpkgs.nixlore.dev>
+In-Reply-To: <98769@nixpkgs.nixlore.dev>
+References: <98769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98735#issuecomment-854496361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98769#issuecomment-855140015
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
