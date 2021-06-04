@@ -1,15 +1,35 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.certifi: 2020.12.5 -> 2021.05.30
-Date: Fri, 04 Jun 2021 09:29:46 +0000
-Message-ID: <125632.c854530059@nixpkgs.nixlore.dev>
-In-Reply-To: <125632@nixpkgs.nixlore.dev>
-References: <125632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.motioneye-client: 0.3.8 -> 0.3.9
+Date: Fri, 04 Jun 2021 09:37:11 +0000
+Message-ID: <125637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125632#issuecomment-854530059
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125637
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Failed to rebase](https://github.com/NixOS/nixpkgs/actions/runs/905777406)
+###### Motivation for this change
+Update to latest upstream release 0.3.9
+
+Change log: https://github.com/dermotduffy/motioneye-client/compare/v0.3.8...v0.3.9
+
+- Target Home Assistant release: current (only dependency update, no code changes)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125637
+base-commit: 425cfd7de4cdc6ee4a4e08ae2057b3f7c1714e73
