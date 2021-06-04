@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: altair-transform: init at 0.2.0
-Date: Fri, 04 Jun 2021 14:02:58 +0000
-Message-ID: <94591.c854747711@nixpkgs.nixlore.dev>
-In-Reply-To: <94591@nixpkgs.nixlore.dev>
-References: <94591@nixpkgs.nixlore.dev>
+Subject: Re: SSSD Login Failed
+Date: Fri, 04 Jun 2021 14:03:55 +0000
+Message-ID: <94744.c854749702@nixpkgs.nixlore.dev>
+In-Reply-To: <94744@nixpkgs.nixlore.dev>
+References: <94744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94591#issuecomment-854747711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94744#issuecomment-854749702
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
