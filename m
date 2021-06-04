@@ -1,36 +1,45 @@
-From: "polygon" <polygon@users.noreply.github.com>
+From: "polygon" <polygon@wh2.tu-dresden.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dsview: fix build
-Date: Fri, 04 Jun 2021 13:41:05 +0000
-Message-ID: <125679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dsview: fix build
+Date: Fri, 04 Jun 2021 13:41:06 +0000
+Message-ID: <125679.patch.da5278cbd573@nixpkgs.nixlore.dev>
+In-Reply-To: <125679@nixpkgs.nixlore.dev>
+References: <125679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125679/commits/da5278cbd573dafa5b741d5e2b5af93f55ff1bac
 X-GitHub-Login: polygon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Unneeded extern-C scopes around glib-includes would cause build failures. Upstream has this fixed, but the fixes are not yet part
-of a new release. Apply the fixing commit from upstream master selectively. This should be removed once there is a new upstream release.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Unneeded extern-C scopes around glib-includes would cause build
+failures. Upstream has this fixed, but the fixes are not yet part
+of a new release. Apply the fixing commit from upstream master
+selectively. This should be removed once there is a new upstream
+release.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125679
-base-commit: f36a65f6e2e9f3641f12c7d6e48a5ec4b5c5394b
+ .../science/electronics/dsview/default.nix            | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/applications/science/electronics/dsview/default.nix b/pkgs/applications/science/electronics/dsview/default.nix
+index ab16866fe01c..eb8246a584d3 100644
+--- a/pkgs/applications/science/electronics/dsview/default.nix
++++ b/pkgs/applications/science/electronics/dsview/default.nix
+@@ -25,6 +25,17 @@ mkDerivation rec {
+     # Using local file instead of content of commit #33e3d896a47 because
+     # sourceRoot make it unappliable
+     ./qt515.patch
++
++    # Change from upstream master that removes extern-C scopes which
++    # cause failures with modern glib. This can likely be removed if
++    # there is an upstream release >1.12
++    (fetchpatch {
++      name = "fix-extern-c.patch";
++      url = "https://github.com/DreamSourceLab/DSView/commit/33cc733abe19872bf5ed08540a94b798d0d4ecf4.patch";
++      sha256 = "sha256-TLfLQa3sdyNHTpMMvId/V6uUuOFihOZMFJOj9frnDoY=";
++      stripLen = 2;
++      extraPrefix = "";
++    })
+   ];
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
