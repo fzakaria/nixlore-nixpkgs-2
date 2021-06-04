@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix (cross) i686-netbsd
-Date: Fri, 04 Jun 2021 21:44:35 +0000
-Message-ID: <125234.c855016444@nixpkgs.nixlore.dev>
-In-Reply-To: <125234@nixpkgs.nixlore.dev>
-References: <125234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aiohomekit: 0.2.66 -> 0.2.67
+Date: Fri, 04 Jun 2021 22:17:22 +0000
+Message-ID: <125529.c855040908@nixpkgs.nixlore.dev>
+In-Reply-To: <125529@nixpkgs.nixlore.dev>
+References: <125529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125234#issuecomment-855016444
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125529#issuecomment-855040908
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, in Nixpkgs, we also chose to interpret pairs like `i686-elf` as `i686-none-elf` / `i686-unknown-none-elf`. GNU config doesn't yet, in fairness, but LLVM matches us I believe.
+> Also there was a mismatch between your commit message and the actual diff.
+
+The commit messages looks like the one from #124857
