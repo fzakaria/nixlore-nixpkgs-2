@@ -1,21 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubevirt: init at 0.41.0
-Date: Fri, 04 Jun 2021 07:17:59 +0000
-Message-ID: <125561.r675987742@nixpkgs.nixlore.dev>
-In-Reply-To: <125561@nixpkgs.nixlore.dev>
-References: <125561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cosign: 0.3.1 -> 0.5.0
+Date: Fri, 04 Jun 2021 07:18:48 +0000
+Message-ID: <125622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125561#pullrequestreview-675987742
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125622
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It would be nice have the version in the output. Could you please check if it possible to adjust `ldflags` (usually the Makefile contains hints)? 
- 
-```bash
-...ew/pr-125561]$ ./results/kubevirt/bin/virtctl version
-Client Version: version.Info{GitVersion:"v0.0.0-master+$Format:%h$", GitCommit:"$Format:%H$", GitTreeState:"", BuildDate:"1970-01-01T00:00:00Z", GoVersion:"go1.16.4", Compiler:"gc", Platform:"linux/amd64"}
-dial tcp [::1]:8080: connect: connection refused
-```
+###### Motivation for this change
+
+https://github.com/sigstore/cosign/releases/tag/v0.4.0
+https://github.com/sigstore/cosign/releases/tag/v0.5.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cosign
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125622
+base-commit: 42e9a2ccfab2a96d28c3c164a6cf41fb6f769de5
