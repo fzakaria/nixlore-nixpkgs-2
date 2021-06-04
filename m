@@ -1,91 +1,48 @@
-From: "AndersonTorres" <torres.anderson.85@protonmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zig: 0.7.1 -> 0.8.0
-Date: Fri, 04 Jun 2021 19:47:35 +0000
-Message-ID: <125722.patch.5971dc1aeb33@nixpkgs.nixlore.dev>
-In-Reply-To: <125722@nixpkgs.nixlore.dev>
-References: <125722@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ferdi: 5.6.0-beta.5 -> 5.6.0-beta.6, improve XWayland support
+Date: Fri, 04 Jun 2021 19:54:44 +0000
+Message-ID: <125723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125722/commits/5971dc1aeb33e7314eb8576687144b262c8773b0
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125723
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Eliminated the check phase (file $src/test/stage1/behavior.zig not found).
----
- pkgs/development/compilers/zig/default.nix | 22 +++++++++-------------
- pkgs/top-level/all-packages.nix            |  2 +-
- 2 files changed, 10 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/compilers/zig/default.nix b/pkgs/development/compilers/zig/default.nix
-index 399cb62ba3d7..a31a9e6ca43f 100644
---- a/pkgs/development/compilers/zig/default.nix
-+++ b/pkgs/development/compilers/zig/default.nix
-@@ -1,5 +1,4 @@
- { lib
--, stdenv
- , fetchFromGitHub
- , cmake
- , llvmPackages
-@@ -7,19 +6,23 @@
- , zlib
- }:
- 
--llvmPackages.stdenv.mkDerivation rec {
-+let
-+  inherit (llvmPackages) stdenv;
-+in
-+stdenv.mkDerivation rec {
-   pname = "zig";
--  version = "0.7.1";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "ziglang";
-     repo = pname;
-     rev = version;
--    hash = "sha256-rZYv8LFH3M70SyPwPVyul+Um9j82K8GZIepVmaonzPw=";
-+    hash = "sha256-bILjcKX8jPl2n1HRYvYRb7jJkobwqmSJ+hHXSn9n2ag=";
-   };
- 
-   nativeBuildInputs = [
--    cmake llvmPackages.llvm.dev
-+    cmake
-+    llvmPackages.llvm.dev
-   ];
-   buildInputs = [
-     libxml2
-@@ -34,14 +37,6 @@ llvmPackages.stdenv.mkDerivation rec {
-     export HOME=$TMPDIR;
-   '';
- 
--  checkPhase = ''
--    runHook preCheck
--    ./zig test --cache-dir "$TMPDIR" -I $src/test $src/test/stage1/behavior.zig
--    runHook postCheck
--  '';
--
--  doCheck = true;
--
-   meta = with lib; {
-     homepage = "https://ziglang.org/";
-     description =
-@@ -53,3 +48,4 @@ llvmPackages.stdenv.mkDerivation rec {
-     broken = stdenv.isDarwin;
-   };
- }
-+# TODO: checkPhase
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 88e6731df859..01e798e6e6b9 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18656,7 +18656,7 @@ in
-   libzra = callPackage ../development/libraries/libzra { };
- 
-   zig = callPackage ../development/compilers/zig {
--    llvmPackages = llvmPackages_11;
-+    llvmPackages = llvmPackages_12;
-   };
- 
-   zimlib = callPackage ../development/libraries/zimlib { };
+###### Motivation for this change
+ChangeLog: https://github.com/getferdi/ferdi/blob/1886c8abed32e33f0f547c069c674b79279cf931/CHANGELOG.md#560-beta6-2021-05-31
+
+Even though this isn't explicitly noted in the Changelog, this seems to
+have fixed the Element integration for me.
+
+Additionally, I added a (hacky) `xdg-open` wrapper which removes the
+`GDK_BACKEND` variable to fix the XWayland integration[1]. The problem
+is that if a Firefox is running with Wayland (`ferdi` is running under
+X11) and `GDK_BACKEND=x11` is passed to the `xdg-open` (and thus
+`firefox`) process, Firefox refuses to start since another instance of
+it is running under Wayland (but attempts to start in X11 mode because of
+`GDK_BACKEND=x11`).
+
+[1] https://github.com/electron/electron/issues/28436
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125723
+base-commit: 25964547fbddc1f8867735838e88202777fd7799
