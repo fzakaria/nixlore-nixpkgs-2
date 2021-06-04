@@ -1,36 +1,39 @@
 From: "seb314" <sebastian.bachem@tum.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] matrix-commander: gpl3Only => gpl3Plus
-Date: Fri, 04 Jun 2021 16:02:50 +0000
-Message-ID: <125700.patch.7ea05ea25a46@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] update version to newest one, to which the new license actually applies :-)
+Date: Fri, 04 Jun 2021 16:02:51 +0000
+Message-ID: <125700.patch.f5e85d51a557@nixpkgs.nixlore.dev>
 In-Reply-To: <125700@nixpkgs.nixlore.dev>
 References: <125700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125700/commits/7ea05ea25a4689b62568aae5e9152fa7d2e2a077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125700/commits/f5e85d51a5570c1881b7cb5c7217ca098372497e
 X-GitHub-Login: seb314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the matrix-commander license has now been updated to gpl3Plus,
-see
-https://github.com/8go/matrix-commander/issues/29#issuecomment-847912367
-https://github.com/8go/matrix-commander/blob/master/matrix-commander.py#L657
-https://github.com/8go/matrix-commander/blob/7a87b8152bd25e53e560927eabb737d8a937a345/matrix-commander.py#L657
 ---
- .../networking/instant-messengers/matrix-commander/default.nix  | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../instant-messengers/matrix-commander/default.nix         | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix b/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
-index 71f98bc08a6e..99744ea7c46f 100644
+index 99744ea7c46f..2ebf762c418b 100644
 --- a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
-@@ -35,7 +35,7 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     description = "Simple but convenient CLI-based Matrix client app for sending and receiving";
-     homepage = "https://github.com/8go/matrix-commander";
--    license = licenses.gpl3Only;
-+    license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.seb314 ];
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "matrix-commander";
+-  version = "unstable-2021-04-18";
++  version = "unstable-2021-05-26";
+ 
+   src = fetchFromGitHub {
+     owner = "8go";
+     repo = "matrix-commander";
+-    rev = "3e89a5f4c98dd191880ae371cc63eb9282d7d91f";
+-    sha256 = "08nwwszp1kv5b7bgf6mmfn42slxkyhy98x18xbn4pglc4bj32iql";
++    rev = "06b4738bc74ee86fb3ac88c04b8230abf82e7421";
++    sha256 = "1skpq3xfnz11m298qnsw68xv391p5qg47flagzsk86pnzi841vc1";
    };
+ 
+   buildInputs = [
