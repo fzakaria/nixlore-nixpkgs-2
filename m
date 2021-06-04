@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 20.09 emacs 27 seems to not (come with) byte-compile package
-Date: Fri, 04 Jun 2021 08:57:21 +0000
-Message-ID: <101293.c854497314@nixpkgs.nixlore.dev>
-In-Reply-To: <101293@nixpkgs.nixlore.dev>
-References: <101293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kubernetes: add metrics port to dns addon service
+Date: Fri, 04 Jun 2021 14:03:01 +0000
+Message-ID: <101396.c854747822@nixpkgs.nixlore.dev>
+In-Reply-To: <101396@nixpkgs.nixlore.dev>
+References: <101396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101293#issuecomment-854497314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101396#issuecomment-854747822
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
