@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ferdi: 5.6.0-beta.5 -> 5.6.0-beta.6, improve XWayland support
-Date: Fri, 04 Jun 2021 19:54:44 +0000
-Message-ID: <125723@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ferdi: 5.6.0-beta.5 -> 5.6.0-beta.6, improve XWayland support
+Date: Fri, 04 Jun 2021 19:54:45 +0000
+Message-ID: <125723.patch.cd4ad7d2fee9@nixpkgs.nixlore.dev>
+In-Reply-To: <125723@nixpkgs.nixlore.dev>
+References: <125723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125723/commits/cd4ad7d2fee90fc3afb9f3f3957a7289f02f89dc
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 ChangeLog: https://github.com/getferdi/ferdi/blob/1886c8abed32e33f0f547c069c674b79279cf931/CHANGELOG.md#560-beta6-2021-05-31
 
 Even though this isn't explicitly noted in the Changelog, this seems to
@@ -26,23 +26,74 @@ it is running under Wayland (but attempts to start in X11 mode because of
 `GDK_BACKEND=x11`).
 
 [1] https://github.com/electron/electron/issues/28436
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125723
-base-commit: 25964547fbddc1f8867735838e88202777fd7799
+ .../instant-messengers/ferdi/default.nix      | 25 +++++++++++++++----
+ .../instant-messengers/franz/generic.nix      |  5 ++--
+ 2 files changed, 23 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/ferdi/default.nix b/pkgs/applications/networking/instant-messengers/ferdi/default.nix
+index c57b58eea0d8..5d3b251089cf 100644
+--- a/pkgs/applications/networking/instant-messengers/ferdi/default.nix
++++ b/pkgs/applications/networking/instant-messengers/ferdi/default.nix
+@@ -1,18 +1,33 @@
+-{ lib, mkFranzDerivation, fetchurl }:
++{ lib, mkFranzDerivation, fetchurl, xorg, xdg-utils, buildEnv, writeShellScriptBin }:
+ 
+-mkFranzDerivation rec {
++let
++  mkFranzDerivation' = mkFranzDerivation.override {
++    xdg-utils = buildEnv {
++      name = "xdg-utils-for-ferdi";
++      paths = [
++        xdg-utils
++        (lib.hiPrio (writeShellScriptBin "xdg-open" ''
++          unset GDK_BACKEND
++          exec ${xdg-utils}/bin/xdg-open "$@"
++        ''))
++      ];
++    };
++  };
++in
++mkFranzDerivation' rec {
+   pname = "ferdi";
+   name = "Ferdi";
+-  version = "5.6.0-beta.5";
++  version = "5.6.0-beta.6";
+   src = fetchurl {
+     url = "https://github.com/getferdi/ferdi/releases/download/v${version}/ferdi_${version}_amd64.deb";
+-    sha256 = "sha256-fDUzYir53OQ3O4o9eG70sGD+FJ0/4SDNsTfh97WFRnQ=";
++    sha256 = "sha256-Q1HSAEVcaxFyOq7oWqa6AJJpsBKRxbsKb9ydyK/gH/A=";
+   };
++  extraBuildInputs = [ xorg.libxshmfence ];
+   meta = with lib; {
+     description = "Combine your favorite messaging services into one application";
+     homepage = "https://getferdi.com/";
+     license = licenses.asl20;
+-    maintainers = [ maintainers.davidtwco ];
++    maintainers = with maintainers; [ davidtwco ma27 ];
+     platforms = [ "x86_64-linux" ];
+     hydraPlatforms = [ ];
+   };
+diff --git a/pkgs/applications/networking/instant-messengers/franz/generic.nix b/pkgs/applications/networking/instant-messengers/franz/generic.nix
+index 08afad8b56fa..6fac3657c7cb 100644
+--- a/pkgs/applications/networking/instant-messengers/franz/generic.nix
++++ b/pkgs/applications/networking/instant-messengers/franz/generic.nix
+@@ -28,7 +28,8 @@
+ 
+ # Helper function for building a derivation for Franz and forks.
+ 
+-{ pname, name, version, src, meta }:
++{ pname, name, version, src, meta, extraBuildInputs ? [] }:
++
+ stdenv.mkDerivation rec {
+   inherit pname version src meta;
+ 
+@@ -36,7 +37,7 @@ stdenv.mkDerivation rec {
+   dontPatchELF = true;
+ 
+   nativeBuildInputs = [ autoPatchelfHook makeWrapper wrapGAppsHook dpkg ];
+-  buildInputs = (with xorg; [
++  buildInputs = extraBuildInputs ++ (with xorg; [
+     libXi
+     libXcursor
+     libXdamage
