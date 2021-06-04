@@ -1,36 +1,40 @@
-From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ubootRockPro64: Fix boot hanging
-Date: Fri, 04 Jun 2021 20:50:21 +0000
-Message-ID: <125730.patch.1dec71e52a2e@nixpkgs.nixlore.dev>
-In-Reply-To: <125730@nixpkgs.nixlore.dev>
-References: <125730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tailscale: add `interfaceName` option
+Date: Fri, 04 Jun 2021 20:50:27 +0000
+Message-ID: <125731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125730/commits/1dec71e52a2e71974d01a525f82a34f7c83869cd
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125731
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/uboot/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+tailscale allows to specify the interface name.
+The upstream systemd unit does not expose it directly however, only
+via the `FLAGS` environment variable.
 
-diff --git a/pkgs/misc/uboot/default.nix b/pkgs/misc/uboot/default.nix
-index 3d7e9e48eb35..71f3e13fc906 100644
---- a/pkgs/misc/uboot/default.nix
-+++ b/pkgs/misc/uboot/default.nix
-@@ -401,6 +401,13 @@ in {
- 
-   ubootRockPro64 = buildUBoot {
-     extraMakeFlags = [ "all" "u-boot.itb" ];
-+    extraPatches = [
-+      # https://patchwork.ozlabs.org/project/uboot/list/?series=237654&archive=both&state=*
-+      (fetchpatch {
-+        url = "https://patchwork.ozlabs.org/series/237654/mbox/";
-+        sha256 = "0aiw9zk8w4msd3v8nndhkspjify0yq6a5f0zdy6mhzs0ilq896c3";
-+      })
-+    ];
-     defconfig = "rockpro64-rk3399_defconfig";
-     extraMeta.platforms = ["aarch64-linux"];
-     BL31="${armTrustedFirmwareRK3399}/bl31.elf";
+I can’t be 100% sure that the escaping is correct, but this is as good
+as we can do for now, unless upstream changes their unit file.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125731
+base-commit: 25964547fbddc1f8867735838e88202777fd7799
