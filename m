@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/promscale: init
-Date: Fri, 04 Jun 2021 08:56:09 +0000
-Message-ID: <97372.c854496510@nixpkgs.nixlore.dev>
-In-Reply-To: <97372@nixpkgs.nixlore.dev>
-References: <97372@nixpkgs.nixlore.dev>
+Subject: Re: Updating Pharo to the latest version
+Date: Fri, 04 Jun 2021 15:05:21 +0000
+Message-ID: <97138.c854798933@nixpkgs.nixlore.dev>
+In-Reply-To: <97138@nixpkgs.nixlore.dev>
+References: <97138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/97372#issuecomment-854496510
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97138#issuecomment-854798933
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
