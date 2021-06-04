@@ -1,45 +1,40 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas.gerbet@enalean.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.composer: 2.1.0 -> 2.1.1
-Date: Fri, 04 Jun 2021 07:52:40 +0000
-Message-ID: <125628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.composer: 2.1.0 -> 2.1.1
+Date: Fri, 04 Jun 2021 07:52:41 +0000
+Message-ID: <125628.patch.5ae9ac3e88ee@nixpkgs.nixlore.dev>
+In-Reply-To: <125628@nixpkgs.nixlore.dev>
+References: <125628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125628/commits/5ae9ac3e88ee9ecfde695c83ddfd7ca42d8d5f09
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/composer/composer/releases/tag/2.1.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- adminer
-- bookstack
-- php73Packages.composer
-- php73Packages.php-parallel-lint
-- php74Packages.composer
-- php74Packages.php-parallel-lint
-- php80Packages.composer
-- php80Packages.php-parallel-lint
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125628
-base-commit: 83d078209528f3c9ba29b4857d9725e761dc2f2c
+ pkgs/development/php-packages/composer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+index 651341203045..f749ddf8cc49 100644
+--- a/pkgs/development/php-packages/composer/default.nix
++++ b/pkgs/development/php-packages/composer/default.nix
+@@ -1,14 +1,14 @@
+ { mkDerivation, fetchurl, makeWrapper, unzip, lib, php }:
+ let
+   pname = "composer";
+-  version = "2.1.0";
++  version = "2.1.1";
+ in
+ mkDerivation {
+   inherit pname version;
+ 
+   src = fetchurl {
+     url = "https://getcomposer.org/download/${version}/composer.phar";
+-    sha256 = "0vp1pnf2zykszhyv36gl4j3013z4fqv9yqj9llvbvmmm9ml8z3ig";
++    sha256 = "1ki106973q74inwgd4hjmml905rqg82808qq4wiysrkr7mzmfnj4";
+   };
+ 
+   dontUnpack = true;
