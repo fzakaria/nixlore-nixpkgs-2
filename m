@@ -1,30 +1,37 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Zak B. Elep" <zakame@zakame.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] perlPackages.Mojolicious: 9.17 -> 9.19
-Date: Fri, 04 Jun 2021 10:24:20 +0000
-Message-ID: <125646@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.Mojolicious: 9.17 -> 9.19
+Date: Fri, 04 Jun 2021 10:24:21 +0000
+Message-ID: <125646.patch.467ae337e8b5@nixpkgs.nixlore.dev>
+In-Reply-To: <125646@nixpkgs.nixlore.dev>
+References: <125646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125646/commits/467ae337e8b51c1cd42898bca8e1fc885c37b692
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #125618
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 15f6e4ed3b734d00066e5a1401e45f554fc9c7bd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125646
-base-commit: e829bef3ca7cca3189d5039806f8091dfc221a24
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 7bcdf6190c85..7b0c8b5fe9a1 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -13677,10 +13677,10 @@ let
+ 
+   Mojolicious = buildPerlPackage {
+     pname = "Mojolicious";
+-    version = "9.17";
++    version = "9.19";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-9.17.tar.gz";
+-      sha256 = "13dxjhr03dhh1f5bbxbb3jiwdv7jby96qqb97l3arf5x043yd9hd";
++      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-9.19.tar.gz";
++      sha256 = "15qs99sl3ckzqwpqk4kawhamdm6160bzxyikf3blym4fn1k6s1a5";
+     };
+     meta = {
+       homepage = "https://mojolicious.org";
