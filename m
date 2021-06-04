@@ -1,15 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] libraspberrypi: fix URL
-Date: Fri, 04 Jun 2021 15:18:23 +0000
-Message-ID: <125526.merged.1622819903@nixpkgs.nixlore.dev>
-In-Reply-To: <125526@nixpkgs.nixlore.dev>
-References: <125526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earthly: add missing buildFlags and tags
+Date: Fri, 04 Jun 2021 15:19:04 +0000
+Message-ID: <125530.rc645655862@nixpkgs.nixlore.dev>
+In-Reply-To: <125530.patch.a5bf3427fbd1@nixpkgs.nixlore.dev>
+References: <125530@nixpkgs.nixlore.dev> <125530.patch.a5bf3427fbd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125530#discussion_r645655862
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 503638304e314fde8c3e1175c3e8d4587d71e21a.
+> diff --git a/pkgs/development/tools/earthly/default.nix b/pkgs/development/tools/earthly/default.nix
+> @@ -13,6 +13,18 @@ buildGoModule rec {
+>  
+>    vendorSha256 = "sha256-q3dDV0eop2NxXHFrlppWsZrO2Hz1q5xhs1DnB6PvG9g=";
+>  
+> +  buildFlagsArray = ''
+> +    -ldflags=
+
+```suggestion
+    -ldflags=
+      -s -w
+```
