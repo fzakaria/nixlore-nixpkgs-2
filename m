@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grub-install: execute prepare commands earlier
-Date: Fri, 04 Jun 2021 08:56:02 +0000
-Message-ID: <99618.c854496430@nixpkgs.nixlore.dev>
-In-Reply-To: <99618@nixpkgs.nixlore.dev>
-References: <99618@nixpkgs.nixlore.dev>
+Subject: Re: KDE contains emoji picker app, but no emojis
+Date: Fri, 04 Jun 2021 14:04:13 +0000
+Message-ID: <99678.c854750310@nixpkgs.nixlore.dev>
+In-Reply-To: <99678@nixpkgs.nixlore.dev>
+References: <99678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99618#issuecomment-854496430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99678#issuecomment-854750310
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
