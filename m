@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ppx_import: disable checks
-Date: Fri, 04 Jun 2021 02:55:46 +0000
-Message-ID: <124741.c854320589@nixpkgs.nixlore.dev>
-In-Reply-To: <124741@nixpkgs.nixlore.dev>
-References: <124741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add vim-ultest
+Date: Fri, 04 Jun 2021 04:21:23 +0000
+Message-ID: <124694.c854347074@nixpkgs.nixlore.dev>
+In-Reply-To: <124694@nixpkgs.nixlore.dev>
+References: <124694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124741#issuecomment-854320589
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124694#issuecomment-854347074
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #125601 for `release-21.05`.
+Just a ping that this PR introduced an error that was reverted in #125603. The source hash for vim-colorschemes was changed while the version stayed the same. nixpkgs-review was run by @SuperSandro2000 which caught the build failure, but the PR was still merged.
