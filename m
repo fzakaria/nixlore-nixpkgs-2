@@ -1,19 +1,19 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "seb314" <seb314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [21.05] php: php upgrades
-Date: Fri, 04 Jun 2021 18:15:52 +0000
-Message-ID: <125621.c854915536@nixpkgs.nixlore.dev>
-In-Reply-To: <125621@nixpkgs.nixlore.dev>
-References: <125621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jamulus: 3.7.0 -> 3.8.0
+Date: Fri, 04 Jun 2021 18:22:36 +0000
+Message-ID: <125631.r676558725@nixpkgs.nixlore.dev>
+In-Reply-To: <125631@nixpkgs.nixlore.dev>
+References: <125631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125621#issuecomment-854915536
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125631#pullrequestreview-676558725
+X-GitHub-Login: seb314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle In general composer are very strong proponents of semver in their entire messaging of how people should version composer packages, so I kinda assume that they do the same in their own releases.
+Approved.
 
-Here's the changelog: https://github.com/composer/composer/releases/tag/2.1.0
+passes the usual quick check (connect to a server & audio in/out)
 
-Should be fine imo.
+Reviewed-by: seb314 <seb314@users.noreply.github.com>
