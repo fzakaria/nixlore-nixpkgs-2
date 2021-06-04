@@ -1,19 +1,32 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 0.28.0 -> 0.29.4
-Date: Fri, 04 Jun 2021 12:44:27 +0000
-Message-ID: <125664.c854693225@nixpkgs.nixlore.dev>
-In-Reply-To: <125664@nixpkgs.nixlore.dev>
-References: <125664@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers.metal: init at 2.1.0
+Date: Fri, 04 Jun 2021 12:45:46 +0000
+Message-ID: <125665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125664#issuecomment-854693225
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125665
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125664` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+terraform-provider-packet is deprecated, and this is its successor.
 
-  1 package built:
+###### Motivation for this change
 
-- open-policy-agent
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125665
+base-commit: da05be87f5be9b6d852a1169c645e4ed216a5dbf
