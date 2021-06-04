@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librime: 1.5.3 -> 1.7.2
-Date: Fri, 04 Jun 2021 09:28:57 +0000
-Message-ID: <125609.merged.1622798937@nixpkgs.nixlore.dev>
-In-Reply-To: <125609@nixpkgs.nixlore.dev>
-References: <125609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.certifi: 2020.12.5 -> 2021.05.30
+Date: Fri, 04 Jun 2021 09:29:46 +0000
+Message-ID: <125632.c854530059@nixpkgs.nixlore.dev>
+In-Reply-To: <125632@nixpkgs.nixlore.dev>
+References: <125632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125609
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125632#issuecomment-854530059
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 425cfd7de4cdc6ee4a4e08ae2057b3f7c1714e73.
+[Failed to rebase](https://github.com/NixOS/nixpkgs/actions/runs/905777406)
