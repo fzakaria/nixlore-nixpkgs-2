@@ -1,27 +1,17 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cinnamon bulky
-Date: Fri, 04 Jun 2021 07:33:30 +0000
-Message-ID: <125619.rc645355267@nixpkgs.nixlore.dev>
-In-Reply-To: <125619.patch.7d49ffbbe62a@nixpkgs.nixlore.dev>
-References: <125619@nixpkgs.nixlore.dev> <125619.patch.7d49ffbbe62a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] podman: 3.1.2 -> 3.2.1
+Date: Fri, 04 Jun 2021 07:36:24 +0000
+Message-ID: <125598.c854444122@nixpkgs.nixlore.dev>
+In-Reply-To: <125598@nixpkgs.nixlore.dev>
+References: <125598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125619#discussion_r645355267
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125598#issuecomment-854444122
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/cinnamon/bulky/default.nix b/pkgs/desktops/cinnamon/bulky/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +  ];
-> +
-> +  postPatch = ''
-> +    sed -e "s|/usr/share/locale|$out/share/locale|g"  \
-> +        -e "s|/usr/share/bulky|$out/share/bulky|g" \
-> +        -e "s|/usr/share/common-licenses|${common-licenses}/share/common-licenses|g" \
-> +        -e "s|__DEB_VERSION__|${version}|g" \
-> +        -i usr/lib/bulky/bulky.py
+> I'll continue with this PR tomorrow and I'll have a dig through the podman code then.
 
-Couldn't this be replaced by a `substituteInPlace`?
+Thank you! I expect that podman falls back to the internal seccomp profile (struct) if the file is not present on disk. So maybe this is a real regression, yes.
