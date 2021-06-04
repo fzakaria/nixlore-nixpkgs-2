@@ -1,39 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] tts: 0.0.14 -> 0.0.15
-Date: Fri, 04 Jun 2021 15:16:56 +0000
-Message-ID: <125695@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] maintainers/teams: add tts team
+Date: Fri, 04 Jun 2021 15:16:57 +0000
+Message-ID: <125695.patch.41a691d57036@nixpkgs.nixlore.dev>
+In-Reply-To: <125695@nixpkgs.nixlore.dev>
+References: <125695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125695
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125695/commits/41a691d57036ec9ce8e4c6b8afefc0ccf08b4b47
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Create a tts team and adopt leaf packages used by tts into it.
-
-Packages new dependencies anyascii and unidic-lite.
-
-<s>TODO: tts hangs at the start of the pytest run.</s>
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125695
-base-commit: fd800a838ce8e3f7197bcae47903f1b88f8bfeb2
+ maintainers/team-list.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index 3e6843f0e573..e14b5b3e9b32 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -203,4 +203,12 @@ with lib.maintainers; {
+     ];
+     scope = "Group registration for Serokell employees who collectively maintain packages.";
+   };
++
++  tts = {
++    members = [
++      hexa
++      mic92
++    ];
++    scope = "coqui-ai TTS (formerly Mozilla TTS) and leaf packages";
++  };
+ }
