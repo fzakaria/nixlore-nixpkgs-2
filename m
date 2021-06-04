@@ -1,15 +1,15 @@
-From: "WilliButz" <WilliButz@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] prometheus-kea-exporter: init at 0.4.1
-Date: Fri, 14 May 2021 12:38:09 +0000
-Message-ID: <91663.merged.1620995889@nixpkgs.nixlore.dev>
-In-Reply-To: <91663@nixpkgs.nixlore.dev>
-References: <91663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/initrd-network-ssh: fix with real initrd secrets implementation
+Date: Fri, 04 Jun 2021 08:56:00 +0000
+Message-ID: <91744.c854496408@nixpkgs.nixlore.dev>
+In-Reply-To: <91744@nixpkgs.nixlore.dev>
+References: <91744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91663
-X-GitHub-Login: WilliButz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91744#issuecomment-854496408
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94b2848559b12a8ed1fe433084686b2a81123c99.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
