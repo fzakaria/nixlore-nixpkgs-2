@@ -1,15 +1,31 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-policy-agent: 0.28.0 -> 0.29.4
-Date: Fri, 04 Jun 2021 15:06:46 +0000
-Message-ID: <125664.merged.1622819206@nixpkgs.nixlore.dev>
-In-Reply-To: <125664@nixpkgs.nixlore.dev>
-References: <125664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fheroes2: init at 0.9.4
+Date: Fri, 04 Jun 2021 15:07:14 +0000
+Message-ID: <125654.rc645646734@nixpkgs.nixlore.dev>
+In-Reply-To: <125654.patch.e1b8ef38eae3@nixpkgs.nixlore.dev>
+References: <125654@nixpkgs.nixlore.dev> <125654.patch.e1b8ef38eae3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125654#discussion_r645646734
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a40b57293bba12a07405063d68f7eea489276858.
+> diff --git a/pkgs/games/fheroes2/default.nix b/pkgs/games/fheroes2/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +    install -Dm755 $PWD/src/dist/fheroes2 $out/bin/fheroes2
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +
+> +  meta = with lib; {
+
+```suggestion
+  '';
+
+  meta = with lib; {
+```
