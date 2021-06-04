@@ -1,31 +1,32 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/radicale: mention removal of home directory in release notes
-Date: Fri, 04 Jun 2021 01:16:23 +0000
-Message-ID: <125596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/radicale: mention removal of home directory in release notes
+Date: Fri, 04 Jun 2021 01:16:24 +0000
+Message-ID: <125596.patch.fdec48858e69@nixpkgs.nixlore.dev>
+In-Reply-To: <125596@nixpkgs.nixlore.dev>
+References: <125596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125596/commits/fdec48858e6995320882b1df4813058d1000aa79
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/commit/762be5c86d51b192831855f6c27de9f910c6d2b8#r51621068
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125596
-base-commit: 2e88b6f989d35e279b65c5c8831b1a3a667a56dc
+ nixos/doc/manual/release-notes/rl-2105.xml | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
+index b0e4f923f066..97e90ba72e38 100644
+--- a/nixos/doc/manual/release-notes/rl-2105.xml
++++ b/nixos/doc/manual/release-notes/rl-2105.xml
+@@ -790,6 +790,9 @@ environment.systemPackages = [
+      <literal>filesystem_folder</literal> has to be added to
+      <option>systemd.services.radicale.serviceConfig.ReadWritePaths</option> if
+      the deprecated <option>services.radicale.config</option> is used.
++     The <literal>radicale</literal> user has no <option>home</option> anymore
++     but you can manually set
++     <programlisting>users.users.radicale.home = "/var/lib/radicale";</programlisting>
+     </para>
+    </listitem>
+    <listitem>
