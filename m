@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nixos/fossil-server: init
-Date: Fri, 04 Jun 2021 08:55:55 +0000
-Message-ID: <102221.c854496340@nixpkgs.nixlore.dev>
-In-Reply-To: <102221@nixpkgs.nixlore.dev>
-References: <102221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos: mutually exclusive services; application to acme
+Date: Fri, 04 Jun 2021 08:55:56 +0000
+Message-ID: <102387.c854496344@nixpkgs.nixlore.dev>
+In-Reply-To: <102387@nixpkgs.nixlore.dev>
+References: <102387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102221#issuecomment-854496340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102387#issuecomment-854496344
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
