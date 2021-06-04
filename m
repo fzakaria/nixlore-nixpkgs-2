@@ -1,15 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "necessarily-equal" <necessarily-equal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/jenkins-job-builder: add support for folder jobs
-Date: Thu, 03 Jun 2021 17:29:58 +0000
-Message-ID: <123835.merged.1622741398@nixpkgs.nixlore.dev>
-In-Reply-To: <123835@nixpkgs.nixlore.dev>
-References: <123835@nixpkgs.nixlore.dev>
+Subject: Re: Octave: the build without gui has a desktop icon that doesn't work
+Date: Fri, 04 Jun 2021 20:01:58 +0000
+Message-ID: <123959.c854969806@nixpkgs.nixlore.dev>
+In-Reply-To: <123959@nixpkgs.nixlore.dev>
+References: <123959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123835
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123959#issuecomment-854969806
+X-GitHub-Login: necessarily-equal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bcb22e17aa8677c6b3fc4625732d4da791a576f.
+Ok, I've updated to 21.05 and the octaveFull derivation now works. Or have all the needed dependencies, not sure.
+
+About the desktop icon, I've thought about it a bit, and I agree it would make more sense for upstream to build a desktop icon with the above change if it's missing the `--with-qt=5` configure flag.
