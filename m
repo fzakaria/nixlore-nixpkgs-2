@@ -1,15 +1,15 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop cannot open links in the browser
-Date: Fri, 04 Jun 2021 20:50:17 +0000
-Message-ID: <124901.c854990746@nixpkgs.nixlore.dev>
-In-Reply-To: <124901@nixpkgs.nixlore.dev>
-References: <124901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ghc 9.2
+Date: Fri, 04 Jun 2021 23:15:47 +0000
+Message-ID: <124999.c855100177@nixpkgs.nixlore.dev>
+In-Reply-To: <124999@nixpkgs.nixlore.dev>
+References: <124999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124901#issuecomment-854990746
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124999#issuecomment-855100177
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would any of you mind confirming if you can replicate the issue with another browser, e.g. by setting Chromium as default browser temporarily.
+@ofborg build tests.writers
