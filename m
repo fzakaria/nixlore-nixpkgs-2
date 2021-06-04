@@ -1,19 +1,22 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "alarsyo" <alarsyo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-colorschemes: Fix source hash
-Date: Fri, 04 Jun 2021 16:22:59 +0000
-Message-ID: <125603.c854855082@nixpkgs.nixlore.dev>
-In-Reply-To: <125603@nixpkgs.nixlore.dev>
-References: <125603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: nix-gitignore to CommonMark
+Date: Fri, 04 Jun 2021 16:27:10 +0000
+Message-ID: <125702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125603#issuecomment-854855082
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125702
+X-GitHub-Login: alarsyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RonanMacF 
+###### Motivation for this change
 
-> No problem I can provide that, there was been multiple revisions since then. Any recommendations on how I could find it and the exact location of the tarball to provide?
+Closes #125670
 
-Cool, could you make a tarball of `/nix/store/2r0hrjgnhb8nyf5zh0gn8xwyqxazrg9f-source`?
+Rendered:
+![image](https://user-images.githubusercontent.com/15170378/120833703-66608300-c562-11eb-9bad-a0b40b803c1a.png)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125702
+base-commit: a2e6602718c405a2f5d3505a4335493d6602078c
