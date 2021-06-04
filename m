@@ -1,22 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.15 -> 0.0.15
-Date: Fri, 04 Jun 2021 02:02:06 +0000
-Message-ID: <125595.c854300664@nixpkgs.nixlore.dev>
-In-Reply-To: <125595@nixpkgs.nixlore.dev>
-References: <125595@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] go_1_15: 1.15.12 -> 1.15.13, go_1_16: 1.16.4 -> 1.16.5
+Date: Fri, 04 Jun 2021 02:15:03 +0000
+Message-ID: <125597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125595#issuecomment-854300664
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125597
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125595` at 43981b5b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build:
+###### Things done
 
-- discord-canary <https://gist.github.com/954fa55058cb36ab6834c2715aabcb7c>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Might try to land this at the same time as the `ldflags` PR to save on rebuilds.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125597
+base-commit: 2e88b6f989d35e279b65c5c8831b1a3a667a56dc
