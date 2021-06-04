@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: binary cache not reachable, but grub is still updated
-Date: Fri, 04 Jun 2021 08:57:21 +0000
-Message-ID: <100995.c854497306@nixpkgs.nixlore.dev>
-In-Reply-To: <100995@nixpkgs.nixlore.dev>
-References: <100995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zsh plugins: use omz-compatible paths
+Date: Fri, 04 Jun 2021 14:03:00 +0000
+Message-ID: <101007.c854747780@nixpkgs.nixlore.dev>
+In-Reply-To: <101007@nixpkgs.nixlore.dev>
+References: <101007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100995#issuecomment-854497306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101007#issuecomment-854747780
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
