@@ -1,35 +1,40 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] php80: 8.0.5 -> 8.0.6
-Date: Fri, 04 Jun 2021 07:06:28 +0000
-Message-ID: <125621.patch.f11b59b21b23@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] php.packages.composer: 2.0.13 -> 2.1.0
+Date: Fri, 04 Jun 2021 07:06:29 +0000
+Message-ID: <125621.patch.fb4f4addaf67@nixpkgs.nixlore.dev>
 In-Reply-To: <125621@nixpkgs.nixlore.dev>
 References: <125621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125621/commits/f11b59b21b237685dd7fa3893943cf00c62ff98d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125621/commits/fb4f4addaf671a894e4b27ab67ad20451ed8f7da
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.php.net/ChangeLog-8.php#8.0.6
-(cherry picked from commit a3c966cc7aefe169fc0d6a73dd2f0d765177c23b)
+(cherry picked from commit 5880c1c4bf29b4040d4464c592bc1d0b75adbfcf)
 ---
- pkgs/development/interpreters/php/8.0.nix | 4 ++--
+ pkgs/development/php-packages/composer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/interpreters/php/8.0.nix b/pkgs/development/interpreters/php/8.0.nix
-index 5e392549e027..7f61169b8118 100644
---- a/pkgs/development/interpreters/php/8.0.nix
-+++ b/pkgs/development/interpreters/php/8.0.nix
-@@ -4,8 +4,8 @@ let
-   generic = (import ./generic.nix) _args;
+diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+index 6a9cffa8ae77..65f48fd27850 100644
+--- a/pkgs/development/php-packages/composer/default.nix
++++ b/pkgs/development/php-packages/composer/default.nix
+@@ -1,14 +1,14 @@
+ { mkDerivation, fetchurl, makeWrapper, unzip, lib, php }:
+ let
+   pname = "composer";
+-  version = "2.0.13";
++  version = "2.1.0";
+ in
+ mkDerivation {
+   inherit pname version;
  
-   base = callPackage generic (_args // {
--    version = "8.0.5";
--    sha256 = "1q08xx9pbn7plsnfh6j16jj294vm968ng1n5kaqw7apgxd7r6p8r";
-+    version = "8.0.6";
-+    sha256 = "0vjji49a8pbhzy1q6l4id95ixar2dqf1bkqbxffh64k0svdaka16";
-   });
+   src = fetchurl {
+     url = "https://getcomposer.org/download/${version}/composer.phar";
+-    sha256 = "sha256-EW/fB8ySavZGY1pqvJLYiv97AqXcNlOPgcUKfSc2bb8=";
++    sha256 = "0vp1pnf2zykszhyv36gl4j3013z4fqv9yqj9llvbvmmm9ml8z3ig";
+   };
  
- in base.withExtensions ({ all, ... }: with all; ([
+   dontUnpack = true;
