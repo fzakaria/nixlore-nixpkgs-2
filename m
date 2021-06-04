@@ -1,33 +1,67 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hunspell-dicts: add Dutch dictionary
-Date: Fri, 04 Jun 2021 20:33:19 +0000
-Message-ID: <125729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hunspell-dicts: add Dutch dictionary
+Date: Fri, 04 Jun 2021 20:33:20 +0000
+Message-ID: <125729.patch.7e957a5705ca@nixpkgs.nixlore.dev>
+In-Reply-To: <125729@nixpkgs.nixlore.dev>
+References: <125729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125729/commits/7e957a5705cae60fb7b1d176c89babbf5abd762b
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested in libreoffice
-
-closes #117885
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125729
-base-commit: e14843556cb4ed2286c6752a32abf85beec0e19c
+ .../libraries/hunspell/dictionaries.nix       | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+
+diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
+index f2c6165df844..7d732b8916ec 100644
+--- a/pkgs/development/libraries/hunspell/dictionaries.nix
++++ b/pkgs/development/libraries/hunspell/dictionaries.nix
+@@ -9,6 +9,7 @@ let
+   stdenv.mkDerivation ({
+     inherit name;
+     installPhase = ''
++      runHook preInstall
+       # hunspell dicts
+       install -dm755 "$out/share/hunspell"
+       install -m644 ${dictFileName}.dic "$out/share/hunspell/"
+@@ -785,6 +786,36 @@ in rec {
+     };
+   };
+ 
++  /* DUTCH */
++
++  nl_NL = nl_nl;
++  nl_nl = mkDict rec {
++    name = "hunspell-dict-nl-nl-${version}";
++    version = "2.20.19";
++
++    src = fetchFromGitHub {
++      owner = "OpenTaal";
++      repo = "opentaal-hunspell";
++      rev = version;
++      sha256 = "0jma8mmrncyzd77kxliyngs4z6z4769g3nh0a7xn2pd4s5y2xdpy";
++    };
++
++    preInstall = ''
++      mv nl.aff nl_NL.aff
++      mv nl.dic nl_NL.dic
++    '';
++
++    dictFileName = "nl_NL";
++    readmeFile = "README.md";
++
++    meta = with lib; {
++      description = "Hunspell dictionary for Dutch (Netherlands) from OpenTaal";
++      homepage = "https://www.opentaal.org/";
++      license = with licenses; [ bsd3 cc-by-nc-30 ];
++      maintainers = with maintainers; [ artturin ];
++    };
++  };
++
+   /* HEBREW */
+ 
+   he_IL = he-il;
