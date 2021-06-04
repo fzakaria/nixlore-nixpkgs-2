@@ -1,15 +1,19 @@
-From: "womfoo" <womfoo@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] lasso: Fix signature verification in AuthnResponse messages
-Date: Fri, 04 Jun 2021 03:16:03 +0000
-Message-ID: <125560.c854327516@nixpkgs.nixlore.dev>
-In-Reply-To: <125560@nixpkgs.nixlore.dev>
-References: <125560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/doc: convert assertions and warnings section to CommonMark
+Date: Fri, 04 Jun 2021 03:16:17 +0000
+Message-ID: <125604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125560#issuecomment-854327516
-X-GitHub-Login: womfoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125604
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle we have been packaging mod_auth_mellon since 2016 25fbac5. I'm not sure if I missed anything related to 20.09 to make this better.
+###### Motivation for this change
+
+ [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125604
+base-commit: fd88cc6103c5d029bfaf9ef97b12d670c71ebbce
