@@ -1,64 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmbim: 1.24.6 -> 1.24.8
-Date: Fri, 04 Jun 2021 14:36:59 +0000
-Message-ID: <125675.c854777632@nixpkgs.nixlore.dev>
-In-Reply-To: <125675@nixpkgs.nixlore.dev>
-References: <125675@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mpd: 0.22.6 -> 0.22.8
+Date: Fri, 04 Jun 2021 14:38:35 +0000
+Message-ID: <125688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125675#issuecomment-854777632
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125688
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125675` at dff06674 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package marked as broken and skipped:
+###### Things done
 
-- googleearth-pro
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  460 packages skipped due to time constraints:
-
-- adapta-gtk-theme
-- almanah
-- apostrophe
-- appgate-sdp
-- arc-theme
-- areca
-- arx-libertatis
-- asciidoc-full
-- asciidoc-full-with-plugins
-- astroid
-- ...
-
-  5 packages built successfully:
-
-- libmbim
-- libnma
-- libqmi
-- modemmanager
-- networkmanager
-
-  2 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/libraries/libmbim/default.nix:41:3:
-```
-   |
-41 |   meta = with lib; {
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/development/libraries/libmbim/default.nix:45:5:
-```
-   |
-45 |     license = licenses.gpl2;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125688
+base-commit: a6a7e8d8b6ed55c3550cf37b8bfab5da143d9783
