@@ -1,49 +1,55 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.certifi: 2020.12.5 -> 2021.05.30
-Date: Fri, 04 Jun 2021 09:00:15 +0000
-Message-ID: <125632.patch.32e061be5275@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.certifi: enable tests
+Date: Fri, 04 Jun 2021 09:00:16 +0000
+Message-ID: <125632.patch.19f90b99e745@nixpkgs.nixlore.dev>
 In-Reply-To: <125632@nixpkgs.nixlore.dev>
 References: <125632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125632/commits/32e061be5275054fa6cc227d0ebaf76fd0288e02
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125632/commits/19f90b99e7451160d3a13a404d5a8194ef60a27a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/certifi/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../python-modules/certifi/default.nix        | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
-index eac32816caca..7ca69acb88d2 100644
+index 7ca69acb88d2..d0ae968b0bef 100644
 --- a/pkgs/development/python-modules/certifi/default.nix
 +++ b/pkgs/development/python-modules/certifi/default.nix
-@@ -5,21 +5,21 @@
+@@ -1,20 +1,25 @@
+ { lib
+-, fetchPypi
+ , buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
+ }:
  
  buildPythonPackage rec {
    pname = "certifi";
--  version = "2020.12.5";
-+  version = "2021.5.30";
+-  version = "2021.5.30";
++  version = "2021.05.30";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "177mdbw0livdjvp17sz6wsfrc32838m9y59v871gpgv2888raj8s";
-+    sha256 = "sha256-K792/UMpYBOLPvbdo93gVE8ny/hUbEWOYLrzcZF7qe4=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "sha256-K792/UMpYBOLPvbdo93gVE8ny/hUbEWOYLrzcZF7qe4=";
++  src = fetchFromGitHub {
++    owner = pname;
++    repo = "python-certifi";
++    rev = version;
++    sha256 = "1i4ljsc47iac6kl1w4w6x0qia08s9z394z9lbyzc05pm7y8a3cmj";
    };
  
-   pythonImportsCheck = [ "certifi" ];
+-  pythonImportsCheck = [ "certifi" ];
++  checkInputs = [
++    pytestCheckHook
++  ];
  
-   dontUseSetuptoolsCheck = true;
+-  dontUseSetuptoolsCheck = true;
++  pythonImportsCheck = [ "certifi" ];
  
--  meta = {
-+  meta = with lib; {
+   meta = with lib; {
      homepage = "https://certifi.io/";
-     description = "Python package for providing Mozilla's CA Bundle";
--    license = lib.licenses.isc;
--    maintainers = with lib.maintainers; [ koral ];
-+    license = licenses.isc;
-+    maintainers = with maintainers; [ koral ];
-   };
- }
