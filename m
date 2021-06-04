@@ -1,30 +1,49 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "Vonfry" <mail@vonfry.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librime: 1.5.3 -> 1.7.2
-Date: Fri, 04 Jun 2021 04:03:39 +0000
-Message-ID: <125609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librime: 1.5.3 -> 1.7.2
+Date: Fri, 04 Jun 2021 04:03:40 +0000
+Message-ID: <125609.patch.361c9ae61a77@nixpkgs.nixlore.dev>
+In-Reply-To: <125609@nixpkgs.nixlore.dev>
+References: <125609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125609/commits/361c9ae61a77633d17bd518465686170e80a814d
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125609
-base-commit: 9e682d9133fa90ddb066361a56eb111356007860
+ pkgs/development/libraries/librime/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/librime/default.nix b/pkgs/development/libraries/librime/default.nix
+index e430a447336b..eb9c514d59d2 100644
+--- a/pkgs/development/libraries/librime/default.nix
++++ b/pkgs/development/libraries/librime/default.nix
+@@ -1,20 +1,20 @@
+ { lib, stdenv, fetchFromGitHub, cmake, boost, glog, leveldb, marisa, opencc,
+-  libyamlcpp, gtest }:
++  libyamlcpp, gtest, capnproto, pkg-config }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "librime";
+-  version = "1.5.3";
++  version = "1.7.2";
+ 
+   src = fetchFromGitHub {
+     owner = "rime";
+-    repo = "librime";
++    repo = pname;
+     rev = version;
+-    sha256 = "0xskhdhk7dgpc71r39pfzxi5vrlzy90aqj1gzv8nnapq91p2awhv";
++    sha256 = "023c7bpfnyf8wlrssn89ziwsjccflyanrxlaqmwcbx8a5dvipk01";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [ cmake pkg-config ];
+ 
+-  buildInputs = [ boost glog leveldb marisa opencc libyamlcpp gtest ];
++  buildInputs = [ boost glog leveldb marisa opencc libyamlcpp gtest capnproto ];
+ 
+   meta = with lib; {
+     homepage    = "https://rime.im/";
