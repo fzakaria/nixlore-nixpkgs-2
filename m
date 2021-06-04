@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kile-wl: unstable-2021-04-22 -> unstable-2021-06-01
-Date: Fri, 04 Jun 2021 09:25:09 +0000
-Message-ID: <125196.rc645427785@nixpkgs.nixlore.dev>
-In-Reply-To: <125196.patch.4d000fbd2b44@nixpkgs.nixlore.dev>
-References: <125196@nixpkgs.nixlore.dev> <125196.patch.4d000fbd2b44@nixpkgs.nixlore.dev>
+Date: Fri, 04 Jun 2021 09:26:06 +0000
+Message-ID: <125196.rc645428383@nixpkgs.nixlore.dev>
+In-Reply-To: <125196.rc645427785@nixpkgs.nixlore.dev>
+References: <125196@nixpkgs.nixlore.dev> <125196.rc645427785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125196#discussion_r645427785
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125196#discussion_r645428383
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  passthru.updateScript = unstableGitUpdater {
 > +    url = "https://gitlab.com/snakedye/kile.git";
 
-That won't update the cargo.lock, right?
+Cargo.lock is ignored by upstream (see line 18)
