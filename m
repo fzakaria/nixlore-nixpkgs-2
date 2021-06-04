@@ -1,17 +1,27 @@
-From: "zoedsoupe" <zoedsoupe@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] earthly: add missing buildFlags and tags
-Date: Fri, 04 Jun 2021 16:00:14 +0000
-Message-ID: <125530.r676447608@nixpkgs.nixlore.dev>
-In-Reply-To: <125530@nixpkgs.nixlore.dev>
-References: <125530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.38.3 -> 0.41.1
+Date: Fri, 04 Jun 2021 16:01:32 +0000
+Message-ID: <125432.rc645686096@nixpkgs.nixlore.dev>
+In-Reply-To: <125432.rc645391509@nixpkgs.nixlore.dev>
+References: <125432@nixpkgs.nixlore.dev> <125432.rc645391509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125530#pullrequestreview-676447608
-X-GitHub-Login: zoedsoupe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125432#discussion_r645686096
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+> @@ -24,32 +24,31 @@ stdenv.mkDerivation (rec {
+> [...]
+> +    url = "https://github.com/google/benchmark/archive/v1.5.2.tar.gz";
+> +    sha256 = "033hgsc76bcii1gwd8hdc7z1iqdnggk4f8cq0hzh98dsjsvxmjyw";
+>    };
+>  
+>    nativeBuildInputs = [ cmake makeWrapper which ];
+>    buildInputs = [ libxml2 z3 ];
+> -  propagatedBuildInputs = [ cc ];
+> +  propagatedBuildInputs = [ ];
 
-Reviewed-by: zoedsoupe <zoedsoupe@users.noreply.github.com>
+done
