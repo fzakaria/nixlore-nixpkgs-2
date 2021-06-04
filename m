@@ -1,79 +1,65 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "Matt Votava" <mvnetbiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/23] nixos/anbox: Allow applying changes to the image
-Date: Fri, 04 Jun 2021 02:26:08 +0000
-Message-ID: <125600.patch.bb5ab03383b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/23] nixos/anbox: Cleanups from: use mainline drivers when available
+Date: Fri, 04 Jun 2021 02:26:09 +0000
+Message-ID: <125600.patch.b6b64bd3fa48@nixpkgs.nixlore.dev>
 In-Reply-To: <125600@nixpkgs.nixlore.dev>
 References: <125600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125600/commits/bb5ab03383b30708c103f6ccf9bd023ad669c74b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125600/commits/b6b64bd3fa48281efc8080a100d5d5cc0e0faafc
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Samuel Dionne-Riel <samuel@dionne-riel.com>
 ---
- nixos/modules/virtualisation/anbox.nix | 36 +++++++++++++++++++++++++-
- 1 file changed, 35 insertions(+), 1 deletion(-)
+ nixos/modules/virtualisation/anbox.nix | 21 ++++++++-------------
+ 1 file changed, 8 insertions(+), 13 deletions(-)
 
 diff --git a/nixos/modules/virtualisation/anbox.nix b/nixos/modules/virtualisation/anbox.nix
-index 5fe16cd4d23b..4ae2530f9f68 100644
+index 4ae2530f9f68..05a8296b8178 100644
 --- a/nixos/modules/virtualisation/anbox.nix
 +++ b/nixos/modules/virtualisation/anbox.nix
-@@ -25,6 +25,28 @@ let
-     };
-   };
+@@ -5,7 +5,11 @@ with lib;
+ let
  
-+  finalImage = if cfg.imageModifications == "" then cfg.image else ( pkgs.callPackage (
-+    { runCommandNoCC, squashfsTools }:
+   cfg = config.virtualisation.anbox;
+-  kernelPackages = config.boot.kernelPackages;
++  inherit (config.boot) kernelPackages;
++  inherit (kernelPackages) kernel;
 +
-+    runCommandNoCC "${cfg.image.name}-modified.img" {
-+      nativeBuildInputs = [
-+        squashfsTools
-+      ];
-+    } ''
-+      echo "→ Extracting Anbox root image..."
-+      unsquashfs -dest rootfs ${cfg.image}
-+
-+      echo "→ Modifying Anbox root image..."
-+      (
-+      cd rootfs
-+      ${cfg.imageModifications}
-+      )
-+
-+      echo "→ Packing modified Anbox root image..."
-+      mksquashfs rootfs $out -comp xz -no-xattrs -all-root
-+    ''
-+  ) { });
-+
- in
++  # Inverted condition from `meta.broken` on `kernelPackages.anbox`.
++  useAnboxModules = kernel.kernelAtLeast "4.4" && kernel.kernelOlder "5.5";
+   addrOpts = v: addr: pref: name: {
+     address = mkOption {
+       default = addr;
+@@ -107,14 +111,9 @@ in
  
- {
-@@ -42,6 +64,18 @@ in
-       '';
-     };
+     environment.systemPackages = with pkgs; [ anbox ];
  
-+    imageModifications = mkOption {
-+      default = "";
-+      type = types.lines;
-+      description = ''
-+        Commands to edit the image filesystem.
-+
-+        This can be used to e.g. bundle a privileged F-Droid.
-+
-+        Commands are ran with PWD being at the root of the filesystem.
-+      '';
-+    };
-+
-     extraInit = mkOption {
-       type = types.lines;
-       default = "";
-@@ -146,7 +180,7 @@ in
-         ExecStart = ''
-           ${pkgs.anbox}/bin/anbox container-manager \
-             --data-path=${anboxloc} \
--            --android-image=${cfg.image} \
-+            --android-image=${finalImage} \
-             --container-network-address=${cfg.ipv4.container.address} \
-             --container-network-gateway=${cfg.ipv4.gateway.address} \
-             --container-network-dns-servers=${cfg.ipv4.dns} \
+-    boot.kernelModules = [ "ashmem_linux" "binder_linux" ];
+-    boot.extraModulePackages =
+-      let
+-        inherit (kernelPackages) kernel;
+-      in
+-      # Inverted condition from `meta.broken` on `kernelPackages.anbox`.
+-      optional (kernel.kernelAtLeast "4.4" && kernel.kernelOlder "5.5") kernelPackages.anbox
+-    ;
++    # Mainline ashmem/binder drivers not available as modules
++    boot.kernelModules = optionals useAnboxModules [ "ashmem_linux" "binder_linux" ];
++    boot.extraModulePackages = optional useAnboxModules kernelPackages.anbox;
+ 
+     system.requiredKernelConfig = with config.lib.kernelConfig; mkIf (kernel.kernelOlder "5.5") [
+       (isEnabled "ASHMEM")
+@@ -127,10 +126,6 @@ in
+       # ANDROID_BINDER_DEVICES binder,hwbinder,vndbinder
+     ];
+ 
+-    services.udev.extraRules = ''
+-      KERNEL=="ashmem", NAME="%k", MODE="0666"
+-      KERNEL=="binder*", NAME="%k", MODE="0666"
+-    '';
+ 
+     virtualisation.lxc.enable = true;
+     networking.bridges.anbox0.interfaces = [];
