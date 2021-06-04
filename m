@@ -1,52 +1,41 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glibc: fix build vs host tool confusion
-Date: Fri, 04 Jun 2021 13:05:20 +0000
-Message-ID: <125668.patch.e57b58bd0e29@nixpkgs.nixlore.dev>
-In-Reply-To: <125668@nixpkgs.nixlore.dev>
-References: <125668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] firefox-bin: Avoid including both the wrapped and unwrapped versions.
+Date: Fri, 04 Jun 2021 13:06:07 +0000
+Message-ID: <125669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125668/commits/e57b58bd0e292c866f790475dd035ac3e2543dd1
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125669
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes cross compilation from aarch64-linux -> armv7l-linux
----
- pkgs/development/libraries/glibc/common.nix | 22 +++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 3597dd70f2c9..888548d79f03 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -226,6 +226,28 @@ stdenv.mkDerivation ({
-     libc_cv_c_cleanup=yes
-     libc_cv_gnu89_inline=yes
-     EOF
-+
-+    # ./configure has logic like
-+    #
-+    #     AR=`$CC -print-prog-name=ar`
-+    #
-+    # This searches various directories in the gcc and its wrapper. In nixpkgs,
-+    # this returns the bare string "ar", which is build ar. This can result as
-+    # a build failure with the following message:
-+    #
-+    #     libc_pic.a: error adding symbols: archive has no index; run ranlib to add one
-+    #
-+    # (Observed cross compiling from aarch64-linux -> armv7l-linux).
-+    #
-+    # Nixpkgs passes a correct value for AR and friends, so to use the correct
-+    # set of tools, we only need to delete this special handling.
-+    sed -i \
-+      -e '/^AR=/d' \
-+      -e '/^AS=/d' \
-+      -e '/^LD=/d' \
-+      -e '/^OBJCOPY=/d' \
-+      -e '/^OBJDUMP=/d' \
-+      $configureScript
-   '';
- 
-   preBuild = lib.optionalString withGd "unset NIX_DONT_SET_RPATH";
+When running `nix run nixpkgs.latest.firefox-nightly-bin`, using https://github.com/mozilla/nixpkgs-mozilla, the shell contains both versions of Firefox, the unwrapped Firefox and the wrapped Firefox. Due to the path order, the unwrapped firefox is the one which is started when typing `firefox`.
+
+This problem cause the GTK environment variable to not be considered with any wrapped Firefox, except with the one which is built from source as it is compiled against a specific GTK version.
+
+The problem is caused by the `propagated-user-env` which suggests to carry the path of the unwrapped browser, in order to fix the man pages (based on the comment).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+This is tested as working by running `which -a firefox` in a shell spawn with `nix run nixpkgs.firefox-bin`. Before, `which -a firefox` would list both the unwrapped and the wrapped Firefox, and after it would only list the wrapped Firefox.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125669
+base-commit: 41387135ddb01d84049d1931292cacabbde54a34
