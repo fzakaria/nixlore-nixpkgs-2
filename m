@@ -1,15 +1,18 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.certifi: 2020.12.5 -> 2021.05.30
-Date: Fri, 04 Jun 2021 09:16:23 +0000
-Message-ID: <125632.c854517055@nixpkgs.nixlore.dev>
-In-Reply-To: <125632@nixpkgs.nixlore.dev>
-References: <125632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] nixos/release-notes: Fix link to GNOME 40 release notes
+Date: Fri, 04 Jun 2021 09:17:06 +0000
+Message-ID: <125633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125632#issuecomment-854517055
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125633
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs to target staging. We should probably also backport it.
+# Description
+Backport of #125537 to `release-21.05`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125633
+base-commit: 3903d2d41d95bca23f18c1b3d03299e549ab7415
