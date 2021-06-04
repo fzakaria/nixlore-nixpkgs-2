@@ -1,66 +1,35 @@
-From: "Benjamin Asbach" <asbachb@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ryzenadj: init at 0.8.2
-Date: Fri, 04 Jun 2021 16:59:18 +0000
-Message-ID: <125705.patch.c24962b17aef@nixpkgs.nixlore.dev>
-In-Reply-To: <125705@nixpkgs.nixlore.dev>
-References: <125705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] diffoscope: 176 -> 177
+Date: Fri, 04 Jun 2021 17:00:29 +0000
+Message-ID: <125706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125705/commits/c24962b17aefe5ba24497ce3a769f7f6de372aef
-X-GitHub-Login: asbachb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125706
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/ryzenadj/default.nix | 27 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/os-specific/linux/ryzenadj/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/os-specific/linux/ryzenadj/default.nix b/pkgs/os-specific/linux/ryzenadj/default.nix
-new file mode 100644
-index 000000000000..e50cb7e8d53a
---- /dev/null
-+++ b/pkgs/os-specific/linux/ryzenadj/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, stdenv, fetchFromGitHub, pciutils, cmake }:
-+stdenv.mkDerivation rec {
-+  pname = "ryzenadj";
-+  version = "0.8.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "FlyGoat";
-+    repo = "RyzenAdj";
-+    rev = "v${version}";
-+    sha256 = "182l9nchlpl4yr568n86086glkr607rif92wnwc7v3aym62ch6ld";
-+  };
-+
-+  nativeBuildInputs = [ pciutils cmake ];
-+
-+  installPhase = ''
-+    install -D libryzenadj.so $out/lib/libryzenadj.so
-+    install -D ryzenadj $out/bin/ryzenadj
-+  '';
-+
-+  meta = with lib; {
-+    description = "Adjust power management settings for Ryzen Mobile Processors.";
-+    homepage = "https://github.com/FlyGoat/RyzenAdj";
-+    license = licenses.lgpl3Only;
-+    maintainers = with maintainers; [ asbachb ];
-+    platforms = [ "x86_64-linux" ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8294ff9ad8a8..3252759c8afa 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31748,6 +31748,8 @@ in
- 
-   zenstates = callPackage ../os-specific/linux/zenstates {};
- 
-+  ryzenadj = callPackage ../os-specific/linux/ryzenadj {};
-+
-   vpsfree-client = callPackage ../tools/virtualization/vpsfree-client {};
- 
-   gpio-utils = callPackage ../os-specific/linux/kernel/gpio-utils.nix { };
+New upstream release
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125706
+base-commit: 6f1857f2f2d12dcc7e46bff55540af1dcae578c6
