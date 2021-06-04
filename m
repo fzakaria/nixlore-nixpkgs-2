@@ -1,32 +1,30 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] go_1_15: 1.15.12 -> 1.15.13, go_1_16: 1.16.4 -> 1.16.5
-Date: Fri, 04 Jun 2021 02:15:03 +0000
-Message-ID: <125597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] go_1_15: disable on aarch64-darwin
+Date: Fri, 04 Jun 2021 02:15:04 +0000
+Message-ID: <125597.patch.ebc1971552bd@nixpkgs.nixlore.dev>
+In-Reply-To: <125597@nixpkgs.nixlore.dev>
+References: <125597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125597/commits/ebc1971552bda7056efcd55128008c981efc951c
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Might try to land this at the same time as the `ldflags` PR to save on rebuilds.
-
+aarch64-darwin is only supported on >= 1.16
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125597
-base-commit: 2e88b6f989d35e279b65c5c8831b1a3a667a56dc
+ pkgs/development/compilers/go/1.15.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/compilers/go/1.15.nix b/pkgs/development/compilers/go/1.15.nix
+index 1aa0ec030174..eb516400fd6a 100644
+--- a/pkgs/development/compilers/go/1.15.nix
++++ b/pkgs/development/compilers/go/1.15.nix
+@@ -268,5 +268,6 @@ stdenv.mkDerivation rec {
+     license = licenses.bsd3;
+     maintainers = teams.golang.members;
+     platforms = platforms.linux ++ platforms.darwin;
++    badPlatforms = [ "aarch64-darwin" ];
+   };
+ }
