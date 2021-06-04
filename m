@@ -1,90 +1,34 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.mautrix: 0.8.17 -> 0.9.3
-Date: Fri, 04 Jun 2021 22:31:53 +0000
-Message-ID: <125742.patch.cc7d76273969@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] mautrix-signal: allow later mautrix releases
+Date: Fri, 04 Jun 2021 22:31:54 +0000
+Message-ID: <125742.patch.f20b6f86bd5d@nixpkgs.nixlore.dev>
 In-Reply-To: <125742@nixpkgs.nixlore.dev>
 References: <125742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125742/commits/cc7d76273969606ed65ab8941b398bd0756d3fbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125742/commits/f20b6f86bd5d53dee3715e04bc50bc5a2e0948a4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mautrix/default.nix        | 42 ++++++++++++++-----
- 1 file changed, 31 insertions(+), 11 deletions(-)
+ pkgs/servers/mautrix-signal/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
-index 6a6e35367331..8db0b42fb169 100644
---- a/pkgs/development/python-modules/mautrix/default.nix
-+++ b/pkgs/development/python-modules/mautrix/default.nix
-@@ -1,28 +1,48 @@
--{ lib, buildPythonPackage, fetchPypi, aiohttp, pythonOlder
--, sqlalchemy, ruamel_yaml, CommonMark, lxml
-+{ lib
-+, aiohttp
-+, asyncpg
-+, attrs
-+, buildPythonPackage
-+, CommonMark
-+, fetchPypi
-+, lxml
-+, prometheus_client
-+, pycryptodome
-+, python_magic
-+, python-olm
-+, pythonOlder
-+, ruamel-yaml
-+, sqlalchemy
-+, unpaddedbase64
-+, yarl
- }:
- 
- buildPythonPackage rec {
-   pname = "mautrix";
--  version = "0.8.17";
-+  version = "0.9.3";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "9a15a8e39f9d0b36c91dfe0f5dd1efc8752cc1d317057840a3dbffd6ee90e068";
-+    sha256 = "sha256-pl0juS9bK9Pl+Uk/X375RUq9/w6RQbwL+Jlzj2RN+jU=";
-   };
- 
-   propagatedBuildInputs = [
-     aiohttp
--
--    # defined in optional-requirements.txt
--    sqlalchemy
--    ruamel_yaml
-+    asyncpg
-+    attrs
-     CommonMark
-     lxml
-+    prometheus_client
-+    pycryptodome
-+    python_magic
-+    python-olm
-+    ruamel-yaml
-+    sqlalchemy
-+    unpaddedbase64
-+    yarl
+diff --git a/pkgs/servers/mautrix-signal/default.nix b/pkgs/servers/mautrix-signal/default.nix
+index c39394879fb4..a0cb4849cdb9 100644
+--- a/pkgs/servers/mautrix-signal/default.nix
++++ b/pkgs/servers/mautrix-signal/default.nix
+@@ -29,6 +29,11 @@ python3Packages.buildPythonPackage rec {
+     yarl
    ];
  
--  disabled = pythonOlder "3.7";
--
-   # no tests available
++  postPatch = ''
++    substituteInPlace requirements.txt \
++      --replace "mautrix>=0.8.14,<0.9" "mautrix>=0.9,<0.10"
++  '';
++
    doCheck = false;
  
-@@ -30,7 +50,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     homepage = "https://github.com/tulir/mautrix-python";
--    description = "A Python 3 asyncio Matrix framework.";
-+    description = "Python Matrix framework";
-     license = licenses.mpl20;
-     maintainers = with maintainers; [ nyanloutre ma27 ];
-   };
+   postInstall = ''
