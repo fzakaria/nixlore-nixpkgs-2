@@ -1,24 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "asbachb" <asbachb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fheroes2: init at 0.9.4
-Date: Fri, 04 Jun 2021 15:07:41 +0000
-Message-ID: <125654.rc645647060@nixpkgs.nixlore.dev>
-In-Reply-To: <125654.patch.e1b8ef38eae3@nixpkgs.nixlore.dev>
-References: <125654@nixpkgs.nixlore.dev> <125654.patch.e1b8ef38eae3@nixpkgs.nixlore.dev>
+Subject: Packaging Request: Ryzen Controller
+Date: Fri, 04 Jun 2021 15:09:00 +0000
+Message-ID: <125690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125654#discussion_r645647060
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125690
+X-GitHub-Login: asbachb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/fheroes2/default.nix b/pkgs/games/fheroes2/default.nix
-> @@ -0,0 +1,44 @@
-> +{ stdenv, lib, fetchFromGitHub,
-> +  gettext, libpng, SDL2, SDL2_image, SDL2_mixer, SDL2_ttf, zlib }:
+**Project description**
+Unlock the true performance of your Ryzen Mobile Processor. For Series 2xxx, 3xxx, 4xxx and 5xxx. Gui for RyzenAdj.
 
-```suggestion
-{ stdenv, lib, fetchFromGitHub
-, gettext, libpng, SDL2, SDL2_image, SDL2_mixer, SDL2_ttf, zlib
-}:
-```
+Relates to #125689
+
+**Metadata**
+
+* homepage URL: https://www.ryzencontroller.com/
+* source URL: https://gitlab.com/ryzen-controller-team/ryzen-controller.git
+* license: cc0
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/125690
