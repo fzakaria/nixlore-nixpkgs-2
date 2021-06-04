@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim: customRC causes regular config files not to be imported
-Date: Fri, 04 Jun 2021 14:03:48 +0000
-Message-ID: <93825.c854749449@nixpkgs.nixlore.dev>
-In-Reply-To: <93825@nixpkgs.nixlore.dev>
-References: <93825@nixpkgs.nixlore.dev>
+Subject: Re: clangMultiStdenv is unable to link i686 code
+Date: Fri, 04 Jun 2021 15:04:52 +0000
+Message-ID: <94023.c854798631@nixpkgs.nixlore.dev>
+In-Reply-To: <94023@nixpkgs.nixlore.dev>
+References: <94023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/93825#issuecomment-854749449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94023#issuecomment-854798631
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
