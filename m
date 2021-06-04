@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: umount fails for davfs
-Date: Fri, 04 Jun 2021 15:05:10 +0000
-Message-ID: <103683.c854798827@nixpkgs.nixlore.dev>
-In-Reply-To: <103683@nixpkgs.nixlore.dev>
-References: <103683@nixpkgs.nixlore.dev>
+Subject: Re: iortcw and openjk don't work from Steam client
+Date: Fri, 04 Jun 2021 15:05:19 +0000
+Message-ID: <103629.c854798906@nixpkgs.nixlore.dev>
+In-Reply-To: <103629@nixpkgs.nixlore.dev>
+References: <103629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103683#issuecomment-854798827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103629#issuecomment-854798906
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
