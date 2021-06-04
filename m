@@ -1,35 +1,65 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gns3-{gui,server}: 2.2.18 -> 2.2.22
-Date: Fri, 04 Jun 2021 11:55:52 +0000
-Message-ID: <125657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.aiofiles: enable tests
+Date: Fri, 04 Jun 2021 11:55:53 +0000
+Message-ID: <125657.patch.3ec17645143a@nixpkgs.nixlore.dev>
+In-Reply-To: <125657@nixpkgs.nixlore.dev>
+References: <125657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125657/commits/3ec17645143ab110ca1628afc771d8aa4bec1d80
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.2.22 and fix build.
-
-Change log:
-- https://github.com/GNS3/gns3-server/releases/tag/v2.2.22
-- https://github.com/GNS3/gns3-gui/releases/tag/v2.2.22
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125657
-base-commit: abefacef62e5c72dc1193fd9718b121aa9b90388
+ .../python-modules/aiofiles/default.nix       | 27 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiofiles/default.nix b/pkgs/development/python-modules/aiofiles/default.nix
+index ffa176edc8dc..4150ba79a676 100644
+--- a/pkgs/development/python-modules/aiofiles/default.nix
++++ b/pkgs/development/python-modules/aiofiles/default.nix
+@@ -1,22 +1,35 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
++, poetry-core
++, pytest-asyncio
++, pytestCheckHook
+ , pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "aiofiles";
+   version = "0.7.0";
++  format = "pyproject";
++  disabled = pythonOlder "3.6";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "a1c4fc9b2ff81568c83e21392a82f344ea9d23da906e4f6a52662764545e19d4";
++  src = fetchFromGitHub {
++    owner = "Tinche";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0vvk9j8cfdqvq8hw2qc6ajfzsy8x1afabf83mxafffq92rwknd4y";
+   };
+ 
+-  disabled = pythonOlder "3.3";
++  nativeBuildInputs = [
++    poetry-core
++  ];
+ 
+-  # No tests in archive
+-  doCheck = false;
++  checkInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "aiofiles" ];
+ 
+   meta = {
+     description = "File support for asyncio";
