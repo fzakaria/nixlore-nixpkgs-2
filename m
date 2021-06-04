@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Updating Pharo to the latest version
-Date: Fri, 04 Jun 2021 15:05:21 +0000
-Message-ID: <97138.c854798933@nixpkgs.nixlore.dev>
-In-Reply-To: <97138@nixpkgs.nixlore.dev>
-References: <97138@nixpkgs.nixlore.dev>
+Subject: Re: transgui error message with Transmission 3.0 server - Duplicate object member: "status"
+Date: Fri, 04 Jun 2021 23:57:07 +0000
+Message-ID: <97430.c855140162@nixpkgs.nixlore.dev>
+In-Reply-To: <97430@nixpkgs.nixlore.dev>
+References: <97430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97138#issuecomment-854798933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/97430#issuecomment-855140162
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
