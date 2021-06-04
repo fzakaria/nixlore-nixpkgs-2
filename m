@@ -1,85 +1,61 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3packages.ruyaml: init at 0.90.0.2
-Date: Fri, 04 Jun 2021 21:07:20 +0000
-Message-ID: <125734.patch.18118ea948d6@nixpkgs.nixlore.dev>
-In-Reply-To: <125734@nixpkgs.nixlore.dev>
-References: <125734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ubootRockPro64: Fix boot hanging
+Date: Fri, 04 Jun 2021 21:10:18 +0000
+Message-ID: <125730.c854999274@nixpkgs.nixlore.dev>
+In-Reply-To: <125730@nixpkgs.nixlore.dev>
+References: <125730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125734/commits/18118ea948d69b88be4420a9cdd1483432818d50
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125730#issuecomment-854999274
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ruyaml/default.nix         | 46 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/ruyaml/default.nix
+Result of `nixpkgs-review pr 125730` at 43a20910 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/ruyaml/default.nix b/pkgs/development/python-modules/ruyaml/default.nix
-new file mode 100644
-index 000000000000..3b5a0d41283e
---- /dev/null
-+++ b/pkgs/development/python-modules/ruyaml/default.nix
-@@ -0,0 +1,46 @@
-+{ lib
-+, buildPythonPackage
-+, distro
-+, fetchFromGitHub
-+, pytestCheckHook
-+, pythonOlder
-+, setuptools-scm
-+, setuptools-scm-git-archive
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ruyaml";
-+  version = "0.90.0.2";
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "pycontribs";
-+    repo = pname;
-+    rev = version;
-+    sha256 = "0gxvwry7n1gczxkjzyfrr3fammllkvnnamja4yln8xrg3n1h89al";
-+  };
-+
-+  nativeBuildInputs = [
-+    setuptools-scm
-+    setuptools-scm-git-archive
-+  ];
-+
-+  SETUPTOOLS_SCM_PRETEND_VERSION = version;
-+
-+  propagatedBuildInputs = [
-+    distro
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "ruyaml" ];
-+
-+  meta = with lib; {
-+    description = "YAML 1.2 loader/dumper package for Python";
-+    homepage = "https://ruyaml.readthedocs.io/";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d39487bf1ec7..08dddc67afcd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7417,6 +7417,8 @@ in {
- 
-   runway-python = callPackage ../development/python-modules/runway-python { };
- 
-+  ruyaml = callPackage ../development/python-modules/ruyaml { };
-+
-   rx = callPackage ../development/python-modules/rx { };
- 
-   rxv = callPackage ../development/python-modules/rxv { };
+  1 package failed to build:
+
+- ubootRockPro64 <https://gist.github.com/60775ea5222e82f79ee01d128d58732b>
+
+  4 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/misc/uboot/default.nix:4:3:
+```
+  |
+4 | , fetchpatch
+  |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/misc/uboot/default.nix:102:7:
+```
+    |
+102 |       license = licenses.gpl2;
+    |       ^
+```
+- warning: unused-argument
+
+Unused argument: `extraConfig`.
+Near pkgs/misc/uboot/default.nix:32:5:
+```
+   |
+32 |   , extraConfig ? ""
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/misc/uboot/default.nix:44:7:
+```
+   |
+44 |       ./0001-configs-rpi-allow-for-bigger-kernels.patch
+   |       ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
