@@ -1,17 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ZERO Hydra Failures 21.05
-Date: Fri, 04 Jun 2021 17:05:11 +0000
-Message-ID: <122042.c854879032@nixpkgs.nixlore.dev>
-In-Reply-To: <122042@nixpkgs.nixlore.dev>
-References: <122042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lightworks: 14.0.0 -> 2021.2
+Date: Fri, 04 Jun 2021 19:09:36 +0000
+Message-ID: <121663.c854944397@nixpkgs.nixlore.dev>
+In-Reply-To: <121663@nixpkgs.nixlore.dev>
+References: <121663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122042#issuecomment-854879032
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121663#issuecomment-854944397
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes can always be backported. Going to close this for now, as the release has already happened.
-
-Thank you everyone for your hard work! :)
+I don't see any problem with backporting it to 21.05.
