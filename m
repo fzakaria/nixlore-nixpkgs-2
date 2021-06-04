@@ -1,26 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gns3-server: fix build error
-Date: Fri, 04 Jun 2021 08:28:45 +0000
-Message-ID: <125580.rc645390476@nixpkgs.nixlore.dev>
-In-Reply-To: <125580.patch.fb9ad3bd7abd@nixpkgs.nixlore.dev>
-References: <125580@nixpkgs.nixlore.dev> <125580.patch.fb9ad3bd7abd@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_micro:_2.0.8_=E2=86=92_2.0.9?=
+Date: Fri, 04 Jun 2021 08:29:37 +0000
+Message-ID: <125585.merged.1622795377@nixpkgs.nixlore.dev>
+In-Reply-To: <125585@nixpkgs.nixlore.dev>
+References: <125585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125580#discussion_r645390476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125585
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/gns3/server.nix b/pkgs/applications/networking/gns3/server.nix
-> @@ -24,7 +24,8 @@ in python.pkgs.buildPythonPackage {
->  
->    postPatch = ''
->      substituteInPlace requirements.txt \
-> -      --replace "aiohttp==3.6.2" "aiohttp>=3.6.2"
-> +      --replace "aiohttp==3.6.2" "aiohttp>=3.6.2" \
-> +      --replace "py-cpuinfo==7.0.0" "py-cpuinfo==8.0.0"
-
-```suggestion
-      --replace "py-cpuinfo==7.0.0" "py-cpuinfo>=8.0.0"
-```
+Merged into master as a855b14f2c24af55ca36822147be2f88c6850bc2.
