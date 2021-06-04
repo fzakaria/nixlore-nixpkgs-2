@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [21.05] firefox: 88.0.1 -> 89.0
-Date: Fri, 04 Jun 2021 08:42:08 +0000
-Message-ID: <125139.merged.1622796128@nixpkgs.nixlore.dev>
-In-Reply-To: <125139@nixpkgs.nixlore.dev>
-References: <125139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.35.0 -> 1.35.1
+Date: Fri, 04 Jun 2021 08:43:21 +0000
+Message-ID: <125536.c854488709@nixpkgs.nixlore.dev>
+In-Reply-To: <125536@nixpkgs.nixlore.dev>
+References: <125536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125139
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125536#issuecomment-854488709
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 3903d2d41d95bca23f18c1b3d03299e549ab7415.
+Successfully created backport PR #125629 for `release-21.05`.
