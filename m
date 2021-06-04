@@ -1,19 +1,28 @@
-From: "FlorianFranzen" <FlorianFranzen@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesa 21.0: VAAPI recording broken
-Date: Thu, 03 Jun 2021 22:13:29 +0000
-Message-ID: <123446.c854220147@nixpkgs.nixlore.dev>
-In-Reply-To: <123446@nixpkgs.nixlore.dev>
-References: <123446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages.wavedrom-cli: init at 2.6.9
+Date: Fri, 04 Jun 2021 01:02:45 +0000
+Message-ID: <123065.c854281514@nixpkgs.nixlore.dev>
+In-Reply-To: <123065@nixpkgs.nixlore.dev>
+References: <123065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123446#issuecomment-854220147
-X-GitHub-Login: FlorianFranzen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123065#issuecomment-854281514
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will not be the only bug people will have to deal with on 21.05 unless we backport a more recent mesa (>=21.1). Alternative we could also start to includes [this patch](https://gitlab.freedesktop.org/mesa/mesa/-/commit/960c86d6787437b643825baa230bc0cd7f9f7540) as well.
+thanks！
 
-Without it, this will lead to crashes in wine (incl. steam proton) when [initializing a GL context](https://bugs.winehq.org/show_bug.cgi?id=50859) on some hardware (`GLXBadFBConfig` for reference). While one can set `MESA_GL_VERSION_OVERRIDE=4.5` as a workaround, it is hardly ideal and difficult to diagnose from within steam alone.
+On Thu, 3 Jun 2021, 10:51 pm Sandro, ***@***.***> wrote:
 
-@NixOS/backports Would it be possible to backport the mesa update currently in staging-next ([#124095](https://github.com/NixOS/nixpkgs/pull/124095)) once it is merged?
+> Merged #123065 <https://github.com/NixOS/nixpkgs/pull/123065> into master.
+>
+> —
+> You are receiving this because you were mentioned.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/123065#event-4837997613>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAGRJXBOCJDIR77JXKCLSELTQ6H3RANCNFSM445RS5BQ>
+> .
+>
