@@ -1,17 +1,31 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] anbox: fixes and upgrades
-Date: Fri, 04 Jun 2021 18:28:14 +0000
-Message-ID: <125600.c854921706@nixpkgs.nixlore.dev>
-In-Reply-To: <125600@nixpkgs.nixlore.dev>
-References: <125600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryzenadj: init at 0.8.2
+Date: Fri, 04 Jun 2021 18:29:02 +0000
+Message-ID: <125705.rc645772036@nixpkgs.nixlore.dev>
+In-Reply-To: <125705.patch.c24962b17aef@nixpkgs.nixlore.dev>
+References: <125705@nixpkgs.nixlore.dev> <125705.patch.c24962b17aef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125600#issuecomment-854921706
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125705#discussion_r645772036
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, note that even on another attempt a year back `anbox session-manager` never worked for me. I was using the same ocmmand `anbox-application-manager` aliases to.
+> diff --git a/pkgs/os-specific/linux/ryzenadj/default.nix b/pkgs/os-specific/linux/ryzenadj/default.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +    sha256 = "182l9nchlpl4yr568n86086glkr607rif92wnwc7v3aym62ch6ld";
+> +  };
+> +
+> +  nativeBuildInputs = [ pciutils cmake ];
+> +
+> +  installPhase = ''
+> +    install -D libryzenadj.so $out/lib
+> +    install -D ryzenadj $out/bin
 
-Launching the first anbox app from a fresh boot/session *may* take some time, as it has to start the container too. Anbox assumes on a modern system it takes "up to 10 seconds". The assumption was changed to 100 seconds, similar to what postmarketOS does.
+```suggestion
+    install -D libryzenadj.so $out/lib/libryzenadj.so
+    install -D ryzenadj $out/bin/ryzenadj
+```
+sorry, my bad 😅
