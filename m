@@ -1,15 +1,15 @@
-From: "mradke" <mradke@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: erlang_odbc not building correctly on OSX/darwin
-Date: Fri, 04 Jun 2021 10:02:26 +0000
-Message-ID: <94644.closed.1622800946@nixpkgs.nixlore.dev>
-In-Reply-To: <94644@nixpkgs.nixlore.dev>
-References: <94644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] WIP: altair-transform: init at 0.2.0
+Date: Fri, 04 Jun 2021 14:02:58 +0000
+Message-ID: <94591.c854747711@nixpkgs.nixlore.dev>
+In-Reply-To: <94591@nixpkgs.nixlore.dev>
+References: <94591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94644
-X-GitHub-Login: mradke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94591#issuecomment-854747711
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
