@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failure of LLVM build from source (missing zlib module)
-Date: Fri, 04 Jun 2021 08:57:19 +0000
-Message-ID: <102195.c854497280@nixpkgs.nixlore.dev>
-In-Reply-To: <102195@nixpkgs.nixlore.dev>
-References: <102195@nixpkgs.nixlore.dev>
+Subject: Re: NixOS 20.09 will not work on the current gen of Dell XPS 13 (kernel regression)
+Date: Fri, 04 Jun 2021 08:57:23 +0000
+Message-ID: <102190.c854497337@nixpkgs.nixlore.dev>
+In-Reply-To: <102190@nixpkgs.nixlore.dev>
+References: <102190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102195#issuecomment-854497280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102190#issuecomment-854497337
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
