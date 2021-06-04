@@ -1,15 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kernel NULL pointer dereference with 5.11.21+
-Date: Fri, 04 Jun 2021 16:13:03 +0000
-Message-ID: <124403.c854844187@nixpkgs.nixlore.dev>
-In-Reply-To: <124403@nixpkgs.nixlore.dev>
-References: <124403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-c-common: 0.5.5 -> 0.5.11
+Date: Fri, 04 Jun 2021 18:06:23 +0000
+Message-ID: <124348.c854910763@nixpkgs.nixlore.dev>
+In-Reply-To: <124348@nixpkgs.nixlore.dev>
+References: <124348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124403#issuecomment-854844187
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124348#issuecomment-854910763
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm actually also having performance problems with 5.11.21 but no crashes. With 5.11 the udev-settle service takes 15 secs on startup and I have horrible input lag in GNOME on Wayland. Downgrading to 5.10.37 made it better (there is still some laggyness in XWayland windows but that might be unrelated).
+Superceded by https://github.com/NixOS/nixpkgs/pull/125716
