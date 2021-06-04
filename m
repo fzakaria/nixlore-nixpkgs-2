@@ -1,62 +1,47 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python3Packages.telethon: 1.17.5 -> 1.21.1
-Date: Fri, 04 Jun 2021 22:31:55 +0000
-Message-ID: <125742.patch.e3abc368ec50@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mautrix-telegram: 0.9.0 -> 0.10.0-rc1
+Date: Fri, 04 Jun 2021 22:31:56 +0000
+Message-ID: <125742.patch.a5820cd4fb00@nixpkgs.nixlore.dev>
 In-Reply-To: <125742@nixpkgs.nixlore.dev>
 References: <125742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125742/commits/e3abc368ec50d31200f4f4e2cefd2f4c09c2f0b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125742/commits/a5820cd4fb00fcf4af86c1846656eb7b69ecdda5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/telethon/default.nix       | 19 ++++++++++++++-----
- 1 file changed, 14 insertions(+), 5 deletions(-)
+ pkgs/servers/mautrix-telegram/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/telethon/default.nix b/pkgs/development/python-modules/telethon/default.nix
-index dbf0f26c3a3f..392d1125cf74 100644
---- a/pkgs/development/python-modules/telethon/default.nix
-+++ b/pkgs/development/python-modules/telethon/default.nix
-@@ -1,13 +1,22 @@
--{ lib, buildPythonPackage, fetchPypi, openssl, async_generator, rsa, pyaes, pythonOlder }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, openssl
-+, async_generator
-+, rsa
-+, pyaes
-+, pythonOlder
-+}:
+diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
+index bf00462875b2..6cc5f7742ba7 100644
+--- a/pkgs/servers/mautrix-telegram/default.nix
++++ b/pkgs/servers/mautrix-telegram/default.nix
+@@ -11,19 +11,22 @@ let
  
- buildPythonPackage rec {
-   pname = "telethon";
--  version = "1.17.5";
-+  version = "1.21.1";
-+  disabled = pythonOlder "3.5";
+ in buildPythonPackage rec {
+   pname = "mautrix-telegram";
+-  version = "0.9.0";
++  version = "0.10.0-rc1";
+   disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit version;
-     pname = "Telethon";
--    sha256 = "1v1rgr030z8s1ldv5lm1811znyd568c22pmlrzzf3ls972xk514m";
-+    sha256 = "sha256-mTyDfvdFrd+XKifXv7oM5Riihj0aUOBzclW3ZNI+DvI=";
+   src = fetchFromGitHub {
+     owner = "tulir";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1543ljjl3jg3ayid7ifi4bamqh4gq85pmlbs3m8i7phjbbm7g9dn";
++    sha256 = "1dha8awxw910wjk11nckran20qhgafl16dmcm5mxn30y6cvn0r4s";
    };
  
-   patchPhase = ''
-@@ -23,11 +32,11 @@ buildPythonPackage rec {
-   # No tests available
-   doCheck = false;
+   patches = [ ./0001-Re-add-entrypoint.patch ./0002-Don-t-depend-on-pytest-runner.patch ];
++
+   postPatch = ''
+     sed -i -e '/alembic>/d' requirements.txt
++    substituteInPlace requirements.txt \
++      --replace "mautrix>=0.8.11,<0.9" "mautrix>=0.9,<0.10"
+   '';
  
--  disabled = pythonOlder "3.5";
-+  pythonImportsCheck = [ "telethon" ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/LonamiWebs/Telethon";
--    description = "Full-featured Telegram client library for Python 3";
-+    description = "Full-featured Telegram client library for Python";
-     license = licenses.mit;
-     maintainers = with maintainers; [ nyanloutre ];
-   };
+   propagatedBuildInputs = [
