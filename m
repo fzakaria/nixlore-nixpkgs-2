@@ -1,16 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "FRidh" <FRidh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosign: 0.3.1 -> 0.5.0
-Date: Fri, 04 Jun 2021 08:49:33 +0000
-Message-ID: <125622.c854492586@nixpkgs.nixlore.dev>
-In-Reply-To: <125622@nixpkgs.nixlore.dev>
-References: <125622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.backports-zoneinfo: patch in zoneinfo and enable tests
+Date: Fri, 04 Jun 2021 08:51:47 +0000
+Message-ID: <125599.rc645405668@nixpkgs.nixlore.dev>
+In-Reply-To: <125599.patch.647a0621ff34@nixpkgs.nixlore.dev>
+References: <125599@nixpkgs.nixlore.dev> <125599.patch.647a0621ff34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125622#issuecomment-854492586
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125599#discussion_r645405668
+X-GitHub-Login: FRidh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I think anyone using cosign right now is or should be aware it's pre-release software and they're on the cutting edge. That's why the GH releases are marked pre-release and it's a 0.X.X semver which allows breaking changes.
-If anyone is using it on stable then it'd be best if actually breaking changes are backported, but I'd also prefer if users followed unstable or master specifically for this package
+> diff --git a/pkgs/development/python-modules/backports-zoneinfo/default.nix b/pkgs/development/python-modules/backports-zoneinfo/default.nix
+> @@ -16,7 +19,17 @@ buildPythonPackage rec {
+> [...]
+>    };
+>  
+> -  propagatedBuildInputs = lib.optionals (pythonOlder "3.7") [
+> +  patches = [
+> +    (substituteAll {
+> +      name = "zoneinfo-path";
+> +      src = ./zoneinfo.patch;
+> +      zoneinfo = "${pkgs.tzdata}/share/zoneinfo";
+
+ok so actually the Python `tzdata` package also provides these. I think we should use those instead then, if that package is a hard dependency of this backport.
