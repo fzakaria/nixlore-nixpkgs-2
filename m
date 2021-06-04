@@ -1,34 +1,46 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/bind: add extraPreStart option
-Date: Fri, 04 Jun 2021 18:02:11 +0000
-Message-ID: <125715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/bind: add extraPreStart option
+Date: Fri, 04 Jun 2021 18:02:12 +0000
+Message-ID: <125715.patch.362a56df0c0d@nixpkgs.nixlore.dev>
+In-Reply-To: <125715@nixpkgs.nixlore.dev>
+References: <125715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125715/commits/362a56df0c0db0eb98d0918932bb3898ca96fcd5
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Allow users to do additional setup when launching the bind service.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125715
-base-commit: 6f1857f2f2d12dcc7e46bff55540af1dcae578c6
+ nixos/modules/services/networking/bind.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/nixos/modules/services/networking/bind.nix b/nixos/modules/services/networking/bind.nix
+index 20eef2c3455b..015e2bf51310 100644
+--- a/nixos/modules/services/networking/bind.nix
++++ b/nixos/modules/services/networking/bind.nix
+@@ -190,6 +190,14 @@ in
+         '';
+       };
+ 
++      extraPreStart = mkOption {
++        type = types.lines;
++        default = "";
++        description = "
++          Extra lines to be executed as part of the service preStart.
++        ";
++      };
++
+       configFile = mkOption {
+         type = types.path;
+         default = confFile;
+@@ -230,6 +238,8 @@ in
+ 
+         ${pkgs.coreutils}/bin/mkdir -p /run/named
+         chown ${bindUser} /run/named
++
++        ${cfg.extraPreStart}
+       '';
+ 
+       serviceConfig = {
