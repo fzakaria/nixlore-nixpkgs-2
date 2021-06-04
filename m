@@ -1,27 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.motioneye-client: 0.3.8 -> 0.3.9
-Date: Fri, 04 Jun 2021 11:47:07 +0000
-Message-ID: <125637.c854643015@nixpkgs.nixlore.dev>
-In-Reply-To: <125637@nixpkgs.nixlore.dev>
-References: <125637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.backports-zoneinfo: patch in zoneinfo and enable tests
+Date: Fri, 04 Jun 2021 11:52:40 +0000
+Message-ID: <125599.rc645510918@nixpkgs.nixlore.dev>
+In-Reply-To: <125599.rc645405668@nixpkgs.nixlore.dev>
+References: <125599@nixpkgs.nixlore.dev> <125599.rc645405668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125637#issuecomment-854643015
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125599#discussion_r645510918
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125637` at 219cb592 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/backports-zoneinfo/default.nix b/pkgs/development/python-modules/backports-zoneinfo/default.nix
+> @@ -16,7 +19,17 @@ buildPythonPackage rec {
+> [...]
+>    };
+>  
+> -  propagatedBuildInputs = lib.optionals (pythonOlder "3.7") [
+> +  patches = [
+> +    (substituteAll {
+> +      name = "zoneinfo-path";
+> +      src = ./zoneinfo.patch;
+> +      zoneinfo = "${pkgs.tzdata}/share/zoneinfo";
 
-  1 package failed to build:
-
-- home-assistant
-
-  2 packages built successfully:
-
-- python38Packages.motioneye-client
-- python39Packages.motioneye-client
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Ah, good call. Updated!
