@@ -1,27 +1,27 @@
-From: "karolchmist" <karolchmist@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fheroes2: init at 0.9.4
-Date: Fri, 04 Jun 2021 18:41:47 +0000
-Message-ID: <125654.rc645778978@nixpkgs.nixlore.dev>
-In-Reply-To: <125654.rc645646973@nixpkgs.nixlore.dev>
-References: <125654@nixpkgs.nixlore.dev> <125654.rc645646973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torus-trooper: init at 0.22
+Date: Fri, 04 Jun 2021 18:44:09 +0000
+Message-ID: <125651.rc645780366@nixpkgs.nixlore.dev>
+In-Reply-To: <125651.rc645644132@nixpkgs.nixlore.dev>
+References: <125651@nixpkgs.nixlore.dev> <125651.rc645644132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125654#discussion_r645778978
-X-GitHub-Login: karolchmist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125651#discussion_r645780366
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/fheroes2/default.nix b/pkgs/games/fheroes2/default.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/games/torus-trooper/default.nix b/pkgs/games/torus-trooper/default.nix
+> @@ -0,0 +1,106 @@
 > [...]
 > +
-> +  src = fetchFromGitHub {
-> +    owner = "ihhub";
-> +    repo = "fheroes2";
-> +    rev = version;
-> +    sha256 = "sha256-z+88tVsf4uyMFzNfZDKXo0cYqBCYn1ehX+A+e+aIfSg=";
-> +  };
-> +  nativeBuildInputs = [ gettext libpng SDL2 SDL2_image SDL2_mixer SDL2_ttf zlib ];
+> +in stdenv.mkDerivation {
+> +  pname = "torus-trooper";
+> +  version = "0.22";
+> +
+> +  src =
+> +    (fetchurl {
+> +      url = "http://abagames.sakura.ne.jp/windows/tt0_22.zip";
 
-No, I misunderstood the difference between those two.
+Do I have to act on this? Maybe add a mirror?
