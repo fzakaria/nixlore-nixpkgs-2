@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rambox: unmaintain & mark as insecure
-Date: Fri, 04 Jun 2021 22:13:34 +0000
-Message-ID: <125732.c855037781@nixpkgs.nixlore.dev>
-In-Reply-To: <125732@nixpkgs.nixlore.dev>
-References: <125732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hunspell-dicts: add Dutch dictionary
+Date: Fri, 04 Jun 2021 22:13:45 +0000
+Message-ID: <125729.c855037979@nixpkgs.nixlore.dev>
+In-Reply-To: <125729@nixpkgs.nixlore.dev>
+References: <125729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125732#issuecomment-855037781
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125729#issuecomment-855037979
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I agree, that's also one of the reasons why I decided against removing the package altogether. However there's no action from the upstream maintainers (don't know about the state of rambox-pro though), so marking it as insecure for now is fine.
-
-But since I'm tired of an application that crashes whenever I try to download a file, that won't change my decision to step down as maintainer :)
+i added `runHook preInstall` to mkDict `installPhase` because otherwise the files would be named wrong and would not work in libreoffice for example
