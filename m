@@ -1,17 +1,15 @@
-From: "cidkidnix" <cidkidnix@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] anbox: fixes and upgrades
-Date: Fri, 04 Jun 2021 14:59:25 +0000
-Message-ID: <125600.c854795003@nixpkgs.nixlore.dev>
-In-Reply-To: <125600@nixpkgs.nixlore.dev>
-References: <125600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geogebra: 5-0-620-0 -> 5-0-644-0; geogebra6 6-0-631-0 -> 6-0-644-0
+Date: Fri, 04 Jun 2021 14:59:42 +0000
+Message-ID: <125682.merged.1622818782@nixpkgs.nixlore.dev>
+In-Reply-To: <125682@nixpkgs.nixlore.dev>
+References: <125682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125600#issuecomment-854795003
-X-GitHub-Login: cidkidnix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125682
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After the fix to the postmarketos image everything works well for me (I'm on x86_64). But if fails to launch android apps from desktop files without anbox session-manager running in a terminal
-
-EDIT: Scratch that this might be due to my system setup to wipe /var every boot
+Merged into master as 015e07daf47ca4f9deb74d4c1d18b2af2642c2e0.
