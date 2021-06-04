@@ -1,27 +1,41 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "redvers" <redvers@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ansiterminal: 0.7 -> 0.8.2
-Date: Fri, 04 Jun 2021 13:55:00 +0000
-Message-ID: <125503.rc645589969@nixpkgs.nixlore.dev>
-In-Reply-To: <125503.rc645285345@nixpkgs.nixlore.dev>
-References: <125503@nixpkgs.nixlore.dev> <125503.rc645285345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.38.3 -> 0.41.1
+Date: Fri, 04 Jun 2021 13:58:34 +0000
+Message-ID: <125432.rc645592823@nixpkgs.nixlore.dev>
+In-Reply-To: <125432.rc645391459@nixpkgs.nixlore.dev>
+References: <125432@nixpkgs.nixlore.dev> <125432.rc645391459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125503#discussion_r645589969
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125432#discussion_r645592823
+X-GitHub-Login: redvers
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ansiterminal/default.nix b/pkgs/development/ocaml-modules/ansiterminal/default.nix
-> @@ -1,34 +1,28 @@
-> [...]
->      longDescription = ''
->        ANSITerminal is a module allowing to use the colors and cursor
->        movements on ANSI terminals. It also works on the windows shell (but
->        this part is currently work in progress).
->      '';
-> +    inherit (src.meta) homepage;
->      license = licenses.lgpl3;
->      platforms = ocaml.meta.platforms or [];
+> diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+> @@ -24,32 +24,31 @@ stdenv.mkDerivation (rec {
+>    };
+>  
+>    ponygbenchmark = fetchurl {
 
-Removed, thanks!
+```
+these derivations will be built:
+  /nix/store/92c72baifbp9s3mmqnbpx2qrpadasgwg-ponyc-0.41.1.drv
+building '/nix/store/92c72baifbp9s3mmqnbpx2qrpadasgwg-ponyc-0.41.1.drv'...
+unpacking sources
+unpacking source archive /nix/store/m13695q8qmhfkhxk901sk5lb9vn6g1nb-source
+source root is source
+tar (child): /nix/store/irnffa1r8vvvgqp498gz19z1km8vz0gf-source: Cannot read: Is a directory
+tar (child): At beginning of tape, quitting now
+tar (child): Error is not recoverable: exiting now
+
+gzip: stdin: unexpected end of file
+tar: Child returned status 2
+tar: Error is not recoverable: exiting now
+builder for '/nix/store/92c72baifbp9s3mmqnbpx2qrpadasgwg-ponyc-0.41.1.drv' failed with exit code 2
+error: build of '/nix/store/92c72baifbp9s3mmqnbpx2qrpadasgwg-ponyc-0.41.1.drv' failed
+```
+
+Well, looks like fetchFromGitHub results in a directory in /nix/store being created instead of a file.  It has to be copied into my build directory... Doing a deep copy of one directory into another doesn't feel right to me.
+
+Is this your intent?
