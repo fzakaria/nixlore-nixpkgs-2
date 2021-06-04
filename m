@@ -1,43 +1,62 @@
-From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
+From: "Matt Votava" <mvnetbiz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/23] nixos/anbox: Use `--daemon` to squash warning
-Date: Fri, 04 Jun 2021 02:26:12 +0000
-Message-ID: <125600.patch.38be52e60801@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/23] nixos/tests/anbox: init
+Date: Fri, 04 Jun 2021 02:26:13 +0000
+Message-ID: <125600.patch.fb3c51e3daf3@nixpkgs.nixlore.dev>
 In-Reply-To: <125600@nixpkgs.nixlore.dev>
 References: <125600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125600/commits/38be52e608015586c602de604f09e52a90d6205b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125600/commits/fb3c51e3daf3951bd6ff276630c183bbbd44a1b3
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As noted in https://github.com/NixOS/nixpkgs/pull/102341 this is not
-actually running as a forked process. It only tells the process that it
-is running "as a daemon, so shut the warning up".
-
-See `daemon_` here
-
- - https://github.com/anbox/anbox/blob/9de4e87cdd05135e1c71e6eadb68bf82719cebdf/src/anbox/cmds/container_manager.cpp#L38-L79
-
-It is **strictly** used to hide that message.
-
-Co-authored-by: Matt Votava <mvnetbiz@gmail.com>
 ---
- nixos/modules/virtualisation/anbox.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/tests/anbox.nix | 37 +++++++++++++++++++++++++++++++++++++
+ 1 file changed, 37 insertions(+)
+ create mode 100644 nixos/tests/anbox.nix
 
-diff --git a/nixos/modules/virtualisation/anbox.nix b/nixos/modules/virtualisation/anbox.nix
-index 4d9d71f56d14..65219c0739ba 100644
---- a/nixos/modules/virtualisation/anbox.nix
-+++ b/nixos/modules/virtualisation/anbox.nix
-@@ -187,7 +187,8 @@ in
-             --container-network-gateway=${cfg.ipv4.gateway.address} \
-             --container-network-dns-servers=${cfg.ipv4.dns} \
-             --use-rootfs-overlay \
--            --privileged
-+            --privileged \
-+            --daemon
-         '';
-       };
-     };
+diff --git a/nixos/tests/anbox.nix b/nixos/tests/anbox.nix
+new file mode 100644
+index 000000000000..62a9272bb585
+--- /dev/null
++++ b/nixos/tests/anbox.nix
+@@ -0,0 +1,37 @@
++import ./make-test-python.nix ({ pkgs, ... }:
++
++{
++  name = "anbox";
++  meta = with pkgs.stdenv.lib.maintainers; {
++    maintainers = [ mvnetbiz ];
++  };
++
++  machine = { pkgs, config, ... }: {
++    imports = [
++      ./common/user-account.nix
++      ./common/x11.nix
++    ];
++
++    environment.systemPackages = with pkgs; [ android-tools ];
++
++    test-support.displayManager.auto.user = "alice";
++
++    virtualisation.anbox.enable = true;
++    virtualisation.memorySize = 2500;
++  };
++
++  testScript = { nodes, ... }: let
++    user = nodes.machine.config.users.users.alice;
++    bus = "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/${toString user.uid}/bus";
++  in ''
++    machine.wait_for_x()
++
++    machine.wait_until_succeeds(
++        "sudo -iu alice ${bus} anbox wait-ready"
++    )
++
++    machine.wait_until_succeeds("adb shell true")
++
++    print(machine.succeed("adb devices"))
++  '';
++})
