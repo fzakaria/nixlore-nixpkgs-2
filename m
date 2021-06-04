@@ -1,27 +1,34 @@
-From: "carlosneves0" <carlosneves0@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Raspberry Pi 4B secondary monitor not working
-Date: Fri, 04 Jun 2021 17:58:59 +0000
-Message-ID: <125714@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/bind: add extraPreStart option
+Date: Fri, 04 Jun 2021 18:02:11 +0000
+Message-ID: <125715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125714
-X-GitHub-Login: carlosneves0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125715
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+###### Motivation for this change
+Allow users to do additional setup when launching the bind service.
 
-xserver + dmesg + udev -> no one logs anything as I plug/unplug the secondary HDMI cable; but the secondary monitor shows some gradient image.
+###### Things done
 
-## Technical details
-
- - system: `"aarch64-linux"`
- - host os: `Linux 5.10.17, NixOS, 21.11pre292520.540dccb2aea (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.11`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/125714
+GitHub: https://github.com/NixOS/nixpkgs/pull/125715
+base-commit: 6f1857f2f2d12dcc7e46bff55540af1dcae578c6
