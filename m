@@ -1,27 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.backports-zoneinfo: patch in zoneinfo and enable tests
-Date: Fri, 04 Jun 2021 11:52:40 +0000
-Message-ID: <125599.rc645510918@nixpkgs.nixlore.dev>
-In-Reply-To: <125599.rc645405668@nixpkgs.nixlore.dev>
-References: <125599@nixpkgs.nixlore.dev> <125599.rc645405668@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gns3-{gui,server}: 2.2.18 -> 2.2.22
+Date: Fri, 04 Jun 2021 11:55:52 +0000
+Message-ID: <125657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125599#discussion_r645510918
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125657
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/backports-zoneinfo/default.nix b/pkgs/development/python-modules/backports-zoneinfo/default.nix
-> @@ -16,7 +19,17 @@ buildPythonPackage rec {
-> [...]
->    };
->  
-> -  propagatedBuildInputs = lib.optionals (pythonOlder "3.7") [
-> +  patches = [
-> +    (substituteAll {
-> +      name = "zoneinfo-path";
-> +      src = ./zoneinfo.patch;
-> +      zoneinfo = "${pkgs.tzdata}/share/zoneinfo";
+###### Motivation for this change
+Update to latest upstream release 2.2.22 and fix build.
 
-Ah, good call. Updated!
+Change log:
+- https://github.com/GNS3/gns3-server/releases/tag/v2.2.22
+- https://github.com/GNS3/gns3-gui/releases/tag/v2.2.22
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125657
+base-commit: abefacef62e5c72dc1193fd9718b121aa9b90388
