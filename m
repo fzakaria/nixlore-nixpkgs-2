@@ -1,28 +1,17 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.wavedrom-cli: init at 2.6.9
-Date: Fri, 04 Jun 2021 01:02:45 +0000
-Message-ID: <123065.c854281514@nixpkgs.nixlore.dev>
-In-Reply-To: <123065@nixpkgs.nixlore.dev>
-References: <123065@nixpkgs.nixlore.dev>
+Subject: Re: plex-media-player is unable to initialize OpenGL
+Date: Fri, 04 Jun 2021 03:39:25 +0000
+Message-ID: <123173.c854334554@nixpkgs.nixlore.dev>
+In-Reply-To: <123173@nixpkgs.nixlore.dev>
+References: <123173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123065#issuecomment-854281514
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123173#issuecomment-854334554
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks！
+Thanks for the debugging help!
 
-On Thu, 3 Jun 2021, 10:51 pm Sandro, ***@***.***> wrote:
-
-> Merged #123065 <https://github.com/NixOS/nixpkgs/pull/123065> into master.
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/123065#event-4837997613>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAGRJXBOCJDIR77JXKCLSELTQ6H3RANCNFSM445RS5BQ>
-> .
->
+I've opened an issue over at the plex-media-player repo. 🤞 they cut a new release that contains the fix. If not, we'll either need to mark the package as broken, or pin to a git commit as you've done in your fork.
