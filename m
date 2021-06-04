@@ -1,15 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ansiterminal: 0.7 -> 0.8.2
-Date: Fri, 04 Jun 2021 19:41:56 +0000
-Message-ID: <125503.merged.1622835716@nixpkgs.nixlore.dev>
-In-Reply-To: <125503@nixpkgs.nixlore.dev>
-References: <125503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sfm: init at 0.1
+Date: Fri, 04 Jun 2021 20:14:18 +0000
+Message-ID: <125217.c854975358@nixpkgs.nixlore.dev>
+In-Reply-To: <125217@nixpkgs.nixlore.dev>
+References: <125217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125503
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125217#issuecomment-854975358
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85ee1bdecd297003b877360b9a94052f00507483.
+Result of `nixpkgs-review pr 125217` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- sfm
