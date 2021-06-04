@@ -1,34 +1,36 @@
-From: "zakame" <zakame@users.noreply.github.com>
+From: "Zak B. Elep" <zakame@zakame.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perlPackages.Mojolicious: 9.17 -> 9.19
-Date: Fri, 04 Jun 2021 05:45:29 +0000
-Message-ID: <125618@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perlPackages.Mojolicious: 9.17 -> 9.19
+Date: Fri, 04 Jun 2021 05:45:30 +0000
+Message-ID: <125618.patch.15f6e4ed3b73@nixpkgs.nixlore.dev>
+In-Reply-To: <125618@nixpkgs.nixlore.dev>
+References: <125618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125618
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125618/commits/15f6e4ed3b734d00066e5a1401e45f554fc9c7bd
 X-GitHub-Login: zakame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://metacpan.org/release/SRI/Mojolicious-9.19
-
-This is a security update.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [X] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125618
-base-commit: c0a9458083a04e2e59f28896359e21b951d41cbd
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 7bcdf6190c85..7b0c8b5fe9a1 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -13677,10 +13677,10 @@ let
+ 
+   Mojolicious = buildPerlPackage {
+     pname = "Mojolicious";
+-    version = "9.17";
++    version = "9.19";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-9.17.tar.gz";
+-      sha256 = "13dxjhr03dhh1f5bbxbb3jiwdv7jby96qqb97l3arf5x043yd9hd";
++      url = "mirror://cpan/authors/id/S/SR/SRI/Mojolicious-9.19.tar.gz";
++      sha256 = "15qs99sl3ckzqwpqk4kawhamdm6160bzxyikf3blym4fn1k6s1a5";
+     };
+     meta = {
+       homepage = "https://mojolicious.org";
