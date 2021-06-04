@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDEnlive segfault on 20.09, linked with QtQuick?
-Date: Fri, 04 Jun 2021 08:57:26 +0000
-Message-ID: <104397.c854497375@nixpkgs.nixlore.dev>
-In-Reply-To: <104397@nixpkgs.nixlore.dev>
-References: <104397@nixpkgs.nixlore.dev>
+Subject: Re: Nullmailer cannot move a failed message out of the queue because of missing directory
+Date: Fri, 04 Jun 2021 14:03:45 +0000
+Message-ID: <104413.c854749328@nixpkgs.nixlore.dev>
+In-Reply-To: <104413@nixpkgs.nixlore.dev>
+References: <104413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104397#issuecomment-854497375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104413#issuecomment-854749328
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
