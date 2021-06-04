@@ -1,72 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-c-common: 0.5.5 -> 0.5.11
-Date: Fri, 04 Jun 2021 18:41:14 +0000
-Message-ID: <125716.c854930235@nixpkgs.nixlore.dev>
-In-Reply-To: <125716@nixpkgs.nixlore.dev>
-References: <125716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fheroes2: init at 0.9.4
+Date: Fri, 04 Jun 2021 18:41:47 +0000
+Message-ID: <125654.rc645778978@nixpkgs.nixlore.dev>
+In-Reply-To: <125654.rc645646973@nixpkgs.nixlore.dev>
+References: <125654@nixpkgs.nixlore.dev> <125654.rc645646973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125716#issuecomment-854930235
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125654#discussion_r645778978
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125716` at 2cfa2f1a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/games/fheroes2/default.nix b/pkgs/games/fheroes2/default.nix
+> @@ -0,0 +1,44 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ihhub";
+> +    repo = "fheroes2";
+> +    rev = version;
+> +    sha256 = "sha256-z+88tVsf4uyMFzNfZDKXo0cYqBCYn1ehX+A+e+aIfSg=";
+> +  };
+> +  nativeBuildInputs = [ gettext libpng SDL2 SDL2_image SDL2_mixer SDL2_ttf zlib ];
 
-  2 packages marked as broken and skipped:
-
-- nixui
-- ovftool
-
-  52 packages skipped due to time constraints:
-
-- aws-sdk-cpp
-- bundix
-- cabal2nix
-- cachix
-- crate2nix
-- dep2nix
-- dydisnix
-- fusionInventory
-- go2nix
-- haskellPackages.cachix
-- ...
-
-  5 packages built successfully:
-
-- aws-c-cal
-- aws-c-common
-- aws-c-event-stream
-- aws-c-io
-- aws-checksums
-
---------
-
-Result of `nixpkgs-review pr 125716` at 2cfa2f1a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- ovftool
-
-  60 packages skipped due to time constraints:
-
-- aws-sdk-cpp
-- bundix
-- cabal2nix
-- cachix
-- common-updater-scripts
-- crate2nix
-- crystal2nix
-- dep2nix
-- dydisnix
-- fusionInventory
-- ...
-
-  5 packages built successfully:
-
-- aws-c-cal
-- aws-c-common
-- aws-c-event-stream
-- aws-c-io
-- aws-checksums
+No, I misunderstood the difference between those two.
