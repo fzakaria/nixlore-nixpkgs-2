@@ -1,21 +1,35 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vector: 0.13.1 -> 0.14.0
-Date: Fri, 04 Jun 2021 15:51:53 +0000
-Message-ID: <125655.c854830998@nixpkgs.nixlore.dev>
-In-Reply-To: <125655@nixpkgs.nixlore.dev>
-References: <125655@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/postgresqlBackup: only replace if successful
+Date: Fri, 04 Jun 2021 15:52:08 +0000
+Message-ID: <125696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125655#issuecomment-854830998
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125696
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The rdkafka thing is basically some feature to enable kafka. Should we have a flag to mark it as optional and drop it by default. I personally don't use kafka but I don't know what the majority of users does.
+###### Motivation for this change
 
-Kafka is one of the number one source/sinks for a tool like Vector, in my experience. Ideally we should keep it, IMO (though frankly rdkafka is a rather tiresome dependency, in my experience.)
+Make sure we always have a good backup, even if current backups fail.
 
-> if we leave rdkafka in and don't care that much about closure size, should be not enable the disk-buffer feature based on leveldb. I'm not even sure what that feature exactly is, but I'm guessing it's a performance improvement.
+###### Things done
 
-Yes, but IIRC I removed leveldb support largely because it was broken on AArch64 at the time and I hadn't taken time to re-enable it. If it can be enabled, it should. (Frankly, the use of leveldb is supremely annoying as well, not only because it seems poorly supported on AArch64 but because it adds a whole bunch of C code that Cargo needs to deal with; the only pure Rust alternative I can think of at the moment is a library like `sled` which is unfortunately not yet ready.)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125696
+base-commit: 141b2b111d7aa5f8132edd0fc4f78fb2c2402ebb
