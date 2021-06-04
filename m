@@ -1,80 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages: adopt tts leaf packages
-Date: Fri, 04 Jun 2021 15:17:00 +0000
-Message-ID: <125695.patch.f937103c9a5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.coqpit: 0.0.6.6 -> 0.9.0
+Date: Fri, 04 Jun 2021 15:17:01 +0000
+Message-ID: <125695.patch.bf738e2ee998@nixpkgs.nixlore.dev>
 In-Reply-To: <125695@nixpkgs.nixlore.dev>
 References: <125695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125695/commits/f937103c9a5cb5dbce3a8cbeef403b557847ad79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125695/commits/bf738e2ee998e9819f5300a6e0a4a189102a006f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/coqpit/default.nix   | 2 +-
- pkgs/development/python-modules/inflect/default.nix  | 1 +
- pkgs/development/python-modules/jieba/default.nix    | 1 +
- pkgs/development/python-modules/pypinyin/default.nix | 2 +-
- pkgs/development/python-modules/pysbd/default.nix    | 2 +-
- 5 files changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/coqpit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/coqpit/default.nix b/pkgs/development/python-modules/coqpit/default.nix
-index c4df114e24df..e42df2fdd4f8 100644
+index e42df2fdd4f8..96e18d76ba74 100644
 --- a/pkgs/development/python-modules/coqpit/default.nix
 +++ b/pkgs/development/python-modules/coqpit/default.nix
-@@ -32,6 +32,6 @@ buildPythonPackage rec {
-     '';
-     homepage = "https://github.com/coqui-ai/coqpit";
-     license = licenses.mit;
--    maintainers = with maintainers; [ hexa mic92 ];
-+    maintainers = teams.tts.members;
+@@ -6,14 +6,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "coqpit";
+-  version = "0.0.6.6";
++  version = "0.0.9";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "coqui-ai";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0wb5wf84i5h4ycm732kn4316v7schhm91s2rrklfw9sny5dqmdnh";
++    sha256 = "1dh3bp7m9fjfrfrahblibrx91sagndkdi0325ail63kyvlhzbkma";
    };
- }
-diff --git a/pkgs/development/python-modules/inflect/default.nix b/pkgs/development/python-modules/inflect/default.nix
-index f81ceabd27e1..9081a30ac6be 100644
---- a/pkgs/development/python-modules/inflect/default.nix
-+++ b/pkgs/development/python-modules/inflect/default.nix
-@@ -28,5 +28,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/jaraco/inflect";
-     changelog = "https://github.com/jaraco/inflect/blob/v${version}/CHANGES.rst";
-     license = licenses.mit;
-+    maintainers = teams.tts.members;
-   };
- }
-diff --git a/pkgs/development/python-modules/jieba/default.nix b/pkgs/development/python-modules/jieba/default.nix
-index b515cd92b23b..8b7146ebef93 100644
---- a/pkgs/development/python-modules/jieba/default.nix
-+++ b/pkgs/development/python-modules/jieba/default.nix
-@@ -29,5 +29,6 @@ buildPythonPackage rec {
-     description = "Chinese Words Segementation Utilities";
-     homepage = "https://github.com/fxsjy/jieba";
-     license = licenses.mit;
-+    maintainers = teams.tts.members;
-   };
- }
-diff --git a/pkgs/development/python-modules/pypinyin/default.nix b/pkgs/development/python-modules/pypinyin/default.nix
-index 9615e07d7c74..3e5f6db35eaf 100644
---- a/pkgs/development/python-modules/pypinyin/default.nix
-+++ b/pkgs/development/python-modules/pypinyin/default.nix
-@@ -33,6 +33,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/mozillazg/python-pinyin";
-     changelog = "https://github.com/mozillazg/python-pinyin/blob/master/CHANGELOG.rst";
-     license = licenses.mit;
--    maintainers = with maintainers; [ hexa mic92 ];
-+    maintainers = teams.tts.members;
-   };
- }
-diff --git a/pkgs/development/python-modules/pysbd/default.nix b/pkgs/development/python-modules/pysbd/default.nix
-index e1e0578c83b8..f25283dbbbcc 100644
---- a/pkgs/development/python-modules/pysbd/default.nix
-+++ b/pkgs/development/python-modules/pysbd/default.nix
-@@ -26,6 +26,6 @@ buildPythonPackage rec {
-     description = "Pysbd (Python Sentence Boundary Disambiguation) is a rule-based sentence boundary detection that works out-of-the-box across many languages";
-     homepage = "https://github.com/nipunsadvilkar/pySBD";
-     license = licenses.mit;
--    maintainers = [ maintainers.mic92 ];
-+    maintainers = teams.tts.members;
-   };
- }
+ 
+   checkInputs = [
