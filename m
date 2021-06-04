@@ -1,15 +1,15 @@
-From: "Congee" <Congee@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop cannot open links in the browser
-Date: Fri, 04 Jun 2021 00:46:02 +0000
-Message-ID: <124901.c854275653@nixpkgs.nixlore.dev>
-In-Reply-To: <124901@nixpkgs.nixlore.dev>
-References: <124901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ppx_import: disable checks
+Date: Fri, 04 Jun 2021 02:51:38 +0000
+Message-ID: <124741.merged.1622775098@nixpkgs.nixlore.dev>
+In-Reply-To: <124741@nixpkgs.nixlore.dev>
+References: <124741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124901#issuecomment-854275653
-X-GitHub-Login: Congee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124741
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same error "Firefox is already running but is not responding" for Slack trying to open a link. Slack runs thru XWayland.
+Merged into master as fdeeb2630b55d762f95e2d018908ce4c88d02169.
