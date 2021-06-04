@@ -1,15 +1,34 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] python3Packages.django: 2.2.22 -> 2.2.24
-Date: Fri, 04 Jun 2021 12:41:46 +0000
-Message-ID: <125652.merged.1622810506@nixpkgs.nixlore.dev>
-In-Reply-To: <125652@nixpkgs.nixlore.dev>
-References: <125652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] open-policy-agent: 0.28.0 -> 0.29.4
+Date: Fri, 04 Jun 2021 12:41:55 +0000
+Message-ID: <125664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125652
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125664
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as a7a452f3ceecf1a8b6392eb66f63586d8f9d9700.
+###### Motivation for this change
+
+Bump opa to `0.29.4`
+
+Add a changelog
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125664
+base-commit: da05be87f5be9b6d852a1169c645e4ed216a5dbf
