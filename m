@@ -1,17 +1,28 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] anbox: fixes and upgrades
-Date: Fri, 04 Jun 2021 21:30:42 +0000
-Message-ID: <125600.c855008210@nixpkgs.nixlore.dev>
-In-Reply-To: <125600@nixpkgs.nixlore.dev>
-References: <125600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gau: 1.1.0 -> 1.2.0
+Date: Fri, 04 Jun 2021 21:32:37 +0000
+Message-ID: <125726.r676680770@nixpkgs.nixlore.dev>
+In-Reply-To: <125726@nixpkgs.nixlore.dev>
+References: <125726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125600#issuecomment-855008210
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125726#pullrequestreview-676680770
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the patch for audio requires a fresh image build. So that wouldn't help AFAICT.
+Approved.
 
-It would be nice to see @danielfullmer's robotnix build the Anbox images, so that a more trustful environment can be built to run Anbox.
+- [x] package built (see https://github.com/NixOS/nixpkgs/pull/125726#issuecomment-855007346)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+```bash
+...ew/pr-125726]$ ./results/gau/bin/gau --version
+gau version: 1.2.0
+```
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
