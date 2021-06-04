@@ -1,34 +1,53 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] waypoint: 0.3.2 -> 0.4.0
-Date: Fri, 04 Jun 2021 13:46:23 +0000
-Message-ID: <125680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] waypoint: 0.3.2 -> 0.4.0
+Date: Fri, 04 Jun 2021 13:46:24 +0000
+Message-ID: <125680.patch.82d1d45028de@nixpkgs.nixlore.dev>
+In-Reply-To: <125680@nixpkgs.nixlore.dev>
+References: <125680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125680/commits/82d1d45028dee3dea305f41960d219fd24bfa742
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump waypoint to `0.4.0`
-
-Also added some comments to explain the completion
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] Added a release notes entry if the change is major or breaking
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125680
-base-commit: f36a65f6e2e9f3641f12c7d6e48a5ec4b5c5394b
+ .../applications/networking/cluster/waypoint/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/waypoint/default.nix b/pkgs/applications/networking/cluster/waypoint/default.nix
+index 2a534c2fb891..3675aba028c8 100644
+--- a/pkgs/applications/networking/cluster/waypoint/default.nix
++++ b/pkgs/applications/networking/cluster/waypoint/default.nix
+@@ -2,17 +2,17 @@
+ 
+ buildGoModule rec {
+   pname = "waypoint";
+-  version = "0.3.2";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-57DHImPYVFK+MXWGeArvc5fwHmqa3zodLytfDoAxglo=";
++    sha256 = "sha256-yeD7XtcB/2ph6cCnOcv0yFQqvAMPDLXMrUWWkgmBUaA=";
+   };
+ 
+   deleteVendor = true;
+-  vendorSha256 = "sha256-HxrY35SqfUbT6VCCXkLUjAsxgtMzpOeoicAGLwD2OyA=";
++  vendorSha256 = "sha256-xZGYPh3Yp3g22GraYfMESVpp7j5fOZASUEvN4YaDd1g=";
+ 
+   nativeBuildInputs = [ go-bindata installShellFiles ];
+ 
+@@ -31,6 +31,9 @@ buildGoModule rec {
+     local INSTALL="$out/bin/waypoint"
+     install -D waypoint $out/bin/waypoint
+ 
++    # waypoint's completion install command alters your <something>rc files
++    # below is the equivalent of what it injects
++
+     # Write to a file as it doesn't like EOF within <()
+     cat > waypoint.fish <<EOF
+     function __complete_waypoint
