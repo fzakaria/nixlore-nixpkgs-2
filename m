@@ -1,35 +1,37 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] diffoscope: 176 -> 177
-Date: Fri, 04 Jun 2021 17:00:29 +0000
-Message-ID: <125706@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] diffoscope: 176 -> 177
+Date: Fri, 04 Jun 2021 17:00:30 +0000
+Message-ID: <125706.patch.ee6268cdc89a@nixpkgs.nixlore.dev>
+In-Reply-To: <125706@nixpkgs.nixlore.dev>
+References: <125706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125706/commits/ee6268cdc89a4526b1e518a181d4c7d1ae5cfa14
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New upstream release
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125706
-base-commit: 6f1857f2f2d12dcc7e46bff55540af1dcae578c6
+ pkgs/tools/misc/diffoscope/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
+index 21a02f1e99c7..e57caa8cc7f8 100644
+--- a/pkgs/tools/misc/diffoscope/default.nix
++++ b/pkgs/tools/misc/diffoscope/default.nix
+@@ -16,11 +16,11 @@ let
+ in
+ python3Packages.buildPythonApplication rec {
+   pname = "diffoscope";
+-  version = "176";
++  version = "177";
+ 
+   src = fetchurl {
+     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
+-    sha256 = "sha256-Hr3GNgpvKCLs+HA8QLOewh5nz9npZr5MZ65wRrat7l0=";
++    sha256 = "sha256-yTOaDhAKtMhQYxolALnuc7FuXoMUOhjmsabtS1FeW/Q=";
+   };
+ 
+   outputs = [ "out" "man" ];
