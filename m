@@ -1,19 +1,22 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xscreensaver 6.00 no longer shows the "New Login" button
-Date: Fri, 04 Jun 2021 11:26:05 +0000
-Message-ID: <125420.c854632475@nixpkgs.nixlore.dev>
-In-Reply-To: <125420@nixpkgs.nixlore.dev>
-References: <125420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] home-assistant: 2021.5.5 -> 2021.6.3
+Date: Fri, 04 Jun 2021 11:43:37 +0000
+Message-ID: <125445.rc645506080@nixpkgs.nixlore.dev>
+In-Reply-To: <125445.rc645395035@nixpkgs.nixlore.dev>
+References: <125445@nixpkgs.nixlore.dev> <125445.rc645395035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125420#issuecomment-854632475
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125445#discussion_r645506080
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It now autodetects the login manager at build time and presumably finds none…
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -6226,8 +6234,6 @@ in {
+>  
+>    pyro-ppl = callPackage ../development/python-modules/pyro-ppl { };
+>  
+> -  pyroon = callPackage ../development/python-modules/pyroon { };
 
-What do you base this on?
-
-The only upstream diff I could find is massive so it's hard to find the culprit in there: https://github.com/Zygo/xscreensaver/commit/a7be2fd2981da28322be0872b11e1059d6571e6d#diff-530fbc6b5b68181323187e3c46b37f107ea455d04fea2476924b3d456031bdefR1503-R1514
+I disagree. It was introduced on 2021-05-28 into master and home-assistant is its only consumer within nixpkgs. I think it is fair to say we can deprecate the wrong name with impunity.
