@@ -1,50 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osu-lazer: 2021.515.0 -> 2021.602.0
-Date: Fri, 04 Jun 2021 13:07:22 +0000
-Message-ID: <125658.c854710896@nixpkgs.nixlore.dev>
-In-Reply-To: <125658@nixpkgs.nixlore.dev>
-References: <125658@nixpkgs.nixlore.dev>
+Subject: Convert prefer-remote-fetch from Docbook to CommonMark
+Date: Fri, 04 Jun 2021 13:07:47 +0000
+Message-ID: <125672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125658#issuecomment-854710896
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125672
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125658` at 24c6e52a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This issue tracks the conversion of `/doc/functions/prefer-remote-fetch.xml` from Docbook to CommonMark per [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
 
-  1 package built successfully:
+If you intend to work on this conversion, please comment below!
 
-- osu-lazer
+# Conversion instructions
 
-  3 suggestions:
+1. Comment here that you intend to work on it. (Please also post if you stop working on it.)
+2. Checkout a new branch of nixpkgs master.
+3. Edit `/doc/functions.xml`: change `prefer-remote-fetch.xml` to `prefer-remote-fetch.section.xml`.
+4. Rename `/doc/functions/prefer-remote-fetch.xml` to `prefer-remote-fetch.section.md`.
+5. Convert the contents from Docbook to [CommonMark](https://commonmark.org/). Follow [conversion best practices](https://github.com/NixOS/nixpkgs/issues/105243). Use existing `.md` sections for inspiration.
+6. Use `nix-build` from the `doc/` folder to build the manual.
+7. Preview the manual on your computer at `http://0.0.0.0:8000/manual.html` after running from `doc/` folder:
+  ```
+  nix-shell -p python3 --run 'python3 -m http.server --directory ./result/share/doc/nixpkgs'
+  ```
+8. When it looks good, submit a PR and reference this issue.
 
-- warning: fixup-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/fixup-phase.md>
-
-`fixupPhase` should not be overridden, use `postFixup` instead.
-
-Near pkgs/games/osu-lazer/default.nix:103:3:
-```
-    |
-103 |   fixupPhase = ''
-    |   ^
-```
-- warning: unused-argument
-
-Unused argument: `alsaPlugins`.
-Near pkgs/games/osu-lazer/default.nix:3:48:
-```
-  |
-3 | , ffmpeg_4, alsaLib, SDL2, lttng-ust, numactl, alsaPlugins
-  |                                                ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/games/osu-lazer/default.nix:28:15:
-```
-   |
-28 |   patches = [ ./bypass-tamper-detection.patch ];
-   |               ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/125672
