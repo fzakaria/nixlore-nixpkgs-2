@@ -1,17 +1,18 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pull_request_template: Add release note criteria
-Date: Fri, 04 Jun 2021 11:54:54 +0000
-Message-ID: <125421.r676206601@nixpkgs.nixlore.dev>
-In-Reply-To: <125421@nixpkgs.nixlore.dev>
-References: <125421@nixpkgs.nixlore.dev>
+Subject: Re: xscreensaver 6.00 no longer shows the "New Login" button
+Date: Fri, 04 Jun 2021 12:00:11 +0000
+Message-ID: <125420.c854651859@nixpkgs.nixlore.dev>
+In-Reply-To: <125420@nixpkgs.nixlore.dev>
+References: <125420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125421#pullrequestreview-676206601
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125420#issuecomment-854651859
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+>> It now autodetects the login manager at build time and presumably finds none…
+>What do you base this on?
 
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Skimming the configure script
