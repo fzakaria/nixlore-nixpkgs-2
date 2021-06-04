@@ -1,17 +1,15 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plex-media-player is unable to initialize OpenGL
-Date: Fri, 04 Jun 2021 03:39:25 +0000
-Message-ID: <123173.c854334554@nixpkgs.nixlore.dev>
-In-Reply-To: <123173@nixpkgs.nixlore.dev>
-References: <123173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.websockets: 8.1 -> 9.1
+Date: Fri, 04 Jun 2021 07:07:44 +0000
+Message-ID: <123283.c854420384@nixpkgs.nixlore.dev>
+In-Reply-To: <123283@nixpkgs.nixlore.dev>
+References: <123283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123173#issuecomment-854334554
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123283#issuecomment-854420384
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the debugging help!
-
-I've opened an issue over at the plex-media-player repo. 🤞 they cut a new release that contains the fix. If not, we'll either need to mark the package as broken, or pin to a git commit as you've done in your fork.
+`sanic-testing` (https://github.com/sanic-org/sanic-testing/commit/7814f08076e3618feb739fd18c29500ab92802e4) and `sanic` (https://github.com/sanic-org/sanic/pull/2154) are both in the works.
