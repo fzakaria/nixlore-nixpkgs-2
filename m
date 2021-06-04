@@ -1,96 +1,86 @@
 From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] calico: init at 3.19.1
-Date: Fri, 04 Jun 2021 12:27:42 +0000
-Message-ID: <125661.patch.f9dff3409ae4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] calicoctl: init at 3.19.1
+Date: Fri, 04 Jun 2021 12:27:43 +0000
+Message-ID: <125661.patch.7897c483c960@nixpkgs.nixlore.dev>
 In-Reply-To: <125661@nixpkgs.nixlore.dev>
 References: <125661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125661/commits/f9dff3409ae498fa07d703f8e48e05007322839b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125661/commits/7897c483c960c08b1d4b245900403315bfe04419
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/networking/calico/default.nix | 57 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix          |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/tools/networking/calico/default.nix
+ pkgs/tools/networking/calico/calicoctl.nix | 48 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  1 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/tools/networking/calico/calicoctl.nix
 
-diff --git a/pkgs/tools/networking/calico/default.nix b/pkgs/tools/networking/calico/default.nix
+diff --git a/pkgs/tools/networking/calico/calicoctl.nix b/pkgs/tools/networking/calico/calicoctl.nix
 new file mode 100644
-index 000000000000..c98b674c977b
+index 000000000000..050e2ad1dea2
 --- /dev/null
-+++ b/pkgs/tools/networking/calico/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/tools/networking/calico/calicoctl.nix
+@@ -0,0 +1,48 @@
 +{ lib, buildGoModule, fetchFromGitHub }:
 +
 +buildGoModule rec {
-+  pname = "calico";
++  pname = "calicoctl";
 +  version = "3.19.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "projectcalico";
-+    repo = "cni-plugin";
++    repo = pname;
 +    rev = "v${version}";
-+    sha256 = "sha256-k314oe0P49Ki+cI/ejKLflnntyUX0rYMZM6pEaPrMwI=";
++    sha256 = "sha256-TuuYGDzr9iuMB/dwnCPVLVv/4cUsrhc6T3rhQdJvy3k=";
 +  };
 +
-+  vendorSha256 = "sha256-DT/P1bcxp6mwdgtooGcnG/4JIBIxeRudwy+tzYTZxsE=";
++  vendorSha256 = "sha256-jcFKdP+Q+SYMTY2c370xWXoNfS58lLD+wd7iJVgjaqc=";
 +
 +  preBuild = ''
-+    buildFlagsArray+=("-ldflags" "-s -w -X main.VERSION=v${version}")
++    buildFlagsArray+=("-ldflags" "-s -w -X github.com/projectcalico/calicoctl/v3/calicoctl/commands.VERSION=v${version}")
 +  '';
 +
-+  # calico changes it's behaviour based on it's name, coreutils single binary style.
-+  postInstall = ''
-+    ln -s $out/bin/calico $out/bin/calico-ipam
-+  '';
++  excludedPackages = "scripts";
 +
 +  doInstallCheck = true;
 +  installCheckPhase = ''
 +    runHook preInstallCheck
-+    $out/bin/calico --help
-+    $out/bin/calico -v | grep "v${version}"
-+    $out/bin/calico-ipam --help
-+    $out/bin/calico-ipam -v | grep "v${version}"
++    $out/bin/calicoctl --help
 +    runHook postInstallCheck
 +  '';
 +
++  # Tests generally seem fine, one is hanging though
 +  doCheck = false;
 +
 +  meta = with lib; {
-+    homepage = "https://docs.projectcalico.org/";
++    homepage = "https://www.projectcalico.org/";
 +    changelog = "https://docs.projectcalico.org/release-notes/";
-+    description = "Cloud native networking and network security";
++    description = " Calico CLI tool";
 +    longDescription = ''
-+      Calico is an open source networking and network security solution for
-+      containers, virtual machines, and native host-based workloads. Calico
-+      supports a broad range of platforms including Kubernetes, OpenShift,
-+      Docker EE, OpenStack, and bare metal services.
++      The command line tool, calicoctl, makes it easy to manage Calico network
++      and security policy, as well as other Calico configurations.
 +
-+      Whether you opt to use Calico's eBPF data plane or Linux’s standard
-+      networking pipeline, Calico delivers blazing fast performance with true
-+      cloud-native scalability. Calico provides developers and cluster operators
-+      with a consistent experience and set of capabilities whether running in
-+      public cloud or on-prem, on a single node, or across a multi-thousand node
-+      cluster.
++      The calicoctl command line interface provides a number of resource
++      management commands to allow you to create, modify, delete, and view the
++      different Calico resources. This section is a command line reference for
++      calicoctl, organized based on the command hierarchy.
 +    '';
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ jk ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 19cbe826b9fd..cfda36a9550e 100644
+index cfda36a9550e..bd295aa0d3c0 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -224,6 +224,8 @@ in
- 
+@@ -225,6 +225,7 @@ in
    buildMaven = callPackage ../build-support/build-maven.nix {};
  
-+  calico = callPackage ../tools/networking/calico { };
-+
+   calico = callPackage ../tools/networking/calico { };
++  calicoctl = callPackage ../tools/networking/calico/calicoctl.nix { };
+ 
    castget = callPackage ../applications/networking/feedreaders/castget { };
  
-   castxml = callPackage ../development/tools/castxml {
