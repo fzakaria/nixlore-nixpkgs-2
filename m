@@ -1,39 +1,34 @@
 From: "Samuel Dionne-Riel" <samuel@dionne-riel.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/23] nixos/anbox: Use anbox kernel modules only on compatible kernels.
-Date: Fri, 04 Jun 2021 02:26:04 +0000
-Message-ID: <125600.patch.dcb8dd5b9e3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/23] nixos/anbox: Mark anbox0 as unmanaged with NetworkManager
+Date: Fri, 04 Jun 2021 02:26:05 +0000
+Message-ID: <125600.patch.c6edd588f6c5@nixpkgs.nixlore.dev>
 In-Reply-To: <125600@nixpkgs.nixlore.dev>
 References: <125600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125600/commits/dcb8dd5b9e3c506dbd95f1f18d4f8b9d5f20659a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125600/commits/c6edd588f6c5c0416782bf3ce1a85d92b3833ba8
 X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Doing so allows using a properly configured new enough kernel with
-Anbox.
 ---
- nixos/modules/virtualisation/anbox.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ nixos/modules/virtualisation/anbox.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/nixos/modules/virtualisation/anbox.nix b/nixos/modules/virtualisation/anbox.nix
-index 7b096bd1a9fb..a1f5151e82c7 100644
+index a1f5151e82c7..26953c6b5045 100644
 --- a/nixos/modules/virtualisation/anbox.nix
 +++ b/nixos/modules/virtualisation/anbox.nix
-@@ -74,7 +74,13 @@ in
-     environment.systemPackages = with pkgs; [ anbox ];
+@@ -96,6 +96,11 @@ in
+       internalInterfaces = [ "anbox0" ];
+     };
  
-     boot.kernelModules = [ "ashmem_linux" "binder_linux" ];
--    boot.extraModulePackages = [ kernelPackages.anbox ];
-+    boot.extraModulePackages =
-+      let
-+        inherit (kernelPackages) kernel;
-+      in
-+      # Inverted condition from `meta.broken` on `kernelPackages.anbox`.
-+      optional (kernel.kernelAtLeast "4.4" && kernel.kernelOlder "5.5") kernelPackages.anbox
-+    ;
- 
-     services.udev.extraRules = ''
-       KERNEL=="ashmem", NAME="%k", MODE="0666"
++    # Ensures NetworkManager doesn't touch anbox0
++    networking.networkmanager.unmanaged = [
++      "anbox0"
++    ];
++
+     systemd.services.anbox-container-manager = let
+       anboxloc = "/var/lib/anbox";
+     in {
