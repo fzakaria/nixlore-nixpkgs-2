@@ -1,68 +1,80 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.anyascii: init at 0.2.0
-Date: Fri, 04 Jun 2021 15:16:59 +0000
-Message-ID: <125695.patch.841dd58a1592@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages: adopt tts leaf packages
+Date: Fri, 04 Jun 2021 15:17:00 +0000
+Message-ID: <125695.patch.f937103c9a5c@nixpkgs.nixlore.dev>
 In-Reply-To: <125695@nixpkgs.nixlore.dev>
 References: <125695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125695/commits/841dd58a1592b992507d5fc224b1a29fcd0cf736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125695/commits/f937103c9a5cb5dbce3a8cbeef403b557847ad79
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/anyascii/default.nix       | 29 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 31 insertions(+)
- create mode 100644 pkgs/development/python-modules/anyascii/default.nix
+ pkgs/development/python-modules/coqpit/default.nix   | 2 +-
+ pkgs/development/python-modules/inflect/default.nix  | 1 +
+ pkgs/development/python-modules/jieba/default.nix    | 1 +
+ pkgs/development/python-modules/pypinyin/default.nix | 2 +-
+ pkgs/development/python-modules/pysbd/default.nix    | 2 +-
+ 5 files changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/anyascii/default.nix b/pkgs/development/python-modules/anyascii/default.nix
-new file mode 100644
-index 000000000000..8e8b1c920733
---- /dev/null
-+++ b/pkgs/development/python-modules/anyascii/default.nix
-@@ -0,0 +1,29 @@
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchPypi
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "anyascii";
-+  version = "0.2.0";
-+  format = "setuptools";
-+  disabled = pythonOlder "3.3";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "1b6jdd9nx15py0jqjdn154m6m491517sqlk57bbyj3x4xzywadkh";
-+  };
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  meta = with lib; {
-+    description = "Unicode to ASCII transliteration";
-+    homepage = "https://github.com/anyascii/anyascii";
-+    license = licenses.isc;
+diff --git a/pkgs/development/python-modules/coqpit/default.nix b/pkgs/development/python-modules/coqpit/default.nix
+index c4df114e24df..e42df2fdd4f8 100644
+--- a/pkgs/development/python-modules/coqpit/default.nix
++++ b/pkgs/development/python-modules/coqpit/default.nix
+@@ -32,6 +32,6 @@ buildPythonPackage rec {
+     '';
+     homepage = "https://github.com/coqui-ai/coqpit";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ hexa mic92 ];
 +    maintainers = teams.tts.members;
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4e4e4fa8967c..d13d50cc2f4f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -461,6 +461,8 @@ in {
-     inherit (pkgs) antlr4;
    };
- 
-+  anyascii = callPackage ../development/python-modules/anyascii { };
-+
-   anyio = callPackage ../development/python-modules/anyio { };
- 
-   anyjson = callPackage ../development/python-modules/anyjson { };
+ }
+diff --git a/pkgs/development/python-modules/inflect/default.nix b/pkgs/development/python-modules/inflect/default.nix
+index f81ceabd27e1..9081a30ac6be 100644
+--- a/pkgs/development/python-modules/inflect/default.nix
++++ b/pkgs/development/python-modules/inflect/default.nix
+@@ -28,5 +28,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/jaraco/inflect";
+     changelog = "https://github.com/jaraco/inflect/blob/v${version}/CHANGES.rst";
+     license = licenses.mit;
++    maintainers = teams.tts.members;
+   };
+ }
+diff --git a/pkgs/development/python-modules/jieba/default.nix b/pkgs/development/python-modules/jieba/default.nix
+index b515cd92b23b..8b7146ebef93 100644
+--- a/pkgs/development/python-modules/jieba/default.nix
++++ b/pkgs/development/python-modules/jieba/default.nix
+@@ -29,5 +29,6 @@ buildPythonPackage rec {
+     description = "Chinese Words Segementation Utilities";
+     homepage = "https://github.com/fxsjy/jieba";
+     license = licenses.mit;
++    maintainers = teams.tts.members;
+   };
+ }
+diff --git a/pkgs/development/python-modules/pypinyin/default.nix b/pkgs/development/python-modules/pypinyin/default.nix
+index 9615e07d7c74..3e5f6db35eaf 100644
+--- a/pkgs/development/python-modules/pypinyin/default.nix
++++ b/pkgs/development/python-modules/pypinyin/default.nix
+@@ -33,6 +33,6 @@ buildPythonPackage rec {
+     homepage = "https://github.com/mozillazg/python-pinyin";
+     changelog = "https://github.com/mozillazg/python-pinyin/blob/master/CHANGELOG.rst";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ hexa mic92 ];
++    maintainers = teams.tts.members;
+   };
+ }
+diff --git a/pkgs/development/python-modules/pysbd/default.nix b/pkgs/development/python-modules/pysbd/default.nix
+index e1e0578c83b8..f25283dbbbcc 100644
+--- a/pkgs/development/python-modules/pysbd/default.nix
++++ b/pkgs/development/python-modules/pysbd/default.nix
+@@ -26,6 +26,6 @@ buildPythonPackage rec {
+     description = "Pysbd (Python Sentence Boundary Disambiguation) is a rule-based sentence boundary detection that works out-of-the-box across many languages";
+     homepage = "https://github.com/nipunsadvilkar/pySBD";
+     license = licenses.mit;
+-    maintainers = [ maintainers.mic92 ];
++    maintainers = teams.tts.members;
+   };
+ }
