@@ -1,34 +1,62 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] mautrix-signal: allow later mautrix releases
-Date: Fri, 04 Jun 2021 22:31:54 +0000
-Message-ID: <125742.patch.f20b6f86bd5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.telethon: 1.17.5 -> 1.21.1
+Date: Fri, 04 Jun 2021 22:31:55 +0000
+Message-ID: <125742.patch.e3abc368ec50@nixpkgs.nixlore.dev>
 In-Reply-To: <125742@nixpkgs.nixlore.dev>
 References: <125742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125742/commits/f20b6f86bd5d53dee3715e04bc50bc5a2e0948a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125742/commits/e3abc368ec50d31200f4f4e2cefd2f4c09c2f0b3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/mautrix-signal/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../python-modules/telethon/default.nix       | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/mautrix-signal/default.nix b/pkgs/servers/mautrix-signal/default.nix
-index c39394879fb4..a0cb4849cdb9 100644
---- a/pkgs/servers/mautrix-signal/default.nix
-+++ b/pkgs/servers/mautrix-signal/default.nix
-@@ -29,6 +29,11 @@ python3Packages.buildPythonPackage rec {
-     yarl
-   ];
+diff --git a/pkgs/development/python-modules/telethon/default.nix b/pkgs/development/python-modules/telethon/default.nix
+index dbf0f26c3a3f..392d1125cf74 100644
+--- a/pkgs/development/python-modules/telethon/default.nix
++++ b/pkgs/development/python-modules/telethon/default.nix
+@@ -1,13 +1,22 @@
+-{ lib, buildPythonPackage, fetchPypi, openssl, async_generator, rsa, pyaes, pythonOlder }:
++{ lib
++, buildPythonPackage
++, fetchPypi
++, openssl
++, async_generator
++, rsa
++, pyaes
++, pythonOlder
++}:
  
-+  postPatch = ''
-+    substituteInPlace requirements.txt \
-+      --replace "mautrix>=0.8.14,<0.9" "mautrix>=0.9,<0.10"
-+  '';
-+
+ buildPythonPackage rec {
+   pname = "telethon";
+-  version = "1.17.5";
++  version = "1.21.1";
++  disabled = pythonOlder "3.5";
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "Telethon";
+-    sha256 = "1v1rgr030z8s1ldv5lm1811znyd568c22pmlrzzf3ls972xk514m";
++    sha256 = "sha256-mTyDfvdFrd+XKifXv7oM5Riihj0aUOBzclW3ZNI+DvI=";
+   };
+ 
+   patchPhase = ''
+@@ -23,11 +32,11 @@ buildPythonPackage rec {
+   # No tests available
    doCheck = false;
  
-   postInstall = ''
+-  disabled = pythonOlder "3.5";
++  pythonImportsCheck = [ "telethon" ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/LonamiWebs/Telethon";
+-    description = "Full-featured Telegram client library for Python 3";
++    description = "Full-featured Telegram client library for Python";
+     license = licenses.mit;
+     maintainers = with maintainers; [ nyanloutre ];
+   };
