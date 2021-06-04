@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/avahi: fix nss module
-Date: Sat, 03 Apr 2021 17:37:28 +0000
-Message-ID: <99530.c812898981@nixpkgs.nixlore.dev>
-In-Reply-To: <99530@nixpkgs.nixlore.dev>
-References: <99530@nixpkgs.nixlore.dev>
+Subject: Re: Improve support for the rr debugger in nixos containers
+Date: Fri, 04 Jun 2021 23:57:14 +0000
+Message-ID: <99535.c855140265@nixpkgs.nixlore.dev>
+In-Reply-To: <99535@nixpkgs.nixlore.dev>
+References: <99535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/99530#issuecomment-812898981
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99535#issuecomment-855140265
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-make-systemd-resolved-and-mdns-work-together/10910/2
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
