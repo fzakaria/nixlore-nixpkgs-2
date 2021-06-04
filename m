@@ -1,337 +1,137 @@
-From: "Ryan Mulligan" <ryan@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/doc: convert abstractions section to CommonMark
-Date: Fri, 04 Jun 2021 03:30:15 +0000
-Message-ID: <125605.patch.591105e8383c@nixpkgs.nixlore.dev>
-In-Reply-To: <125605@nixpkgs.nixlore.dev>
-References: <125605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] polkit: Fix authentication bypass vulnerability
+Date: Fri, 04 Jun 2021 03:33:23 +0000
+Message-ID: <125593.c854332914@nixpkgs.nixlore.dev>
+In-Reply-To: <125593@nixpkgs.nixlore.dev>
+References: <125593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125605/commits/591105e8383cfdc5c47cc82fc2eed9551bd83eb5
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125593#issuecomment-854332914
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../configuration/abstractions.section.md     |  80 ++++++++++++++
- .../doc/manual/configuration/abstractions.xml | 101 ------------------
- .../manual/configuration/config-syntax.xml    |   2 +-
- .../configuration/abstractions.section.xml    | 101 ++++++++++++++++++
- 4 files changed, 182 insertions(+), 102 deletions(-)
- create mode 100644 nixos/doc/manual/configuration/abstractions.section.md
- delete mode 100644 nixos/doc/manual/configuration/abstractions.xml
- create mode 100644 nixos/doc/manual/from_md/configuration/abstractions.section.xml
+Result of `nixpkgs-review pr 125593` at 715c8575 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/nixos/doc/manual/configuration/abstractions.section.md b/nixos/doc/manual/configuration/abstractions.section.md
-new file mode 100644
-index 000000000000..bf26e4c51ed3
---- /dev/null
-+++ b/nixos/doc/manual/configuration/abstractions.section.md
-@@ -0,0 +1,80 @@
-+# Abstractions {#sec-module-abstractions}
-+
-+If you find yourself repeating yourself over and over, it’s time to abstract. Take, for instance, this Apache HTTP Server configuration:
-+
-+```nix
-+{
-+  services.httpd.virtualHosts =
-+    { "blog.example.org" = {
-+        documentRoot = "/webroot/blog.example.org";
-+        adminAddr = "alice@example.org";
-+        forceSSL = true;
-+        enableACME = true;
-+        enablePHP = true;
-+      };
-+      "wiki.example.org" = {
-+        documentRoot = "/webroot/wiki.example.org";
-+        adminAddr = "alice@example.org";
-+        forceSSL = true;
-+        enableACME = true;
-+        enablePHP = true;
-+      };
-+    };
-+}
-+```
-+
-+It defines two virtual hosts with nearly identical configuration; the only difference is the document root directories. To prevent this duplication, we can use a `let`:
-+```nix
-+let
-+  commonConfig =
-+    { adminAddr = "alice@example.org";
-+      forceSSL = true;
-+      enableACME = true;
-+    };
-+in
-+{
-+  services.httpd.virtualHosts =
-+    { "blog.example.org" = (commonConfig // { documentRoot = "/webroot/blog.example.org"; });
-+      "wiki.example.org" = (commonConfig // { documentRoot = "/webroot/wiki.example.com"; });
-+    };
-+}
-+```
-+
-+The `let commonConfig = ...` defines a variable named `commonConfig`. The `//` operator merges two attribute sets, so the configuration of the second virtual host is the set `commonConfig` extended with the document root option.
-+
-+You can write a `let` wherever an expression is allowed. Thus, you also could have written:
-+
-+```nix
-+{
-+  services.httpd.virtualHosts =
-+    let commonConfig = ...; in
-+    { "blog.example.org" = (commonConfig // { ... })
-+      "wiki.example.org" = (commonConfig // { ... })
-+    };
-+}
-+```
-+
-+but not `{ let commonConfig = ...; in ...; }` since attributes (as opposed to attribute values) are not expressions.
-+
-+**Functions** provide another method of abstraction. For instance, suppose that we want to generate lots of different virtual hosts, all with identical configuration except for the document root. This can be done as follows:
-+
-+```nix
-+{
-+  services.httpd.virtualHosts =
-+    let
-+      makeVirtualHost = webroot:
-+        { documentRoot = webroot;
-+          adminAddr = "alice@example.org";
-+          forceSSL = true;
-+          enableACME = true;
-+        };
-+    in
-+      { "example.org" = (makeVirtualHost "/webroot/example.org");
-+        "example.com" = (makeVirtualHost "/webroot/example.com");
-+        "example.gov" = (makeVirtualHost "/webroot/example.gov");
-+        "example.nl" = (makeVirtualHost "/webroot/example.nl");
-+      };
-+}
-+```
-+
-+Here, `makeVirtualHost` is a function that takes a single argument `webroot` and returns the configuration for a virtual host. That function is then called for several names to produce the list of virtual host configurations.
-diff --git a/nixos/doc/manual/configuration/abstractions.xml b/nixos/doc/manual/configuration/abstractions.xml
-deleted file mode 100644
-index df9ff2615e1a..000000000000
---- a/nixos/doc/manual/configuration/abstractions.xml
-+++ /dev/null
-@@ -1,101 +0,0 @@
--<section xmlns="http://docbook.org/ns/docbook"
--         xmlns:xlink="http://www.w3.org/1999/xlink"
--         xmlns:xi="http://www.w3.org/2001/XInclude"
--         version="5.0"
--         xml:id="sec-module-abstractions">
-- <title>Abstractions</title>
--
-- <para>
--  If you find yourself repeating yourself over and over, it’s time to
--  abstract. Take, for instance, this Apache HTTP Server configuration:
--<programlisting>
--{
--  <xref linkend="opt-services.httpd.virtualHosts"/> =
--    { "blog.example.org" = {
--        documentRoot = "/webroot/blog.example.org";
--        adminAddr = "alice@example.org";
--        forceSSL = true;
--        enableACME = true;
--        enablePHP = true;
--      };
--      "wiki.example.org" = {
--        documentRoot = "/webroot/wiki.example.org";
--        adminAddr = "alice@example.org";
--        forceSSL = true;
--        enableACME = true;
--        enablePHP = true;
--      };
--    };
--}
--</programlisting>
--  It defines two virtual hosts with nearly identical configuration; the only
--  difference is the document root directories. To prevent this
--  duplication, we can use a <literal>let</literal>:
--<programlisting>
--let
--  commonConfig =
--    { adminAddr = "alice@example.org";
--      forceSSL = true;
--      enableACME = true;
--    };
--in
--{
--  <xref linkend="opt-services.httpd.virtualHosts"/> =
--    { "blog.example.org" = (commonConfig // { documentRoot = "/webroot/blog.example.org"; });
--      "wiki.example.org" = (commonConfig // { documentRoot = "/webroot/wiki.example.com"; });
--    };
--}
--</programlisting>
--  The <literal>let commonConfig = <replaceable>...</replaceable></literal>
--  defines a variable named <literal>commonConfig</literal>. The
--  <literal>//</literal> operator merges two attribute sets, so the
--  configuration of the second virtual host is the set
--  <literal>commonConfig</literal> extended with the document root option.
-- </para>
--
-- <para>
--  You can write a <literal>let</literal> wherever an expression is allowed.
--  Thus, you also could have written:
--<programlisting>
--{
--  <xref linkend="opt-services.httpd.virtualHosts"/> =
--    let commonConfig = <replaceable>...</replaceable>; in
--    { "blog.example.org" = (commonConfig // { <replaceable>...</replaceable> })
--      "wiki.example.org" = (commonConfig // { <replaceable>...</replaceable> })
--    };
--}
--</programlisting>
--  but not <literal>{ let commonConfig = <replaceable>...</replaceable>; in
--  <replaceable>...</replaceable>; }</literal> since attributes (as opposed to
--  attribute values) are not expressions.
-- </para>
--
-- <para>
--  <emphasis>Functions</emphasis> provide another method of abstraction. For
--  instance, suppose that we want to generate lots of different virtual hosts,
--  all with identical configuration except for the document root. This can be done
--  as follows:
--<programlisting>
--{
--  <xref linkend="opt-services.httpd.virtualHosts"/> =
--    let
--      makeVirtualHost = webroot:
--        { documentRoot = webroot;
--          adminAddr = "alice@example.org";
--          forceSSL = true;
--          enableACME = true;
--        };
--    in
--      { "example.org" = (makeVirtualHost "/webroot/example.org");
--        "example.com" = (makeVirtualHost "/webroot/example.com");
--        "example.gov" = (makeVirtualHost "/webroot/example.gov");
--        "example.nl" = (makeVirtualHost "/webroot/example.nl");
--      };
--}
--</programlisting>
--  Here, <varname>makeVirtualHost</varname> is a function that takes a single
--  argument <literal>webroot</literal> and returns the configuration for a virtual
--  host. That function is then called for several names to produce the list of
--  virtual host configurations.
-- </para>
--</section>
-diff --git a/nixos/doc/manual/configuration/config-syntax.xml b/nixos/doc/manual/configuration/config-syntax.xml
-index 5526dea247c0..a374c6a87074 100644
---- a/nixos/doc/manual/configuration/config-syntax.xml
-+++ b/nixos/doc/manual/configuration/config-syntax.xml
-@@ -19,7 +19,7 @@ xlink:href="https://nixos.org/nix/manual/#chap-writing-nix-expressions">Nix
-   constructs useful in NixOS configuration files.
-  </para>
-  <xi:include href="config-file.xml" />
-- <xi:include href="abstractions.xml" />
-+ <xi:include href="../from_md/configuration/abstractions.section.xml" />
-  <xi:include href="modularity.xml" />
-  <xi:include href="summary.xml" />
- </chapter>
-diff --git a/nixos/doc/manual/from_md/configuration/abstractions.section.xml b/nixos/doc/manual/from_md/configuration/abstractions.section.xml
-new file mode 100644
-index 000000000000..c71e23e34adf
---- /dev/null
-+++ b/nixos/doc/manual/from_md/configuration/abstractions.section.xml
-@@ -0,0 +1,101 @@
-+<section xmlns="http://docbook.org/ns/docbook" xmlns:xlink="http://www.w3.org/1999/xlink" xml:id="sec-module-abstractions">
-+  <title>Abstractions</title>
-+  <para>
-+    If you find yourself repeating yourself over and over, it’s time to
-+    abstract. Take, for instance, this Apache HTTP Server configuration:
-+  </para>
-+  <programlisting language="bash">
-+{
-+  services.httpd.virtualHosts =
-+    { &quot;blog.example.org&quot; = {
-+        documentRoot = &quot;/webroot/blog.example.org&quot;;
-+        adminAddr = &quot;alice@example.org&quot;;
-+        forceSSL = true;
-+        enableACME = true;
-+        enablePHP = true;
-+      };
-+      &quot;wiki.example.org&quot; = {
-+        documentRoot = &quot;/webroot/wiki.example.org&quot;;
-+        adminAddr = &quot;alice@example.org&quot;;
-+        forceSSL = true;
-+        enableACME = true;
-+        enablePHP = true;
-+      };
-+    };
-+}
-+</programlisting>
-+  <para>
-+    It defines two virtual hosts with nearly identical configuration;
-+    the only difference is the document root directories. To prevent
-+    this duplication, we can use a <literal>let</literal>:
-+  </para>
-+  <programlisting language="bash">
-+let
-+  commonConfig =
-+    { adminAddr = &quot;alice@example.org&quot;;
-+      forceSSL = true;
-+      enableACME = true;
-+    };
-+in
-+{
-+  services.httpd.virtualHosts =
-+    { &quot;blog.example.org&quot; = (commonConfig // { documentRoot = &quot;/webroot/blog.example.org&quot;; });
-+      &quot;wiki.example.org&quot; = (commonConfig // { documentRoot = &quot;/webroot/wiki.example.com&quot;; });
-+    };
-+}
-+</programlisting>
-+  <para>
-+    The <literal>let commonConfig = ...</literal> defines a variable
-+    named <literal>commonConfig</literal>. The <literal>//</literal>
-+    operator merges two attribute sets, so the configuration of the
-+    second virtual host is the set <literal>commonConfig</literal>
-+    extended with the document root option.
-+  </para>
-+  <para>
-+    You can write a <literal>let</literal> wherever an expression is
-+    allowed. Thus, you also could have written:
-+  </para>
-+  <programlisting language="bash">
-+{
-+  services.httpd.virtualHosts =
-+    let commonConfig = ...; in
-+    { &quot;blog.example.org&quot; = (commonConfig // { ... })
-+      &quot;wiki.example.org&quot; = (commonConfig // { ... })
-+    };
-+}
-+</programlisting>
-+  <para>
-+    but not <literal>{ let commonConfig = ...; in ...; }</literal> since
-+    attributes (as opposed to attribute values) are not expressions.
-+  </para>
-+  <para>
-+    <emphasis role="strong">Functions</emphasis> provide another method
-+    of abstraction. For instance, suppose that we want to generate lots
-+    of different virtual hosts, all with identical configuration except
-+    for the document root. This can be done as follows:
-+  </para>
-+  <programlisting language="bash">
-+{
-+  services.httpd.virtualHosts =
-+    let
-+      makeVirtualHost = webroot:
-+        { documentRoot = webroot;
-+          adminAddr = &quot;alice@example.org&quot;;
-+          forceSSL = true;
-+          enableACME = true;
-+        };
-+    in
-+      { &quot;example.org&quot; = (makeVirtualHost &quot;/webroot/example.org&quot;);
-+        &quot;example.com&quot; = (makeVirtualHost &quot;/webroot/example.com&quot;);
-+        &quot;example.gov&quot; = (makeVirtualHost &quot;/webroot/example.gov&quot;);
-+        &quot;example.nl&quot; = (makeVirtualHost &quot;/webroot/example.nl&quot;);
-+      };
-+}
-+</programlisting>
-+  <para>
-+    Here, <literal>makeVirtualHost</literal> is a function that takes a
-+    single argument <literal>webroot</literal> and returns the
-+    configuration for a virtual host. That function is then called for
-+    several names to produce the list of virtual host configurations.
-+  </para>
-+</section>
+  44 packages marked as broken and skipped:
+
+- airtame
+- betaflight-configurator
+- bless
+- cassandra_2_1
+- cassandra_2_2
+- dockbarx
+- electron_3
+- electron_4
+- electron_5
+- globalplatform
+- gnuradio3_7Packages.gsm
+- gppcscconnectionplugin
+- gpshell
+- impressive
+- isabelle
+- jboss
+- nixui
+- obs-ndi
+- odpdown
+- openems
+- opentsdb
+- pig
+- polymake
+- processing
+- python38Packages.cnvkit
+- python38Packages.foundationdb51
+- python38Packages.foundationdb52
+- python38Packages.foundationdb60
+- python38Packages.foundationdb61
+- python38Packages.python-csxcad
+- python38Packages.python-openems
+- python39Packages.cnvkit
+- python39Packages.foundationdb51
+- python39Packages.foundationdb52
+- python39Packages.foundationdb60
+- python39Packages.foundationdb61
+- python39Packages.python-csxcad
+- python39Packages.python-openems
+- spark
+- spring
+- springLobby
+- tlaps
+- xfce.xfce4-dockbarx-plugin
+- xfce.xfce4_dockbarx_plugin
+
+  7 packages failed to build:
+
+- gnokii <https://gist.github.com/2620ee64ca6ab749831d3a54a97a253b>
+- libsForQt512.kauth <https://gist.github.com/ede64bafd367271ace10f245b06c051c>
+- libsForQt512.kbookmarks <https://gist.github.com/8e6cdd068dd607de16b249620d623472>
+- libsForQt512.kconfigwidgets <https://gist.github.com/a5d5fde18da88ee192ab041dd717b9ce>
+- libsForQt512.kiconthemes <https://gist.github.com/a9555b26b6cbb47c02d67544bfe82d26>
+- libsForQt512.ktextwidgets <https://gist.github.com/e2a6bf02bae2f13f5ef034baa9c050f3>
+- libsForQt512.kxmlgui <https://gist.github.com/8f02ca29201e104dafc4bf9d63dc7cd9>
+
+  1667 packages skipped due to time constraints:
+
+- AusweisApp2
+- DisnixWebService
+- R
+- abcl
+- acsccid
+- adapta-gtk-theme
+- adoptopenjdk-icedtea-web
+- aerc
+- afew
+- ajour
+- ...
+
+  45 packages built successfully:
+
+- accountsservice
+- appgate-sdp
+- electron (electron_12)
+- electron_10
+- geoclue2
+- glib-networking (gnome.glib-networking ,gnome.glib_networking)
+- gnome2.GConf
+- gnupg (gnupg22)
+- gpgme
+- hexio
+- libblockdev
+- libproxy
+- libsForQt5.kauth (libsForQt515.kauth ,plasma5Packages.kauth)
+- libsForQt5.kbookmarks (libsForQt515.kbookmarks ,plasma5Packages.kbookmarks)
+- libsForQt5.kconfigwidgets (libsForQt515.kconfigwidgets ,plasma5Packages.kconfigwidgets)
+- libsForQt5.kiconthemes (libsForQt515.kiconthemes ,plasma5Packages.kiconthemes)
+- libsForQt5.ktextwidgets (libsForQt515.ktextwidgets ,plasma5Packages.ktextwidgets)
+- libsForQt5.kwallet (libsForQt515.kwallet ,plasma5Packages.kwallet)
+- libsForQt5.kxmlgui (libsForQt515.kxmlgui ,plasma5Packages.kxmlgui)
+- libsForQt5.polkit-qt (libsForQt515.polkit-qt ,plasma5Packages.polkit-qt)
+- libsForQt5.qgpgme (libsForQt515.qgpgme ,plasma5Packages.qgpgme)
+- libsForQt512.polkit-qt
+- libsForQt514.kauth
+- libsForQt514.kbookmarks
+- libsForQt514.kconfigwidgets
+- libsForQt514.kiconthemes
+- libsForQt514.ktextwidgets
+- libsForQt514.kwallet
+- libsForQt514.kxmlgui
+- libsForQt514.polkit-qt
+- libsForQt514.qgpgme
+- modemmanager
+- networkmanager
+- networkmanager_dmenu
+- nice-dcv-client
+- pantheon.elementary-default-settings
+- pcsclite
+- perl530Packages.pcscperl
+- perl532Packages.pcscperl
+- polkit
+- python38Packages.pyscard
+- python38Packages.xapp
+- python39Packages.pyscard
+- volume_key
+- vscode
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
