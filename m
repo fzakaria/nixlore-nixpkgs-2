@@ -1,17 +1,15 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mastodon: 3.4.0 -> 3.4.1
-Date: Fri, 04 Jun 2021 07:05:37 +0000
-Message-ID: <125565.r675978730@nixpkgs.nixlore.dev>
-In-Reply-To: <125565@nixpkgs.nixlore.dev>
-References: <125565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] polkit: Fixes a local privilege escalation using polkit_system_bus_name_get_creds_sync()
+Date: Fri, 04 Jun 2021 07:06:05 +0000
+Message-ID: <125578.merged.1622790365@nixpkgs.nixlore.dev>
+In-Reply-To: <125578@nixpkgs.nixlore.dev>
+References: <125578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125565#pullrequestreview-675978730
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125578
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+Merged into release-20.09 as c2ea9dec78421d4789859dbc8167ac09d7ca399d.
