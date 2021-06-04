@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve the minizinc and minizincide package
-Date: Fri, 04 Jun 2021 08:56:57 +0000
-Message-ID: <104409.c854497018@nixpkgs.nixlore.dev>
-In-Reply-To: <104409@nixpkgs.nixlore.dev>
-References: <104409@nixpkgs.nixlore.dev>
+Subject: Re: Problem running Publii AppImage using appimage-run
+Date: Fri, 04 Jun 2021 08:57:03 +0000
+Message-ID: <104376.c854497099@nixpkgs.nixlore.dev>
+In-Reply-To: <104376@nixpkgs.nixlore.dev>
+References: <104376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104409#issuecomment-854497018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104376#issuecomment-854497099
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
