@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs-lib: allow paths in TOML, YAML and JSON
-Date: Fri, 04 Jun 2021 08:55:52 +0000
-Message-ID: <103920.c854496308@nixpkgs.nixlore.dev>
-In-Reply-To: <103920@nixpkgs.nixlore.dev>
-References: <103920@nixpkgs.nixlore.dev>
+Subject: Re: terraform-provider-libvirt: Provider "libvirt" not available for installation
+Date: Fri, 04 Jun 2021 08:56:58 +0000
+Message-ID: <103840.c854497033@nixpkgs.nixlore.dev>
+In-Reply-To: <103840@nixpkgs.nixlore.dev>
+References: <103840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103920#issuecomment-854496308
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103840#issuecomment-854497033
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
