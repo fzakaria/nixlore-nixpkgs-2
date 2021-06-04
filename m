@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: x2goserver does not function: missing dependency?
-Date: Fri, 04 Jun 2021 14:04:02 +0000
-Message-ID: <104266.c854749961@nixpkgs.nixlore.dev>
-In-Reply-To: <104266@nixpkgs.nixlore.dev>
-References: <104266@nixpkgs.nixlore.dev>
+Subject: Re: AQBanking cannot connect to OFX providers in 6.0.2
+Date: Fri, 04 Jun 2021 14:04:05 +0000
+Message-ID: <104095.c854750060@nixpkgs.nixlore.dev>
+In-Reply-To: <104095@nixpkgs.nixlore.dev>
+References: <104095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104266#issuecomment-854749961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104095#issuecomment-854750060
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
