@@ -1,15 +1,36 @@
-From: "alarsyo" <alarsyo@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Convert nix-gitignore from Docbook to CommonMark
-Date: Fri, 04 Jun 2021 15:55:15 +0000
-Message-ID: <125670.c854833191@nixpkgs.nixlore.dev>
-In-Reply-To: <125670@nixpkgs.nixlore.dev>
-References: <125670@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_git: 12.0.0 -> 2021-05-17
+Date: Fri, 04 Jun 2021 15:55:30 +0000
+Message-ID: <125698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125670#issuecomment-854833191
-X-GitHub-Login: alarsyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125698
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll work on this!
+###### Motivation for this change
+
+Current status: `llvmPackages_git.stdenv` builds but some other packages still fail.
+Most annoyingly `libcxx` and `libcxxabi` **seem** to introduce a circular dependency now but that has to be resolvable/avoidable (upstream cannot seriously think that would be a good idea, right?).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125698
+base-commit: ea67c657ccc81c84d380522dec694852d8684e0f
