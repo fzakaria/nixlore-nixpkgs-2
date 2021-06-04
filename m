@@ -1,36 +1,73 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiokafka: 0.7.0 -> 0.7.1
-Date: Fri, 04 Jun 2021 17:20:21 +0000
-Message-ID: <125708@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiokafka: 0.7.0 -> 0.7.1
+Date: Fri, 04 Jun 2021 17:20:22 +0000
+Message-ID: <125708.patch.7fa4c3141bcf@nixpkgs.nixlore.dev>
+In-Reply-To: <125708@nixpkgs.nixlore.dev>
+References: <125708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125708/commits/7fa4c3141bcfc89ff5b0ecfb75e9dbca53824b85
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.7.1
-
-Change log: https://github.com/aio-libs/aiokafka/releases/tag/v0.7.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125708
-base-commit: 6f1857f2f2d12dcc7e46bff55540af1dcae578c6
+ .../python-modules/aiokafka/default.nix       | 21 +++++++++----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiokafka/default.nix b/pkgs/development/python-modules/aiokafka/default.nix
+index ba32976b96b1..61ff78a3428e 100644
+--- a/pkgs/development/python-modules/aiokafka/default.nix
++++ b/pkgs/development/python-modules/aiokafka/default.nix
+@@ -1,7 +1,8 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
+-, isPy27
++, pythonOlder
++, dataclasses
+ , kafka-python
+ , cython
+ , zlib
+@@ -9,15 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiokafka";
+-  version = "0.7.0";
+-
+-  disabled = isPy27;
++  version = "0.7.1";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "aio-libs";
+-    repo = "aiokafka";
++    repo = pname;
+     rev = "v${version}";
+-    sha256 = "16pcgv38syqy6sj3w7zx95zgynpd642n3i95dpiw0ivhpqrxxhrf";
++    sha256 = "sha256-D89ppIUliJJMDuCySrZUyN6Rlm01gFskz6ayHmqploc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -30,16 +30,15 @@ buildPythonPackage rec {
+ 
+   propagatedBuildInputs = [
+     kafka-python
++  ] ++ lib.optionals (pythonOlder "3.7") [
++    dataclasses
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-       --replace "kafka-python==1.4.6" "kafka-python"
+-  '';
+-
+   # checks require running kafka server
+   doCheck = false;
+ 
++  pythonImportsCheck = [ "aiokafka" ];
++
+   meta = with lib; {
+     description = "Kafka integration with asyncio";
+     homepage = "https://aiokafka.readthedocs.org";
