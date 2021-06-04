@@ -1,42 +1,32 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "lambdadog" <lambdadog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linuxPackages.ati_drivers_x11: move to alias set
-Date: Fri, 04 Jun 2021 05:25:57 +0000
-Message-ID: <125616.patch.3ee553cafe99@nixpkgs.nixlore.dev>
-In-Reply-To: <125616@nixpkgs.nixlore.dev>
-References: <125616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/self-deploy: make nixAttribute nullable
+Date: Fri, 04 Jun 2021 05:33:22 +0000
+Message-ID: <125617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125616/commits/3ee553cafe997997e4255efff511ca7e0fb30d8b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125617
+X-GitHub-Login: lambdadog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 095e6fdd126c91f3196bf19cbbc5caf8d6c292a9)
----
- pkgs/top-level/all-packages.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Allows using a nix file that directly provides the derivation, rather than assuming that the nix file referenced will return an attrset.
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0fbbc9b56339..4d9fbbfbed68 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20502,8 +20502,6 @@ in
- 
-     bbswitch = callPackage ../os-specific/linux/bbswitch {};
- 
--    ati_drivers_x11 = throw "ati drivers are no longer supported by any kernel >=4.1"; # added 2021-05-18
--
-     chipsec = callPackage ../tools/security/chipsec {
-       inherit kernel;
-       withDriver = true;
-@@ -20675,6 +20673,9 @@ in
-     zfs = zfsStable;
- 
-     can-isotp = callPackage ../os-specific/linux/can-isotp { };
-+  } // lib.optionalAttrs (config.allowAliases or false) {
-+    # aliases or removed packages
-+    ati_drivers_x11 = throw "ati drivers are no longer supported by any kernel >=4.1"; # added 2021-05-18
-   });
- 
-   # The current default kernel / kernel modules.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125617
+base-commit: c0a9458083a04e2e59f28896359e21b951d41cbd
