@@ -1,17 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Octave: the build without gui has a desktop icon that doesn't work
-Date: Fri, 04 Jun 2021 21:25:04 +0000
-Message-ID: <123959.c855005644@nixpkgs.nixlore.dev>
-In-Reply-To: <123959@nixpkgs.nixlore.dev>
-References: <123959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/minio: replace deprecated variables
+Date: Fri, 04 Jun 2021 21:27:54 +0000
+Message-ID: <123834.rc645865506@nixpkgs.nixlore.dev>
+In-Reply-To: <123834.rc637166877@nixpkgs.nixlore.dev>
+References: <123834@nixpkgs.nixlore.dev> <123834.rc637166877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123959#issuecomment-855005644
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123834#discussion_r645865506
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> About the desktop icon, I've thought about it a bit, and I agree it would make more sense for upstream to build a desktop icon with the above change if it's missing the `--with-qt=5` configure flag.
+> diff --git a/nixos/modules/services/web-servers/minio.nix b/nixos/modules/services/web-servers/minio.nix
+> @@ -29,23 +35,18 @@ in
+> [...]
+> -        <literal>configDir</literal> directory.
+> +        The access key for the root user.
+>        '';
+>      };
+> 
+> -    secretKey = mkOption {
+> -      default = "";
+> +    rootPassword = mkOption {
 
-I agree, I edited the initial comment of the issue and the title to reflect that.
+Update the MR to use `rootCredentialsFile`
