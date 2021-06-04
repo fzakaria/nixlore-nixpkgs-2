@@ -1,143 +1,38 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] torus-trooper: init at 0.22
-Date: Fri, 04 Jun 2021 11:12:16 +0000
-Message-ID: <125651.patch.7c1a21412553@nixpkgs.nixlore.dev>
-In-Reply-To: <125651@nixpkgs.nixlore.dev>
-References: <125651@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] python3Packages.django: 2.2.22 -> 2.2.24
+Date: Fri, 04 Jun 2021 11:12:38 +0000
+Message-ID: <125652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125651/commits/7c1a21412553bfd70d52799bc3f586067e6462cf
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125652
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/torus-trooper/default.nix | 104 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix      |   2 +
- 2 files changed, 106 insertions(+)
- create mode 100644 pkgs/games/torus-trooper/default.nix
+https://docs.djangoproject.com/en/dev/releases/2.2.24/
+https://www.djangoproject.com/weblog/2021/jun/02/security-releases/
 
-diff --git a/pkgs/games/torus-trooper/default.nix b/pkgs/games/torus-trooper/default.nix
-new file mode 100644
-index 000000000000..441cffbdf04d
---- /dev/null
-+++ b/pkgs/games/torus-trooper/default.nix
-@@ -0,0 +1,104 @@
-+{ lib
-+, stdenv
-+, fetchpatch
-+, fetchurl
-+, unzip
-+, gdc
-+, SDL
-+, SDL_mixer
-+, bulletml
-+}:
-+
-+let
-+debianPatch = patchname: hash: fetchpatch {
-+  name = "${patchname}.patch";
-+  url = "https://sources.debian.org/data/main/t/torus-trooper/0.22.dfsg1-12/debian/patches/${patchname}.patch";
-+  sha256 = hash;
-+};
-+
-+in stdenv.mkDerivation {
-+  pname = "torus-trooper";
-+  version = "0.22";
-+
-+  src = fetchurl {
-+    url = "http://abagames.sakura.ne.jp/windows/tt0_22.zip";
-+    sha256 = "1yhki1fdp3fi4y2iq12vca69f6k38dqjaw9z4lwcxky5kbgb7jvg";
-+  };
-+
-+  patches = [
-+    (debianPatch
-+      "imports"
-+      "0mifw0mj66zljpq6iqnh0rhkgs2sky8rz0p32k98vxfnsb39ibsf")
-+    (debianPatch
-+      "fixes"
-+      "05f93zq2v14lymq748c9g646ckbh9mqpr5rrahb63s90x8hlcqil")
-+    (debianPatch
-+      "directories"
-+      "0y5xvf26v9fk0rx6ncrxx4czckhjbi891hp3pixlmv568pg9cihd")
-+    (debianPatch
-+      "windowed"
-+      "1d8ghj4shvpb0s8l16kscz4l7rz1fxmfdpddy1ikz3678pw1sc8p")
-+    (debianPatch
-+      "dotfile"
-+      "17yirmnjhbd1clzhmdd2mfdhbxkyinaahd6v3yz5kzbcylvjz2r2")
-+    (debianPatch
-+      "window-resizing"
-+      "1n64gbhabl6vis7s294wxlj2k8s3ypxljpdg71icwz1m9jjx59df")
-+    (debianPatch
-+      "save-score-444372"
-+      "1skny6s3hjxkh8w4fq86vp51j7z40fvn80b8myl4i1zzlwag3x17")
-+    (debianPatch
-+      "level-select-444948"
-+      "008248s55188plggg2kg01nimjgc7w0sqd3c22sl6lzd1fjsflv8")
-+    (debianPatch
-+      "avoid-segfault-when-sdl-fails"
-+      "1yp758gi4i15gqk6wiqp815rqcmlyqx62ir1sw20hn6zb3j97bmc")
-+    (debianPatch
-+      "dlang_v2"
-+      "1lxsbckhvl8a8j43pw2dyl5nlavvdbgxb5zlb2450a0vml55nswd")
-+    (debianPatch
-+      "lowest-level-position-602808"
-+      "19r48wirc9zssjmv57drn2fd0f56dcgyqqaz3j49cvv6yd74qf20")
-+    (debianPatch
-+      "libbulletml0v5-segfault"
-+      "0pad2daz60hswkhkdpssxaqc9p9ca0sw1nraqzr453x0zdwwq0hn")
-+    (debianPatch
-+      "std.math.fabs"
-+      "18xnnqlj20bxv2h9fa8dn4rmxwi3k6y3g50kwvh8i8p3b4hgag3r")
-+    (debianPatch
-+      "gdc-8"
-+      "10z702y75c48hjcnvv8m7f3ka52cj3r3jqafdbby85nb0p2lbssx")
-+  ];
-+
-+  postPatch = ''
-+    for f in src/abagames/tt/barrage.d src/abagames/util/sdl/sound.d src/abagames/util/sdl/texture.d; do
-+      substituteInPlace $f \
-+        --replace "/usr/" "$out/"
-+    done
-+  '';
-+
-+  nativeBuildInputs = [
-+    unzip
-+    gdc
-+  ];
-+
-+  buildInputs = [
-+    SDL
-+    SDL_mixer
-+    bulletml
-+  ];
-+
-+  installPhase = ''
-+    install -Dm755 torus-trooper $out/bin/torus-trooper
-+    mkdir -p $out/share/games/torus-trooper
-+    cp -r barrage sounds images $out/share/games/torus-trooper/
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "http://www.asahi-net.or.jp/~cs8k-cyu/windows/tt_e.html";
-+    description = "Fast-paced abstract scrolling shooter game";
-+    license = licenses.bsd2;
-+    maintainers = with maintainers; [ fgaz ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 03b740db2fa6..06fb05ba8373 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -28917,6 +28917,8 @@ in
- 
-   toppler = callPackage ../games/toppler { };
- 
-+  torus-trooper = callPackage ../games/torus-trooper { };
-+
-   trackballs = callPackage ../games/trackballs { };
- 
-   tremulous = callPackage ../games/tremulous { };
+Fixes: CVE-2021-33203, CVE-2021-33571
+(cherry picked from commit 6c7db95feac1200c98614b5a5cd1a84d40252e70)
+
+cc @mweinelt
+
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125652
+base-commit: 123394fbd30212b20087ab9236209808b9e99bbc
