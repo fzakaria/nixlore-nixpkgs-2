@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Why is pam_unix required, even if unixAuth = false
-Date: Fri, 04 Jun 2021 08:55:47 +0000
-Message-ID: <104346.c854496258@nixpkgs.nixlore.dev>
-In-Reply-To: <104346@nixpkgs.nixlore.dev>
-References: <104346@nixpkgs.nixlore.dev>
+Subject: Re: Improve the minizinc and minizincide package
+Date: Fri, 04 Jun 2021 08:56:57 +0000
+Message-ID: <104409.c854497018@nixpkgs.nixlore.dev>
+In-Reply-To: <104409@nixpkgs.nixlore.dev>
+References: <104409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104346#issuecomment-854496258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/104409#issuecomment-854497018
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
