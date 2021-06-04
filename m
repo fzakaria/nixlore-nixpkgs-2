@@ -1,52 +1,71 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pico-sdk: init at 1.2.0
-Date: Fri, 04 Jun 2021 12:17:24 +0000
-Message-ID: <125648.c854660927@nixpkgs.nixlore.dev>
-In-Reply-To: <125648@nixpkgs.nixlore.dev>
-References: <125648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.urllib3: 1.26.4 -> 1.26.5
+Date: Fri, 04 Jun 2021 12:18:21 +0000
+Message-ID: <125640.c854661519@nixpkgs.nixlore.dev>
+In-Reply-To: <125640@nixpkgs.nixlore.dev>
+References: <125640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125648#issuecomment-854660927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125640#issuecomment-854661519
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125648` at 3acffad2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 125640` at 6e7e1ea4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  18 packages marked as broken and skipped:
 
-- pico-sdk
+- cassandra_2_1
+- cassandra_2_2
+- googleearth-pro
+- grass
+- hadoop
+- hadoop_2_7
+- hadoop_2_8
+- hadoop_2_9
+- impressive
+- linuxPackages_hardkernel_4_14.dpdk
+- linuxPackages_hardkernel_4_14.virtualbox
+- linuxPackages_hardkernel_latest.dpdk
+- linuxPackages_hardkernel_latest.virtualbox
+- natron
+- odpdown
+- opentsdb
+- pig
+- spark
+
+  10033 packages skipped due to time constraints:
+
+- DisnixWebService
+- EBTKS
+- R
+- abcl
+- acd-cli
+- acousticbrainz-client
+- adapta-gtk-theme
+- adoptopenjdk-icedtea-web
+- aerc
+- afew
+- ...
+
+  6 packages built successfully:
+
+- python38Packages.betamax
+- python38Packages.flask
+- python38Packages.requests
+- sphinx (python38Packages.sphinx)
+- python38Packages.urllib3
+- python38Packages.werkzeug
 
   1 suggestion:
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+- warning: unused-argument
 
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/development/libraries/pico-sdk/default.nix:18:3:
+Unused argument: `pythonOlder`.
+Near pkgs/development/python-modules/urllib3/default.nix:15:3:
 ```
    |
-18 |   configurePhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 125648` at 3acffad2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- pico-sdk
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/development/libraries/pico-sdk/default.nix:18:3:
-```
-   |
-18 |   configurePhase = ''
+15 | , pythonOlder
    |   ^
 ```
