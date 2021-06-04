@@ -1,36 +1,90 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] python3Packages.mautrix: 0.8.17 -> 0.9.3
-Date: Fri, 04 Jun 2021 22:31:52 +0000
-Message-ID: <125742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.mautrix: 0.8.17 -> 0.9.3
+Date: Fri, 04 Jun 2021 22:31:53 +0000
+Message-ID: <125742.patch.cc7d76273969@nixpkgs.nixlore.dev>
+In-Reply-To: <125742@nixpkgs.nixlore.dev>
+References: <125742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125742/commits/cc7d76273969606ed65ab8941b398bd0756d3fbe
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.9.3
-
-Change log: https://github.com/tulir/mautrix-python/releases/tag/v0.9.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125742
-base-commit: c11aaff283211929bc1f990f55350be9656e6a8f
+ .../python-modules/mautrix/default.nix        | 42 ++++++++++++++-----
+ 1 file changed, 31 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
+index 6a6e35367331..8db0b42fb169 100644
+--- a/pkgs/development/python-modules/mautrix/default.nix
++++ b/pkgs/development/python-modules/mautrix/default.nix
+@@ -1,28 +1,48 @@
+-{ lib, buildPythonPackage, fetchPypi, aiohttp, pythonOlder
+-, sqlalchemy, ruamel_yaml, CommonMark, lxml
++{ lib
++, aiohttp
++, asyncpg
++, attrs
++, buildPythonPackage
++, CommonMark
++, fetchPypi
++, lxml
++, prometheus_client
++, pycryptodome
++, python_magic
++, python-olm
++, pythonOlder
++, ruamel-yaml
++, sqlalchemy
++, unpaddedbase64
++, yarl
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "mautrix";
+-  version = "0.8.17";
++  version = "0.9.3";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "9a15a8e39f9d0b36c91dfe0f5dd1efc8752cc1d317057840a3dbffd6ee90e068";
++    sha256 = "sha256-pl0juS9bK9Pl+Uk/X375RUq9/w6RQbwL+Jlzj2RN+jU=";
+   };
+ 
+   propagatedBuildInputs = [
+     aiohttp
+-
+-    # defined in optional-requirements.txt
+-    sqlalchemy
+-    ruamel_yaml
++    asyncpg
++    attrs
+     CommonMark
+     lxml
++    prometheus_client
++    pycryptodome
++    python_magic
++    python-olm
++    ruamel-yaml
++    sqlalchemy
++    unpaddedbase64
++    yarl
+   ];
+ 
+-  disabled = pythonOlder "3.7";
+-
+   # no tests available
+   doCheck = false;
+ 
+@@ -30,7 +50,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     homepage = "https://github.com/tulir/mautrix-python";
+-    description = "A Python 3 asyncio Matrix framework.";
++    description = "Python Matrix framework";
+     license = licenses.mpl20;
+     maintainers = with maintainers; [ nyanloutre ma27 ];
+   };
