@@ -1,15 +1,30 @@
-From: "RonanMacF" <RonanMacF@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-colorschemes: Fix source hash
-Date: Fri, 04 Jun 2021 09:49:49 +0000
-Message-ID: <125603.c854541656@nixpkgs.nixlore.dev>
-In-Reply-To: <125603@nixpkgs.nixlore.dev>
-References: <125603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumBeta: 91.0.4472.77 -> 92.0.4515.40
+Date: Fri, 04 Jun 2021 09:52:57 +0000
+Message-ID: <125639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125603#issuecomment-854541656
-X-GitHub-Login: RonanMacF
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125639
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No problem I can provide that, there was been multiple revisions since then. Any recommendations on how I could find it and the exact location of the tarball to provide?
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Added a release notes entry if the change is major or breaking
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125639
+base-commit: b096b6d308ddbb168078343bdbf75f91d0bd27ff
