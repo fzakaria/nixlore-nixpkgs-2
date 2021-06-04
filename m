@@ -1,27 +1,36 @@
-From: "alarsyo" <alarsyo@users.noreply.github.com>
+From: "cidkidnix" <cidkidnix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: nix-gitignore to CommonMark
-Date: Fri, 04 Jun 2021 20:33:39 +0000
-Message-ID: <125702.rc645834514@nixpkgs.nixlore.dev>
-In-Reply-To: <125702.rc645820428@nixpkgs.nixlore.dev>
-References: <125702@nixpkgs.nixlore.dev> <125702.rc645820428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/23] anbox: fixes and upgrades
+Date: Fri, 04 Jun 2021 20:38:58 +0000
+Message-ID: <125600.c854986044@nixpkgs.nixlore.dev>
+In-Reply-To: <125600@nixpkgs.nixlore.dev>
+References: <125600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125702#discussion_r645834514
-X-GitHub-Login: alarsyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125600#issuecomment-854986044
+X-GitHub-Login: cidkidnix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/functions/nix-gitignore.section.md b/doc/functions/nix-gitignore.section.md
-> @@ -0,0 +1,49 @@
-> [...]
-> +These functions are derived from the `Filter` functions by setting the first filter argument to `(_: _: true)`:
-> +
-> +```nix
-> +gitignoreSourcePure = gitignoreFilterSourcePure (_: _: true);
-> +gitignoreSource = gitignoreFilterSource (_: _: true);
-> +```
-> +
-> +Those filter functions accept the same arguments the `builtins.filterSource` function would pass to its filters, thus `fn: gitignoreFilterSourcePure fn ""` should be extensionally equivalent to `filterSource`. The file is blacklisted iff it\'s blacklisted by either your filter or the gitignoreFilter.
+```{ config, pkgs, lib, ... }:
+{
+  config = lib.mkIf config.virtualisation.anbox.enable {
+    boot.kernelPatches = [
+      {
+        name = "ashmem-binder";
+        patch = null;
+        extraConfig = ''
+          ASHMEM y
+          ANDROID y
+          ANDROID_BINDER_IPC y
+          ANDROID_BINDERFS y
+          ANDROID_BINDER_DEVICES binder,hwbinder,vndbinder
+        '';
+      }
+    ];
+  };
+}
+```
+I patched my nixpkgs with this PR, My kernel version is 5.11.21, and the above code snippet is what I have imported as a module to enable the kernel configs
 
-Not sure that make sense in that case though, indeed
+EDIT: The audio issue would be resolved with this PR for anbox https://github.com/anbox/anbox/pull/1034 but it has yet to be merged and I don't know if it ever will
