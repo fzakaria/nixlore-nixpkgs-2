@@ -1,40 +1,17 @@
-From: "Vonfry" <mail@vonfry.name>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] fcitx5-table-extra: 5.0.2 -> 5.0.4
-Date: Fri, 04 Jun 2021 10:06:24 +0000
-Message-ID: <125643.patch.1e20589c4b65@nixpkgs.nixlore.dev>
-In-Reply-To: <125643@nixpkgs.nixlore.dev>
-References: <125643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.Mojolicious: 9.17 -> 9.19
+Date: Fri, 04 Jun 2021 10:08:06 +0000
+Message-ID: <125618.c854553489@nixpkgs.nixlore.dev>
+In-Reply-To: <125618@nixpkgs.nixlore.dev>
+References: <125618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125643/commits/1e20589c4b650c11188e3804b49c5f7ca8370966
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125618#issuecomment-854553489
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7f705f7b0803fe947098dbe03a5b2318d68d761b)
----
- pkgs/tools/inputmethods/fcitx5/fcitx5-table-extra.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Relevant PR for the security fix: https://github.com/mojolicious/mojo/pull/1791
 
-diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-table-extra.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-table-extra.nix
-index 355ac97d8a15..570893c2ade4 100644
---- a/pkgs/tools/inputmethods/fcitx5/fcitx5-table-extra.nix
-+++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-table-extra.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fcitx5-table-extra";
--  version = "5.0.2";
-+  version = "5.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "fcitx";
--    repo = "fcitx5-table-extra";
-+    repo = pname;
-     rev = version;
--    sha256 = "sha256-Bqxdi/rjiTKqHLvVFVcQMjz/I0xxTiBgUIRkZjLuK+M=";
-+    sha256 = "1rhm9jyqxlsgjsn3f5n9jwm5qjcgg87widp0bv1xa9cc23mydrqv";
-   };
- 
-   nativeBuildInputs = [
+Seems to be aimed at increasing the cost of brute forcing the secret by using SHA1->SHA2 and padding the session value. Not sure of the severity, or if there is a practical attack against reasonably strong secrets. I'd say we should backport to stable anyway.
