@@ -1,55 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.certifi: enable tests
-Date: Fri, 04 Jun 2021 09:00:16 +0000
-Message-ID: <125632.patch.19f90b99e745@nixpkgs.nixlore.dev>
-In-Reply-To: <125632@nixpkgs.nixlore.dev>
-References: <125632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opencc: 1.0.6 -> 1.1.2
+Date: Fri, 04 Jun 2021 09:07:07 +0000
+Message-ID: <125606.rc645416052@nixpkgs.nixlore.dev>
+In-Reply-To: <125606.patch.f24621395cb4@nixpkgs.nixlore.dev>
+References: <125606@nixpkgs.nixlore.dev> <125606.patch.f24621395cb4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125632/commits/19f90b99e7451160d3a13a404d5a8194ef60a27a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125606#discussion_r645416052
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/certifi/default.nix        | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/tools/text/opencc/default.nix b/pkgs/tools/text/opencc/default.nix
+> @@ -20,9 +20,6 @@ stdenv.mkDerivation rec {
+>      export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH''${DYLD_LIBRARY_PATH:+:}$(pwd)/src
+>    '';
+>  
+> -  # Parallel building occasionaly fails with: Error copying file "/tmp/nix-build-opencc-1.0.5.drv-0/OpenCC-ver.1.0.5/build/src/libopencc.so.1.0.0" to "/tmp/nix-build-opencc-1.0.5.drv-0/OpenCC-ver.1.0.5/build/src/tools".
 
-diff --git a/pkgs/development/python-modules/certifi/default.nix b/pkgs/development/python-modules/certifi/default.nix
-index 7ca69acb88d2..d0ae968b0bef 100644
---- a/pkgs/development/python-modules/certifi/default.nix
-+++ b/pkgs/development/python-modules/certifi/default.nix
-@@ -1,20 +1,25 @@
- { lib
--, fetchPypi
- , buildPythonPackage
-+, fetchFromGitHub
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "certifi";
--  version = "2021.5.30";
-+  version = "2021.05.30";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "sha256-K792/UMpYBOLPvbdo93gVE8ny/hUbEWOYLrzcZF7qe4=";
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = "python-certifi";
-+    rev = version;
-+    sha256 = "1i4ljsc47iac6kl1w4w6x0qia08s9z394z9lbyzc05pm7y8a3cmj";
-   };
- 
--  pythonImportsCheck = [ "certifi" ];
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
--  dontUseSetuptoolsCheck = true;
-+  pythonImportsCheck = [ "certifi" ];
- 
-   meta = with lib; {
-     homepage = "https://certifi.io/";
+How do you know it doesn't randomly fail anymore?
