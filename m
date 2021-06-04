@@ -1,17 +1,15 @@
-From: "jnetod" <jnetod@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: Service starts up before network; and doesn't shutdown properly
-Date: Thu, 03 Jun 2021 21:49:40 +0000
-Message-ID: <103158.c854203878@nixpkgs.nixlore.dev>
-In-Reply-To: <103158@nixpkgs.nixlore.dev>
-References: <103158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mautrix-telegram: add documentation for setting arbitrary secrets
+Date: Fri, 04 Jun 2021 08:55:54 +0000
+Message-ID: <103347.c854496328@nixpkgs.nixlore.dev>
+In-Reply-To: <103347@nixpkgs.nixlore.dev>
+References: <103347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103158#issuecomment-854203878
-X-GitHub-Login: jnetod
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103347#issuecomment-854496328
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-2 is affecting docker too on 21.05.
-
-https://github.com/containerd/containerd/issues/5502
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
