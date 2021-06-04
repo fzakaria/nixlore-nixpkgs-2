@@ -1,17 +1,28 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] podman: 3.1.2 -> 3.2.1
-Date: Fri, 04 Jun 2021 07:36:24 +0000
-Message-ID: <125598.c854444122@nixpkgs.nixlore.dev>
-In-Reply-To: <125598@nixpkgs.nixlore.dev>
-References: <125598@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlrctl: init at 0.2.1
+Date: Fri, 04 Jun 2021 07:37:55 +0000
+Message-ID: <125579.rc645357967@nixpkgs.nixlore.dev>
+In-Reply-To: <125579.patch.044053e28c51@nixpkgs.nixlore.dev>
+References: <125579@nixpkgs.nixlore.dev> <125579.patch.044053e28c51@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125598#issuecomment-854444122
-X-GitHub-Login: saschagrunert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125579#discussion_r645357967
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll continue with this PR tomorrow and I'll have a dig through the podman code then.
+> diff --git a/pkgs/tools/wayland/wlrctl/default.nix b/pkgs/tools/wayland/wlrctl/default.nix
+> @@ -0,0 +1,25 @@
+> [...]
+> +    description = "Command line utility for miscellaneous wlroots Wayland extensions";
+> +    homepage = "https://git.sr.ht/~brocellous/wlrctl";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ puffnfresh artturin ];
+> +    platforms = platforms.linux;
+> +  };
+> +}
+> +
 
-Thank you! I expect that podman falls back to the internal seccomp profile (struct) if the file is not present on disk. So maybe this is a real regression, yes.
+```suggestion
+```
