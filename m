@@ -1,17 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-next] ngrok-2: fix aarch64-darwin logic
-Date: Sat, 05 Jun 2021 23:54:02 +0000
-Message-ID: <125842.r676815623@nixpkgs.nixlore.dev>
-In-Reply-To: <125842@nixpkgs.nixlore.dev>
-References: <125842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stochas: 1.3.4 -> 1.3.5
+Date: Sat, 05 Jun 2021 23:54:53 +0000
+Message-ID: <125852.merged.1622937293@nixpkgs.nixlore.dev>
+In-Reply-To: <125852@nixpkgs.nixlore.dev>
+References: <125852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125842#pullrequestreview-676815623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125852
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 5045c93440b5db6354755104d928437a7bb36425.
