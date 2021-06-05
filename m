@@ -1,36 +1,64 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] curl: add patch for CVE-2021-22898
-Date: Sat, 05 Jun 2021 18:38:51 +0000
-Message-ID: <125831@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] curl: add patch for CVE-2021-22898
+Date: Sat, 05 Jun 2021 18:38:52 +0000
+Message-ID: <125831.patch.a6c1c29e7a9e@nixpkgs.nixlore.dev>
+In-Reply-To: <125831@nixpkgs.nixlore.dev>
+References: <125831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125831/commits/a6c1c29e7a9ef9c96e225bc8045a3ed6ebd916b6
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2021-22898
-
-Partial backport of #124982, omitting CVE-2021-22897 and CVE-2021-22901 fixes because 7.74.0 isn't vulnerable to these.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(partial cherry-pick of commit 742c60f6f839e23822d29b668071baa653253656)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125831
-base-commit: f3786c31af039c3177f2bfe8cdd817e1f063a635
+ .../networking/curl/CVE-2021-22898.patch      | 25 +++++++++++++++++++
+ pkgs/tools/networking/curl/default.nix        |  1 +
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/tools/networking/curl/CVE-2021-22898.patch
+
+diff --git a/pkgs/tools/networking/curl/CVE-2021-22898.patch b/pkgs/tools/networking/curl/CVE-2021-22898.patch
+new file mode 100644
+index 000000000000..ea4d2cb37e87
+--- /dev/null
++++ b/pkgs/tools/networking/curl/CVE-2021-22898.patch
+@@ -0,0 +1,25 @@
++From 39ce47f219b09c380b81f89fe54ac586c8db6bde Mon Sep 17 00:00:00 2001
++From: Harry Sintonen <sintonen@iki.fi>
++Date: Fri, 7 May 2021 13:09:57 +0200
++Subject: [PATCH] telnet: check sscanf() for correct number of matches
++
++CVE-2021-22898
++
++Bug: https://curl.se/docs/CVE-2021-22898.html
++---
++ lib/telnet.c | 2 +-
++ 1 file changed, 1 insertion(+), 1 deletion(-)
++
++diff --git a/lib/telnet.c b/lib/telnet.c
++index 26e0658ba9cc..fdd137fb0c04 100644
++--- a/lib/telnet.c
+++++ b/lib/telnet.c
++@@ -922,7 +922,7 @@ static void suboption(struct Curl_easy *data)
++         size_t tmplen = (strlen(v->data) + 1);
++         /* Add the variable only if it fits */
++         if(len + tmplen < (int)sizeof(temp)-6) {
++-          if(sscanf(v->data, "%127[^,],%127s", varname, varval)) {
+++          if(sscanf(v->data, "%127[^,],%127s", varname, varval) == 2) {
++             msnprintf((char *)&temp[len], sizeof(temp) - len,
++                       "%c%s%c%s", CURL_NEW_ENV_VAR, varname,
++                       CURL_NEW_ENV_VALUE, varval);
+diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
+index 99a92891db2f..88cd75f3fd93 100644
+--- a/pkgs/tools/networking/curl/default.nix
++++ b/pkgs/tools/networking/curl/default.nix
+@@ -47,6 +47,7 @@ stdenv.mkDerivation rec {
+   patches = [
+     ./7.74.0-CVE-2021-22876.patch
+     ./7.74.0-CVE-2021-22890.patch
++    ./CVE-2021-22898.patch
+   ];
+ 
+   outputs = [ "bin" "dev" "out" "man" "devdoc" ];
