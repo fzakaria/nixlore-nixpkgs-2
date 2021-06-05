@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: Fix mysql alias deprecation breakage
-Date: Sat, 05 Jun 2021 17:11:47 +0000
-Message-ID: <125699.c855268277@nixpkgs.nixlore.dev>
-In-Reply-To: <125699@nixpkgs.nixlore.dev>
-References: <125699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgmatic: 1.5.12 -> 1.5.13
+Date: Sat, 05 Jun 2021 17:13:51 +0000
+Message-ID: <125709.merged.1622913231@nixpkgs.nixlore.dev>
+In-Reply-To: <125709@nixpkgs.nixlore.dev>
+References: <125709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125699#issuecomment-855268277
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125709
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #125821 for `release-21.05`.
+Merged into master as 0971ad1746489626217005b3c87ba7642e69e1a0.
