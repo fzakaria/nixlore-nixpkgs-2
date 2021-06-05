@@ -1,184 +1,22 @@
-From: "Babbaj" <babbaj45@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] depotdownloader: init at 2.4.1
-Date: Sat, 05 Jun 2021 18:53:11 +0000
-Message-ID: <125833.patch.b03b73c87988@nixpkgs.nixlore.dev>
-In-Reply-To: <125833@nixpkgs.nixlore.dev>
-References: <125833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.sphinxcontrib-excel-table: init at 1.0.8
+Date: Sat, 05 Jun 2021 18:53:56 +0000
+Message-ID: <125718.c855281167@nixpkgs.nixlore.dev>
+In-Reply-To: <125718@nixpkgs.nixlore.dev>
+References: <125718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125833/commits/b03b73c879884781134c2a28e68dad0de008197f
-X-GitHub-Login: babbaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125718#issuecomment-855281167
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/depotdownloader/default.nix | 49 ++++++++++++
- pkgs/tools/misc/depotdownloader/deps.nix    | 88 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 3 files changed, 139 insertions(+)
- create mode 100644 pkgs/tools/misc/depotdownloader/default.nix
- create mode 100644 pkgs/tools/misc/depotdownloader/deps.nix
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/tools/misc/depotdownloader/default.nix b/pkgs/tools/misc/depotdownloader/default.nix
-new file mode 100644
-index 000000000000..384234f1f9c2
---- /dev/null
-+++ b/pkgs/tools/misc/depotdownloader/default.nix
-@@ -0,0 +1,49 @@
-+{ stdenv, lib, fetchFromGitHub, fetchurl, linkFarmFromDrvs, makeWrapper
-+,  dotnet-sdk_5, dotnetPackages
-+}:
-+
-+let
-+  fetchNuGet = {name, version, sha256}: fetchurl {
-+    name = "nuget-${name}-${version}.nupkg";
-+    url = "https://www.nuget.org/api/v2/package/${name}/${version}";
-+    inherit sha256;
-+  };
-+  deps = import ./deps.nix fetchNuGet;
-+in
-+stdenv.mkDerivation rec {
-+  pname = "depotdownloader";
-+  version = "2.4.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "SteamRE";
-+    repo = "DepotDownloader";
-+    rev = "DepotDownloader_${version}";
-+    sha256 = "1ldwda7wyvzqvqv1wshvqvqaimlm0rcdzhy9yn5hvxyswc0jxirr";
-+  };
-+
-+  nativeBuildInputs = [ dotnet-sdk_5 dotnetPackages.Nuget makeWrapper ];
-+
-+  buildPhase = ''
-+    export DOTNET_CLI_TELEMETRY_OPTOUT=1
-+    export DOTNET_NOLOGO=1
-+    export HOME=$TMP/home
-+
-+    nuget sources Add -Name tmpsrc -Source $TMP/nuget
-+    nuget init ${linkFarmFromDrvs "deps" deps} $TMP/nuget
-+
-+    dotnet restore --source $TMP/nuget DepotDownloader/DepotDownloader.csproj
-+    dotnet publish --no-restore -c Release --output $out
-+  '';
-+
-+  installPhase = ''
-+    makeWrapper ${dotnet-sdk_5}/bin/dotnet $out/bin/$pname \
-+      --add-flags $out/DepotDownloader.dll
-+  '';
-+
-+  meta = with lib; {
-+    description = "Steam depot downloader utilizing the SteamKit2 library.";
-+    license = licenses.gpl2Only;
-+    maintainers = [ maintainers.babbaj ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" ];
-+  };
-+}
-diff --git a/pkgs/tools/misc/depotdownloader/deps.nix b/pkgs/tools/misc/depotdownloader/deps.nix
-new file mode 100644
-index 000000000000..6f061186f826
---- /dev/null
-+++ b/pkgs/tools/misc/depotdownloader/deps.nix
-@@ -0,0 +1,88 @@
-+fetchNuGet:
-+[
-+  (fetchNuGet {
-+    name = "protobuf-net";
-+    version = "3.0.101";
-+    sha256 = "0594qckbc0lh61sw74ihaq4qmvf1lf133vfa88n443mh7lxm2fwf";
-+  })
-+  (fetchNuGet {
-+    name = "SteamKit2";
-+    version = "2.4.0-Alpha.2";
-+    sha256 = "1r6chqdp912pr8f8d7px2vp4y1ydx0kida7d5a1hbf6b7acnsg7d";
-+  })
-+  (fetchNuGet {
-+    name = "protobuf-net.Core";
-+    version = "3.0.101";
-+    sha256 = "1kvn9rnm6f0jxs0s9scyyx2f2p8rk03qzc1f6ijv1g6xgkpxkq1m";
-+  })
-+  (fetchNuGet {
-+    name = "Microsoft.NETCore.App";
-+    version = "2.0.0";
-+    sha256 = "0j8xkssrashyxrmdraci6kmj2gdrdxb0z61jwnzf1r9r2kqrd7d2";
-+  })
-+  (fetchNuGet {
-+    name = "Microsoft.NETCore.DotNetAppHost";
-+    version = "2.0.0";
-+    sha256 = "0yixdk1rslbznrl50d6pyhg50xxr6jbfb1qpy2yd8xv44s4shgwd";
-+  })
-+  (fetchNuGet {
-+    name = "Microsoft.NETCore.DotNetHostPolicy";
-+    version = "2.0.0";
-+    sha256 = "1zz9yfzcvcai4il78s3phjp1hryib2zk3w2r16v3fxm2yllssyaf";
-+  })
-+  (fetchNuGet {
-+    name = "Microsoft.NETCore.DotNetHostResolver";
-+    version = "2.0.0";
-+    sha256 = "0xy45xqmdqz7r6v0g8m7c1rp761ghavjl8nzxiyrpbp0wccxl3xb";
-+  })
-+  (fetchNuGet {
-+    name = "Microsoft.NETCore.Platforms";
-+    version = "5.0.0";
-+    sha256 = "0mwpwdflidzgzfx2dlpkvvnkgkr2ayaf0s80737h4wa35gaj11rc";
-+  })
-+  (fetchNuGet {
-+    name = "Microsoft.Win32.Registry";
-+    version = "5.0.0";
-+    sha256 = "102hvhq2gmlcbq8y2cb7hdr2dnmjzfp2k3asr1ycwrfacwyaak7n";
-+  })
-+  (fetchNuGet {
-+    name = "NETStandard.Library";
-+    version = "2.0.0";
-+    sha256 = "1bc4ba8ahgk15m8k4nd7x406nhi0kwqzbgjk2dmw52ss553xz7iy";
-+  })
-+  (fetchNuGet {
-+    name = "System.Collections.Immutable";
-+    version = "1.7.1";
-+    sha256 = "1nh4nlxfc7lbnbl86wwk1a3jwl6myz5j6hvgh5sp4krim9901hsq";
-+  })
-+  (fetchNuGet {
-+    name = "System.Memory";
-+    version = "4.5.4";
-+    sha256 = "14gbbs22mcxwggn0fcfs1b062521azb9fbb7c113x0mq6dzq9h6y";
-+  })
-+  (fetchNuGet {
-+    name = "System.Reflection.Emit";
-+    version = "4.7.0";
-+    sha256 = "121l1z2ypwg02yz84dy6gr82phpys0njk7yask3sihgy214w43qp";
-+  })
-+  (fetchNuGet {
-+    name = "System.Reflection.Emit.Lightweight";
-+    version = "4.7.0";
-+    sha256 = "0mbjfajmafkca47zr8v36brvknzks5a7pgb49kfq2d188pyv6iap";
-+  })
-+  (fetchNuGet {
-+    name = "System.Runtime.CompilerServices.Unsafe";
-+    version = "4.5.3";
-+    sha256 = "1afi6s2r1mh1kygbjmfba6l4f87pi5sg13p4a48idqafli94qxln";
-+  })
-+  (fetchNuGet {
-+    name = "System.Security.AccessControl";
-+    version = "5.0.0";
-+    sha256 = "17n3lrrl6vahkqmhlpn3w20afgz09n7i6rv0r3qypngwi7wqdr5r";
-+  })
-+  (fetchNuGet {
-+    name = "System.Security.Principal.Windows";
-+    version = "5.0.0";
-+    sha256 = "1mpk7xj76lxgz97a5yg93wi8lj0l8p157a5d50mmjy3gbz1904q8";
-+  })
-+]
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ffbfb108c9db..c55a258c73b7 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30326,6 +30326,8 @@ in
- 
-   darling-dmg = callPackage ../tools/filesystems/darling-dmg { };
- 
-+  depotdownloader = callPackage ../tools/misc/depotdownloader { };
-+
-   desmume = callPackage ../misc/emulators/desmume { inherit (pkgs.gnome2) gtkglext libglade; };
- 
-   dbacl = callPackage ../tools/misc/dbacl { };
+Result of `nixpkgs-review pr 125718` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- python38Packages.sphinxcontrib-excel-table
+- python39Packages.sphinxcontrib-excel-table
