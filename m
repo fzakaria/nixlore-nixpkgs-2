@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_maintainers/=E2=80=A6/regenerate-hackage-packages.s?= =?utf-8?q?h:_overrideable_hackage2nix?=
-Date: Sat, 05 Jun 2021 14:10:20 +0000
-Message-ID: <125798@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_maintainers/=E2=80=A6/regenerate-hackage-packages.s?= =?utf-8?q?h:_overrideable_hackage2nix?=
+Date: Sat, 05 Jun 2021 14:10:21 +0000
+Message-ID: <125798.patch.92abae412cdf@nixpkgs.nixlore.dev>
+In-Reply-To: <125798@nixpkgs.nixlore.dev>
+References: <125798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125798/commits/92abae412cdf49ddf87e7ef34f876ada7bf4ba2b
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,25 +15,29 @@ Content-Transfer-Encoding: 8bit
 Allow setting the HACKAGE2NIX environment variable to change the
 hackage2nix the script uses to an absolute path to a local build. Useful
 to test local changes in a realistic environment.
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125798
-base-commit: 24a4c65ca97e8f474e7af35c67fb1fce5a1c1f55
+ maintainers/scripts/haskell/regenerate-hackage-packages.sh | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
+index 1effa5e2596c..e7f91f2d79d1 100755
+--- a/maintainers/scripts/haskell/regenerate-hackage-packages.sh
++++ b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
+@@ -14,6 +14,8 @@
+ 
+ set -euo pipefail
+ 
++HACKAGE2NIX="${HACKAGE2NIX:-hackage2nix}"
++
+ # To prevent hackage2nix fails because of encoding.
+ # See: https://github.com/NixOS/nixpkgs/pull/122023
+ export LC_ALL=C.UTF-8
+@@ -23,7 +25,7 @@ unpacked_hackage="$(nix-build -E "$extraction_derivation" --no-out-link)"
+ config_dir=pkgs/development/haskell-modules/configuration-hackage2nix
+ 
+ echo "Starting hackage2nix to regenerate pkgs/development/haskell-modules/hackage-packages.nix ..."
+-hackage2nix \
++"$HACKAGE2NIX" \
+    --hackage "$unpacked_hackage" \
+    --preferred-versions <(for n in "$unpacked_hackage"/*/preferred-versions; do cat "$n"; echo; done) \
+    --nixpkgs "$PWD" \
