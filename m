@@ -1,45 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-software: 40.1 -> 40.2
-Date: Sat, 05 Jun 2021 09:52:15 +0000
-Message-ID: <125771.r676767295@nixpkgs.nixlore.dev>
-In-Reply-To: <125771@nixpkgs.nixlore.dev>
-References: <125771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild: document override-input
+Date: Sat, 05 Jun 2021 09:54:02 +0000
+Message-ID: <125776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125771#pullrequestreview-676767295
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125776
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
 
-[Changes](https://ftp.gnome.org/pub/GNOME/sources/gnome-software/40/gnome-software-40.2.news) look okay:
+###### Things done
 
-> #### Version 40.2
-> 
-> Released: 2021-06-04
-> 
-> This is a stable release with the following changes:
-> * Avoid spurious polkit prompts by the PackageKit plugin for background operations
-> * Handle NULL OS name or version
-> * Fix a crash related to version history gathering
-> * Fix a crash when a Flatpak component had been renamed
-> * Improve error reporting when low on disk space for Flatpak
-> * Fix a deadlock after Flatpak changes from the command line
-> * Fix list of alternative application sources to not show duplicates
-> * Fix application icon loading for already cached icons
-> * Fix crash loading empty DEP-11 data
-> * Fix update of related Flatpak runtimes
-> * Fix automatic download of pending updates
-> * Consider only critical updates as important
-> 
-> Translation updates:
-> * Basque
-> * Bokmål, Norwegian
-> * Catalan
-> * Friulian
-> * Occitan (post 1500)
->
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125776
+base-commit: 91a247a1f0346a653a025e391527287ec786b0c2
