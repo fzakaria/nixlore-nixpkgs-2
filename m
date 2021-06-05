@@ -1,15 +1,15 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] anbox: fixes and upgrades
-Date: Sat, 05 Jun 2021 07:35:31 +0000
-Message-ID: <125600.c855199494@nixpkgs.nixlore.dev>
-In-Reply-To: <125600@nixpkgs.nixlore.dev>
-References: <125600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pam_u2f: 1.1.0 -> 1.1.1
+Date: Sat, 05 Jun 2021 07:35:56 +0000
+Message-ID: <125566.c855199530@nixpkgs.nixlore.dev>
+In-Reply-To: <125566@nixpkgs.nixlore.dev>
+References: <125566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125600#issuecomment-855199494
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125566#issuecomment-855199530
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pushed new version with `android-tools`, if you want to pick that. Also about testing multiple kernel versions, I figure the test is more to make sure anbox package keeps working, an older kernel will not likely break this I think.
+Thanks for the test, I updated the patch to add your solution.
