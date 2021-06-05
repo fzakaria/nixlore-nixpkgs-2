@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fcitx5: autostart with xserver
-Date: Sat, 05 Jun 2021 16:06:13 +0000
-Message-ID: <125303.merged.1622909173@nixpkgs.nixlore.dev>
-In-Reply-To: <125303@nixpkgs.nixlore.dev>
-References: <125303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocaml: update meta.description
+Date: Sat, 05 Jun 2021 16:47:18 +0000
+Message-ID: <125507.r676793968@nixpkgs.nixlore.dev>
+In-Reply-To: <125507@nixpkgs.nixlore.dev>
+References: <125507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125303
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125507#pullrequestreview-676793968
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9751baf8daa158d99ee1bc63604eb3b9d9fea71c.
+Approved.
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
