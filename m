@@ -1,17 +1,19 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-21.05] lightworks: 14.0.0 -> 2021.2
-Date: Sat, 05 Jun 2021 08:26:15 +0000
-Message-ID: <125720.r676762234@nixpkgs.nixlore.dev>
-In-Reply-To: <125720@nixpkgs.nixlore.dev>
-References: <125720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twtxt: reinit at 1.2.3
+Date: Sat, 05 Jun 2021 08:28:48 +0000
+Message-ID: <125764.c855205579@nixpkgs.nixlore.dev>
+In-Reply-To: <125764@nixpkgs.nixlore.dev>
+References: <125764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125720#pullrequestreview-676762234
-X-GitHub-Login: vojta001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125764#issuecomment-855205579
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 125764` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Oh no, wait, after some more testing, I found out the sound does not always work. Let me have a look
+  1 package built:
+
+- twtxt
