@@ -1,31 +1,36 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.cairo2: 0.6.1 -> 0.6.2
-Date: Sat, 05 Jun 2021 19:59:49 +0000
-Message-ID: <125841@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/27] linux/hardened/patches/5.10: 5.10.37-hardened1 -> 5.10.39-hardened1
+Date: Sat, 05 Jun 2021 19:59:50 +0000
+Message-ID: <125840.patch.0845a2388218@nixpkgs.nixlore.dev>
+In-Reply-To: <125840@nixpkgs.nixlore.dev>
+References: <125840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125841
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125840/commits/0845a2388218615d86fe09ebb46ee9441f078d39
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit f8df946b8b6b37a6d05d9cac7728709593c774ae)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125841
-base-commit: 6d84e50b1989ac38c332cfd682660527c2c0cc65
+ pkgs/os-specific/linux/kernel/hardened/patches.json | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
+index 0ef029650689..4da8c0ba1e63 100644
+--- a/pkgs/os-specific/linux/kernel/hardened/patches.json
++++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
+@@ -13,9 +13,9 @@
+     },
+     "5.10": {
+         "extra": "-hardened1",
+-        "name": "linux-hardened-5.10.37-hardened1.patch",
+-        "sha256": "16bmvb6w55bdcd3nfz1ixwp081gcyx0hq885i0ixjnjz7n5q80wq",
+-        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.37-hardened1/linux-hardened-5.10.37-hardened1.patch"
++        "name": "linux-hardened-5.10.39-hardened1.patch",
++        "sha256": "1i58jdmahb43zxhag0m8fb51i4j0s3c6vicnypyxlcky5mawv8bl",
++        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.10.39-hardened1/linux-hardened-5.10.39-hardened1.patch"
+     },
+     "5.11": {
+         "extra": "-hardened1",
