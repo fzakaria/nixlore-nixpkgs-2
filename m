@@ -1,23 +1,28 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: hashedMirrors are trusted return correct data
-Date: Sat, 05 Jun 2021 14:26:08 +0000
-Message-ID: <125792.c855247810@nixpkgs.nixlore.dev>
-In-Reply-To: <125792@nixpkgs.nixlore.dev>
-References: <125792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/test-driver: Run commands with pipefail set
+Date: Sat, 05 Jun 2021 14:28:26 +0000
+Message-ID: <125683.rc645997251@nixpkgs.nixlore.dev>
+In-Reply-To: <125683.patch.b7749c76715b@nixpkgs.nixlore.dev>
+References: <125683@nixpkgs.nixlore.dev> <125683.patch.b7749c76715b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125792#issuecomment-855247810
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125683#discussion_r645997251
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> except in the sub-case where people copy the hash from somewhere and make it build (and fail) to obtain the correct hash.
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -441,7 +441,7 @@ def require_unit_state(self, unit: str, require_state: str = "active") -> None:
+>      def execute(self, command: str) -> Tuple[int, str]:
+>          self.connect()
+>  
+> -        out_command = "( {} ); echo '|!=EOF' $?\n".format(command)
+> +        out_command = "( set -o pipefail; {} ); echo '|!=EOF' $?\n".format(command)
 
-In my issue, tarballs.nixos.org *doesn't* have the hash in question but returns data anyways because it's been intercepted.
+```suggestion
+        out_command = "( set -euo pipefail; {} ); echo '|!=EOF' $?\n".format(command)
+```
 
-This would be even more problematic in the use-case you're describing because you'd get the hash of the bogus data at the end and be even more confused.
-
-***
-
-In the other issue efficiency was quoted as a downside to verifying the hashedMirror's content but couldn't we hash while downloading (e.g. `curl $url | tee $out | sha256sum`)? This way it'd be done concurrently and shouldn't impact much of anything.
+Besides `false | echo ok`, I would expect `false; echo ok` and `echo $undefined` to fail.
+Optional variables (unlikely in this use case) can still be used via `${undefined:-}` if necessary.
