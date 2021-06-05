@@ -1,24 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vgmstream: init at r1050-3738-g7cfa1f29
-Date: Sat, 05 Jun 2021 21:32:10 +0000
-Message-ID: <125492.rc646038377@nixpkgs.nixlore.dev>
-In-Reply-To: <125492.rc644847897@nixpkgs.nixlore.dev>
-References: <125492@nixpkgs.nixlore.dev> <125492.rc644847897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.python-redis-lock: fix build on darwin
+Date: Sat, 05 Jun 2021 21:32:18 +0000
+Message-ID: <125460.c855298490@nixpkgs.nixlore.dev>
+In-Reply-To: <125460@nixpkgs.nixlore.dev>
+References: <125460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125492#discussion_r646038377
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125460#issuecomment-855298490
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/vgmstream/default.nix b/pkgs/applications/audio/vgmstream/default.nix
-> @@ -0,0 +1,36 @@
-> +{ stdenv, lib, fetchFromGitHub, cmake, pkg-config
-> +, mpg123, ffmpeg, libvorbis, libao, jansson
-> +}:
-> +stdenv.mkDerivation rec {
-> +  pname   = "vgmstream";
-> +  version = "r1050-3738-g7cfa1f29";
+I guess this is a fundamental problem with the darwin sandbox, but this still fails for me when both packages (3.8 and 3.9) are built in parallel, because their test redis servers are competing for the same port number. They build successfully if built one after the other. Otherwise we get
 
-Maybe you want to ask upstream how they think this should be packaged and updated because I have no good idea right now.
+```
+ # Opening Unix socket: bind: Address already in use
+```
+
+This is on macos 10.15.
