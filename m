@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AMI release for 21.05
-Date: Sat, 05 Jun 2021 22:59:52 +0000
-Message-ID: <125808.c855307323@nixpkgs.nixlore.dev>
-In-Reply-To: <125808@nixpkgs.nixlore.dev>
-References: <125808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.ocaml-version: 3.0.0 -> 3.1.0
+Date: Sat, 05 Jun 2021 23:00:12 +0000
+Message-ID: <125864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125808#issuecomment-855307323
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125864
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is there not a way that we could just do this in CI?
+ocamlPackages.ocaml-version: 3.0.0 -> 3.1.0
 
-I'm assuming the issue is secret management
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125864
+base-commit: 747026d66b70982eb18d4381a2511f2e2f52e054
