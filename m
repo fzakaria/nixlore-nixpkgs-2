@@ -1,40 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiomultiprocess: disable failing tests
-Date: Sat, 05 Jun 2021 02:00:48 +0000
-Message-ID: <125749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiomultiprocess: disable failing tests
+Date: Sat, 05 Jun 2021 02:00:49 +0000
+Message-ID: <125749.patch.c8261a34f80d@nixpkgs.nixlore.dev>
+In-Reply-To: <125749@nixpkgs.nixlore.dev>
+References: <125749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125749/commits/c8261a34f80d67223589a498bc0acd4713ab21b3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 These tests fail from time to time and bring the whole test suite to a
 timeout.
 
 https://github.com/omnilib/aiomultiprocess/issues/97
-
-Times out on release-21.05 as well, so requesting a backport.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125749
-base-commit: afdb5675a180f347bfa8ae909d4e419fb8b151bd
+ .../python-modules/aiomultiprocess/default.nix            | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/pkgs/development/python-modules/aiomultiprocess/default.nix b/pkgs/development/python-modules/aiomultiprocess/default.nix
+index 7b84996a1c91..6403f396eaac 100644
+--- a/pkgs/development/python-modules/aiomultiprocess/default.nix
++++ b/pkgs/development/python-modules/aiomultiprocess/default.nix
+@@ -24,6 +24,14 @@ buildPythonPackage rec {
+   checkInputs = [ pytestCheckHook ];
+ 
+   pytestFlagsArray = [ "aiomultiprocess/tests/*.py" ];
++
++  disabledTests = [
++    # tests are flaky and make the whole test suite time out
++    "test_pool_worker_exceptions"
++    "test_pool_worker_max_tasks"
++    "test_pool_worker_stop"
++  ];
++
+   pythonImportsCheck = [ "aiomultiprocess" ];
+ 
+   meta = with lib; {
