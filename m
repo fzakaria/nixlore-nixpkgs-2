@@ -1,36 +1,50 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] wireshark: 3.4.5 -> 3.4.6
-Date: Sat, 05 Jun 2021 14:21:15 +0000
-Message-ID: <125799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wireshark: 3.4.5 -> 3.4.6
+Date: Sat, 05 Jun 2021 14:21:16 +0000
+Message-ID: <125799.patch.4e07629d1f44@nixpkgs.nixlore.dev>
+In-Reply-To: <125799@nixpkgs.nixlore.dev>
+References: <125799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125799/commits/4e07629d1f44e0fe4f4d0da59de541e58ba4cb91
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://nvd.nist.gov/vuln/detail/CVE-2021-22207
-
-Backport of #125645
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://www.wireshark.org/docs/relnotes/wireshark-3.4.6.html
+(cherry picked from commit 15974f58b8c216cf268f8c2302b036db701b31cd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125799
-base-commit: f1e16420c3a9183c38485db123638370b7cbd80f
+ pkgs/applications/networking/sniffers/wireshark/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/sniffers/wireshark/default.nix b/pkgs/applications/networking/sniffers/wireshark/default.nix
+index 3cf96254b932..70ac68ef5332 100644
+--- a/pkgs/applications/networking/sniffers/wireshark/default.nix
++++ b/pkgs/applications/networking/sniffers/wireshark/default.nix
+@@ -10,7 +10,7 @@ assert withQt  -> qt5  != null;
+ with stdenv.lib;
+ 
+ let
+-  version = "3.4.5";
++  version = "3.4.6";
+   variant = if withQt then "qt" else "cli";
+   pcap = libpcap.override { withBluez = stdenv.isLinux; };
+ 
+@@ -21,7 +21,7 @@ in stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://www.wireshark.org/download/src/all-versions/wireshark-${version}.tar.xz";
+-    sha256 = "sha256-3hqv0QCh4SB8hQ0YDpfdkauNoPXra+7FRfclzbFF0zM=";
++    sha256 = "0a26kcj3n1a2kw1f3fc6s1x3rw3f3bj2cq6rp7k0kc4ciwh7i9hj";
+   };
+ 
+   cmakeFlags = [
+@@ -96,6 +96,7 @@ in stdenv.mkDerivation {
+ 
+   meta = with stdenv.lib; {
+     homepage = "https://www.wireshark.org/";
++    changelog = "https://www.wireshark.org/docs/relnotes/wireshark-${version}.html";
+     description = "Powerful network protocol analyzer";
+     license = licenses.gpl2Plus;
+ 
