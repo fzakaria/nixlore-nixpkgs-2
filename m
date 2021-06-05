@@ -1,24 +1,19 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/minio: replace deprecated variables
-Date: Fri, 04 Jun 2021 21:28:45 +0000
-Message-ID: <123834.rc645866124@nixpkgs.nixlore.dev>
-In-Reply-To: <123834.rc637167163@nixpkgs.nixlore.dev>
-References: <123834@nixpkgs.nixlore.dev> <123834.rc637167163@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jun 2021 02:35:01 +0000
+Message-ID: <123834.r676742431@nixpkgs.nixlore.dev>
+In-Reply-To: <123834@nixpkgs.nixlore.dev>
+References: <123834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123834#discussion_r645866124
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123834#pullrequestreview-676742431
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/minio.nix b/nixos/modules/services/web-servers/minio.nix
-> @@ -69,6 +70,17 @@ in
->        type = types.package;
->        description = "Minio package to use.";
->      };
-> +
-> +    extraConfig = mkOption {
-> +        type = types.attrsOf types.str;
+Approved.
 
-No longer relevant
+LGTM :+1:
+
+Reviewed-by: aanderse <aanderse@users.noreply.github.com>
