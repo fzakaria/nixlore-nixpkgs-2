@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astc-encoder: 2.5 -> 3.0
-Date: Sat, 05 Jun 2021 14:30:10 +0000
-Message-ID: <125499.merged.1622903410@nixpkgs.nixlore.dev>
-In-Reply-To: <125499@nixpkgs.nixlore.dev>
-References: <125499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ponyc: 0.38.3 -> 0.41.1
+Date: Sat, 05 Jun 2021 14:38:14 +0000
+Message-ID: <125432.rc645998347@nixpkgs.nixlore.dev>
+In-Reply-To: <125432.rc645391509@nixpkgs.nixlore.dev>
+References: <125432@nixpkgs.nixlore.dev> <125432.rc645391509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125432#discussion_r645998347
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49dc8305f9be39552a9066ad03ba7240bbbcba3c.
+> diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+> @@ -24,32 +24,31 @@ stdenv.mkDerivation (rec {
+> [...]
+> +    url = "https://github.com/google/benchmark/archive/v1.5.2.tar.gz";
+> +    sha256 = "033hgsc76bcii1gwd8hdc7z1iqdnggk4f8cq0hzh98dsjsvxmjyw";
+>    };
+>  
+>    nativeBuildInputs = [ cmake makeWrapper which ];
+>    buildInputs = [ libxml2 z3 ];
+> -  propagatedBuildInputs = [ cc ];
+> +  propagatedBuildInputs = [ ];
+
+I think you did not push it.
