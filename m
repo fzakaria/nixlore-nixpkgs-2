@@ -1,39 +1,37 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "xfnw" <xfnw@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 016/100] python3Packages.smhi-pkg: 1.0.14 -> 1.0.15
-Date: Sat, 05 Jun 2021 14:43:23 +0000
-Message-ID: <125801.patch.efbb010dfb12@nixpkgs.nixlore.dev>
+Subject: [PATCH 017/100] catgirl: 1.7 -> 1.8
+Date: Sat, 05 Jun 2021 14:43:24 +0000
+Message-ID: <125801.patch.e57ea488f9a1@nixpkgs.nixlore.dev>
 In-Reply-To: <125801@nixpkgs.nixlore.dev>
 References: <125801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125801/commits/efbb010dfb12df315b7837e786faee68ab1bf4d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125801/commits/e57ea488f9a1a729943ea332757c67d0aa442e63
 X-GitHub-Login: jwoudenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ebbc5a8728ac7002e9f86a0dfdbb660d50f6d689)
+(cherry picked from commit 645446afa518ac7ef939bab4393d74d8bf24a7e2)
 ---
- pkgs/development/python-modules/smhi-pkg/default.nix | 4 ++--
+ pkgs/applications/networking/irc/catgirl/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/smhi-pkg/default.nix b/pkgs/development/python-modules/smhi-pkg/default.nix
-index 3308697cf549..f6693da46be7 100644
---- a/pkgs/development/python-modules/smhi-pkg/default.nix
-+++ b/pkgs/development/python-modules/smhi-pkg/default.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/applications/networking/irc/catgirl/default.nix b/pkgs/applications/networking/irc/catgirl/default.nix
+index afc308039de1..d2e8e93d8534 100644
+--- a/pkgs/applications/networking/irc/catgirl/default.nix
++++ b/pkgs/applications/networking/irc/catgirl/default.nix
+@@ -2,11 +2,11 @@
  
- buildPythonPackage rec {
-   pname = "smhi-pkg";
--  version = "1.0.14";
-+  version = "1.0.15";
+ stdenv.mkDerivation rec {
+   pname = "catgirl";
+-  version = "1.7";
++  version = "1.8";
  
-   src = fetchFromGitHub {
-     owner = "joysoftware";
-     repo = "pypi_smhi";
-     rev = version;
--    sha256 = "186xwrg3hvr0hszq2kxvygd241q2sp11gfk6mwj9z4zqywwfcbn3";
-+    sha256 = "sha256-tBNmfn2hBkS36B9zKDP+TgqeumbgzBVDiJ5L54RaSc8=";
+   src = fetchurl {
+     url = "https://git.causal.agency/catgirl/snapshot/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-3shSdeq4l6Y5DEJZEVMHAngp6vjnkPjzpLpcp407X/0=";
++    sha256 = "0svpd2nqsr55ac98vczyhihs6pvgw7chspf6bdlwl98gch39dxif";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [ ctags pkg-config ];
