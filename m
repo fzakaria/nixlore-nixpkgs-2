@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] postgresql_11: 11.11 -> 11.12
-Date: Sat, 05 Jun 2021 17:09:31 +0000
-Message-ID: <125820.patch.8d97696b861f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] postgresql_10: 10.16 -> 10.17
+Date: Sat, 05 Jun 2021 17:09:32 +0000
+Message-ID: <125820.patch.731e67c87146@nixpkgs.nixlore.dev>
 In-Reply-To: <125820@nixpkgs.nixlore.dev>
 References: <125820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125820/commits/8d97696b861f88eb1932d81adcc92f5ebc488e2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125820/commits/731e67c87146fdf826bee1a2fc14d2853f8b9888
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2021-32027, CVE-2021-32028, CVE-2021-32029
-(cherry picked from commit daedf20fa605c859a3c4b4c60d1ad0ba88261d4e)
+Fixes: CVE-2021-32027, CVE-2021-32028
+(cherry picked from commit 376197bc5e9501febea4b6ab46b8073374d52c08)
 ---
  pkgs/servers/sql/postgresql/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 70d272cc554c..9f7646cdda3e 100644
+index 9f7646cdda3e..1f6d59a5b3e2 100644
 --- a/pkgs/servers/sql/postgresql/default.nix
 +++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -215,9 +215,9 @@ in self: {
+@@ -205,9 +205,9 @@ in self: {
    };
  
-   postgresql_11 = self.callPackage generic {
--    version = "11.11";
-+    version = "11.12";
-     psqlSchema = "11.1"; # should be 11, but changing it is invasive
--    sha256 = "0v0qk298nxmpzpgsxcsxma328hdkyzd7fwjs0zsn6zavl5zpnq20";
-+    sha256 = "016bacpmqxc676ipzc1l8zv1jj44mjz7dv7jhqazg3ibdfqxiyc7";
-     this = self.postgresql_11;
-     thisAttr = "postgresql_11";
+   postgresql_10 = self.callPackage generic {
+-    version = "10.16";
++    version = "10.17";
+     psqlSchema = "10.0"; # should be 10, but changing it is invasive
+-    sha256 = "1cvv8qw0gkkczqhiwx6ns7w88dwkvdz4cvb2d4ff14363f5p2p53";
++    sha256 = "0v5jahkqm6gkq67s4bac3h7297bscn2ab6y128idi73cc1qq1wjs";
+     this = self.postgresql_10;
+     thisAttr = "postgresql_10";
      inherit self;
