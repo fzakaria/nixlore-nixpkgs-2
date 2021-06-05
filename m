@@ -1,33 +1,48 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "Ulrik Strid" <ulrik.strid@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] Update nixos/modules/virtualisation/libvirtd.nix
-Date: Sat, 05 Jun 2021 14:44:06 +0000
-Message-ID: <125801.patch.4f9eadefdcdf@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_060/100]_ocamlPackages.tyxml:_4.4.0_=E2=86=92_4.5.0?=
+Date: Sat, 05 Jun 2021 14:44:07 +0000
+Message-ID: <125801.patch.e3a1e350baa8@nixpkgs.nixlore.dev>
 In-Reply-To: <125801@nixpkgs.nixlore.dev>
 References: <125801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125801/commits/4f9eadefdcdfe9cac0089a9c82b523b96c3ddfa2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125801/commits/e3a1e350baa87b013008b0094d579007581b18d3
 X-GitHub-Login: jwoudenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Martin Weinelt <mweinelt@users.noreply.github.com>
-(cherry picked from commit 964fc7cfef94bd598d816979a4ca1a42d9753d23)
+(cherry picked from commit 3fcd7a46dc4576f65c7bcd13ee12a71a456df904)
 ---
- nixos/modules/virtualisation/libvirtd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/ocaml-modules/tyxml/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
-index 5852e428903d..303f672b822f 100644
---- a/nixos/modules/virtualisation/libvirtd.nix
-+++ b/nixos/modules/virtualisation/libvirtd.nix
-@@ -159,7 +159,7 @@ in {
-       etc."qemu/bridge.conf".text = lib.concatMapStringsSep "\n" (e:
-         "allow ${e}") cfg.allowedBridges;
-       systemPackages = with pkgs; [ libressl.nc iptables cfg.package cfg.qemuPackage ];
--      etc.ethertypes.source = "${pkgs.iptables-nftables-compat}/etc/ethertypes";
-+      etc.ethertypes.source = "${pkgs.ebtables}/etc/ethertypes";
-     };
+diff --git a/pkgs/development/ocaml-modules/tyxml/default.nix b/pkgs/development/ocaml-modules/tyxml/default.nix
+index bf0e06507c9e..c49327d7d338 100644
+--- a/pkgs/development/ocaml-modules/tyxml/default.nix
++++ b/pkgs/development/ocaml-modules/tyxml/default.nix
+@@ -2,13 +2,13 @@
  
-     boot.kernelModules = [ "tun" ];
+ buildDunePackage rec {
+   pname = "tyxml";
+-  version = "4.4.0";
++  version = "4.5.0";
+ 
+   useDune2 = true;
+ 
+   src = fetchurl {
+     url = "https://github.com/ocsigen/tyxml/releases/download/${version}/tyxml-${version}.tbz";
+-    sha256 = "0c150h2f4c4id73ickkdqkir3jya66m6c7f5jxlp4caw9bfr8qsi";
++    sha256 = "0s30f72m457c3gbdmdwbx7ls9zg806nvm83aiz9qkpglbppwr6n6";
+   };
+ 
+   propagatedBuildInputs = [ uutf re ];
+@@ -19,7 +19,7 @@ buildDunePackage rec {
+     license = licenses.lgpl21;
+     maintainers = with maintainers; [
+       gal_bolle vbgl
+-      ];
++    ];
+   };
+ 
+ }
