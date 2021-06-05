@@ -1,33 +1,54 @@
 From: "Victor Freire" <victor@freire.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dotnetPackages.Fantomas: 1.6.0 -> 4.4.0
-Date: Sat, 05 Jun 2021 01:52:59 +0000
-Message-ID: <125747.patch.9314f5d0d5b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: add ratsclub
+Date: Sat, 05 Jun 2021 01:53:00 +0000
+Message-ID: <125747.patch.841ae9708ea7@nixpkgs.nixlore.dev>
 In-Reply-To: <125747@nixpkgs.nixlore.dev>
 References: <125747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125747/commits/9314f5d0d5b30983a8f0b473e72bdd9e466576e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125747/commits/841ae9708ea7b33436d41ef7d4d41ba071f7c06d
 X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/dotnet-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ maintainers/maintainer-list.nix    | 6 ++++++
+ pkgs/top-level/dotnet-packages.nix | 7 +++++++
+ 2 files changed, 13 insertions(+)
 
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6572d6b9914e..1ac795aab59c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -8425,6 +8425,12 @@
+     githubId = 1891350;
+     name = "Michael Raskin";
+   };
++  ratsclub = {
++    email = "victor@freire.dev.br";
++    github = "ratsclub";
++    githubId = 25647735;
++    name = "Victor Freire";
++  };
+   ravloony = {
+     email = "ravloony@gmail.com";
+     name = "Tom Macdonald";
 diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
-index 53af113eb307..6fb0582202dd 100644
+index 6fb0582202dd..7b25818dcef9 100644
 --- a/pkgs/top-level/dotnet-packages.nix
 +++ b/pkgs/top-level/dotnet-packages.nix
-@@ -33,8 +33,8 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
- 
-   Fantomas = fetchNuGet {
-     baseName = "Fantomas";
--    version = "1.6.0";
--    sha256 = "1b9rd3i76b5xzv0j62dvfr1ksdwvb59vxw6jhzpi018axjn6757q";
-+    version = "4.4.0";
-+    sha256 = "cYz0ewJdK9nRlMKmigk3IENfOXvJRhXJfLXshaqgZ6o=";
+@@ -37,6 +37,13 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+     sha256 = "cYz0ewJdK9nRlMKmigk3IENfOXvJRhXJfLXshaqgZ6o=";
      outputFiles = [ "lib/*" ];
      dllFiles = [ "Fantomas*.dll" ];
++
++    meta = with lib; {
++      description = "FSharp source code formatter";
++      homepage = "https://github.com/fsprojects/fantomas";
++      license = licenses.asl20;
++      maintainers = [ maintainers.ratsclub ];
++    };
    };
+ 
+   FSharpCompilerCodeDom = fetchNuGet {
