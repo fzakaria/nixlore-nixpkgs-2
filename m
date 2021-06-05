@@ -1,15 +1,19 @@
-From: "leo60228" <leo60228@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Gradle has poor handling of Java versions
-Date: Sat, 05 Jun 2021 17:46:33 +0000
-Message-ID: <125819.c855272803@nixpkgs.nixlore.dev>
-In-Reply-To: <125819@nixpkgs.nixlore.dev>
-References: <125819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gupnp: apply the patch for CVE-2021-33516
+Date: Sat, 05 Jun 2021 17:49:24 +0000
+Message-ID: <125569.r676797895@nixpkgs.nixlore.dev>
+In-Reply-To: <125569@nixpkgs.nixlore.dev>
+References: <125569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125819#issuecomment-855272803
-X-GitHub-Login: leo60228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125569#pullrequestreview-676797895
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The line in `all-packages.nix` making Gradle use Java 8 references #89731. ~~However, as far as I can tell, that PR provides no explanation for why keeping Gradle on Java 8 was necessary.~~ I misread the PR description, never mind.
+Approved.
+
+Patch looks right to me, _lots_ of packages build for me, nixos x86_64. I'm not rebuilding libreoffice twice for anyone.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
