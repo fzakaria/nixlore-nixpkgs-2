@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.aio-geojson-client: init at 0.14
-Date: Sat, 05 Jun 2021 22:31:01 +0000
-Message-ID: <125862.c855304521@nixpkgs.nixlore.dev>
-In-Reply-To: <125862@nixpkgs.nixlore.dev>
-References: <125862@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_error:_Package_=E2=80=98libgit2-0.27.10=E2=80=99_is_marked_?= =?utf-8?q?as_insecure,_refusing_to_evaluate?=
+Date: Sat, 05 Jun 2021 22:31:39 +0000
+Message-ID: <125822.c855304569@nixpkgs.nixlore.dev>
+In-Reply-To: <125822@nixpkgs.nixlore.dev>
+References: <125822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125862#issuecomment-855304521
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125822#issuecomment-855304569
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125862` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- python38Packages.aio-geojson-client
-- python38Packages.aio-geojson-geonetnz-quakes
-- python38Packages.aio-geojson-geonetnz-volcano
-- python38Packages.aio-geojson-nsw-rfs-incidents
-- python39Packages.aio-geojson-client
-- python39Packages.aio-geojson-geonetnz-quakes
-- python39Packages.aio-geojson-geonetnz-volcano
-- python39Packages.aio-geojson-nsw-rfs-incidents
+This sucks, but unfortunately I'm not sure if there's a quick fix for us. I would suggest using the more recent `julia_16-bin` package. `julia` itself points to an outdated (but LTS) version of julia right now.
