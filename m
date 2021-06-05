@@ -1,48 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetPackages.YamlDotNet: 11.1.1
-Date: Sat, 05 Jun 2021 18:43:05 +0000
-Message-ID: <125827.c855279756@nixpkgs.nixlore.dev>
-In-Reply-To: <125827@nixpkgs.nixlore.dev>
-References: <125827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torus-trooper: init at 0.22
+Date: Sat, 05 Jun 2021 18:43:51 +0000
+Message-ID: <125651.rc646022930@nixpkgs.nixlore.dev>
+In-Reply-To: <125651.rc645644132@nixpkgs.nixlore.dev>
+References: <125651@nixpkgs.nixlore.dev> <125651.rc645644132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125827#issuecomment-855279756
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125651#discussion_r646022930
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125827` at a62c4253 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/games/torus-trooper/default.nix b/pkgs/games/torus-trooper/default.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +
+> +in stdenv.mkDerivation {
+> +  pname = "torus-trooper";
+> +  version = "0.22";
+> +
+> +  src =
+> +    (fetchurl {
+> +      url = "http://abagames.sakura.ne.jp/windows/tt0_22.zip";
 
-  1 package built successfully:
-
-- dotnetPackages.YamlDotNet
-
-  2 suggestions:
-
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/build-support/build-dotnet-package/default.nix:20:7:
-```
-   |
-20 |       name = "${baseName}-${version}";
-   |       ^
-```
-Near pkgs/top-level/dotnet-packages.nix:982:5:
-```
-    |
-982 |     version = "11.1.1";
-    |     ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-makeWrapper is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/build-support/build-dotnet-package/default.nix:23:7:
-```
-   |
-23 |       buildInputs = [
-   |       ^
-```
+I think it only 404 on https 😂
