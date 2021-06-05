@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vim_configurable: feature request: Install plugins only for (or not for) certain users
-Date: Fri, 04 Jun 2021 14:04:03 +0000
-Message-ID: <95128.c854749994@nixpkgs.nixlore.dev>
-In-Reply-To: <95128@nixpkgs.nixlore.dev>
-References: <95128@nixpkgs.nixlore.dev>
+Subject: Re: PulseAudio fails to start on nixos-unstable with linuxPackages_latest.
+Date: Sat, 05 Jun 2021 00:57:43 +0000
+Message-ID: <95243.c855158412@nixpkgs.nixlore.dev>
+In-Reply-To: <95243@nixpkgs.nixlore.dev>
+References: <95243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95128#issuecomment-854749994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95243#issuecomment-855158412
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
