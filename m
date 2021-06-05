@@ -1,36 +1,15 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.gnome-calendar: 40.1 -> 40.2
-Date: Sat, 05 Jun 2021 07:59:08 +0000
-Message-ID: <125761.patch.356c50f0782f@nixpkgs.nixlore.dev>
-In-Reply-To: <125761@nixpkgs.nixlore.dev>
-References: <125761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pyls-black: 0.4.6 -> 0.4.7
+Date: Sat, 05 Jun 2021 08:02:36 +0000
+Message-ID: <125759.merged.1622880156@nixpkgs.nixlore.dev>
+In-Reply-To: <125759@nixpkgs.nixlore.dev>
+References: <125759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125761/commits/356c50f0782ff9d933bbcfe753083a9b9702d4d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125759
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/apps/gnome-calendar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/desktops/gnome/apps/gnome-calendar/default.nix b/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
-index 9c0b1f659768..da2e37e51fc4 100644
---- a/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-calendar/default.nix
-@@ -24,11 +24,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-calendar";
--  version = "40.1";
-+  version = "40.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "2M30n57uHDo8aZHDL4VjxKfE2w23ymPOUcyRjkM7M6U=";
-+    sha256 = "njcB/UoOWJgA0iUgN3BkTzHVI0ZV9UqDqF/wVW3X6jM=";
-   };
- 
-   patches = [
+Merged into master as 2b50f8418866ef9d7989e57f44b3d9fc453cc3e3.
