@@ -1,84 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python3Packages.aio-geojson-nsw-rfs-incidents: init at 0.3
-Date: Sat, 05 Jun 2021 22:26:14 +0000
-Message-ID: <125862.patch.0f28f4e8a052@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] home-assistant: update component-packages
+Date: Sat, 05 Jun 2021 22:26:15 +0000
+Message-ID: <125862.patch.ce1a051d13fc@nixpkgs.nixlore.dev>
 In-Reply-To: <125862@nixpkgs.nixlore.dev>
 References: <125862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125862/commits/0f28f4e8a052426f86320e6da2936dca5038d9c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125862/commits/ce1a051d13fcb6eb1d2cf35c084fdd77e41c0164
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../aio-geojson-nsw-rfs-incidents/default.nix | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix b/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
-new file mode 100644
-index 000000000000..845f0fec8cde
---- /dev/null
-+++ b/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
-@@ -0,0 +1,45 @@
-+{ lib
-+, aio-geojson-client
-+, aiohttp
-+, aresponses
-+, asynctest
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pytest-asyncio
-+, pytestCheckHook
-+, pytz
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "aio-geojson-nsw-rfs-incidents";
-+  version = "0.3";
-+
-+  src = fetchFromGitHub {
-+    owner = "exxamalte";
-+    repo = "python-aio-geojson-nsw-rfs-incidents";
-+    rev = "v${version}";
-+    sha256 = "0g7a5sbp1y4shhsik924zssa2n7ima6p2zk1l890y66lyc168vws";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aio-geojson-client
-+    aiohttp
-+    pytz
-+  ];
-+
-+  checkInputs = [
-+    aresponses
-+    asynctest
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "aio_geojson_nsw_rfs_incidents" ];
-+
-+  meta = with lib; {
-+    description = "Python module for accessing the NSW Rural Fire Service incidents feeds";
-+    homepage = "https://github.com/exxamalte/python-aio-geojson-nsw-rfs-incidents";
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3644a8eef02d..a84a3adfb507 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -231,6 +231,8 @@ in {
- 
-   aio-geojson-geonetnz-volcano = callPackage ../development/python-modules/aio-geojson-geonetnz-volcano { };
- 
-+  aio-geojson-nsw-rfs-incidents = callPackage ../development/python-modules/aio-geojson-nsw-rfs-incidents { };
-+
-   aio-georss-client = callPackage ../development/python-modules/aio-georss-client { };
- 
-   aio-georss-gdacs = callPackage ../development/python-modules/aio-georss-gdacs { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index f7f5f589f62a..e62d3dbcf4b0 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -303,8 +303,8 @@
+     "geo_location" = ps: with ps; [ ];
+     "geo_rss_events" = ps: with ps; [ georss-generic-client ];
+     "geofency" = ps: with ps; [ aiohttp-cors ];
+-    "geonetnz_quakes" = ps: with ps; [ ]; # missing inputs: aio_geojson_geonetnz_quakes
+-    "geonetnz_volcano" = ps: with ps; [ ]; # missing inputs: aio_geojson_geonetnz_volcano
++    "geonetnz_quakes" = ps: with ps; [ aio-geojson-geonetnz-quakes ];
++    "geonetnz_volcano" = ps: with ps; [ aio-geojson-geonetnz-volcano ];
+     "gios" = ps: with ps; [ gios ];
+     "github" = ps: with ps; [ PyGithub ];
+     "gitlab_ci" = ps: with ps; [ python-gitlab ];
+@@ -576,7 +576,7 @@
+     "notify_events" = ps: with ps; [ ]; # missing inputs: notify-events
+     "notion" = ps: with ps; [ aionotion ];
+     "nsw_fuel_station" = ps: with ps; [ ]; # missing inputs: nsw-fuel-api-client
+-    "nsw_rural_fire_service_feed" = ps: with ps; [ ]; # missing inputs: aio_geojson_nsw_rfs_incidents
++    "nsw_rural_fire_service_feed" = ps: with ps; [ aio-geojson-nsw-rfs-incidents ];
+     "nuheat" = ps: with ps; [ ]; # missing inputs: nuheat
+     "nuki" = ps: with ps; [ pynuki ];
+     "numato" = ps: with ps; [ ]; # missing inputs: numato-gpio
