@@ -1,34 +1,54 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.ppx_gen_rec: 1.1.0 -> 2.0.0
-Date: Sat, 05 Jun 2021 21:12:02 +0000
-Message-ID: <125846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.ppx_gen_rec: 1.1.0 -> 2.0.0
+Date: Sat, 05 Jun 2021 21:12:03 +0000
+Message-ID: <125846.patch.3c6947a95417@nixpkgs.nixlore.dev>
+In-Reply-To: <125846@nixpkgs.nixlore.dev>
+References: <125846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125846/commits/3c6947a9541788c3d8e52877e478a06b72c01955
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-ocamlPackages.ppx_gen_rec: 1.1.0 -> 2.0.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125846
-base-commit: 78d9a75d9e4877f712b26239900c97150ad97870
+ .../ocaml-modules/ppx_gen_rec/default.nix       | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/ppx_gen_rec/default.nix b/pkgs/development/ocaml-modules/ppx_gen_rec/default.nix
+index 87ccd85a07df..ee801f6adfd8 100644
+--- a/pkgs/development/ocaml-modules/ppx_gen_rec/default.nix
++++ b/pkgs/development/ocaml-modules/ppx_gen_rec/default.nix
+@@ -1,22 +1,23 @@
+-{ lib, fetchurl, buildDunePackage, ocaml-migrate-parsetree }:
++{ lib, fetchurl, buildDunePackage, ppxlib }:
+ 
+ buildDunePackage rec {
+   pname = "ppx_gen_rec";
+-  version = "1.1.0";
+-
+-  useDune2 = true;
++  version = "2.0.0";
+ 
+   src = fetchurl {
+     url = "https://github.com/flowtype/ocaml-${pname}/releases/download/v${version}/${pname}-v${version}.tbz";
+-    sha256 = "0fwi4bknq8h9zgpsarjvnzdm9bm8qlyyw0lz30pihg02aiiljqbh";
++    sha256 = "sha256-/mMj5UT22KQGVy1sjgEoOgPzyCYyeDPtWJYNDvQ9nlk=";
+   };
+ 
+-  buildInputs = [ ocaml-migrate-parsetree ];
++  minimumOCamlVersion = "4.07";
++  useDune2 = true;
++
++  buildInputs = [ ppxlib ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/flowtype/ocaml-ppx_gen_rec";
+-    description = "ocaml preprocessor that generates a recursive module";
++    description = "A ppx rewriter that transforms a recursive module expression into a struct.";
+     license = licenses.mit;
+-    maintainers = [ maintainers.frontsideair ];
++    maintainers = with maintainers; [ frontsideair ];
+   };
+ }
