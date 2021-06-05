@@ -1,35 +1,56 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.csexp: 1.4.0 -> 1.5.1
-Date: Sat, 05 Jun 2021 14:35:07 +0000
-Message-ID: <125800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.csexp: 1.4.0 -> 1.5.1
+Date: Sat, 05 Jun 2021 14:35:08 +0000
+Message-ID: <125800.patch.21204fd93977@nixpkgs.nixlore.dev>
+In-Reply-To: <125800@nixpkgs.nixlore.dev>
+References: <125800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125800/commits/21204fd93977133e9d28554c9a5b952ad25bc9d0
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ocamlPackages.csexp: 1.4.0 -> 1.5.1
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125800
-base-commit: dc8af36c452166046df5a30b668e79fbbee734c5
+ .../ocaml-modules/csexp/default.nix           | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/ocaml-modules/csexp/default.nix b/pkgs/development/ocaml-modules/csexp/default.nix
+index 4bb83019dc5c..664d9a773ab0 100644
+--- a/pkgs/development/ocaml-modules/csexp/default.nix
++++ b/pkgs/development/ocaml-modules/csexp/default.nix
+@@ -2,23 +2,24 @@
+ 
+ buildDunePackage rec {
+   pname = "csexp";
+-  version = "1.4.0";
+-
+-  useDune2 = true;
+-
+-  minimumOCamlVersion = "4.02.3";
++  version = "1.5.1";
+ 
+   src = fetchurl {
+     url = "https://github.com/ocaml-dune/csexp/releases/download/${version}/csexp-${version}.tbz";
+-    sha256 = "sha256-jj1vyofxAqEm3ui3KioNFG8QQ5xHIY38FJ1Rvz7fNk4=";
++    sha256 = "sha256-1gXkBl+pCliABEDvLzOi2TE5i/LCIGGorLffhFwKrAI=";
+   };
+ 
+-  propagatedBuildInputs = [ result ];
++  minimumOCamlVersion = "4.03";
++  useDune2 = true;
++
++  propagatedBuildInputs = [
++    result
++  ];
+ 
+   meta = with lib; {
+-    homepage = "https://github.com/ocaml-dune/csexp";
++    homepage = "https://github.com/ocaml-dune/csexp/";
+     description = "Minimal support for Canonical S-expressions";
+     license = licenses.mit;
+-    maintainers = [ maintainers.marsam ];
++    maintainers = with maintainers; [ marsam ];
+   };
+ }
