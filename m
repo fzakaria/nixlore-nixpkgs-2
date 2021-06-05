@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpp-utilities: 5.10.3 -> 5.10.4
-Date: Sat, 05 Jun 2021 21:48:31 +0000
-Message-ID: <125854.patch.5f8d85a93434@nixpkgs.nixlore.dev>
-In-Reply-To: <125854@nixpkgs.nixlore.dev>
-References: <125854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] dolphinEmuMaster: 5.0-14002 -> 5.0-14345
+Date: Sat, 05 Jun 2021 21:48:37 +0000
+Message-ID: <125855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125854/commits/5f8d85a93434e365f52fc858187bdf202d08ce27
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125855
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/cpp-utilities/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest version at the time of making this PR.
 
-diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
-index 14e2c8878fd9..de7bf560d3ea 100644
---- a/pkgs/development/libraries/cpp-utilities/default.nix
-+++ b/pkgs/development/libraries/cpp-utilities/default.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cpp-utilities";
--  version = "5.10.3";
-+  version = "5.10.4";
- 
-   src = fetchFromGitHub {
-     owner = "Martchus";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-bEdDRvm5W12wJnW4xC+AcRLevZ0H7C625eknKzNrLLU=";
-+    sha256 = "sha256-pZh/NbTzQR2kjMeauv1HcRn0hDBaCNRbaZ3+1qs5rxU=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125855
+base-commit: 7935dbda8a83f798c131b737f7778fb773a3bac2
