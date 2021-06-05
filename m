@@ -1,33 +1,38 @@
-From: "magnetophon" <magnetophon@users.noreply.github.com>
+From: "Bart Brouns" <bart@magnetophon.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stochas: 1.3.4 -> 1.3.5
-Date: Sat, 05 Jun 2021 21:39:25 +0000
-Message-ID: <125852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stochas: 1.3.4 -> 1.3.5
+Date: Sat, 05 Jun 2021 21:39:26 +0000
+Message-ID: <125852.patch.8240b5ad7f73@nixpkgs.nixlore.dev>
+In-Reply-To: <125852@nixpkgs.nixlore.dev>
+References: <125852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125852/commits/8240b5ad7f73ebebb0f2d8aea1440882d861b4e9
 X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125852
-base-commit: 8dbcb67680e5bda68d394c89321faa91eefb9227
+ pkgs/applications/audio/stochas/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/stochas/default.nix b/pkgs/applications/audio/stochas/default.nix
+index 0c50cda8e6c0..aa4b4acf5145 100644
+--- a/pkgs/applications/audio/stochas/default.nix
++++ b/pkgs/applications/audio/stochas/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "stochas";
+-  version = "1.3.4";
++  version = "1.3.5";
+ 
+   src = fetchFromGitHub {
+     owner = "surge-synthesizer";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0b26mbj727dnygavz4kihnhmnnvwsr9l145w6kydq7bd7nwiw7lq";
++    sha256 = "1z8q53qfigw6wwbvpca92b9pf9d0mv3nyb0fmszz5ikj3pcybi7m";
+     fetchSubmodules = true;
+   };
+ 
