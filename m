@@ -1,15 +1,15 @@
 From: "jwoudenberg" <jwoudenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_095/100]_Merge_pull_request_#124796_from_risicle/ris-hdb?= =?utf-8?q?scan-disable-another-f=E2=80=A6?=
-Date: Sat, 05 Jun 2021 14:44:42 +0000
-Message-ID: <125801.patch.556951a923c4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Allow resilios secrets to be kept outside of nix store
+Date: Sat, 05 Jun 2021 14:44:43 +0000
+Message-ID: <125801.c855250122@nixpkgs.nixlore.dev>
 In-Reply-To: <125801@nixpkgs.nixlore.dev>
 References: <125801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125801/commits/556951a923c41e116c43a135234acbd261b90f2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125801#issuecomment-855250122
 X-GitHub-Login: jwoudenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 556951a923c41e116c43a135234acbd261b90f2d is a merge and has no patch of its own.]
+I'm sorry, looks like I messed up the branch somehow and as a result this became a huge PR that pinged a thousand people for review. Sorry for the spam. I'll try again with a fresh PR.
