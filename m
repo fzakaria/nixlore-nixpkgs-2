@@ -1,42 +1,40 @@
-From: "Jasper Woudenberg" <mail@jasperwoudenberg.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] resilio: Add jwoudenberg as extra maintainer
-Date: Sat, 05 Jun 2021 14:46:46 +0000
-Message-ID: <125803.patch.d461c6704389@nixpkgs.nixlore.dev>
-In-Reply-To: <125803@nixpkgs.nixlore.dev>
-References: <125803@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildFhsUserenv: don't leak mounts to other processes
+Date: Sat, 05 Jun 2021 14:48:00 +0000
+Message-ID: <125804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125803/commits/d461c67043899dc22c375a7799b5f13b833318d6
-X-GitHub-Login: jwoudenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125804
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/resilio.nix         | 2 ++
- pkgs/applications/networking/resilio-sync/default.nix | 2 +-
- 2 files changed, 3 insertions(+), 1 deletion(-)
+If run as root we were leaking mounts to the parent namespace,
+which lead to an error when removing the temporary mountroot.
+To fix this we remount the whole tree as private as soon as we created
+the new mountenamespace.
 
-diff --git a/nixos/modules/services/networking/resilio.nix b/nixos/modules/services/networking/resilio.nix
-index 5a861dd874cb..cc9495bf2383 100644
---- a/nixos/modules/services/networking/resilio.nix
-+++ b/nixos/modules/services/networking/resilio.nix
-@@ -285,4 +285,6 @@ in
-       };
-     };
-   };
-+
-+  meta.maintainers = with maintainers; [ jwoudenberg ];
- }
-diff --git a/pkgs/applications/networking/resilio-sync/default.nix b/pkgs/applications/networking/resilio-sync/default.nix
-index 3d12b11b5141..c52e96066f8c 100644
---- a/pkgs/applications/networking/resilio-sync/default.nix
-+++ b/pkgs/applications/networking/resilio-sync/default.nix
-@@ -37,6 +37,6 @@ stdenv.mkDerivation rec {
-     sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-     license     = licenses.unfreeRedistributable;
-     platforms   = platforms.linux;
--    maintainers = with maintainers; [ domenkozar thoughtpolice cwoac ];
-+    maintainers = with maintainers; [ domenkozar thoughtpolice cwoac jwoudenberg ];
-   };
- }
+To see the difference run `sudo nix-shell some-fhs-env.nix` and see the difference.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125804
+base-commit: bdb89449afc2284802cd58ec783eb7d60def2351
