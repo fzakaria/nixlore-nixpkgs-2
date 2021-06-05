@@ -1,15 +1,15 @@
-From: "shadowrylander" <shadowrylander@users.noreply.github.com>
+From: "YellowOnion" <YellowOnion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Review lib module extension
-Date: Sat, 05 Jun 2021 05:31:49 +0000
-Message-ID: <102133.closed.1622871109@nixpkgs.nixlore.dev>
-In-Reply-To: <102133@nixpkgs.nixlore.dev>
-References: <102133@nixpkgs.nixlore.dev>
+Subject: Re: PipeWire status tracking issue
+Date: Sat, 05 Jun 2021 08:02:12 +0000
+Message-ID: <102547.c855202503@nixpkgs.nixlore.dev>
+In-Reply-To: <102547@nixpkgs.nixlore.dev>
+References: <102547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102133
-X-GitHub-Login: shadowrylander
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102547#issuecomment-855202503
+X-GitHub-Login: YellowOnion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+`libpipewire-module-filter-chain` seems to be missing.
