@@ -1,15 +1,15 @@
 From: "jwoudenberg" <jwoudenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] Merge pull request #124946 from NixOS/backport-123253-to-release-21.05
-Date: Sat, 05 Jun 2021 14:43:53 +0000
-Message-ID: <125801.patch.c399b0f178aa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Allow resilios secrets to be kept outside of nix store
+Date: Sat, 05 Jun 2021 14:43:54 +0000
+Message-ID: <125801.closed.1622904234@nixpkgs.nixlore.dev>
 In-Reply-To: <125801@nixpkgs.nixlore.dev>
 References: <125801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125801/commits/c399b0f178aa7890157454723b5081f4bf45ac47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125801
 X-GitHub-Login: jwoudenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c399b0f178aa7890157454723b5081f4bf45ac47 is a merge and has no patch of its own.]
+Closed without merging.
