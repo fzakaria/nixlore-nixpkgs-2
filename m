@@ -1,36 +1,23 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "aaronjanse" <aaronjanse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epiphany: 40.1 -> 40.2
-Date: Sat, 05 Jun 2021 03:33:20 +0000
-Message-ID: <125752.patch.006b7037ed92@nixpkgs.nixlore.dev>
-In-Reply-To: <125752@nixpkgs.nixlore.dev>
-References: <125752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome3.gnome-boxes: add qemu as dependency
+Date: Sat, 05 Jun 2021 03:33:38 +0000
+Message-ID: <125744.rc645934344@nixpkgs.nixlore.dev>
+In-Reply-To: <125744.rc645907783@nixpkgs.nixlore.dev>
+References: <125744@nixpkgs.nixlore.dev> <125744.rc645907783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125752/commits/006b7037ed92edd275254eda19a8d0c2a1e2762b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125744#discussion_r645934344
+X-GitHub-Login: aaronjanse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/core/epiphany/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/desktops/gnome/apps/gnome-boxes/default.nix b/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
+> @@ -120,7 +121,7 @@ stdenv.mkDerivation rec {
+>    ];
+>  
+>    preFixup = ''
+> -    gappsWrapperArgs+=(--prefix PATH : "${lib.makeBinPath [ mtools cdrkit libcdio ]}")
+> +    gappsWrapperArgs+=(--prefix PATH : "${lib.makeBinPath [ mtools cdrkit libcdio qemu ]}")
 
-diff --git a/pkgs/desktops/gnome/core/epiphany/default.nix b/pkgs/desktops/gnome/core/epiphany/default.nix
-index f286d384c4e8..0b4191b2266c 100644
---- a/pkgs/desktops/gnome/core/epiphany/default.nix
-+++ b/pkgs/desktops/gnome/core/epiphany/default.nix
-@@ -37,11 +37,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "epiphany";
--  version = "40.1";
-+  version = "40.2";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "1l0sb1xg16g4wg3z99xb0w2kbyczbn7q4mphs3w4lxq22xml4sk9";
-+    sha256 = "dRGeIgZWV89w7ytgPU9zg1VzvQNPHmGMD2YkeP1saDU=";
-   };
- 
-   nativeBuildInputs = [
+Yep it is. I'll update my PR this evening
