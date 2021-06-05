@@ -1,54 +1,33 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vimPlugins.compe-zsh: init at 2021-04-03
-Date: Sat, 05 Jun 2021 17:31:12 +0000
-Message-ID: <125825.patch.b752b53dde88@nixpkgs.nixlore.dev>
-In-Reply-To: <125825@nixpkgs.nixlore.dev>
-References: <125825@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dotnetPackages.FSharpData: 2.2.3 -> 4.1.1
+Date: Sat, 05 Jun 2021 17:35:40 +0000
+Message-ID: <125826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125825/commits/b752b53dde88bc592ea4b50f534779a61daecb56
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125826
+X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index a015796c64a5..842b2600bd69 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -688,6 +688,18 @@ final: prev:
-     meta.homepage = "https://github.com/andersevenrud/compe-tmux/";
-   };
- 
-+  compe-zsh = buildVimPluginFrom2Nix {
-+    pname = "compe-zsh";
-+    version = "2021-04-03";
-+    src = fetchFromGitHub {
-+      owner = "tamago324";
-+      repo = "compe-zsh";
-+      rev = "1a46a0ee661242f6a015b2abead34b606bb97171";
-+      sha256 = "0m8fmsx4bwmgqgjpwpldckp68hpx6qfschwdg275xsxkzw8pdnbk";
-+    };
-+    meta.homepage = "https://github.com/tamago324/compe-zsh/";
-+  };
-+
-   completion-buffers = buildVimPluginFrom2Nix {
-     pname = "completion-buffers";
-     version = "2021-01-17";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index c5799efc955a..9d150c93c7cd 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -622,6 +622,7 @@ t9md/vim-choosewin
- t9md/vim-smalls
- TaDaa/vimade
- takac/vim-hardtime
-+tamago324/compe-zsh
- tami5/compe-conjure
- tami5/lispdocs.nvim
- tami5/sql.nvim
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ x Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125826
+base-commit: 2c8f0a1e42bd380e0dbf28aa2b95d4c5b21c6f73
