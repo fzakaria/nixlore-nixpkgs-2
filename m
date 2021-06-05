@@ -1,37 +1,43 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] evcxr: 0.9.0 -> 0.10.0
-Date: Sat, 05 Jun 2021 19:00:54 +0000
-Message-ID: <125835@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] evcxr: 0.9.0 -> 0.10.0
+Date: Sat, 05 Jun 2021 19:00:55 +0000
+Message-ID: <125835.patch.2d2c58970ad4@nixpkgs.nixlore.dev>
+In-Reply-To: <125835@nixpkgs.nixlore.dev>
+References: <125835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125835
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125835/commits/2d2c58970ad4b04011c23b02be42380e111e4d2e
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 ChangeLog: https://github.com/google/evcxr/blob/v0.10.0/RELEASE_NOTES.md#version-0100
-
-As this is a dev-only tool that doesn't seem to have breaking changes, I'd also be in favor of backporting it.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125835
-base-commit: 64abed3b574b4d496fc220e9cd197fe681a060e8
+ pkgs/development/interpreters/evcxr/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/interpreters/evcxr/default.nix b/pkgs/development/interpreters/evcxr/default.nix
+index a6e995c9bcc4..7dabff3d2e5e 100644
+--- a/pkgs/development/interpreters/evcxr/default.nix
++++ b/pkgs/development/interpreters/evcxr/default.nix
+@@ -3,16 +3,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "evcxr";
+-  version = "0.9.0";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "evcxr";
+     rev = "v${version}";
+-    sha256 = "sha256-89+RZrG/QUo3JY9N5eTiMigUnlUP+wZWRW8PSnCcsrY=";
++    sha256 = "sha256-EPxWLPw+V5eIm+eL8m8Xw14adgshthJSDRyWohsJH88=";
+   };
+ 
+-  cargoSha256 = "sha256-gZLSTWS5cLfJvk4/tv8FG2I2vH3PKljWbJDOflNDmTQ=";
++  cargoSha256 = "sha256-5jGrv0YRVMo2X9p/WPgjYV3z193hl2+NiFTZr3v0Iik=";
+ 
+   RUST_SRC_PATH = "${rustPlatform.rustLibSrc}";
+ 
