@@ -1,26 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrgb: Fix udev rules with hardcoded /bin/chmod
-Date: Sat, 05 Jun 2021 15:19:52 +0000
-Message-ID: <125781.r676788187@nixpkgs.nixlore.dev>
-In-Reply-To: <125781@nixpkgs.nixlore.dev>
-References: <125781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.0.46 -> 6.0.47
+Date: Sat, 05 Jun 2021 15:20:22 +0000
+Message-ID: <125768.merged.1622906422@nixpkgs.nixlore.dev>
+In-Reply-To: <125768@nixpkgs.nixlore.dev>
+References: <125768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125781#pullrequestreview-676788187
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125768
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-```
-https://github.com/NixOS/nixpkgs/pull/125781
-
-1 package built:
-openrgb
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Merged into master as 5293fb8bb466db8a3ca7dc37417429314721c037.
