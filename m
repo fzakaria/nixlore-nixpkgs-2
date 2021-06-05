@@ -1,72 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] depotdownloader: init at 2.4.1
-Date: Sat, 05 Jun 2021 19:38:32 +0000
-Message-ID: <125833.c855286107@nixpkgs.nixlore.dev>
-In-Reply-To: <125833@nixpkgs.nixlore.dev>
-References: <125833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] torus-trooper: init at 0.22
+Date: Sat, 05 Jun 2021 19:38:59 +0000
+Message-ID: <125651.rc646028013@nixpkgs.nixlore.dev>
+In-Reply-To: <125651.rc645644132@nixpkgs.nixlore.dev>
+References: <125651@nixpkgs.nixlore.dev> <125651.rc645644132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125833#issuecomment-855286107
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125651#discussion_r646028013
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125833` at 78d905eb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/games/torus-trooper/default.nix b/pkgs/games/torus-trooper/default.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +
+> +in stdenv.mkDerivation {
+> +  pname = "torus-trooper";
+> +  version = "0.22";
+> +
+> +  src =
+> +    (fetchurl {
+> +      url = "http://abagames.sakura.ne.jp/windows/tt0_22.zip";
 
-  1 package built successfully:
-
-- depotdownloader
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/misc/depotdownloader/default.nix:37:5:
-```
-   |
-37 |     installPhase = ''
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/tools/misc/depotdownloader/default.nix:25:5:
-```
-   |
-25 |     buildPhase = ''
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 125833` at 78d905eb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- depotdownloader
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/misc/depotdownloader/default.nix:37:5:
-```
-   |
-37 |     installPhase = ''
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/tools/misc/depotdownloader/default.nix:25:5:
-```
-   |
-25 |     buildPhase = ''
-   |     ^
-```
+I wrote them an email, and I'll update the package when I hear back from them. We have the hash, so this isn't a blocker, right?
