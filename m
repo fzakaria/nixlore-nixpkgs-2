@@ -1,35 +1,51 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pipx: 0.16.2.1 -> 0.16.3
-Date: Sat, 05 Jun 2021 18:20:50 +0000
-Message-ID: <125824.c855277091@nixpkgs.nixlore.dev>
-In-Reply-To: <125824@nixpkgs.nixlore.dev>
-References: <125824@nixpkgs.nixlore.dev>
+Subject: Re: Gnome-terminal does not start
+Date: Sat, 05 Jun 2021 18:21:01 +0000
+Message-ID: <125823.c855277116@nixpkgs.nixlore.dev>
+In-Reply-To: <125823@nixpkgs.nixlore.dev>
+References: <125823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125824#issuecomment-855277091
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125823#issuecomment-855277116
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125824` at 8476d408 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+It requires a systemd service so you will need to make home-manager 
+install it to proper place.
 
-  2 packages failed to build:
-
-- python38Packages.pipx <https://gist.github.com/a609995ab639472ee2704a50684bb1a0>
-- python39Packages.pipx <https://gist.github.com/0e3030cbc97f80a46c95f293ae6cad6c>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 125824` at 8476d408 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages failed to build:
-
-- python38Packages.pipx <https://gist.github.com/5d2a93d370582cbe31771d0ac615ceac>
-- python39Packages.pipx <https://gist.github.com/3ab22eb3002ac44afd7a9288d40fabb4>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+On So, čen 5 2021 at 10:26:28 -0700, piegames 
+***@***.***> wrote:
+> Describe the bug
+>  When I run Gnome Terminal, I get # Error creating terminal: The name 
+> org.gnome.Terminal was not provided by any .service files.
+> 
+> To Reproduce
+>  Steps to reproduce the behavior:
+> 
+> nix-shell -p gnome.gnome-terminal --run "gnome-terminal"
+> Additional context
+>  I am on Arch Linux and have installed Gnome Terminal via nix-shell 
+> or home-manager. This may be causing the issue, but I'm not sure.
+> 
+> Notify maintainers
+> @NixOS/gnome
+> 
+> Metadata
+> 
+> system: "x86_64-linux" host os: Linux 5.12.9-arch1-1, Arch Linux, 
+> noversion multi-user?: no sandbox: yes version: nix-env (Nix) 2.3.10 
+> channels(piegames): "nixpkgs-21.05.740.aa576357673, 
+> nixpkgs-unstable-21.11pre293818.afdb5675a18" nixpkgs: 
+> /home/piegames/.nix-defexpr/channels/nixpkgs
+> Maintainer information:
+> 
+> # a list of nixpkgs attributes affected by the problem
+> attribute:
+> # a list of nixos modules affected by the problem
+> module:
+> —
+> You are receiving this because you are on a team that was mentioned.
+> Reply to this email directly, view it on GitHub, or unsubscribe.
+>
