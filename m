@@ -1,17 +1,27 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "pwetzel" <pwetzel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotty: 1.2.0 -> 1.3.0
-Date: Sat, 05 Jun 2021 20:57:44 +0000
-Message-ID: <125200.c855294954@nixpkgs.nixlore.dev>
-In-Reply-To: <125200@nixpkgs.nixlore.dev>
-References: <125200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mwprocapture: 1.2.4177 -> 1.3.0.4236
+Date: Sat, 05 Jun 2021 21:20:19 +0000
+Message-ID: <125110.rc646037307@nixpkgs.nixlore.dev>
+In-Reply-To: <125110.rc644916518@nixpkgs.nixlore.dev>
+References: <125110@nixpkgs.nixlore.dev> <125110.rc644916518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125200#issuecomment-855294954
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125110#discussion_r646037307
+X-GitHub-Login: pwetzel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-upstream fix no longer needed?
+> diff --git a/pkgs/os-specific/linux/mwprocapture/default.nix b/pkgs/os-specific/linux/mwprocapture/default.nix
+> @@ -14,15 +11,15 @@ let
+> [...]
+>  stdenv.mkDerivation rec {
+> -  name = "mwprocapture-1.2.${version}-${kernel.version}";
+> -  version = "4177";
+> +  name = "mwprocapture-1.3.0.${version}-${kernel.version}";
+> +  version = "4236";
+>  
+>    src = fetchurl {
+>      url = "http://www.magewell.com/files/drivers/ProCaptureForLinux_${version}.tar.gz";
 
-Edit: disregard, old tab.
+Very well, thanks.
