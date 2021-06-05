@@ -1,34 +1,31 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "Malte Voos" <malte@malvo.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/roundcube: Use php74
-Date: Sat, 05 Jun 2021 13:49:50 +0000
-Message-ID: <125796@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/roundcube: Use php74
+Date: Sat, 05 Jun 2021 13:49:51 +0000
+Message-ID: <125796.patch.f41f45642235@nixpkgs.nixlore.dev>
+In-Reply-To: <125796@nixpkgs.nixlore.dev>
+References: <125796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125796
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125796/commits/f41f456422352d941be25a4154f5bf75377e145a
 X-GitHub-Login: malte-v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Resolves #125778
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125796
-base-commit: 141b2b111d7aa5f8132edd0fc4f78fb2c2402ebb
+ nixos/modules/services/mail/roundcube.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/mail/roundcube.nix b/nixos/modules/services/mail/roundcube.nix
+index ee7aa7e22fb9..f9b63000473c 100644
+--- a/nixos/modules/services/mail/roundcube.nix
++++ b/nixos/modules/services/mail/roundcube.nix
+@@ -7,7 +7,7 @@ let
+   fpm = config.services.phpfpm.pools.roundcube;
+   localDB = cfg.database.host == "localhost";
+   user = cfg.database.username;
+-  phpWithPspell = pkgs.php.withExtensions ({ enabled, all }: [ all.pspell ] ++ enabled);
++  phpWithPspell = pkgs.php74.withExtensions ({ enabled, all }: [ all.pspell ] ++ enabled);
+ in
+ {
+   options.services.roundcube = {
