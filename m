@@ -1,51 +1,43 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: roundcube: Unsupported PHP version
-Date: Sat, 05 Jun 2021 09:56:28 +0000
-Message-ID: <125778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evolution-data-server: 3.40.1 -> 3.40.2
+Date: Sat, 05 Jun 2021 09:59:11 +0000
+Message-ID: <125757.r676767656@nixpkgs.nixlore.dev>
+In-Reply-To: <125757@nixpkgs.nixlore.dev>
+References: <125757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125778
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125757#pullrequestreview-676767656
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Roundcube just responds with the following message:
-```
-Unsupported PHP version. Required PHP >= 5.4 and < 8.0.
-```
-Same thing in the systemd logs:
-```
-Jun 05 11:42:25 malvohost systemd[1]: Finished roundcube-setup.service.
-Jun 05 11:42:25 malvohost systemd[1]: roundcube-setup.service: Succeeded.
-Jun 05 11:42:25 malvohost roundcube-setup-start[39546]: Unsupported PHP version. Required PHP >= 5.4 and < 8.0.
-Jun 05 11:42:25 malvohost roundcube-setup-start[39542]:  2019092900
-Jun 05 11:42:25 malvohost systemd[1]: Starting roundcube-setup.service...
-```
-**Notify maintainers**
+Approved.
 
-@Vskilet
+[Changes](https://ftp.gnome.org/pub/GNOME/sources/evolution-data-server/3.40/evolution-data-server-3.40.2.news) look okay:
 
-**Metadata**
-```
- - system: `"aarch64-linux"`
- - host os: `Linux 5.10.17, NixOS, 21.11.20210605.b820b31 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210601_5985b8b`
- - channels(root): `"nixos, home-manager"`
- - channels(malte): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-- roundcube
-```
+> Evolution-Data-Server 3.40.2 2021-06-04
+> ---------------------------------------
+>
+> - Bug Fixes:
+>    - I#334 <https://gitlab.gnome.org/GNOME/evolution-data-server/issues/334> - ECredentialsPrompter: Truncate multiline for pasted passwords (Milan Crha)
+>    - I#335 <https://gitlab.gnome.org/GNOME/evolution-data-server/issues/335> - CamelFolder: Calls Junk/Not-Junk learn repeatedly (Milan Crha)
+>
+> - Miscellaneous:
+>    - ECollectionBackend: Fix a memory leak (Milan Crha)
+>    - gnome_online_accounts_create_client_cb: Prefer g_clear_object() (Milan Crha)
+>    - Data Factories: Miscellaneous fixes (Milan Crha)
+>    - ECalCache: Drop timezones_lock (Milan Crha)
+>    - ECalBackend: Deliver component change notifications in a dedicated thread (Milan Crha)
+>    - CardDAV: Recognize OPTIONS 'Bad Request' response as success for Google (Milan Crha)
+>    - Fix e_webdav_session_util_item_href_equal() (Milan Crha)
+>
+> - Translations:
+>    - Мирослав Николић (sr)
+>    - Kjartan Maraas (nb)
+>    - Fabio Tomat (fur)
+>    - Fran Dieguez (gl)
+>    - Zander Brown (en_GB)
+>    - Gianvito Cavasoli (it)
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/125778
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
