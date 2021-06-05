@@ -1,24 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-calendar: 40.1 -> 40.2
-Date: Sat, 05 Jun 2021 10:06:23 +0000
-Message-ID: <125761.r676768066@nixpkgs.nixlore.dev>
-In-Reply-To: <125761@nixpkgs.nixlore.dev>
-References: <125761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_git: 12.0.0 -> 2021-05-17
+Date: Sat, 05 Jun 2021 10:06:57 +0000
+Message-ID: <125698.c855216452@nixpkgs.nixlore.dev>
+In-Reply-To: <125698@nixpkgs.nixlore.dev>
+References: <125698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125761#pullrequestreview-676768066
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125698#issuecomment-855216452
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@Ericson2314 any ideas how best to proceed with this (regarding the `gnu-install-dirs.patch`es from #111487; your upstreaming seems to have stalled due to the lack of reviewers).
 
-[Changes](https://ftp.gnome.org/pub/GNOME/sources/gnome-calendar/40/gnome-calendar-40.2.news) look okay:
-
-> Major changes in 40.2:
-> * Enable the met.no weather forecast provider https://gitlab.gnome.org/GNOME/gnome-calendar/-/merge_requests/173
-> * Updated translations
->
-
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+(Sorry for this brief comment, I lost my original one due to Chromium crashing, again... :o)
