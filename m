@@ -1,10 +1,12 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] verilator: symlink components needed for compilation to default places
-Date: Sat, 05 Jun 2021 18:32:47 +0000
-Message-ID: <125830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] verilator: symlink components needed for compilation to default places
+Date: Sat, 05 Jun 2021 18:32:48 +0000
+Message-ID: <125830.patch.d30952788bc7@nixpkgs.nixlore.dev>
+In-Reply-To: <125830@nixpkgs.nixlore.dev>
+References: <125830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125830/commits/d30952788bc7b4fba5887a73c87a917bd974be79
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,25 +21,25 @@ perl script.
 
 Figured this out with the aid of:
 https://www.cl.cam.ac.uk/~jrrk2/docs/untether-v0.2/verilator/
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125830
-base-commit: 16f5b7fc9264287d565ee432bf7cd5231f0fc3ff
+ .../applications/science/electronics/verilator/default.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/applications/science/electronics/verilator/default.nix b/pkgs/applications/science/electronics/verilator/default.nix
+index 5039b842f416..8c0861102dd3 100644
+--- a/pkgs/applications/science/electronics/verilator/default.nix
++++ b/pkgs/applications/science/electronics/verilator/default.nix
+@@ -26,6 +26,13 @@ stdenv.mkDerivation rec {
+       src/vlcovgen
+   '';
+ 
++  # Tools that are built during build phase, but need to be manually linked or
++  # copied to the correct location.
++  postInstall = ''
++    ln -s $out/share/verilator/include $out/include
++    ln -s $out/share/verilator/bin/verilator_includer $out/bin/verilator_includer
++  '';
++
+   meta = with lib; {
+     description = "Fast and robust (System)Verilog simulator/compiler";
+     homepage    = "https://www.veripool.org/wiki/verilator";
