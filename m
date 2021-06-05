@@ -1,34 +1,35 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mathematica: 12.2.0 -> 12.3.0
-Date: Sat, 05 Jun 2021 09:49:52 +0000
-Message-ID: <125775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mathematica: 12.2.0 -> 12.3.0
+Date: Sat, 05 Jun 2021 09:49:53 +0000
+Message-ID: <125775.patch.09127f141563@nixpkgs.nixlore.dev>
+In-Reply-To: <125775@nixpkgs.nixlore.dev>
+References: <125775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125775/commits/09127f1415634c05aeee88421f98d41fdf3919e3
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://writings.stephenwolfram.com/2021/05/launching-version-12-3-of-wolfram-language-mathematica/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of binary files: `mathematica`,  `wolfram`
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125775
-base-commit: 91a247a1f0346a653a025e391527287ec786b0c2
+ pkgs/applications/science/math/mathematica/l10ns.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/science/math/mathematica/l10ns.nix b/pkgs/applications/science/math/mathematica/l10ns.nix
+index 896983ce1563..d9f6a0c74e82 100644
+--- a/pkgs/applications/science/math/mathematica/l10ns.nix
++++ b/pkgs/applications/science/math/mathematica/l10ns.nix
+@@ -8,10 +8,10 @@ let allVersions = with lib; flip map
+   # N.B. Versions in this list should be ordered from newest to oldest.
+   [
+     {
+-      version = "12.2.0";
++      version = "12.3.0";
+       lang = "en";
+       language = "English";
+-      sha256 = "3b6676a203c6adb7e9c418a5484b037974287b5be09c64e7dfea74ddc0e400d7";
++      sha256 = "045df045f6e796ded59f64eb2e0f1949ac88dcba1d5b6e05fb53ea0a4aed7215";
+     }
+     {
+       version = "11.3.0";
