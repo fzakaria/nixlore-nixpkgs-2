@@ -1,43 +1,32 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] gitRepo: Add updateScript support for easier upgrade in future
-Date: Sat, 05 Jun 2021 14:43:37 +0000
-Message-ID: <125801.patch.1f6295e55585@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] twine: add top-level entry
+Date: Sat, 05 Jun 2021 14:43:38 +0000
+Message-ID: <125801.patch.c99249df0f28@nixpkgs.nixlore.dev>
 In-Reply-To: <125801@nixpkgs.nixlore.dev>
 References: <125801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125801/commits/1f6295e555854c6c26a0d632ca7c8d7df7109d17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125801/commits/c99249df0f28d4876d3346409c8598121906a170
 X-GitHub-Login: jwoudenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
-(cherry picked from commit ee498167d0f1d4825baa0d7d6f98bb7424db19e8)
+(cherry picked from commit 166e67b4de27a25e56f8abb791e965bfed512496)
 ---
- pkgs/applications/version-management/git-repo/default.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/applications/version-management/git-repo/default.nix b/pkgs/applications/version-management/git-repo/default.nix
-index d0d70f50e4b6..7b29e466160b 100644
---- a/pkgs/applications/version-management/git-repo/default.nix
-+++ b/pkgs/applications/version-management/git-repo/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, makeWrapper
-+{ lib, stdenv, fetchFromGitHub, makeWrapper, nix-update-script
- , python3, git, gnupg, less
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f5515609ecbf..7aa9dd3776ad 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -984,6 +984,8 @@ in
  
-@@ -37,6 +37,12 @@ stdenv.mkDerivation rec {
-       "${lib.makeBinPath [ git gnupg less ]}"
-   '';
+   tilix = callPackage ../applications/terminal-emulators/tilix { };
  
-+  passthru = {
-+    updateScript = nix-update-script {
-+      attrPath = "gitRepo";
-+    };
-+  };
++  twine = with python3Packages; toPythonApplication twine;
 +
-   meta = with lib; {
-     description = "Android's repo management tool";
-     longDescription = ''
+   wayst = callPackage ../applications/terminal-emulators/wayst { };
+ 
+   wezterm = callPackage ../applications/terminal-emulators/wezterm {
