@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] songrec: init at 0.1.8
-Date: Sat, 05 Jun 2021 15:03:36 +0000
-Message-ID: <125243.merged.1622905416@nixpkgs.nixlore.dev>
-In-Reply-To: <125243@nixpkgs.nixlore.dev>
-References: <125243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Kernels 2021-06-03
+Date: Sat, 05 Jun 2021 15:09:25 +0000
+Message-ID: <125469.c855253335@nixpkgs.nixlore.dev>
+In-Reply-To: <125469@nixpkgs.nixlore.dev>
+References: <125469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125243
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125469#issuecomment-855253335
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63ab3672b74e1326b043827da5788804734d9ee6.
+Also, I'm wondering if we should remove 5.11 now that it's EOL.
