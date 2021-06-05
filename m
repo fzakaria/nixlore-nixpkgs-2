@@ -1,13 +1,13 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] nixos/sourcehut: init
-Date: Sat, 05 Jun 2021 15:02:32 +0000
-Message-ID: <113244.rc646000926@nixpkgs.nixlore.dev>
-In-Reply-To: <113244.patch.ab2c09a8a20b@nixpkgs.nixlore.dev>
-References: <113244@nixpkgs.nixlore.dev> <113244.patch.ab2c09a8a20b@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jun 2021 15:23:43 +0000
+Message-ID: <113244.rc646003050@nixpkgs.nixlore.dev>
+In-Reply-To: <113244.rc646000926@nixpkgs.nixlore.dev>
+References: <113244@nixpkgs.nixlore.dev> <113244.rc646000926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r646000926
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113244#discussion_r646003050
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    services.nginx.virtualHosts."logs.sr.ht" =
 
-`"logs.${cfg.originBase}"`?
+Fixed (though I think it only matters if you want to directly expose it).
