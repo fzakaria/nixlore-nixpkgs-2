@@ -1,15 +1,18 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pam_u2f: 1.1.0 -> 1.1.1
-Date: Sat, 05 Jun 2021 11:28:24 +0000
-Message-ID: <125566.merged.1622892504@nixpkgs.nixlore.dev>
-In-Reply-To: <125566@nixpkgs.nixlore.dev>
-References: <125566@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] doc: Fix make in nix-shell
+Date: Sat, 05 Jun 2021 11:29:06 +0000
+Message-ID: <125783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125566
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125783
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bac6826dd31da9ae2742bf0299aa4ed9c7b10657.
+# Description
+Backport of #125625 to `release-21.05`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125783
+base-commit: 527c0bbf84c33a7eb78b30905ab57520b6ddb3f6
