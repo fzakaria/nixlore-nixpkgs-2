@@ -1,37 +1,69 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openrgb: Fix udev rules with hardcoded /bin/chmod
-Date: Sat, 05 Jun 2021 11:06:55 +0000
-Message-ID: <125781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openrgb: Fix udev rules with hardcoded /bin/chmod
+Date: Sat, 05 Jun 2021 11:06:56 +0000
+Message-ID: <125781.patch.84dc04c2db2f@nixpkgs.nixlore.dev>
+In-Reply-To: <125781@nixpkgs.nixlore.dev>
+References: <125781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125781/commits/84dc04c2db2f45237658e1178f22057f49a6b95f
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+New rules introduced in openrgb 0.6.
 
-New rules introduced in 0.6 have this hardcoded /bin/chmod path and udev refuses to install them.
+openrgb: Implement nixpkgs-review suggestions
 
-@jonringer does this seem correct?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+* warning: missing-phase-hooks
+* warning: unclear-gpl
+* warning: unnecessary-parallel-building
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125781
-base-commit: 63ab3672b74e1326b043827da5788804734d9ee6
+ pkgs/applications/misc/openrgb/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/openrgb/default.nix b/pkgs/applications/misc/openrgb/default.nix
+index 728a2048bc3d..eeff215679ad 100644
+--- a/pkgs/applications/misc/openrgb/default.nix
++++ b/pkgs/applications/misc/openrgb/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, mkDerivation, fetchFromGitLab, qmake, libusb1, hidapi, pkg-config }:
++{ lib, mkDerivation, fetchFromGitLab, qmake, libusb1, hidapi, pkg-config, coreutils }:
+ 
+ mkDerivation rec {
+   pname = "openrgb";
+@@ -15,11 +15,18 @@ mkDerivation rec {
+   buildInputs = [ libusb1 hidapi ];
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/bin
+     cp openrgb $out/bin
+ 
++    substituteInPlace 60-openrgb.rules \
++      --replace /bin/chmod "${coreutils}/bin/chmod"
++
+     mkdir -p $out/etc/udev/rules.d
+     cp 60-openrgb.rules $out/etc/udev/rules.d
++
++    runHook postInstall
+   '';
+ 
+   doInstallCheck = true;
+@@ -27,13 +34,11 @@ mkDerivation rec {
+     HOME=$TMPDIR $out/bin/openrgb --help > /dev/null
+   '';
+ 
+-  enableParallelBuilding = true;
+-
+   meta = with lib; {
+     description = "Open source RGB lighting control";
+     homepage = "https://gitlab.com/CalcProgrammer1/OpenRGB";
+     maintainers = with maintainers; [ jonringer ];
+-    license = licenses.gpl2;
++    license = licenses.gpl2Plus;
+     platforms = platforms.linux;
+   };
+ }
