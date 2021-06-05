@@ -1,33 +1,33 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-rebuild: document override-input
-Date: Sat, 05 Jun 2021 09:54:02 +0000
-Message-ID: <125776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-rebuild: document override-input
+Date: Sat, 05 Jun 2021 09:54:03 +0000
+Message-ID: <125776.patch.6f4d584346b0@nixpkgs.nixlore.dev>
+In-Reply-To: <125776@nixpkgs.nixlore.dev>
+References: <125776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125776/commits/6f4d584346b0d084919a31ea9669247f90212e36
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125776
-base-commit: 91a247a1f0346a653a025e391527287ec786b0c2
+ nixos/doc/manual/man-nixos-rebuild.xml | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/nixos/doc/manual/man-nixos-rebuild.xml b/nixos/doc/manual/man-nixos-rebuild.xml
+index a5ea81bcdab4..2e1069828c1b 100644
+--- a/nixos/doc/manual/man-nixos-rebuild.xml
++++ b/nixos/doc/manual/man-nixos-rebuild.xml
+@@ -91,6 +91,10 @@
+     <option>--flake</option> <replaceable>flake-uri</replaceable>
+    </arg>
+ 
++   <arg>
++    <option>--override-input</option> <replaceable>input-name</replaceable> <replaceable>flake-uri</replaceable>
++   </arg>
++
+    <sbr />
+ 
+    <arg>
