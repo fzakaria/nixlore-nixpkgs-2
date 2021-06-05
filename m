@@ -1,31 +1,27 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] nixos-vm/tests: Refactor nixos-vm tests
-Date: Sat, 05 Jun 2021 19:01:32 +0000
-Message-ID: <125418.rc646024515@nixpkgs.nixlore.dev>
-In-Reply-To: <125418.patch.75750bc905bd@nixpkgs.nixlore.dev>
-References: <125418@nixpkgs.nixlore.dev> <125418.patch.75750bc905bd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] picotool: init at 1.0.1
+Date: Sat, 05 Jun 2021 19:31:04 +0000
+Message-ID: <125501.rc646027304@nixpkgs.nixlore.dev>
+In-Reply-To: <125501.rc644842082@nixpkgs.nixlore.dev>
+References: <125501@nixpkgs.nixlore.dev> <125501.rc644842082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125418#discussion_r646024515
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125501#discussion_r646027304
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-> @@ -1,1017 +1,70 @@
+> diff --git a/pkgs/development/tools/picotool/default.nix b/pkgs/development/tools/picotool/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> 
-> -    tic = time.time()
-> -    run_tests()
-> -    toc = time.time()
-> -    print("test script finished in {:.2f}s".format(toc - tic))
-> +    if not args.interactive():
-> +        tic = time.time()
-> +        driver.start_all()
+> +  src = fetchFromGitHub {
+> +    owner = "raspberrypi";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "1k5j742sj91akdrgnd3wa5csqb638dgaz0c09zsr22fcqz0qhzig";
+> +  };
+> +
+> +  pico-sdk = fetchFromGitHub {
 
-Do we actually want this in non interactive mode? I see that basically all scripts include `start_all()` at the top and I can see there could be use cases where the test script needs finer control over how machines (and eventually `vlans`) are started up.
-
-I adopted this from previous code, which might have been code smell / dead code anyways.
-
-Please confirm my analysis.
+You can cherry-pick the commit into this PR.
