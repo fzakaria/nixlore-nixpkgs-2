@@ -1,17 +1,29 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] betterlockscreen: 3.1.1 -> 3.2.0
-Date: Sat, 05 Jun 2021 12:26:16 +0000
-Message-ID: <125016.c855233087@nixpkgs.nixlore.dev>
-In-Reply-To: <125016@nixpkgs.nixlore.dev>
-References: <125016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.cooltt: init at unstable-2021-05-25
+Date: Sat, 05 Jun 2021 14:08:21 +0000
+Message-ID: <124581.rc645995344@nixpkgs.nixlore.dev>
+In-Reply-To: <124581.patch.ca4fd73af98d@nixpkgs.nixlore.dev>
+References: <124581@nixpkgs.nixlore.dev> <124581.patch.ca4fd73af98d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125016#issuecomment-855233087
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124581#discussion_r645995344
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It works for me.
+> diff --git a/pkgs/development/ocaml-modules/cooltt/default.nix b/pkgs/development/ocaml-modules/cooltt/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    cmdliner
+> +    ppxlib
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+> +    menhir
 
-Note that currently `betterlockscreen` is broken on master because `i3lock-color` was updated and it contains changes incompatible with betterlockscreen-3.1.1.
+```suggestion
+    menhirLib
+```
