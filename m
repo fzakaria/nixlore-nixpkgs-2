@@ -1,23 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: fix linking errors
-Date: Sat, 05 Jun 2021 23:04:16 +0000
-Message-ID: <124850.rc646046276@nixpkgs.nixlore.dev>
-In-Reply-To: <124850.rc642907369@nixpkgs.nixlore.dev>
-References: <124850@nixpkgs.nixlore.dev> <124850.rc642907369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rebar3Relx: link executables to bin dir and remove unnecessary dependency
+Date: Sat, 05 Jun 2021 23:31:00 +0000
+Message-ID: <124779.rc646048447@nixpkgs.nixlore.dev>
+In-Reply-To: <124779.rc644643757@nixpkgs.nixlore.dev>
+References: <124779@nixpkgs.nixlore.dev> <124779.rc644643757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124850#discussion_r646046276
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124779#discussion_r646048447
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
-> @@ -14,7 +15,7 @@
+> diff --git a/pkgs/development/beam-modules/rebar3-release.nix b/pkgs/development/beam-modules/rebar3-release.nix
+> @@ -44,6 +44,8 @@ let
+>      name = "${name}-${version}";
+>      inherit version;
 >  
->  let
->    inherit (stdenv.hostPlatform) system;
-> -  unwrapped = stdenv.mkDerivation {
-> +  unwrapped = stdenv.mkDerivation rec {
+> +    nativeBuildInputs = [ gnused ];
+> +
+>      buildInputs = buildInputs ++ [ erlang rebar3 openssl ] ++ beamDeps;
 
-Using it libs and pure functions can lead to confusion but in mkDerivation it is totally normal to use and encouraged.
+My understanding is that nativeBuildInputs is to signal that this dependency will only be needed during build. Whereas buildInputs are things that could be needed at runtime as well.
+https://discourse.nixos.org/t/use-buildinputs-or-nativebuildinputs-for-nix-shell/8464
