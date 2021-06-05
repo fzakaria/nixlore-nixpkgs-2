@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE applications icon missing and theme broken
-Date: Sat, 05 Jun 2021 05:53:05 +0000
-Message-ID: <103016.closed.1622872385@nixpkgs.nixlore.dev>
-In-Reply-To: <103016@nixpkgs.nixlore.dev>
-References: <103016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] android-image-utils: init at 2012-08-08
+Date: Sat, 05 Jun 2021 10:13:19 +0000
+Message-ID: <102959.closed.1622887999@nixpkgs.nixlore.dev>
+In-Reply-To: <102959@nixpkgs.nixlore.dev>
+References: <102959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103016
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102959
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
