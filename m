@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
-Date: Sat, 05 Jun 2021 22:54:56 +0000
-Message-ID: <123046.rc646045525@nixpkgs.nixlore.dev>
-In-Reply-To: <123046.rc634222332@nixpkgs.nixlore.dev>
-References: <123046@nixpkgs.nixlore.dev> <123046.rc634222332@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jun 2021 22:55:16 +0000
+Message-ID: <123046.rc646045547@nixpkgs.nixlore.dev>
+In-Reply-To: <123046.patch.95f2dc650d8c@nixpkgs.nixlore.dev>
+References: <123046@nixpkgs.nixlore.dev> <123046.patch.95f2dc650d8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r646045525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r646045547
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/applications/office/paperless-ng/default.nix b/pkgs/applications/office/paperless-ng/default.nix
-> @@ -0,0 +1,162 @@
+> @@ -0,0 +1,195 @@
 > [...]
+> +    whitenoise
+> +    whoosh
+> +    zope_interface
+> +  ];
 > +
-> +  installPhase = ''
-> +    mkdir -p $out/lib
-> +    cp -r . $out/lib/paperless-ng
-> +    chmod +x $out/lib/paperless-ng/src/manage.py
-> +    makeWrapper $out/lib/paperless-ng/src/manage.py $out/bin/paperless-ng \
-> +      --prefix PYTHONPATH : "$PYTHONPATH" \
-> +      --prefix PATH : "${path}"
+> +  doCheck = true;
+> +  checkInputs = with py.pkgs.pythonPackages; [
+> +    pytest
 
-Oh, yeah right. derp.
+Why not use pytestCheckHook?
