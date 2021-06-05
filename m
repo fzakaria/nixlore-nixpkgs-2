@@ -1,33 +1,48 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stockfish: 12 -> 13
-Date: Sat, 05 Jun 2021 19:23:15 +0000
-Message-ID: <125837@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stockfish: 12 -> 13
+Date: Sat, 05 Jun 2021 19:23:16 +0000
+Message-ID: <125837.patch.68f8c1fc66ab@nixpkgs.nixlore.dev>
+In-Reply-To: <125837@nixpkgs.nixlore.dev>
+References: <125837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125837
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125837/commits/68f8c1fc66aba287ee42810652df699da46cc4bf
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125837
-base-commit: 47c133d362cb10a4c4f533f10e686739de0c3dc8
+ pkgs/games/stockfish/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/games/stockfish/default.nix b/pkgs/games/stockfish/default.nix
+index ef9c7fbe4d64..b09dc523d1ac 100644
+--- a/pkgs/games/stockfish/default.nix
++++ b/pkgs/games/stockfish/default.nix
+@@ -12,13 +12,13 @@ let
+            if stdenv.isi686 then "x86-32" else
+            if stdenv.isAarch64 then "armv8" else
+            "unknown";
+-    version = "12";
++    version = "13";
+ 
+-    nnueFile = "nn-82215d0fd0df.nnue";
++    nnueFile = "nn-62ef826d1a6d.nnue";
+     nnue = fetchurl {
+       name = nnueFile;
+       url = "https://tests.stockfishchess.org/api/nn/${nnueFile}";
+-      sha256 = "1r4yqrh4di05syyhl84hqcz84djpbd605b27zhbxwg6zs07ms8c2";
++      sha256 = "0qsy9rr4zgxrpgwhwbi96z01a2560am2b00q2klbj4bd39nq5vv2";
+     };
+ in
+ 
+@@ -28,7 +28,7 @@ stdenv.mkDerivation {
+ 
+   src = fetchurl {
+     url = "https://github.com/official-stockfish/Stockfish/archive/sf_${version}.tar.gz";
+-    sha256 = "16980aicm5i6i9252239q4f9bcxg1gnqkv6nphrmpz4drg8i3v6i";
++    sha256 = "0qhxp2w543psanzhzn8jhfafx8aip57v9nsvafbwa5xynchlgl8m";
+   };
+ 
+   # This addresses a linker issue with Darwin
