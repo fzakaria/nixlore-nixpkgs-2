@@ -1,51 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "yshym" <yshym@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.fix: 20130611 -> 20201120
-Date: Sat, 05 Jun 2021 15:54:08 +0000
-Message-ID: <125809.c855258828@nixpkgs.nixlore.dev>
-In-Reply-To: <125809@nixpkgs.nixlore.dev>
-References: <125809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.userpath: 1.5.0 -> 1.6.0
+Date: Sat, 05 Jun 2021 15:55:48 +0000
+Message-ID: <125812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125809#issuecomment-855258828
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125812
+X-GitHub-Login: yshym
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125809` at de8915c0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages failed to build:
+Update to the latest version: https://github.com/ofek/userpath/releases/tag/1.6.0
 
-- ocamlformat_0_14_0 <https://gist.github.com/68d5638152ff0607f2393b48ab77a45f>
-- ocamlformat_0_14_1 <https://gist.github.com/61d61753a6fe6969674df7abf2243c9f>
-- ocamlformat_0_14_2 <https://gist.github.com/74018b3fba701e8dcc787a0e653da8a6>
+###### Things done
 
-  7 packages built successfully:
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- ocamlformat (ocamlformat_0_18_0)
-- ocamlformat_0_14_3
-- ocamlformat_0_15_0
-- ocamlformat_0_15_1
-- ocamlformat_0_16_0
-- ocamlformat_0_17_0
-- reason
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 125809` at de8915c0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built successfully:
-
-- ocamlformat (ocamlformat_0_18_0)
-- ocamlformat_0_14_0
-- ocamlformat_0_14_1
-- ocamlformat_0_14_2
-- ocamlformat_0_14_3
-- ocamlformat_0_15_0
-- ocamlformat_0_15_1
-- ocamlformat_0_16_0
-- ocamlformat_0_17_0
-- reason
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125812
+base-commit: a95f4166abb329f5a5117bb47bec2b9678962336
