@@ -1,17 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] libxml2: add patches for multiple CVEs
-Date: Sat, 05 Jun 2021 16:55:55 +0000
-Message-ID: <125123.r676794559@nixpkgs.nixlore.dev>
-In-Reply-To: <125123@nixpkgs.nixlore.dev>
-References: <125123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sfm: init at 0.1
+Date: Sat, 05 Jun 2021 17:01:57 +0000
+Message-ID: <125217.merged.1622912517@nixpkgs.nixlore.dev>
+In-Reply-To: <125217@nixpkgs.nixlore.dev>
+References: <125217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125123#pullrequestreview-676794559
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125217
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Merged into master as 6a03eb62abf4284bb507e2c546a56539120fede9.
