@@ -1,23 +1,20 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Ghc 9.2
-Date: Fri, 04 Jun 2021 23:42:43 +0000
-Message-ID: <124999.rc645906187@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jun 2021 00:21:05 +0000
+Message-ID: <124999.c855152773@nixpkgs.nixlore.dev>
 In-Reply-To: <124999@nixpkgs.nixlore.dev>
 References: <124999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124999#discussion_r645906187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124999#issuecomment-855152773
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/with-packages-wrapper.nix b/pkgs/development/haskell-modules/with-packages-wrapper.nix
-> @@ -106,7 +106,7 @@ symlinkJoin {
->  
->    '' + (lib.optionalString (stdenv.targetPlatform.isDarwin && !isGhcjs && !stdenv.targetPlatform.isiOS) ''
->      # Work around a linker limit in macOS Sierra (see generic-builder.nix):
-> -    local packageConfDir="$out/lib/${ghc.name}/package.conf.d";
-> +    local packageConfDir="${libDir}/package.conf.d";
+`haskell.packages.ghc8102Binary.ghc.withPackages` does not work.
 
-Shouldn't this be `${packageCfgDir}` while we're at it?
+* It seems to have extra symlinks to `libiconv.dylib` on darwin which break the build
+* Even if I fixed that problem, it didn't find any bundled packages or at least couldn't import them.
+
+(Only tested on darwin so far).
