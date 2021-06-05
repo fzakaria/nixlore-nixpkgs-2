@@ -1,10 +1,12 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildFhsUserenv: don't leak mounts to other processes
-Date: Sat, 05 Jun 2021 14:48:00 +0000
-Message-ID: <125804@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildFhsUserenv: don't leak mounts to other processes
+Date: Sat, 05 Jun 2021 14:48:01 +0000
+Message-ID: <125804.patch.43908f4c1d84@nixpkgs.nixlore.dev>
+In-Reply-To: <125804@nixpkgs.nixlore.dev>
+References: <125804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125804/commits/43908f4c1d8489ca284c47fb835ec3fa348016b0
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +16,29 @@ If run as root we were leaking mounts to the parent namespace,
 which lead to an error when removing the temporary mountroot.
 To fix this we remount the whole tree as private as soon as we created
 the new mountenamespace.
-
-To see the difference run `sudo nix-shell some-fhs-env.nix` and see the difference.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125804
-base-commit: bdb89449afc2284802cd58ec783eb7d60def2351
+ pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c b/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
+index a438b80e1829..27e70e3fe5c4 100644
+--- a/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
++++ b/pkgs/build-support/build-fhs-userenv/chrootenv/chrootenv.c
+@@ -43,7 +43,6 @@ const gchar *create_tmpdir() {
+ void pivot_host(const gchar *guest) {
+   g_autofree gchar *point = g_build_filename(guest, "host", NULL);
+   fail_if(g_mkdir(point, 0755));
+-  fail_if(mount(0, "/", 0, MS_PRIVATE | MS_REC, 0));
+   fail_if(pivot_root(guest, point));
+ }
+ 
+@@ -122,6 +121,9 @@ int main(gint argc, gchar **argv) {
+       fail("unshare", unshare_errno);
+     }
+ 
++    // hide all mounts we do from the parent
++    fail_if(mount(0, "/", 0, MS_PRIVATE | MS_REC, 0));
++
+     if (uid != 0) {
+       spit("/proc/self/setgroups", "deny");
+       spit("/proc/self/uid_map", "%d %d 1", uid, uid);
