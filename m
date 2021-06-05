@@ -1,15 +1,15 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AMI release for 21.05
-Date: Sat, 05 Jun 2021 22:36:27 +0000
-Message-ID: <125808.c855305009@nixpkgs.nixlore.dev>
-In-Reply-To: <125808@nixpkgs.nixlore.dev>
-References: <125808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wlrctl: init at 0.2.1
+Date: Sat, 05 Jun 2021 22:38:31 +0000
+Message-ID: <125579.c855305200@nixpkgs.nixlore.dev>
+In-Reply-To: <125579@nixpkgs.nixlore.dev>
+References: <125579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125808#issuecomment-855305009
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125579#issuecomment-855305200
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there not a way that we could just do this in CI?
+got my raspi4 setup, will try to compile
