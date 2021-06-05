@@ -1,19 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] Staging next
-Date: Sat, 05 Jun 2021 02:12:39 +0000
-Message-ID: <124095.c855167616@nixpkgs.nixlore.dev>
-In-Reply-To: <124095@nixpkgs.nixlore.dev>
-References: <124095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Conduit
+Date: Sat, 05 Jun 2021 09:49:04 +0000
+Message-ID: <124435.rc645969968@nixpkgs.nixlore.dev>
+In-Reply-To: <124435.rc641508003@nixpkgs.nixlore.dev>
+References: <124435@nixpkgs.nixlore.dev> <124435.rc641508003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124095#issuecomment-855167616
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124435#discussion_r645969968
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/darwin-maintainers The tarball jobs chokes on `darwin-arm64` attribute..
+> diff --git a/nixos/modules/services/misc/matrix-conduit.nix b/nixos/modules/services/misc/matrix-conduit.nix
+> @@ -0,0 +1,233 @@
+> [...]
+> +          };
+> +        };
+> +        default = {};
+> +        description = ''
+> +            Generates the conduit.toml configuration file. Refer to
+> +            <link xlink:href="https://gitlab.com/famedly/conduit/-/blob/master/conduit-example.toml"/>
+> +            for details on supported values.
+> +            Note that database_path should not be set because the services reliance on systemd StateDir.
 
-> attribute 'darwin-arm64' missing, at /build/source/pkgs/tools/networking/ngrok-2/default.nix:14:19
-
-https://hydra.nixos.org/build/144759321
+I don't think this is resolved.
