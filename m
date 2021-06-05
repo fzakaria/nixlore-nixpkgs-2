@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] brave: 1.24.86 -> 1.25.68
-Date: Sat, 05 Jun 2021 23:32:36 +0000
-Message-ID: <125231.merged.1622935956@nixpkgs.nixlore.dev>
-In-Reply-To: <125231@nixpkgs.nixlore.dev>
-References: <125231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tk-8_6: fix hash after tcl-8_6 update
+Date: Sat, 05 Jun 2021 23:32:59 +0000
+Message-ID: <125307.c855310245@nixpkgs.nixlore.dev>
+In-Reply-To: <125307@nixpkgs.nixlore.dev>
+References: <125307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125231
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125307#issuecomment-855310245
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as d7b50ba9b563fad8498f3618bbecd698372dbcf9.
+[Failed to rebase](https://github.com/NixOS/nixpkgs/actions/runs/910409320)
