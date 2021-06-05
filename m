@@ -1,42 +1,22 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpg-tui: 0.2.0 -> 0.3.0
-Date: Sat, 05 Jun 2021 19:15:01 +0000
-Message-ID: <125836.patch.42df77f763a3@nixpkgs.nixlore.dev>
-In-Reply-To: <125836@nixpkgs.nixlore.dev>
-References: <125836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pipx: 0.16.2.1 -> 0.16.3
+Date: Sat, 05 Jun 2021 19:15:33 +0000
+Message-ID: <125824.c855283691@nixpkgs.nixlore.dev>
+In-Reply-To: <125824@nixpkgs.nixlore.dev>
+References: <125824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125836/commits/42df77f763a313fb7ba38e5b97b755fcf8486f32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125824#issuecomment-855283691
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gpg-tui/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/tools/security/gpg-tui/default.nix b/pkgs/tools/security/gpg-tui/default.nix
-index 840907e53d28..756dff04c918 100644
---- a/pkgs/tools/security/gpg-tui/default.nix
-+++ b/pkgs/tools/security/gpg-tui/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gpg-tui";
--  version = "0.2.0";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "orhun";
-     repo = "gpg-tui";
-     rev = "v${version}";
--    sha256 = "sha256-PwKfsIwGw4aUu8DF9VeuFzafp116E3jetsN4bS5YtRY=";
-+    sha256 = "sha256-5vhFgJZY1yaYFPS2qvrYGX3xyT0PbRKW2jmR4gz12Co=";
-   };
- 
--  cargoSha256 = "sha256-6IRjfYntKQXrrl7ix+e6PEQX1bmiAW8Kd79mczCpaUY=";
-+  cargoSha256 = "sha256-g38L/FgqAsFh/ECZnNkJVCC/44z5VW3WK8mgIEEy7BQ=";
- 
-   nativeBuildInputs = [
-     gpgme # for gpgme-config
+Result of `nixpkgs-review pr 125824` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build and are new build failures:
+
+- python38Packages.pipx: plain log <https://termbin.com/3rwb>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/26186d709dcb870e43ebe3ff012ac435/raw/index.html>
+- python39Packages.pipx: log was empty
