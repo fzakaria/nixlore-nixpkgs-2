@@ -1,15 +1,21 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] python3Packages.subliminal: readd again
-Date: Sat, 05 Jun 2021 23:55:46 +0000
-Message-ID: <125849.merged.1622937346@nixpkgs.nixlore.dev>
-In-Reply-To: <125849@nixpkgs.nixlore.dev>
-References: <125849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] depotdownloader: init at 2.4.1
+Date: Sat, 05 Jun 2021 23:57:35 +0000
+Message-ID: <125833.rc646050601@nixpkgs.nixlore.dev>
+In-Reply-To: <125833.patch.b03b73c87988@nixpkgs.nixlore.dev>
+References: <125833@nixpkgs.nixlore.dev> <125833.patch.b03b73c87988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125833#discussion_r646050601
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as f6485e48e03de9cdb7dd9de80a32e73f6037b8e0.
+> diff --git a/pkgs/tools/misc/depotdownloader/deps.nix b/pkgs/tools/misc/depotdownloader/deps.nix
+> @@ -0,0 +1,88 @@
+> +fetchNuGet:
+
+```suggestion
+fetchNuGet:
+```
