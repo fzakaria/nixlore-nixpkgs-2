@@ -1,40 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] burpsuite: 2021.5.1 -> 2021.6
-Date: Sat, 05 Jun 2021 01:54:36 +0000
-Message-ID: <125748.patch.40a4e24cf719@nixpkgs.nixlore.dev>
-In-Reply-To: <125748@nixpkgs.nixlore.dev>
-References: <125748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.aiomultiprocess: disable failing tests
+Date: Sat, 05 Jun 2021 02:00:48 +0000
+Message-ID: <125749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125748/commits/40a4e24cf71997080063664c8be1fe7b90f058ff
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125749
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/burpsuite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/networking/burpsuite/default.nix b/pkgs/tools/networking/burpsuite/default.nix
-index a42746c6fa28..53d1a3d4f233 100644
---- a/pkgs/tools/networking/burpsuite/default.nix
-+++ b/pkgs/tools/networking/burpsuite/default.nix
-@@ -2,7 +2,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "burpsuite";
--  version = "2021.5.1";
-+  version = "2021.6";
- 
-   src = fetchurl {
-     name = "burpsuite.jar";
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-       "https://portswigger.net/Burp/Releases/Download?productId=100&version=${version}&type=Jar"
-       "https://web.archive.org/web/https://portswigger.net/Burp/Releases/Download?productId=100&version=${version}&type=Jar"
-     ];
--    sha256 = "sha256-nPz6IZpXCyg6cg2nuyqK2f5BI4dNb5tA2NriH3ZC198=";
-+    sha256 = "sha256-DPUi/KRnJkwrc7KMq10+LE6+MX9yJLgrgIHKhlfL+vc=";
-   };
- 
-   dontUnpack = true;
+These tests fail from time to time and bring the whole test suite to a
+timeout.
+
+https://github.com/omnilib/aiomultiprocess/issues/97
+
+Times out on release-21.05 as well, so requesting a backport.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125749
+base-commit: afdb5675a180f347bfa8ae909d4e419fb8b151bd
