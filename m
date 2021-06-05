@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Julia 1.6.0
-Date: Sat, 05 Jun 2021 22:57:19 +0000
-Message-ID: <116697.c855307086@nixpkgs.nixlore.dev>
+Date: Sat, 05 Jun 2021 23:11:01 +0000
+Message-ID: <116697.c855308330@nixpkgs.nixlore.dev>
 In-Reply-To: <116697@nixpkgs.nixlore.dev>
 References: <116697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116697#issuecomment-855307086
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116697#issuecomment-855308330
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Arguably no, because there seems to be an almost working source build that could be finished? Or maybe published as a draft PR and declared up for grabs.
+Maybe we should edit the issue title to be for a source build then. I think it's fair to say we have Julia 1.6 packaged now, it's just that none of the Julia source builds are working.
