@@ -1,15 +1,37 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitlab: Support Puma webserver
-Date: Sat, 05 Jun 2021 04:14:02 +0000
-Message-ID: <102444.closed.1622866442@nixpkgs.nixlore.dev>
-In-Reply-To: <102444@nixpkgs.nixlore.dev>
-References: <102444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/anbox: use mainline drivers when available
+Date: Sat, 05 Jun 2021 05:00:11 +0000
+Message-ID: <102341.rc645942311@nixpkgs.nixlore.dev>
+In-Reply-To: <102341.rc547819586@nixpkgs.nixlore.dev>
+References: <102341@nixpkgs.nixlore.dev> <102341.rc547819586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102444
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/102341#discussion_r645942311
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/tests/anbox.nix b/nixos/tests/anbox.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    ];
+> +
+> +    test-support.displayManager.auto.user = "alice";
+> +
+> +    virtualisation.anbox.enable = true;
+> +    virtualisation.memorySize = 1500;
+> +
+> +    programs.adb.enable = true;
+
+(Will probably adapt to the new PR)
+
+I think it's time we have a non-SDK package for adb, fastboot and friends.
+
+And there is one!
+
+ - https://github.com/nmeum/android-tools
+
+This is currently in use by Alpine Linux
+
+ - https://git.alpinelinux.org/aports/tree/community/android-tools/APKBUILD
