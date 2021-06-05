@@ -1,43 +1,39 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] evcxr: 0.9.0 -> 0.10.0
-Date: Sat, 05 Jun 2021 19:00:55 +0000
-Message-ID: <125835.patch.2d2c58970ad4@nixpkgs.nixlore.dev>
-In-Reply-To: <125835@nixpkgs.nixlore.dev>
-References: <125835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verilator: symlink components needed for compilation to default places
+Date: Sat, 05 Jun 2021 19:01:29 +0000
+Message-ID: <125830.c855282019@nixpkgs.nixlore.dev>
+In-Reply-To: <125830@nixpkgs.nixlore.dev>
+References: <125830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125835/commits/2d2c58970ad4b04011c23b02be42380e111e4d2e
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125830#issuecomment-855282019
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/google/evcxr/blob/v0.10.0/RELEASE_NOTES.md#version-0100
----
- pkgs/development/interpreters/evcxr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 125830` at d3095278 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/evcxr/default.nix b/pkgs/development/interpreters/evcxr/default.nix
-index a6e995c9bcc4..7dabff3d2e5e 100644
---- a/pkgs/development/interpreters/evcxr/default.nix
-+++ b/pkgs/development/interpreters/evcxr/default.nix
-@@ -3,16 +3,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "evcxr";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "evcxr";
-     rev = "v${version}";
--    sha256 = "sha256-89+RZrG/QUo3JY9N5eTiMigUnlUP+wZWRW8PSnCcsrY=";
-+    sha256 = "sha256-EPxWLPw+V5eIm+eL8m8Xw14adgshthJSDRyWohsJH88=";
-   };
- 
--  cargoSha256 = "sha256-gZLSTWS5cLfJvk4/tv8FG2I2vH3PKljWbJDOflNDmTQ=";
-+  cargoSha256 = "sha256-5jGrv0YRVMo2X9p/WPgjYV3z193hl2+NiFTZr3v0Iik=";
- 
-   RUST_SRC_PATH = "${rustPlatform.rustLibSrc}";
- 
+  1 package built successfully:
+
+- verilator
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/applications/science/electronics/verilator/default.nix:39:5:
+```
+   |
+39 |     license     = licenses.lgpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 125830` at d3095278 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- verilator
