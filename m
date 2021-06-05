@@ -1,101 +1,50 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libedit: 20210216-3.1 -> 20210522-3.1
-Date: Sat, 05 Jun 2021 16:35:16 +0000
-Message-ID: <125813.c855263935@nixpkgs.nixlore.dev>
-In-Reply-To: <125813@nixpkgs.nixlore.dev>
-References: <125813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] wireshark: 3.4.5 -> 3.4.6
+Date: Sat, 05 Jun 2021 16:36:27 +0000
+Message-ID: <125799.c855264066@nixpkgs.nixlore.dev>
+In-Reply-To: <125799@nixpkgs.nixlore.dev>
+References: <125799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125813#issuecomment-855263935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125799#issuecomment-855264066
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125813` at 9632832e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 125799` at 4e07629d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  51 packages marked as broken and skipped:
+  1 package failed to build:
 
-- airtame
-- autotrace
-- cassandra_2_1
-- cassandra_2_2
-- dvd-slideshow
-- electron_3
-- electron_4
-- electron_5
-- epsxe
-- git-dit
-- globalplatform
-- gnash
-- gnuradio3_7
-- gnuradio3_7Packages.ais
-- gnuradio3_7Packages.gsm
-- gnuradio3_7Packages.osmosdr
-- googleearth-pro
-- gppcscconnectionplugin
-- gpshell
-- grass
-- gvisor
-- hadoop
-- hadoop_2_7
-- hadoop_2_8
-- hadoop_2_9
-- impressive
-- intecture-cli
-- invoice2data
-- jboss
-- k2pdfopt
-- linuxPackages_hardkernel_4_14.dpdk
-- linuxPackages_hardkernel_4_14.virtualbox
-- linuxPackages_hardkernel_latest.dpdk
-- linuxPackages_hardkernel_latest.virtualbox
-- natron
-- obinskit
-- odpdown
-- openssh_gssapi
-- openssh_hpn
-- opentsdb
-- pcsxr
-- pdfread
-- pig
-- scribus
-- shellinabox
-- spark
-- staruml
-- swift
-- termplay
-- tvheadend
-- yaxg
+- ostinato <https://gist.github.com/115df3a36e7e8e798015c239b4764bde>
 
-  13202 packages skipped due to time constraints:
+  5 packages built successfully:
 
-- AusweisApp2
-- DisnixWebService
-- EBTKS
-- Fabric (python38Packages.Fabric)
-- MIDIVisualizer
-- R
-- Sylk
-- abcl
-- abiword
-- accountsservice
-- ...
+- compactor
+- termshark
+- wifite2
+- wireshark (wireshark-qt)
+- wireshark-cli
 
-  2 packages built successfully:
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
 
-- libedit
-- openssh
+--------
 
-  1 suggestion:
+Result of `nixpkgs-review pr 125799` at 4e07629d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+  1 package failed to build:
 
-Package does not have a maintainer. Consider adding yourself?
+- ostinato <https://gist.github.com/8cc9b44683ba1d926284f25dab31ce23>
 
-Near pkgs/development/libraries/libedit/default.nix:26:3:
-```
-   |
-26 |   meta = with lib; {
-   |   ^
-```
+  6 packages built successfully:
+
+- compactor
+- haka
+- termshark
+- wifite2
+- wireshark (wireshark-qt)
+- wireshark-cli
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
