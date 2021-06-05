@@ -1,43 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] python3Packages.aio-geojson-client: init at 0.14
-Date: Sat, 05 Jun 2021 22:26:10 +0000
-Message-ID: <125862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] python3Packages.aio-geojson-client: init at 0.14
+Date: Sat, 05 Jun 2021 22:26:11 +0000
+Message-ID: <125862.patch.ade0e5bd30a4@nixpkgs.nixlore.dev>
+In-Reply-To: <125862@nixpkgs.nixlore.dev>
+References: <125862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125862/commits/ade0e5bd30a4ddf38f984312df7637be1d1d6dfd
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Python module for accessing GeoJSON feeds
-
-https://github.com/exxamalte/python-aio-geojson-client
-
-Those are Home Assistant dependencies.
-
-Best would be to hold back with this one for a little as the update of Home Assistant 2021.6.0 is in process.
-
-- [ ] Update `component-packages`
-- [ ] Enable tests in Home Assistant
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125862
-base-commit: 6831fd3fc5f3de978c2bdfb7882cd2aebd421ab6
+ .../aio-geojson-client/default.nix            | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aio-geojson-client/default.nix
+
+diff --git a/pkgs/development/python-modules/aio-geojson-client/default.nix b/pkgs/development/python-modules/aio-geojson-client/default.nix
+new file mode 100644
+index 000000000000..2c64230db266
+--- /dev/null
++++ b/pkgs/development/python-modules/aio-geojson-client/default.nix
+@@ -0,0 +1,45 @@
++{ lib
++, aiohttp
++, aresponses
++, asynctest
++, buildPythonPackage
++, fetchFromGitHub
++, geojson
++, haversine
++, pytest-asyncio
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "aio-geojson-client";
++  version = "0.14";
++
++  src = fetchFromGitHub {
++    owner = "exxamalte";
++    repo = "python-aio-geojson-client";
++    rev = "v${version}";
++    sha256 = "1nk0mas71n1bn4wc7pcv279i1b5mxy9phyc8ppxlb16kbjnjj0h8";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    geojson
++    haversine
++  ];
++
++  checkInputs = [
++    aresponses
++    asynctest
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "aio_geojson_client" ];
++
++  meta = with lib; {
++    description = "Python module for accessing GeoJSON feeds";
++    homepage = "https://github.com/exxamalte/python-aio-geojson-client";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c76f3753ad55..e8a4e27578ad 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -225,6 +225,8 @@ in {
+ 
+   agent-py = callPackage ../development/python-modules/agent-py { };
+ 
++  aio-geojson-client = callPackage ../development/python-modules/aio-geojson-client { };
++
+   aio-georss-client = callPackage ../development/python-modules/aio-georss-client { };
+ 
+   aio-georss-gdacs = callPackage ../development/python-modules/aio-georss-gdacs { };
