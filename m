@@ -1,27 +1,33 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/soju: add module
-Date: Sat, 05 Jun 2021 13:53:50 +0000
-Message-ID: <125687.rc645993876@nixpkgs.nixlore.dev>
-In-Reply-To: <125687.rc645913157@nixpkgs.nixlore.dev>
-References: <125687@nixpkgs.nixlore.dev> <125687.rc645913157@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages.lttng-modules: 2.10.5 -> 2.12.6
+Date: Sat, 05 Jun 2021 13:54:01 +0000
+Message-ID: <125797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125687#discussion_r645993876
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125797
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/soju.nix b/nixos/modules/services/networking/soju.nix
-> @@ -0,0 +1,126 @@
-> [...]
-> +      description = "Lines added verbatim to the configuration file.";
-> +    };
-> +  };
-> +
-> +  ###### implementation
-> +
-> +  config = mkIf cfg.enable {
-> +    users.users.soju = {
+###### Motivation for this change
 
-Thanks for pointing me to the RFC! Having systemd take care of all the permissions without assigning static uids does sound appealing. I don't know what `useACMEHost` should do though.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125797
+base-commit: 5293fb8bb466db8a3ca7dc37417429314721c037
