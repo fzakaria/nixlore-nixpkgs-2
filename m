@@ -1,34 +1,40 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/27] [20.09] Kernel backports
-Date: Sat, 05 Jun 2021 19:59:37 +0000
-Message-ID: <125840@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/27] linux: 5.10.37 -> 5.10.38
+Date: Sat, 05 Jun 2021 19:59:38 +0000
+Message-ID: <125840.patch.7a5e2f1a0a39@nixpkgs.nixlore.dev>
+In-Reply-To: <125840@nixpkgs.nixlore.dev>
+References: <125840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125840/commits/7a5e2f1a0a3900d1533d944a6caa4347ba9807c2
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport PR of #123657 excluding 5.12 changes.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 9a0a33f6b1ca2ae2c70e0c01722e3c359d667578)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125840
-base-commit: f1e16420c3a9183c38485db123638370b7cbd80f
+ pkgs/os-specific/linux/kernel/linux-5.10.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.10.nix b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+index 4f14873c4c5d..8dc28fb59952 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.10.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+@@ -3,7 +3,7 @@
+ with stdenv.lib;
+ 
+ buildLinux (args // rec {
+-  version = "5.10.37";
++  version = "5.10.38";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,6 +13,6 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "0xz01g017s9kcc9awlg6p9wrm8pzxyk4fizrf3mq9i5gklqf7md8";
++    sha256 = "0bzipgnfvd5w70rv1x6g81iwknn2qskw92p2bpyiks7r52qmmwij";
+   };
+ } // (args.argsOverride or {}))
