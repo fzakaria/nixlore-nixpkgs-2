@@ -1,27 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torus-trooper: init at 0.22
-Date: Sat, 05 Jun 2021 19:38:59 +0000
-Message-ID: <125651.rc646028013@nixpkgs.nixlore.dev>
-In-Reply-To: <125651.rc645644132@nixpkgs.nixlore.dev>
-References: <125651@nixpkgs.nixlore.dev> <125651.rc645644132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.aioswitcher: 1.2.3 -> 1.2.5
+Date: Sat, 05 Jun 2021 19:39:24 +0000
+Message-ID: <125577.merged.1622921964@nixpkgs.nixlore.dev>
+In-Reply-To: <125577@nixpkgs.nixlore.dev>
+References: <125577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125651#discussion_r646028013
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125577
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/torus-trooper/default.nix b/pkgs/games/torus-trooper/default.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +
-> +in stdenv.mkDerivation {
-> +  pname = "torus-trooper";
-> +  version = "0.22";
-> +
-> +  src =
-> +    (fetchurl {
-> +      url = "http://abagames.sakura.ne.jp/windows/tt0_22.zip";
-
-I wrote them an email, and I'll update the package when I hear back from them. We have the hash, so this isn't a blocker, right?
+Merged into master as cf97b2aeec8d838b49c9ef64224ab47b4c09f1b6.
