@@ -1,30 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wezterm: Add terminfo output
-Date: Sat, 05 Jun 2021 14:49:49 +0000
-Message-ID: <125320.rc645999537@nixpkgs.nixlore.dev>
-In-Reply-To: <125320.patch.814fe0bdd6fe@nixpkgs.nixlore.dev>
-References: <125320@nixpkgs.nixlore.dev> <125320.patch.814fe0bdd6fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.keras-tuner : init at 1.0.2
+Date: Sat, 05 Jun 2021 14:50:42 +0000
+Message-ID: <125202.c855250878@nixpkgs.nixlore.dev>
+In-Reply-To: <125202@nixpkgs.nixlore.dev>
+References: <125202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125320#discussion_r645999537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125202#issuecomment-855250878
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/terminal-emulators/wezterm/default.nix b/pkgs/applications/terminal-emulators/wezterm/default.nix
-> @@ -78,10 +81,18 @@ rustPlatform.buildRustPackage rec {
-> [...]
->    ];
->  
->    buildInputs = runtimeDeps;
->  
-> +  postInstall = ''
-> +    mkdir -p $terminfo/share/terminfo/w
-> +    tic -x -o $terminfo/share/terminfo termwiz/data/wezterm.terminfo
-> +    mkdir -p $out/nix-support
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-```suggestion
-    mkdir -p $terminfo/share/terminfo/w $out/nix-support
-    tic -x -o $terminfo/share/terminfo termwiz/data/wezterm.terminfo
-```
+Result of `nixpkgs-review pr 125202` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build and are new build failures:
+
+- python38Packages.keras-tuner: plain log <https://termbin.com/5iut>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/6419b1c014e2f56248d81adc597242ae/raw/index.html>
+- python39Packages.keras-tuner: log was empty
