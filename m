@@ -1,41 +1,38 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] home-assistant: enable geo* tests
-Date: Sat, 05 Jun 2021 22:26:16 +0000
-Message-ID: <125862.patch.2680c5c780c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] python3Packages.aio-geojson-nsw-rfs-incidents: 0.3 -> 0.4
+Date: Sat, 05 Jun 2021 22:26:17 +0000
+Message-ID: <125862.patch.d97fa35f9464@nixpkgs.nixlore.dev>
 In-Reply-To: <125862@nixpkgs.nixlore.dev>
 References: <125862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125862/commits/2680c5c780c35fc8ceefa40e78a6c2fd9fb5dfce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125862/commits/d97fa35f946476a13ed4d59f62c354baf73b3c88
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ .../python-modules/aio-geojson-nsw-rfs-incidents/default.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index da3e16b0a209..551ab4dedf64 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -391,7 +391,10 @@ in with py.pkgs; buildPythonApplication rec {
-     "generic_thermostat"
-     "geo_json_events"
-     "geo_location"
-+    "geo_rss_events"
-     "geofency"
-+    "geonetnz_quakes"
-+    "geonetnz_volcano"
-     "glances"
-     "gios"
-     "gogogate2"
-@@ -505,6 +508,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "no_ip"
-     "notify"
-     "notion"
-+    "nsw_rural_fire_service_feed"
-     "nuki"
-     "number"
-     "nws"
+diff --git a/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix b/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
+index 845f0fec8cde..792f91bc7f11 100644
+--- a/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
++++ b/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
+@@ -12,13 +12,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "aio-geojson-nsw-rfs-incidents";
+-  version = "0.3";
++  version = "0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "exxamalte";
+     repo = "python-aio-geojson-nsw-rfs-incidents";
+     rev = "v${version}";
+-    sha256 = "0g7a5sbp1y4shhsik924zssa2n7ima6p2zk1l890y66lyc168vws";
++    sha256 = "sha256-o9tuoJ7VZ6bg0rYeRWClKxdbxxj6wPgkSF7ZdOfmJew=";
+   };
+ 
+   propagatedBuildInputs = [
