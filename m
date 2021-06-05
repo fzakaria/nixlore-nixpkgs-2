@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyls-black: 0.4.6 -> 0.4.7
-Date: Sat, 05 Jun 2021 08:02:36 +0000
-Message-ID: <125759.merged.1622880156@nixpkgs.nixlore.dev>
-In-Reply-To: <125759@nixpkgs.nixlore.dev>
-References: <125759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Use LLVM's libunwind on RISC-V
+Date: Sat, 05 Jun 2021 08:04:07 +0000
+Message-ID: <125753.merged.1622880247@nixpkgs.nixlore.dev>
+In-Reply-To: <125753@nixpkgs.nixlore.dev>
+References: <125753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125753
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2b50f8418866ef9d7989e57f44b3d9fc453cc3e3.
+Merged into master as 8bbe96ed8f71bacfe5fa27df3fc85a53000e528f.
