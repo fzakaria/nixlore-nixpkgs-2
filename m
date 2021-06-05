@@ -1,15 +1,34 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] verilator: symlink components needed for compilation to default places
-Date: Sat, 05 Jun 2021 21:10:18 +0000
-Message-ID: <125830.c855296316@nixpkgs.nixlore.dev>
-In-Reply-To: <125830@nixpkgs.nixlore.dev>
-References: <125830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.ppx_gen_rec: 1.1.0 -> 2.0.0
+Date: Sat, 05 Jun 2021 21:12:02 +0000
+Message-ID: <125846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125830#issuecomment-855296316
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125846
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This might be a recent change or breakage? If I'm reading you correctly, then Verilator should essentially be broken for all designs, but I've definitely compiled and run plenty of designs with Verilator from Nixpkgs in recent memory... Can you provide an exact example of what's failing?
+###### Motivation for this change
+ocamlPackages.ppx_gen_rec: 1.1.0 -> 2.0.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125846
+base-commit: 78d9a75d9e4877f712b26239900c97150ad97870
