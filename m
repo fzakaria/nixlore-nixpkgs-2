@@ -1,27 +1,37 @@
-From: "malte-v" <malte-v@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/soju: add module
-Date: Sat, 05 Jun 2021 10:22:02 +0000
-Message-ID: <125687.rc645973272@nixpkgs.nixlore.dev>
-In-Reply-To: <125687.rc645914828@nixpkgs.nixlore.dev>
-References: <125687@nixpkgs.nixlore.dev> <125687.rc645914828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.subliminal: readd again
+Date: Sat, 05 Jun 2021 10:32:28 +0000
+Message-ID: <125779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125687#discussion_r645973272
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125779
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/soju.nix b/nixos/modules/services/networking/soju.nix
-> @@ -0,0 +1,126 @@
-> [...]
-> +
-> +    databasePath = mkOption {
-> +      type = types.path;
-> +      default = "/var/lib/soju/soju.db";
-> +      description = "Path to the SQLite database.";
-> +    };
-> +
-> +    logDirectory = mkOption {
+###### Motivation for this change
 
-We should make it clear that this is about message logging, not debug logging. I would prefer replacing this option with something like `enableMessageLogging` and write logs to `/var/lib/soju/logs`.
+this seems to be erroneously disabled in 1e89d4cccdfa3e5857ee250c418fd8c0702ac1e9
+
+please also backport to 21.05
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125779
+base-commit: 16f5b7fc9264287d565ee432bf7cd5231f0fc3ff
