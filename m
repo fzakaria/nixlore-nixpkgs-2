@@ -1,33 +1,94 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "Victor Freire" <victor@freire.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dotnetPackages.FSharpData: 2.2.3 -> 4.1.1
-Date: Sat, 05 Jun 2021 17:35:40 +0000
-Message-ID: <125826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dotnetPackages.FSharpData: 2.2.3 -> 4.1.1
+Date: Sat, 05 Jun 2021 17:35:41 +0000
+Message-ID: <125826.patch.974a30ce11c7@nixpkgs.nixlore.dev>
+In-Reply-To: <125826@nixpkgs.nixlore.dev>
+References: <125826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125826/commits/974a30ce11c7bb268c21b6653fbe39dcce0f5e26
 X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ x Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125826
-base-commit: 2c8f0a1e42bd380e0dbf28aa2b95d4c5b21c6f73
+ pkgs/top-level/dotnet-packages.nix | 58 ++++++++----------------------
+ 1 file changed, 14 insertions(+), 44 deletions(-)
+
+diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
+index 7b25818dcef9..a622f7ef7d9e 100644
+--- a/pkgs/top-level/dotnet-packages.nix
++++ b/pkgs/top-level/dotnet-packages.nix
+@@ -81,6 +81,20 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+     outputFiles = [ "*" ];
+   };
+ 
++  FSharpData = fetchNuGet {
++    baseName = "FSharp.Data";
++    version = "4.1.1";
++    sha256 = "0ytjiQi8vQQU51JYexnC13Bi7NqVmLRzM75SOZ+hhQU=";
++    outputFiles = [ "lib/*" ];
++
++    meta = with lib; {
++      description = "F# Data: Library for Data Access";
++      homepage = "https://fsprojects.github.io/FSharp.Data/";
++      license = licenses.asl20;
++      maintainers = [ maintainers.ratsclub ];
++    };
++  };
++
+   FSharpData225 = fetchNuGet {
+     baseName = "FSharp.Data";
+     version = "2.2.5";
+@@ -616,50 +630,6 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+     };
+   };
+ 
+-  FSharpData = buildDotnetPackage rec {
+-    baseName = "FSharp.Data";
+-    version = "2.2.3";
+-
+-    src = fetchFromGitHub {
+-      owner = "fsharp";
+-      repo = baseName;
+-      rev = version;
+-      sha256 = "1h3v9rc8k0khp61cv5n01larqbxd3xcx3q52sw5zf9l0661vw7qr";
+-    };
+-
+-    buildInputs = [ fsharp ];
+-
+-    fileProvidedTypes = fetchurl {
+-      name = "ProvidedTypes.fs";
+-      url = "https://raw.githubusercontent.com/fsprojects/FSharp.TypeProviders.StarterPack/877014bfa6244ac382642e113d7cd6c9bc27bc6d/src/ProvidedTypes.fs";
+-      sha256 = "1lb056v1xld1rfx6a8p8i2jz8i6qa2r2823n5izsf1qg1qgf2980";
+-    };
+-
+-    fileDebugProvidedTypes = fetchurl {
+-      name = "DebugProvidedTypes.fs";
+-      url = "https://raw.githubusercontent.com/fsprojects/FSharp.TypeProviders.StarterPack/877014bfa6244ac382642e113d7cd6c9bc27bc6d/src/DebugProvidedTypes.fs";
+-      sha256 = "1whyrf2jv6fs7kgysn2086v15ggjsd54g1xfs398mp46m0nxp91f";
+-    };
+-
+-    preConfigure = ''
+-       # Copy single-files-in-git-repos
+-       mkdir -p "paket-files/fsprojects/FSharp.TypeProviders.StarterPack/src"
+-       cp -v "${fileProvidedTypes}" "paket-files/fsprojects/FSharp.TypeProviders.StarterPack/src/ProvidedTypes.fs"
+-       cp -v "${fileDebugProvidedTypes}" "paket-files/fsprojects/FSharp.TypeProviders.StarterPack/src/DebugProvidedTypes.fs"
+-    '';
+-
+-    xBuildFiles = [ "src/FSharp.Data.fsproj" "src/FSharp.Data.DesignTime.fsproj" ];
+-    outputFiles = [ "bin/*.dll" "bin/*.xml" ];
+-
+-    meta = {
+-      description = "F# Data: Library for Data Access";
+-      homepage = "https://fsharp.github.io/FSharp.Data/";
+-      license = lib.licenses.asl20;
+-      maintainers = with lib.maintainers; [ obadz ];
+-      platforms = with lib.platforms; linux;
+-    };
+-  };
+-
+   # FSharpxExtras = buildDotnetPackage rec {
+   #   baseName = "FSharpx.Extras";
+   #   version = "1.8.41";
