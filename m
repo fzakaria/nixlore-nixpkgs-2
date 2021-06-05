@@ -1,35 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocaml-version: 3.0.0 -> 3.1.0
-Date: Sat, 05 Jun 2021 23:20:29 +0000
-Message-ID: <125864.c855309240@nixpkgs.nixlore.dev>
-In-Reply-To: <125864@nixpkgs.nixlore.dev>
-References: <125864@nixpkgs.nixlore.dev>
+Subject: Package Rustpad
+Date: Sat, 05 Jun 2021 23:30:09 +0000
+Message-ID: <125869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125864#issuecomment-855309240
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125869
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125864` at 07cc5050 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  5 packages built successfully:
+[Rustpad](https://github.com/ekzhang/rustpad) (live demo: https://rustpad.io) is an _efficient_ and _minimal_ open-source collaborative text editor based on the operational transformation algorithm. It lets users collaborate in real time while writing code in their browser. Rustpad is completely self-hosted and fits in a tiny Docker image, no database required.
 
-- dune-release
-- ocamlformat (ocamlformat_0_18_0)
-- ocamlformat_0_15_1
-- ocamlformat_0_16_0
-- ocamlformat_0_17_0
+**Metadata**
 
---------
+* homepage URL: https://rustpad.io
+* source URL: https://github.com/ekzhang/rustpad
+* license: mit
+* platforms: unix (probably)
 
-Result of `nixpkgs-review pr 125864` at 07cc5050 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+---
 
-  5 packages built successfully:
+The [`Dockerfile`](https://github.com/ekzhang/rustpad/blob/f19d11f555bec51c55e5a5b139b9cee736728fab/Dockerfile) gives a first idea of what needs doing:
 
-- dune-release
-- ocamlformat (ocamlformat_0_18_0)
-- ocamlformat_0_15_1
-- ocamlformat_0_16_0
-- ocamlformat_0_17_0
+* `rustwasm`
+* server
+* some NPM/Typescript GUI
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/125869
