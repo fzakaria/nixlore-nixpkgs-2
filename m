@@ -1,17 +1,27 @@
 From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/prometheus: add process exporter
-Date: Sat, 05 Jun 2021 22:06:16 +0000
-Message-ID: <125570.c855302132@nixpkgs.nixlore.dev>
-In-Reply-To: <125570@nixpkgs.nixlore.dev>
-References: <125570@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-script-exporter: init at 1.2.0
+Date: Sat, 05 Jun 2021 22:09:26 +0000
+Message-ID: <125573.rc646041643@nixpkgs.nixlore.dev>
+In-Reply-To: <125573.rc645848461@nixpkgs.nixlore.dev>
+References: <125573@nixpkgs.nixlore.dev> <125573.rc645848461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125570#issuecomment-855302132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125573#discussion_r646041643
 X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the comments! I added a test and also changed the `configFile` to a `settings` option as someone noticed in #125573.
+> diff --git a/nixos/modules/services/monitoring/prometheus/exporters/script.nix b/nixos/modules/services/monitoring/prometheus/exporters/script.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  cfg = config.services.prometheus.exporters.script;
+> +  configFile = pkgs.writeText "script-exporter.yaml" (builtins.toJSON cfg.settings);
+> +in
+> +{
+> +  port = 9172;
+> +  extraOpts = {
+> +    settings = mkOption {
+> +      type = types.attrs;
 
-@happysalada I’m okay with this being merged, but I don’t have the permissions to do it myself.
+Good idea, I tried to encode the whole config format in nix.
