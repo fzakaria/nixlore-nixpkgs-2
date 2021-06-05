@@ -1,33 +1,34 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.aio-geojson-geonetnz-quakes: init at 0.12
-Date: Sat, 05 Jun 2021 22:26:12 +0000
-Message-ID: <125862.patch.1d948b071d03@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.aio-geojson-geonetnz-volcano: init at 0.5
+Date: Sat, 05 Jun 2021 22:26:13 +0000
+Message-ID: <125862.patch.41e46438efcd@nixpkgs.nixlore.dev>
 In-Reply-To: <125862@nixpkgs.nixlore.dev>
 References: <125862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125862/commits/1d948b071d03fc94f5faf22626af6938ff9532f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125862/commits/41e46438efcdd867c03f568448a13fc90ea245b3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../aio-geojson-geonetnz-quakes/default.nix   | 43 +++++++++++++++++++
+ .../aio-geojson-geonetnz-volcano/default.nix  | 45 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/aio-geojson-geonetnz-quakes/default.nix
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aio-geojson-geonetnz-volcano/default.nix
 
-diff --git a/pkgs/development/python-modules/aio-geojson-geonetnz-quakes/default.nix b/pkgs/development/python-modules/aio-geojson-geonetnz-quakes/default.nix
+diff --git a/pkgs/development/python-modules/aio-geojson-geonetnz-volcano/default.nix b/pkgs/development/python-modules/aio-geojson-geonetnz-volcano/default.nix
 new file mode 100644
-index 000000000000..2def7919fa11
+index 000000000000..97adb2f8fe07
 --- /dev/null
-+++ b/pkgs/development/python-modules/aio-geojson-geonetnz-quakes/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/aio-geojson-geonetnz-volcano/default.nix
+@@ -0,0 +1,45 @@
 +{ lib
 +, aio-geojson-client
 +, aiohttp
 +, aresponses
++, asynctest
 +, buildPythonPackage
 +, fetchFromGitHub
 +, pytest-asyncio
@@ -36,14 +37,14 @@ index 000000000000..2def7919fa11
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aio-geojson-geonetnz-quakes";
-+  version = "0.12";
++  pname = "aio-geojson-geonetnz-volcano";
++  version = "0.5";
 +
 +  src = fetchFromGitHub {
 +    owner = "exxamalte";
-+    repo = "python-aio-geojson-geonetnz-quakes";
++    repo = "python-aio-geojson-geonetnz-volcano";
 +    rev = "v${version}";
-+    sha256 = "166gvcc1rzigb822k1373y18k54x5aklikr8sc7hyml5vz937xr7";
++    sha256 = "0x4i9gjwb2j788aw4j47bxin0d2ma3khssprq4ga3cjzx2qjwjvn";
 +  };
 +
 +  propagatedBuildInputs = [
@@ -54,28 +55,29 @@ index 000000000000..2def7919fa11
 +
 +  checkInputs = [
 +    aresponses
++    asynctest
 +    pytest-asyncio
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "aio_geojson_geonetnz_quakes" ];
++  pythonImportsCheck = [ "aio_geojson_geonetnz_volcano" ];
 +
 +  meta = with lib; {
-+    description = "Python module for accessing the GeoNet NZ Quakes GeoJSON feeds";
-+    homepage = "https://github.com/exxamalte/pythonaio-geojson-geonetnz-quakes";
++    description = "Python module for accessing the GeoNet NZ Volcanic GeoJSON feeds";
++    homepage = "https://github.com/exxamalte/pythonaio-geojson-geonetnz-volcano";
 +    license = with licenses; [ asl20 ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e8a4e27578ad..10a9c4868ef6 100644
+index 10a9c4868ef6..3644a8eef02d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -227,6 +227,8 @@ in {
+@@ -229,6 +229,8 @@ in {
  
-   aio-geojson-client = callPackage ../development/python-modules/aio-geojson-client { };
+   aio-geojson-geonetnz-quakes = callPackage ../development/python-modules/aio-geojson-geonetnz-quakes { };
  
-+  aio-geojson-geonetnz-quakes = callPackage ../development/python-modules/aio-geojson-geonetnz-quakes { };
++  aio-geojson-geonetnz-volcano = callPackage ../development/python-modules/aio-geojson-geonetnz-volcano { };
 +
    aio-georss-client = callPackage ../development/python-modules/aio-georss-client { };
  
