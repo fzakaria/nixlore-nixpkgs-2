@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "leo60228" <leo60228@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: latte-dock broken after update
-Date: Sat, 05 Jun 2021 00:57:34 +0000
-Message-ID: <101756.c855158381@nixpkgs.nixlore.dev>
-In-Reply-To: <101756@nixpkgs.nixlore.dev>
-References: <101756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latte-dock: build with libsForQt514
+Date: Sat, 05 Jun 2021 01:02:13 +0000
+Message-ID: <101857.c855159130@nixpkgs.nixlore.dev>
+In-Reply-To: <101857@nixpkgs.nixlore.dev>
+References: <101857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101756#issuecomment-855158381
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101857#issuecomment-855159130
+X-GitHub-Login: leo60228
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+This seems to have been fixed.
