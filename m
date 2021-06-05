@@ -1,36 +1,51 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] postgresql_9_6: 9.6.21 -> 9.6.22
-Date: Sat, 05 Jun 2021 17:09:33 +0000
-Message-ID: <125820.patch.4a7770bfd625@nixpkgs.nixlore.dev>
-In-Reply-To: <125820@nixpkgs.nixlore.dev>
-References: <125820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocplib-endian: 1.0 -> 1.1
+Date: Sat, 05 Jun 2021 17:11:36 +0000
+Message-ID: <125815.c855268253@nixpkgs.nixlore.dev>
+In-Reply-To: <125815@nixpkgs.nixlore.dev>
+References: <125815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125820/commits/4a7770bfd62539cd15570a765496c96210246007
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125815#issuecomment-855268253
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2021-32027, CVE-2021-32028
-(cherry picked from commit 062e1e595fe8bde889c73c2954fb2c5617dcf42c)
----
- pkgs/servers/sql/postgresql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 125815` at e27441ea run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 1f6d59a5b3e2..6ab4ecbec4ba 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -196,9 +196,9 @@ let
- in self: {
- 
-   postgresql_9_6 = self.callPackage generic {
--    version = "9.6.21";
-+    version = "9.6.22";
-     psqlSchema = "9.6";
--    sha256 = "0d0ngpadf1i7c0i2psaxcbmiwx8334ibcsn283n9fp4853pyl3wk";
-+    sha256 = "0c19kzrj5ib5ygmavf5d6qvxdwrxzzz6jz1r2dl5b815208cscix";
-     this = self.postgresql_9_6;
-     thisAttr = "postgresql_9_6";
-     inherit self;
+  10 packages built successfully:
+
+- acgtk
+- dune-release
+- flow
+- google-drive-ocamlfuse
+- jackline
+- libbap
+- python38Packages.bap
+- python39Packages.bap
+- reason
+- stog
+
+--------
+
+Result of `nixpkgs-review pr 125815` at e27441ea run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- jackline <https://gist.github.com/be834f7c2906ac6fbf3a5d52d5137927>
+- stog <https://gist.github.com/d0fd65024a4d9e5f9138682a9a0c6027>
+
+  8 packages built successfully:
+
+- acgtk
+- dune-release
+- flow
+- google-drive-ocamlfuse
+- libbap
+- python38Packages.bap
+- python39Packages.bap
+- reason
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
