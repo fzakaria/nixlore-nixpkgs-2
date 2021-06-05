@@ -1,27 +1,27 @@
-From: "devins2518" <devins2518@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kile-wl: unstable-2021-04-22 -> unstable-2021-06-01
-Date: Sat, 05 Jun 2021 12:47:01 +0000
-Message-ID: <125196.rc645986941@nixpkgs.nixlore.dev>
-In-Reply-To: <125196.rc645427785@nixpkgs.nixlore.dev>
-References: <125196@nixpkgs.nixlore.dev> <125196.rc645427785@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_zabbix.agent2:_create_a_symlink_which_is_compat?= =?utf-8?q?ible_with_the_zabbixAg=E2=80=A6?=
+Date: Sat, 05 Jun 2021 12:47:04 +0000
+Message-ID: <125266.rc645986948@nixpkgs.nixlore.dev>
+In-Reply-To: <125266.rc643381248@nixpkgs.nixlore.dev>
+References: <125266@nixpkgs.nixlore.dev> <125266.rc643381248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125196#discussion_r645986941
-X-GitHub-Login: devins2518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125266#discussion_r645986948
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/kile-wl/default.nix b/pkgs/applications/misc/kile-wl/default.nix
-> @@ -1,20 +1,31 @@
+> diff --git a/pkgs/servers/monitoring/zabbix/agent2.nix b/pkgs/servers/monitoring/zabbix/agent2.nix
+> @@ -46,8 +46,13 @@ import ./versions.nix ({ version, sha256 }:
 > [...]
-> -    rev = "b97b9f1e5b33862b33918efaf23fd1c0c5d7058a";
-> -    sha256 = "sha256-97qJd3o8nJt8IX5tyGWtAmJsIv5Gcw1xoBFwxAqk7I8=";
-> +    rev = "5d8dcbdb908e1f8bdc37a731c6e1c5d8c2ace3ba";
-> +    sha256 = "sha256-f3S91Ui6SKcbkmlHqqjlx4M/Te+2no75W3eAVKd769s=";
-> +  };
+>      installPhase = ''
+> +      mkdir -p $out/sbin
 > +
-> +  passthru.updateScript = unstableGitUpdater {
-> +    url = "https://gitlab.com/snakedye/kile.git";
+>        install -Dm0644 src/go/conf/zabbix_agent2.conf $out/etc/zabbix_agent2.conf
+>        install -Dm0755 src/go/bin/zabbix_agent2 $out/bin/zabbix_agent2
+> +
+> +      # create a symlink which is compatible with the zabbixAgent module
+> +      ln -s $out/bin/zabbix_agent2 $out/sbin/zabbix_agentd
 
-This should be fixed now that upstream is tracking Cargo.lock.
+I thought about this more and there is a possiblity of breakage so I think the change you suggest should go into a future PR. The intent is to fix the stable release with this.
