@@ -1,15 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.subliminal: readd again
-Date: Sat, 05 Jun 2021 21:28:11 +0000
-Message-ID: <125779.merged.1622928491@nixpkgs.nixlore.dev>
-In-Reply-To: <125779@nixpkgs.nixlore.dev>
-References: <125779@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] gitAndTools.tig: 2.5.3 -> 2.5.4
+Date: Sat, 05 Jun 2021 21:28:21 +0000
+Message-ID: <125848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125779
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125848
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e4f7684231978b1178751276fe5fe1f0514352e.
+# Description
+Backport of #125832 to `release-21.05`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125848
+base-commit: 5de44c15758465f8ddf84d541ba300b48e56eda4
