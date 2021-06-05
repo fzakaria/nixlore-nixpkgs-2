@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_zabbix.agent2:_create_a_symlink_which_is_compat?= =?utf-8?q?ible_with_the_zabbixAg=E2=80=A6?=
-Date: Sat, 05 Jun 2021 15:03:16 +0000
-Message-ID: <125266.c855252517@nixpkgs.nixlore.dev>
-In-Reply-To: <125266@nixpkgs.nixlore.dev>
-References: <125266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] songrec: init at 0.1.8
+Date: Sat, 05 Jun 2021 15:03:36 +0000
+Message-ID: <125243.merged.1622905416@nixpkgs.nixlore.dev>
+In-Reply-To: <125243@nixpkgs.nixlore.dev>
+References: <125243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125266#issuecomment-855252517
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125243
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #125806 for `release-21.05`.
+Merged into master as 63ab3672b74e1326b043827da5788804734d9ee6.
