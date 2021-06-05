@@ -1,32 +1,34 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: AMI release for 21.05
-Date: Sat, 05 Jun 2021 15:10:37 +0000
-Message-ID: <125808@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.fix: 20130611 -> 20201120
+Date: Sat, 05 Jun 2021 15:12:46 +0000
+Message-ID: <125809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125808
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125809
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+###### Motivation for this change
+ocamlPackages.fix: 20130611 -> 20201120
 
-Upload the AMIs to amazon.
+###### Things done
 
-This has been requested via issues at least half of the time, so it doesn't seem to be part of the release process. We do upload them each time though, so not doing it in the release just wastes community energy with people trying to figure out who to contact etc.
-
- - [x] add AMI upload to release process
- - [ ] upload 21.05 AMIs
- - [ ] same for aarch64 images #52779
-
-Previous requests:
- - 20.09 https://github.com/NixOS/nixpkgs/issues/72132
- - 20.03 https://github.com/NixOS/nixpkgs/issues/85857
- - 18.09 https://github.com/NixOS/nixpkgs/issues/48222
- - 17.09 https://github.com/NixOS/nixpkgs/issues/29976
-
-cc @jonringer @edolstra
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/125808
+GitHub: https://github.com/NixOS/nixpkgs/pull/125809
+base-commit: 6d1934ae67198fda888f01d1642d8bd3cbe14bbb
