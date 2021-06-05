@@ -1,33 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "sveitser" <sveitser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.foxdot: 0.8.11 -> 0.8.12
-Date: Sat, 05 Jun 2021 06:58:33 +0000
-Message-ID: <125758.c855195614@nixpkgs.nixlore.dev>
-In-Reply-To: <125758@nixpkgs.nixlore.dev>
-References: <125758@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.pyls-black: 0.4.6 -> 0.4.7
+Date: Sat, 05 Jun 2021 07:30:22 +0000
+Message-ID: <125759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125758#issuecomment-855195614
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125759
+X-GitHub-Login: sveitser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125758` at bc618b94 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Remove patch included in upstream release.
 
-  2 packages built successfully:
+###### Motivation for this change
 
-- python38Packages.foxdot
-- python39Packages.foxdot
+###### Things done
 
-  1 suggestion:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/foxdot/default.nix:18:0:
-```
-   |
-18 |     description = "Live coding music with SuperCollider";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125759
+base-commit: 6fdb73a3b4ad4def8d8c3ca3578c06270f07cb9f
