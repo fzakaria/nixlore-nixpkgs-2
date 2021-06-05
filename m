@@ -1,32 +1,34 @@
-From: "Ilan Joselevich" <56614642+Kranzes@users.noreply.github.com>
+From: "nicbk" <nicbk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Fix sha256
-Date: Sat, 05 Jun 2021 21:48:39 +0000
-Message-ID: <125855.patch.b05b87b54ca0@nixpkgs.nixlore.dev>
-In-Reply-To: <125855@nixpkgs.nixlore.dev>
-References: <125855@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] veikk-linux-driver: init at 2.0
+Date: Sat, 05 Jun 2021 21:50:21 +0000
+Message-ID: <125856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125855/commits/b05b87b54ca036bab3bacf9e385595c6f56fa1b5
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125856
+X-GitHub-Login: nicbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/misc/emulators/dolphin-emu/master.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Add support for VEIKK brand digitizers
 
-diff --git a/pkgs/misc/emulators/dolphin-emu/master.nix b/pkgs/misc/emulators/dolphin-emu/master.nix
-index 29c02d80ba02..df63334660ce 100644
---- a/pkgs/misc/emulators/dolphin-emu/master.nix
-+++ b/pkgs/misc/emulators/dolphin-emu/master.nix
-@@ -27,7 +27,7 @@ in stdenv.mkDerivation rec {
-     owner = "dolphin-emu";
-     repo = "dolphin";
-     rev = "2f8c9a77356b8eac8fdff0e9312fe2a8896c92b5";
--    sha256 = "0aw67drwsbswqcg18y1rx3di3hcq03pn7idk8s0mfi7sa8wja9i4";
-+    sha256 = "0kg85jd58086argvljz8blhqfhfj716hp9jlr1vr593xp2vni2xl";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ]
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125856
+base-commit: 114f9bccb527383bb4064ee88af3aa3530153246
