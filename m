@@ -1,81 +1,75 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] python3Packages.georss-client: init at 0.13
-Date: Sat, 05 Jun 2021 18:57:48 +0000
-Message-ID: <125834.patch.8d449aca7d57@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] python3Packages.georss-generic-client: init at 0.4
+Date: Sat, 05 Jun 2021 18:57:49 +0000
+Message-ID: <125834.patch.3d8d96ffdcb4@nixpkgs.nixlore.dev>
 In-Reply-To: <125834@nixpkgs.nixlore.dev>
 References: <125834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125834/commits/8d449aca7d57d2d652827168c32a65f98fd792c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125834/commits/3d8d96ffdcb46adc71f6fa37652e13f66a928b4a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/georss-client/default.nix  | 43 +++++++++++++++++++
+ .../georss-generic-client/default.nix         | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/georss-client/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/georss-generic-client/default.nix
 
-diff --git a/pkgs/development/python-modules/georss-client/default.nix b/pkgs/development/python-modules/georss-client/default.nix
+diff --git a/pkgs/development/python-modules/georss-generic-client/default.nix b/pkgs/development/python-modules/georss-generic-client/default.nix
 new file mode 100644
-index 000000000000..e142942f9394
+index 000000000000..e01d7fa789f7
 --- /dev/null
-+++ b/pkgs/development/python-modules/georss-client/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/georss-generic-client/default.nix
+@@ -0,0 +1,37 @@
 +{ lib
 +, buildPythonPackage
-+, dateparser
 +, fetchFromGitHub
-+, haversine
++, georss-client
 +, pytestCheckHook
 +, pythonOlder
-+, requests
-+, xmltodict
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "georss-client";
-+  version = "0.13";
++  pname = "georss-generic-client";
++  version = "0.4";
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "exxamalte";
-+    repo = "python-georss-client";
++    repo = "python-georss-generic-client";
 +    rev = "v${version}";
-+    sha256 = "1pvx2qb8gs2f7bb8xxq689ydxirsl3bcgsbi5qv5klc4c051dj8i";
++    sha256 = "0i4shx6fvwibx0hlfmd0dyq2n5lkrqwmlm0l476fdb9bw5lkaiy0";
 +  };
 +
 +  propagatedBuildInputs = [
-+    haversine
-+    xmltodict
-+    requests
-+    dateparser
++    georss-client
 +  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "georss_client" ];
++  pythonImportsCheck = [ "georss_generic_client" ];
 +
 +  meta = with lib; {
-+    description = "Python library for accessing GeoRSS feeds";
-+    homepage = "https://github.com/exxamalte/python-georss-client";
++    description = "Python library for accessing generic GeoRSS feeds";
++    homepage = "https://github.com/exxamalte/python-georss-generic-client";
 +    license = with licenses; [ asl20 ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d39487bf1ec7..e530e56916a4 100644
+index e530e56916a4..af57eb5ff564 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2740,6 +2740,8 @@ in {
+@@ -2742,6 +2742,8 @@ in {
  
-   geopy = callPackage ../development/python-modules/geopy { };
+   georss-client = callPackage ../development/python-modules/georss-client { };
  
-+  georss-client = callPackage ../development/python-modules/georss-client { };
++  georss-generic-client = callPackage ../development/python-modules/georss-generic-client { };
 +
    getmac = callPackage ../development/python-modules/getmac { };
  
