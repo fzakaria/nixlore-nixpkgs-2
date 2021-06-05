@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: Parse as CommonMark
-Date: Sat, 05 Jun 2021 21:18:11 +0000
-Message-ID: <125838.c855297188@nixpkgs.nixlore.dev>
-In-Reply-To: <125838@nixpkgs.nixlore.dev>
-References: <125838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitAndTools.tig: 2.5.3 -> 2.5.4
+Date: Sat, 05 Jun 2021 21:24:36 +0000
+Message-ID: <125832.merged.1622928276@nixpkgs.nixlore.dev>
+In-Reply-To: <125832@nixpkgs.nixlore.dev>
+References: <125832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125838#issuecomment-855297188
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125832
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using `\bidm\d+|\xa0| |github.com/NixOS/nixpkgs/blob/.+?/lib/` as text filter in Meld to avoid the noise when diffing, I confirmed that it produces essentially the same output. ~~Except for footnote ids which no longer seem to use the provided id. Will need to investigate.~~ Must have misread, the footnotes are put inline by pandoc and the id is elided. It seems to be that way on live version too.
+Merged into master as d6eef44d0d5c619afa84454372c8c11aa74c8b3d.
