@@ -1,52 +1,36 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/21] glibc: fix build vs host tool confusion
-Date: Sat, 05 Jun 2021 13:21:23 +0000
-Message-ID: <125795.patch.e57b58bd0e29@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/21] bacula: 11.0.3 -> 11.0.5
+Date: Sat, 05 Jun 2021 13:21:24 +0000
+Message-ID: <125795.patch.cab9d7a1ae52@nixpkgs.nixlore.dev>
 In-Reply-To: <125795@nixpkgs.nixlore.dev>
 References: <125795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125795/commits/e57b58bd0e292c866f790475dd035ac3e2543dd1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125795/commits/cab9d7a1ae523dd4ede22c3f9469d3329b37baee
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes cross compilation from aarch64-linux -> armv7l-linux
 ---
- pkgs/development/libraries/glibc/common.nix | 22 +++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+ pkgs/tools/backup/bacula/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 3597dd70f2c9..888548d79f03 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -226,6 +226,28 @@ stdenv.mkDerivation ({
-     libc_cv_c_cleanup=yes
-     libc_cv_gnu89_inline=yes
-     EOF
-+
-+    # ./configure has logic like
-+    #
-+    #     AR=`$CC -print-prog-name=ar`
-+    #
-+    # This searches various directories in the gcc and its wrapper. In nixpkgs,
-+    # this returns the bare string "ar", which is build ar. This can result as
-+    # a build failure with the following message:
-+    #
-+    #     libc_pic.a: error adding symbols: archive has no index; run ranlib to add one
-+    #
-+    # (Observed cross compiling from aarch64-linux -> armv7l-linux).
-+    #
-+    # Nixpkgs passes a correct value for AR and friends, so to use the correct
-+    # set of tools, we only need to delete this special handling.
-+    sed -i \
-+      -e '/^AR=/d' \
-+      -e '/^AS=/d' \
-+      -e '/^LD=/d' \
-+      -e '/^OBJCOPY=/d' \
-+      -e '/^OBJDUMP=/d' \
-+      $configureScript
-   '';
+diff --git a/pkgs/tools/backup/bacula/default.nix b/pkgs/tools/backup/bacula/default.nix
+index aca741175e57..c37e78933849 100644
+--- a/pkgs/tools/backup/bacula/default.nix
++++ b/pkgs/tools/backup/bacula/default.nix
+@@ -4,11 +4,11 @@
  
-   preBuild = lib.optionalString withGd "unset NIX_DONT_SET_RPATH";
+ stdenv.mkDerivation rec {
+   pname = "bacula";
+-  version = "11.0.3";
++  version = "11.0.5";
+ 
+   src = fetchurl {
+     url    = "mirror://sourceforge/bacula/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-AVh3NPdJD8t3N4AbLh/hsflHB7s/sLcbNnE8eqsDkjw=";
++    sha256 = "sha256-71s7Z4EEQiAbgNwdR8zvd7XtN4/hKFQG86c0AbboERo=";
+   };
+ 
+   buildInputs = [ postgresql sqlite zlib ncurses openssl readline ]
