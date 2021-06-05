@@ -1,36 +1,66 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Austin Butler" <austinabutler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] newsflash: fix build
-Date: Sat, 05 Jun 2021 14:43:31 +0000
-Message-ID: <125801.patch.4a4105f069f5@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] kooha: 1.1.3 -> 1.2.1
+Date: Sat, 05 Jun 2021 14:43:32 +0000
+Message-ID: <125801.patch.8a6d0863c503@nixpkgs.nixlore.dev>
 In-Reply-To: <125801@nixpkgs.nixlore.dev>
 References: <125801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125801/commits/4a4105f069f5bbc4c6df21ab336b859b1abbff41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125801/commits/8a6d0863c503521b045d27c2618dceb3788bd224
 X-GitHub-Login: jwoudenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b0b823be50efa168fa386e72e1380cf51412ae49)
+(cherry picked from commit 3d8311849e28a9fe1a174f6d83763b7172d23d4b)
 ---
- .../networking/feedreaders/newsflash/default.nix            | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/video/kooha/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/networking/feedreaders/newsflash/default.nix b/pkgs/applications/networking/feedreaders/newsflash/default.nix
-index ee85bd8024ea..f93b8ed50b75 100644
---- a/pkgs/applications/networking/feedreaders/newsflash/default.nix
-+++ b/pkgs/applications/networking/feedreaders/newsflash/default.nix
-@@ -35,6 +35,12 @@ stdenv.mkDerivation rec {
-     hash = "sha256-qq8cZplt5YWUwsXUShMDhQm3RGH2kCEBk64x6bOa50E=";
+diff --git a/pkgs/applications/video/kooha/default.nix b/pkgs/applications/video/kooha/default.nix
+index 223ed132c928..6203041ed63e 100644
+--- a/pkgs/applications/video/kooha/default.nix
++++ b/pkgs/applications/video/kooha/default.nix
+@@ -1,17 +1,17 @@
+ { lib, fetchFromGitHub, appstream-glib, desktop-file-utils, glib
+-, gobject-introspection, gst_all_1, gtk3, libhandy, librsvg, meson, ninja
++, gobject-introspection, gst_all_1, gtk4, libadwaita, librsvg, meson, ninja
+ , pkg-config, python3, wrapGAppsHook }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "kooha";
+-  version = "1.1.3";
++  version = "1.2.1";
+   format = "other";
+ 
+   src = fetchFromGitHub {
+     owner = "SeaDve";
+     repo = "Kooha";
+     rev = "v${version}";
+-    sha256 = "14lrx6wplvlk3cg3wij88h4ydp3m69pw7lvvzrq3j9qnh431bs36";
++    sha256 = "1qwbzdn0n1nxcfci1bhhkfchdhw5yz74fdvsa84cznyyx2jils8w";
    };
  
-+  # https://github.com/CasualX/obfstr/blob/v0.2.4/build.rs#L5
-+  # obfstr 0.2.4 fails to set RUSTC_BOOTSTRAP in its build script because cargo
-+  # build scripts are forbidden from setting RUSTC_BOOTSTRAP since rustc 1.52.0
-+  # https://github.com/rust-lang/rust/blob/1.52.0/RELEASES.md#compatibility-notes
-+  RUSTC_BOOTSTRAP = 1;
+   buildInputs = [
+@@ -19,8 +19,8 @@ python3.pkgs.buildPythonApplication rec {
+     gobject-introspection
+     gst_all_1.gstreamer
+     gst_all_1.gst-plugins-base
+-    gtk3
+-    libhandy
++    gtk4
++    libadwaita
+     librsvg
+   ];
+ 
+@@ -48,6 +48,10 @@ python3.pkgs.buildPythonApplication rec {
+     patchShebangs build-aux/meson/postinstall.py
+   '';
+ 
++  installCheckPhase = ''
++    $out/bin/kooha --help
++  '';
 +
-   patches = [
-     # Post install tries to generate an icon cache & update the
-     # desktop database. The gtk setup hook drop-icon-theme-cache.sh
+   meta = with lib; {
+     description = "Simple screen recorder";
+     homepage = "https://github.com/SeaDve/Kooha";
