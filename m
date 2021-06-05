@@ -1,34 +1,39 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] dolphinEmuMaster: 5.0-14002 -> 5.0-14345
-Date: Sat, 05 Jun 2021 21:48:37 +0000
-Message-ID: <125855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] dolphinEmuMaster: 5.0-14002 -> 5.0-14345
+Date: Sat, 05 Jun 2021 21:48:38 +0000
+Message-ID: <125855.patch.e06f0e4489da@nixpkgs.nixlore.dev>
+In-Reply-To: <125855@nixpkgs.nixlore.dev>
+References: <125855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125855/commits/e06f0e4489da07440bac3098487a34c4ed499a92
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest version at the time of making this PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125855
-base-commit: 7935dbda8a83f798c131b737f7778fb773a3bac2
+ pkgs/misc/emulators/dolphin-emu/master.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/emulators/dolphin-emu/master.nix b/pkgs/misc/emulators/dolphin-emu/master.nix
+index 116279145603..29c02d80ba02 100644
+--- a/pkgs/misc/emulators/dolphin-emu/master.nix
++++ b/pkgs/misc/emulators/dolphin-emu/master.nix
+@@ -21,13 +21,13 @@ let
+   };
+ in stdenv.mkDerivation rec {
+   pname = "dolphin-emu";
+-  version = "5.0-14002";
++  version = "5.0-14345";
+ 
+   src = fetchFromGitHub {
+     owner = "dolphin-emu";
+     repo = "dolphin";
+-    rev = "53222560650e4a99eceafcd537d4e04d1c50b3a6";
+-    sha256 = "1m71gk9hm011fpv5hmpladf7abkylmawgr60d0czkr276pzg04ky";
++    rev = "2f8c9a77356b8eac8fdff0e9312fe2a8896c92b5";
++    sha256 = "0aw67drwsbswqcg18y1rx3di3hcq03pn7idk8s0mfi7sa8wja9i4";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config ]
