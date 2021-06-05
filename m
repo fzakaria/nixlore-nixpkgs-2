@@ -1,34 +1,40 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xorgproto: 2021.3->2021.4 & xkeyboard_config: 2.31->2.32
-Date: Sat, 05 Jun 2021 12:01:56 +0000
-Message-ID: <125788@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xorgproto: 2021.3 -> 2021.4
+Date: Sat, 05 Jun 2021 12:01:57 +0000
+Message-ID: <125788.patch.9a42b79719fc@nixpkgs.nixlore.dev>
+In-Reply-To: <125788@nixpkgs.nixlore.dev>
+References: <125788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125788/commits/9a42b79719fce81c2de0ed7219d4f275df63f773
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-new releases. if i should open seperate PRs please tell me to do so.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125788
-base-commit: 14a17057bcfc380e872c64db6ff99593a4537456
+ pkgs/servers/x11/xorg/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 706e292732b0..5700a0d9c811 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -2678,12 +2678,13 @@ lib.makeScope newScope (self: with self; {
+     meta.platforms = lib.platforms.unix;
+   }) {};
+ 
+-  xorgproto = callPackage ({ stdenv, pkg-config, fetchurl, libXt }: stdenv.mkDerivation {
+-    name = "xorgproto-2021.3";
++  xorgproto = callPackage ({ stdenv, pkg-config, fetchurl, libXt }: stdenv.mkDerivation rec {
++    pname = "xorgproto";
++    version = "2021.4";
+     builder = ./builder.sh;
+     src = fetchurl {
+-      url = "mirror://xorg/individual/proto/xorgproto-2021.3.tar.bz2";
+-      sha256 = "0dypp7cvjf0rvwa7cn1zp7djw5ynhs1rwk9p0r1vczbwzha2nwsc";
++      url = "mirror://xorg/individual/proto/${pname}-${version}.tar.bz2";
++      sha256 = "1gwz8lhvczjinndrq2jb0swfvhk7p65rprkwiqwlp132041mfl8g";
+     };
+     hardeningDisable = [ "bindnow" "relro" ];
+     nativeBuildInputs = [ pkg-config ];
