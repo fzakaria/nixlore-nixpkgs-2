@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] Kernels 2021-05-26
-Date: Sat, 05 Jun 2021 15:08:15 +0000
-Message-ID: <123657.c855253194@nixpkgs.nixlore.dev>
-In-Reply-To: <123657@nixpkgs.nixlore.dev>
-References: <123657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boops: init at 1.4.0
+Date: Sat, 05 Jun 2021 16:16:34 +0000
+Message-ID: <123940.merged.1622909794@nixpkgs.nixlore.dev>
+In-Reply-To: <123940@nixpkgs.nixlore.dev>
+References: <123940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123657#issuecomment-855253194
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123940
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+Merged into master as d1e61b3ee037fc8c633611eece0188dbb31a1ff9.
