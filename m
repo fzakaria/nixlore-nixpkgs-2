@@ -1,21 +1,22 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] anbox: fixes and upgrades
-Date: Sat, 05 Jun 2021 05:03:39 +0000
-Message-ID: <125600.c855184478@nixpkgs.nixlore.dev>
-In-Reply-To: <125600@nixpkgs.nixlore.dev>
-References: <125600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.15 -> 0.0.15
+Date: Sat, 05 Jun 2021 05:19:46 +0000
+Message-ID: <125754.c855186048@nixpkgs.nixlore.dev>
+In-Reply-To: <125754@nixpkgs.nixlore.dev>
+References: <125754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125600#issuecomment-855184478
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125754#issuecomment-855186048
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As for the kernel config... I guess we really can do it like your PR, and always build our kernels with the options enabled.
+Result of `nixpkgs-review pr 125754` at 3c923a34 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-We'd need to look more into the issues those options can cause, if any. Though supposedly Ubuntu has it enabled by default if I understand things right?
+  1 package failed to build:
 
-* * *
+- discord-canary <https://gist.github.com/878272ee408134b07b1a303244e6353d>
 
-**EDIT** Looking at the description, I see no reasons not to turn them on. They are, after all, in the mainline kernel, so they must be good enough to be there not in the staging-directory-of-shame. I guess the main reason it's not turned on is because it's not turned on by default, since defaults are conservative and these are boolean options, not modules.
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
