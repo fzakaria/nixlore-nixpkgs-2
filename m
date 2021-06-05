@@ -1,15 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "flexagoon" <flexagoon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.15 -> 0.0.15
-Date: Sat, 05 Jun 2021 05:42:06 +0000
-Message-ID: <125754.closed.1622871726@nixpkgs.nixlore.dev>
-In-Reply-To: <125754@nixpkgs.nixlore.dev>
-References: <125754@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] JOSM: 17833 -> 17919
+Date: Sat, 05 Jun 2021 06:02:10 +0000
+Message-ID: <125756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125754
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125756
+X-GitHub-Login: flexagoon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125756
+base-commit: 1c2986bbb806c57f9470bf3231d8da7250ab9091
