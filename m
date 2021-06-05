@@ -1,15 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildFhsUserenv: don't leak mounts to other processes
-Date: Sat, 05 Jun 2021 14:57:57 +0000
-Message-ID: <125804.c855251803@nixpkgs.nixlore.dev>
-In-Reply-To: <125804@nixpkgs.nixlore.dev>
-References: <125804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal2nix-unstable: Use justStaticExecutables
+Date: Sat, 05 Jun 2021 14:58:55 +0000
+Message-ID: <125805.r676786751@nixpkgs.nixlore.dev>
+In-Reply-To: <125805@nixpkgs.nixlore.dev>
+References: <125805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125804#issuecomment-855251803
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125805#pullrequestreview-676786751
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should still merge this regardless, just curious
+Approved.
+
+You beat me to it.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>
