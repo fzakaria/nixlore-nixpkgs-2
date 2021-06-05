@@ -1,22 +1,54 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.15 -> 0.0.15
-Date: Sat, 05 Jun 2021 05:19:46 +0000
-Message-ID: <125754.c855186048@nixpkgs.nixlore.dev>
-In-Reply-To: <125754@nixpkgs.nixlore.dev>
-References: <125754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python38Packages.pglast: 1.17 -> 3.0
+Date: Sat, 05 Jun 2021 05:22:53 +0000
+Message-ID: <125755.c855186303@nixpkgs.nixlore.dev>
+In-Reply-To: <125755@nixpkgs.nixlore.dev>
+References: <125755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125754#issuecomment-855186048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125755#issuecomment-855186303
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125754` at 3c923a34 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 125755` at 6f60530f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  2 packages built successfully:
 
-- discord-canary <https://gist.github.com/878272ee408134b07b1a303244e6353d>
+- python38Packages.pglast
+- python39Packages.pglast
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+  1 suggestion:
+
+- warning: python-explicit-check-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-explicit-check-phase.md>
+
+Consider using `pytestCheckHook` in `checkInputs` rather than `checkPhase = "pytest";`.
+
+Near pkgs/development/python-modules/pglast/default.nix:31:3:
+```
+   |
+31 |   checkPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 125755` at 6f60530f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.pglast
+- python39Packages.pglast
+
+  1 suggestion:
+
+- warning: python-explicit-check-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-explicit-check-phase.md>
+
+Consider using `pytestCheckHook` in `checkInputs` rather than `checkPhase = "pytest";`.
+
+Near pkgs/development/python-modules/pglast/default.nix:31:3:
+```
+   |
+31 |   checkPhase = ''
+   |   ^
+```
