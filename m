@@ -1,35 +1,47 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/21] haskell-generic-builder: fix buildTarget specification if isLibrary
-Date: Sat, 05 Jun 2021 13:21:21 +0000
-Message-ID: <125795@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/21] flyctl: 0.0.220 -> 0.0.222
+Date: Sat, 05 Jun 2021 13:21:22 +0000
+Message-ID: <125795.patch.947df26862a6@nixpkgs.nixlore.dev>
+In-Reply-To: <125795@nixpkgs.nixlore.dev>
+References: <125795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125795/commits/947df26862a63a4c251f5b8752073e8930cd3c66
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Since this is a full set rebuild, I am contemplating doing this in the next `haskell-updates` iteration.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125795
-base-commit: 05813f4bf45718dbcca29f467755fedcc97168e9
+ pkgs/development/web/flyctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
+index f531c9a902d6..e0412b0dd366 100644
+--- a/pkgs/development/web/flyctl/default.nix
++++ b/pkgs/development/web/flyctl/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "flyctl";
+-  version = "0.0.220";
++  version = "0.0.222";
+ 
+   src = fetchFromGitHub {
+     owner = "superfly";
+     repo = "flyctl";
+     rev = "v${version}";
+-    sha256 = "sha256-QuNe2Q7d0WSF3pkDNKxs6b6hO9Q99oJM+ZddHD/tOaI=";
++    sha256 = "sha256-yFcsbk5CAOqnT1ljOe+lGfEj1sCBsaFNZnfcQOfezs4=";
+   };
+ 
+   preBuild = ''
+@@ -17,7 +17,7 @@ buildGoModule rec {
+ 
+   subPackages = [ "." ];
+ 
+-  vendorSha256 = "sha256-zoheYyeofg8oVRicnZt+lFOixIH/Ssv7Kh7zC6yT/uY=";
++  vendorSha256 = "sha256-NnHnSfm3XYiwgGn56GsthFKiflJvhYhjoxmm8ogm+Uc=";
+ 
+   doCheck = false;
+ 
