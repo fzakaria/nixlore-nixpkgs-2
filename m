@@ -1,17 +1,15 @@
-From: "therealansh" <therealansh@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zellij: 0.12.1 -> 0.13.0
-Date: Sat, 05 Jun 2021 06:50:27 +0000
-Message-ID: <125738.r676756736@nixpkgs.nixlore.dev>
-In-Reply-To: <125738@nixpkgs.nixlore.dev>
-References: <125738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sddm: add option to set pathes of plugins for theme
+Date: Sat, 05 Jun 2021 06:51:46 +0000
+Message-ID: <125750.c855194961@nixpkgs.nixlore.dev>
+In-Reply-To: <125750@nixpkgs.nixlore.dev>
+References: <125750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125738#pullrequestreview-676756736
-X-GitHub-Login: therealansh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125750#issuecomment-855194961
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: therealansh <therealansh@users.noreply.github.com>
+I found users can add plugins into environment packages so that all them are added into `/run/current-system/sw`
