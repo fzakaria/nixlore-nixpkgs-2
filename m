@@ -1,12 +1,12 @@
 From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] vimPlugins.compe-latex-symbols: init at 2021-05-14
-Date: Sat, 05 Jun 2021 17:31:10 +0000
-Message-ID: <125825.patch.1a9ed313e6fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] vimPlugins.vim-dadbod-completion: init at 2021-05-12
+Date: Sat, 05 Jun 2021 17:31:11 +0000
+Message-ID: <125825.patch.27f4df3f086f@nixpkgs.nixlore.dev>
 In-Reply-To: <125825@nixpkgs.nixlore.dev>
 References: <125825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125825/commits/1a9ed313e6fe70987be89cf5edc9e952fed0ff59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125825/commits/27f4df3f086f8c8edaf487985a71bc15e9531540
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 1f94511c0299..1f573a568263 100644
+index 1f573a568263..a015796c64a5 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -652,6 +652,18 @@ final: prev:
-     meta.homepage = "https://github.com/tami5/compe-conjure/";
+@@ -5978,6 +5978,18 @@ final: prev:
+     meta.homepage = "https://github.com/tpope/vim-dadbod/";
    };
  
-+  compe-latex-symbols = buildVimPluginFrom2Nix {
-+    pname = "compe-latex-symbols";
-+    version = "2021-05-14";
++  vim-dadbod-completion = buildVimPluginFrom2Nix {
++    pname = "vim-dadbod-completion";
++    version = "2021-05-12";
 +    src = fetchFromGitHub {
-+      owner = "GoldsteinE";
-+      repo = "compe-latex-symbols";
-+      rev = "70f58e53e142e3c59fe0f673dd54ce690ae57367";
-+      sha256 = "0p4xss3zyp6002hsa6dx989zhp672mc30b57w5cjhcgbknw0iy1l";
++      owner = "kristijanhusak";
++      repo = "vim-dadbod-completion";
++      rev = "a3f8ea8e666f4bebe12739d8854a4bd31544dfbb";
++      sha256 = "04m7drx86r8zqq7rq29wa9zq5ckzf5bqxzyhdc5hqn82jxcvxmpz";
 +    };
-+    meta.homepage = "https://github.com/GoldsteinE/compe-latex-symbols/";
++    meta.homepage = "https://github.com/kristijanhusak/vim-dadbod-completion/";
 +  };
 +
-   compe-tabnine = buildVimPluginFrom2Nix {
-     pname = "compe-tabnine";
-     version = "2021-05-09";
+   vim-dasht = buildVimPluginFrom2Nix {
+     pname = "vim-dasht";
+     version = "2020-07-11";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index 224dc7514095..c658f7f93ad9 100644
+index c658f7f93ad9..c5799efc955a 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -165,6 +165,7 @@ glepnir/zephyr-nvim@main
- glts/vim-textobj-comment
- godlygeek/csapprox
- godlygeek/tabular
-+GoldsteinE/compe-latex-symbols
- google/vim-codefmt
- google/vim-jsonnet
- google/vim-maktaba
+@@ -300,6 +300,7 @@ kristijanhusak/defx-git
+ kristijanhusak/defx-icons
+ kristijanhusak/deoplete-phpactor
+ kristijanhusak/vim-carbon-now-sh
++kristijanhusak/vim-dadbod-completion
+ kristijanhusak/vim-dirvish-git
+ kristijanhusak/vim-hybrid-material
+ kshenoy/vim-signature
