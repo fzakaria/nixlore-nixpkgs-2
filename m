@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mesa 21.0: VAAPI recording broken
-Date: Sat, 05 Jun 2021 17:34:33 +0000
-Message-ID: <123446.c855271205@nixpkgs.nixlore.dev>
-In-Reply-To: <123446@nixpkgs.nixlore.dev>
-References: <123446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nimbo: add shell completions
+Date: Sat, 05 Jun 2021 21:07:31 +0000
+Message-ID: <123165.merged.1622927251@nixpkgs.nixlore.dev>
+In-Reply-To: <123165@nixpkgs.nixlore.dev>
+References: <123165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123446#issuecomment-855271205
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123165
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it's been on unstable for a while, I guess I'm okay with it as well
+Merged into master as a74c1d6458ed9873ffba7aac80b6e500dc28e188.
