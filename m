@@ -1,15 +1,15 @@
-From: "schneefux" <schneefux@users.noreply.github.com>
+From: "wmertens" <wmertens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: datadog-agent: Update to v7
-Date: Fri, 04 Jun 2021 07:36:39 +0000
-Message-ID: <105221.c854444287@nixpkgs.nixlore.dev>
-In-Reply-To: <105221@nixpkgs.nixlore.dev>
-References: <105221@nixpkgs.nixlore.dev>
+Subject: Re: XWayland on recent master: HiDPI no longer works well
+Date: Sat, 05 Jun 2021 07:13:02 +0000
+Message-ID: <105366.c855197218@nixpkgs.nixlore.dev>
+In-Reply-To: <105366@nixpkgs.nixlore.dev>
+References: <105366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105221#issuecomment-854444287
-X-GitHub-Login: schneefux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105366#issuecomment-855197218
+X-GitHub-Login: wmertens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-still relevant, not stale
+I'll close this for now, I can't even run wayland any more, it crashes :roll_eyes:
