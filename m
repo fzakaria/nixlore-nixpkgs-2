@@ -1,12 +1,12 @@
 From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] vimPlugins.vim-dadbod-completion: init at 2021-05-12
-Date: Sat, 05 Jun 2021 17:31:11 +0000
-Message-ID: <125825.patch.27f4df3f086f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] vimPlugins.compe-zsh: init at 2021-04-03
+Date: Sat, 05 Jun 2021 17:31:12 +0000
+Message-ID: <125825.patch.b752b53dde88@nixpkgs.nixlore.dev>
 In-Reply-To: <125825@nixpkgs.nixlore.dev>
 References: <125825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125825/commits/27f4df3f086f8c8edaf487985a71bc15e9531540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125825/commits/b752b53dde88bc592ea4b50f534779a61daecb56
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,37 +18,37 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 13 insertions(+)
 
 diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 1f573a568263..a015796c64a5 100644
+index a015796c64a5..842b2600bd69 100644
 --- a/pkgs/misc/vim-plugins/generated.nix
 +++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -5978,6 +5978,18 @@ final: prev:
-     meta.homepage = "https://github.com/tpope/vim-dadbod/";
+@@ -688,6 +688,18 @@ final: prev:
+     meta.homepage = "https://github.com/andersevenrud/compe-tmux/";
    };
  
-+  vim-dadbod-completion = buildVimPluginFrom2Nix {
-+    pname = "vim-dadbod-completion";
-+    version = "2021-05-12";
++  compe-zsh = buildVimPluginFrom2Nix {
++    pname = "compe-zsh";
++    version = "2021-04-03";
 +    src = fetchFromGitHub {
-+      owner = "kristijanhusak";
-+      repo = "vim-dadbod-completion";
-+      rev = "a3f8ea8e666f4bebe12739d8854a4bd31544dfbb";
-+      sha256 = "04m7drx86r8zqq7rq29wa9zq5ckzf5bqxzyhdc5hqn82jxcvxmpz";
++      owner = "tamago324";
++      repo = "compe-zsh";
++      rev = "1a46a0ee661242f6a015b2abead34b606bb97171";
++      sha256 = "0m8fmsx4bwmgqgjpwpldckp68hpx6qfschwdg275xsxkzw8pdnbk";
 +    };
-+    meta.homepage = "https://github.com/kristijanhusak/vim-dadbod-completion/";
++    meta.homepage = "https://github.com/tamago324/compe-zsh/";
 +  };
 +
-   vim-dasht = buildVimPluginFrom2Nix {
-     pname = "vim-dasht";
-     version = "2020-07-11";
+   completion-buffers = buildVimPluginFrom2Nix {
+     pname = "completion-buffers";
+     version = "2021-01-17";
 diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index c658f7f93ad9..c5799efc955a 100644
+index c5799efc955a..9d150c93c7cd 100644
 --- a/pkgs/misc/vim-plugins/vim-plugin-names
 +++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -300,6 +300,7 @@ kristijanhusak/defx-git
- kristijanhusak/defx-icons
- kristijanhusak/deoplete-phpactor
- kristijanhusak/vim-carbon-now-sh
-+kristijanhusak/vim-dadbod-completion
- kristijanhusak/vim-dirvish-git
- kristijanhusak/vim-hybrid-material
- kshenoy/vim-signature
+@@ -622,6 +622,7 @@ t9md/vim-choosewin
+ t9md/vim-smalls
+ TaDaa/vimade
+ takac/vim-hardtime
++tamago324/compe-zsh
+ tami5/compe-conjure
+ tami5/lispdocs.nvim
+ tami5/sql.nvim
