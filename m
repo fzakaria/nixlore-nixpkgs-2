@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] torus-trooper: init at 0.22
-Date: Sat, 05 Jun 2021 18:43:51 +0000
-Message-ID: <125651.rc646022930@nixpkgs.nixlore.dev>
-In-Reply-To: <125651.rc645644132@nixpkgs.nixlore.dev>
-References: <125651@nixpkgs.nixlore.dev> <125651.rc645644132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fheroes2: init at 0.9.4
+Date: Sat, 05 Jun 2021 18:45:29 +0000
+Message-ID: <125654.merged.1622918729@nixpkgs.nixlore.dev>
+In-Reply-To: <125654@nixpkgs.nixlore.dev>
+References: <125654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125651#discussion_r646022930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125654
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/torus-trooper/default.nix b/pkgs/games/torus-trooper/default.nix
-> @@ -0,0 +1,106 @@
-> [...]
-> +
-> +in stdenv.mkDerivation {
-> +  pname = "torus-trooper";
-> +  version = "0.22";
-> +
-> +  src =
-> +    (fetchurl {
-> +      url = "http://abagames.sakura.ne.jp/windows/tt0_22.zip";
-
-I think it only 404 on https 😂
+Merged into master as 929c876f65172b8e50084b1e6b446f4b7e6f4dbd.
