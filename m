@@ -1,19 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/fcitx5: autostart with xserver
-Date: Sat, 05 Jun 2021 02:26:36 +0000
-Message-ID: <125303.r676741925@nixpkgs.nixlore.dev>
-In-Reply-To: <125303@nixpkgs.nixlore.dev>
-References: <125303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] home-assistant: 2021.5.5 -> 2021.6.3
+Date: Sat, 05 Jun 2021 02:30:46 +0000
+Message-ID: <125445.c855169714@nixpkgs.nixlore.dev>
+In-Reply-To: <125445@nixpkgs.nixlore.dev>
+References: <125445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125303#pullrequestreview-676741925
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125445#issuecomment-855169714
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM :+1:
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+https://github.com/home-assistant/core/releases/tag/2021.6.2
