@@ -1,54 +1,38 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] python3Packages.subliminal: readd again
+Subject: [PATCH 1/1] cpp-utilities: 5.10.3 -> 5.10.4
 Date: Sat, 05 Jun 2021 21:48:31 +0000
-Message-ID: <125849.c855300129@nixpkgs.nixlore.dev>
-In-Reply-To: <125849@nixpkgs.nixlore.dev>
-References: <125849@nixpkgs.nixlore.dev>
+Message-ID: <125854.patch.5f8d85a93434@nixpkgs.nixlore.dev>
+In-Reply-To: <125854@nixpkgs.nixlore.dev>
+References: <125854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125849#issuecomment-855300129
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125854/commits/5f8d85a93434e365f52fc858187bdf202d08ce27
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125849` at f604d15d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+---
+ pkgs/development/libraries/cpp-utilities/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  2 packages built successfully:
-
-- python38Packages.subliminal
-- python39Packages.subliminal
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/subliminal/default.nix:50:3:
-```
-   |
-50 |   meta = with lib; {
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 125849` at f604d15d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.subliminal
-- python39Packages.subliminal
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/python-modules/subliminal/default.nix:50:3:
-```
-   |
-50 |   meta = with lib; {
-   |   ^
-```
+diff --git a/pkgs/development/libraries/cpp-utilities/default.nix b/pkgs/development/libraries/cpp-utilities/default.nix
+index 14e2c8878fd9..de7bf560d3ea 100644
+--- a/pkgs/development/libraries/cpp-utilities/default.nix
++++ b/pkgs/development/libraries/cpp-utilities/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cpp-utilities";
+-  version = "5.10.3";
++  version = "5.10.4";
+ 
+   src = fetchFromGitHub {
+     owner = "Martchus";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-bEdDRvm5W12wJnW4xC+AcRLevZ0H7C625eknKzNrLLU=";
++    sha256 = "sha256-pZh/NbTzQR2kjMeauv1HcRn0hDBaCNRbaZ3+1qs5rxU=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
