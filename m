@@ -1,37 +1,69 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "lassulus" <lassulus@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.subliminal: readd again
-Date: Sat, 05 Jun 2021 10:32:28 +0000
-Message-ID: <125779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.subliminal: readd again
+Date: Sat, 05 Jun 2021 10:32:29 +0000
+Message-ID: <125779.patch.c78fe7aa78e7@nixpkgs.nixlore.dev>
+In-Reply-To: <125779@nixpkgs.nixlore.dev>
+References: <125779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125779/commits/c78fe7aa78e7f562f6bd4a3f213236640f97448c
 X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-this seems to be erroneously disabled in 1e89d4cccdfa3e5857ee250c418fd8c0702ac1e9
-
-please also backport to 21.05
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125779
-base-commit: 16f5b7fc9264287d565ee432bf7cd5231f0fc3ff
+ pkgs/development/python-modules/subliminal/default.nix | 5 ++---
+ pkgs/top-level/python-packages.nix                     | 2 ++
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/subliminal/default.nix b/pkgs/development/python-modules/subliminal/default.nix
+index 77ddb125a94b..cedbb7bcf786 100644
+--- a/pkgs/development/python-modules/subliminal/default.nix
++++ b/pkgs/development/python-modules/subliminal/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , fetchPypi
+ , buildPythonPackage
+-, isPy3k
+ , guessit
+ , babelfish
+ , enzyme
+@@ -16,7 +15,6 @@
+ , appdirs
+ , rarfile
+ , pytz
+-, futures
+ , sympy
+ , vcrpy
+ , pytest
+@@ -38,7 +36,7 @@ buildPythonPackage rec {
+     guessit babelfish enzyme beautifulsoup4 requests
+     click dogpile_cache stevedore chardet pysrt six
+     appdirs rarfile pytz
+-  ] ++ lib.optional (!isPy3k) futures;
++  ];
+ 
+   checkInputs = [
+     sympy vcrpy pytest pytest-flakes
+@@ -47,6 +45,7 @@ buildPythonPackage rec {
+ 
+   # https://github.com/Diaoul/subliminal/pull/963
+   doCheck = false;
++  pythonImportsCheck = [ "subliminal" ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/Diaoul/subliminal";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d39487bf1ec7..f7010d6bbc55 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8074,6 +8074,8 @@ in {
+ 
+   subdownloader = callPackage ../development/python-modules/subdownloader { };
+ 
++  subliminal = callPackage ../development/python-modules/subliminal { };
++
+   subunit = callPackage ../development/python-modules/subunit {
+     inherit (pkgs) subunit cppunit check;
+   };
