@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] postgresql_12: 12.6 -> 12.7
-Date: Sat, 05 Jun 2021 02:57:32 +0000
-Message-ID: <125751.patch.b786157de875@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] postgresql_11: 11.11 -> 11.12
+Date: Sat, 05 Jun 2021 02:57:33 +0000
+Message-ID: <125751.patch.daedf20fa605@nixpkgs.nixlore.dev>
 In-Reply-To: <125751@nixpkgs.nixlore.dev>
 References: <125751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125751/commits/b786157de875702c9a40b0945597ba25e83d918c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125751/commits/daedf20fa605c859a3c4b4c60d1ad0ba88261d4e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,18 +18,18 @@ Fixes: CVE-2021-32027, CVE-2021-32028, CVE-2021-32029
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 426ff820408c..70d272cc554c 100644
+index 70d272cc554c..9f7646cdda3e 100644
 --- a/pkgs/servers/sql/postgresql/default.nix
 +++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -224,9 +224,9 @@ in self: {
+@@ -215,9 +215,9 @@ in self: {
    };
  
-   postgresql_12 = self.callPackage generic {
--    version = "12.6";
-+    version = "12.7";
-     psqlSchema = "12";
--    sha256 = "028asz92mi3706zabfs8w9z03mzyx62d1l71qy9zdwfabj6xjzfz";
-+    sha256 = "15frsmsl1n2i4p76ji0wng4lvnlzw6f01br4cs5xr3n88wgp9444";
-     this = self.postgresql_12;
-     thisAttr = "postgresql_12";
+   postgresql_11 = self.callPackage generic {
+-    version = "11.11";
++    version = "11.12";
+     psqlSchema = "11.1"; # should be 11, but changing it is invasive
+-    sha256 = "0v0qk298nxmpzpgsxcsxma328hdkyzd7fwjs0zsn6zavl5zpnq20";
++    sha256 = "016bacpmqxc676ipzc1l8zv1jj44mjz7dv7jhqazg3ibdfqxiyc7";
+     this = self.postgresql_11;
+     thisAttr = "postgresql_11";
      inherit self;
