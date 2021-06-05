@@ -1,49 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.05]_zabbix.agent2:_create_?= =?utf-8?q?a_symlink_which_is_compatible_with_the_zabbixAg=E2=80=A6?=
-Date: Sat, 05 Jun 2021 15:31:11 +0000
-Message-ID: <125806.c855255981@nixpkgs.nixlore.dev>
-In-Reply-To: <125806@nixpkgs.nixlore.dev>
-References: <125806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.lttng-modules: 2.10.5 -> 2.12.6
+Date: Sat, 05 Jun 2021 15:35:54 +0000
+Message-ID: <125797.c855256587@nixpkgs.nixlore.dev>
+In-Reply-To: <125797@nixpkgs.nixlore.dev>
+References: <125797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125806#issuecomment-855255981
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125797#issuecomment-855256587
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125806` at 373aeac4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-  1 package built successfully:
+Result of `nixpkgs-review pr 125797` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- zabbix.agent2 (zabbix50.agent2)
+2 packages marked as broken and skipped:
 
-  2 suggestions:
+- linuxPackages-libre.lttng-modules
+- linuxPackages_latest-libre.lttng-modules
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+14 packages built:
 
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/go-modules/generic/default.nix:220:5:
-```
-    |
-220 |     installPhase = args.installPhase or ''
-    |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild`.
-
-Near pkgs/development/go-modules/generic/default.nix:145:5:
-```
-    |
-145 |     buildPhase = args.buildPhase or ''
-    |     ^
-```
---------
-
-Result of `nixpkgs-review pr 125806` at 373aeac4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- zabbix.agent2 (zabbix50.agent2)
+- linuxPackages.lttng-modules
+- linuxPackages_4_14.lttng-modules
+- linuxPackages_4_19.lttng-modules
+- linuxPackages_4_4.lttng-modules
+- linuxPackages_4_9.lttng-modules
+- linuxPackages_5_11.lttng-modules
+- linuxPackages_5_12.lttng-modules
+- linuxPackages_5_4.lttng-modules
+- linuxPackages_hardened.lttng-modules
+- linuxPackages_latest_hardened.lttng-modules
+- linuxPackages_lqx.lttng-modules
+- linuxPackages_testing_bcachefs.lttng-modules
+- linuxPackages_xanmod.lttng-modules
+- linuxPackages_zen.lttng-modules
