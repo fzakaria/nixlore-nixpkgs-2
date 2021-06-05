@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgmatic: 1.5.12 -> 1.5.13
-Date: Sat, 05 Jun 2021 17:13:51 +0000
-Message-ID: <125709.merged.1622913231@nixpkgs.nixlore.dev>
-In-Reply-To: <125709@nixpkgs.nixlore.dev>
-References: <125709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatbuffers: 1.12.0 -> 2.0.0
+Date: Sat, 05 Jun 2021 17:14:17 +0000
+Message-ID: <125677.rc646013986@nixpkgs.nixlore.dev>
+In-Reply-To: <125677.rc645641515@nixpkgs.nixlore.dev>
+References: <125677@nixpkgs.nixlore.dev> <125677.rc645641515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125709
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125677#discussion_r646013986
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0971ad1746489626217005b3c87ba7642e69e1a0.
+> diff --git a/pkgs/development/libraries/flatbuffers/generic.nix b/pkgs/development/libraries/flatbuffers/generic.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "google";
+> +    repo = "flatbuffers";
+> +    rev = "v${version}";
+> +    inherit sha256;
+> +  };
+> +
+> +  preConfigure = lib.optional stdenv.buildPlatform.isDarwin ''
+
+It seems like this was renamed to `BUILD.bazel`.
