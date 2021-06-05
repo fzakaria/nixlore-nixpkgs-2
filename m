@@ -1,17 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lunar-client: 2.6.0 -> 2.7.3
-Date: Sat, 05 Jun 2021 18:25:01 +0000
-Message-ID: <125828.r676800023@nixpkgs.nixlore.dev>
-In-Reply-To: <125828@nixpkgs.nixlore.dev>
-References: <125828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mcstatus: 5.2.0 -> 6.0.0
+Date: Sat, 05 Jun 2021 18:31:07 +0000
+Message-ID: <125644.r676800441@nixpkgs.nixlore.dev>
+In-Reply-To: <125644@nixpkgs.nixlore.dev>
+References: <125644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125828#pullrequestreview-676800023
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125644#pullrequestreview-676800441
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Artturin <Artturin@users.noreply.github.com>
+`nixpkgs-review` happy, macos 10.15, nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
