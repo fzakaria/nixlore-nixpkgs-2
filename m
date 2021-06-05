@@ -1,15 +1,25 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] consul: 1.9.5 -> 1.9.6
-Date: Sat, 05 Jun 2021 23:38:37 +0000
-Message-ID: <125847.merged.1622936317@nixpkgs.nixlore.dev>
-In-Reply-To: <125847@nixpkgs.nixlore.dev>
-References: <125847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpp-utilities: 5.10.3 -> 5.10.4
+Date: Sat, 05 Jun 2021 23:41:29 +0000
+Message-ID: <125854.c855310895@nixpkgs.nixlore.dev>
+In-Reply-To: <125854@nixpkgs.nixlore.dev>
+References: <125854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125847
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125854#issuecomment-855310895
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0fa2a1e1baaf9c40a2c3a625f90f6a73b9a6bfab.
+Result of `nixpkgs-review pr 125854` at 5f8d85a9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built successfully:
+
+- cpp-utilities
+- libsForQt5.qtutilities (libsForQt515.qtutilities ,plasma5Packages.qtutilities)
+- libsForQt512.qtutilities
+- libsForQt514.qtutilities
+- syncthingtray
+- syncthingtray-minimal
+- tageditor
