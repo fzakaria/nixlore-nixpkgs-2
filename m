@@ -1,15 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpg-tui: 0.2.0 -> 0.3.0
-Date: Sat, 05 Jun 2021 19:49:01 +0000
-Message-ID: <125836.merged.1622922541@nixpkgs.nixlore.dev>
-In-Reply-To: <125836@nixpkgs.nixlore.dev>
-References: <125836@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] earthly: add missing buildFlags and tags
+Date: Sat, 05 Jun 2021 19:53:11 +0000
+Message-ID: <125839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125836
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125839
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7442bc18ffee0bcf2e8b5ee0b3278a141b16dc2.
+# Description
+Backport of #125530 to `release-21.05`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125839
+base-commit: 5de44c15758465f8ddf84d541ba300b48e56eda4
