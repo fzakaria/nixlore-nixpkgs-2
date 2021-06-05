@@ -1,38 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] python3Packages.aio-geojson-nsw-rfs-incidents: 0.3 -> 0.4
-Date: Sat, 05 Jun 2021 22:26:17 +0000
-Message-ID: <125862.patch.d97fa35f9464@nixpkgs.nixlore.dev>
-In-Reply-To: <125862@nixpkgs.nixlore.dev>
-References: <125862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dolphinEmuMaster: 5.0-14002 -> 5.0-14345
+Date: Sat, 05 Jun 2021 22:29:51 +0000
+Message-ID: <125855.rc646043406@nixpkgs.nixlore.dev>
+In-Reply-To: <125855.patch.b05b87b54ca0@nixpkgs.nixlore.dev>
+References: <125855@nixpkgs.nixlore.dev> <125855.patch.b05b87b54ca0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125862/commits/d97fa35f946476a13ed4d59f62c354baf73b3c88
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125855#discussion_r646043406
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aio-geojson-nsw-rfs-incidents/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/misc/emulators/dolphin-emu/master.nix b/pkgs/misc/emulators/dolphin-emu/master.nix
+> @@ -21,13 +21,13 @@ let
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "dolphin-emu";
+>      repo = "dolphin";
+> -    rev = "53222560650e4a99eceafcd537d4e04d1c50b3a6";
+> -    sha256 = "1m71gk9hm011fpv5hmpladf7abkylmawgr60d0czkr276pzg04ky";
+> +    rev = "2f8c9a77356b8eac8fdff0e9312fe2a8896c92b5";
+> +    sha256 = "0aw67drwsbswqcg18y1rx3di3hcq03pn7idk8s0mfi7sa8wja9i4";
 
-diff --git a/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix b/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
-index 845f0fec8cde..792f91bc7f11 100644
---- a/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
-+++ b/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
-@@ -12,13 +12,13 @@
- 
- buildPythonPackage rec {
-   pname = "aio-geojson-nsw-rfs-incidents";
--  version = "0.3";
-+  version = "0.4";
- 
-   src = fetchFromGitHub {
-     owner = "exxamalte";
-     repo = "python-aio-geojson-nsw-rfs-incidents";
-     rev = "v${version}";
--    sha256 = "0g7a5sbp1y4shhsik924zssa2n7ima6p2zk1l890y66lyc168vws";
-+    sha256 = "sha256-o9tuoJ7VZ6bg0rYeRWClKxdbxxj6wPgkSF7ZdOfmJew=";
-   };
- 
-   propagatedBuildInputs = [
+```suggestion
+    sha256 = "0kg85jd58086argvljz8blhqfhfj716hp9jlr1vr593xp2vni2xl";
+```
