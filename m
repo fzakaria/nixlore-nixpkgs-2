@@ -1,15 +1,48 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiokafka: 0.7.0 -> 0.7.1
-Date: Sat, 05 Jun 2021 18:41:05 +0000
-Message-ID: <125708.merged.1622918465@nixpkgs.nixlore.dev>
-In-Reply-To: <125708@nixpkgs.nixlore.dev>
-References: <125708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetPackages.YamlDotNet: 11.1.1
+Date: Sat, 05 Jun 2021 18:43:05 +0000
+Message-ID: <125827.c855279756@nixpkgs.nixlore.dev>
+In-Reply-To: <125827@nixpkgs.nixlore.dev>
+References: <125827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125708
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125827#issuecomment-855279756
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81e982a7cacaa182c8d40d62408a0682aa4223ee.
+Result of `nixpkgs-review pr 125827` at a62c4253 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- dotnetPackages.YamlDotNet
+
+  2 suggestions:
+
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/build-support/build-dotnet-package/default.nix:20:7:
+```
+   |
+20 |       name = "${baseName}-${version}";
+   |       ^
+```
+Near pkgs/top-level/dotnet-packages.nix:982:5:
+```
+    |
+982 |     version = "11.1.1";
+    |     ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+makeWrapper is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/build-support/build-dotnet-package/default.nix:23:7:
+```
+   |
+23 |       buildInputs = [
+   |       ^
+```
