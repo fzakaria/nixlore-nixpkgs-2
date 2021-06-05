@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: haskellPackages.tz is incompatible with new tzdata format
-Date: Fri, 04 Jun 2021 23:57:20 +0000
-Message-ID: <102937.c855140357@nixpkgs.nixlore.dev>
-In-Reply-To: <102937@nixpkgs.nixlore.dev>
-References: <102937@nixpkgs.nixlore.dev>
+Subject: Re: update-python-libraries: write in commit messages it was generated automatically
+Date: Sat, 05 Jun 2021 00:57:23 +0000
+Message-ID: <102933.c855158359@nixpkgs.nixlore.dev>
+In-Reply-To: <102933@nixpkgs.nixlore.dev>
+References: <102933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102937#issuecomment-855140357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102933#issuecomment-855158359
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
