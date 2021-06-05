@@ -1,33 +1,35 @@
-From: "malte-v" <34393802+malte-v@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] senpai: simplify man page installation
-Date: Sat, 05 Jun 2021 13:21:15 +0000
-Message-ID: <125794.patch.be367f89c06c@nixpkgs.nixlore.dev>
-In-Reply-To: <125794@nixpkgs.nixlore.dev>
-References: <125794@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/21] haskell-generic-builder: fix buildTarget specification if isLibrary
+Date: Sat, 05 Jun 2021 13:21:21 +0000
+Message-ID: <125795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125794/commits/be367f89c06c001bbd0e90fd857db129b55c9faf
-X-GitHub-Login: malte-v
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125795
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/applications/networking/irc/senpai/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/irc/senpai/default.nix b/pkgs/applications/networking/irc/senpai/default.nix
-index 055dde66dcf1..81a984c84cd9 100644
---- a/pkgs/applications/networking/irc/senpai/default.nix
-+++ b/pkgs/applications/networking/irc/senpai/default.nix
-@@ -25,8 +25,7 @@ buildGoModule rec {
-   postInstall = ''
-     scdoc < doc/senpai.1.scd > doc/senpai.1
-     scdoc < doc/senpai.5.scd > doc/senpai.5
--    installManPage doc/senpai.1
--    installManPage doc/senpai.5
-+    installManPage doc/senpai.*
-   '';
- 
-   meta = with lib; {
+Since this is a full set rebuild, I am contemplating doing this in the next `haskell-updates` iteration.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](./CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125795
+base-commit: 05813f4bf45718dbcca29f467755fedcc97168e9
