@@ -1,34 +1,74 @@
-From: "nicbk" <nicbk@users.noreply.github.com>
+From: =?utf-8?q?Nicol=C3=A1s_Kennedy?= <nicolas@nicbk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] veikk-linux-driver: init at 2.0
-Date: Sat, 05 Jun 2021 21:50:21 +0000
-Message-ID: <125856@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] veikk-linux-driver: init at 2.0
+Date: Sat, 05 Jun 2021 21:50:22 +0000
+Message-ID: <125856.patch.0d8626cb5710@nixpkgs.nixlore.dev>
+In-Reply-To: <125856@nixpkgs.nixlore.dev>
+References: <125856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125856/commits/0d8626cb5710a1a43ddf67e7cfb0d5a109f20610
 X-GitHub-Login: nicbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add support for VEIKK brand digitizers
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Add linux kernel driver that enables VEIKK brand digitizer functionality
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125856
-base-commit: 114f9bccb527383bb4064ee88af3aa3530153246
+ .../linux/veikk-linux-driver/default.nix      | 34 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/veikk-linux-driver/default.nix
+
+diff --git a/pkgs/os-specific/linux/veikk-linux-driver/default.nix b/pkgs/os-specific/linux/veikk-linux-driver/default.nix
+new file mode 100644
+index 000000000000..117103cdf28a
+--- /dev/null
++++ b/pkgs/os-specific/linux/veikk-linux-driver/default.nix
+@@ -0,0 +1,34 @@
++{ lib, stdenv, fetchFromGitHub, kernel }:
++
++stdenv.mkDerivation rec {
++  pname = "veikk-linux-driver";
++  version = "2.0";
++
++  src = fetchFromGitHub {
++    owner = "jlam55555";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "11mg74ds58jwvdmi3i7c4chxs6v9g09r9ll22pc2kbxjdnrp8zrn";
++  };
++
++  nativeBuildInputs = kernel.moduleBuildDependencies;
++
++  buildInputs = [ kernel ];
++
++  buildPhase = ''
++    make BUILD_DIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build
++  '';
++
++  installPhase = ''
++    mkdir -p $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/veikk
++    install -Dm755 veikk.ko $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/veikk
++  '';
++
++  meta = with lib; {
++    description = "Linux driver for VEIKK-brand digitizers";
++    homepage = "https://github.com/jlam55555/veikk-linux-driver/";
++    license = licenses.gpl2Only;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ nicbk ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index dfdcf9bfe783..0ab66a6f2ba3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20797,6 +20797,8 @@ in
+ 
+     v86d = callPackage ../os-specific/linux/v86d { };
+ 
++    veikk-linux-driver = callPackage ../os-specific/linux/veikk-linux-driver { };
++
+     vendor-reset = callPackage ../os-specific/linux/vendor-reset { };
+ 
+     vhba = callPackage ../misc/emulators/cdemu/vhba.nix { };
