@@ -1,15 +1,27 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/test-driver: Run commands with pipefail set
-Date: Sun, 06 Jun 2021 08:44:59 +0000
-Message-ID: <125683.c855362839@nixpkgs.nixlore.dev>
-In-Reply-To: <125683@nixpkgs.nixlore.dev>
-References: <125683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.fix: 20130611 -> 20201120
+Date: Sun, 06 Jun 2021 08:49:19 +0000
+Message-ID: <125809.rc646099023@nixpkgs.nixlore.dev>
+In-Reply-To: <125809.rc646072855@nixpkgs.nixlore.dev>
+References: <125809@nixpkgs.nixlore.dev> <125809.rc646072855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125683#issuecomment-855362839
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125809#discussion_r646099023
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change looked good, so I've kicked off https://hydra.nixos.org/eval/1676118 before merging, so we can find any new failures on hydra. It's currently evaluating with the change.
+> diff --git a/pkgs/development/ocaml-modules/fix/default.nix b/pkgs/development/ocaml-modules/fix/default.nix
+> @@ -2,12 +2,13 @@
+> [...]
+>  
+> -  name = "ocaml-fix-20130611";
+> +  pname = "fix";
+> +  version = "20201120";
+>  
+>    src = fetchurl {
+> -    url = "http://gallium.inria.fr/~fpottier/fix/fix-20130611.tar.gz";
+> +    url = "https://gitlab.inria.fr/fpottier/fix/-/archive/${version}/archive.tar.gz";
+
+Done
