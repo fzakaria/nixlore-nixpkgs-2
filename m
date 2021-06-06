@@ -1,36 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/38] python3Packages.google-cloud-automl: 2.2.0 -> 2.3.0
-Date: Sun, 06 Jun 2021 22:22:55 +0000
-Message-ID: <126015.patch.b38b5f705767@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/38] python3Packages.google-cloud-access-context-manager: 0.1.2 -> 0.1.3
+Date: Sun, 06 Jun 2021 22:22:56 +0000
+Message-ID: <126015.patch.76d16b515120@nixpkgs.nixlore.dev>
 In-Reply-To: <126015@nixpkgs.nixlore.dev>
 References: <126015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126015/commits/b38b5f705767754d8c707e64f6d0b99b37a96679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126015/commits/76d16b5151201a657858374c830c9763001f1388
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-automl/default.nix            | 4 ++--
+ .../google-cloud-access-context-manager/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-automl/default.nix b/pkgs/development/python-modules/google-cloud-automl/default.nix
-index 94516e25a38d..0bab9ce64870 100644
---- a/pkgs/development/python-modules/google-cloud-automl/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-automl/default.nix
-@@ -14,11 +14,11 @@
+diff --git a/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix b/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix
+index 3f614258a8fb..dd1dd0e34d12 100644
+--- a/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix
++++ b/pkgs/development/python-modules/google-cloud-access-context-manager/default.nix
+@@ -2,11 +2,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-automl";
--  version = "2.2.0";
-+  version = "2.3.0";
+   pname = "google-cloud-access-context-manager";
+-  version = "0.1.2";
++  version = "0.1.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "874defad583e90e55a3e83aff27eb5fe108d9197d839cd45f3eacf2395881806";
-+    sha256 = "sha256-UjYzSWtP4cp0p7Is2qIGWBgEhjgTv0YeL0N9D7etIbY=";
+-    sha256 = "1qy7wv1xn7g3x5z0vvv0pwmxhin4hw2m9fs9iklnghy00vg37v0b";
++    sha256 = "sha256-VFPmTKiFwwL1THpjDeFeHgssXvIRB+ppvZb9aU1yPV4=";
    };
  
-   propagatedBuildInputs = [ google-api-core libcst proto-plus ];
+   propagatedBuildInputs = [ google-api-core ];
