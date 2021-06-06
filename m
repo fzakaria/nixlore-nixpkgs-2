@@ -1,20 +1,37 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "arkanoid87" <arkanoid87@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.reactive-banana: specify dependency versions
-Date: Sun, 06 Jun 2021 02:00:04 +0000
-Message-ID: <125893.c855323737@nixpkgs.nixlore.dev>
-In-Reply-To: <125893@nixpkgs.nixlore.dev>
-References: <125893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gstreamer: move executables to bin output
+Date: Sun, 06 Jun 2021 02:04:32 +0000
+Message-ID: <125895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125893#issuecomment-855323737
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125895
+X-GitHub-Login: arkanoid87
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @ErnestKz! Welcome to haskellPackages. Thank you for trying to fix stuff. I have two tipps for you:
+###### Motivation for this change
+Gstreamer should expose gst-launch-1.0 and gst-inspect-1.0 to users, not developers only.
+I propose to just move binaries from "dev" to "out".
 
-1. Have you tried a `reactive-banana = doJailbreak super.reactive-banana` override? That just overrides the version bounds given for the dependencies and often that already fixes a build.
-2. The video is a bit out-dated. To regenerate the hackage-packages.nix after a config change just run `maintainers/scripts/haskell/regenerate-hackage-packages.sh` from the root of the nixpkgs repo.
+please read discussion here with @jtojnar: https://github.com/NixOS/nixpkgs/commit/e8043ce0ab44f449cc36f0d1edb6e61fe5b0e41b#r51706501
 
-Let us know how it goes!
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125895
+base-commit: e218376e4a38e62f2b25fcd9ffe4e16a2a81f3e2
