@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] sundials: fix download URL and hash
-Date: Sun, 06 Jun 2021 01:32:43 +0000
-Message-ID: <125877.merged.1622943163@nixpkgs.nixlore.dev>
-In-Reply-To: <125877@nixpkgs.nixlore.dev>
-References: <125877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remote-touchpad: 1.0.1 -> 1.0.2
+Date: Sun, 06 Jun 2021 01:33:08 +0000
+Message-ID: <125875.c855321359@nixpkgs.nixlore.dev>
+In-Reply-To: <125875@nixpkgs.nixlore.dev>
+References: <125875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125875#issuecomment-855321359
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as ff5802403dec12c051c497ddf45b62ff72aa6a01.
+> How does @r-ryantm determine which attributes to run nix-update for
+
+It just goes through alphabetically.
