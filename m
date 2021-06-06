@@ -1,21 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymfy: 0.9.4 -> 0.10.1
-Date: Sun, 06 Jun 2021 17:21:37 +0000
-Message-ID: <125963.c855432446@nixpkgs.nixlore.dev>
-In-Reply-To: <125963@nixpkgs.nixlore.dev>
-References: <125963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/test-driver: normalize the python entrypoint
+Date: Sun, 06 Jun 2021 17:22:16 +0000
+Message-ID: <125979.rc646162095@nixpkgs.nixlore.dev>
+In-Reply-To: <125979.patch.926fb9396881@nixpkgs.nixlore.dev>
+References: <125979@nixpkgs.nixlore.dev> <125979.patch.926fb9396881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125963#issuecomment-855432446
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125979#discussion_r646162095
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125963` at daf4b12b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -974,25 +910,58 @@ def subtest(name: str) -> Iterator[None]:
+> [...]
+> +    )
+> +
+> +    args = arg_parser.parse_args()
+> +    global test_script
+> +
+> +    def test_script() -> None:
+> +        with log.nested("running the VM test script"):
+> +            exec(args.test_script)
 
-  3 packages built successfully:
-
-- home-assistant
-- python38Packages.pymfy
-- python39Packages.pymfy
+oooops, this is a file. tbd.
