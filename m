@@ -1,21 +1,17 @@
 From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] GHC: 8.10.4 -> 8.10.5
-Date: Sun, 06 Jun 2021 10:53:02 +0000
-Message-ID: <125936.rc646114102@nixpkgs.nixlore.dev>
-In-Reply-To: <125936.patch.cd9d641e89ee@nixpkgs.nixlore.dev>
-References: <125936@nixpkgs.nixlore.dev> <125936.patch.cd9d641e89ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.reactive-banana: specify dependency versions
+Date: Sun, 06 Jun 2021 10:55:33 +0000
+Message-ID: <125893.c855378979@nixpkgs.nixlore.dev>
+In-Reply-To: <125893@nixpkgs.nixlore.dev>
+References: <125893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125936#discussion_r646114102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125893#issuecomment-855378979
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -11015,7 +11015,7 @@ in
->  
->    # Please update doc/languages-frameworks/haskell.section.md, “Our
->    # current default compiler is”, if you bump this:
+@ErnestKz Looks like you are on an old version of `haskell-updates` and the version of `cabal2nix-unstable` is too old possibly. I can run the script for as well however.
 
-Please update the docs as well.
+Edit: Nevermind, using `source` seems not to work, just run `./maintainers/scripts/haskell/regenerate-hackage-packages.sh`.
