@@ -1,34 +1,59 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.vultr: 0.1.2 -> 1.0.1
-Date: Sun, 06 Jun 2021 15:23:16 +0000
-Message-ID: <125962@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.vultr: 0.1.2 -> 1.0.1
+Date: Sun, 06 Jun 2021 15:23:17 +0000
+Message-ID: <125962.patch.aebd78e40d05@nixpkgs.nixlore.dev>
+In-Reply-To: <125962@nixpkgs.nixlore.dev>
+References: <125962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125962/commits/aebd78e40d05e68f9b54dc4864205a53319d140b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.0.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125962
-base-commit: c43e0f48735f2e839b656b7b1ec792babeed6a15
+ .../python-modules/vultr/default.nix            | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/vultr/default.nix b/pkgs/development/python-modules/vultr/default.nix
+index 975e4098112a..b6f8a407b234 100644
+--- a/pkgs/development/python-modules/vultr/default.nix
++++ b/pkgs/development/python-modules/vultr/default.nix
+@@ -5,26 +5,29 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "0.1.2";
++  version = "1.0.1";
+   pname = "vultr";
+ 
+   src = fetchFromGitHub {
+-      owner = "spry-group";
+-      repo = "python-vultr";
+-      rev = version;
+-      sha256 = "1qjvvr2v9gfnwskdl0ayazpcmiyw9zlgnijnhgq9mcri5gq9jw5h";
++    owner = "spry-group";
++    repo = "python-vultr";
++    rev = "v${version}";
++    sha256 = "00lc5hdhchvm0472p03019bp9541d8y2773xkjy8vblq9qhys8q7";
+   };
+ 
+-  propagatedBuildInputs = [ requests ];
++  propagatedBuildInputs = [
++    requests
++  ];
+ 
+   # Tests disabled. They fail because they try to access the network
+   doCheck = false;
+ 
++  pythonImportsCheck = [ "vultr" ];
++
+   meta = with lib; {
+     description = "Vultr.com API Client";
+     homepage = "https://github.com/spry-group/python-vultr";
+     license = licenses.mit;
+     maintainers = with maintainers; [ lihop ];
+   };
+-
+ }
