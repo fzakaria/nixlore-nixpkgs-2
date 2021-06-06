@@ -1,15 +1,24 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-21.05] python3Packages.certifi: 2020.12.5 -> 2021.05.30
-Date: Sun, 06 Jun 2021 19:23:50 +0000
-Message-ID: <125996.c855449253@nixpkgs.nixlore.dev>
-In-Reply-To: <125996@nixpkgs.nixlore.dev>
-References: <125996@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xorg.libX11: 1.7.1 -> 1.7.2
+Date: Sun, 06 Jun 2021 19:24:15 +0000
+Message-ID: <125997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125996#issuecomment-855449253
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125997
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build python3Packages.certifi
+###### Motivation for this change
+https://lists.x.org/archives/xorg-announce/2021-June/003092.html
+
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125997
+base-commit: 188793cae0c1758f1b2f5979625aa0860023feee
