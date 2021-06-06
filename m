@@ -1,27 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Introduce Arcan
-Date: Sun, 06 Jun 2021 16:22:32 +0000
-Message-ID: <123287.rc646155168@nixpkgs.nixlore.dev>
-In-Reply-To: <123287.rc643107765@nixpkgs.nixlore.dev>
-References: <123287@nixpkgs.nixlore.dev> <123287.rc643107765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cloudflared: init
+Date: Sun, 06 Jun 2021 20:11:57 +0000
+Message-ID: <123432.c855456046@nixpkgs.nixlore.dev>
+In-Reply-To: <123432@nixpkgs.nixlore.dev>
+References: <123432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123287#discussion_r646155168
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123432#issuecomment-855456046
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/x11/xarcan/default.nix b/pkgs/servers/x11/xarcan/default.nix
-> @@ -0,0 +1,91 @@
-> [...]
-> +    libxcb
-> +    ninja
-> +    libX11
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Patched Xserver that bridges connections to Arcan";
-> +    longDescription = "";
+**Reminder: Please review!**
 
-You set an empty one. Either add content to it or remove it
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
