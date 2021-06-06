@@ -1,38 +1,46 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bshapr: 0.12 -> 0.13
-Date: Sun, 06 Jun 2021 23:33:58 +0000
-Message-ID: <126022.patch.e6a3c39aead2@nixpkgs.nixlore.dev>
-In-Reply-To: <126022@nixpkgs.nixlore.dev>
-References: <126022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-api-python-client: 2.6.0 -> 2.7.0
+Date: Sun, 06 Jun 2021 23:36:02 +0000
+Message-ID: <125998.c855481918@nixpkgs.nixlore.dev>
+In-Reply-To: <125998@nixpkgs.nixlore.dev>
+References: <125998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126022/commits/e6a3c39aead2be3ea45fca8f9b9d99436e784303
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125998#issuecomment-855481918
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/bshapr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 125998` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/bshapr/default.nix b/pkgs/applications/audio/bshapr/default.nix
-index e1a83537a6a0..728c60b2e86f 100644
---- a/pkgs/applications/audio/bshapr/default.nix
-+++ b/pkgs/applications/audio/bshapr/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bshapr";
--  version = "0.12";
-+  version = "0.13";
- 
-   src = fetchFromGitHub {
-     owner = "sjaehn";
-     repo = "BShapr";
-     rev = "v${version}";
--    sha256 = "sha256-2DySlD5ZTxeQ2U++Dr67bek5oVbAiOHCxM6S5rTTZN0=";
-+    sha256 = "sha256-9I4DPRl6i/VL8Etw3qLGZkP45BGsbxFxNOvRy3B3I+M=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+  28 packages built:
+
+- beancount (python38Packages.beancount)
+- deja-dup
+- duplicity
+- duply
+- fava
+- gcalcli
+- git-annex-remote-googledrive
+- home-assistant
+- kmymoney
+- ledger2beancount
+- lieer
+- python38Packages.beancount_docverif
+- python38Packages.drivelib
+- python38Packages.goobook
+- python38Packages.google-api-python-client
+- python38Packages.oauthenticator
+- python38Packages.pydrive
+- python38Packages.weboob
+- python38Packages.woob
+- python39Packages.beancount
+- python39Packages.beancount_docverif
+- python39Packages.drivelib
+- python39Packages.goobook
+- python39Packages.google-api-python-client
+- python39Packages.oauthenticator
+- python39Packages.pydrive
+- python39Packages.weboob
+- python39Packages.woob
