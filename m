@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Convert generators from Docbook to CommonMark
-Date: Sun, 06 Jun 2021 20:04:44 +0000
-Message-ID: <125673.c855454966@nixpkgs.nixlore.dev>
-In-Reply-To: <125673@nixpkgs.nixlore.dev>
-References: <125673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dolphinEmuMaster: 5.0-14002 -> 5.0-14345
+Date: Sun, 06 Jun 2021 20:13:18 +0000
+Message-ID: <125855.c855456239@nixpkgs.nixlore.dev>
+In-Reply-To: <125855@nixpkgs.nixlore.dev>
+References: <125855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125673#issuecomment-855454966
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125855#issuecomment-855456239
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll do this one.
+you can just do something like `dolphinEmuMaster = dolphinEmuBeta;`. the pr title isn't really that important, just split it into 2 commits one for the update and one for the name change.
