@@ -1,15 +1,15 @@
-From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ec2-amis: add release 21.05
-Date: Sun, 06 Jun 2021 16:38:34 +0000
-Message-ID: <125972.c855426380@nixpkgs.nixlore.dev>
-In-Reply-To: <125972@nixpkgs.nixlore.dev>
-References: <125972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] haskell-generic-builder: fix buildTarget specification if isLibrary
+Date: Sun, 06 Jun 2021 16:39:36 +0000
+Message-ID: <125795.merged.1622997576@nixpkgs.nixlore.dev>
+In-Reply-To: <125795@nixpkgs.nixlore.dev>
+References: <125795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125972#issuecomment-855426380
-X-GitHub-Login: AmineChikhaoui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125795
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport PR: https://github.com/NixOS/nixpkgs/pull/125976
+Merged into haskell-updates as .
