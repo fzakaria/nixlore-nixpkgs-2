@@ -1,38 +1,30 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bchoppr: 1.10.6 -> 1.10.8
-Date: Sun, 06 Jun 2021 23:02:29 +0000
-Message-ID: <126018.patch.7f4e8a6cb7ff@nixpkgs.nixlore.dev>
-In-Reply-To: <126018@nixpkgs.nixlore.dev>
-References: <126018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [docs] Define backport criteria
+Date: Sun, 06 Jun 2021 23:04:08 +0000
+Message-ID: <125701.rc646199799@nixpkgs.nixlore.dev>
+In-Reply-To: <125701.rc646018530@nixpkgs.nixlore.dev>
+References: <125701@nixpkgs.nixlore.dev> <125701.rc646018530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126018/commits/7f4e8a6cb7ff0b0e2cee9ff90999cd4c7db6dae1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125701#discussion_r646199799
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/bchoppr/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/CONTRIBUTING.md b/.github/CONTRIBUTING.md
+> @@ -59,6 +59,14 @@ Follow these steps to backport a change into a release branch in compliance with
+> [...]
+>  6. When the backport pull request is merged and you have the necessary privileges you can also replace the label `9.needs: port to stable` with `8.has: port to stable` on the original pull request. This way maintainers can keep track of missing backports easier.
+>  
+> +## Criteria for Backporting changes
+> +
+> +Anything that does not cause user or downstream dependency regressions can be backported. This includes:
+> +- New Packages / Modules
+> +- Security / Patch updates
+> +- Version updates which include new functionality (but no breaking changes)
 
-diff --git a/pkgs/applications/audio/bchoppr/default.nix b/pkgs/applications/audio/bchoppr/default.nix
-index 91d5d3c216d7..ec09e62b0944 100644
---- a/pkgs/applications/audio/bchoppr/default.nix
-+++ b/pkgs/applications/audio/bchoppr/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bchoppr";
--  version = "1.10.6";
-+  version = "1.10.8";
- 
-   src = fetchFromGitHub {
-     owner = "sjaehn";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-iCDAIV2p1OkZxOMo8A6zBrOGd49FXAGqLZWk0Kbvgec=";
-+    sha256 = "sha256-F2J9TBONluhBuoEnpff3tLZEHFDbmllILqbZvu+PGGI=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+if I remove the parenthesis, then I need to make it english, and it would probably be:
+```
+Version updates which include new functionality but do not include breaking changes
+```
