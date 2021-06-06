@@ -1,40 +1,47 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "Phillip Cloud" <cpcloud@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aws-sdk-cpp: propagate libraries
-Date: Sun, 06 Jun 2021 15:58:11 +0000
-Message-ID: <125969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awk-sdk-cpp: propagate libraries
+Date: Sun, 06 Jun 2021 15:58:12 +0000
+Message-ID: <125969.patch.a1c9a51fa7a1@nixpkgs.nixlore.dev>
+In-Reply-To: <125969@nixpkgs.nixlore.dev>
+References: <125969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125969/commits/a1c9a51fa7a1c7f266bca2a2555718352c9eee07
 X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This change moves a few `buildInputs` to `propagatedBuildInputs`, to ensure
-that dependents of `aws-sdk-cpp` don't need to depend on transitive dependencies of `aws-sdk-cpp`
-to use the package.
-
-This appears to be happening in the case of a header-only library that wants to
-depend on `aws-sdk-cpp`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125969
-base-commit: 3e0d605d56fed5709fbf01fcc2ebc45de70bacf5
+ pkgs/development/libraries/aws-sdk-cpp/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+index dd215dc01c5d..2aa5ea015fda 100644
+--- a/pkgs/development/libraries/aws-sdk-cpp/default.nix
++++ b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+@@ -25,15 +25,21 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake curl ];
+ 
+   buildInputs = [
+-    curl openssl s2n-tls zlib
+-    aws-c-common aws-c-event-stream aws-checksums
++    curl openssl zlib
+   ] ++ lib.optionals (stdenv.isDarwin &&
+                         ((builtins.elem "text-to-speech" apis) ||
+                          (builtins.elem "*" apis)))
+          [ CoreAudio AudioToolbox ];
+ 
+   # propagation is needed for Security.framework to be available when linking
+-  propagatedBuildInputs = [ aws-c-cal aws-c-io ];
++  propagatedBuildInputs = [
++    aws-c-cal
++    aws-c-event-stream
++    aws-c-io
++    aws-c-common
++    aws-checksums
++    s2n-tls
++  ];
+ 
+   cmakeFlags = [
+     "-DBUILD_DEPS=OFF"
