@@ -1,36 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/38] python3Packages.google-cloud-bigtable: 1.7.0 -> 2.2.0
-Date: Sun, 06 Jun 2021 22:22:52 +0000
-Message-ID: <126015.patch.142a510dd8f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/38] python3Packages.google-cloud-bigquery-datatransfer: 3.1.0 -> 3.1.1
+Date: Sun, 06 Jun 2021 22:22:53 +0000
+Message-ID: <126015.patch.8e9f602cf33e@nixpkgs.nixlore.dev>
 In-Reply-To: <126015@nixpkgs.nixlore.dev>
 References: <126015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126015/commits/142a510dd8f07dcd250a067b673d21d0026d32fa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126015/commits/8e9f602cf33e8c87d18f3ba1cd0381f5f1963624
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/google-cloud-bigtable/default.nix          | 4 ++--
+ .../google-cloud-bigquery-datatransfer/default.nix            | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-bigtable/default.nix b/pkgs/development/python-modules/google-cloud-bigtable/default.nix
-index 786250ce9e15..67c6ebde4237 100644
---- a/pkgs/development/python-modules/google-cloud-bigtable/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-bigtable/default.nix
-@@ -10,11 +10,11 @@
+diff --git a/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix b/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
+index 8aff49154721..c7df1160631b 100644
+--- a/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
++++ b/pkgs/development/python-modules/google-cloud-bigquery-datatransfer/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-bigtable";
--  version = "1.7.0";
-+  version = "2.2.0";
+   pname = "google-cloud-bigquery-datatransfer";
+-  version = "3.1.0";
++  version = "3.1.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "90bd53a19c33c34101b8567c82a6dc0386af4118d70e1ad69b49375358a21aa6";
-+    sha256 = "sha256-89fXmr3jHTtp8QOMFeueJwslHJ7Q6srQ/Kxsp0mLlKU=";
+-    sha256 = "98065257189388b6cc797478c4b2bdf86e9e8cdcaca5d170ded027646444a586";
++    sha256 = "sha256-msjNBqYL/cUE85+80IblGAyGhM/+/ndFqf9qY5xXVik=";
    };
  
-   checkInputs = [ pytest mock ];
+   propagatedBuildInputs = [ google-api-core libcst proto-plus ];
