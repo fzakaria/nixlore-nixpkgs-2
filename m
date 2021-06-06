@@ -1,34 +1,45 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tor-browser-bundle-bin: 10.0.16 -> 10.0.17
-Date: Sun, 06 Jun 2021 09:33:20 +0000
-Message-ID: <125922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tor-browser-bundle-bin: 10.0.16 -> 10.0.17
+Date: Sun, 06 Jun 2021 09:33:21 +0000
+Message-ID: <125922.patch.0fc1a3d0d89c@nixpkgs.nixlore.dev>
+In-Reply-To: <125922@nixpkgs.nixlore.dev>
+References: <125922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125922/commits/0fc1a3d0d89ce06992714c690449c45713af75a6
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://blog.torproject.org/new-release-tor-browser-10017
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125922
-base-commit: 8f3c8aef6f45d3cbb913881c16176d8c5ce3e050
+ .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+index 72b17400df30..09128301d6c8 100644
+--- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+@@ -88,19 +88,19 @@ let
+   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
+ 
+   # Upstream source
+-  version = "10.0.16";
++  version = "10.0.17";
+ 
+   lang = "en-US";
+ 
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
+-      sha256 = "07h2gd6cwwq17lrwjpfah1xvr8ny8700qvi971qacrr7ssicw2pw";
++      sha256 = "13x38n1cvqmxjz0jf2fda8lx2k25szzmg7gvv08z3q5na7109m2m";
+     };
+ 
+     i686-linux = fetchurl {
+       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
+-      sha256 = "145kniiby5nnd0ll3v2gggzxz52bqbrdp72hvh96i8qnzi0fq25a";
++      sha256 = "0f0ndwmzh732svwbcf1lbxlvdxw4i4d56w9xdl5fxd4n7ivqml1q";
+     };
+   };
+ in
