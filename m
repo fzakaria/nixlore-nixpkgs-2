@@ -1,16 +1,17 @@
-From: "est31" <est31@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Add avif support to KDE
-Date: Sun, 06 Jun 2021 09:05:08 +0000
-Message-ID: <125920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Mix release closure size
+Date: Sun, 06 Jun 2021 09:05:40 +0000
+Message-ID: <125885.c855365361@nixpkgs.nixlore.dev>
+In-Reply-To: <125885@nixpkgs.nixlore.dev>
+References: <125885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125920
-X-GitHub-Login: est31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125885#issuecomment-855365361
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The [kimageformats](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/libraries/kde-frameworks/kimageformats.nix) library has support for AVIF since the [release of KDE frameworks 5.78.0](https://kde.org/announcements/frameworks/5/5.78.0/). [Link to the commit](https://invent.kde.org/frameworks/kimageformats/-/commit/34a9ec1b06844a4caca1362ee15fc8a4143931e6) that added AVIF support. The support is optional however, and requires the libavif library to be present. I imagine one needs to package [libavif](https://github.com/AOMediaCodec/libavif) for nixos, then add it to the `buildInputs`/`CXXFLAGS` similarly to how it's done for openexr already.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/125920
+Also just to make sure, this is how I tested that the bcrypt.so binary was stripped
+`objdump --syms bcrypt_nif.so | grep debug` (yields nothing)
+just in case it wasn't the right way.
