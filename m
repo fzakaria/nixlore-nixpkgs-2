@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iPXE: enable for aarch64-linux (requires syslinux for aarch-linux as well)
-Date: Sun, 06 Jun 2021 18:58:32 +0000
-Message-ID: <106304.c855445504@nixpkgs.nixlore.dev>
-In-Reply-To: <106304@nixpkgs.nixlore.dev>
-References: <106304@nixpkgs.nixlore.dev>
+Subject: Re: Firewall started before all users created
+Date: Sun, 06 Jun 2021 18:58:33 +0000
+Message-ID: <106127.c855445508@nixpkgs.nixlore.dev>
+In-Reply-To: <106127@nixpkgs.nixlore.dev>
+References: <106127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106304#issuecomment-855445504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106127#issuecomment-855445508
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
