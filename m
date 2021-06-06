@@ -1,15 +1,15 @@
-From: "cidkidnix" <cidkidnix@users.noreply.github.com>
+From: "arnarg" <arnarg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] anbox: fixes and upgrades
-Date: Sun, 06 Jun 2021 17:29:03 +0000
-Message-ID: <125600.c855433352@nixpkgs.nixlore.dev>
-In-Reply-To: <125600@nixpkgs.nixlore.dev>
-References: <125600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.material-shell: 12 -> 40.a
+Date: Sun, 06 Jun 2021 17:31:14 +0000
+Message-ID: <125975.c855433619@nixpkgs.nixlore.dev>
+In-Reply-To: <125975@nixpkgs.nixlore.dev>
+References: <125975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125600#issuecomment-855433352
-X-GitHub-Login: cidkidnix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125975#issuecomment-855433619
+X-GitHub-Login: arnarg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We might want to add a systemd-user service option that autostarts `anbox session-manager`. I'm not sure if this should be in this PR or a separate one.
+@jtojnar I did not. The version supporting Gnome 40 is currently not on extensions.gnome.org afaik should this be added as a manual build to that PR?
