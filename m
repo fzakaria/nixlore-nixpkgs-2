@@ -1,32 +1,23 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] python3Packages.google-cloud-*: updates
-Date: Sun, 06 Jun 2021 23:37:23 +0000
-Message-ID: <126015.rc646203486@nixpkgs.nixlore.dev>
-In-Reply-To: <126015.patch.07ad761bfc6a@nixpkgs.nixlore.dev>
-References: <126015@nixpkgs.nixlore.dev> <126015.patch.07ad761bfc6a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textacy: 0.10.1 -> 0.11.0
+Date: Sun, 06 Jun 2021 23:39:40 +0000
+Message-ID: <126020.r676913828@nixpkgs.nixlore.dev>
+In-Reply-To: <126020@nixpkgs.nixlore.dev>
+References: <126020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126015#discussion_r646203486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126020#pullrequestreview-676913828
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/google-cloud-bigtable/default.nix b/pkgs/development/python-modules/google-cloud-bigtable/default.nix
-> @@ -1,33 +1,55 @@
-> [...]
-> +  checkInputs = [
-> +    mock
-> +    pytestCheckHook
-> +  ];
->  
->    checkPhase = ''
-> +    # Prevent google directory from shadowing google imports
->      rm -r google
+Approved.
 
-getting a lot of these failures:
+LGTM
 
-```
-  Executing pytestCheckPhase
-  rm: cannot remove 'google': No such file or directory
-```
+Result of nixpkgs-review pr 126020 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- python38Packages.textacy
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
