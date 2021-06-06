@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] nixos/wireless: make wireless.interfaces mandatory
-Date: Sun, 06 Jun 2021 17:14:04 +0000
-Message-ID: <125917.c855431319@nixpkgs.nixlore.dev>
-In-Reply-To: <125917@nixpkgs.nixlore.dev>
-References: <125917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] GHC: 8.10.4 -> 8.10.5
+Date: Sun, 06 Jun 2021 17:14:17 +0000
+Message-ID: <125936.c855431364@nixpkgs.nixlore.dev>
+In-Reply-To: <125936@nixpkgs.nixlore.dev>
+References: <125936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125917#issuecomment-855431319
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125936#issuecomment-855431364
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was this absolutely necessary? For me it broke eval for a bunch of systems that were on a supposedly stable channel
+That one should be squashed in my opinion.
