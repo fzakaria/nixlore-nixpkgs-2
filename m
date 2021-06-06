@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2021.05.16 -> 2021.06.06
-Date: Sun, 06 Jun 2021 14:51:03 +0000
-Message-ID: <125861.c855411476@nixpkgs.nixlore.dev>
-In-Reply-To: <125861@nixpkgs.nixlore.dev>
-References: <125861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatbuffers: 1.12.0 -> 2.0.0
+Date: Sun, 06 Jun 2021 14:51:14 +0000
+Message-ID: <125677.c855411508@nixpkgs.nixlore.dev>
+In-Reply-To: <125677@nixpkgs.nixlore.dev>
+References: <125677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125861#issuecomment-855411476
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125677#issuecomment-855411508
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm talking about no backports since April for ytdl.
+(no other new build failures on macos 10.15)
