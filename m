@@ -1,15 +1,19 @@
-From: "est31" <est31@users.noreply.github.com>
+From: "Kranzes" <Kranzes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add avif support to KDE
-Date: Sun, 06 Jun 2021 19:53:02 +0000
-Message-ID: <125920.c855453235@nixpkgs.nixlore.dev>
-In-Reply-To: <125920@nixpkgs.nixlore.dev>
-References: <125920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dolphinEmuMaster: 5.0-14002 -> 5.0-14345
+Date: Sun, 06 Jun 2021 19:53:32 +0000
+Message-ID: <125855.c855453314@nixpkgs.nixlore.dev>
+In-Reply-To: <125855@nixpkgs.nixlore.dev>
+References: <125855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125920#issuecomment-855453235
-X-GitHub-Login: est31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125855#issuecomment-855453314
+X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've looked a bit into the question of updating shared-mime-info. An update to 2.1 needed some adjustments to accommodate for the meson migration and a backport of a patch to not hit the internet during build. After that the package built but there was a test failure in one of the dependents... When I backported the AVIF patch for 1.13.1, I realized that basically everything depends on shared-mime-info. I eventually ran out of disk space during the build. I think that waiting for a regular update of shared-mime-info would be best.
+> > Maybe we should change the package name to dolphinEmuBeta instead of Master
+> 
+> i have no problem with this, if we keep the old name as an alias. i don't want to just break people's configs out of nowhere.
+
+Sorry for the ignorance, but how would someone make an alias for something like that? also the PR title for both the update and the name change...
