@@ -1,34 +1,32 @@
-From: "nicbk" <nicbk@users.noreply.github.com>
+From: =?utf-8?q?Nicol=C3=A1s_Kennedy?= <nicolas@nicbk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] veikk-linux-driver-gui: update license
-Date: Sun, 06 Jun 2021 14:49:20 +0000
-Message-ID: <125958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] veikk-linux-driver-gui: update license
+Date: Sun, 06 Jun 2021 14:49:21 +0000
+Message-ID: <125958.patch.8d3e55dc7078@nixpkgs.nixlore.dev>
+In-Reply-To: <125958@nixpkgs.nixlore.dev>
+References: <125958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125958/commits/8d3e55dc707875548a5aea4ed721e4d0ea1fa568
 X-GitHub-Login: nicbk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Package is licensed under SDPX `GPL-2.0-only`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125958
-base-commit: 114f9bccb527383bb4064ee88af3aa3530153246
+ pkgs/tools/misc/veikk-linux-driver-gui/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/tools/misc/veikk-linux-driver-gui/default.nix b/pkgs/tools/misc/veikk-linux-driver-gui/default.nix
+index e216823f7ab6..a833846dd00f 100644
+--- a/pkgs/tools/misc/veikk-linux-driver-gui/default.nix
++++ b/pkgs/tools/misc/veikk-linux-driver-gui/default.nix
+@@ -25,7 +25,7 @@ mkDerivation rec {
+   meta = with lib; {
+     description = "Configuration tool for the VEIKK Linux driver";
+     homepage = "https://github.com/jlam55555/veikk-linux-driver-gui/";
+-    license = licenses.unfree;
++    license = licenses.gpl2Only;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ nicbk ];
+   };
