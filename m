@@ -1,15 +1,42 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] nixos/wireless: make wireless.interfaces mandatory
-Date: Sun, 06 Jun 2021 18:37:10 +0000
-Message-ID: <125917.c855442623@nixpkgs.nixlore.dev>
-In-Reply-To: <125917@nixpkgs.nixlore.dev>
-References: <125917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bmake.passthru.setupHook: set some defaults
+Date: Sun, 06 Jun 2021 18:39:09 +0000
+Message-ID: <125990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125917#issuecomment-855442623
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125990
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What about https://hydra.nixos.org/jobset/nixos/release-21.05-small#tabs-errors ? This blocks all channels
+###### Motivation for this change
+
+These are all read from the environment by the default bmake
+stdlib (e.g. <bsd.prog.mk>, <bsd.own.mk>).  Some of the default
+values (like building cat pages instead of man pages, or stripping
+binaries when installing) don't really make sense for Nixpkgs, so we
+override them here for every build using bmake.
+
+Eventually I'd like to unify the bmake setupHook and the NetBSD make
+setupHook, but not today.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125990
+base-commit: b45f157f0321290b4f4f840b1dbd1cd8e87c57d7
