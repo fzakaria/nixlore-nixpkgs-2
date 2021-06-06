@@ -1,15 +1,22 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-21.05]_ocamlPackages.uri:_4.0?= =?utf-8?q?.0_=E2=86=92_4.2.0?=
-Date: Sun, 06 Jun 2021 17:01:29 +0000
-Message-ID: <124962.merged.1622998889@nixpkgs.nixlore.dev>
-In-Reply-To: <124962@nixpkgs.nixlore.dev>
-References: <124962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.selectors34: drop
+Date: Sun, 06 Jun 2021 20:55:24 +0000
+Message-ID: <124897.rc646186348@nixpkgs.nixlore.dev>
+In-Reply-To: <124897.rc642867605@nixpkgs.nixlore.dev>
+References: <124897@nixpkgs.nixlore.dev> <124897.rc642867605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124962
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124897#discussion_r646186348
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 5e61b8b53710972a4b2a84755c28566c206bd861.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -7535,8 +7535,6 @@ in {
+>  
+>    selectors2 = callPackage ../development/python-modules/selectors2 { };
+>  
+> -  selectors34 = callPackage ../development/python-modules/selectors34 { };
+
+@SuperSandro2000 I'm not sure what should be aliased here.. Selectors2 is a different project and also archived.
