@@ -1,30 +1,40 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [docs] Define backport criteria
-Date: Sun, 06 Jun 2021 23:04:08 +0000
-Message-ID: <125701.rc646199799@nixpkgs.nixlore.dev>
-In-Reply-To: <125701.rc646018530@nixpkgs.nixlore.dev>
-References: <125701@nixpkgs.nixlore.dev> <125701.rc646018530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimix-gtk-themes: 2020-11-28 -> 2021-04-25
+Date: Sun, 06 Jun 2021 23:06:33 +0000
+Message-ID: <126019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125701#discussion_r646199799
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126019
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CONTRIBUTING.md b/.github/CONTRIBUTING.md
-> @@ -59,6 +59,14 @@ Follow these steps to backport a change into a release branch in compliance with
-> [...]
->  6. When the backport pull request is merged and you have the necessary privileges you can also replace the label `9.needs: port to stable` with `8.has: port to stable` on the original pull request. This way maintainers can keep track of missing backports easier.
->  
-> +## Criteria for Backporting changes
-> +
-> +Anything that does not cause user or downstream dependency regressions can be backported. This includes:
-> +- New Packages / Modules
-> +- Security / Patch updates
-> +- Version updates which include new functionality (but no breaking changes)
+###### Motivation for this change
 
-if I remove the parenthesis, then I need to make it english, and it would probably be:
-```
-Version updates which include new functionality but do not include breaking changes
-```
+- Update version [2021-04-25](https://github.com/vinceliuice/vimix-gtk-themes/releases)
+- Fix license
+- Install all theme variants
+- Add calls to run hooks in install phase
+
+Closes https://github.com/NixOS/nixpkgs/issues/125954
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126019
+base-commit: ffb7cfcfad15e3bff9d05336767e59ee6ee24cb6
