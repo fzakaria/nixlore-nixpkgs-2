@@ -1,40 +1,63 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimix-gtk-themes: 2020-11-28 -> 2021-04-25
-Date: Sun, 06 Jun 2021 23:06:33 +0000
-Message-ID: <126019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimix-gtk-themes: 2020-11-28 -> 2021-04-25
+Date: Sun, 06 Jun 2021 23:06:34 +0000
+Message-ID: <126019.patch.9aedb717ec87@nixpkgs.nixlore.dev>
+In-Reply-To: <126019@nixpkgs.nixlore.dev>
+References: <126019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126019/commits/9aedb717ec877e8e9344d87091121dfcef638e02
 X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Update version [2021-04-25](https://github.com/vinceliuice/vimix-gtk-themes/releases)
-- Fix license
+- Update version
+- FIx license
 - Install all theme variants
-- Add calls to run hooks in install phase
-
-Closes https://github.com/NixOS/nixpkgs/issues/125954
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+- Add calls to run hooks in installPhase
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126019
-base-commit: ffb7cfcfad15e3bff9d05336767e59ee6ee24cb6
+ pkgs/data/themes/vimix/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/data/themes/vimix/default.nix b/pkgs/data/themes/vimix/default.nix
+index 5a5612893708..1694063e4fef 100644
+--- a/pkgs/data/themes/vimix/default.nix
++++ b/pkgs/data/themes/vimix/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vimix-gtk-themes";
+-  version = "2020-11-28";
++  version = "2021-04-25";
+ 
+   src = fetchFromGitHub {
+     owner = "vinceliuice";
+     repo = pname;
+     rev = version;
+-    sha256 = "1m84p4cs9dfwc27zfjnwgkfdnfmlzbimq3g5z4mhz23cijm178rf";
++    sha256 = "0ak763vs27h5z2pgcqpz1g1hypn5gl0p0ylffawc9zdi1wp2mpxb";
+   };
+ 
+   buildInputs = [ gtk_engines ];
+@@ -16,16 +16,18 @@ stdenv.mkDerivation rec {
+   propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+ 
+   installPhase = ''
++    runHook preInstall
+     patchShebangs .
+     mkdir -p $out/share/themes
+-    name= ./install.sh -d $out/share/themes
++    name= ./install.sh --all --dest $out/share/themes
+     rm $out/share/themes/*/{AUTHORS,LICENSE}
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+     description = "Flat Material Design theme for GTK based desktop environments";
+     homepage = "https://github.com/vinceliuice/vimix-gtk-themes";
+-    license = licenses.gpl3;
++    license = licenses.gpl3Only;
+     platforms = platforms.unix;
+     maintainers = [ maintainers.romildo ];
+   };
