@@ -1,34 +1,34 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Is it worth putting a sshfs mount mention in the nixos manual
-Date: Sun, 06 Jun 2021 05:54:23 +0000
-Message-ID: <125905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zls: 0.1.0 -> unstable-2021-06-06
+Date: Sun, 06 Jun 2021 06:02:00 +0000
+Message-ID: <125906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125905
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125906
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Something like this with an explanation
+###### Motivation for this change
+https://hydra.nixos.org/build/144765299
 
-```nix
-{
-  fileSystems.my-mount = {
-    device = "${pkgs.sshfsFuse}/bin/sshfs#my-user@example.com:/";
-    mountPoint = "/mnt/foo";
-    fsType = "fuse";
-    options =
-      [
-        "_netdev" "allow_other" "IdentityFile=/etc/secrets/my-key" "reconnect" "x-systemd.automount"
-        # A script to facilitate passing options to ssh, here the port number
-        "ssh_command=${pkgs.writeScript "ssh-2222" ''
-          exec ${pkgs.openssh}/bin/ssh -p 2222 "$@"
-        ''}"
-      ];
-  };
-}
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/125905
+GitHub: https://github.com/NixOS/nixpkgs/pull/125906
+base-commit: 4a34590eced7ec7aadf4a64105d7a88125919738
