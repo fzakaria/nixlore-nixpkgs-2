@@ -1,45 +1,15 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: 10.0.16 -> 10.0.17
-Date: Sun, 06 Jun 2021 09:33:21 +0000
-Message-ID: <125922.patch.0fc1a3d0d89c@nixpkgs.nixlore.dev>
-In-Reply-To: <125922@nixpkgs.nixlore.dev>
-References: <125922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.gnome-maps: 40.1 -> 40.2
+Date: Sun, 06 Jun 2021 09:38:07 +0000
+Message-ID: <125780.merged.1622972287@nixpkgs.nixlore.dev>
+In-Reply-To: <125780@nixpkgs.nixlore.dev>
+References: <125780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125922/commits/0fc1a3d0d89ce06992714c690449c45713af75a6
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125780
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 72b17400df30..09128301d6c8 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -88,19 +88,19 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
- 
-   # Upstream source
--  version = "10.0.16";
-+  version = "10.0.17";
- 
-   lang = "en-US";
- 
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
--      sha256 = "07h2gd6cwwq17lrwjpfah1xvr8ny8700qvi971qacrr7ssicw2pw";
-+      sha256 = "13x38n1cvqmxjz0jf2fda8lx2k25szzmg7gvv08z3q5na7109m2m";
-     };
- 
-     i686-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
--      sha256 = "145kniiby5nnd0ll3v2gggzxz52bqbrdp72hvh96i8qnzi0fq25a";
-+      sha256 = "0f0ndwmzh732svwbcf1lbxlvdxw4i4d56w9xdl5fxd4n7ivqml1q";
-     };
-   };
- in
+Merged into master as 92636c86dae58679a036ea29b39194fb04b431d9.
