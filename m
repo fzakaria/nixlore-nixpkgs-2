@@ -1,34 +1,40 @@
-From: "jljusten" <jljusten@users.noreply.github.com>
+From: "Jordan Justen" <jljusten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] renderdoc: 1.13 -> 1.14
-Date: Sun, 06 Jun 2021 10:09:27 +0000
-Message-ID: <125930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] renderdoc: 1.13 -> 1.14
+Date: Sun, 06 Jun 2021 10:09:28 +0000
+Message-ID: <125930.patch.d6714cd18bec@nixpkgs.nixlore.dev>
+In-Reply-To: <125930@nixpkgs.nixlore.dev>
+References: <125930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125930/commits/d6714cd18bec59aec23a703a2ff65e7a78bca154
 X-GitHub-Login: jljusten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-New upstream renderdoc 1.14 release
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Jordan Justen <jljusten@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125930
-base-commit: d8eb97e3801bde96491535f40483d550b57605b9
+ pkgs/applications/graphics/renderdoc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/graphics/renderdoc/default.nix b/pkgs/applications/graphics/renderdoc/default.nix
+index 597bd1f17056..d6a2658d8626 100644
+--- a/pkgs/applications/graphics/renderdoc/default.nix
++++ b/pkgs/applications/graphics/renderdoc/default.nix
+@@ -13,14 +13,14 @@ let
+   pythonPackages = python3Packages;
+ in
+ mkDerivation rec {
+-  version = "1.13";
++  version = "1.14";
+   pname = "renderdoc";
+ 
+   src = fetchFromGitHub {
+     owner = "baldurk";
+     repo = "renderdoc";
+     rev = "v${version}";
+-    sha256 = "MBvdnB1YPeCaXSgqqtGs0SMocbarjmaWtIUkBBCvufc=";
++    sha256 = "VO7pOLodXI0J7O4Y9b7YSl5BdtsIxmalFG5mqfuiJEw=";
+   };
+ 
+   buildInputs = [
