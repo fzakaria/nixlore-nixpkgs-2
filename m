@@ -1,32 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ashkitten" <ashkitten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2021-06-03 -> 2021-06-05
-Date: Sun, 06 Jun 2021 08:24:44 +0000
-Message-ID: <125914.c855360214@nixpkgs.nixlore.dev>
-In-Reply-To: <125914@nixpkgs.nixlore.dev>
-References: <125914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dolphinEmuMaster: 5.0-14002 -> 5.0-14345
+Date: Sun, 06 Jun 2021 08:25:54 +0000
+Message-ID: <125855.c855360371@nixpkgs.nixlore.dev>
+In-Reply-To: <125855@nixpkgs.nixlore.dev>
+References: <125855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125914#issuecomment-855360214
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125855#issuecomment-855360371
+X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125914` at 47371be9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- exploitdb
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/tools/security/exploitdb/default.nix:14:3:
-```
-   |
-14 |   installPhase = ''
-   |   ^
-```
+the main reason for keeping it on the beta releases is for netplay compatibility. this way, people using dolphin on nixos can (hopefully) be on the same revision as other package managers and be able to do netplay with them. i had intended to keep it updated with every beta, but that hasn't really worked out in practice.
