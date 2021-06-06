@@ -1,33 +1,91 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.adblock: 0.4.0 -> 0.4.4
-Date: Sun, 06 Jun 2021 15:55:21 +0000
-Message-ID: <125968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.adblock: 0.4.0 -> 0.4.4
+Date: Sun, 06 Jun 2021 15:55:22 +0000
+Message-ID: <125968.patch.a9fe622447e2@nixpkgs.nixlore.dev>
+In-Reply-To: <125968@nixpkgs.nixlore.dev>
+References: <125968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125968/commits/a9fe622447e2ce514b893ecf1f981783363dde15
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125968
-base-commit: 3e0d605d56fed5709fbf01fcc2ebc45de70bacf5
+ .../python-modules/adblock/default.nix        | 27 +++++++++++++------
+ 1 file changed, 19 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/adblock/default.nix b/pkgs/development/python-modules/adblock/default.nix
+index 59d1f2e4e7a8..186e2e9e4437 100644
+--- a/pkgs/development/python-modules/adblock/default.nix
++++ b/pkgs/development/python-modules/adblock/default.nix
+@@ -3,7 +3,6 @@
+ , fetchFromGitHub
+ , buildPythonPackage
+ , rustPlatform
+-, pythonImportsCheckHook
+ , pkg-config
+ , openssl
+ , publicsuffix-list
+@@ -11,11 +10,14 @@
+ , libiconv
+ , CoreFoundation
+ , Security
++, pytestCheckHook
++, toml
++, python
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "adblock";
+-  version = "0.4.0";
++  version = "0.4.4";
+   disabled = isPy27;
+ 
+   # Pypi only has binary releases
+@@ -23,18 +25,18 @@ buildPythonPackage rec {
+     owner = "ArniDagur";
+     repo = "python-adblock";
+     rev = version;
+-    sha256 = "10d6ks2fyzbizq3kb69q478idj0h86k6ygjb6wl3zq3mf65ma4zg";
++    sha256 = "sha256-zNQ8zEpTLzyU5AnFBNpOGDJ02Ogu2+xl85LA+ia7Si4=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-gEFmj3/KvhvvsOK2nX2L1RUD4Wfp3nYzEzVnQZIsIDY=";
++    hash = "sha256-ajVZ0xPxC31hM1gQr3DC1HWdpIYBCSmqm0z2cflcClg=";
+   };
+ 
+   format = "pyproject";
+ 
+-  nativeBuildInputs = [ pkg-config pythonImportsCheckHook ]
++  nativeBuildInputs = [ pkg-config ]
+     ++ (with rustPlatform; [ cargoSetupHook maturinBuildHook ]);
+ 
+   buildInputs = [ openssl ]
+@@ -42,10 +44,19 @@ buildPythonPackage rec {
+ 
+   PSL_PATH = "${publicsuffix-list}/share/publicsuffix/public_suffix_list.dat";
+ 
+-  # There are no rust tests
+-  doCheck = false;
++  checkInputs = [ pytestCheckHook toml ];
+ 
+-  pythonImportsCheck = [ "adblock" ];
++  preCheck = ''
++    # import from $out instead
++    rm -r adblock
++  '';
++
++  disabledTestPaths = [
++    # relies on directory removed above
++    "tests/test_typestubs.py"
++  ];
++
++  pythonImportsCheck = [ "adblock" "adblock.adblock" ];
+ 
+   meta = with lib; {
+     description = "Python wrapper for Brave's adblocking library, which is written in Rust";
