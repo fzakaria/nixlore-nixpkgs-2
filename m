@@ -1,36 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.google-api-python-client: 2.6.0 -> 2.7.0
-Date: Sun, 06 Jun 2021 19:24:50 +0000
-Message-ID: <125998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.google-api-python-client: 2.6.0 -> 2.7.0
+Date: Sun, 06 Jun 2021 19:24:51 +0000
+Message-ID: <125998.patch.6cc58c264dea@nixpkgs.nixlore.dev>
+In-Reply-To: <125998@nixpkgs.nixlore.dev>
+References: <125998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125998/commits/6cc58c264dea4f65378d7263b4c21e1cdb286ee0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.7.0
-
-Change log: https://github.com/googleapis/google-api-python-client/releases/tag/v2.7.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125998
-base-commit: dc8af36c452166046df5a30b668e79fbbee734c5
+ .../python-modules/google-api-python-client/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/google-api-python-client/default.nix b/pkgs/development/python-modules/google-api-python-client/default.nix
+index f5c8bcc6c31c..e2b15ccca656 100644
+--- a/pkgs/development/python-modules/google-api-python-client/default.nix
++++ b/pkgs/development/python-modules/google-api-python-client/default.nix
+@@ -4,11 +4,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "google-api-python-client";
+-  version = "2.6.0";
++  version = "2.7.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1s1q1nw05925ryvnycq4bmqrxc14cicdl1j4l9xvyis26cjg71va";
++    sha256 = "sha256-mHm40dGCEq6Ss1urYejqntXqY++cjKhHk4U42hDdGTs=";
+   };
+ 
+   # No tests included in archive
