@@ -1,37 +1,21 @@
-From: "SeraphyBR" <SeraphyBR@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Update vimix-gtk-themes and install all theme variants
-Date: Sun, 06 Jun 2021 14:19:14 +0000
-Message-ID: <125954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyialarm: 1.7 -> 1.8.1
+Date: Sun, 06 Jun 2021 14:22:59 +0000
+Message-ID: <125938.c855407500@nixpkgs.nixlore.dev>
+In-Reply-To: <125938@nixpkgs.nixlore.dev>
+References: <125938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125954
-X-GitHub-Login: SeraphyBR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125938#issuecomment-855407500
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Checklist
+Result of `nixpkgs-review pr 125938` at cae74f27 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+  3 packages built successfully:
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-###### Project name
-`nix search` name: vimix-gtk-themes
-
-current version: 2020-11-28
-desired version: 2021-04-25
-
-###### Notify maintainers
-
-maintainers: @romildo
-
-###### Note for maintainers
-
-the install Phase currently doesn't install all the variations of the theme, only the "doder",
-you must pass the parameter "-a" or "--all" to "./install.sh"
-
-Please tag this issue in your PR.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/125954
+- home-assistant
+- python38Packages.pyialarm
+- python39Packages.pyialarm
