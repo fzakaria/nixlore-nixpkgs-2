@@ -1,15 +1,35 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "musfay" <musfay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking Issue: transfer essential repositories to haskellPackages infra to the NixOS organisation
-Date: Sun, 06 Jun 2021 17:25:22 +0000
-Message-ID: <125980.c855432909@nixpkgs.nixlore.dev>
-In-Reply-To: <125980@nixpkgs.nixlore.dev>
-References: <125980@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glmark2: 2017-09-01 -> 2021.02
+Date: Sun, 06 Jun 2021 17:26:55 +0000
+Message-ID: <125981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125980#issuecomment-855432909
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125981
+X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @peti, I hope you are happy about what we did in the last weeks and that we didn‘t step too much on your toes. Would be great if you could transfer those packages so that we don‘t need to bother you in the future. Of course any input you have will always be greatly appreciated.
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Wrapped `libGL`, switched to python3 and ran nixpkgs-fmt
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125981
+base-commit: 3fcf9a6af852942cfb3319f7efc5cd11a9bae794
