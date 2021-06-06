@@ -1,20 +1,24 @@
-From: "musfay" <musfay@users.noreply.github.com>
+From: "crstian19" <crstian19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rlottie: 0.1 -> 0.2
-Date: Sun, 06 Jun 2021 11:48:55 +0000
-Message-ID: <125942.c855386243@nixpkgs.nixlore.dev>
-In-Reply-To: <125942@nixpkgs.nixlore.dev>
-References: <125942@nixpkgs.nixlore.dev>
+Subject: Add freshfetch
+Date: Sun, 06 Jun 2021 11:50:29 +0000
+Message-ID: <125947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125942#issuecomment-855386243
-X-GitHub-Login: musfay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125947
+X-GitHub-Login: crstian19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125942` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+Freshfetch is an alternative to Neofetch written in Rust with a focus on customization.
 
-  2 packages built:
+**Metadata**
 
-- lottieconverter
-- rlottie
+* homepage URL: https://github.com/K4rakara/freshfetch
+* source URL:
+* license: mit
+* platforms: Linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/125947
