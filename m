@@ -1,146 +1,98 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/29] haskell.compiler.*: pull in unwrapped bintools for darwin
-Date: Sun, 06 Jun 2021 16:45:14 +0000
-Message-ID: <125977.patch.118b28a127c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/29] haskell.compiler.*: use gold based on targetPlatform.linker
+Date: Sun, 06 Jun 2021 16:45:15 +0000
+Message-ID: <125977.patch.036eef1d1e5d@nixpkgs.nixlore.dev>
 In-Reply-To: <125977@nixpkgs.nixlore.dev>
 References: <125977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125977/commits/118b28a127c79dbae8c513742fbb17f300407a4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125977/commits/036eef1d1e5d902486ca6a3f7c48f0a31e3c053c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GHC calls otool on darwin which is contained in the
-stdenv.cc.bintools.bintools derivation and thus needs adding to the
-runtime PATH of GHC. Since this is toolchain specific technically, we
-check for cctools instead of darwin (although I don't know if GHC
-or nixpkgs work on macOS without cctools).
+useLdGold previously just checked for useLLVM which (currently) implies
+`linker == "lld"`. However more accurate is to check the `linker` of the
+`targetPlatform` as it actually tells us which bintools package we can
+expect.
 
-This fixes usage of GHC in an environment where otool is not available
-and more specifically in stdenvNoCC which is used by writers.writeHaskell.
-Resolves #123228.
+`linker == "bfd"` implies that we are using the `binutils` package, so
+gold is available, so we can use it unless musl is the libc. `linker ==
+"gold"` implies that gold is the default linker already and we should
+absolutely use it.
 ---
- pkgs/development/compilers/ghc/8.10.4.nix | 11 ++++++++++-
- pkgs/development/compilers/ghc/8.8.4.nix  | 11 ++++++++++-
- pkgs/development/compilers/ghc/9.0.1.nix  | 11 ++++++++++-
- pkgs/development/compilers/ghc/head.nix   | 11 ++++++++++-
- 4 files changed, 40 insertions(+), 4 deletions(-)
+ pkgs/development/compilers/ghc/8.10.4.nix | 5 +++--
+ pkgs/development/compilers/ghc/8.8.4.nix  | 5 +++--
+ pkgs/development/compilers/ghc/9.0.1.nix  | 5 +++--
+ pkgs/development/compilers/ghc/head.nix   | 5 +++--
+ 4 files changed, 12 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/compilers/ghc/8.10.4.nix b/pkgs/development/compilers/ghc/8.10.4.nix
-index da957f93520b..9c514efc282f 100644
+index da957f93520b..6787e8e591b6 100644
 --- a/pkgs/development/compilers/ghc/8.10.4.nix
 +++ b/pkgs/development/compilers/ghc/8.10.4.nix
-@@ -93,6 +93,15 @@ let
-   # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+@@ -89,9 +89,10 @@ let
  
-+  runtimeDeps = [
-+    targetPackages.stdenv.cc.bintools
-+    coreutils
-+  ]
-+  # On darwin, we need unwrapped bintools as well (for otool)
-+  ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
-+    targetPackages.stdenv.cc.bintools.bintools
-+  ];
-+
+   targetCC = builtins.head toolsForTarget;
+ 
+-  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
++  # Use gold either following the default, or to avoid the BFD linker due to some bugs / perf issues.
++  # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
+   # see #84670 and #49071 for more background.
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
++  useLdGold = targetPlatform.linker == "gold" || (targetPlatform.linker == "bfd" && !targetPlatform.isMusl);
+ 
  in
  stdenv.mkDerivation (rec {
-   version = "8.10.4";
-@@ -235,7 +244,7 @@ stdenv.mkDerivation (rec {
-     for i in "$out/bin/"*; do
-       test ! -h $i || continue
-       egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath [ targetPackages.stdenv.cc.bintools coreutils ]}"' $i
-+      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath runtimeDeps}"' $i
-     done
-   '';
- 
 diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
-index b0336ad3992d..fcb7db617d01 100644
+index b0336ad3992d..14e48de475ab 100644
 --- a/pkgs/development/compilers/ghc/8.8.4.nix
 +++ b/pkgs/development/compilers/ghc/8.8.4.nix
-@@ -102,6 +102,15 @@ let
-   # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+@@ -98,9 +98,10 @@ let
  
-+  runtimeDeps = [
-+    targetPackages.stdenv.cc.bintools
-+    coreutils
-+  ]
-+  # On darwin, we need unwrapped bintools as well (for otool)
-+  ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
-+    targetPackages.stdenv.cc.bintools.bintools
-+  ];
-+
+   targetCC = builtins.head toolsForTarget;
+ 
+-  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
++  # Use gold either following the default, or to avoid the BFD linker due to some bugs / perf issues.
++  # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
+   # see #84670 and #49071 for more background.
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
++  useLdGold = targetPlatform.linker == "gold" || (targetPlatform.linker == "bfd" && !targetPlatform.isMusl);
+ 
  in
  stdenv.mkDerivation (rec {
-   version = "8.8.4";
-@@ -242,7 +251,7 @@ stdenv.mkDerivation (rec {
-     for i in "$out/bin/"*; do
-       test ! -h $i || continue
-       egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath [ targetPackages.stdenv.cc.bintools coreutils ]}"' $i
-+      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath runtimeDeps}"' $i
-     done
-   '';
- 
 diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
-index 58beef5d6882..a110d587874a 100644
+index 58beef5d6882..ab9356656ee0 100644
 --- a/pkgs/development/compilers/ghc/9.0.1.nix
 +++ b/pkgs/development/compilers/ghc/9.0.1.nix
-@@ -94,6 +94,15 @@ let
-   # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+@@ -90,9 +90,10 @@ let
  
-+  runtimeDeps = [
-+    targetPackages.stdenv.cc.bintools
-+    coreutils
-+  ]
-+  # On darwin, we need unwrapped bintools as well (for otool)
-+  ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
-+    targetPackages.stdenv.cc.bintools.bintools
-+  ];
-+
+   targetCC = builtins.head toolsForTarget;
+ 
+-  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
++  # Use gold either following the default, or to avoid the BFD linker due to some bugs / perf issues.
++  # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
+   # see #84670 and #49071 for more background.
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
++  useLdGold = targetPlatform.linker == "gold" || (targetPlatform.linker == "bfd" && !targetPlatform.isMusl);
+ 
  in
  stdenv.mkDerivation (rec {
-   version = "9.0.1";
-@@ -225,7 +234,7 @@ stdenv.mkDerivation (rec {
-     for i in "$out/bin/"*; do
-       test ! -h $i || continue
-       egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath [ targetPackages.stdenv.cc.bintools coreutils ]}"' $i
-+      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath runtimeDeps}"' $i
-     done
-   '';
- 
 diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
-index a0ca13270a24..e1c1cdf8dc59 100644
+index a0ca13270a24..3d5715972684 100644
 --- a/pkgs/development/compilers/ghc/head.nix
 +++ b/pkgs/development/compilers/ghc/head.nix
-@@ -104,6 +104,15 @@ let
-   # see #84670 and #49071 for more background.
-   useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+@@ -100,9 +100,10 @@ let
  
-+  runtimeDeps = [
-+    targetPackages.stdenv.cc.bintools
-+    coreutils
-+  ]
-+  # On darwin, we need unwrapped bintools as well (for otool)
-+  ++ lib.optionals (stdenv.targetPlatform.linker == "cctools") [
-+    targetPackages.stdenv.cc.bintools.bintools
-+  ];
-+
+   targetCC = builtins.head toolsForTarget;
+ 
+-  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
++  # Use gold either following the default, or to avoid the BFD linker due to some bugs / perf issues.
++  # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
+   # see #84670 and #49071 for more background.
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
++  useLdGold = targetPlatform.linker == "gold" || (targetPlatform.linker == "bfd" && !targetPlatform.isMusl);
+ 
  in
  stdenv.mkDerivation (rec {
-   inherit version;
-@@ -242,7 +251,7 @@ stdenv.mkDerivation (rec {
-     for i in "$out/bin/"*; do
-       test ! -h $i || continue
-       egrep --quiet '^#!' <(head -n 1 $i) || continue
--      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath [ targetPackages.stdenv.cc.bintools coreutils ]}"' $i
-+      sed -i -e '2i export PATH="$PATH:${lib.makeBinPath runtimeDeps}"' $i
-     done
-   '';
- 
