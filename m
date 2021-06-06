@@ -1,36 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/38] python3Packages.google-cloud-trace: 1.1.0 -> 1.2.0
-Date: Sun, 06 Jun 2021 22:22:35 +0000
-Message-ID: <126015.patch.f8f671e3165d@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/38] python3Packages.google-cloud-texttospeech: 2.3.0 -> 2.4.0
+Date: Sun, 06 Jun 2021 22:22:36 +0000
+Message-ID: <126015.patch.cb70eda211dc@nixpkgs.nixlore.dev>
 In-Reply-To: <126015@nixpkgs.nixlore.dev>
 References: <126015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126015/commits/f8f671e3165dd6ae045e301e474338df6e9cfc32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126015/commits/cb70eda211dc997ab09016636e3a735db196fb0c
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/google-cloud-trace/default.nix | 4 ++--
+ .../python-modules/google-cloud-texttospeech/default.nix      | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/google-cloud-trace/default.nix b/pkgs/development/python-modules/google-cloud-trace/default.nix
-index 486a71c7a97e..9f814c36c2b3 100644
---- a/pkgs/development/python-modules/google-cloud-trace/default.nix
-+++ b/pkgs/development/python-modules/google-cloud-trace/default.nix
-@@ -12,11 +12,11 @@
+diff --git a/pkgs/development/python-modules/google-cloud-texttospeech/default.nix b/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
+index ab4415e3412b..f1cbf3f307ab 100644
+--- a/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
++++ b/pkgs/development/python-modules/google-cloud-texttospeech/default.nix
+@@ -11,11 +11,11 @@
  
  buildPythonPackage rec {
-   pname = "google-cloud-trace";
--  version = "1.1.0";
-+  version = "1.2.0";
+   pname = "google-cloud-texttospeech";
+-  version = "2.3.0";
++  version = "2.4.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "1lvcm4w1l7hiqg64kdscch3f3bq19q9ii49xj4lljn2a4xffxl8v";
-+    sha256 = "sha256-NoNHel10dFEzKjjWyM6mUrWZHbH25MOZB/o2eXCKwhg=";
+-    sha256 = "sha256-zzssVnXA1xe3270yEOREJ9GdmyRPjV1F4EBelf9AQ/c=";
++    sha256 = "sha256-xQzCG134i2lmgNiqw6tshoIMDk0HHWpdzZtjSkVs9Z8=";
    };
  
-   propagatedBuildInputs = [ google-api-core google-cloud-core proto-plus ];
+   propagatedBuildInputs = [ libcst google-api-core proto-plus ];
