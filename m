@@ -1,42 +1,19 @@
-From: "Martin Schwaighofer" <mschwaig@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] qemu, runInLinuxVM: change default cpu to qemu64
-Date: Sun, 06 Jun 2021 12:20:15 +0000
-Message-ID: <125948.patch.abbe8cbc4843@nixpkgs.nixlore.dev>
-In-Reply-To: <125948@nixpkgs.nixlore.dev>
-References: <125948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.minio: 7.0.2 -> 7.0.3
+Date: Sun, 06 Jun 2021 12:27:41 +0000
+Message-ID: <125937.r676861227@nixpkgs.nixlore.dev>
+In-Reply-To: <125937@nixpkgs.nixlore.dev>
+References: <125937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125948/commits/abbe8cbc4843c213947abef70eb11f10ebea96f1
-X-GitHub-Login: mschwaig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125937#pullrequestreview-676861227
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The flag -cpu max leaves QEMU 6.1.0 stuck on some systems,
-for example when /dev/kvm is not read-writable.
-This does not happen with -cpu qemu64.
+Approved.
 
-Getting stuck like that is a regression in 6.1.0 not yet present in 6.0.0
-and should be fixed with 6.2.0 according to early testing with rc1.
+LGTM, `nixpkgs-review` happy for me, macos 10.15, nixos x86_64
 
-We should consider reverting this change when we merge QEMU 6.2.0.
-See #146526.
-
-fixes #141596
----
- nixos/lib/qemu-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/lib/qemu-common.nix b/nixos/lib/qemu-common.nix
-index 84f9060acd63..ebcdd61f587a 100644
---- a/nixos/lib/qemu-common.nix
-+++ b/nixos/lib/qemu-common.nix
-@@ -22,7 +22,7 @@ rec {
-         else throw "Unknown QEMU serial device for system '${pkgs.stdenv.hostPlatform.system}'";
- 
-   qemuBinary = qemuPkg: {
--    x86_64-linux = "${qemuPkg}/bin/qemu-kvm -cpu max";
-+    x86_64-linux = "${qemuPkg}/bin/qemu-kvm -cpu qemu64";
-     armv7l-linux = "${qemuPkg}/bin/qemu-system-arm -enable-kvm -machine virt -cpu host";
-     aarch64-linux = "${qemuPkg}/bin/qemu-system-aarch64 -enable-kvm -machine virt,gic-version=host -cpu host";
-     powerpc64le-linux = "${qemuPkg}/bin/qemu-system-ppc64 -machine powernv";
+Reviewed-by: risicle <risicle@users.noreply.github.com>
