@@ -1,59 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.vultr: 0.1.2 -> 1.0.1
-Date: Sun, 06 Jun 2021 15:23:17 +0000
-Message-ID: <125962.patch.aebd78e40d05@nixpkgs.nixlore.dev>
-In-Reply-To: <125962@nixpkgs.nixlore.dev>
-References: <125962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tailscale: add procps to $PATH
+Date: Sun, 06 Jun 2021 15:24:04 +0000
+Message-ID: <125955.r676877133@nixpkgs.nixlore.dev>
+In-Reply-To: <125955@nixpkgs.nixlore.dev>
+References: <125955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125962/commits/aebd78e40d05e68f9b54dc4864205a53319d140b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125955#pullrequestreview-676877133
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/vultr/default.nix            | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/vultr/default.nix b/pkgs/development/python-modules/vultr/default.nix
-index 975e4098112a..b6f8a407b234 100644
---- a/pkgs/development/python-modules/vultr/default.nix
-+++ b/pkgs/development/python-modules/vultr/default.nix
-@@ -5,26 +5,29 @@
- }:
- 
- buildPythonPackage rec {
--  version = "0.1.2";
-+  version = "1.0.1";
-   pname = "vultr";
- 
-   src = fetchFromGitHub {
--      owner = "spry-group";
--      repo = "python-vultr";
--      rev = version;
--      sha256 = "1qjvvr2v9gfnwskdl0ayazpcmiyw9zlgnijnhgq9mcri5gq9jw5h";
-+    owner = "spry-group";
-+    repo = "python-vultr";
-+    rev = "v${version}";
-+    sha256 = "00lc5hdhchvm0472p03019bp9541d8y2773xkjy8vblq9qhys8q7";
-   };
- 
--  propagatedBuildInputs = [ requests ];
-+  propagatedBuildInputs = [
-+    requests
-+  ];
- 
-   # Tests disabled. They fail because they try to access the network
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "vultr" ];
-+
-   meta = with lib; {
-     description = "Vultr.com API Client";
-     homepage = "https://github.com/spry-group/python-vultr";
-     license = licenses.mit;
-     maintainers = with maintainers; [ lihop ];
-   };
--
- }
+Reviewed-by: lukegb <lukegb@users.noreply.github.com>
