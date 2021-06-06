@@ -1,15 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bind: add extraPreStart option
-Date: Sun, 06 Jun 2021 02:27:15 +0000
-Message-ID: <125715.c855326435@nixpkgs.nixlore.dev>
-In-Reply-To: <125715@nixpkgs.nixlore.dev>
-References: <125715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Mix release closure size
+Date: Sun, 06 Jun 2021 02:33:30 +0000
+Message-ID: <125885.rc646062495@nixpkgs.nixlore.dev>
+In-Reply-To: <125885.rc646058022@nixpkgs.nixlore.dev>
+References: <125885@nixpkgs.nixlore.dev> <125885.rc646058022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125715#issuecomment-855326435
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125885#discussion_r646062495
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Long ago there used to be something like `types.str` which didn't merge and was replaced by `types.lines` which do merge. So it should work fine. If I recall correctly @roberth even added support that you can mix `serviceConfig.ExecStartPre` and `preStart` together for maximum flexibility.
+> diff --git a/pkgs/development/beam-modules/mix-release.nix b/pkgs/development/beam-modules/mix-release.nix
+> @@ -23,15 +23,14 @@ let
+>  in
+>  assert mixNixDeps != { } -> mixFodDeps == null;
+>  stdenv.mkDerivation (overridable // {
+> -  nativeBuildInputs = nativeBuildInputs ++ [ erlang hex elixir makeWrapper git ];
+> +  nativeBuildInputs = nativeBuildInputs ++ [ erlang hex elixir makeWrapper git gnused ];
+
+good catch, I forgot to remove it
