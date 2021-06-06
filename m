@@ -1,36 +1,34 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "Julien Moutinho" <julm+nixpkgs@sourcephile.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/apparmor: allow closure of selected mallocLib, fixes #125415
-Date: Sun, 06 Jun 2021 15:47:05 +0000
-Message-ID: <125966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/apparmor: allow closure of selected mallocLib, fixes #125415
+Date: Sun, 06 Jun 2021 15:47:06 +0000
+Message-ID: <125966.patch.22e52be3b35c@nixpkgs.nixlore.dev>
+In-Reply-To: <125966@nixpkgs.nixlore.dev>
+References: <125966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125966/commits/22e52be3b35cb48d90ec76b6accdc243ee7c9714
 X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Supporting `environment.memoryAllocator.provider != libc` by allowing all programs including the `abstractions/base` AppArmor profile to load the dependencies of the selected malloc library (and not only the library itself).
-See https://github.com/NixOS/nixpkgs/issues/125415
-
-###### Things done
-- [X] Add `apparmorRulesFromClosure` on `mallocLib` to the `abstractions/base` AppArmor profile.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125966
-base-commit: 3e0d605d56fed5709fbf01fcc2ebc45de70bacf5
+ nixos/modules/config/malloc.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/config/malloc.nix b/nixos/modules/config/malloc.nix
+index fc35993b5a81..ffcf4d24221a 100644
+--- a/nixos/modules/config/malloc.nix
++++ b/nixos/modules/config/malloc.nix
+@@ -91,7 +91,10 @@ in
+       "abstractions/base" = ''
+         r /etc/ld-nix.so.preload,
+         r ${config.environment.etc."ld-nix.so.preload".source},
+-        mr ${providerLibPath},
++        include "${pkgs.apparmorRulesFromClosure {
++            name = "mallocLib";
++            baseRules = ["mr $path/lib/**.so*"];
++          } [ mallocLib ] }"
+       '';
+     };
+   };
