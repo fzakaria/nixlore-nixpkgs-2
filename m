@@ -1,34 +1,42 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hdate: 0.10.2 -> 0.10.3
-Date: Sun, 06 Jun 2021 15:02:44 +0000
-Message-ID: <125944.c855413161@nixpkgs.nixlore.dev>
-In-Reply-To: <125944@nixpkgs.nixlore.dev>
-References: <125944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micropython: 1.13 -> 1.15
+Date: Sun, 06 Jun 2021 15:04:59 +0000
+Message-ID: <125952.c855413489@nixpkgs.nixlore.dev>
+In-Reply-To: <125952@nixpkgs.nixlore.dev>
+References: <125952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125944#issuecomment-855413161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125952#issuecomment-855413489
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125944` at 20d8f45a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 125952` at 0f942468 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built successfully:
+  1 package built successfully:
 
-- home-assistant
-- python38Packages.hdate
-- python39Packages.hdate
+- micropython
 
-  1 suggestion:
+  2 suggestions:
 
-- warning: stale-substitute <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/stale-substitute.md>
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-Stale substituteInPlace detected.
-substituteStream(): WARNING: pattern '^2020.5' doesn't match anything in file 'pyproject.toml'
-Near pkgs/development/python-modules/hdate/default.nix:48:0:
+`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+
+Near pkgs/development/interpreters/micropython/default.nix:23:3:
 ```
    |
-48 |     description = "Python module for Jewish/Hebrew date and Zmanim";
-   | ^
+23 |   checkPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/development/interpreters/micropython/default.nix:18:3:
+```
+   |
+18 |   buildPhase = ''
+   |   ^
 ```
