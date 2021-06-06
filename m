@@ -1,53 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "musfay" <musfay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.minio: 7.0.2 -> 7.0.3
-Date: Sun, 06 Jun 2021 11:38:09 +0000
-Message-ID: <125937.c855384891@nixpkgs.nixlore.dev>
-In-Reply-To: <125937@nixpkgs.nixlore.dev>
-References: <125937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pico-sdk: init at 1.2.0
+Date: Sun, 06 Jun 2021 11:40:38 +0000
+Message-ID: <125648.closed.1622979638@nixpkgs.nixlore.dev>
+In-Reply-To: <125648@nixpkgs.nixlore.dev>
+References: <125648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125937#issuecomment-855384891
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125648
+X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125937` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- python38Packages.rl-coach
-- python39Packages.rl-coach
-
-  30 packages built:
-
-- home-assistant
-- python38Packages.karton-asciimagic
-- python38Packages.karton-autoit-ripper
-- python38Packages.karton-classifier
-- python38Packages.karton-config-extractor
-- python38Packages.karton-core
-- python38Packages.karton-dashboard
-- python38Packages.karton-mwdb-reporter
-- python38Packages.karton-yaramatcher
-- python38Packages.minio
-- python39Packages.karton-asciimagic
-- python39Packages.karton-autoit-ripper
-- python39Packages.karton-classifier
-- python39Packages.karton-config-extractor
-- python39Packages.karton-core
-- python39Packages.karton-dashboard
-- python39Packages.karton-mwdb-reporter
-- python39Packages.karton-yaramatcher
-- python39Packages.minio
-- sourcehut.buildsrht
-- sourcehut.coresrht
-- sourcehut.dispatchsrht
-- sourcehut.gitsrht
-- sourcehut.hgsrht
-- sourcehut.hubsrht
-- sourcehut.listssrht
-- sourcehut.mansrht
-- sourcehut.metasrht
-- sourcehut.pastesrht
-- sourcehut.todosrht
+Closed without merging.
