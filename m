@@ -1,24 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bind: add extraPreStart option
-Date: Sun, 06 Jun 2021 00:46:39 +0000
-Message-ID: <125715.c855317232@nixpkgs.nixlore.dev>
-In-Reply-To: <125715@nixpkgs.nixlore.dev>
-References: <125715@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ocamlPackages.tls: 0.13.1 -> 0.13.2
+Date: Sun, 06 Jun 2021 00:50:57 +0000
+Message-ID: <125882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125715#issuecomment-855317232
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125882
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
-> systemd.services.bind.preStart = ''
->   # extra stuff here
-> '';
-> ```;
-> 
-> Is that not adequate? Or you think there are enough use cases that are popular enough to warrant an option?
-> ```
+* ocamlPackages.tls: refactoring
+* ocamlPackages.tls: 0.13.1 -> 0.13.2
+* ocamlPackages.tls-async: init 0.13.2
 
-it's from a discussion on matrix. And I'm not sure how mkMerge handles `types.lines`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125882
+base-commit: eea216fede56d1410a9f416afd4829216d9bed9f
