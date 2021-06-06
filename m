@@ -1,16 +1,16 @@
-From: "Xe" <Xe@users.noreply.github.com>
+From: "Christine Dodrill" <me@christine.website>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tailscale: add procps to $PATH
-Date: Sun, 06 Jun 2021 14:28:10 +0000
-Message-ID: <125955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tailscale: add procps to $PATH
+Date: Sun, 06 Jun 2021 14:28:11 +0000
+Message-ID: <125955.patch.2b220cc57b19@nixpkgs.nixlore.dev>
+In-Reply-To: <125955@nixpkgs.nixlore.dev>
+References: <125955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125955/commits/2b220cc57b198ae353afaf2b1859533c60e50bc0
 X-GitHub-Login: Xe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Currently tailscaled expects `sysctl` (from package procps) to be present
 in the path when running on Linux. It can function without the `sysctl`
@@ -20,21 +20,20 @@ command present but it prints an error about it. This fixes that error.
         executable file not found in $PATH).
 
 Signed-off-by: Christine Dodrill <me@christine.website>
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125955
-base-commit: 272773e1cbdd2f55f174b9b842669a39a64a700d
+ nixos/modules/services/networking/tailscale.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
+index 9a28a266a928..d1b23b72a257 100644
+--- a/nixos/modules/services/networking/tailscale.nix
++++ b/nixos/modules/services/networking/tailscale.nix
+@@ -28,7 +28,7 @@ in {
+     systemd.packages = [ cfg.package ];
+     systemd.services.tailscaled = {
+       wantedBy = [ "multi-user.target" ];
+-      path = [ pkgs.openresolv ];
++      path = [ pkgs.openresolv pkgs.procps ];
+       serviceConfig.Environment = "PORT=${toString cfg.port}";
+     };
+   };
