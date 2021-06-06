@@ -1,33 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] purescript: 0.14.0 -> 0.14.2
-Date: Sun, 06 Jun 2021 01:12:10 +0000
-Message-ID: <125883.c855319308@nixpkgs.nixlore.dev>
-In-Reply-To: <125883@nixpkgs.nixlore.dev>
-References: <125883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verilator: symlink components needed for compilation to default places
+Date: Sun, 06 Jun 2021 01:13:43 +0000
+Message-ID: <125830.c855319425@nixpkgs.nixlore.dev>
+In-Reply-To: <125830@nixpkgs.nixlore.dev>
+References: <125830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125883#issuecomment-855319308
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125830#issuecomment-855319425
+X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125883` at 8f2ea9a9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Can you provide a minimal working test case that illustrates what problem you're having?
 
-  2 packages built successfully:
+I cannot seem to do that now. I have tried compiling everything with the older version (4.101, which is what my current channel definitions have), 4.202, and this "patched" one, and they all see to work.
 
-- pulp
-- purescript
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/compilers/purescript/purescript/default.nix:43:3:
-```
-   |
-43 |   installPhase = ''
-   |   ^
-```
+I don't know what was going on there.
