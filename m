@@ -1,15 +1,37 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rebar3Relx: strip native binaries
-Date: Sun, 06 Jun 2021 09:06:41 +0000
-Message-ID: <125919.c855365470@nixpkgs.nixlore.dev>
-In-Reply-To: <125919@nixpkgs.nixlore.dev>
-References: <125919@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gocryptfs: 1.8.0 -> 2.0
+Date: Sun, 06 Jun 2021 09:08:22 +0000
+Message-ID: <125921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125919#issuecomment-855365470
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125921
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/beam leaving this open 1 day in case anybody is interested in checking in more details.
+###### Motivation for this change
+
+- version update (supersedes https://github.com/NixOS/nixpkgs/pull/125872)
+- add libfido2 to propagatedBuildInputs to enable fido2 features (gocryptfs uses command-line tools contained in the package)
+- skip documentation on aarch64-darwin (pandoc is broken because of the missing ghc)
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125921
+base-commit: c177b49d39337415f6d0c67637fffdfab01dd3cb
