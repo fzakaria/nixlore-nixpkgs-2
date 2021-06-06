@@ -1,15 +1,25 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] refactor: refactor jruby to allow multiple versions
-Date: Sun, 06 Jun 2021 19:57:37 +0000
-Message-ID: <94876.c855453930@nixpkgs.nixlore.dev>
-In-Reply-To: <94876@nixpkgs.nixlore.dev>
-References: <94876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Explicitly require Polkit in the libvirtd module in the form of an assertion
+Date: Sun, 06 Jun 2021 21:49:45 +0000
+Message-ID: <94926.rc646192445@nixpkgs.nixlore.dev>
+In-Reply-To: <94926.rc646024444@nixpkgs.nixlore.dev>
+References: <94926@nixpkgs.nixlore.dev> <94926.rc646024444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94876#issuecomment-855453930
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94926#discussion_r646192445
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+> diff --git a/nixos/modules/virtualisation/libvirtd.nix b/nixos/modules/virtualisation/libvirtd.nix
+> @@ -145,6 +145,13 @@ in {
+>  
+>    config = mkIf cfg.enable {
+>  
+> +    assertions = [
+> +      {
+> +        assertion = config.security.polkit.enable;
+> +        message = "The libvirtd module requires Polkit to be enabled ('security.polkit.enable = true').";
+
+Ah sorry, missed that. Then your change seems sensible indeed.
