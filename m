@@ -1,106 +1,115 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.textacy: 0.10.1 -> 0.11.0
-Date: Sun, 06 Jun 2021 23:20:21 +0000
-Message-ID: <126020.patch.7b947b6f84cf@nixpkgs.nixlore.dev>
-In-Reply-To: <126020@nixpkgs.nixlore.dev>
-References: <126020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] python3Packages.google-cloud-*: updates
+Date: Sun, 06 Jun 2021 23:23:56 +0000
+Message-ID: <126015.c855480220@nixpkgs.nixlore.dev>
+In-Reply-To: <126015@nixpkgs.nixlore.dev>
+References: <126015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126020/commits/7b947b6f84cf1700f580d95b3b09f8947f12cd90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126015#issuecomment-855480220
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/textacy/default.nix        | 44 +++++++++++--------
- 1 file changed, 26 insertions(+), 18 deletions(-)
+Result of `nixpkgs-review pr 126015` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/textacy/default.nix b/pkgs/development/python-modules/textacy/default.nix
-index 9f9fe685c952..5c8928a385d4 100644
---- a/pkgs/development/python-modules/textacy/default.nix
-+++ b/pkgs/development/python-modules/textacy/default.nix
-@@ -1,34 +1,39 @@
--{ lib, buildPythonPackage, fetchPypi, isPy27
-+{ lib
-+, buildPythonPackage
- , cachetools
- , cytoolz
-+, fetchPypi
- , jellyfish
-+, joblib
- , matplotlib
- , networkx
- , numpy
- , pyemd
- , pyphen
--, pytest
-+, pytestCheckHook
-+, pythonOlder
- , requests
- , scikit-learn
- , scipy
- , spacy
--, srsly
-+, tqdm
- }:
- 
- buildPythonPackage rec {
-   pname = "textacy";
--  version = "0.10.1";
--  disabled = isPy27;
-+  version = "0.11.0";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "ff72adc6dbb85db6981324e226fff77830da57d7fe7e4adb2cafd9dc2a8bfa7d";
-+    sha256 = "sha256-d/tyTCewoERA15iBv4H2LORFzgco15fnnN1sneeGuF4=";
-   };
- 
-   propagatedBuildInputs = [
-     cachetools
-     cytoolz
-     jellyfish
-+    joblib
-     matplotlib
-     networkx
-     numpy
-@@ -38,22 +43,25 @@ buildPythonPackage rec {
-     scikit-learn
-     scipy
-     spacy
--    srsly
-+    tqdm
-   ];
- 
--  checkInputs = [ pytest ];
--  # almost all tests have to deal with downloading a dataset, only test pure tests
--  checkPhase = ''
--    pytest tests/test_text_utils.py \
--      tests/test_utils.py \
--      tests/preprocessing \
--      tests/datasets/test_base_dataset.py
--  '';
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pytestFlagsArray = [
-+    # Almost all tests have to deal with downloading a dataset, only test pure tests
-+    "tests/test_constants.py"
-+    "tests/preprocessing/test_normalize.py"
-+    "tests/similarity/test_edits.py"
-+    "tests/preprocessing/test_resources.py"
-+    "tests/preprocessing/test_replace.py"
-+  ];
-+
-+  pythonImportsCheck = [ "textacy" ];
- 
-   meta = with lib; {
--    # scikit-learn in pythonPackages is too new for textacy
--    # remove as soon as textacy support scikit-learn >= 0.24
--    broken = true;
-     description = "Higher-level text processing, built on spaCy";
-     homepage = "https://textacy.readthedocs.io/";
-     license = licenses.asl20;
+  14 packages failed to build:
+
+- home-assistant
+- python38Packages.google-cloud-automl
+- python38Packages.google-cloud-datastore
+- python38Packages.google-cloud-error-reporting
+- python38Packages.google-cloud-pubsub
+- python38Packages.google-cloud-spanner
+- python38Packages.google-cloud-translate
+- python38Packages.textacy
+- python39Packages.google-cloud-automl
+- python39Packages.google-cloud-datastore
+- python39Packages.google-cloud-error-reporting
+- python39Packages.google-cloud-pubsub
+- python39Packages.google-cloud-spanner
+- python39Packages.google-cloud-translate
+
+  80 packages built:
+
+- dvc-with-remotes
+- json-schema-for-humans (python38Packages.json-schema-for-humans)
+- python38Packages.dataclasses-json
+- python38Packages.google-cloud-access-context-manager
+- python38Packages.google-cloud-appengine-logging
+- python38Packages.google-cloud-asset
+- python38Packages.google-cloud-bigquery
+- python38Packages.google-cloud-bigquery-datatransfer
+- python38Packages.google-cloud-bigquery-logging
+- python38Packages.google-cloud-bigtable
+- python38Packages.google-cloud-container
+- python38Packages.google-cloud-dataproc
+- python38Packages.google-cloud-dlp
+- python38Packages.google-cloud-firestore
+- python38Packages.google-cloud-iam
+- python38Packages.google-cloud-iam-logging
+- python38Packages.google-cloud-iot
+- python38Packages.google-cloud-kms
+- python38Packages.google-cloud-language
+- python38Packages.google-cloud-logging
+- python38Packages.google-cloud-monitoring
+- python38Packages.google-cloud-org-policy
+- python38Packages.google-cloud-os-config
+- python38Packages.google-cloud-redis
+- python38Packages.google-cloud-runtimeconfig
+- python38Packages.google-cloud-secret-manager
+- python38Packages.google-cloud-securitycenter
+- python38Packages.google-cloud-speech
+- python38Packages.google-cloud-storage
+- python38Packages.google-cloud-tasks
+- python38Packages.google-cloud-texttospeech
+- python38Packages.google-cloud-trace
+- python38Packages.google-cloud-videointelligence
+- python38Packages.google-cloud-vision
+- python38Packages.google-cloud-websecurityscanner
+- python38Packages.hypothesmith
+- python38Packages.libcst
+- python38Packages.pathy
+- python38Packages.spacy
+- python38Packages.spacy-transformers
+- python38Packages.typing-inspect
+- python39Packages.dataclasses-json
+- python39Packages.google-cloud-access-context-manager
+- python39Packages.google-cloud-appengine-logging
+- python39Packages.google-cloud-asset
+- python39Packages.google-cloud-bigquery
+- python39Packages.google-cloud-bigquery-datatransfer
+- python39Packages.google-cloud-bigquery-logging
+- python39Packages.google-cloud-bigtable
+- python39Packages.google-cloud-container
+- python39Packages.google-cloud-dataproc
+- python39Packages.google-cloud-dlp
+- python39Packages.google-cloud-firestore
+- python39Packages.google-cloud-iam
+- python39Packages.google-cloud-iam-logging
+- python39Packages.google-cloud-iot
+- python39Packages.google-cloud-kms
+- python39Packages.google-cloud-language
+- python39Packages.google-cloud-logging
+- python39Packages.google-cloud-monitoring
+- python39Packages.google-cloud-org-policy
+- python39Packages.google-cloud-os-config
+- python39Packages.google-cloud-redis
+- python39Packages.google-cloud-runtimeconfig
+- python39Packages.google-cloud-secret-manager
+- python39Packages.google-cloud-securitycenter
+- python39Packages.google-cloud-speech
+- python39Packages.google-cloud-storage
+- python39Packages.google-cloud-tasks
+- python39Packages.google-cloud-texttospeech
+- python39Packages.google-cloud-trace
+- python39Packages.google-cloud-videointelligence
+- python39Packages.google-cloud-vision
+- python39Packages.google-cloud-websecurityscanner
+- python39Packages.hypothesmith
+- python39Packages.json-schema-for-humans
+- python39Packages.libcst
+- python39Packages.typing-inspect
+- sublime-music
+- wal_e
