@@ -1,15 +1,15 @@
-From: "ilikeavocadoes" <ilikeavocadoes@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: .xprofile is being sourced twice
-Date: Sat, 05 Jun 2021 11:43:30 +0000
-Message-ID: <119513.c855227797@nixpkgs.nixlore.dev>
-In-Reply-To: <119513@nixpkgs.nixlore.dev>
-References: <119513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-cbindgen: 0.18.0 -> 0.19.0
+Date: Sun, 06 Jun 2021 07:34:44 +0000
+Message-ID: <119154.c855353916@nixpkgs.nixlore.dev>
+In-Reply-To: <119154@nixpkgs.nixlore.dev>
+References: <119154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119513#issuecomment-855227797
-X-GitHub-Login: ilikeavocadoes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119154#issuecomment-855353916
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue. I'm using dwm and sddm, although I checked that the problem occurs also with lightdm and i3, or any combination thereof.
+Done inside the Firefox PR: #125069
