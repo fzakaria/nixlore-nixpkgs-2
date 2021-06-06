@@ -1,19 +1,24 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-velbus: 2.1.2 -> 2.1.4
-Date: Sun, 06 Jun 2021 22:34:56 +0000
-Message-ID: <125935.r676908818@nixpkgs.nixlore.dev>
-In-Reply-To: <125935@nixpkgs.nixlore.dev>
-References: <125935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] python3Packages.google-cloud-*: updates
+Date: Sun, 06 Jun 2021 22:37:29 +0000
+Message-ID: <126015.c855473836@nixpkgs.nixlore.dev>
+In-Reply-To: <126015@nixpkgs.nixlore.dev>
+References: <126015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125935#pullrequestreview-676908818
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126015#issuecomment-855473836
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Looks like that `pytestCheckPhase` is execute twice for some packages and fails for the second run (first seen in https://github.com/NixOS/nixpkgs/pull/115114).
 
-`nixpkgs-review` happy, macos 10.15 & nixos x86_64
-
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+```bash
+  ====================== 1308 passed, 49 warnings in 28.11s ======================
+  Finished executing pytestCheckPhase
+  pytestcachePhase
+  pytestCheckPhase
+  Executing pytestCheckPhase
+  rm: cannot remove 'google': No such file or directory
+```
