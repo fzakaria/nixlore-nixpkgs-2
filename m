@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/scripts/haskell: make commit messages more consistent
-Date: Sun, 06 Jun 2021 16:53:56 +0000
-Message-ID: <125978.merged.1622998436@nixpkgs.nixlore.dev>
-In-Reply-To: <125978@nixpkgs.nixlore.dev>
-References: <125978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/test-driver: cleanup "dead" code
+Date: Sun, 06 Jun 2021 17:02:22 +0000
+Message-ID: <125971.c855429547@nixpkgs.nixlore.dev>
+In-Reply-To: <125971@nixpkgs.nixlore.dev>
+References: <125971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125978
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125971#issuecomment-855429547
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as be6de30ca47d0f3beda445109cc6e68cdff0f59b.
+@ofborg test installer boot
