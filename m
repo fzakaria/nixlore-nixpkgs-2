@@ -1,132 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rebar3Relx: ignore deps in other profiles
-Date: Sun, 06 Jun 2021 17:10:33 +0000
-Message-ID: <125965.c855430732@nixpkgs.nixlore.dev>
-In-Reply-To: <125965@nixpkgs.nixlore.dev>
-References: <125965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphene: fix nixos test
+Date: Sun, 06 Jun 2021 17:11:00 +0000
+Message-ID: <125959.rc646160816@nixpkgs.nixlore.dev>
+In-Reply-To: <125959.rc646153179@nixpkgs.nixlore.dev>
+References: <125959@nixpkgs.nixlore.dev> <125959.rc646153179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125965#issuecomment-855430732
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125959#discussion_r646160816
+X-GitHub-Login: mdevlamynck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125965` at 5948bdba run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/graphene/0001-meson-add-options-for-tests-installation-dirs.patch b/pkgs/development/libraries/graphene/0001-meson-add-options-for-tests-installation-dirs.patch
+> @@ -71,7 +71,12 @@ index 77281f5..c4c7fac 100644
+> [...]
+>         env: ['MUTEST_OUTPUT=tap'],
+>         protocol: 'tap',
+> -@@ -70,13 +79,13 @@ if build_gir and host_system == 'linux' and not meson.is_cross_build()
+> +@@ -66,17 +75,18 @@ endif
+> + if build_gir and host_system == 'linux' and not meson.is_cross_build()
+> +   foreach unit: ['introspection.py']
+> +     wrapper = '@0@.test'.format(unit)
+> ++	install_data(unit, install_dir: test_bindir)
 
-  5 packages built successfully:
-
-- elixir_ls
-- erlang-ls
-- lfe (lfe_1_3)
-- plausible
-- rebar3
-
-  9 suggestions:
-
-- warning: unused-argument
-
-Unused argument: `runCommand`.
-Near pkgs/development/tools/build-managers/rebar3/default.nix:2:34:
-```
-  |
-2 |   fetchHex, erlang, makeWrapper, runCommand,
-  |                                  ^
-```
-- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
-
-Did you mean to pass `pname` instead of `name` to `mkDerivation`?
-
-Near pkgs/development/beam-modules/rebar3-release.nix:44:5:
-```
-   |
-44 |     name = "${name}-${version}";
-   |     ^
-```
-Near pkgs/development/beam-modules/rebar3-release.nix:45:12:
-```
-   |
-45 |     inherit version;
-   |            ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
-
-Near pkgs/development/beam-modules/erlang-ls/default.nix:29:3:
-```
-   |
-29 |   checkPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
-
-Near pkgs/development/tools/build-managers/rebar3/default.nix:42:5:
-```
-   |
-42 |     checkPhase = ''
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near lib/attrsets.nix:212:41:
-```
-    |
-212 |   nameValuePair = name: value: { inherit name value; };
-    |                                         ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/development/tools/build-managers/rebar3/default.nix:38:5:
-```
-   |
-38 |     buildPhase = ''
-   |     ^
-```
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/beam-modules/rebar3-release.nix:91:5:
-```
-   |
-91 |     meta = {
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/tools/build-managers/rebar3/default.nix:48:5:
-```
-   |
-48 |     installPhase = ''
-   |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near lib/attrsets.nix:212:41:
-```
-    |
-212 |   nameValuePair = name: value: { inherit name value; };
-    |                                         ^
-```
---------
-
-Result of `nixpkgs-review pr 125965` at 5948bdba run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built successfully:
-
-- elixir_ls
-- erlang-ls
-- lfe (lfe_1_3)
-- plausible
-- rebar3
+https://github.com/NixOS/nixpkgs/pull/125959
