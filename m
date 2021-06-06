@@ -1,17 +1,18 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.reactive-banana: specify dependency versions
-Date: Sun, 06 Jun 2021 10:55:33 +0000
-Message-ID: <125893.c855378979@nixpkgs.nixlore.dev>
-In-Reply-To: <125893@nixpkgs.nixlore.dev>
-References: <125893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Mix release closure size
+Date: Sun, 06 Jun 2021 10:59:28 +0000
+Message-ID: <125885.c855379502@nixpkgs.nixlore.dev>
+In-Reply-To: <125885@nixpkgs.nixlore.dev>
+References: <125885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125893#issuecomment-855378979
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125885#issuecomment-855379502
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ErnestKz Looks like you are on an old version of `haskell-updates` and the version of `cabal2nix-unstable` is too old possibly. I can run the script for as well however.
+@dlesl you were right about stripping things from buildMix, no need to override the stripDebug flag
 
-Edit: Nevermind, using `source` seems not to work, just run `./maintainers/scripts/haskell/regenerate-hackage-packages.sh`.
+It made me realize that the mix-release also needs to be stripped. I think that is what you were referring to earlier.
+I'm testing this at the moment.
