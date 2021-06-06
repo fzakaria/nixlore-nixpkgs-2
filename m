@@ -1,15 +1,39 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.certifi: 2020.12.5 -> 2021.05.30
-Date: Sun, 06 Jun 2021 19:19:14 +0000
-Message-ID: <125632.merged.1623007154@nixpkgs.nixlore.dev>
-In-Reply-To: <125632@nixpkgs.nixlore.dev>
-References: <125632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.dwdwfsapi: 1.0.3 -> 1.0.4
+Date: Sun, 06 Jun 2021 19:20:22 +0000
+Message-ID: <125995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125632
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125995
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 188793cae0c1758f1b2f5979625aa0860023feee.
+###### Motivation for this change
+Update to latest upstream release 1.0.4
+
+Change log: https://github.com/stephan192/dwdwfsapi/blob/master/CHANGELOG.md#104-2021-06-06
+
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/51556
+- Target Home Assistant release: current (only dependency update, no code changes)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125995
+base-commit: dc8af36c452166046df5a30b668e79fbbee734c5
