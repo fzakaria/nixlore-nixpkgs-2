@@ -1,38 +1,51 @@
 From: "Joe Hermaszewski" <git@monoid.al>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] signald: use jre_headless
-Date: Sun, 06 Jun 2021 03:54:27 +0000
-Message-ID: <125900.patch.2aa09d0891fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] signald: add build and install hooks
+Date: Sun, 06 Jun 2021 03:54:28 +0000
+Message-ID: <125900.patch.a5d1f76a4941@nixpkgs.nixlore.dev>
 In-Reply-To: <125900@nixpkgs.nixlore.dev>
 References: <125900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125900/commits/2aa09d0891fcf14b5c83112f0ee96adb7891268a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125900/commits/a5d1f76a4941a82d343bf0c97802548f0d8762ad
 X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no GUI component
 ---
- .../networking/instant-messengers/signald/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../networking/instant-messengers/signald/default.nix     | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/applications/networking/instant-messengers/signald/default.nix b/pkgs/applications/networking/instant-messengers/signald/default.nix
-index 593e63d32f52..5d3cb05e6812 100644
+index 5d3cb05e6812..a26fbed2a049 100644
 --- a/pkgs/applications/networking/instant-messengers/signald/default.nix
 +++ b/pkgs/applications/networking/instant-messengers/signald/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, fetchgit, jre, coreutils, gradle_6, git, perl
-+{ lib, stdenv, fetchurl, fetchgit, jre_headless, coreutils, gradle_6, git, perl
- , makeWrapper }:
+@@ -52,20 +52,28 @@ in stdenv.mkDerivation rec {
+   inherit pname src version postPatch patches;
  
- let
-@@ -65,7 +65,7 @@ in stdenv.mkDerivation rec {
+   buildPhase = ''
++    runHook preBuild
++
+     export GRADLE_USER_HOME=$(mktemp -d)
+ 
+     # Use the local packages from -deps
+     sed -i -e 's|mavenCentral()|mavenLocal(); maven { url uri("${deps}") }|' build.gradle
+ 
+     gradle --offline --no-daemon distTar
++
++    runHook postBuild
+   '';
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out
      tar xvf ./build/distributions/signald.tar --strip-components=1 --directory $out/
      wrapProgram $out/bin/signald \
        --prefix PATH : ${lib.makeBinPath [ coreutils ]} \
--      --set JAVA_HOME "${jre}"
-+      --set JAVA_HOME "${jre_headless}"
+       --set JAVA_HOME "${jre_headless}"
++
++    runHook postInstall
    '';
  
    nativeBuildInputs = [ git gradle_6 makeWrapper ];
