@@ -1,15 +1,17 @@
-From: "arkanoid87" <arkanoid87@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gstreamer: move executables to bin output
-Date: Sun, 06 Jun 2021 01:52:32 +0000
-Message-ID: <125889.c855323106@nixpkgs.nixlore.dev>
-In-Reply-To: <125889@nixpkgs.nixlore.dev>
-References: <125889@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ocamlPackages.pprint: 20171003 -> 20200410
+Date: Sun, 06 Jun 2021 01:56:22 +0000
+Message-ID: <125894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125889#issuecomment-855323106
-X-GitHub-Login: arkanoid87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125894
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorry, made a mess with local repo. My fault. Trying to redo.
+ocamlPackages.pprint: 20171003 -> 20200410
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125894
+base-commit: fdc3bf4178563c85d86bb86c10f207b7c16e5c40
