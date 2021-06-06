@@ -1,39 +1,33 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.sha: 1.13 -> 1.14
-Date: Sun, 06 Jun 2021 01:11:21 +0000
-Message-ID: <125880.c855319243@nixpkgs.nixlore.dev>
-In-Reply-To: <125880@nixpkgs.nixlore.dev>
-References: <125880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] purescript: 0.14.0 -> 0.14.2
+Date: Sun, 06 Jun 2021 01:12:10 +0000
+Message-ID: <125883.c855319308@nixpkgs.nixlore.dev>
+In-Reply-To: <125883@nixpkgs.nixlore.dev>
+References: <125883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125880#issuecomment-855319243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125883#issuecomment-855319308
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125880` at 30e7c1fe run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 125883` at 8f2ea9a9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  7 packages built successfully:
+  2 packages built successfully:
 
-- haxe (haxe_4_2)
-- hxcpp (haxePackages.hxcpp)
-- haxePackages.hxcs
-- haxePackages.hxjava
-- haxePackages.hxnodejs_4
-- haxe_4_0
-- haxe_4_1
+- pulp
+- purescript
 
---------
+  1 suggestion:
 
-Result of `nixpkgs-review pr 125880` at 30e7c1fe run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-  7 packages built successfully:
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-- haxe (haxe_4_2)
-- hxcpp (haxePackages.hxcpp)
-- haxePackages.hxcs
-- haxePackages.hxjava
-- haxePackages.hxnodejs_4
-- haxe_4_0
-- haxe_4_1
+Near pkgs/development/compilers/purescript/purescript/default.nix:43:3:
+```
+   |
+43 |   installPhase = ''
+   |   ^
+```
