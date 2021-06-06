@@ -1,23 +1,18 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages.reactive-banana: specify dependency versions
-Date: Sun, 06 Jun 2021 11:03:40 +0000
-Message-ID: <125893.r676853753@nixpkgs.nixlore.dev>
-In-Reply-To: <125893@nixpkgs.nixlore.dev>
-References: <125893@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] silicon: 0.4.1 -> 0.4.2
+Date: Sun, 06 Jun 2021 11:06:50 +0000
+Message-ID: <125939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125893#pullrequestreview-676853753
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125939
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+# Description
+Backport of #125909 to `release-21.05`.
 
-Can you do the following things:
-
-* squash the two commits into one
-* Remove `reactive-banana` from `pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml`
-* Run `./maintainers/scripts/haskell/regenerate-hackage-packages.sh`
-
-This makes the commit history nice and clean and causes the package to be no longer broken. Sorry about the documentation situation, we really need to update that soon.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125939
+base-commit: 2554fcbe1bf5045f609776b2e1a1e72d2453ef94
