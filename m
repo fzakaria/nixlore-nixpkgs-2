@@ -1,37 +1,47 @@
-From: "chuahou" <chuahou@users.noreply.github.com>
+From: "Chua Hou" <human+github@chuahou.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fdr: 4.2.3 -> 4.2.7
-Date: Sun, 06 Jun 2021 16:11:25 +0000
-Message-ID: <125970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fdr: 4.2.3 -> 4.2.7
+Date: Sun, 06 Jun 2021 16:11:26 +0000
+Message-ID: <125970.patch.f38ee1290806@nixpkgs.nixlore.dev>
+In-Reply-To: <125970@nixpkgs.nixlore.dev>
+References: <125970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125970/commits/f38ee1290806d24d1cd49511fb76ff60599bdf19
 X-GitHub-Login: chuahou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-FDR has been updated but the derivation hasn't since 2017. This change bumps the version, uses `pname` and `version` instead of `name`, and updates the homepage, since FDR is now hosted on [Cocotec's website](https://cocotec.io/fdr/) instead of the [University of Oxford's website](https://www.cs.ox.ac.uk/projects/fdr/). (In fact you can click to see that the latter now redirects to the former.)
-
-This doesn't fix the bug where `:graph` hangs while laying out after evaluating, but this was present prior to the change.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+New releases/homepage are hosted on cocotec.io.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125970
-base-commit: dd03217d4944e2ce7f1991dbeacb482e8d5cc2ff
+ pkgs/applications/science/programming/fdr/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/science/programming/fdr/default.nix b/pkgs/applications/science/programming/fdr/default.nix
+index 8beecf2def94..62e4c6876fd7 100644
+--- a/pkgs/applications/science/programming/fdr/default.nix
++++ b/pkgs/applications/science/programming/fdr/default.nix
+@@ -1,9 +1,10 @@
+-{lib, stdenv, fetchurl, qtbase, qtx11extras, ncurses5, xorg, zlib, python27Packages}:
++{ lib, stdenv, fetchurl, qtbase, qtx11extras, ncurses5, xorg, zlib, python27Packages }:
+ stdenv.mkDerivation {
+-  name = "fdr-4.2.3";
++  pname = "fdr";
++  version = "4.2.7";
+   src = fetchurl {
+-    url = "https://www.cs.ox.ac.uk/projects/fdr/downloads/fdr-3789-linux-x86_64.tar.gz";
+-    sha256 = "0n2yqichym5xdawlgk3r7yha88k7ycnx6585jfrcm7043sls1i88";
++    url = "https://dl.cocotec.io/fdr/fdr-3814-linux-x86_64.tar.gz";
++    sha256 = "0cajz1gz4slq9nfhm8dqdgxl0kc950838n0lrf8jw4vl54gv6chh";
+   };
+ 
+   libPath = lib.makeLibraryPath [
+@@ -59,7 +60,7 @@ stdenv.mkDerivation {
+   '';
+ 
+   meta = with lib; {
+-    homepage = "https://www.cs.ox.ac.uk/projects/fdr/";
++    homepage = "https://cocotec.io/fdr/";
+     description = "The CSP refinement checker";
+     license = licenses.unfreeRedistributable;
+     platforms = platforms.linux;
