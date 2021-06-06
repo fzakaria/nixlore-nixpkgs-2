@@ -1,17 +1,21 @@
 From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silicon: 0.4.1 -> 0.4.2
-Date: Sun, 06 Jun 2021 06:59:00 +0000
-Message-ID: <125909.c855350093@nixpkgs.nixlore.dev>
-In-Reply-To: <125909@nixpkgs.nixlore.dev>
-References: <125909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] interception-tools: 0.2.1 -> 0.6.6
+Date: Sun, 06 Jun 2021 07:00:32 +0000
+Message-ID: <125910.rc646085747@nixpkgs.nixlore.dev>
+In-Reply-To: <125910.patch.ceab4362b243@nixpkgs.nixlore.dev>
+References: <125910@nixpkgs.nixlore.dev> <125910.patch.ceab4362b243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125909#issuecomment-855350093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125910#discussion_r646085747
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tested, and it works
+> diff --git a/pkgs/tools/inputmethods/interception-tools/default.nix b/pkgs/tools/inputmethods/interception-tools/default.nix
+> @@ -2,27 +2,25 @@
+>    libevdev, udev }:
 
-![silicon](https://user-images.githubusercontent.com/20619776/120915679-b6ad2180-c6d7-11eb-83c0-b74edbdf2e05.png)
+```suggestion
+  libevdev, udev, boost }:
+```
