@@ -1,21 +1,27 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "LouisDK1" <LouisDK1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cloudflared: init
-Date: Sun, 06 Jun 2021 20:11:57 +0000
-Message-ID: <123432.c855456046@nixpkgs.nixlore.dev>
-In-Reply-To: <123432@nixpkgs.nixlore.dev>
-References: <123432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdhomerun-config-gui: install path correction and warning about libhdhomerun version added
+Date: Sun, 06 Jun 2021 21:07:30 +0000
+Message-ID: <123390.rc646187656@nixpkgs.nixlore.dev>
+In-Reply-To: <123390.rc643090133@nixpkgs.nixlore.dev>
+References: <123390@nixpkgs.nixlore.dev> <123390.rc643090133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123432#issuecomment-855456046
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123390#discussion_r646187656
+X-GitHub-Login: LouisDK1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+> diff --git a/pkgs/applications/video/hdhomerun-config-gui/default.nix b/pkgs/applications/video/hdhomerun-config-gui/default.nix
+> @@ -1,12 +1,15 @@
+> [...]
+>  
+>  stdenv.mkDerivation rec {
+> +
+> +# Version of libhdhomerun need to match the version of this package for successful build
+> +
+>    pname = "hdhomerun-config-gui";
+> -  version = "20200907";
+> +  version = "20210224";
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+I tried to commit this change but then the build fails.
