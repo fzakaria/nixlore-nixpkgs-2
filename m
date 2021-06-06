@@ -1,24 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] python3Packages.google-cloud-*: updates
-Date: Sun, 06 Jun 2021 22:37:29 +0000
-Message-ID: <126015.c855473836@nixpkgs.nixlore.dev>
-In-Reply-To: <126015@nixpkgs.nixlore.dev>
-References: <126015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nordic: unstable-2021-05-21 -> unstable-2021-06-04
+Date: Sun, 06 Jun 2021 22:48:48 +0000
+Message-ID: <126017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126015#issuecomment-855473836
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126017
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like that `pytestCheckPhase` is execute twice for some packages and fails for the second run (first seen in https://github.com/NixOS/nixpkgs/pull/115114).
+###### Motivation for this change
 
-```bash
-  ====================== 1308 passed, 49 warnings in 28.11s ======================
-  Finished executing pytestCheckPhase
-  pytestcachePhase
-  pytestCheckPhase
-  Executing pytestCheckPhase
-  rm: cannot remove 'google': No such file or directory
-```
+Update to [unstable-2021-06-04](https://github.com/EliverLara/Nordic/commits/master)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126017
+base-commit: ffb7cfcfad15e3bff9d05336767e59ee6ee24cb6
