@@ -1,36 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pyads: 3.2.2 -> 3.3.7
-Date: Sun, 06 Jun 2021 10:25:42 +0000
-Message-ID: <125932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pyads: 3.2.2 -> 3.3.7
+Date: Sun, 06 Jun 2021 10:25:43 +0000
+Message-ID: <125932.patch.e7dfc3b4c8b0@nixpkgs.nixlore.dev>
+In-Reply-To: <125932@nixpkgs.nixlore.dev>
+References: <125932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125932/commits/e7dfc3b4c8b0d051a3c01f9e53cf035259058830
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 3.3.7
-
-Change log: https://github.com/stlehmann/pyads/releases/tag/3.3.7
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125932
-base-commit: be281dd5127c8aacf6018957477d9798d67665b3
+ .../python-modules/pyads/default.nix          | 26 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyads/default.nix b/pkgs/development/python-modules/pyads/default.nix
+index 37d3b31a365c..5b710b0da156 100644
+--- a/pkgs/development/python-modules/pyads/default.nix
++++ b/pkgs/development/python-modules/pyads/default.nix
+@@ -1,25 +1,37 @@
+-{ adslib, buildPythonPackage, fetchFromGitHub, lib, pytestCheckHook, pytest
+-, pytestcov, pythonOlder }:
++{ lib
++, adslib
++, buildPythonPackage
++, fetchFromGitHub
++, pytestCheckHook
++, pythonOlder
++}:
+ 
+ buildPythonPackage rec {
+   pname = "pyads";
+-  version = "3.2.2";
+-
++  version = "3.3.7";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "stlehmann";
+     repo = pname;
+     rev = version;
+-    sha256 = "1jd727pw0z73y4xhrykqkfcz1acrpy3rks58lr1y4yilfv11p6jb";
++    sha256 = "sha256-h3c6z+dmrOc1Q7E8YVJZJD2FsxoxqQX5J92SEweIpto=";
+   };
+ 
+-  buildInputs = [ adslib ];
++  buildInputs = [
++    adslib
++  ];
++
+   patchPhase = ''
+     substituteInPlace pyads/pyads_ex.py \
+       --replace "ctypes.CDLL(adslib)" "ctypes.CDLL(\"${adslib}/lib/adslib.so\")"
+   '';
+-  checkInputs = [ pytestCheckHook pytest pytestcov ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "pyads" ];
+ 
+   meta = with lib; {
+     description = "Python wrapper for TwinCAT ADS library";
