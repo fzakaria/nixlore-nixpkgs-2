@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "a12l" <a12l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gamemode: init at 1.6.1
-Date: Sun, 06 Jun 2021 00:13:03 +0000
-Message-ID: <123433.merged.1622938383@nixpkgs.nixlore.dev>
-In-Reply-To: <123433@nixpkgs.nixlore.dev>
-References: <123433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Introduce Arcan
+Date: Sun, 06 Jun 2021 14:50:29 +0000
+Message-ID: <123287.c855411395@nixpkgs.nixlore.dev>
+In-Reply-To: <123287@nixpkgs.nixlore.dev>
+References: <123287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123433
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123287#issuecomment-855411395
+X-GitHub-Login: a12l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0c85b23e25165a04db7bd8155d2d1dcbad924ff7.
+@SuperSandro2000 Thanks for your review! I've changed the code in some places that you asked for. But some of your suggestions straight up add bugs to the code, so I would like for you to clarify why I should do those things.
