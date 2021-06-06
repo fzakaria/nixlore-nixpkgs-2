@@ -1,15 +1,19 @@
-From: "arnarg" <arnarg@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions.material-shell: 12 -> 40.a
-Date: Sun, 06 Jun 2021 17:31:14 +0000
-Message-ID: <125975.c855433619@nixpkgs.nixlore.dev>
-In-Reply-To: <125975@nixpkgs.nixlore.dev>
-References: <125975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pylutron-caseta: 0.10.0 -> 0.11.0
+Date: Sun, 06 Jun 2021 17:32:21 +0000
+Message-ID: <125964.r676887436@nixpkgs.nixlore.dev>
+In-Reply-To: <125964@nixpkgs.nixlore.dev>
+References: <125964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125975#issuecomment-855433619
-X-GitHub-Login: arnarg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125964#pullrequestreview-676887436
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jtojnar I did not. The version supporting Gnome 40 is currently not on extensions.gnome.org afaik should this be added as a manual build to that PR?
+Approved.
+
+`nixpkgs-review` happy, macos 10.15, nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
