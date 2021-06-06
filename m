@@ -1,115 +1,59 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Vimplugins vim-simpledb and lightline-gruvbox-vim
-Date: Sun, 06 Jun 2021 22:16:41 +0000
-Message-ID: <126009.c855471576@nixpkgs.nixlore.dev>
-In-Reply-To: <126009@nixpkgs.nixlore.dev>
-References: <126009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.google-api-python-client: 2.6.0 -> 2.7.0
+Date: Sun, 06 Jun 2021 22:20:02 +0000
+Message-ID: <125998.c855471939@nixpkgs.nixlore.dev>
+In-Reply-To: <125998@nixpkgs.nixlore.dev>
+References: <125998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126009#issuecomment-855471576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125998#issuecomment-855471939
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126009` at 7c1f9cb4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 125998` at 6cc58c26 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  28 packages built successfully:
 
-- vimPlugins.vim-clap <https://gist.github.com/1f40e6012febbdf284a6d3c965a96a9b>
+- beancount (python38Packages.beancount)
+- deja-dup
+- duplicity
+- duply
+- fava
+- gcalcli
+- git-annex-remote-googledrive
+- home-assistant
+- kmymoney
+- ledger2beancount
+- lieer
+- python38Packages.beancount_docverif
+- python38Packages.drivelib
+- python38Packages.goobook
+- python38Packages.google-api-python-client
+- python38Packages.oauthenticator
+- python38Packages.pydrive
+- python38Packages.weboob
+- python38Packages.woob
+- python39Packages.beancount
+- python39Packages.beancount_docverif
+- python39Packages.drivelib
+- python39Packages.goobook
+- python39Packages.google-api-python-client
+- python39Packages.oauthenticator
+- python39Packages.pydrive
+- python39Packages.weboob
+- python39Packages.woob
 
-  35 packages built successfully:
+  1 suggestion:
 
-- spacevim
-- vimPlugins.aurora
-- vimPlugins.chadtree
-- vimPlugins.defx-nvim
-- vimPlugins.denite-nvim
-- vimPlugins.deol-nvim
-- vimPlugins.deoplete-fish
-- vimPlugins.deoplete-khard
-- vimPlugins.deoplete-nvim
-- vimPlugins.dhall-vim
-- vimPlugins.gina-vim
-- vimPlugins.git-messenger-vim
-- vimPlugins.gitsigns-nvim
-- vimPlugins.lightline-gruvbox-vim
-- vimPlugins.ncm2-neosnippet
-- vimPlugins.neosnippet-vim
-- vimPlugins.nvim-autopairs
-- vimPlugins.nvim-bqf
-- vimPlugins.nvim-dap-ui
-- vimPlugins.nvim-hlslens
-- vimPlugins.nvim-jdtls
-- vimPlugins.nvim-lightbulb
-- vimPlugins.nvim-toggleterm-lua
-- vimPlugins.nvim-tree-lua
-- vimPlugins.nvim-treesitter-context
-- vimPlugins.sideways-vim
-- vimPlugins.telescope-frecency-nvim
-- vimPlugins.telescope-fzf-writer-nvim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.telescope-nvim
-- vimPlugins.telescope-symbols-nvim
-- vimPlugins.telescope-z-nvim
-- vimPlugins.vim-autoformat
-- vimPlugins.vim-fugitive
-- vimPlugins.vim-simpledb
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-  2 suggestions:
+Package does not have a maintainer. Consider adding yourself?
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+Near pkgs/development/python-modules/google-api-python-client/default.nix:37:5:
 ```
    |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 126009` at 7c1f9cb4 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- spacevim
-- vimPlugins.telescope-fzy-native-nvim
-- vimPlugins.vim-clap
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
+37 |     maintainers = with maintainers; [ ];
+   |     ^
 ```
