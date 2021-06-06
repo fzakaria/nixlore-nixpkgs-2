@@ -1,15 +1,24 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] matrix-appservice-discord: increase test timeout
-Date: Sun, 06 Jun 2021 15:49:26 +0000
-Message-ID: <125953.merged.1622994566@nixpkgs.nixlore.dev>
-In-Reply-To: <125953@nixpkgs.nixlore.dev>
-References: <125953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphene: fix nixos test
+Date: Sun, 06 Jun 2021 15:50:00 +0000
+Message-ID: <125959.rc646151104@nixpkgs.nixlore.dev>
+In-Reply-To: <125959@nixpkgs.nixlore.dev>
+References: <125959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125953
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125959#discussion_r646151104
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e0d605d56fed5709fbf01fcc2ebc45de70bacf5.
+> diff --git a/nixos/tests/installed-tests/graphene.nix b/nixos/tests/installed-tests/graphene.nix
+> @@ -2,4 +2,8 @@
+>  
+>  makeInstalledTest {
+>    tested = pkgs.graphene;
+> +
+> +  testConfig = {
+> +    environment.systemPackages = with pkgs; [ python3 ];
+
+Hmm, weird. I wonder why `patchShebangsAuto` does not patch it.
