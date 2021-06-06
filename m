@@ -1,34 +1,39 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-prezto: unstable-2021-01-19 -> unstable-2021-06-02
-Date: Sun, 06 Jun 2021 10:20:52 +0000
-Message-ID: <125931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-prezto: unstable-2021-01-19 -> unstable-2021-06-02
+Date: Sun, 06 Jun 2021 10:20:53 +0000
+Message-ID: <125931.patch.8c5d416cb543@nixpkgs.nixlore.dev>
+In-Reply-To: <125931@nixpkgs.nixlore.dev>
+References: <125931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125931/commits/8c5d416cb5437bd1bada4d1bd520c31844d9a382
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bump to latest version at the time of making this PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125931
-base-commit: d8eb97e3801bde96491535f40483d550b57605b9
+ pkgs/shells/zsh/zsh-prezto/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/shells/zsh/zsh-prezto/default.nix b/pkgs/shells/zsh/zsh-prezto/default.nix
+index d3e2c6534aa2..88451979cbb6 100644
+--- a/pkgs/shells/zsh/zsh-prezto/default.nix
++++ b/pkgs/shells/zsh/zsh-prezto/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zsh-prezto";
+-  version = "unstable-2021-01-19";
++  version = "unstable-2021-06-02";
+ 
+   src = fetchFromGitHub {
+     owner = "sorin-ionescu";
+     repo = "prezto";
+-    rev = "704fc46c3f83ca1055becce65fb513a533f48982";
+-    sha256 = "0rkbx6hllf6w6x64mggbhvm1fvbq5sr5kvf06sarfkpz5l0a5wh3";
++    rev = "6833fcd2f2afbc7396ea7a5fa9eb3b49f4678242";
++    sha256 = "1a8gndj1f8sjnq7clc742lm4qyhp1a2zid6g6lmfr1axhcbn38v6";
+     fetchSubmodules = true;
+   };
+ 
