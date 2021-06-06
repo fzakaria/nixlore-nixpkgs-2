@@ -1,15 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_error:_Package_=E2=80=98libgit2-0.27.10=E2=80=99_is_marked_?= =?utf-8?q?as_insecure,_refusing_to_evaluate?=
-Date: Sun, 06 Jun 2021 20:43:00 +0000
-Message-ID: <125822.c855459990@nixpkgs.nixlore.dev>
-In-Reply-To: <125822@nixpkgs.nixlore.dev>
-References: <125822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.adblock: 0.4.0 -> 0.4.4
+Date: Sun, 06 Jun 2021 20:43:31 +0000
+Message-ID: <125968.r676901514@nixpkgs.nixlore.dev>
+In-Reply-To: <125968@nixpkgs.nixlore.dev>
+References: <125968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125822#issuecomment-855459990
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125968#pullrequestreview-676901514
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would add that `julia_10-bin` is not broken IIUC, but it's also so out of date that I'm not sure many people will find it relevant.
+Approved.
+
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
