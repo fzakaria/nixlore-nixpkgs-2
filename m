@@ -1,20 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyupgrade: 2.18.0 -> 2.19.1
-Date: Sun, 06 Jun 2021 21:38:48 +0000
-Message-ID: <126012.c855466999@nixpkgs.nixlore.dev>
-In-Reply-To: <126012@nixpkgs.nixlore.dev>
-References: <126012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/restic: use private tmp for service unit
+Date: Sun, 06 Jun 2021 21:39:45 +0000
+Message-ID: <125865.rc646191326@nixpkgs.nixlore.dev>
+In-Reply-To: <125865.rc646165382@nixpkgs.nixlore.dev>
+References: <125865@nixpkgs.nixlore.dev> <125865.rc646165382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126012#issuecomment-855466999
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125865#discussion_r646191326
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126012` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+> @@ -251,6 +251,7 @@ in
+>              RuntimeDirectory = "restic-backups-${name}";
+>              CacheDirectory = "restic-backups-${name}";
+>              CacheDirectoryMode = "0700";
+> +            PrivateTmp = "yes";
 
-  2 packages built:
+Thanks for the suggestion - consistency is always preferred. For the sake of it, I looked up what's happening under the hood.
 
-- pyupgrade (python38Packages.pyupgrade)
-- python39Packages.pyupgrade
+`PrivateTmp=` is not explicitly handled in [`systemd-unit-options.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/systemd-unit-options.nix) and thus is just treated as generic unit option by [`toOption`](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/systemd-lib.nix#L106) which accepts anything (`"yes"` is [parsed by systemd as boolean](https://www.freedesktop.org/software/systemd/man/systemd.syntax.html#id-1.4.6)), but seems to lean towards a true `true` - I updated the PR accordingly.
