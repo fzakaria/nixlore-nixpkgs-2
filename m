@@ -1,101 +1,50 @@
-From: "Astro" <astro@spaceboyz.net>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kaidan: init at 0.8.0
-Date: Sun, 06 Jun 2021 00:56:17 +0000
-Message-ID: <125884.patch.d3ea241c7d81@nixpkgs.nixlore.dev>
-In-Reply-To: <125884@nixpkgs.nixlore.dev>
-References: <125884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] Mix release closure size
+Date: Sun, 06 Jun 2021 00:57:11 +0000
+Message-ID: <125885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125884/commits/d3ea241c7d816c66ae4371ba65b60d888814f934
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125885
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/kaidan/default.nix     | 62 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/applications/networking/instant-messengers/kaidan/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/instant-messengers/kaidan/default.nix b/pkgs/applications/networking/instant-messengers/kaidan/default.nix
-new file mode 100644
-index 000000000000..74449ae705e3
---- /dev/null
-+++ b/pkgs/applications/networking/instant-messengers/kaidan/default.nix
-@@ -0,0 +1,62 @@
-+{ mkDerivation
-+, lib
-+, fetchFromGitLab
-+, cmake
-+, extra-cmake-modules
-+, pkg-config
-+, qtquickcontrols2
-+, qtmultimedia
-+, qtlocation
-+, qqc2-desktop-style
-+, kirigami2
-+, knotifications
-+, zxing-cpp
-+, qxmpp
-+, gst_all_1
-+}:
-+
-+mkDerivation rec {
-+  pname = "kaidan";
-+  version = "0.8.0";
-+
-+  src = fetchFromGitLab {
-+    domain = "invent.kde.org";
-+    owner = "network";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "070njci5zyzahmz3nqyp660chxnqx1mxp31w17syfllvrw403qmg";
-+  };
-+
-+  nativeBuildInputs = [ cmake extra-cmake-modules pkg-config ];
-+
-+  buildInputs = with gst_all_1; [
-+    qtquickcontrols2
-+    qtmultimedia
-+    qtlocation
-+    qqc2-desktop-style
-+    kirigami2
-+    knotifications
-+    zxing-cpp
-+    qxmpp
-+    gstreamer
-+    gst-plugins-bad
-+    gst-plugins-base
-+    gst-plugins-good
-+  ];
-+  postInstall = ''
-+    qtWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
-+  '';
-+
-+  meta = with lib; {
-+    description = "User-friendly and modern chat app, using XMPP";
-+    homepage = "https://www.kaidan.im";
-+    license = with licenses; [
-+      gpl3Plus
-+      mit
-+      asl20
-+      cc-by-sa-40
-+    ];
-+    maintainers = with maintainers; [ astro ];
-+    platforms = with platforms; linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 8222cd05a1fd..15584c13c573 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24754,6 +24754,8 @@ in
- 
-   kbibtex = libsForQt5.callPackage ../applications/office/kbibtex { };
- 
-+  kaidan = libsForQt5.callPackage ../applications/networking/instant-messengers/kaidan { };
-+
-   kdeltachat = libsForQt5.callPackage ../applications/networking/instant-messengers/kdeltachat { };
- 
-   kdevelop-pg-qt = libsForQt5.callPackage ../applications/editors/kdevelop5/kdevelop-pg-qt.nix { };
+@dlesl started the work of removing the reference to erlang in rebarRelx resulting closure in https://github.com/NixOS/nixpkgs/pull/124779
+
+This PR aims at starting the work for mix-release. @NobbZ you noticed in the initial PR that the resulting closure built by mix-release contained reference to erlang.
+This PR does the following.
+- Removing the setup hook from the generic builder of erlang. It seems it has no effect. Also from a reference found by @dlesl , it seems not needed https://erlang.org/doc/man/code.html
+- Switches some dependencies from buildInputs to nativeBuildInputs. This is more a semantic difference, but just to make the intent clearer to future contributors.
+- Remove reference to rebar into mix release. There is likely no need anymore for the old rebar.
+- Remove the explicit reference of erlang into closure built by mix-release.
+
+Please note however that the resulting closure built by mix-release still reference erlang somehow, even though I can't find any explicit reference by grepping. This is still a work in progress.
+
+Since removing the erlang setup hook might be impactful, I'm curious to have people test this and give feedback
+
+@NixOS/beam
+
+@ydlr @petabyteboy @cw789 you might be interested in this as well.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125885
+base-commit: 20b3d65d34eea0070c991ce169f06d600ec6e1fd
