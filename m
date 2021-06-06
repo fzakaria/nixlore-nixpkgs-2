@@ -1,29 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todoman: 3.9.0 -> 4.0.0
-Date: Sun, 06 Jun 2021 04:47:24 +0000
-Message-ID: <125901.c855336758@nixpkgs.nixlore.dev>
-In-Reply-To: <125901@nixpkgs.nixlore.dev>
-References: <125901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.fix: 20130611 -> 20201120
+Date: Sun, 06 Jun 2021 04:47:41 +0000
+Message-ID: <125809.rc646072855@nixpkgs.nixlore.dev>
+In-Reply-To: <125809.patch.f29025d885e1@nixpkgs.nixlore.dev>
+References: <125809@nixpkgs.nixlore.dev> <125809.patch.f29025d885e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125901#issuecomment-855336758
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125809#discussion_r646072855
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125901` at e946f506 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/ocaml-modules/fix/default.nix b/pkgs/development/ocaml-modules/fix/default.nix
+> @@ -2,12 +2,13 @@
+> [...]
+>  
+> -  name = "ocaml-fix-20130611";
+> +  pname = "fix";
+> +  version = "20201120";
+>  
+>    src = fetchurl {
+> -    url = "http://gallium.inria.fr/~fpottier/fix/fix-20130611.tar.gz";
+> +    url = "https://gitlab.inria.fr/fpottier/fix/-/archive/${version}/archive.tar.gz";
 
-  2 packages built successfully:
-
-- nixos-install-tools
-- todoman
-
---------
-
-Result of `nixpkgs-review pr 125901` at e946f506 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- nixos-install-tools
-- todoman
+Please use `fetchFromGitLab`.
