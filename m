@@ -1,35 +1,48 @@
-From: "AmineChikhaoui" <AmineChikhaoui@users.noreply.github.com>
+From: "AmineChikhaoui" <amine@chikhaoui.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ec2-amis: add release 21.05
-Date: Sun, 06 Jun 2021 16:36:06 +0000
-Message-ID: <125972@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ec2-amis: add release 21.05
+Date: Sun, 06 Jun 2021 16:36:07 +0000
+Message-ID: <125972.patch.b7d74194b49c@nixpkgs.nixlore.dev>
+In-Reply-To: <125972@nixpkgs.nixlore.dev>
+References: <125972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125972
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125972/commits/b7d74194b49c3b3f85d52e85054283211bce6c11
 X-GitHub-Login: AmineChikhaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @jonringer @grahamc
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125972
-base-commit: ae7851aac867db37723321db34debbcd535e2d2a
+ nixos/modules/virtualisation/ec2-amis.nix | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/virtualisation/ec2-amis.nix b/nixos/modules/virtualisation/ec2-amis.nix
+index 892af513b032..d38f41ab39d7 100644
+--- a/nixos/modules/virtualisation/ec2-amis.nix
++++ b/nixos/modules/virtualisation/ec2-amis.nix
+@@ -348,5 +348,24 @@ let self = {
+   "20.09".ap-east-1.hvm-ebs = "ami-0c42f97e5b1fda92f";
+   "20.09".sa-east-1.hvm-ebs = "ami-021637976b094959d";
+ 
+-  latest = self."20.09";
++  # 21.05.740.aa576357673
++  "21.05".eu-west-1.hvm-ebs = "ami-048dbc738074a3083";
++  "21.05".eu-west-2.hvm-ebs = "ami-0234cf81fec68315d";
++  "21.05".eu-west-3.hvm-ebs = "ami-020e459baf709107d";
++  "21.05".eu-central-1.hvm-ebs = "ami-0857d5d1309ab8b77";
++  "21.05".eu-north-1.hvm-ebs = "ami-05403e3ae53d3716f";
++  "21.05".us-east-1.hvm-ebs = "ami-0d3002ba40b5b9897";
++  "21.05".us-east-2.hvm-ebs = "ami-069a0ca1bde6dea52";
++  "21.05".us-west-1.hvm-ebs = "ami-0b415460a84bcf9bc";
++  "21.05".us-west-2.hvm-ebs = "ami-093cba49754abd7f8";
++  "21.05".ca-central-1.hvm-ebs = "ami-065c13e1d52d60b33";
++  "21.05".ap-southeast-1.hvm-ebs = "ami-04f570c70ff9b665e";
++  "21.05".ap-southeast-2.hvm-ebs = "ami-02a3d1df595df5ef6";
++  "21.05".ap-northeast-1.hvm-ebs = "ami-027836fddb5c56012";
++  "21.05".ap-northeast-2.hvm-ebs = "ami-0edacd41dc7700c39";
++  "21.05".ap-south-1.hvm-ebs = "ami-0b279b5bb55288059";
++  "21.05".ap-east-1.hvm-ebs = "ami-06dc98082bc55c1fc";
++  "21.05".sa-east-1.hvm-ebs = "ami-04737dd49b98936c6";
++
++  latest = self."21.05";
+ }; in self
