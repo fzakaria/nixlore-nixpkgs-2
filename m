@@ -1,13 +1,13 @@
-From: "sableseyler" <sableseyler@users.noreply.github.com>
+From: "jnetod" <jnetod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terra: 1.0.0pre1175_ef6a75f -> 1.0.0-beta3
-Date: Sun, 06 Jun 2021 00:25:24 +0000
-Message-ID: <122665.rc646052724@nixpkgs.nixlore.dev>
+Date: Sun, 06 Jun 2021 00:30:48 +0000
+Message-ID: <122665.rc646053133@nixpkgs.nixlore.dev>
 In-Reply-To: <122665.rc637334330@nixpkgs.nixlore.dev>
 References: <122665@nixpkgs.nixlore.dev> <122665.rc637334330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122665#discussion_r646052724
-X-GitHub-Login: sableseyler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122665#discussion_r646053133
+X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      substituteInPlace src/terralib.lua \
 >        --subst-var-by NIX_LIBC_INCLUDE ${lib.getDev stdenv.cc.libc}/include
 
-Abandoning this one and making a new one that I'll submit, or PRing against yours to pull into this one?
+I'm ok with the first option. I'll close this PR and you open a new one.
