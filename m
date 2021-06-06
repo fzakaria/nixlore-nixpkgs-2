@@ -1,19 +1,15 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] interception-tools: 0.2.1 -> 0.6.6
-Date: Sun, 06 Jun 2021 15:48:31 +0000
-Message-ID: <125910.c855419673@nixpkgs.nixlore.dev>
-In-Reply-To: <125910@nixpkgs.nixlore.dev>
-References: <125910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] matrix-appservice-discord: increase test timeout
+Date: Sun, 06 Jun 2021 15:49:26 +0000
+Message-ID: <125953.merged.1622994566@nixpkgs.nixlore.dev>
+In-Reply-To: <125953@nixpkgs.nixlore.dev>
+References: <125953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125910#issuecomment-855419673
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125953
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125910` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- interception-tools
+Merged into master as 3e0d605d56fed5709fbf01fcc2ebc45de70bacf5.
