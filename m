@@ -1,15 +1,35 @@
-From: "ztmr" <ztmr@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild fails on 21.05: anonymous function called with unexpected argument 'gestures'
-Date: Sun, 06 Jun 2021 20:03:50 +0000
-Message-ID: <125620.c855454843@nixpkgs.nixlore.dev>
-In-Reply-To: <125620@nixpkgs.nixlore.dev>
-References: <125620@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pr-tracker: 1.0.0 -> 1.1.0; adopt; add changelog
+Date: Sun, 06 Jun 2021 20:04:16 +0000
+Message-ID: <126003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125620#issuecomment-855454843
-X-GitHub-Login: ztmr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126003
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have exactly the same problem, is there any workaround? Is it safe to change this manually?
+###### Motivation for this change
+
+I released a new version to handle 21.05's staging-next-21.05 branch.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126003
+base-commit: dc8af36c452166046df5a30b668e79fbbee734c5
