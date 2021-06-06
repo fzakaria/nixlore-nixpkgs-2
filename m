@@ -1,28 +1,20 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/grafana: Remove duplicate plugins and add service script error handling
-Date: Sun, 06 Jun 2021 10:38:48 +0000
-Message-ID: <125703.rc646112198@nixpkgs.nixlore.dev>
-In-Reply-To: <125703.patch.1fb13f42e727@nixpkgs.nixlore.dev>
-References: <125703@nixpkgs.nixlore.dev> <125703.patch.1fb13f42e727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] epiphany: 40.1 -> 40.2
+Date: Sun, 06 Jun 2021 10:39:16 +0000
+Message-ID: <125928.c855376856@nixpkgs.nixlore.dev>
+In-Reply-To: <125928@nixpkgs.nixlore.dev>
+References: <125928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125703#discussion_r646112198
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125928#issuecomment-855376856
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
-> @@ -337,11 +337,13 @@ in {
-> [...]
->      };
-> +
->      declarativePlugins = mkOption {
->        type = with types; nullOr (listOf path);
->        default = null;
->        description = "If non-null, then a list of packages containing Grafana plugins to install. If set, plugins cannot be manually installed.";
->        example = literalExample "with pkgs.grafanaPlugins; [ grafana-piechart-panel ]";
-> +      apply = x: if isList x then lib.unique x else x;
+Result of `nixpkgs-review pr 125928` at f2484c64 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Could you just add a comment here for why we are adding this.
-Just so we can remember later in case it ever needs to be changed.
+  2 packages built successfully:
+
+- epiphany (gnome.epiphany)
+- pantheon.elementary-gsettings-schemas
