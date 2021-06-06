@@ -1,26 +1,16 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Use LLVM's libunwind on RISC-V
-Date: Sun, 06 Jun 2021 03:56:56 +0000
-Message-ID: <125753.rc646068952@nixpkgs.nixlore.dev>
-In-Reply-To: <125753.patch.64509dbd186f@nixpkgs.nixlore.dev>
-References: <125753@nixpkgs.nixlore.dev> <125753.patch.64509dbd186f@nixpkgs.nixlore.dev>
+Subject: Re: No vimPlugins on unstable channel?
+Date: Sun, 06 Jun 2021 04:01:47 +0000
+Message-ID: <125898.c855333385@nixpkgs.nixlore.dev>
+In-Reply-To: <125898@nixpkgs.nixlore.dev>
+References: <125898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125753#discussion_r646068952
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125898#issuecomment-855333385
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -16823,8 +16823,9 @@ in
->  
->    libutempter = callPackage ../development/libraries/libutempter { };
->  
-> -  libunwind = if stdenv.isDarwin
-> -    then darwin.libunwind
-> +  libunwind =
-> +    if stdenv.isDarwin then darwin.libunwind
-> +    else if stdenv.hostPlatform.isRiscV then llvmPackages_latest.libunwind
-
-What is the default LLVM for RISC-V? is it also the latest?
+what happens when you `nix-shell -p vimPlugins.gruvbox`
+i was able to do that
