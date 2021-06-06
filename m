@@ -1,24 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphene: fix nixos test
-Date: Sun, 06 Jun 2021 15:50:00 +0000
-Message-ID: <125959.rc646151104@nixpkgs.nixlore.dev>
-In-Reply-To: <125959@nixpkgs.nixlore.dev>
-References: <125959@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] interception-tools: 0.2.1 -> 0.6.6
+Date: Sun, 06 Jun 2021 15:50:16 +0000
+Message-ID: <125910.c855419946@nixpkgs.nixlore.dev>
+In-Reply-To: <125910@nixpkgs.nixlore.dev>
+References: <125910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125959#discussion_r646151104
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125910#issuecomment-855419946
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/installed-tests/graphene.nix b/nixos/tests/installed-tests/graphene.nix
-> @@ -2,4 +2,8 @@
->  
->  makeInstalledTest {
->    tested = pkgs.graphene;
-> +
-> +  testConfig = {
-> +    environment.systemPackages = with pkgs; [ python3 ];
-
-Hmm, weird. I wonder why `patchShebangsAuto` does not patch it.
+Package builds and works, thank you for taking your time to do this!
