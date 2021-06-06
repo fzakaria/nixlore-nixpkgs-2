@@ -1,47 +1,112 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mfc9140cdn{lpr,cupswrapper}: init
-Date: Sun, 06 Jun 2021 01:34:09 +0000
-Message-ID: <125890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mfc9140cdnlpr: init at 1.1.2-1
+Date: Sun, 06 Jun 2021 01:34:10 +0000
+Message-ID: <125890.patch.f52c8862c9b1@nixpkgs.nixlore.dev>
+In-Reply-To: <125890@nixpkgs.nixlore.dev>
+References: <125890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125890/commits/f52c8862c9b1fc524bd1401185944de6274db43b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-There is a printer in a house in which I maintain workstations that people seem to want to print from.
-They know nothing of the pains I've gone through to get this working.
-But I don't mind too much, they're my family after all.
-
-It's not pretty, and probably not worth it making it more pretty than this.
-It works for me, it is probably good enough for the consumption of others.
-
-![image](https://user-images.githubusercontent.com/131599/120909677-b67d3980-c677-11eb-9d3b-3d2b50515633.png)
-
-My motivation to change anything is low. Bite me
-Oh and I need this ported to 21.05, can't well run my parents on unstable.
-
-###### Things done
-
-- [x] Wasted hours of my life on printers and cups debug logs
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested on the actual model this driver is for
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125890
-base-commit: f052ef14e72033a9b79ce0b791571c5d8870b06d
+ .../cups/drivers/mfc9140cdnlpr/default.nix    | 73 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 75 insertions(+)
+ create mode 100644 pkgs/misc/cups/drivers/mfc9140cdnlpr/default.nix
+
+diff --git a/pkgs/misc/cups/drivers/mfc9140cdnlpr/default.nix b/pkgs/misc/cups/drivers/mfc9140cdnlpr/default.nix
+new file mode 100644
+index 000000000000..4128123d6431
+--- /dev/null
++++ b/pkgs/misc/cups/drivers/mfc9140cdnlpr/default.nix
+@@ -0,0 +1,73 @@
++{ stdenv
++, lib
++, fetchurl
++, dpkg
++, makeWrapper
++, coreutils
++, file
++, gawk
++, ghostscript
++, gnused
++, pkgsi686Linux
++}:
++
++stdenv.mkDerivation rec {
++  pname = "mfc9140cdnlpr";
++  version = "1.1.2-1";
++
++  src = fetchurl {
++    url = "https://download.brother.com/welcome/dlf100405/${pname}-${version}.i386.deb";
++    sha256 = "1wqx8njrv078fc3vlq90qyrfg3cw9kr9m6f3qvfnkhq1f95fbslh";
++  };
++
++  unpackPhase = ''
++    dpkg-deb -x $src $out
++  '';
++
++  nativeBuildInputs = [
++    dpkg
++    makeWrapper
++  ];
++
++  dontBuild = true;
++
++  installPhase = ''
++    dir=$out/opt/brother/Printers/mfc9140cdn
++
++    patchelf --set-interpreter ${pkgsi686Linux.glibc.out}/lib/ld-linux.so.2 $dir/lpd/brmfc9140cdnfilter
++
++    wrapProgram $dir/inf/setupPrintcapij \
++      --prefix PATH : ${lib.makeBinPath [
++        coreutils
++      ]}
++
++    substituteInPlace $dir/lpd/filtermfc9140cdn \
++      --replace "BR_CFG_PATH=" "BR_CFG_PATH=\"$dir/\" #" \
++      --replace "BR_LPD_PATH=" "BR_LPD_PATH=\"$dir/\" #"
++
++    wrapProgram $dir/lpd/filtermfc9140cdn \
++      --prefix PATH : ${lib.makeBinPath [
++        coreutils
++        file
++        ghostscript
++        gnused
++      ]}
++
++    substituteInPlace $dir/lpd/psconvertij2 \
++      --replace '`which gs`' "${ghostscript}/bin/gs"
++
++    wrapProgram $dir/lpd/psconvertij2 \
++      --prefix PATH : ${lib.makeBinPath [
++        gnused
++        gawk
++      ]}
++  '';
++
++  meta = with lib; {
++    description = "Brother MFC-9140CDN LPR printer driver";
++    homepage = "http://www.brother.com/";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ hexa ];
++    platforms = [ "i686-linux" "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 764c272a4525..06dea249305b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31132,6 +31132,8 @@ in
+   mfcl8690cdwcupswrapper = callPackage ../misc/cups/drivers/mfcl8690cdwcupswrapper { };
+   mfcl8690cdwlpr = callPackage ../misc/cups/drivers/mfcl8690cdwlpr { };
+ 
++  mfc9140cdnlpr = callPackage ../misc/cups/drivers/mfc9140cdnlpr { };
++
+   samsung-unified-linux-driver_1_00_36 = callPackage ../misc/cups/drivers/samsung/1.00.36/default.nix { };
+   samsung-unified-linux-driver_1_00_37 = callPackage ../misc/cups/drivers/samsung/1.00.37.nix { };
+   samsung-unified-linux-driver_4_00_39 = callPackage ../misc/cups/drivers/samsung/4.00.39 { };
