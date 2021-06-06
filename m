@@ -1,27 +1,27 @@
-From: "LouisDK1" <LouisDK1@users.noreply.github.com>
+From: "a12l" <a12l@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdhomerun-config-gui: install path correction and warning about libhdhomerun version added
-Date: Sun, 06 Jun 2021 21:07:30 +0000
-Message-ID: <123390.rc646187656@nixpkgs.nixlore.dev>
-In-Reply-To: <123390.rc643090133@nixpkgs.nixlore.dev>
-References: <123390@nixpkgs.nixlore.dev> <123390.rc643090133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Introduce Arcan
+Date: Sun, 06 Jun 2021 21:12:25 +0000
+Message-ID: <123287.rc646188326@nixpkgs.nixlore.dev>
+In-Reply-To: <123287.rc643102642@nixpkgs.nixlore.dev>
+References: <123287@nixpkgs.nixlore.dev> <123287.rc643102642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123390#discussion_r646187656
-X-GitHub-Login: LouisDK1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123287#discussion_r646188326
+X-GitHub-Login: a12l
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/hdhomerun-config-gui/default.nix b/pkgs/applications/video/hdhomerun-config-gui/default.nix
-> @@ -1,12 +1,15 @@
+> diff --git a/pkgs/applications/window-managers/pipeworld/default.nix b/pkgs/applications/window-managers/pipeworld/default.nix
+> @@ -0,0 +1,66 @@
 > [...]
->  
->  stdenv.mkDerivation rec {
+> +    # Copy appl's source
+> +    cp -r ./pipeworld/* $out/share/${pname}/
 > +
-> +# Version of libhdhomerun need to match the version of this package for successful build
+> +    # Add command
+> +    echo "#!${runtimeShell}
 > +
->    pname = "hdhomerun-config-gui";
-> -  version = "20200907";
-> +  version = "20210224";
+> +    exec arcan $out/share/${pname}" > $out/bin/${pname}
+> +    chmod +x $out/bin/${pname}
 
-I tried to commit this change but then the build fails.
+It probably does, it works on my computer ¯\_(ツ)_/¯
