@@ -1,30 +1,34 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Vimplugins vim-simpledb and lightline-gruvbox-vim
-Date: Sun, 06 Jun 2021 23:41:59 +0000
-Message-ID: <126009.r676914050@nixpkgs.nixlore.dev>
-In-Reply-To: <126009@nixpkgs.nixlore.dev>
-References: <126009@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.vim-clap: fix rust build
+Date: Sun, 06 Jun 2021 23:46:46 +0000
+Message-ID: <126024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126009#pullrequestreview-676914050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126024
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Automatic updates don't update the sha
 
-LGTM
-I'll fix vim-clap in another PR
+###### Things done
 
-```
-https://github.com/NixOS/nixpkgs/pull/126009
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-1 package failed to build:
-vimPlugins.vim-clap
-
-35 packages built:
-spacevim vimPlugins.aurora vimPlugins.chadtree vimPlugins.defx-nvim vimPlugins.denite-nvim vimPlugins.deol-nvim vimPlugins.deoplete-fish vimPlugins.deoplete-khard vimPlugins.deoplete-nvim vimPlugins.dhall-vim vimPlugins.gina-vim vimPlugins.git-messenger-vim vimPlugins.gitsigns-nvim vimPlugins.lightline-gruvbox-vim vimPlugins.ncm2-neosnippet vimPlugins.neosnippet-vim vimPlugins.nvim-autopairs vimPlugins.nvim-bqf vimPlugins.nvim-dap-ui vimPlugins.nvim-hlslens vimPlugins.nvim-jdtls vimPlugins.nvim-lightbulb vimPlugins.nvim-toggleterm-lua vimPlugins.nvim-tree-lua vimPlugins.nvim-treesitter-context vimPlugins.sideways-vim vimPlugins.telescope-frecency-nvim vimPlugins.telescope-fzf-writer-nvim vimPlugins.telescope-fzy-native-nvim vimPlugins.telescope-nvim vimPlugins.telescope-symbols-nvim vimPlugins.telescope-z-nvim vimPlugins.vim-autoformat vimPlugins.vim-fugitive vimPlugins.vim-simpledb
-```
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126024
+base-commit: 953be75ba2bdb41e0b72e772e168e7cc27e092bd
