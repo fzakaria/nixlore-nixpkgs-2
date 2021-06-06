@@ -1,36 +1,23 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] matrix-appservice-discord: increase test timeout
-Date: Sun, 06 Jun 2021 15:53:24 +0000
-Message-ID: <125967.patch.1b06bcfeea9d@nixpkgs.nixlore.dev>
-In-Reply-To: <125967@nixpkgs.nixlore.dev>
-References: <125967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gstreamer: move executables to bin output
+Date: Sun, 06 Jun 2021 15:55:16 +0000
+Message-ID: <125895.rc646151783@nixpkgs.nixlore.dev>
+In-Reply-To: <125895.patch.cddfdc642e06@nixpkgs.nixlore.dev>
+References: <125895@nixpkgs.nixlore.dev> <125895.patch.cddfdc642e06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125967/commits/1b06bcfeea9d16097f112fc4fd01fbaefa2a8967
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125895#discussion_r646151783
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra and my local machine are sometimes hitting the default timeout.
-See https://hydra.nixos.org/build/138032455/nixlog/8/tail
+> diff --git a/pkgs/development/libraries/gstreamer/core/default.nix b/pkgs/development/libraries/gstreamer/core/default.nix
+> @@ -24,14 +24,13 @@ stdenv.mkDerivation rec {
+>    version = "1.18.4";
+>  
+>    outputs = [
+> -    "out"
+> +    "bin"
 
-(cherry picked from commit 92f62de6f1ee9c9e31a8432ad222e79deef2ad87)
----
- pkgs/servers/matrix-appservice-discord/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/matrix-appservice-discord/default.nix b/pkgs/servers/matrix-appservice-discord/default.nix
-index 4a41f019e179..7b7a67821f9e 100644
---- a/pkgs/servers/matrix-appservice-discord/default.nix
-+++ b/pkgs/servers/matrix-appservice-discord/default.nix
-@@ -43,7 +43,8 @@ in mkYarnPackage rec {
- 
-   doCheck = true;
-   checkPhase = ''
--    yarn --offline test
-+    # the default 2000ms timeout is sometimes too short on our busy builders
-+    yarn --offline test --timeout 10000
-   '';
- 
-   postInstall = ''
+There needs to be both bin and out.
