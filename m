@@ -1,42 +1,41 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] mix-release: do not override fixup to strip binary
-Date: Sun, 06 Jun 2021 00:57:18 +0000
-Message-ID: <125885.patch.c130b580a856@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] mix-release: add comments
+Date: Sun, 06 Jun 2021 00:57:19 +0000
+Message-ID: <125885.patch.27d4c6811e92@nixpkgs.nixlore.dev>
 In-Reply-To: <125885@nixpkgs.nixlore.dev>
 References: <125885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125885/commits/c130b580a856e6aefe6ea750fe6e32010d368c0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125885/commits/27d4c6811e923dd771d68e74a061b66da126abe6
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/beam-modules/mix-release.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/development/beam-modules/mix-release.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
 diff --git a/pkgs/development/beam-modules/mix-release.nix b/pkgs/development/beam-modules/mix-release.nix
-index 9f63244f17e7..ecb15628c32e 100644
+index ecb15628c32e..e096bdee0cfd 100644
 --- a/pkgs/development/beam-modules/mix-release.nix
 +++ b/pkgs/development/beam-modules/mix-release.nix
-@@ -82,8 +82,7 @@ stdenv.mkDerivation (overridable // {
+@@ -82,6 +82,9 @@ stdenv.mkDerivation (overridable // {
      runHook postInstall
    '';
  
--  fixupPhase = ''
--    runHook preFixup
-+  postFixup = ''
++  # Stripping of the binary is intentional
++  # even though it does not affect beam files
++  # it is necessary for NIFs binaries
+   postFixup = ''
      if [ -e "$out/bin/${pname}.bat" ]; then # absent in special cases, i.e. elixir-ls
        rm "$out/bin/${pname}.bat" # windows file
-     fi
-@@ -102,9 +101,6 @@ stdenv.mkDerivation (overridable // {
+@@ -97,6 +100,8 @@ stdenv.mkDerivation (overridable // {
+     # closure size
+     if [ -e $out/erts-* ]; then
+       echo "ERTS found in $out - removing references to erlang to reduce closure size"
++      # there is a link in $out/erts-*/bin/start always
++      # sometimes there are links in dependencies like bcrypt compiled binaries
+       for file in $(rg "${erlang}/lib/erlang" "$out" --text --files-with-matches); do
          substituteInPlace "$file" --replace "${erlang}/lib/erlang" "$out"
        done
-     fi
--
--    patchShebangs $out
--    runHook postFixup
-   '';
- 
-   # TODO investigate why the resulting closure still has
