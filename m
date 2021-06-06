@@ -1,34 +1,48 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zls: 0.1.0 -> unstable-2021-06-06
-Date: Sun, 06 Jun 2021 06:02:00 +0000
-Message-ID: <125906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zls: 0.1.0 -> unstable-2021-06-06
+Date: Sun, 06 Jun 2021 06:02:01 +0000
+Message-ID: <125906.patch.ee7ee13b27db@nixpkgs.nixlore.dev>
+In-Reply-To: <125906@nixpkgs.nixlore.dev>
+References: <125906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125906/commits/ee7ee13b27dbf969ee5f5a49b7fa18fa43e1f0e7
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://hydra.nixos.org/build/144765299
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125906
-base-commit: 4a34590eced7ec7aadf4a64105d7a88125919738
+ pkgs/development/tools/zls/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/tools/zls/default.nix b/pkgs/development/tools/zls/default.nix
+index 0c9a715e9bd5..0fbe7bc31140 100644
+--- a/pkgs/development/tools/zls/default.nix
++++ b/pkgs/development/tools/zls/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zls";
+-  version = "0.1.0";
++  version = "unstable-2021-06-06";
+ 
+   src = fetchFromGitHub {
+     owner = "zigtools";
+     repo = pname;
+-    rev = version;
+-    sha256 = "sha256-A4aOdmlIxBUeKyczzLxH4y1Rl9TgE1EeiKGbWY4p/00=";
++    rev = "39d87188647bd8c8eed304ee18f2dd1df6942f60";
++    sha256 = "sha256-22N508sVkP1OLySAijhtTPzk2fGf+FVnX9LTYRbRpB4=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   installPhase = ''
+-    zig build -Drelease-safe -Dtarget=${stdenv.hostPlatform.parsed.cpu.name}-native --prefix $out install
++    zig build -Drelease-safe -Dcpu=baseline --prefix $out install
+   '';
+ 
+   meta = with lib; {
