@@ -1,15 +1,17 @@
-From: "dlesl" <dlesl@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Mix release closure size
-Date: Sun, 06 Jun 2021 08:40:01 +0000
-Message-ID: <125885.c855362215@nixpkgs.nixlore.dev>
-In-Reply-To: <125885@nixpkgs.nixlore.dev>
-References: <125885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Removing myself from some maintainer lists
+Date: Sun, 06 Jun 2021 08:40:49 +0000
+Message-ID: <125918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125885#issuecomment-855362215
-X-GitHub-Login: dlesl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125918
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to reproduce this with `buildRebar3`. Since the output goes to `$out/lib` which is already in `stripDebugList`, all I had to do was remove the line `dontStrip = true`
+I'm sorry, but I no longer work in this area and the likelihood I'll ever contribute to crypto packages again is very low.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125918
+base-commit: 78d9a75d9e4877f712b26239900c97150ad97870
