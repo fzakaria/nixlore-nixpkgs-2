@@ -1,37 +1,19 @@
 From: "arkanoid87" <arkanoid87@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gstreamer: move executables to bin output
-Date: Sun, 06 Jun 2021 01:25:30 +0000
-Message-ID: <125889@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gstreamer: move executables to bin output
+Date: Sun, 06 Jun 2021 01:25:31 +0000
+Message-ID: <125889.patch.33cb0025c43d@nixpkgs.nixlore.dev>
+In-Reply-To: <125889@nixpkgs.nixlore.dev>
+References: <125889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125889/commits/33cb0025c43d87e7b757ab7fe1a4a8055a11236b
 X-GitHub-Login: arkanoid87
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Gstreamer should expose gst-launch-1.0 and gst-inspect-1.0 to users, not developers only.
-I propose to just move binaries from "dev" to "out".
-
-please read discussion here with @jtojnar: https://github.com/NixOS/nixpkgs/commit/e8043ce0ab44f449cc36f0d1edb6e61fe5b0e41b#r51706501
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125889
-base-commit: 4df31757808eeebe5761bdc80481d0c0a473b4cf
+[nixlore: this commit changes 26404 files, too many to show as a patch.]
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/33cb0025c43d87e7b757ab7fe1a4a8055a11236b.patch
