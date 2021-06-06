@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP pythonPackages.pypdftk: init at 0.4
-Date: Fri, 04 Jun 2021 14:02:55 +0000
-Message-ID: <89941.c854747606@nixpkgs.nixlore.dev>
-In-Reply-To: <89941@nixpkgs.nixlore.dev>
-References: <89941@nixpkgs.nixlore.dev>
+Subject: Re: Sushi can't show videos
+Date: Sun, 06 Jun 2021 18:58:52 +0000
+Message-ID: <89922.c855445579@nixpkgs.nixlore.dev>
+In-Reply-To: <89922@nixpkgs.nixlore.dev>
+References: <89922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/89941#issuecomment-854747606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/89922#issuecomment-855445579
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
