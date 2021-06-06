@@ -1,15 +1,15 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "bergkvist" <bergkvist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging-21.05] python3Packages.certifi: 2020.12.5 -> 2021.05.30
-Date: Sun, 06 Jun 2021 19:50:32 +0000
-Message-ID: <125996.merged.1623009032@nixpkgs.nixlore.dev>
-In-Reply-To: <125996@nixpkgs.nixlore.dev>
-References: <125996@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_error:_Package_=E2=80=98libgit2-0.27.10=E2=80=99_is_marked_?= =?utf-8?q?as_insecure,_refusing_to_evaluate?=
+Date: Sun, 06 Jun 2021 19:51:30 +0000
+Message-ID: <125822.c855453053@nixpkgs.nixlore.dev>
+In-Reply-To: <125822@nixpkgs.nixlore.dev>
+References: <125822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125996
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125822#issuecomment-855453053
+X-GitHub-Login: bergkvist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-21.05 as dbf7af9afcd40d82b0f08deee0b6bff4ef70338c.
+Given that `julia_16-bin` currently seems to be the only non-broken julia version, would it make sense to change `pkgs.julia` to alias this version instead?
