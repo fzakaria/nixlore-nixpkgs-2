@@ -1,24 +1,15 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic: use private tmp for service unit
-Date: Sun, 06 Jun 2021 21:39:45 +0000
-Message-ID: <125865.rc646191326@nixpkgs.nixlore.dev>
-In-Reply-To: <125865.rc646165382@nixpkgs.nixlore.dev>
-References: <125865@nixpkgs.nixlore.dev> <125865.rc646165382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytest-cov: 2.11.1 -> 2.12.1
+Date: Sun, 06 Jun 2021 21:40:07 +0000
+Message-ID: <126013.c855467190@nixpkgs.nixlore.dev>
+In-Reply-To: <126013@nixpkgs.nixlore.dev>
+References: <126013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125865#discussion_r646191326
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126013#issuecomment-855467190
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-> @@ -251,6 +251,7 @@ in
->              RuntimeDirectory = "restic-backups-${name}";
->              CacheDirectory = "restic-backups-${name}";
->              CacheDirectoryMode = "0700";
-> +            PrivateTmp = "yes";
-
-Thanks for the suggestion - consistency is always preferred. For the sake of it, I looked up what's happening under the hood.
-
-`PrivateTmp=` is not explicitly handled in [`systemd-unit-options.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/systemd-unit-options.nix) and thus is just treated as generic unit option by [`toOption`](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/systemd-lib.nix#L106) which accepts anything (`"yes"` is [parsed by systemd as boolean](https://www.freedesktop.org/software/systemd/man/systemd.syntax.html#id-1.4.6)), but seems to lean towards a true `true` - I updated the PR accordingly.
+[Failed to rebase](https://github.com/NixOS/nixpkgs/actions/runs/912697428)
