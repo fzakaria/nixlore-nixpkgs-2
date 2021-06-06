@@ -1,15 +1,15 @@
-From: "bergkvist" <bergkvist@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_error:_Package_=E2=80=98libgit2-0.27.10=E2=80=99_is_marked_?= =?utf-8?q?as_insecure,_refusing_to_evaluate?=
-Date: Sun, 06 Jun 2021 20:23:19 +0000
-Message-ID: <125822.c855457475@nixpkgs.nixlore.dev>
-In-Reply-To: <125822@nixpkgs.nixlore.dev>
-References: <125822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/test-driver: cleanup "dead" code
+Date: Sun, 06 Jun 2021 20:25:40 +0000
+Message-ID: <125971.merged.1623011140@nixpkgs.nixlore.dev>
+In-Reply-To: <125971@nixpkgs.nixlore.dev>
+References: <125971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125822#issuecomment-855457475
-X-GitHub-Login: bergkvist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125971
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That said, `julia_16-bin` is not currently supported on MacOS
+Merged into master as 114f9bccb527383bb4064ee88af3aa3530153246.
