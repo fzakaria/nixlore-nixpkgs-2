@@ -1,38 +1,84 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "Ryan Mulligan" <ryan@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/functions/prefer-remote-fetch: convert to CommonMark
-Date: Sun, 06 Jun 2021 20:20:45 +0000
-Message-ID: <126005@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/functions/prefer-remote-fetch: convert to CommonMark
+Date: Sun, 06 Jun 2021 20:20:46 +0000
+Message-ID: <126005.patch.c682532fceff@nixpkgs.nixlore.dev>
+In-Reply-To: <126005@nixpkgs.nixlore.dev>
+References: <126005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126005
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126005/commits/c682532fceff80170e427a4383ae6e474165dd2b
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
- [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md)
-Closes #125672
-
-Rendered
-![image](https://user-images.githubusercontent.com/4804/120938886-f3721c00-c6c9-11eb-878a-16f5164b679e.png)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126005
-base-commit: 4cbe74ea209a8a5ce1e6941bd130dfe81689132b
+ doc/functions.xml                            |  2 +-
+ doc/functions/prefer-remote-fetch.section.md | 17 ++++++++++++++++
+ doc/functions/prefer-remote-fetch.xml        | 21 --------------------
+ 3 files changed, 18 insertions(+), 22 deletions(-)
+ create mode 100644 doc/functions/prefer-remote-fetch.section.md
+ delete mode 100644 doc/functions/prefer-remote-fetch.xml
+
+diff --git a/doc/functions.xml b/doc/functions.xml
+index f2d064023177..dd91d705aa99 100644
+--- a/doc/functions.xml
++++ b/doc/functions.xml
+@@ -9,6 +9,6 @@
+  <xi:include href="functions/library.xml" />
+  <xi:include href="functions/generators.xml" />
+  <xi:include href="functions/debug.section.xml" />
+- <xi:include href="functions/prefer-remote-fetch.xml" />
++ <xi:include href="functions/prefer-remote-fetch.section.xml" />
+  <xi:include href="functions/nix-gitignore.section.xml" />
+ </chapter>
+diff --git a/doc/functions/prefer-remote-fetch.section.md b/doc/functions/prefer-remote-fetch.section.md
+new file mode 100644
+index 000000000000..8760c100224a
+--- /dev/null
++++ b/doc/functions/prefer-remote-fetch.section.md
+@@ -0,0 +1,17 @@
++# prefer-remote-fetch overlay {#sec-prefer-remote-fetch}
++
++`prefer-remote-fetch` is an overlay that download sources on remote builder. This is useful when the evaluating machine has a slow upload while the builder can fetch faster directly from the source. To use it, put the following snippet as a new overlay:
++
++```nix
++self: super:
++  (super.prefer-remote-fetch self super)
++```
++
++A full configuration example for that sets the overlay up for your own account, could look like this
++
++```ShellSession
++$ mkdir ~/.config/nixpkgs/overlays/
++$ cat > ~/.config/nixpkgs/overlays/prefer-remote-fetch.nix <<EOF
++  self: super: super.prefer-remote-fetch self super
++EOF
++```
+diff --git a/doc/functions/prefer-remote-fetch.xml b/doc/functions/prefer-remote-fetch.xml
+deleted file mode 100644
+index 94d25d3d3aeb..000000000000
+--- a/doc/functions/prefer-remote-fetch.xml
++++ /dev/null
+@@ -1,21 +0,0 @@
+-<section xmlns="http://docbook.org/ns/docbook"
+-         xmlns:xlink="http://www.w3.org/1999/xlink"
+-         xmlns:xi="http://www.w3.org/2001/xinclude"
+-         xml:id="sec-prefer-remote-fetch">
+- <title>prefer-remote-fetch overlay</title>
+-
+- <para>
+-  <function>prefer-remote-fetch</function> is an overlay that download sources on remote builder. This is useful when the evaluating machine has a slow upload while the builder can fetch faster directly from the source. To use it, put the following snippet as a new overlay:
+-<programlisting>
+-self: super:
+-  (super.prefer-remote-fetch self super)
+-</programlisting>
+-  A full configuration example for that sets the overlay up for your own account, could look like this
+-<screen>
+-<prompt>$ </prompt>mkdir ~/.config/nixpkgs/overlays/
+-<prompt>$ </prompt>cat &gt; ~/.config/nixpkgs/overlays/prefer-remote-fetch.nix &lt;&lt;EOF
+-  self: super: super.prefer-remote-fetch self super
+-EOF
+-</screen>
+- </para>
+-</section>
