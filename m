@@ -1,18 +1,37 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "mikroskeem" <mikroskeem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: tuxguitar seems to need old jdk and swt
-Date: Sun, 06 Jun 2021 11:45:18 +0000
-Message-ID: <125945@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] docker: 20.10.6 -> 20.10.7
+Date: Sun, 06 Jun 2021 11:46:44 +0000
+Message-ID: <125946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125945
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125946
+X-GitHub-Login: mikroskeem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-tuxguitar stalls on 21.05 without drawing the GUI with a whole bunch of error message in the terminal.
+###### Motivation for this change
 
-overriding to swt_jdk8 and jdk8 fixes the problem.
+Minor update for Docker. See [Docker release notes](https://docs.docker.com/engine/release-notes/#20107)
+
+Also enables buildx support by default; That change is up to discussion - buildx is available on Docker Desktop (MacOS), Ubuntu and Arch Linux out of the box, but not on NixOS. I don't see a reason why it shouldn't be enabled here.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/125945
+GitHub: https://github.com/NixOS/nixpkgs/pull/125946
+base-commit: 456112c36b93eaef4c115e5c140c242eeff61fa1
