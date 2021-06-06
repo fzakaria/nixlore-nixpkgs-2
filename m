@@ -1,45 +1,37 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/29] haskellPackages.mptcp-pm: Disable on darwin to fix eval error
-Date: Sun, 06 Jun 2021 16:45:35 +0000
-Message-ID: <125977.patch.0c8e2c2a1157@nixpkgs.nixlore.dev>
-In-Reply-To: <125977@nixpkgs.nixlore.dev>
-References: <125977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/scripts/haskell: make commit messages more consistent
+Date: Sun, 06 Jun 2021 16:49:51 +0000
+Message-ID: <125978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125977/commits/0c8e2c2a11570b5cdcca7282135fe9944410dd00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125978
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/main.yaml        | 1 +
- pkgs/development/haskell-modules/hackage-packages.nix          | 3 +++
- 2 files changed, 4 insertions(+)
+Make sure they are all prefixed with haskellPackages: except for
+update-hackage.sh which changes the top-level attribute
+all-cabal-hashes.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 3dc1a40c9de9..6b07b67256bb 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -397,6 +397,7 @@ unsupported-platforms:
-   mpi-hs-cereal:                                [ aarch64-linux, x86_64-darwin ]
-   mpi-hs-store:                                 [ aarch64-linux, x86_64-darwin ]
-   mplayer-spot:                                 [ aarch64-linux ]
-+  mptcp-pm:                                     [ x86_64-darwin ]
-   netlink:                                      [ x86_64-darwin ]
-   oculus:                                       [ x86_64-darwin ]
-   pam:                                          [ x86_64-darwin ]
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 3e38c3b802e6..ebfdbae6ba66 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -179884,6 +179884,9 @@ self: {
-        testHaskellDepends = [ base HUnit ip text ];
-        description = "A Multipath TCP path manager";
-        license = lib.licenses.gpl3Only;
-+       platforms = [
-+         "aarch64-linux" "armv7l-linux" "i686-linux" "x86_64-linux"
-+       ];
-        hydraPlatforms = lib.platforms.none;
-        broken = true;
-      }) {};
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125978
+base-commit: 683d06d4ae42e6170a2f461bf21b452c1ab1ebb3
