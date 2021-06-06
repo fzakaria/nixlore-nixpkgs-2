@@ -1,27 +1,15 @@
-From: "cpcloud" <cpcloud@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatbuffers: 1.12.0 -> 2.0.0
-Date: Sun, 06 Jun 2021 20:50:37 +0000
-Message-ID: <125677.rc646185727@nixpkgs.nixlore.dev>
-In-Reply-To: <125677.rc645641515@nixpkgs.nixlore.dev>
-References: <125677@nixpkgs.nixlore.dev> <125677.rc645641515@nixpkgs.nixlore.dev>
+Subject: Re: 21.05 `nixos-install` process does not work with `environment.systemPackages`
+Date: Sun, 06 Jun 2021 20:52:43 +0000
+Message-ID: <125860.c855461255@nixpkgs.nixlore.dev>
+In-Reply-To: <125860@nixpkgs.nixlore.dev>
+References: <125860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125677#discussion_r646185727
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125860#issuecomment-855461255
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/flatbuffers/generic.nix b/pkgs/development/libraries/flatbuffers/generic.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "google";
-> +    repo = "flatbuffers";
-> +    rev = "v${version}";
-> +    inherit sha256;
-> +  };
-> +
-> +  preConfigure = lib.optional stdenv.buildPlatform.isDarwin ''
-
-We can't remove this, see the top level discussion.
+Oddly enough, `nix-env -iA nixos.home-manager` runs without issue when booting from the ISO.
