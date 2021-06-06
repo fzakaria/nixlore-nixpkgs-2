@@ -1,20 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.fix: 20130611 -> 20201120
-Date: Sun, 06 Jun 2021 08:53:15 +0000
-Message-ID: <125809.rc646099488@nixpkgs.nixlore.dev>
-In-Reply-To: <125809.rc646073142@nixpkgs.nixlore.dev>
-References: <125809@nixpkgs.nixlore.dev> <125809.rc646073142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Mix release closure size
+Date: Sun, 06 Jun 2021 08:53:39 +0000
+Message-ID: <125885.c855363997@nixpkgs.nixlore.dev>
+In-Reply-To: <125885@nixpkgs.nixlore.dev>
+References: <125885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125809#discussion_r646099488
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125885#issuecomment-855363997
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/fix/default.nix b/pkgs/development/ocaml-modules/fix/default.nix
-> @@ -2,12 +2,13 @@
->  
->  assert lib.versionAtLeast (lib.getVersion ocaml) "3.12";
-
-Done
+Thanks for the find on stripping.
+From what I understood stripping has no effect on beam files. That's why originally `dontStrip` was set to true.
+If I understand well, for buildMix it will be useful for dependencies with NIFs so I added `stripDebugList = [ "priv" ];`
+with the example of bcrypt that has stuff to be stripped in priv
+No problem in removing the `dontStrip` for buildRebar3 in this PR.
