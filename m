@@ -1,27 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] parsedmarc: Add package and NixOS module
-Date: Sun, 06 Jun 2021 08:43:31 +0000
-Message-ID: <125404.rc646098394@nixpkgs.nixlore.dev>
-In-Reply-To: <125404.rc646027974@nixpkgs.nixlore.dev>
-References: <125404@nixpkgs.nixlore.dev> <125404.rc646027974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] libxml2: add patches for multiple CVEs
+Date: Sun, 06 Jun 2021 09:05:56 +0000
+Message-ID: <125123.merged.1622970356@nixpkgs.nixlore.dev>
+In-Reply-To: <125123@nixpkgs.nixlore.dev>
+References: <125123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125404#discussion_r646098394
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125123
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mailsuite/default.nix b/pkgs/development/python-modules/mailsuite/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  propagatedBuildInputs = with pythonPackages; [
-> +    dnspython
-> +    html2text
-> +    mail-parser
-> +    IMAPClient
-> +  ];
-> +
-
-Yeah, the tests are excluded from the PyPi package. The NixOS test should be more comprehensive anyway and if we want, we can add more test reports to it.
+Merged into staging-20.09 as 252c411fb185be243db1d9098dc3a3495e3c825d.
