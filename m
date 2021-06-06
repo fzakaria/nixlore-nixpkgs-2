@@ -1,38 +1,20 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ocamlPackages.crowbar: lock pprint to 20171003
-Date: Sun, 06 Jun 2021 01:56:25 +0000
-Message-ID: <125894.patch.01e7064c184c@nixpkgs.nixlore.dev>
-In-Reply-To: <125894@nixpkgs.nixlore.dev>
-References: <125894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.reactive-banana: specify dependency versions
+Date: Sun, 06 Jun 2021 02:00:04 +0000
+Message-ID: <125893.c855323737@nixpkgs.nixlore.dev>
+In-Reply-To: <125893@nixpkgs.nixlore.dev>
+References: <125893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125894/commits/01e7064c184c0aa4cc0e1c12aac038ca414b836f
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125893#issuecomment-855323737
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/crowbar/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Hey @ErnestKz! Welcome to haskellPackages. Thank you for trying to fix stuff. I have two tipps for you:
 
-diff --git a/pkgs/development/ocaml-modules/crowbar/default.nix b/pkgs/development/ocaml-modules/crowbar/default.nix
-index e114e7d8433a..b756470146be 100644
---- a/pkgs/development/ocaml-modules/crowbar/default.nix
-+++ b/pkgs/development/ocaml-modules/crowbar/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, buildDunePackage, fetchFromGitHub, ocplib-endian, cmdliner, afl-persistent
--, calendar, fpath, pprint, uutf, uunf, uucp }:
-+, calendar, fpath, pprint_20171003, uutf, uunf, uucp }:
- 
- buildDunePackage rec {
-   pname = "crowbar";
-@@ -20,7 +20,7 @@ buildDunePackage rec {
-   postPatch = "rm -rf examples/xmldiff";
- 
-   propagatedBuildInputs = [ ocplib-endian cmdliner afl-persistent ];
--  checkInputs = [ calendar fpath pprint uutf uunf uucp ];
-+  checkInputs = [ calendar fpath pprint_20171003 uutf uunf uucp ];
-   # uunf is broken on aarch64
-   doCheck = !stdenv.isAarch64;
- 
+1. Have you tried a `reactive-banana = doJailbreak super.reactive-banana` override? That just overrides the version bounds given for the dependencies and often that already fixes a build.
+2. The video is a bit out-dated. To regenerate the hackage-packages.nix after a config change just run `maintainers/scripts/haskell/regenerate-hackage-packages.sh` from the root of the nixpkgs repo.
+
+Let us know how it goes!
