@@ -1,36 +1,36 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] $python3Packages.google-cloud-pubsub: 2.4.1 -> 2.5.0
-Date: Sun, 06 Jun 2021 19:30:27 +0000
-Message-ID: <125999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] $python3Packages.google-cloud-pubsub: 2.4.1 -> 2.5.0
+Date: Sun, 06 Jun 2021 19:30:28 +0000
+Message-ID: <125999.patch.15a71d49bdb5@nixpkgs.nixlore.dev>
+In-Reply-To: <125999@nixpkgs.nixlore.dev>
+References: <125999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125999/commits/15a71d49bdb5d41e21f103359336401bcf2fae21
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.5.0
-
-Change log: https://github.com/googleapis/python-pubsub/releases/tag/v2.5.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125999
-base-commit: dc8af36c452166046df5a30b668e79fbbee734c5
+ .../python-modules/google-cloud-pubsub/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/google-cloud-pubsub/default.nix b/pkgs/development/python-modules/google-cloud-pubsub/default.nix
+index 1a11fcfc731b..27eee2507a74 100644
+--- a/pkgs/development/python-modules/google-cloud-pubsub/default.nix
++++ b/pkgs/development/python-modules/google-cloud-pubsub/default.nix
+@@ -13,11 +13,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "google-cloud-pubsub";
+-  version = "2.4.1";
++  version = "2.5.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-5gyqZ+JthC/Qja8ZCX79r4K+evuZY5jPZ73cA6hrgSA=";
++    sha256 = "sha256-hwZVe3FTLHauxIQJ3KwYnKrEfPLey4hQrnVpS/cDJrI=";
+   };
+ 
+   propagatedBuildInputs = [ grpc_google_iam_v1 google-api-core libcst proto-plus ];
