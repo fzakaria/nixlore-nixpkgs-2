@@ -1,33 +1,51 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flips: unstable-2020-10-02 -> unstable-2021-05-18
-Date: Sun, 06 Jun 2021 11:24:34 +0000
-Message-ID: <125943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flips: unstable-2020-10-02 -> unstable-2021-05-18
+Date: Sun, 06 Jun 2021 11:24:35 +0000
+Message-ID: <125943.patch.012f2315c51d@nixpkgs.nixlore.dev>
+In-Reply-To: <125943@nixpkgs.nixlore.dev>
+References: <125943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125943/commits/012f2315c51d1258bcdda4d5bd62b1963aaab51b
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125943
-base-commit: c43e0f48735f2e839b656b7b1ec792babeed6a15
+ pkgs/tools/compression/flips/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/compression/flips/default.nix b/pkgs/tools/compression/flips/default.nix
+index e99f3fec163e..b4a79aac2127 100644
+--- a/pkgs/tools/compression/flips/default.nix
++++ b/pkgs/tools/compression/flips/default.nix
+@@ -2,20 +2,24 @@
+ 
+ stdenv.mkDerivation {
+   pname = "flips";
+-  version = "unstable-2020-10-02";
++  version = "unstable-2021-05-18";
+ 
+   src = fetchFromGitHub {
+     owner = "Alcaro";
+     repo = "Flips";
+-    rev = "5a3d2012b8ea53ae777c24b8ac4edb9a6bdb9761";
+-    sha256 = "1ksh9j1n5z8b78yd7gjxswndsqnb1azp84xk4rc0p7zq127l0fyy";
++    rev = "3476e5e46fc6f10df475f0cad1714358ba04c756";
++    sha256 = "0s13qrmqfmlb2vy0smpgw39vjkl8vzsmpzk52jnc9r7b4hisii39";
+   };
+ 
+   nativeBuildInputs = [ pkg-config wrapGAppsHook ];
+   buildInputs = [ gtk3 libdivsufsort ];
+   patches = [ ./use-system-libdivsufsort.patch ];
+   makeFlags = [ "PREFIX=${placeholder "out"}" ];
+-  buildPhase = "./make.sh";
++  buildPhase = ''
++    runHook preBuild
++    ./make.sh
++    runHook postBuild
++  '';
+ 
+   meta = with lib; {
+     description = "A patcher for IPS and BPS files";
