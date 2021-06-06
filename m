@@ -1,62 +1,34 @@
-From: "Luke Granger-Brown" <git@lukegb.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] tortoisehg: 5.6 -> 5.8
-Date: Sun, 06 Jun 2021 15:22:05 +0000
-Message-ID: <125961.patch.65a67517c9ce@nixpkgs.nixlore.dev>
-In-Reply-To: <125961@nixpkgs.nixlore.dev>
-References: <125961@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.vultr: 0.1.2 -> 1.0.1
+Date: Sun, 06 Jun 2021 15:23:16 +0000
+Message-ID: <125962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125961/commits/65a67517c9cea9768a05e0aacab8530ef4121b5e
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125962
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/tortoisehg/default.nix | 21 ++++++-------------
- 1 file changed, 6 insertions(+), 15 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 1.0.1
 
-diff --git a/pkgs/applications/version-management/tortoisehg/default.nix b/pkgs/applications/version-management/tortoisehg/default.nix
-index a0fa9318a13f..17cde4c8a540 100644
---- a/pkgs/applications/version-management/tortoisehg/default.nix
-+++ b/pkgs/applications/version-management/tortoisehg/default.nix
-@@ -1,25 +1,16 @@
- { lib, fetchurl, python3Packages
- , mercurial, qt5
--}@args:
-+}:
- let
-   tortoisehgSrc = fetchurl rec {
-     meta.name = "tortoisehg-${meta.version}";
--    meta.version = "5.6";
-+    meta.version = "5.8";
-     url = "https://www.mercurial-scm.org/release/tortoisehg/targz/tortoisehg-${meta.version}.tar.gz";
--    sha256 = "031bafj88wggpvw0lgvl0djhlbhs9nls9vzwvni8yn0m0bgzc9gr";
-+    sha256 = "154q7kyrdk045wx7rsblzx41k3wbvp2f40kzkxmiiaa5n35srsm3";
-   };
- 
--  tortoiseMercurial = (mercurial.override {
--    rustSupport = false;
--    re2Support = lib.versionAtLeast tortoisehgSrc.meta.version "5.8";
--  }).overridePythonAttrs (old: rec {
--    inherit (tortoisehgSrc.meta) version;
--    src = fetchurl {
--      url = "https://mercurial-scm.org/release/mercurial-${version}.tar.gz";
--      sha256 = "1hk2y30zzdnlv8f71kabvh0xi9c7qhp28ksh20vpd0r712sv79yz";
--    };
--    patches = [];
--  });
-+  # Extension point for when thg's mercurial is lagging behind mainline.
-+  tortoiseMercurial = mercurial;
- 
- in python3Packages.buildPythonApplication {
-     inherit (tortoisehgSrc.meta) name version;
-@@ -49,7 +40,7 @@ in python3Packages.buildPythonApplication {
-     meta = {
-       description = "Qt based graphical tool for working with Mercurial";
-       homepage = "https://tortoisehg.bitbucket.io/";
--      license = lib.licenses.gpl2;
-+      license = lib.licenses.gpl2Only;
-       platforms = lib.platforms.linux;
-       maintainers = with lib.maintainers; [ danbst ];
-     };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125962
+base-commit: c43e0f48735f2e839b656b7b1ec792babeed6a15
