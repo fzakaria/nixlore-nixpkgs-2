@@ -1,17 +1,21 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "est31" <est31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kaidan: init at 0.8.0
-Date: Sun, 06 Jun 2021 19:41:13 +0000
-Message-ID: <125884.c855451568@nixpkgs.nixlore.dev>
-In-Reply-To: <125884@nixpkgs.nixlore.dev>
-References: <125884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add the -a param to the docs
+Date: Sun, 06 Jun 2021 19:45:25 +0000
+Message-ID: <126001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125884#issuecomment-855451568
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126001
+X-GitHub-Login: est31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for the review.
+The patch utility does not understand git formatted patches.
+For text files, there is no problem, but binary files use a format patch doesn't understand.
 
-~I need to admit that A/V call functionality is broken in this build: `[...]`~ Works now.
+The -a param makes git diff put binary files into the patch in
+raw format that can be understood by the patch tool.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126001
+base-commit: dc8af36c452166046df5a30b668e79fbbee734c5
