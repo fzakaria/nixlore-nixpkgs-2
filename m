@@ -1,16 +1,16 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mercurial: fix build, improve extension support
-Date: Sun, 06 Jun 2021 15:22:00 +0000
-Message-ID: <125961@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mercurialFull: add support for experimental in-tree git extension
+Date: Sun, 06 Jun 2021 15:22:01 +0000
+Message-ID: <125961.patch.c83a5bce66b6@nixpkgs.nixlore.dev>
+In-Reply-To: <125961@nixpkgs.nixlore.dev>
+References: <125961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125961
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125961/commits/c83a5bce66b68e4ce4d9dfce3a9a45265418e15b
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 The git extension is bundled in-tree, similarly to the hg gui, but also
 requires pygit2. Enable it for mercurialFull, but don't bother with it
@@ -18,27 +18,55 @@ for the stock mercurial install.
 
 Alas, it doesn't (yet?) work on nixpkgs because it doesn't support
 octopus merges:
-```
-mercurial.error.ProgrammingError: git support can't handle octopus merges, found a commit with 16 parents :(
-```
+
+mercurial.error.ProgrammingError: git support can't handle octopus
+merges, found a commit with 16 parents :(
+
 I'm sure that commit is loved equally by all 16 parents.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125961
-base-commit: a5dba5c49692e092f2bbd50dd32ab9c58668f9d1
+ pkgs/applications/version-management/mercurial/default.nix | 7 ++++---
+ pkgs/top-level/all-packages.nix                            | 2 +-
+ 2 files changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
+index df58b2162fc1..b5609b584866 100644
+--- a/pkgs/applications/version-management/mercurial/default.nix
++++ b/pkgs/applications/version-management/mercurial/default.nix
+@@ -1,12 +1,13 @@
+ { lib, stdenv, fetchurl, fetchpatch, python3Packages, makeWrapper, gettext
+ , re2Support ? true
+ , rustSupport ? stdenv.hostPlatform.isLinux, rustPlatform
+-, guiSupport ? false, tk ? null
++, gitSupport ? false
++, guiSupport ? false, tk
+ , ApplicationServices
+ }:
+ 
+ let
+-  inherit (python3Packages) docutils python fb-re2;
++  inherit (python3Packages) docutils python fb-re2 pygit2;
+ 
+ in python3Packages.buildPythonApplication rec {
+   pname = "mercurial";
+@@ -42,7 +43,7 @@ in python3Packages.buildPythonApplication rec {
+   } else null;
+   cargoRoot = if rustSupport then "rust" else null;
+ 
+-  propagatedBuildInputs = lib.optional re2Support fb-re2;
++  propagatedBuildInputs = lib.optional re2Support fb-re2 ++ lib.optional gitSupport pygit2;
+   nativeBuildInputs = [ makeWrapper gettext ]
+     ++ lib.optionals rustSupport (with rustPlatform; [
+          cargoSetupHook
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bb12c3c8df11..d6ec5a409cb3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -25423,7 +25423,7 @@ in
+     inherit (darwin.apple_sdk.frameworks) ApplicationServices;
+   };
+ 
+-  mercurialFull = appendToName "full" (pkgs.mercurial.override { guiSupport = true; });
++  mercurialFull = appendToName "full" (pkgs.mercurial.override { guiSupport = true; gitSupport = true; });
+ 
+   merkaartor = libsForQt5.callPackage ../applications/misc/merkaartor { };
+ 
