@@ -1,33 +1,58 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Emacs packages updates and additions
-Date: Sun, 06 Jun 2021 07:58:05 +0000
-Message-ID: <125913@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] emacsPackages.tramp: 2.4.2 -> 2.5.0
+Date: Sun, 06 Jun 2021 07:58:06 +0000
+Message-ID: <125913.patch.e4866dca0a77@nixpkgs.nixlore.dev>
+In-Reply-To: <125913@nixpkgs.nixlore.dev>
+References: <125913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125913/commits/e4866dca0a77989431b4765107c28631cb44aa13
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/125913
-base-commit: fbfb79400a08bf754e32b4d4fc3f7d8f8055cf94
+ .../emacs/elisp-packages/tramp/default.nix    | 26 ++++++++++++++-----
+ 1 file changed, 19 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/tramp/default.nix b/pkgs/applications/editors/emacs/elisp-packages/tramp/default.nix
+index 237c05c5fa76..72dbf7a0f476 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/tramp/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/tramp/default.nix
+@@ -1,16 +1,28 @@
+-{ lib, stdenv, fetchurl, emacs, texinfo }:
++{ lib
++, stdenv
++, fetchurl
++, emacs
++, texinfo
++}:
+ 
+ stdenv.mkDerivation rec {
+-  name = "tramp-2.4.2";
++  pname = "tramp";
++  version = "2.5.0";
++
+   src = fetchurl {
+-    url = "mirror://gnu/tramp/${name}.tar.gz";
+-    sha256 = "082nwvi99y0bvpl1yhn4yjc8a613jh1pdck253lxn062lkcxxw61";
++    url = "mirror://gnu/tramp/${pname}-${version}.tar.gz";
++    sha256 = "sha256-w+6HJA8kFb75Z+7vM1zDnzOnkSSIXKnLVyCcEh+nMGY=";
+   };
+-  buildInputs = [ emacs texinfo ];
++
++  buildInputs = [
++    emacs
++    texinfo
++  ];
++
+   meta = {
+-    description = "Transparently access remote files from Emacs. Newer versions than built-in.";
+     homepage = "https://www.gnu.org/software/tramp";
++    description = "Transparently access remote files from Emacs. Newer versions than built-in.";
+     license = lib.licenses.gpl3Plus;
+-    platforms = lib.platforms.all;
++    inherit (emacs.meta) platforms;
+   };
+ }
