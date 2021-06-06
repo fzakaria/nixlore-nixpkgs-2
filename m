@@ -1,106 +1,40 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphene: fix nixos test
-Date: Sun, 06 Jun 2021 15:55:58 +0000
-Message-ID: <125959.c855420704@nixpkgs.nixlore.dev>
-In-Reply-To: <125959@nixpkgs.nixlore.dev>
-References: <125959@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] aws-sdk-cpp: propagate libraries
+Date: Sun, 06 Jun 2021 15:58:11 +0000
+Message-ID: <125969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125959#issuecomment-855420704
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125969
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125959` at c378107b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package failed to build:
+This change moves a few `buildInputs` to `propagatedBuildInputs`, to ensure
+that dependents of `aws-sdk-cpp` don't need to depend on transitive dependencies of `aws-sdk-cpp`
+to use the package.
 
-- gnome.gnome-todo <https://gist.github.com/4986089c3012aae7f8cd05292a5bb053>
+This appears to be happening in the case of a header-only library that wants to
+depend on `aws-sdk-cpp`.
 
-  30 packages built successfully:
+###### Things done
 
-- adapta-gtk-theme
-- chrome-gnome-shell
-- fcitx5-gtk
-- fcitx5-with-addons
-- gnome-hexgl
-- gnome.gnome-chess
-- gnome.gnome-control-center (gnome.gnome_control_center)
-- gnome.gnome-session (gnome.gnome_session)
-- gnome.gnome-shell (gnome.gnome_shell)
-- gnome.gnome-terminal (gnome.gnome_terminal)
-- gnome.gnome-tweaks (gnome.gnome-tweak-tool)
-- gnome.gpaste
-- gnome.mutter
-- gnome.pomodoro
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- graphene
-- gthree
-- gtk4
-- gtkmm4
-- gtksourceview5
-- helvum
-- kooha
-- libadwaita
-- megapixels
-- mousai
-- notejot
-- pantheon.elementary-session-settings
-- phoc
-- phosh
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
-
---------
-
-Result of `nixpkgs-review pr 125959` at c378107b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- gnome.gnome-todo <https://gist.github.com/c055f7d5deba9156d98b190a028a796a>
-
-  1 package skipped due to time constraints:
-
-- authenticator
-
-  33 packages built successfully:
-
-- adapta-gtk-theme
-- chrome-gnome-shell
-- fcitx5-gtk
-- fcitx5-with-addons
-- gnome-hexgl
-- gnome.gnome-chess
-- gnome.gnome-control-center (gnome.gnome_control_center)
-- gnome.gnome-session (gnome.gnome_session)
-- gnome.gnome-shell (gnome.gnome_shell)
-- gnome.gnome-terminal (gnome.gnome_terminal)
-- gnome.gnome-tweaks (gnome.gnome-tweak-tool)
-- gnome.gpaste
-- gnome.mutter
-- gnome.pomodoro
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.night-theme-switcher
-- gnomeExtensions.system-monitor
-- graphene
-- gthree
-- gtk4
-- gtkmm4
-- gtksourceview5
-- helvum
-- kooha
-- libadwaita
-- megapixels
-- mousai
-- notejot
-- pantheon.elementary-session-settings
-- phoc
-- phosh
-- wrapGAppsHook4
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/125969
+base-commit: 3e0d605d56fed5709fbf01fcc2ebc45de70bacf5
