@@ -1,38 +1,39 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exploitdb: 2021-06-03 -> 2021-06-05
-Date: Sun, 06 Jun 2021 08:05:09 +0000
-Message-ID: <125914.patch.47371be95b59@nixpkgs.nixlore.dev>
-In-Reply-To: <125914@nixpkgs.nixlore.dev>
-References: <125914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlangR21: 21.3.8.23 -> 21.3.8.24
+Date: Sun, 06 Jun 2021 08:11:42 +0000
+Message-ID: <125912.c855358542@nixpkgs.nixlore.dev>
+In-Reply-To: <125912@nixpkgs.nixlore.dev>
+References: <125912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125914/commits/47371be95b595923c6c3d2736e2ed339a8457f0c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125912#issuecomment-855358542
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/exploitdb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 125912` at 292122bb run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/security/exploitdb/default.nix b/pkgs/tools/security/exploitdb/default.nix
-index e32386acbb2d..a1e43618346b 100644
---- a/pkgs/tools/security/exploitdb/default.nix
-+++ b/pkgs/tools/security/exploitdb/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "exploitdb";
--  version = "2021-06-03";
-+  version = "2021-06-05";
- 
-   src = fetchFromGitHub {
-     owner = "offensive-security";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-a2x9Hfo39VeaMsio9VbOPe5hr2xLjmAzlSNUWtaXG6A=";
-+    sha256 = "sha256-91BJ0rgR9pP4rlLz38Tug0Cd5s7WajgdxA7Dtm4Pre0=";
-   };
- 
-   installPhase = ''
+  1 package failed to build:
+
+- wings <https://gist.github.com/fda25db62562ac9e86828013af6fd8c7>
+
+  3 packages built successfully:
+
+- erlangR21
+- lfe (lfe_1_3)
+- yaws
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 125912` at 292122bb run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- erlangR21
+- lfe (lfe_1_3)
+- wings
+- yaws
