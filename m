@@ -1,21 +1,37 @@
-From: "RonanMacF" <RonanMacF@users.noreply.github.com>
+From: "SeraphyBR" <SeraphyBR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.vim-colorschemes: Fix source hash
-Date: Sun, 06 Jun 2021 14:18:46 +0000
-Message-ID: <125603.c855406753@nixpkgs.nixlore.dev>
-In-Reply-To: <125603@nixpkgs.nixlore.dev>
-References: <125603@nixpkgs.nixlore.dev>
+Subject: Update vimix-gtk-themes and install all theme variants
+Date: Sun, 06 Jun 2021 14:19:14 +0000
+Message-ID: <125954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125603#issuecomment-855406753
-X-GitHub-Login: RonanMacF
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125954
+X-GitHub-Login: SeraphyBR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @RonanMacF
-> 
-> > No problem I can provide that, there was been multiple revisions since then. Any recommendations on how I could find it and the exact location of the tarball to provide?
-> 
-> Cool, could you make a tarball of `/nix/store/2r0hrjgnhb8nyf5zh0gn8xwyqxazrg9f-source`?
+###### Checklist
 
-Hey, that doesn't appear in `/nix/store` strangely.
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+`nix search` name: vimix-gtk-themes
+
+current version: 2020-11-28
+desired version: 2021-04-25
+
+###### Notify maintainers
+
+maintainers: @romildo
+
+###### Note for maintainers
+
+the install Phase currently doesn't install all the variations of the theme, only the "doder",
+you must pass the parameter "-a" or "--all" to "./install.sh"
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/125954
