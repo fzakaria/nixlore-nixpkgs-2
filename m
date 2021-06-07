@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] azuredatastudio: 1.17.1 -> 1.20.0
-Date: Wed, 02 Jun 2021 16:05:09 +0000
-Message-ID: <93292.c853154383@nixpkgs.nixlore.dev>
-In-Reply-To: <93292@nixpkgs.nixlore.dev>
-References: <93292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add buildFontPackage with test
+Date: Mon, 07 Jun 2021 13:57:30 +0000
+Message-ID: <93533.c855952857@nixpkgs.nixlore.dev>
+In-Reply-To: <93533@nixpkgs.nixlore.dev>
+References: <93533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93292#issuecomment-853154383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/93533#issuecomment-855952857
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
