@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh plugins: use omz-compatible paths
-Date: Fri, 04 Jun 2021 14:03:00 +0000
-Message-ID: <101007.c854747780@nixpkgs.nixlore.dev>
-In-Reply-To: <101007@nixpkgs.nixlore.dev>
-References: <101007@nixpkgs.nixlore.dev>
+Subject: Re: Package Activity journal for Zeitgeist
+Date: Mon, 07 Jun 2021 12:58:07 +0000
+Message-ID: <100580.c855902612@nixpkgs.nixlore.dev>
+In-Reply-To: <100580@nixpkgs.nixlore.dev>
+References: <100580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101007#issuecomment-854747780
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100580#issuecomment-855902612
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
