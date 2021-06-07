@@ -1,38 +1,54 @@
-From: "asfishman" <asfishman@users.noreply.github.com>
+From: "asfishman" <54334984+asfishman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openblas: 0.3.13 -> 0.3.15
-Date: Mon, 07 Jun 2021 19:15:32 +0000
-Message-ID: <126114@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openblas: 0.3.13 -> 0.3.15
+Date: Mon, 07 Jun 2021 19:15:33 +0000
+Message-ID: <126114.patch.492c3c84c0c8@nixpkgs.nixlore.dev>
+In-Reply-To: <126114@nixpkgs.nixlore.dev>
+References: <126114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126114
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126114/commits/492c3c84c0c8f299438ccfb942eb029c682a4b4f
 X-GitHub-Login: asfishman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Openblas version 0.3.13 and 0.3.14 fails to properly identify the architecture on some ARMV8 systems. This is documented in the openblas change log for version 0.3.15 as a bugfix for ARM64 archs: https://github.com/xianyi/OpenBLAS/blob/v0.3.15/Changelog.txt#L40
-
-The fix changelog note reads:
-
-> fixed a segmentation fault in DYNAMIC_ARCH builds (reappeared in 0.3.14) 
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] Ubuntu 18.04 multiuser nixpkgs
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126114
-base-commit: f63332768e57b6d04625e1c930a51185b69ee067
+ .../libraries/science/math/openblas/default.nix  | 16 ++--------------
+ 1 file changed, 2 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
+index f464a755f6e4..3c76ec9d799b 100644
+--- a/pkgs/development/libraries/science/math/openblas/default.nix
++++ b/pkgs/development/libraries/science/math/openblas/default.nix
+@@ -116,7 +116,7 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "openblas";
+-  version = "0.3.13";
++  version = "0.3.15";
+ 
+   outputs = [ "out" "dev" ];
+ 
+@@ -124,21 +124,9 @@ stdenv.mkDerivation rec {
+     owner = "xianyi";
+     repo = "OpenBLAS";
+     rev = "v${version}";
+-    sha256 = "14jxh0v3jfbw4mfjx4mcz4dd51lyq7pqvh9k8dg94539ypzjr2lj";
++    sha256 = "1qjr02cqncv20abdp1yzr55n7smhx6h9chqvb0xbp18byynvj87w";
+   };
+ 
+-  # apply https://github.com/xianyi/OpenBLAS/pull/3060 to fix a crash on arm
+-  # remove this when updating to 0.3.14 or newer
+-  patches = [
+-    (fetchpatch {
+-      name = "label-get_cpu_ftr-as-volatile.patch";
+-      url = "https://github.com/xianyi/OpenBLAS/commit/6fe0f1fab9d6a7f46d71d37ebb210fbf56924fbc.diff";
+-      sha256 = "06gwh73k4sas1ap2fi3jvpifbjkys2vhmnbj4mzrsvj279ljsfdk";
+-    })
+-  ];
+-
+-  inherit blas64;
+-
+   # Some hardening features are disabled due to sporadic failures in
+   # OpenBLAS-based programs. The problem may not be with OpenBLAS itself, but
+   # with how these flags interact with hardening measures used downstream.
