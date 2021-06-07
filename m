@@ -1,63 +1,43 @@
-From: "lunik1" <ch.gpg@themaw.xyz>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] libretro.ppsspp: update to v1.11 and fix build againt ffmpeg 4.4
-Date: Mon, 07 Jun 2021 07:50:15 +0000
-Message-ID: <126048.patch.e3f7168d8663@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] gitlab: add Gemfile fix to update script
+Date: Mon, 07 Jun 2021 07:50:16 +0000
+Message-ID: <126048.patch.8418b1397c3a@nixpkgs.nixlore.dev>
 In-Reply-To: <126048@nixpkgs.nixlore.dev>
 References: <126048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126048/commits/e3f7168d86631a5687b3e9a96ade2628efe9b086
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126048/commits/8418b1397c3aaff9b7da5ee1bab61b366a441259
 X-GitHub-Login: evenbrenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a5a5088eae8955bc781f240af54880fa78232a2f)
----
- pkgs/misc/emulators/retroarch/cores.nix | 25 +++++++++++++++++--------
- 1 file changed, 17 insertions(+), 8 deletions(-)
+Since some GitLab versions, we need to remove the mail-smtp-pool
+dependency from the Gemfile, or do other modifications.
+Let's add those changes, that will probably be needed in the next
+version as well, to the update script.
 
-diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
-index 887e79999ca1..7153c378f8a3 100644
---- a/pkgs/misc/emulators/retroarch/cores.nix
-+++ b/pkgs/misc/emulators/retroarch/cores.nix
-@@ -1,6 +1,6 @@
--{ lib, stdenv, fetchgit, fetchFromGitHub, fetchFromGitLab, fetchpatch, cmake, pkg-config, makeWrapper, python27, python37, retroarch
-+{ lib, stdenv, fetchgit, fetchFromGitHub, fetchFromGitLab, fetchpatch, cmake, pkg-config, makeWrapper, python27, python3, retroarch
- , alsaLib, fluidsynth, curl, hidapi, libGLU, gettext, glib, gtk2, portaudio, SDL, SDL_net, SDL2, SDL2_image, libGL
--, ffmpeg_3, pcre, libevdev, libpng, libjpeg, libzip, udev, libvorbis, snappy, which, hexdump
-+, ffmpeg, pcre, libevdev, libpng, libjpeg, libzip, udev, libvorbis, snappy, which, hexdump
- , miniupnpc, sfml, xorg, zlib, nasm, libpcap, boost, icu, openssl
- , buildPackages }:
+(cherry picked from commit 0c8f5b7b4494316b75e54a9ce1471c142748468d)
+---
+ pkgs/applications/version-management/gitlab/update.py | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/version-management/gitlab/update.py b/pkgs/applications/version-management/gitlab/update.py
+index 993dad08ec6e..301589c532f3 100755
+--- a/pkgs/applications/version-management/gitlab/update.py
++++ b/pkgs/applications/version-management/gitlab/update.py
+@@ -131,9 +131,11 @@ def update_rubyenv():
+     data = _get_data_json()
+     rev = data['rev']
  
-@@ -831,15 +831,24 @@ in with lib.licenses;
+-    for fn in ['Gemfile.lock', 'Gemfile']:
+-        with open(rubyenv_dir / fn, 'w') as f:
+-            f.write(repo.get_file(fn, rev))
++    with open(rubyenv_dir / 'Gemfile.lock', 'w') as f:
++        f.write(repo.get_file('Gemfile.lock', rev))
++    with open(rubyenv_dir / 'Gemfile', 'w') as f:
++        original = repo.get_file('Gemfile', rev)
++        f.write(re.sub(r".*mail-smtp_pool.*", "", original))
  
-   ppsspp = mkLibRetroCore {
-     core = "ppsspp";
--    src = fetchgit {
--      url = "https://github.com/hrydgard/ppsspp";
--      rev = "bf1777f7d3702e6a0f71c7ec1fc51976e23c2327";
--      sha256 = "17sym0vk72lzbh9a1501mhw98c78x1gq7k1fpy69nvvb119j37wa";
-+    src = fetchFromGitHub {
-+      owner = "hrydgard";
-+      repo = "ppsspp";
-+      rev = "v1.11";
-+      fetchSubmodules = true;
-+      sha256 = "sha256-vfp/vacIItlPP5dR7jzDT7oOUNFnjvvdR46yi79EJKU=";
-     };
-+    patches = [
-+      (fetchpatch {
-+        name = "fix_ffmpeg_4.4.patch";  # to be removed with next release
-+        url = "https://patch-diff.githubusercontent.com/raw/hrydgard/ppsspp/pull/14176.patch";
-+        sha256 = "sha256-ecDoOydaLfL6+eFpahcO1TnRl866mZZVHlr6Qrib1mo=";
-+      })
-+    ];
-     description = "ppsspp libretro port";
-     license = gpl2;
--    extraNativeBuildInputs = [ cmake pkg-config ];
--    extraBuildInputs = [ libGLU libGL libzip ffmpeg_3 python37 snappy xorg.libX11 ];
-+    extraNativeBuildInputs = [ cmake pkg-config python3 ];
-+    extraBuildInputs = [ libGLU libGL libzip ffmpeg snappy xorg.libX11 ];
-     makefile = "Makefile";
-     cmakeFlags = [ "-DLIBRETRO=ON -DUSE_SYSTEM_FFMPEG=ON -DUSE_SYSTEM_SNAPPY=ON -DUSE_SYSTEM_LIBZIP=ON -DOpenGL_GL_PREFERENCE=GLVND" ];
-     postBuild = "mv lib/ppsspp_libretro${stdenv.hostPlatform.extensions.sharedLibrary} ppsspp_libretro${stdenv.hostPlatform.extensions.sharedLibrary}";
+     subprocess.check_output(['bundle', 'lock'], cwd=rubyenv_dir)
+     subprocess.check_output(['bundix'], cwd=rubyenv_dir)
