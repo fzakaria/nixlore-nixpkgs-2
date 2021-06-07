@@ -1,34 +1,44 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openimagedenoise: 1.3.0 -> 1.4.0
-Date: Mon, 07 Jun 2021 11:10:29 +0000
-Message-ID: <126055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openimagedenoise: 1.3.0 -> 1.4.0
+Date: Mon, 07 Jun 2021 11:10:30 +0000
+Message-ID: <126055.patch.4317137dc88c@nixpkgs.nixlore.dev>
+In-Reply-To: <126055@nixpkgs.nixlore.dev>
+References: <126055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126055/commits/4317137dc88cef5d83798022a21b3feab24ae1db
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126055
-base-commit: 41387135ddb01d84049d1931292cacabbde54a34
+ pkgs/development/libraries/openimagedenoise/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openimagedenoise/default.nix b/pkgs/development/libraries/openimagedenoise/default.nix
+index 61ffdcbb5cac..6547c321db70 100644
+--- a/pkgs/development/libraries/openimagedenoise/default.nix
++++ b/pkgs/development/libraries/openimagedenoise/default.nix
+@@ -2,12 +2,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "openimagedenoise";
+-  version = "1.3.0";
++  version = "1.4.0";
+ 
+   # The release tarballs include pretrained weights, which would otherwise need to be fetched with git-lfs
+   src = fetchzip {
+     url = "https://github.com/OpenImageDenoise/oidn/releases/download/v${version}/oidn-${version}.src.tar.gz";
+-    sha256 = "sha256-ls0F2D5pC+wqhQn1Zh8m8Q/KoK7rAkhKatTY9k+letQ=";
++    sha256 = "sha256-UsiZT3ufRVo1BQ/md/A3CXpUfMPrJR1DhZg9hrjOG2A=";
+   };
+ 
+   nativeBuildInputs = [ cmake python3 ispc ];
+@@ -19,5 +19,6 @@ stdenv.mkDerivation rec {
+     license = licenses.asl20;
+     maintainers = [ maintainers.leshainc ];
+     platforms = platforms.unix;
++    changelog = "https://github.com/OpenImageDenoise/oidn/blob/v${version}/CHANGELOG.md";
+   };
+ }
