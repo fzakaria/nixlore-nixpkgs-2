@@ -1,31 +1,35 @@
 From: "Sage Raflik" <neonfuz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] dwm: added neonfuz as maintainer
-Date: Mon, 07 Jun 2021 22:08:28 +0000
-Message-ID: <126126.patch.2926161c759e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dwm: restored config patch interface
+Date: Mon, 07 Jun 2021 22:08:29 +0000
+Message-ID: <126126.patch.eb69927c9939@nixpkgs.nixlore.dev>
 In-Reply-To: <126126@nixpkgs.nixlore.dev>
 References: <126126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126126/commits/2926161c759ee3cd4e8b601892888331c74a11e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126126/commits/eb69927c99394e538e3876795628a4a5031a2732
 X-GitHub-Login: neonfuz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/dwm/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/window-managers/dwm/default.nix b/pkgs/applications/window-managers/dwm/default.nix
-index 2c3ed2e47e88..088581b67013 100644
---- a/pkgs/applications/window-managers/dwm/default.nix
-+++ b/pkgs/applications/window-managers/dwm/default.nix
-@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
-       tags.
-     '';
-     license = licenses.mit;
--    maintainers = with maintainers; [ viric ];
-+    maintainers = with maintainers; [ viric neonfuz ];
-     platforms = platforms.all;
-   };
- }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0d45fa4e5e1f..4ffef6882d66 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23093,7 +23093,11 @@ in
+ 
+   dwl = callPackage ../applications/window-managers/dwl { };
+ 
+-  dwm = callPackage ../applications/window-managers/dwm { };
++  dwm = callPackage ../applications/window-managers/dwm {
++    # dwm is configured entirely through source modification. Allow users to
++    # specify patches through nixpkgs.config.dwm.patches
++    patches = config.dwm.patches or [];
++  };
+ 
+   dwmblocks = callPackage ../applications/misc/dwmblocks { };
+ 
