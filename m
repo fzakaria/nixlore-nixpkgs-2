@@ -1,58 +1,19 @@
-From: "c0d33p" <c0d33p@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: GNS3 needs to setcap on ubridge
-Date: Mon, 07 Jun 2021 18:13:19 +0000
-Message-ID: <102536.c856153778@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jun 2021 20:17:52 +0000
+Message-ID: <102536.c856226228@nixpkgs.nixlore.dev>
 In-Reply-To: <102536@nixpkgs.nixlore.dev>
 References: <102536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102536#issuecomment-856153778
-X-GitHub-Login: c0d33p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/102536#issuecomment-856226228
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> security.wrappers seems to be able to provide this functionality.
-> 
-> https://github.com/NixOS/nixpkgs/blob/nixos-20.09/nixos/modules/security/wrappers/default.nix
-> 
-> just got work out how to intergrate this with a running system?
+Quick FYI here (apparently I did subscribe to this issue at some point):
 
-Hi, I'm facing similar problem, as in my local computer I'm unable to run this command:
-```bash
-sudo setcap cap_net_admin,cap_net_raw=ep /run/current-system/sw/bin/ubridge
-```
-As it throws:
-``` 
-Failed to set capabilities on file `/run/current-system/sw/bin/ubridge' (Invalid argument)
-```
-
- I have found this example by @imuli
-```nix
-security.wrappers.dumpcap = {
-  source = "${wireshark}/bin/dumpcap";
-  capabilities = "cap_net_raw+p";
-  owner = "root";
-  group = "wireshark";
-  permissions = "u+rx,g+x";
-};
-```
-
-Dear Imuli, could you please have a look on this issue as well?
-Is there a possibility to write a wrapper for ubridge in order to apply the elevated permission for the path above?
-
-EDIT:
-I have created this overrideAttr:
-```nix
-    (gns3-gui.overrideAttrs (oldAttrs: rec {
-      security.wrapper.ubridge = {
-        source = "${ubridge}/bin/ubridge";
-        capabilities = "cap_net_admin,cap_net_raw=ep";
-        owner = "root";
-        group = "ubridge";
-        permission = "u+rx,g+x";
-      };
-    }))
-```
-
-However, it's not possible to run this code.
+1) What is really required for this issue is a proper NixOS module for `gns3-server` (I once had a local draft back when I played around with it but never got around to cleaning it up for Nixpkgs).
+2) `security.wrapper` is a NixOS option and only works inside a NixOS configuration (the new binary will then be located at `/run/wrappers/bin/ubridge`). There is no way to implement this in the `ubridge` package as Nix cannot allow this for security reasons.
+3) `gns3-server` reads a configuration file (https://docs.gns3.com/docs/using-gns3/administration/gns3-server-configuration-file/) that can refer to the correct binary (via `ubridge_path` in this case).
