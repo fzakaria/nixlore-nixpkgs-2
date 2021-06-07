@@ -1,48 +1,87 @@
-From: "seb314" <seb314@users.noreply.github.com>
+From: =?utf-8?q?Mustafa_=C3=87al=C4=B1=C5=9Fkan?= <musfay@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] matrix-commander: gpl3Only => gpl3Plus & unstable-2021-04-18 -> unstable-2021-05-26 (#125700)
-Date: Mon, 07 Jun 2021 22:55:01 +0000
-Message-ID: <126132.patch.e1d945b31551@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] bootiso: init at 4.2.0
+Date: Mon, 07 Jun 2021 22:55:02 +0000
+Message-ID: <126132.patch.483f12565999@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/e1d945b31551fc6b60067903cc64fe7e8ffa2f9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/483f1256599943c868d06869f1887712af70c25b
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../instant-messengers/matrix-commander/default.nix       | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/tools/cd-dvd/bootiso/default.nix | 48 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  2 ++
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/tools/cd-dvd/bootiso/default.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix b/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
-index 71f98bc08a6e..2ebf762c418b 100644
---- a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/tools/cd-dvd/bootiso/default.nix b/pkgs/tools/cd-dvd/bootiso/default.nix
+new file mode 100644
+index 000000000000..e6a902488599
+--- /dev/null
++++ b/pkgs/tools/cd-dvd/bootiso/default.nix
+@@ -0,0 +1,48 @@
++{ lib
++, stdenvNoCC
++, fetchFromGitHub
++, bash
++, makeWrapper
++, bc
++, jq
++, wimlib
++, file
++, syslinux
++, busybox
++, gnugrep # We can't use busybox's 'grep' as it doesn't support perl '-P' expressions.
++}:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "bootiso";
++  version = "4.2.0";
++
++  src = fetchFromGitHub {
++    owner = "jsamr";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "1l09d543b73r0wbpsj5m6kski8nq48lbraq1myxhidkgl3mm3d5i";
++  };
++
++  strictDeps = true;
++  buildInputs = [ bash ];
++  nativeBuildInputs = [ makeWrapper ];
++  postPatch = ''
++    patchShebangs --host bootiso
++  '';
++
++  makeFlags = [ "prefix=${placeholder "out"}" ];
++
++  postInstall = ''
++    wrapProgram $out/bin/bootiso \
++      --prefix PATH : ${lib.makeBinPath [ bc jq wimlib file syslinux gnugrep busybox ]} \
++      --prefix BOOTISO_SYSLINUX_LIB_ROOT : ${syslinux}/share/syslinux
++  '';
++
++  meta = with lib; {
++    description = "Script for securely creating a bootable USB device from one image file";
++    homepage = "https://github.com/jsamr/bootiso";
++    license = licenses.gpl3;
++    maintainers = with maintainers; [ musfay ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6256417cb450..ffbfb108c9db 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1904,6 +1904,8 @@ in
  
- stdenv.mkDerivation {
-   pname = "matrix-commander";
--  version = "unstable-2021-04-18";
-+  version = "unstable-2021-05-26";
+   blur-effect = callPackage ../tools/graphics/blur-effect { };
  
-   src = fetchFromGitHub {
-     owner = "8go";
-     repo = "matrix-commander";
--    rev = "3e89a5f4c98dd191880ae371cc63eb9282d7d91f";
--    sha256 = "08nwwszp1kv5b7bgf6mmfn42slxkyhy98x18xbn4pglc4bj32iql";
-+    rev = "06b4738bc74ee86fb3ac88c04b8230abf82e7421";
-+    sha256 = "1skpq3xfnz11m298qnsw68xv391p5qg47flagzsk86pnzi841vc1";
-   };
++  bootiso = callPackage ../tools/cd-dvd/bootiso { };
++
+   butane = callPackage ../development/tools/butane { };
  
-   buildInputs = [
-@@ -35,7 +35,7 @@ stdenv.mkDerivation {
-   meta = with lib; {
-     description = "Simple but convenient CLI-based Matrix client app for sending and receiving";
-     homepage = "https://github.com/8go/matrix-commander";
--    license = licenses.gpl3Only;
-+    license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.seb314 ];
-   };
+   charles = charles4;
