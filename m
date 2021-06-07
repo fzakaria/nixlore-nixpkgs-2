@@ -1,92 +1,133 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] nixos/wireless: make wireless.interfaces mandatory
-Date: Mon, 07 Jun 2021 22:56:38 +0000
-Message-ID: <126132.patch.f47f003719c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] nixos/test-driver: Run commands with error handling
+Date: Mon, 07 Jun 2021 22:56:39 +0000
+Message-ID: <126132.patch.e44c310a352b@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/f47f003719c73e765cf4338a5540e2fb08c1fd6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/e44c310a352b874633be82caed9df0dcfbc6040a
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the only way to solve issue #101963, for now.
----
- nixos/doc/manual/release-notes/rl-2105.xml    |  9 +++++++
- .../services/networking/wpa_supplicant.nix    | 27 +++++++------------
- 2 files changed, 19 insertions(+), 17 deletions(-)
+Bash's standard behavior of not propagating non-zero exit codes
+through a pipeline is unexpected and almost universally
+unwanted. Default to setting `pipefail` for the command being run;
+it can still be turned off by prefixing the pipeline with
+`set +o pipefail` if needed.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
-index 54abbb6e38e4..bdc2386f24c8 100644
---- a/nixos/doc/manual/release-notes/rl-2105.xml
-+++ b/nixos/doc/manual/release-notes/rl-2105.xml
-@@ -181,6 +181,15 @@
-     <para>GNOME desktop environment was upgraded to 40, see the release notes for <link xlink:href="https://help.gnome.org/misc/release-notes/40.0/">40.0</link> and <link xlink:href="https://help.gnome.org/misc/release-notes/3.38/">3.38</link>. The <code>gnome3</code> attribute set has been renamed to <code>gnome</code> and so have been the NixOS options.</para>
-    </listitem>
+Also, set `errexit` and `nonunset` options to make the first command
+of consecutive commands separated by `;` fail, and disallow
+dereferencing unset variables respectively.
+---
+ .../development/writing-nixos-tests.xml       | 25 +++++++++++++++++--
+ nixos/lib/test-driver/test-driver.py          |  2 +-
+ nixos/tests/docker-tools.nix                  |  6 ++---
+ nixos/tests/wiki-js.nix                       |  6 ++---
+ 4 files changed, 30 insertions(+), 9 deletions(-)
+
+diff --git a/nixos/doc/manual/development/writing-nixos-tests.xml b/nixos/doc/manual/development/writing-nixos-tests.xml
+index 32321deeddf9..e372c66410de 100644
+--- a/nixos/doc/manual/development/writing-nixos-tests.xml
++++ b/nixos/doc/manual/development/writing-nixos-tests.xml
+@@ -274,8 +274,29 @@ start_all()
+     </term>
+     <listitem>
+      <para>
+-      Execute a shell command, raising an exception if the exit status is not
+-      zero, otherwise returning the standard output.
++      Execute a shell command, raising an exception if the exit status
++      is not zero, otherwise returning the standard output. Commands
++      are run with <literal>set -euo pipefail</literal> set:
++      <itemizedlist>
++        <listitem>
++          <para>
++            If several commands are separated by <literal>;</literal>
++            and one fails, the command as a whole will fail.
++          </para>
++        </listitem>
++        <listitem>
++          <para>
++            For pipelines, the last non-zero exit status will be
++            returned (if there is one, zero will be returned
++            otherwise).
++          </para>
++        </listitem>
++        <listitem>
++          <para>
++            Dereferencing unset variables fail the command.
++          </para>
++        </listitem>
++      </itemizedlist>
+      </para>
+     </listitem>
+    </varlistentry>
+diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+index e0e8b0fb71f4..ab739ce3222f 100644
+--- a/nixos/lib/test-driver/test-driver.py
++++ b/nixos/lib/test-driver/test-driver.py
+@@ -441,7 +441,7 @@ class Machine:
+     def execute(self, command: str) -> Tuple[int, str]:
+         self.connect()
  
-+   <listitem>
-+    <para>
-+     Enabling wireless networking now requires specifying at least one network
-+     interface using <xref linkend="opt-networking.wireless.interfaces"/>.
-+     This is to avoid a race condition with the card initialisation (see
-+     <link xlink:href="https://github.com/NixOS/nixpkgs/issues/101963">issue
-+     #101963</link> for more information).
-+    </para>
-+   </listitem>
-    <listitem>
-     <para>
-      If you are using <option>services.udev.extraRules</option> to assign
-diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index 8a0685c3d96b..d9308b37064a 100644
---- a/nixos/modules/services/networking/wpa_supplicant.nix
-+++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -40,8 +40,7 @@ in {
-         default = [];
-         example = [ "wlan0" "wlan1" ];
-         description = ''
--          The interfaces <command>wpa_supplicant</command> will use. If empty, it will
--          automatically use all wireless interfaces.
-+          The interfaces <command>wpa_supplicant</command> will use.
-         '';
-       };
+-        out_command = "( {} ); echo '|!=EOF' $?\n".format(command)
++        out_command = "( set -euo pipefail; {} ); echo '|!=EOF' $?\n".format(command)
+         self.shell.send(out_command.encode())
  
-@@ -220,7 +219,14 @@ in {
-   };
+         output = ""
+diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
+index 831ef2fb77ad..4c3c26980aa2 100644
+--- a/nixos/tests/docker-tools.nix
++++ b/nixos/tests/docker-tools.nix
+@@ -23,15 +23,15 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+     with subtest("includeStorePath"):
+         with subtest("assumption"):
+             docker.succeed("${examples.helloOnRoot} | docker load")
+-            docker.succeed("set -euo pipefail; docker run --rm hello | grep -i hello")
++            docker.succeed("docker run --rm hello | grep -i hello")
+             docker.succeed("docker image rm hello:latest")
+         with subtest("includeStorePath = false; breaks example"):
+             docker.succeed("${examples.helloOnRootNoStore} | docker load")
+-            docker.fail("set -euo pipefail; docker run --rm hello | grep -i hello")
++            docker.fail("docker run --rm hello | grep -i hello")
+             docker.succeed("docker image rm hello:latest")
+         with subtest("includeStorePath = false; works with mounted store"):
+             docker.succeed("${examples.helloOnRootNoStore} | docker load")
+-            docker.succeed("set -euo pipefail; docker run --rm --volume ${builtins.storeDir}:${builtins.storeDir}:ro hello | grep -i hello")
++            docker.succeed("docker run --rm --volume ${builtins.storeDir}:${builtins.storeDir}:ro hello | grep -i hello")
+             docker.succeed("docker image rm hello:latest")
  
-   config = mkIf cfg.enable {
--    assertions = flip mapAttrsToList cfg.networks (name: cfg: {
-+    assertions = [
-+      { assertion = cfg.interfaces != [];
-+        message = ''
-+          No network interfaces for wpa_supplicant have been configured.
-+          Please, specify at least one using networking.wireless.interfaces.
-+        '';
-+      }
-+    ] ++ flip mapAttrsToList cfg.networks (name: cfg: {
-       assertion = with cfg; count (x: x != null) [ psk pskRaw auth ] <= 1;
-       message = ''options networking.wireless."${name}".{psk,pskRaw,auth} are mutually exclusive'';
-     });
-@@ -255,20 +261,7 @@ in {
-         then echo >&2 "<3>/etc/wpa_supplicant.conf present but ignored. Generated ${configFile} is used instead."
-         fi
-         iface_args="-s -u -D${cfg.driver} ${configStr}"
--        ${if ifaces == [] then ''
--          for i in $(cd /sys/class/net && echo *); do
--            DEVTYPE=
--            UEVENT_PATH=/sys/class/net/$i/uevent
--            if [ -e "$UEVENT_PATH" ]; then
--              source "$UEVENT_PATH"
--              if [ "$DEVTYPE" = "wlan" -o -e /sys/class/net/$i/wireless ]; then
--                args+="''${args:+ -N} -i$i $iface_args"
--              fi
--            fi
--          done
--        '' else ''
--          args="${concatMapStringsSep " -N " (i: "-i${i} $iface_args") ifaces}"
--        ''}
-+        args="${concatMapStringsSep " -N " (i: "-i${i} $iface_args") ifaces}"
-         exec wpa_supplicant $args
-       '';
-     };
+     with subtest("Ensure Docker images use a stable date by default"):
+diff --git a/nixos/tests/wiki-js.nix b/nixos/tests/wiki-js.nix
+index 9aa87d15366b..783887d2dcaa 100644
+--- a/nixos/tests/wiki-js.nix
++++ b/nixos/tests/wiki-js.nix
+@@ -119,7 +119,7 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : {
+ 
+     with subtest("Setup"):
+         result = machine.succeed(
+-            "set -o pipefail; curl -sSf localhost:3000/finalize -X POST -d "
++            "curl -sSf localhost:3000/finalize -X POST -d "
+             + "@${payloads.finalize} -H 'Content-Type: application/json' "
+             + "| jq .ok | xargs echo"
+         )
+@@ -132,7 +132,7 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : {
+ 
+     with subtest("Base functionality"):
+         auth = machine.succeed(
+-            "set -o pipefail; curl -sSf localhost:3000/graphql -X POST "
++            "curl -sSf localhost:3000/graphql -X POST "
+             + "-d @${payloads.login} -H 'Content-Type: application/json' "
+             + "| jq '.[0].data.authentication.login.jwt' | xargs echo"
+         ).strip()
+@@ -140,7 +140,7 @@ import ./make-test-python.nix ({ pkgs, lib, ...} : {
+         assert auth
+ 
+         create = machine.succeed(
+-            "set -o pipefail; curl -sSf localhost:3000/graphql -X POST "
++            "curl -sSf localhost:3000/graphql -X POST "
+             + "-d @${payloads.content} -H 'Content-Type: application/json' "
+             + f"-H 'Authorization: Bearer {auth}' "
+             + "| jq '.[0].data.pages.create.responseResult.succeeded'|xargs echo"
