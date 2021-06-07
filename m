@@ -1,23 +1,39 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/functions/debug: convert to CommonMark
-Date: Mon, 07 Jun 2021 01:23:32 +0000
-Message-ID: <125957.rc646219663@nixpkgs.nixlore.dev>
-In-Reply-To: <125957.patch.fbfdc8fc0b9a@nixpkgs.nixlore.dev>
-References: <125957@nixpkgs.nixlore.dev> <125957.patch.fbfdc8fc0b9a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nvimpager: 0.9 -> 0.10
+Date: Mon, 07 Jun 2021 01:25:13 +0000
+Message-ID: <126027.c855514010@nixpkgs.nixlore.dev>
+In-Reply-To: <126027@nixpkgs.nixlore.dev>
+References: <126027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125957#discussion_r646219663
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126027#issuecomment-855514010
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/functions/debug.section.md b/doc/functions/debug.section.md
-> @@ -0,0 +1,5 @@
-> +# Debugging Nix Expressions {#sec-debug}
-> +
-> +Nix is a unityped, dynamic language, this means every value can potentially appear anywhere. Since it is also non-strict, evaluation order and what ultimately is evaluated might surprise you. Therefore it is important to be able to debug nix expressions.
-> +
-> +In the `lib/debug.nix` file you will find a number of functions that help (pretty-)printing values while evaluation is runnnig. You can even specify how deep these values should be printed recursively, and transform them on the fly. Please consult the docstrings in `lib/debug.nix` for usage information.
+Result of `nixpkgs-review pr 126027` at 5175b549 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-runnnig
+  1 package built successfully:
+
+- nvimpager
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`checkPhase` should probably contain `runHook preCheck` and `runHook postCheck`.
+
+Near pkgs/tools/misc/nvimpager/default.nix:34:3:
+```
+   |
+34 |   checkPhase = ''script -c "busted --lpath './?.lua' test"'';
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 126027` at 5175b549 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- nvimpager
