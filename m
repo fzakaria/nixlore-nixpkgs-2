@@ -1,37 +1,37 @@
-From: "Tom Fitzhenry" <tom@tom-fitzhenry.me.uk>
+From: "Graham Christensen" <graham@grahamc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] nixos/manual: document how to install over a serial port
-Date: Mon, 07 Jun 2021 07:50:06 +0000
-Message-ID: <126048.patch.3c0ee5ac102e@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] terraform-providers.hydra: 0.1.0 -> 0.1.1
+Date: Mon, 07 Jun 2021 07:50:07 +0000
+Message-ID: <126048.patch.b3a9a3e19f1d@nixpkgs.nixlore.dev>
 In-Reply-To: <126048@nixpkgs.nixlore.dev>
 References: <126048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126048/commits/3c0ee5ac102eea0f6db4182120f19ba6d7e604b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126048/commits/b3a9a3e19f1deb1e5a295af49e7f4423a956c50c
 X-GitHub-Login: evenbrenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/58198
-(cherry picked from commit 81e04717e8f30496ec9ec9edb6b0588deca41ee2)
+(cherry picked from commit 0e91b031f6558a7e8623ccacedfedfa458531ed6)
 ---
- nixos/doc/manual/installation/installing.xml | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../networking/cluster/terraform-providers/providers.json   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/doc/manual/installation/installing.xml b/nixos/doc/manual/installation/installing.xml
-index 02f6bd6bed4e..f03b9443d23b 100644
---- a/nixos/doc/manual/installation/installing.xml
-+++ b/nixos/doc/manual/installation/installing.xml
-@@ -46,6 +46,12 @@
-    to increase the font size.
-   </para>
- 
-+  <para>
-+    To install over a serial port connect with <literal>115200n8</literal>
-+    (e.g. <command>picocom -b 115200 /dev/ttyUSB0</command>). When the
-+    bootloader lists boot entries, select the serial console boot entry.
-+  </para>
-+
-   <section xml:id="sec-installation-booting-networking">
-    <title>Networking in the installer</title>
- 
+diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+index 2ff13a9a593f..994b212d9df6 100644
+--- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
++++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
+@@ -440,10 +440,10 @@
+     "owner": "DeterminateSystems",
+     "provider-source-address": "registry.terraform.io/DeterminateSystems/hydra",
+     "repo": "terraform-provider-hydra",
+-    "rev": "v0.1.0",
+-    "sha256": "18c9j54fy1f2sfz317rlv8z7fb18bpc1a0baw1bgl72x5sgil5kv",
++    "rev": "v0.1.1",
++    "sha256": "093al7crxgjimy4nnxvb1xy9p7yc0c7gf2rgvql7y3y3n8bz5q1b",
+     "vendorSha256": null,
+-    "version": "0.1.0"
++    "version": "0.1.1"
+   },
+   "ibm": {
+     "owner": "IBM-Cloud",
