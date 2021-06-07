@@ -1,31 +1,38 @@
-From: "Michael Francis" <edude03@gmail.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] Update openvswitch.nix
-Date: Mon, 07 Jun 2021 22:55:59 +0000
-Message-ID: <126132.patch.ab09d7ce9dca@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] boops: 1.4.0 -> 1.6.0
+Date: Mon, 07 Jun 2021 22:56:00 +0000
+Message-ID: <126132.patch.cc371c58597f@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/ab09d7ce9dcaba522734d4eeed6fa6cbf281c4a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/cc371c58597f00299ef676cffa5a27446334ab34
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/virtualisation/openvswitch.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/audio/boops/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/openvswitch.nix b/nixos/modules/virtualisation/openvswitch.nix
-index a351974b4814..ccf32641df62 100644
---- a/nixos/modules/virtualisation/openvswitch.nix
-+++ b/nixos/modules/virtualisation/openvswitch.nix
-@@ -145,7 +145,7 @@ in {
-   }
-   (mkIf (cfg.ipsec && (versionOlder cfg.package.version "2.6.0")) {
-     environment.systemPackages = [ pkgs.ipsecTools ];
--  
-+
-     services.racoon.enable = true;
-     services.racoon.configPath = "${runDir}/ipsec/etc/racoon/racoon.conf";
+diff --git a/pkgs/applications/audio/boops/default.nix b/pkgs/applications/audio/boops/default.nix
+index ce6c4d1723fc..b1b91aaf9de0 100644
+--- a/pkgs/applications/audio/boops/default.nix
++++ b/pkgs/applications/audio/boops/default.nix
+@@ -2,13 +2,13 @@
  
+ stdenv.mkDerivation rec {
+   pname = "boops";
+-  version = "1.4.0";
++  version = "1.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sjaehn";
+     repo = "BOops";
+     rev = version;
+-    sha256 = "1kkp6s431pjb1qrg1dq8ak3lj0ksqnxsij9jg6biscpfgbmaqdcq";
++    sha256 = "sha256-7eNvt8PxIZCp83Y5XX5fBolBon4j+HPtu8wrgG8Miok=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
