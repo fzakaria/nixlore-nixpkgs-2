@@ -1,42 +1,24 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-image-renderer: 2.1.0 -> 3.0.0
-Date: Mon, 07 Jun 2021 22:40:44 +0000
-Message-ID: <126125.c856308813@nixpkgs.nixlore.dev>
-In-Reply-To: <126125@nixpkgs.nixlore.dev>
-References: <126125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "nixos/wireless: make wireless.interfaces mandatory"
+Date: Mon, 07 Jun 2021 22:42:13 +0000
+Message-ID: <126075.rc646988068@nixpkgs.nixlore.dev>
+In-Reply-To: <126075.patch.be01320a6c39@nixpkgs.nixlore.dev>
+References: <126075@nixpkgs.nixlore.dev> <126075.patch.be01320a6c39@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126125#issuecomment-856308813
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126075#discussion_r646988068
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126125` at 3bc85d5c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+> @@ -40,7 +40,8 @@ in {
+>          default = [];
+>          example = [ "wlan0" "wlan1" ];
+>          description = ''
+> -          The interfaces <command>wpa_supplicant</command> will use.
+> +          The interfaces <command>wpa_supplicant</command> will use. If empty, it will
+> +          automatically use all wireless interfaces.
 
-  1 package built successfully:
-
-- grafana-image-renderer
-
-  2 suggestions:
-
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-yarn is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:292:7:
-```
-    |
-292 |       buildInputs = [ yarn nodejs rsync ] ++ extraBuildInputs;
-    |       ^
-```
-- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
-
-rsync is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
-
-Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:292:7:
-```
-    |
-292 |       buildInputs = [ yarn nodejs rsync ] ++ extraBuildInputs;
-    |       ^
-```
+Can you document that this isn't a good idea here?
