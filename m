@@ -1,62 +1,130 @@
 From: "Ivar Scholten" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pythonPackages.injector: init at 0.18.4
-Date: Mon, 07 Jun 2021 18:44:09 +0000
-Message-ID: <126110.patch.f1ff32e49ad7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gwe: init at 0.15.3
+Date: Mon, 07 Jun 2021 18:44:10 +0000
+Message-ID: <126110.patch.2f3e0cf3bae5@nixpkgs.nixlore.dev>
 In-Reply-To: <126110@nixpkgs.nixlore.dev>
 References: <126110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126110/commits/f1ff32e49ad7b0d0f77929dd1cc684ae4c290957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126110/commits/2f3e0cf3bae57b35e6653aad0b32d6343ae197b8
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/injector/default.nix       | 23 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 25 insertions(+)
- create mode 100644 pkgs/development/python-modules/injector/default.nix
+ pkgs/tools/misc/gwe/default.nix | 89 +++++++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix |  4 ++
+ 2 files changed, 93 insertions(+)
+ create mode 100644 pkgs/tools/misc/gwe/default.nix
 
-diff --git a/pkgs/development/python-modules/injector/default.nix b/pkgs/development/python-modules/injector/default.nix
+diff --git a/pkgs/tools/misc/gwe/default.nix b/pkgs/tools/misc/gwe/default.nix
 new file mode 100644
-index 000000000000..921db5d1a877
+index 000000000000..2eeb2f0d2c54
 --- /dev/null
-+++ b/pkgs/development/python-modules/injector/default.nix
-@@ -0,0 +1,23 @@
-+{ lib, buildPythonPackage, fetchPypi, typing-extensions }:
++++ b/pkgs/tools/misc/gwe/default.nix
+@@ -0,0 +1,89 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, wrapGAppsHook
++, makeWrapper
++, pkg-config
++, meson
++, ninja
++, cmake
++, gobject-introspection
++, desktop-file-utils
++, python3
++, gtk3
++, libdazzle
++, libappindicator-gtk3
++, libnotify
++, nvidia_x11
++ }:
 +
-+buildPythonPackage rec {
-+  pname = "injector";
-+  version = "0.18.4";
++let
++ pythonEnv = python3.withPackages (pypkgs: with pypkgs; [
++   injector
++   matplotlib
++   peewee
++   pynvml
++   pygobject3
++   xlib
++   pyxdg
++   requests
++   rx
++   gtk3
++ ]);
++in stdenv.mkDerivation rec {
++  pname = "gwe";
++  version = "0.15.3";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "10miwi58g4b8rvdf1pl7s7x9j91qyxxv3kdn5idzkfc387hqxn6f";
++  src = fetchFromGitLab {
++    owner = "leinardi";
++    repo = pname;
++    rev = version;
++    sha256 = "1znd2g02j0klg8w6cgwvaxc8anan6sidadknl0vh9jxmzz75xp9z";
 +  };
 +
-+  propagatedBuildInputs = [ typing-extensions ];
++  prePatch = ''
++    patchShebangs scripts/{make_local_manifest,meson_post_install}.py
 +
-+  doCheck = false; # No tests are available
-+  pythonImportsCheck = [ "injector" ];
++    substituteInPlace gwe/repository/nvidia_repository.py \
++      --replace "from py3nvml import py3nvml" "import pynvml" \
++      --replace "py3nvml.py3nvml" "pynvml" \
++      --replace "py3nvml" "pynvml"
++  '';
++
++  nativeBuildInputs = [
++    wrapGAppsHook
++    pkg-config
++    meson
++    ninja
++    cmake
++    gobject-introspection
++    desktop-file-utils
++    pythonEnv
++  ];
++
++  buildInputs = [
++    gtk3
++    libdazzle
++    libappindicator-gtk3
++    libnotify
++  ];
++
++  postInstall = ''
++    mv $out/bin/gwe $out/lib/gwe-bin
++
++    makeWrapper ${pythonEnv}/bin/python $out/bin/gwe \
++      --add-flags "$out/lib/gwe-bin" \
++      --prefix LD_LIBRARY_PATH : "/run/opengl-driver/lib" \
++      --prefix PATH : "${builtins.concatStringsSep ":" [ (lib.makeBinPath [ nvidia_x11 nvidia_x11.settings ]) "/run/wrappers/bin" ]}" \
++      --unset "SHELL" \
++      ''${gappsWrapperArgs[@]}
++  '';
 +
 +  meta = with lib; {
-+    description = "Python dependency injection framework, inspired by Guice";
-+    homepage = "https://github.com/alecthomas/injector";
++    description = "System utility designed to provide information, control the fans and overclock your NVIDIA card";
++    homepage = "https://gitlab.com/leinardi/gwe";
++    platforms = platforms.linux;
++    license = licenses.gpl3Only;
 +    maintainers = [ maintainers.ivar ];
-+    license = licenses.bsd3;
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 35935450e2a9..f2b11c2d01d0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3400,6 +3400,8 @@ in {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 19cbe826b9fd..46c26d1223ed 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11153,6 +11153,10 @@ in
  
-   iniparse = callPackage ../development/python-modules/iniparse { };
+   gprolog = callPackage ../development/compilers/gprolog { };
  
-+  injector = callPackage ../development/python-modules/injector { };
++  gwe = callPackage ../tools/misc/gwe {
++    nvidia_x11 = linuxPackages.nvidia_x11;
++  };
 +
-   inotify-simple = callPackage ../development/python-modules/inotify-simple { };
+   gwt240 = callPackage ../development/compilers/gwt/2.4.0.nix { };
  
-   inquirer = callPackage ../development/python-modules/inquirer { };
+   idrisPackages = dontRecurseIntoAttrs (callPackage ../development/idris-modules {
