@@ -1,34 +1,63 @@
-From: "NetaliDev" <NetaliDev@users.noreply.github.com>
+From: "Netali" <me@netali.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/pam_mount: add support for FUSE-filesystems
-Date: Mon, 07 Jun 2021 13:46:54 +0000
-Message-ID: <126069@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/pam_mount: add support for FUSE-filesystems
+Date: Mon, 07 Jun 2021 13:46:55 +0000
+Message-ID: <126069.patch.0b25b47c0d05@nixpkgs.nixlore.dev>
+In-Reply-To: <126069@nixpkgs.nixlore.dev>
+References: <126069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126069/commits/0b25b47c0d057360e3f4783dbebe95178fae8f51
 X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I want to use FUSE filesystems (bindfs to be exact) with pam_mount. For this I have added the configurable extension of the searchpath of pam_mount and made some global FUSE mount options configurable.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126069
-base-commit: 475c007da0232769d26363545b0557c3056ebffa
+ nixos/modules/security/pam_mount.nix | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/security/pam_mount.nix b/nixos/modules/security/pam_mount.nix
+index 9a0143c155c5..de42d5052839 100644
+--- a/nixos/modules/security/pam_mount.nix
++++ b/nixos/modules/security/pam_mount.nix
+@@ -29,6 +29,26 @@ in
+           xlink:href="http://pam-mount.sourceforge.net/pam_mount.conf.5.html" />.
+         '';
+       };
++
++      additionalSearchPaths = mkOption {
++        type = types.listOf types.package;
++        default = [];
++        example = "[ pkgs.bindfs ]";
++        description = ''
++          Additional programs to include in the search path of pam_mount.
++          Useful for example if you want to use some FUSE filesystems like bindfs.
++        '';
++      };
++
++      fuseMountOptions = mkOption {
++        type = types.listOf types.str;
++        default = [];
++        example = [ "nodev" "nosuid" "force-user=%(USER)" "gid=%(USERGID)" "perms=0700" "chmod-deny" "chown-deny" "chgrp-deny" ];
++        description = ''
++          Global mount options that apply to every FUSE volume.
++          You can define volume-specific options in the volume definitions.
++        '';
++      };
+     };
+ 
+   };
+@@ -60,11 +80,12 @@ in
+           <!-- if activated, requires ofl from hxtools to be present -->
+           <logout wait="0" hup="no" term="no" kill="no" />
+           <!-- set PATH variable for pam_mount module -->
+-          <path>${pkgs.util-linux}/bin</path>
++          <path>${makeBinPath ([ pkgs.util-linux ] ++ cfg.additionalSearchPaths)}</path>
+           <!-- create mount point if not present -->
+           <mkmountpoint enable="1" remove="true" />
+ 
+           <!-- specify the binaries to be called -->
++          <fusemount>${pkgs.fuse}/bin/mount.fuse %(VOLUME) %(MNTPT) -o ${concatStringsSep "," (cfg.fuseMountOptions ++ [ "%(OPTIONS)" ])}</fusemount>
+           <cryptmount>${pkgs.pam_mount}/bin/mount.crypt %(VOLUME) %(MNTPT)</cryptmount>
+           <cryptumount>${pkgs.pam_mount}/bin/umount.crypt %(MNTPT)</cryptumount>
+           <pmvarrun>${pkgs.pam_mount}/bin/pmvarrun -u %(USER) -o %(OPERATION)</pmvarrun>
