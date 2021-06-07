@@ -1,37 +1,100 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libserdes: init at 6.2.0
-Date: Mon, 07 Jun 2021 17:17:56 +0000
-Message-ID: <126095@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libserdes: init at 6.2.0
+Date: Mon, 07 Jun 2021 17:17:57 +0000
+Message-ID: <126095.patch.d3858d4abbd7@nixpkgs.nixlore.dev>
+In-Reply-To: <126095@nixpkgs.nixlore.dev>
+References: <126095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126095
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126095/commits/d3858d4abbd7b8a644c5b33e4471e051d7845aaf
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [libserdes](https://github.com/confluentinc/libserdes/) library, which provides [Avro and Schema Registry support](https://docs.confluent.io/platform/current/app-development/index.html#c-c) for C and C++ applications.
-
-Kafkacat can [use this for deserializing Avro messages](https://github.com/edenhill/kafkacat#requirements) and I intend to submit a PR adding this and Avro libraries as a dependency to the kafkacat derivation, should this one be accepted.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126095
-base-commit: 50f15c610a027f3f101a01c52f04d8476c3c87f5
+ .../libraries/libserdes/default.nix           | 61 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/libraries/libserdes/default.nix
+
+diff --git a/pkgs/development/libraries/libserdes/default.nix b/pkgs/development/libraries/libserdes/default.nix
+new file mode 100644
+index 000000000000..7b48f150c9a1
+--- /dev/null
++++ b/pkgs/development/libraries/libserdes/default.nix
+@@ -0,0 +1,61 @@
++{ stdenv
++, lib
++, fetchFromGitHub
++, perl
++, boost
++, rdkafka
++, jansson
++, curl
++, avro-c
++, avro-cpp }:
++
++stdenv.mkDerivation rec {
++  pname = "libserdes";
++  version = "6.2.0";
++
++  src = fetchFromGitHub {
++    owner = "confluentinc";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "194ras18xw5fcnjgg1isnb24ydx9040ndciniwcbdb7w7wd901gc";
++  };
++
++  outputs = [ "dev" "out" ];
++
++  nativeBuildInputs = [ perl ];
++
++  buildInputs = [ boost rdkafka jansson curl avro-c avro-cpp ];
++
++  makeFlags = [ "GEN_PKG_CONFIG=y" ];
++
++  postPatch = ''
++    patchShebangs configure lds-gen.pl
++  '';
++
++  # Has a configure script but it’s not Autoconf so steal some bits from multiple-outputs.sh:
++  setOutputFlags = false;
++
++  preConfigure = ''
++    configureFlagsArray+=(
++      "--libdir=''${!outputLib}/lib"
++      "--includedir=''${!outputInclude}/include"
++    )
++  '';
++
++  preInstall = ''
++    installFlagsArray+=("pkgconfigdir=''${!outputDev}/lib/pkgconfig")
++  '';
++
++  # Header files get installed with executable bit for some reason; get rid of it.
++  postInstall = ''
++    chmod -x ''${!outputInclude}/include/libserdes/*.h
++  '';
++
++  meta = with lib; {
++    description = "A schema-based serializer/deserializer C/C++ library with support for Avro and the Confluent Platform Schema Registry";
++    homepage = "https://github.com/confluentinc/libserdes";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ liff ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 34e5d3ab0ba3..adf912f89195 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16187,6 +16187,8 @@ in
+ 
+   libsecret = callPackage ../development/libraries/libsecret { };
+ 
++  libserdes = callPackage ../development/libraries/libserdes { };
++
+   libserialport = callPackage ../development/libraries/libserialport { };
+ 
+   libsignal-protocol-c = callPackage ../development/libraries/libsignal-protocol-c { };
