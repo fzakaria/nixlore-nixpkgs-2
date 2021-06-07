@@ -1,97 +1,38 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dpdk-kmods: init at 2021-04-21
-Date: Mon, 07 Jun 2021 12:42:39 +0000
-Message-ID: <126060.c855891889@nixpkgs.nixlore.dev>
-In-Reply-To: <126060@nixpkgs.nixlore.dev>
-References: <126060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dbus: fix eval on BSD
+Date: Mon, 07 Jun 2021 12:48:16 +0000
+Message-ID: <126063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126060#issuecomment-855891889
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126063
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126060` at 1fc10269 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages marked as broken and skipped:
+audit and libapparmor are libraries for Linux kernel features, so they
+should only be used on Linux, not excluded specifically for Darwin.
 
-- linuxPackages_hardkernel_4_14.dpdk-kmods
-- linuxPackages_hardkernel_latest.dpdk-kmods
-- linuxPackages_testing_bcachefs.dpdk-kmods
+Tested building for NetBSD from Linux with pkgsCross.x86_64-netbsd.dbus.
 
-  11 packages skipped due to time constraints:
+###### Things done
 
-- linuxPackages-libre.dpdk-kmods
-- linuxPackages.dpdk-kmods (linuxPackages_5_10.dpdk-kmods)
-- linuxPackages_4_4.dpdk-kmods
-- linuxPackages_4_9.dpdk-kmods
-- linuxPackages_5_12.dpdk-kmods (linuxPackages_latest.dpdk-kmods)
-- linuxPackages_hardened.dpdk-kmods
-- linuxPackages_latest-libre.dpdk-kmods
-- linuxPackages_latest_hardened.dpdk-kmods
-- linuxPackages_lqx.dpdk-kmods
-- linuxPackages_xanmod.dpdk-kmods
-- ...
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  4 packages built successfully:
-
-- linuxPackages_4_14.dpdk-kmods
-- linuxPackages_4_19.dpdk-kmods
-- linuxPackages_5_11.dpdk-kmods
-- linuxPackages_5_4.dpdk-kmods
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/os-specific/linux/dpdk-kmods/default.nix:20:3:
-```
-   |
-20 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 126060` at 1fc10269 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- linuxPackages_hardkernel_4_14.dpdk-kmods
-- linuxPackages_hardkernel_latest.dpdk-kmods
-
-  12 packages skipped due to time constraints:
-
-- linuxPackages-libre.dpdk-kmods
-- linuxPackages.dpdk-kmods (linuxPackages_5_10.dpdk-kmods)
-- linuxPackages_4_14.dpdk-kmods
-- linuxPackages_4_19.dpdk-kmods
-- linuxPackages_4_4.dpdk-kmods
-- linuxPackages_5_11.dpdk-kmods
-- linuxPackages_5_4.dpdk-kmods
-- linuxPackages_hardened.dpdk-kmods
-- linuxPackages_latest-libre.dpdk-kmods
-- linuxPackages_latest_hardened.dpdk-kmods
-- ...
-
-  4 packages built successfully:
-
-- linuxPackages_4_9.dpdk-kmods
-- linuxPackages_5_12.dpdk-kmods (linuxPackages_latest.dpdk-kmods)
-- linuxPackages_lqx.dpdk-kmods
-- linuxPackages_zen.dpdk-kmods
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/os-specific/linux/dpdk-kmods/default.nix:20:3:
-```
-   |
-20 |   installPhase = ''
-   |   ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126063
+base-commit: 1c50387848bb0d24cb737390322761410b482667
