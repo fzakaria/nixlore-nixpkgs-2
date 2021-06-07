@@ -1,30 +1,54 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: enable garmin_connect tests
-Date: Mon, 07 Jun 2021 13:20:58 +0000
-Message-ID: <126067.patch.b74d567ff38d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.garminconnect-aio: init at 0.1.4
+Date: Mon, 07 Jun 2021 13:45:00 +0000
+Message-ID: <126067.c855942843@nixpkgs.nixlore.dev>
 In-Reply-To: <126067@nixpkgs.nixlore.dev>
 References: <126067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126067/commits/b74d567ff38dc93736133e1476597653eb89d753
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126067#issuecomment-855942843
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 126067` at 123ccb9e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 6f06ec0a823c..d184953bf8e5 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -383,6 +383,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "fritzbox"
-     "fritzbox_callmonitor"
-     "frontend"
-+    "garmin_connect"
-     "generic"
-     "generic_thermostat"
-     "geo_json_events"
+  2 packages built successfully:
+
+- python38Packages.garminconnect-aio
+- python39Packages.garminconnect-aio
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/garminconnect-aio/default.nix:31:3:
+```
+   |
+31 |   meta = with lib; {
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 126067` at 123ccb9e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.garminconnect-aio
+- python39Packages.garminconnect-aio
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/python-modules/garminconnect-aio/default.nix:31:3:
+```
+   |
+31 |   meta = with lib; {
+   |   ^
+```
