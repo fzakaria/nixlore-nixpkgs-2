@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unscd: init at 0.53
-Date: Mon, 07 Jun 2021 20:22:19 +0000
-Message-ID: <124019.c856228888@nixpkgs.nixlore.dev>
-In-Reply-To: <124019@nixpkgs.nixlore.dev>
-References: <124019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] mjolnir: init at 1.1.20, nixos/mjolnir: init, nixos/pantalaimon: init
+Date: Mon, 07 Jun 2021 21:14:48 +0000
+Message-ID: <123896.c856261742@nixpkgs.nixlore.dev>
+In-Reply-To: <123896@nixpkgs.nixlore.dev>
+References: <123896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124019#issuecomment-856228888
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123896#issuecomment-856261742
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If unscd doesn't load external nss modules properly, there's no point in using it. I can just disable nscd entirely to have a similar result.
+rebased and fixed the merge conflict after my PR #125333
