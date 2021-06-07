@@ -1,67 +1,88 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.s3fs: 0.5.2 -> 2021.5.0
-Date: Mon, 07 Jun 2021 07:07:34 +0000
-Message-ID: <126046.patch.ee9c929fc7bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python3Packages.gcsfs: 2021.04.0 -> 2021.05.0
+Date: Mon, 07 Jun 2021 07:07:35 +0000
+Message-ID: <126046.patch.5afbcec69f1c@nixpkgs.nixlore.dev>
 In-Reply-To: <126046@nixpkgs.nixlore.dev>
 References: <126046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126046/commits/ee9c929fc7bbe1e2e3252146eed040dc18e73c4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126046/commits/5afbcec69f1cb2b8143947567512469e2ef58873
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/s3fs/default.nix           | 26 ++++++++++++++-----
- 1 file changed, 20 insertions(+), 6 deletions(-)
+ .../python-modules/gcsfs/default.nix          | 45 ++++++++++++++-----
+ 1 file changed, 34 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/s3fs/default.nix b/pkgs/development/python-modules/s3fs/default.nix
-index 86701865861f..63a9e722f2c1 100644
---- a/pkgs/development/python-modules/s3fs/default.nix
-+++ b/pkgs/development/python-modules/s3fs/default.nix
-@@ -1,24 +1,38 @@
--{ lib, buildPythonPackage, fetchPypi, docutils, aiobotocore, fsspec }:
+diff --git a/pkgs/development/python-modules/gcsfs/default.nix b/pkgs/development/python-modules/gcsfs/default.nix
+index 483e4a61084e..c71794b106eb 100644
+--- a/pkgs/development/python-modules/gcsfs/default.nix
++++ b/pkgs/development/python-modules/gcsfs/default.nix
+@@ -1,31 +1,54 @@
+-{ buildPythonPackage, fetchFromGitHub, lib, pytestCheckHook, google-auth
+-, google-auth-oauthlib, requests, decorator, fsspec, ujson, aiohttp, crcmod
+-, pytest-vcr, vcrpy }:
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, docutils
-+, aiobotocore
++, fetchFromGitHub
++, pytestCheckHook
++, pythonOlder
++, google-auth
++, google-auth-oauthlib
++, requests
++, decorator
 +, fsspec
++, ujson
++, aiohttp
++, crcmod
++, pytest-vcr
++, vcrpy
 +}:
  
  buildPythonPackage rec {
-   pname = "s3fs";
--  version = "0.5.2";
-+  version = "2021.5.0";
+   pname = "gcsfs";
+-  version = "2021.04.0";
++  version = "2021.05.0";
++  disabled = pythonOlder "3.6";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "87e5210415db17b9de18c77bcfc4a301570cc9030ee112b77dc47ab82426bae1";
-+    sha256 = "sha256-cEJVMIFMaC3E9829ofKTCtgy2/G+40G1yQURxUzBJpA=";
+-  # github sources needed for test data
+   src = fetchFromGitHub {
+     owner = "dask";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-OA43DaQue7R5d6SzfKThEQFEwJndjLfznu1LMubs5fs=";
++    sha256 = "sha256-I17eWaijxn0+8CzfzvzXVc0t9gQ03vx29a/i+QCQ0/U=";
    };
  
--  buildInputs = [ docutils ];
--  propagatedBuildInputs = [ aiobotocore fsspec ];
-+  buildInputs = [
-+    docutils
-+  ];
-+
-+  propagatedBuildInputs = [
-+    aiobotocore
+   propagatedBuildInputs = [
++    aiohttp
++    crcmod
++    decorator
 +    fsspec
+     google-auth
+     google-auth-oauthlib
+     requests
+-    decorator
+-    fsspec
+-    aiohttp
+     ujson
+-    crcmod
+   ];
+ 
+-  checkInputs = [ pytestCheckHook pytest-vcr vcrpy ];
++  checkInputs = [
++    pytest-vcr
++    pytestCheckHook
++    vcrpy
 +  ];
- 
-   # Depends on `moto` which has a long dependency chain with exact
-   # version requirements that can't be made to work with current
-   # pythonPackages.
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "s3fs" ];
 +
++  disabledTests = [
++    # Tests wants to communicate with the Link-local address
++    "test_GoogleCredentials_None"
++  ];
++
+   pythonImportsCheck = [ "gcsfs" ];
+ 
    meta = with lib; {
--    description = "S3FS builds on boto3 to provide a convenient Python filesystem interface for S3.";
-+    description = "S3FS builds on boto3 to provide a convenient Python filesystem interface for S3";
-     homepage = "https://github.com/dask/s3fs/";
-     license = licenses.bsd3;
-     maintainers = with maintainers; [ teh ];
