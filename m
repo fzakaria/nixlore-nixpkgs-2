@@ -1,21 +1,36 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] youtube-dl: 2021.05.16 -> 2021.06.06
-Date: Mon, 07 Jun 2021 05:41:27 +0000
-Message-ID: <125861.c855596686@nixpkgs.nixlore.dev>
-In-Reply-To: <125861@nixpkgs.nixlore.dev>
-References: <125861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chia: 1.1.5 -> 1.1.7
+Date: Mon, 07 Jun 2021 05:43:06 +0000
+Message-ID: <126041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125861#issuecomment-855596686
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126041
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was only doing backports as the cherrypick+test+push was trivial and I'd scripted it for some packages. 
+###### Motivation for this change
+Chia 1.1.6 promises significant improvements over 1.1.5 in finding peers to sync to as per the [changelog](https://github.com/Chia-Network/chia-blockchain/releases/tag/1.1.6)
 
-Since the workflow has changed I've stopped doing backports.
+###### Things done
+- update chia to 1.1.7
+- update chiapos to 1.0.2
 
-As I'm not going to be merging/reviewing backport PRs I won't be adding the label for the automated backport so as to avoid creating a PR that may end up being ignored.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-I'd suggest that whoever wants it in stable should be the one who adds the label and deals with the backport PR.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126041
+base-commit: 2a1cbfb7ea86263c57bdc95df51e06d1758cb8e4
