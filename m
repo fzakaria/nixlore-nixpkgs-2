@@ -1,21 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k3s: token file
-Date: Mon, 07 Jun 2021 17:39:34 +0000
-Message-ID: <125205.rc646808060@nixpkgs.nixlore.dev>
-In-Reply-To: <125205.rc646045313@nixpkgs.nixlore.dev>
-References: <125205@nixpkgs.nixlore.dev> <125205.rc646045313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] Kernels 2021-06-03
+Date: Mon, 07 Jun 2021 18:32:05 +0000
+Message-ID: <125469.c856166457@nixpkgs.nixlore.dev>
+In-Reply-To: <125469@nixpkgs.nixlore.dev>
+References: <125469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125205#discussion_r646808060
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125469#issuecomment-856166457
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
-> @@ -35,10 +35,20 @@ in
->  
->      token = mkOption {
->        type = types.str;
-
-If fixed it for tokenFile so.
+@Ma27 @mweinelt https://github.com/NixOS/nixpkgs/pull/125469/commits/95ae54fed869a2d4c2ba4e4412c15ff43febb328 removes `5.11` (not sure if I did it right though, so please check this out)
