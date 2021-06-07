@@ -1,23 +1,48 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: Parse as CommonMark
-Date: Mon, 07 Jun 2021 02:48:41 +0000
-Message-ID: <125838.rc646239464@nixpkgs.nixlore.dev>
-In-Reply-To: <125838.rc646237238@nixpkgs.nixlore.dev>
-References: <125838@nixpkgs.nixlore.dev> <125838.rc646237238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] linuxPackages_4_4.v4l2loopback: fix build for 4.4 kernels
+Date: Mon, 07 Jun 2021 03:03:44 +0000
+Message-ID: <126031.c855541734@nixpkgs.nixlore.dev>
+In-Reply-To: <126031@nixpkgs.nixlore.dev>
+References: <126031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125838#discussion_r646239464
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126031#issuecomment-855541734
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-> @@ -1384,7 +1391,7 @@ If you want to create a Python environment for development, then the recommended
->  method is to use `nix-shell`, either with or without the `python.buildEnv`
->  function.
->  
-> -### How to consume Python modules using pip in a virtual environment like I am used to on other Operating Systems?
-> +### How to consume Python modules using pip in a virtual environment like I am used to on other Operating Systems? {#how-to-consume-python-modules-using-pip-in-a-virtual-environment-like-i-am-used-to-on-other-operating-systems}
+Result of `nixpkgs-review pr 126031` at fe6ece00 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Yeah, initially I wanted to comb up the anchors but in the end I decided against it as it was too much work, the PR was already too big and it might break someone’s link.
+  3 packages marked as broken and skipped:
+
+- linuxPackages_hardkernel_4_14.v4l2loopback
+- linuxPackages_hardkernel_latest.v4l2loopback
+- linuxPackages_testing_bcachefs.v4l2loopback
+
+  3 packages failed to build:
+
+- linuxPackages_4_4.v4l2loopback <https://gist.github.com/e06265f5d64c0a9e8c2f59e3ff9a64ce>
+- linuxPackages_4_9.v4l2loopback <https://gist.github.com/6315991fb5cf0bf820ec54388a18ef8a>
+- linuxPackages_xanmod.v4l2loopback <https://gist.github.com/71f3a7f16f764ca59d74671dc79e5b26>
+
+  1 package skipped due to time constraints:
+
+- linuxPackages-libre.v4l2loopback
+
+  11 packages built successfully:
+
+- linuxPackages.v4l2loopback (linuxPackages_5_10.v4l2loopback)
+- linuxPackages_4_14.v4l2loopback
+- linuxPackages_4_19.v4l2loopback
+- linuxPackages_5_11.v4l2loopback
+- linuxPackages_5_12.v4l2loopback (linuxPackages_latest.v4l2loopback)
+- linuxPackages_5_4.v4l2loopback
+- linuxPackages_hardened.v4l2loopback
+- linuxPackages_latest-libre.v4l2loopback
+- linuxPackages_latest_hardened.v4l2loopback
+- linuxPackages_lqx.v4l2loopback
+- linuxPackages_zen.v4l2loopback
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
