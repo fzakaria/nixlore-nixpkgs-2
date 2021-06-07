@@ -1,31 +1,69 @@
-From: "wahjava" <ashish.is@lostca.se>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] gixy: works on darwin platform too (#125713)
-Date: Mon, 07 Jun 2021 22:55:09 +0000
-Message-ID: <126132.patch.049286971459@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python3Packages.sphinxcontrib-excel-table: init at 1.0.8
+Date: Mon, 07 Jun 2021 22:55:10 +0000
+Message-ID: <126132.patch.d689b0578697@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/04928697145995c110ad08d686b2a09c55cf3bad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/d689b057869750f86246805dbfbe14e72c6cae5f
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/tools/admin/gixy/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../sphinxcontrib-excel-table/default.nix     | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinxcontrib-excel-table/default.nix
 
-diff --git a/pkgs/tools/admin/gixy/default.nix b/pkgs/tools/admin/gixy/default.nix
-index 06656a9e033b..1711792ab2bc 100644
---- a/pkgs/tools/admin/gixy/default.nix
-+++ b/pkgs/tools/admin/gixy/default.nix
-@@ -38,6 +38,6 @@ python3.pkgs.buildPythonApplication rec {
-     homepage = "https://github.com/yandex/gixy";
-     license = licenses.mpl20;
-     maintainers = [ maintainers.willibutz ];
--    platforms = platforms.linux;
-+    platforms = platforms.unix;
-   };
- }
+diff --git a/pkgs/development/python-modules/sphinxcontrib-excel-table/default.nix b/pkgs/development/python-modules/sphinxcontrib-excel-table/default.nix
+new file mode 100644
+index 000000000000..e48b24c3644f
+--- /dev/null
++++ b/pkgs/development/python-modules/sphinxcontrib-excel-table/default.nix
+@@ -0,0 +1,30 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, sphinx
++, openpyxl
++}:
++
++buildPythonPackage rec {
++  pname = "sphinxcontrib-excel-table";
++  version = "1.0.8";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256:1q79byn3k3ribvwqafbpixwabjhymk46ns8ym0hxcn8vhf5nljzd";
++  };
++
++  propagatedBuildInputs = [ sphinx openpyxl ];
++
++  pythonImportsCheck = [ "sphinxcontrib.excel_table" ];
++
++  # No tests present upstream
++  doCheck = false;
++
++  meta = with lib; {
++    description = "Sphinx excel-table extension";
++    homepage = "https://github.com/hackerain/sphinxcontrib-excel-table";
++    maintainers = with maintainers; [ raboof ];
++    license = licenses.asl20;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 14a30b3756b0..b291e1fd4c15 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7894,6 +7894,8 @@ in {
+ 
+   sphinxcontrib-devhelp = callPackage ../development/python-modules/sphinxcontrib-devhelp { };
+ 
++  sphinxcontrib-excel-table = callPackage ../development/python-modules/sphinxcontrib-excel-table { };
++
+   sphinxcontrib-fulltoc = callPackage ../development/python-modules/sphinxcontrib-fulltoc { };
+ 
+   sphinxcontrib-htmlhelp = callPackage ../development/python-modules/sphinxcontrib-htmlhelp { };
