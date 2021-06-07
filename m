@@ -1,39 +1,50 @@
-From: "Dominique Martinet" <asmadeus@codewreck.org>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] isync: 1.4.1 -> 1.4.2
-Date: Mon, 07 Jun 2021 14:25:27 +0000
-Message-ID: <126073.patch.254a89e7d54c@nixpkgs.nixlore.dev>
-In-Reply-To: <126073@nixpkgs.nixlore.dev>
-References: <126073@nixpkgs.nixlore.dev>
+Subject: nautilus-python not loading python-extension
+Date: Mon, 07 Jun 2021 14:26:09 +0000
+Message-ID: <126074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126073/commits/254a89e7d54c51c6e8f82f449714b2cbadb54e75
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126074
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-3578: possible remote code execution
+**Describe the bug**
+`nautilus-python` does not load python-extension of nautilus to display a context menu entry.
 
-https://sourceforge.net/p/isync/mailman/message/37297759/
+**To Reproduce**
+Steps to reproduce the behavior:
+1. install `gnomeExtensions.nautilus-open-any-terminal` from https://github.com/Stunkymonkey/nixpkgs/commit/da1610bc483fab3ba79e47b91746b5013a4d858c
+2. restart nautilus
+3. no context menu is shown
+
+**Expected behavior**
+a new context menu entry, that could open e.g. `alacritty`
+
+**Additional context**
+Maybe I am doing something wrong. I am pretty new to `nix`. Maybe you could help 
+
+**Notify maintainers**
+i guess @hedning, @dasj19, @maxeaubrey
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.12.4, NixOS, 21.05.804.5de44c15758 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.12`
+ - channels(user): `""`
+ - channels(root): `"nixos-21.05.804.5de44c15758, nixos-unstable-21.05pre277486.f5e8bdd07d1"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixos modules affected by the problem
+module: gnomeExtensions.nautilus-open-any-terminal
+```
+
 ---
- pkgs/tools/networking/isync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/networking/isync/default.nix b/pkgs/tools/networking/isync/default.nix
-index f6263f187bf5..666e19ca81ae 100644
---- a/pkgs/tools/networking/isync/default.nix
-+++ b/pkgs/tools/networking/isync/default.nix
-@@ -5,11 +5,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "isync";
--  version = "1.4.1";
-+  version = "1.4.2";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/isync/${pname}-${version}.tar.gz";
--    sha256 = "0l01880fcyqn6xq9n8236ha5n2a3wl5g8rmv22z8nv5hgfsxndhd";
-+    sha256 = "0hskfpj4r4q3959k3npyqli353daj3r5d9mfia9bbmig87nyfd8r";
-   };
- 
-   nativeBuildInputs = [ pkg-config perl ];
+GitHub: https://github.com/NixOS/nixpkgs/issues/126074
