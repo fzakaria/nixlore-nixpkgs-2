@@ -1,75 +1,72 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] sssd: 1.16.4 -> 1.16.5
-Date: Mon, 07 Jun 2021 07:50:25 +0000
-Message-ID: <126048.patch.feff71106d63@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] pythonPackages.matplotlib: fix headless detection
+Date: Mon, 07 Jun 2021 07:50:26 +0000
+Message-ID: <126048.patch.b7ce7d761c34@nixpkgs.nixlore.dev>
 In-Reply-To: <126048@nixpkgs.nixlore.dev>
 References: <126048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126048/commits/feff71106d631ddef34bffc8f60e2f66cbe62b9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126048/commits/b7ce7d761c34f7aebfdea771c95765618550be75
 X-GitHub-Login: evenbrenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2018-16838.
-https://sssd.io/release-notes/sssd-1.16.5.html
+The default backend is chosen based on the content of the $DISPLAY
+variable *and* a successfull call to libX11, loaded via dlopen().
+The test fails because dlopen looks in /usr/lib and /lib, so matplotlib
+falls back to a headless backend.
 
-(cherry picked from commit affda4029fdc80149c0f30c8cc6021cf4efda0e7)
+To reproduce try running:
+
+    $ nix-shell -I nixpkgs=$PWD -p \
+      'python3.withPackages (p: [ p.matplotlib ])' --run python
+    >>> import matplotlib.pyplot as plt
+    >>> assert plt.get_backend() == "TkAgg"
+
+(cherry picked from commit 7e2ec8f8a15b77c14c185c4044e99ba05e8b6a38)
 ---
- pkgs/os-specific/linux/sssd/default.nix | 22 +++++++++++++---------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ .../python-modules/matplotlib/default.nix      | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/sssd/default.nix b/pkgs/os-specific/linux/sssd/default.nix
-index d768546b12bb..94b1a6d799dc 100644
---- a/pkgs/os-specific/linux/sssd/default.nix
-+++ b/pkgs/os-specific/linux/sssd/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, fetchpatch, glibc, augeas, dnsutils, c-ares, curl,
-+{ lib, stdenv, fetchFromGitHub, autoreconfHook, fetchpatch, glibc, augeas, dnsutils, c-ares, curl,
-   cyrus_sasl, ding-libs, libnl, libunistring, nss, samba, nfs-utils, doxygen,
-   python, python3, pam, popt, talloc, tdb, tevent, pkg-config, ldb, openldap,
-   pcre, libkrb5, cifs-utils, glib, keyutils, dbus, fakeroot, libxslt, libxml2,
-@@ -12,11 +12,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "sssd";
--  version = "1.16.4";
-+  version = "1.16.5";
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+index 7364920cba22..192ecf2fae01 100644
+--- a/pkgs/development/python-modules/matplotlib/default.nix
++++ b/pkgs/development/python-modules/matplotlib/default.nix
+@@ -5,12 +5,18 @@
+ , enableGhostscript ? true, ghostscript, gtk3
+ , enableGtk3 ? false, cairo
+ # darwin has its own "MacOSX" backend
+-, enableTk ? !stdenv.isDarwin, tcl, tk, tkinter, libX11
++, enableTk ? !stdenv.isDarwin, tcl, tk, tkinter
+ , enableQt ? false, pyqt5
++# required for headless detection
++, libX11, wayland
+ , Cocoa
+ , pythonOlder
+ }:
  
--  src = fetchurl {
--    url = "https://fedorahosted.org/released/sssd/${pname}-${version}.tar.gz";
--    sha256 = "0ngr7cgimyjc6flqkm7psxagp1m4jlzpqkn28pliifbmdg6i5ckb";
-+  src = fetchFromGitHub {
-+    owner = "SSSD";
-+    repo = pname;
-+    rev = "${pname}-${lib.replaceStrings ["."] ["_"] version}";
-+    sha256 = "0zbs04lkjbp7y92anmafl7gzamcnq1f147p13hc4byyvjk9rg6f7";
-   };
-   patches = [
-     # Fix build failure against samba 4.12.0rc1
-@@ -60,9 +62,10 @@ stdenv.mkDerivation rec {
-   '';
++let
++  interactive = enableTk || enableGtk3 || enableQt;
++in
++
+ buildPythonPackage rec {
+   version = "3.4.1";
+   pname = "matplotlib";
+@@ -62,8 +68,14 @@ buildPythonPackage rec {
+     let
+       tcl_tk_cache = ''"${tk}/lib", "${tcl}/lib", "${lib.strings.substring 0 3 tk.version}"'';
+     in
+-    lib.optionalString enableTk
+-      "sed -i '/self.tcl_tk_cache = None/s|None|${tcl_tk_cache}|' setupext.py";
++    lib.optionalString enableTk ''
++      sed -i '/self.tcl_tk_cache = None/s|None|${tcl_tk_cache}|' setupext.py
++    '' + lib.optionalString (stdenv.isLinux && interactive) ''
++      # fix paths to libraries in dlopen calls (headless detection)
++      substituteInPlace src/_c_internal_utils.c \
++        --replace libX11.so.6 ${libX11}/lib/libX11.so.6 \
++        --replace libwayland-client.so.0 ${wayland}/lib/libwayland-client.so.0
++    '';
  
-   enableParallelBuilding = true;
-+  nativeBuildInputs = [ autoreconfHook pkg-config doxygen ];
-   buildInputs = [ augeas dnsutils c-ares curl cyrus_sasl ding-libs libnl libunistring nss
--                  samba nfs-utils doxygen python python3 popt
--                  talloc tdb tevent pkg-config ldb pam openldap pcre libkrb5
-+                  samba nfs-utils python python3 popt
-+                  talloc tdb tevent ldb pam openldap pcre libkrb5
-                   cifs-utils glib keyutils dbus fakeroot libxslt libxml2
-                   libuuid ldap systemd nspr check cmocka uid_wrapper
-                   nss_wrapper ncurses Po4a http-parser jansson ];
-@@ -95,8 +98,9 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "System Security Services Daemon";
--    homepage = "https://fedorahosted.org/sssd/";
--    license = licenses.gpl3;
-+    homepage = "https://sssd.io/";
-+    changelog = "https://sssd.io/release-notes/sssd-${version}.html";
-+    license = licenses.gpl3Plus;
-     platforms = platforms.linux;
-     maintainers = [ maintainers.e-user ];
-   };
+   # Matplotlib needs to be built against a specific version of freetype in
+   # order for all of the tests to pass.
