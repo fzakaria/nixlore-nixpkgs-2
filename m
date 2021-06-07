@@ -1,19 +1,27 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `pkexec` always fails (exit code 127)
-Date: Mon, 07 Jun 2021 16:27:54 +0000
-Message-ID: <126026.c856083601@nixpkgs.nixlore.dev>
-In-Reply-To: <126026@nixpkgs.nixlore.dev>
-References: <126026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/manual/stdenv: improve cmake documentation
+Date: Mon, 07 Jun 2021 16:36:20 +0000
+Message-ID: <126032.rc646762516@nixpkgs.nixlore.dev>
+In-Reply-To: <126032.rc646687274@nixpkgs.nixlore.dev>
+References: <126032@nixpkgs.nixlore.dev> <126032.rc646687274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126026#issuecomment-856083601
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126032#discussion_r646762516
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to fix this issue by unsetting `SHELL`, and running `pkexec` from `/run/wrappers/bin/pkexec`.
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -1057,7 +1057,55 @@ The `validatePkgConfig` hook validates all pkg-config (`.pc`) files in a package
+> [...]
+> +mkdir build
+> +cd build
+> +cmake .. $cmakeFlags
+> +```
+> +
+> +#### Variables controlling CMake
+> +
+> +##### dontUseCmakeConfigure
 
-Now, I'm stuck at https://github.com/NixOS/nixpkgs/issues/18012. When manually following the steps specified in that issue, i can get the program to function just fine. However, I'm unsure how to do this from inside a derivation, without opening seperate terminals and such. 
-
-Do you have an idea on how to fix this?
+I don't see anything like this in the meson section, which is what I mostly copied, however, the `Specifying dependencies` section does
