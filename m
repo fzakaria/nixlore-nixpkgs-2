@@ -1,35 +1,78 @@
-From: "turion" <turion@users.noreply.github.com>
+From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.pyathena: init at 2.3.0
-Date: Mon, 07 Jun 2021 15:38:12 +0000
-Message-ID: <126085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.pyathena: init at 2.3.0
+Date: Mon, 07 Jun 2021 15:38:13 +0000
+Message-ID: <126085.patch.7c02bd1fae16@nixpkgs.nixlore.dev>
+In-Reply-To: <126085@nixpkgs.nixlore.dev>
+References: <126085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126085/commits/7c02bd1fae16824d208d81ba4461f5d5d0ea8537
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add the package, close #105879
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126085
-base-commit: 33968c426b1c91e8a330540c8b430c04df9cd818
+ .../python-modules/pyathena/default.nix       | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyathena/default.nix
+
+diff --git a/pkgs/development/python-modules/pyathena/default.nix b/pkgs/development/python-modules/pyathena/default.nix
+new file mode 100644
+index 000000000000..c7a8599a048a
+--- /dev/null
++++ b/pkgs/development/python-modules/pyathena/default.nix
+@@ -0,0 +1,39 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, sqlalchemy
++, boto3
++, botocore
++, pandas
++, tenacity
++}:
++
++buildPythonPackage rec {
++  pname = "pyathena";
++  version = "2.3.0";
++
++  src = fetchPypi {
++    pname = "PyAthena";
++    inherit version;
++    sha256 = "08fl653yayvqi991zvcai5ifcxwy9ip6xh0cr3lbimggjnjgwsl5";
++  };
++
++  # Nearly all tests depend on a working AWS Athena instance,
++  # therefore deactivating them.
++  # https://github.com/laughingman7743/PyAthena/#testing
++  doCheck = false;
++
++  propagatedBuildInputs = [
++    boto3
++    botocore
++    pandas
++    tenacity
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/laughingman7743/PyAthena/";
++    license = licenses.mit;
++    description = "Python DB API 2.0 (PEP 249) client for Amazon Athena";
++    maintainers = with maintainers; [ turion ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0e284963befd..69a09baaef56 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5494,6 +5494,8 @@ in {
+ 
+   pyasn1-modules = callPackage ../development/python-modules/pyasn1-modules { };
+ 
++  pyathena = callPackage ../development/python-modules/pyathena { };
++
+   pyatmo = callPackage ../development/python-modules/pyatmo { };
+ 
+   pyatspi = callPackage ../development/python-modules/pyatspi { };
