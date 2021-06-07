@@ -1,16 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux-testing: update to latest 5.13-rc6
-Date: Mon, 07 Jun 2021 15:41:47 +0000
-Message-ID: <125082.c856049737@nixpkgs.nixlore.dev>
-In-Reply-To: <125082@nixpkgs.nixlore.dev>
-References: <125082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepassxc: build in release mode instead of debug mode
+Date: Mon, 07 Jun 2021 15:49:00 +0000
+Message-ID: <125505.c856055023@nixpkgs.nixlore.dev>
+In-Reply-To: <125505@nixpkgs.nixlore.dev>
+References: <125505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125082#issuecomment-856049737
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125505#issuecomment-856055023
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well it seems likely that they will still be needed.
-Did you close this on purpose? Hope I didn't discourage you from contributing!
+What build failure does this solve? I'm not aware of this package failing to build.
