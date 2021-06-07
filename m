@@ -1,50 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "David" <dlesl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] python3Packages.icmplib: 2.1.1 -> 3.0.0
-Date: Mon, 07 Jun 2021 22:56:07 +0000
-Message-ID: <126132.patch.0e44ec629ad3@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] rebar3Relx: add executable to bin dir and remove unnecessary dependency
+Date: Mon, 07 Jun 2021 22:56:08 +0000
+Message-ID: <126132.patch.ad5a2c7c5d7f@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/0e44ec629ad3163733ce51af9dd9f5e0304ed6f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/ad5a2c7c5d7f56dd8ecbae5531df386f80c6a025
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/icmplib/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ pkgs/development/beam-modules/rebar3-release.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/python-modules/icmplib/default.nix b/pkgs/development/python-modules/icmplib/default.nix
-index 2718b6340540..fdbf45edaaeb 100644
---- a/pkgs/development/python-modules/icmplib/default.nix
-+++ b/pkgs/development/python-modules/icmplib/default.nix
-@@ -4,24 +4,22 @@
- , pbr
- , pythonOlder
- , requests
--, six
- }:
+diff --git a/pkgs/development/beam-modules/rebar3-release.nix b/pkgs/development/beam-modules/rebar3-release.nix
+index e8e2aecc460c..a3835f5ce5eb 100644
+--- a/pkgs/development/beam-modules/rebar3-release.nix
++++ b/pkgs/development/beam-modules/rebar3-release.nix
+@@ -82,9 +82,20 @@ let
+             else "rel"}
+       mkdir -p "$out/$dir"
+       cp -R --preserve=mode "_build/${profile}/$dir" "$out"
++      ${lib.optionalString (releaseType == "release")
++      "mkdir -p $out/bin && ln -s -t $out/bin $out/rel/*/bin/*"}
+       runHook postInstall
+     '';
  
- buildPythonPackage rec {
-   pname = "icmplib";
--  version = "2.1.1";
--  disabled = pythonOlder "3.6";
-+  version = "3.0.0";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "ValentinBELYN";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "06xx9854yzxa7x1mjfzbhhw5rfzgjnw269j5k0rshyqh3qvw1nwv";
-+    sha256 = "sha256-i5cmL8kOrehldOwX2RfVAfL4HdzJ+9S3BojJI2raUSA=";
-   };
- 
-   propagatedBuildInputs = [
-     pbr
--    six
-     requests
-   ];
- 
++    postInstall = ''
++      for dir in $out/rel/*/erts-*; do
++        echo "ERTS found in $dir - removing references to erlang to reduce closure size"
++        for f in $dir/bin/{erl,start}; do
++          substituteInPlace "$f" --replace "${erlang}/lib/erlang" "''${dir/\/erts-*/}"
++        done
++      done
++    '';
++
+     meta = {
+       inherit (erlang.meta) platforms;
+     } // meta;
