@@ -1,34 +1,41 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/gnome: fix option label
-Date: Mon, 07 Jun 2021 06:34:54 +0000
-Message-ID: <126045@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/gnome: fix option label
+Date: Mon, 07 Jun 2021 06:34:55 +0000
+Message-ID: <126045.patch.99fcca7b6bc8@nixpkgs.nixlore.dev>
+In-Reply-To: <126045@nixpkgs.nixlore.dev>
+References: <126045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126045/commits/99fcca7b6bc850e1c1c47e9fbad41fc3264170f6
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 It is no longer GNOME 3.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126045
-base-commit: 6d84e50b1989ac38c332cfd682660527c2c0cc65
+ nixos/modules/services/x11/desktop-managers/gnome.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
+index 2b2ee019aeb2..b0859321a525 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
+@@ -180,7 +180,7 @@ in
+       enable = mkOption {
+         type = types.bool;
+         default = false;
+-        description = "Enable Gnome 3 desktop manager.";
++        description = "Enable GNOME desktop manager.";
+       };
+ 
+       sessionPath = mkOption {
+@@ -283,7 +283,7 @@ in
+     (mkIf (cfg.enable || flashbackEnabled) {
+       # Seed our configuration into nixos-generate-config
+       system.nixos-generate-config.desktopConfiguration = [''
+-        # Enable the GNOME 3 Desktop Environment.
++        # Enable the GNOME Desktop Environment.
+         services.xserver.displayManager.gdm.enable = true;
+         services.xserver.desktopManager.gnome.enable = true;
+       ''];
