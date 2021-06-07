@@ -1,34 +1,82 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] python3Packages.s3fs: 0.5.2 -> 2021.5.0
-Date: Mon, 07 Jun 2021 07:07:31 +0000
-Message-ID: <126046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python3Packages.pyspnego: init at 0.1.6
+Date: Mon, 07 Jun 2021 07:07:32 +0000
+Message-ID: <126046.patch.565cc2a0db6b@nixpkgs.nixlore.dev>
+In-Reply-To: <126046@nixpkgs.nixlore.dev>
+References: <126046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126046/commits/565cc2a0db6b14a90a8ee946dd7ea7f1388647f6
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2021.5.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126046
-base-commit: 51bb9f3e9ab6161a3bf7746e20b955712cef618b
+ .../python-modules/pyspnego/default.nix       | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyspnego/default.nix
+
+diff --git a/pkgs/development/python-modules/pyspnego/default.nix b/pkgs/development/python-modules/pyspnego/default.nix
+new file mode 100644
+index 000000000000..2f8e775e3404
+--- /dev/null
++++ b/pkgs/development/python-modules/pyspnego/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildPythonPackage
++, cryptography
++, fetchFromGitHub
++, pytest-mock
++, pytestCheckHook
++, pythonOlder
++, glibcLocales
++}:
++
++buildPythonPackage rec {
++  pname = "pyspnego";
++  version = "0.1.6";
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "jborean93";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0pfh2x0539f0k2qi2pbjm64b2fqp64c63xxpinvg1yfaw915kgpb";
++  };
++
++  propagatedBuildInputs = [
++    cryptography
++  ];
++
++  checkInputs = [
++    glibcLocales
++    pytest-mock
++    pytestCheckHook
++  ];
++
++  LC_ALL = "en_US.UTF-8";
++
++  pythonImportsCheck = [ "spnego" ];
++
++  meta = with lib; {
++    description = "Python SPNEGO authentication library";
++    homepage = "Python SPNEGO authentication library";
++    license = with licenses; [ mit ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d9ba0532782a..4d89276911c0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6334,6 +6334,8 @@ in {
+ 
+   pyspinel = callPackage ../development/python-modules/pyspinel { };
+ 
++  pyspnego = callPackage ../development/python-modules/pyspnego { };
++
+   pyspotify = callPackage ../development/python-modules/pyspotify { };
+ 
+   pysptk = callPackage ../development/python-modules/pysptk { };
