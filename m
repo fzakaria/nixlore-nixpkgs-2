@@ -1,32 +1,42 @@
-From: "sigprof" <sigprof@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Firefox_shows_public_certificate_authorities_as_=E2=80=9Cno?= =?utf-8?q?t_recognized_by_Mozilla=E2=80=9D?=
-Date: Mon, 07 Jun 2021 15:07:37 +0000
-Message-ID: <126065.c856016837@nixpkgs.nixlore.dev>
-In-Reply-To: <126065@nixpkgs.nixlore.dev>
-References: <126065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nyxt: fix darwin build
+Date: Mon, 07 Jun 2021 15:07:43 +0000
+Message-ID: <126082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126065#issuecomment-856016837
-X-GitHub-Login: sigprof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126082
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On a side-note, Arch Linux also seems to use a different [cacertdata2pem.py](https://github.com/archlinux/svntogit-packages/blob/master/nss/trunk/certdata2pem.py) script from us, which looks like it generates a file like this.
+###### Motivation for this change
+Continuation of #125113.
 
-Yes, and apparently it's even the same script as [the one used in Fedora](https://src.fedoraproject.org/rpms/ca-certificates/blob/rawhide/f/certdata2pem.py).
+* Fix the Darwin build
+* Use the GI-GTK backend as recommended by @jmercouris
+* Ran nixpkgs-fmt
 
-> So maybe we should also modify our `cacert` package to include this?
+Keyboard input is still not working, but it turned out to be an issue with WebKitGTK so I'm preparing a separate issue for it. Currently, all packages using WebKitGTK would have the same issue on Darwin.
 
-Yes, this would make sense. Fedora treats the p11-kit format as the master one, and [generates all other formats from it](https://src.fedoraproject.org/rpms/ca-certificates/blob/rawhide/f/update-ca-trust):
-```sh
-/usr/bin/p11-kit extract --format=openssl-bundle --filter=certificates --overwrite --comment $DEST/openssl/ca-bundle.trust.crt
-/usr/bin/p11-kit extract --format=pem-bundle --filter=ca-anchors --overwrite --comment --purpose server-auth $DEST/pem/tls-ca-bundle.pem
-/usr/bin/p11-kit extract --format=pem-bundle --filter=ca-anchors --overwrite --comment --purpose email $DEST/pem/email-ca-bundle.pem
-/usr/bin/p11-kit extract --format=pem-bundle --filter=ca-anchors --overwrite --comment --purpose code-signing $DEST/pem/objsign-ca-bundle.pem
-/usr/bin/p11-kit extract --format=java-cacerts --filter=ca-anchors --overwrite --purpose server-auth $DEST/java/cacerts
-/usr/bin/p11-kit extract --format=edk2-cacerts --filter=ca-anchors --overwrite --purpose=server-auth $DEST/edk2/cacerts.bin
-```
-Doing it like this, however, would bring `p11-kit` into the dependency chain of `cacerts`, which might not be desired.
+ping @mjlbach
 
-And we will need to do something with [`nixos/modules/security/ca.nix`](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/security/ca.nix) — these options should also affect the contents of `ca-bundle.trust.p11-kit` somehow.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126082
+base-commit: 2c2b33c326a3faf5dc86e373dfafe0dcf3eb5136
