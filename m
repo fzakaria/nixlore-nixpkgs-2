@@ -1,25 +1,34 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "kutyel" <kutyel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] steam: fix proton versions with pressure-vessel
-Date: Thu, 03 Jun 2021 01:12:08 +0000
-Message-ID: <114024.rc644415482@nixpkgs.nixlore.dev>
-In-Reply-To: <114024.patch.28c968871460@nixpkgs.nixlore.dev>
-References: <114024@nixpkgs.nixlore.dev> <114024.patch.28c968871460@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.watchdog 2.0.0 is broken on darwin
+Date: Mon, 07 Jun 2021 11:50:21 +0000
+Message-ID: <113777.c855859287@nixpkgs.nixlore.dev>
+In-Reply-To: <113777@nixpkgs.nixlore.dev>
+References: <113777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/114024#discussion_r644415482
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113777#issuecomment-855859287
+X-GitHub-Login: kutyel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-> @@ -251,6 +265,8 @@ in buildFHSUserEnv rec {
->      fi
->  
->      export STEAM_RUNTIME=${if nativeOnly then "0" else "/steamrt"}
-> +
-> +    export VK_ICD_FILENAMES=/usr/share/vulkan/icd.d/intel_icd.x86_64.json:/usr/share/vulkan/icd.d/intel_icd.i686.json:/usr/share/vulkan/icd.d/lvp_icd.x86_64.json:/usr/share/vulkan/icd.d/lvp_icd.i686.json:/usr/share/vulkan/icd.d/nvidia_icd.json:/usr/share/vulkan/icd.d/nvidia_icd32.json:/usr/share/vulkan/icd.d/radeon_icd.x86_64.json:/usr/share/vulkan/icd.d/radeon_icd.i686.json
+Still happens with **watchdog@2.1.1**:
+```sh
+error: Package ‘python3.8-watchdog-2.1.1’ in /nix/store/p6wjywj33a1nj7lnbsb43kar52d6dmvy-nixpkgs-src/pkgs/development/python-modules/watchdog/default.nix:42 is marked as broken, refusing to evaluate.
 
-This boke Dota2 Vulkan mode (native Linux game) for NixOS 21.05, see:
+a) To temporarily allow broken packages, you can use an environment variable
+   for a single invocation of the nix tools.
 
-https://github.com/NixOS/nixpkgs/issues/108598#issuecomment-853485595
+     $ export NIXPKGS_ALLOW_BROKEN=1
+
+b) For `nixos-rebuild` you can set
+  { nixpkgs.config.allowBroken = true; }
+in configuration.nix to override this.
+
+c) For `nix-env`, `nix-build`, `nix-shell` or any other Nix command you can add
+  { allowBroken = true; }
+to ~/.config/nixpkgs/config.nix.
+
+(use '--show-trace' to show detailed location information)
+make: *** [nix-shell] Error 1
+```
