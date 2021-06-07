@@ -1,33 +1,53 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lhapdf: allow using different python versions, default to python3
-Date: Mon, 07 Jun 2021 06:06:34 +0000
-Message-ID: <126044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.lhapdf: init
+Date: Mon, 07 Jun 2021 06:06:35 +0000
+Message-ID: <126044.patch.489c958e02db@nixpkgs.nixlore.dev>
+In-Reply-To: <126044@nixpkgs.nixlore.dev>
+References: <126044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126044/commits/489c958e02db31793a73077ba2f0753d78d2685c
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126044
-base-commit: 6d84e50b1989ac38c332cfd682660527c2c0cc65
+ pkgs/development/libraries/physics/lhapdf/default.nix | 4 ++--
+ pkgs/top-level/python-packages.nix                    | 4 ++++
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/physics/lhapdf/default.nix b/pkgs/development/libraries/physics/lhapdf/default.nix
+index 19e9f9d9ec86..143f72541b4d 100644
+--- a/pkgs/development/libraries/physics/lhapdf/default.nix
++++ b/pkgs/development/libraries/physics/lhapdf/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, python2, makeWrapper }:
++{ lib, stdenv, fetchurl, python, makeWrapper }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "lhapdf";
+@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
+-  buildInputs = [ python2 ];
++  buildInputs = [ python ];
+ 
+   enableParallelBuilding = true;
+ 
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 35935450e2a9..c6d4128719f9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3840,6 +3840,10 @@ in {
+ 
+   lexid = callPackage ../development/python-modules/lexid { };
+ 
++  lhapdf = toPythonModule (pkgs.lhapdf.override {
++    inherit python;
++  });
++
+   libagent = callPackage ../development/python-modules/libagent { };
+ 
+   pa-ringbuffer = callPackage ../development/python-modules/pa-ringbuffer { };
