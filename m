@@ -1,63 +1,35 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coqPackages.reglang: init at 1.1.2
-Date: Mon, 07 Jun 2021 18:06:59 +0000
-Message-ID: <126106.patch.9116b718439b@nixpkgs.nixlore.dev>
-In-Reply-To: <126106@nixpkgs.nixlore.dev>
-References: <126106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terragrunt: 0.29.8 -> 0.29.9
+Date: Mon, 07 Jun 2021 18:07:56 +0000
+Message-ID: <126107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126106/commits/9116b718439b43018760127c1e66a3e21adb3bcf
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126107
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../coq-modules/reglang/default.nix           | 25 +++++++++++++++++++
- pkgs/top-level/coq-packages.nix               |  1 +
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/development/coq-modules/reglang/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/development/coq-modules/reglang/default.nix b/pkgs/development/coq-modules/reglang/default.nix
-new file mode 100644
-index 000000000000..bc18108264a1
---- /dev/null
-+++ b/pkgs/development/coq-modules/reglang/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, mkCoqDerivation, coq, ssreflect, version ? null }:
-+with lib;
-+
-+mkCoqDerivation {
-+  pname = "reglang";
-+
-+  releaseRev = v: "v${v}";
-+
-+  release."1.1.2".sha256 = "sha256-SEnMilLNxh6a3oiDNGLaBr8quQ/nO2T9Fwdf/1il2Yk=";
-+
-+  inherit version;
-+  defaultVersion = with versions; switch coq.coq-version [
-+    { case = range "8.10" "8.13"; out = "1.1.2"; }
-+  ] null;
-+
-+
-+  propagatedBuildInputs = [ ssreflect ];
-+
-+  meta = {
-+    description = "Regular Language Representations in Coq";
-+    maintainers = with maintainers; [ siraben ];
-+    license = licenses.cecill-b;
-+    platforms = platforms.unix;
-+  };
-+}
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index bd957bdb49d5..1ac8c4c40057 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -69,6 +69,7 @@ let
-       paramcoq = callPackage ../development/coq-modules/paramcoq {};
-       pocklington = callPackage ../development/coq-modules/pocklington {};
-       QuickChick = callPackage ../development/coq-modules/QuickChick {};
-+      reglang = callPackage ../development/coq-modules/reglang {};
-       relation-algebra = callPackage ../development/coq-modules/relation-algebra {};
-       simple-io = callPackage ../development/coq-modules/simple-io { };
-       stdpp = callPackage ../development/coq-modules/stdpp { };
+Bump terragrunt to `0.29.9`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126107
+base-commit: 12e7af1cfb3ab5bbbbd1d213a0b17c11ce9d3f2f
