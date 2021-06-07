@@ -1,15 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shared-mime-info: 1.13.1 -> 2.1
-Date: Mon, 07 Jun 2021 10:24:21 +0000
-Message-ID: <126050.c855807050@nixpkgs.nixlore.dev>
-In-Reply-To: <126050@nixpkgs.nixlore.dev>
-References: <126050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-sdk-cpp: propagate libraries
+Date: Mon, 07 Jun 2021 10:34:11 +0000
+Message-ID: <125969.rc646467515@nixpkgs.nixlore.dev>
+In-Reply-To: <125969.rc646209956@nixpkgs.nixlore.dev>
+References: <125969@nixpkgs.nixlore.dev> <125969.rc646209956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126050#issuecomment-855807050
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125969#discussion_r646467515
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also this needs to target staging branch since it causes a mass rebuild.
+> diff --git a/pkgs/development/libraries/aws-sdk-cpp/default.nix b/pkgs/development/libraries/aws-sdk-cpp/default.nix
+> @@ -25,15 +25,21 @@ stdenv.mkDerivation rec {
+> [...]
+> -  propagatedBuildInputs = [ aws-c-cal aws-c-io ];
+> +  propagatedBuildInputs = [
+> +    aws-c-cal
+> +    aws-c-event-stream
+> +    aws-c-io
+> +    aws-c-common
+> +    aws-checksums
+> +    s2n-tls
+
+It looks like the only thing that depends on `aws-sdk-cpp` is nix itself, optionally.
