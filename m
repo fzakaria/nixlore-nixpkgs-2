@@ -1,57 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3Packages.influxdb-client: 1.15.0 -> 1.17.0
-Date: Mon, 07 Jun 2021 22:55:03 +0000
-Message-ID: <126132.patch.5749af942253@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] earthly: add missing buildFlags and tags
+Date: Mon, 07 Jun 2021 22:55:04 +0000
+Message-ID: <126132.patch.bf88c7783326@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/5749af942253a78131e28a0091be376ef8108790
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/bf88c77833260a01393402d6b9373ce0874ef791
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/influxdb-client/default.nix     | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ pkgs/development/tools/earthly/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/development/python-modules/influxdb-client/default.nix b/pkgs/development/python-modules/influxdb-client/default.nix
-index 82153f4b3d9b..38f6f58910db 100644
---- a/pkgs/development/python-modules/influxdb-client/default.nix
-+++ b/pkgs/development/python-modules/influxdb-client/default.nix
-@@ -14,22 +14,16 @@
+diff --git a/pkgs/development/tools/earthly/default.nix b/pkgs/development/tools/earthly/default.nix
+index 588716b9f30c..f73de077acbb 100644
+--- a/pkgs/development/tools/earthly/default.nix
++++ b/pkgs/development/tools/earthly/default.nix
+@@ -13,6 +13,19 @@ buildGoModule rec {
  
- buildPythonPackage rec {
-   pname = "influxdb-client";
--  version = "1.15.0";
--
--  disabled = pythonOlder "3.6"; # requires python version >=3.6
-+  version = "1.17.0";
-+  disabled = pythonOlder "3.6";
+   vendorSha256 = "sha256-q3dDV0eop2NxXHFrlppWsZrO2Hz1q5xhs1DnB6PvG9g=";
  
-   src = fetchFromGitHub {
-     owner = "influxdata";
-     repo = "influxdb-client-python";
-     rev = "v${version}";
--    sha256 = "1b2xh78v965rgafyj7cdbjm2p96d74f7ifsqllc7242n9wv3k53q";
-+    sha256 = "1xxg8z9zambbhr7nmxhmvmiwkd4578zxr6rl2vhdh2w77idsw29z";
-   };
- 
--  # makes test not reproducible
--  postPatch = ''
--    sed -i -e '/randomize/d' test-requirements.txt
--  '';
--
-   propagatedBuildInputs = [
-     rx
-     certifi
-@@ -44,6 +38,8 @@ buildPythonPackage rec {
-   # requires influxdb server
-   doCheck = false;
- 
-+  pythonImportsCheck = [ "influxdb_client" ];
++  buildFlagsArray = ''
++    -ldflags=
++      -s -w
++      -X main.Version=v${version}
++      -X main.DefaultBuildkitdImage=earthly/buildkitd:v${version}
++      -extldflags -static
++  '';
 +
-   meta = with lib; {
-     description = "InfluxDB 2.0 Python client library";
-     homepage = "https://github.com/influxdata/influxdb-client-python";
++  BUILDTAGS = "dfrunmount dfrunsecurity dfsecrets dfssh dfrunnetwork";
++  preBuild = ''
++    makeFlagsArray+=(BUILD_TAGS="${BUILDTAGS}")
++  '';
++
+   postInstall = ''
+     mv $out/bin/debugger $out/bin/earthly-debugger
+     mv $out/bin/shellrepeater $out/bin/earthly-shellrepeater
