@@ -1,15 +1,490 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbus: fix eval on BSD
-Date: Mon, 07 Jun 2021 19:17:50 +0000
-Message-ID: <126063.c856192719@nixpkgs.nixlore.dev>
-In-Reply-To: <126063@nixpkgs.nixlore.dev>
-References: <126063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openblas: 0.3.13 -> 0.3.15
+Date: Mon, 07 Jun 2021 19:36:36 +0000
+Message-ID: <126114.c856203110@nixpkgs.nixlore.dev>
+In-Reply-To: <126114@nixpkgs.nixlore.dev>
+References: <126114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126063#issuecomment-856192719
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126114#issuecomment-856203110
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nvm because I introduced that change. Good thing I finally learn about nixpkgs' BSD support :O
+Result of `nixpkgs-review pr 126114` at 88765346 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  47 packages marked as broken and skipped:
+
+- blastem
+- cassandra_2_1
+- cassandra_2_2
+- curaByDagoma
+- cura_stable
+- displaycal
+- gnuradio3_7
+- gnuradio3_7Packages.ais
+- gnuradio3_7Packages.gnuradio
+- gnuradio3_7Packages.gsm
+- gnuradio3_7Packages.limesdr
+- gnuradio3_7Packages.nacl
+- gnuradio3_7Packages.osmosdr
+- gnuradio3_7Packages.rds
+- googleearth-pro
+- grass
+- hadoop
+- hadoop_2_7
+- hadoop_2_8
+- hadoop_2_9
+- hplipWithPlugin_3_16_11
+- hplipWithPlugin_3_18_5
+- hplip_3_16_11
+- hplip_3_18_5
+- impressive
+- invoice2data
+- julia
+- julia-lts
+- julia_10
+- linuxPackages_hardkernel_4_14.virtualbox
+- linuxPackages_hardkernel_latest.virtualbox
+- loxodo
+- metamorphose2
+- ocropus
+- odpdown
+- opentsdb
+- pdfread
+- pig
+- plover.stable
+- rainbowstream
+- scribus
+- scyther
+- spark
+- termplay
+- torchat
+- winpdb
+- yaxg
+
+  137 packages failed to build:
+
+- arpack <https://gist.github.com/66103f6a497fe6c6e75af1a33bd050ef>
+- auditBlasHook <https://gist.github.com/7616a49880b904485fa1554f1448694c>
+- black <https://gist.github.com/0efdd58753bbfb537a95888c53ce2bc0> (python38Packages.black)
+- blas <https://gist.github.com/b3ea9f8cd3d9c1f5f39fefe8ce5d5f15>
+- csdp <https://gist.github.com/82c8d3505771c2a6af9796caf69b7564>
+- lapack <https://gist.github.com/cd7e729ecfe12f237108ae9e943ce7bb>
+- openblas <https://gist.github.com/41714d1175801f5aca76a581b5850149>
+- openblasCompat <https://gist.github.com/05d94b0a94a6570f12abc735ff564e98>
+- python38Packages.Rtree <https://gist.github.com/d8229f66ced94badbb3171b9a781b74f>
+- python38Packages.aiohttp <https://gist.github.com/3839625e5b86128e37f233237932dd42>
+- python38Packages.aiohttp-cors <https://gist.github.com/d1610e3044496628f696b6e571e77243>
+- python38Packages.aioresponses <https://gist.github.com/c49608c302a01d31f8bf90f07d5dc697>
+- python38Packages.arrayqueues <https://gist.github.com/e3ef4d1952fb04fe564639780ea9fdee>
+- python38Packages.backports_functools_lru_cache <https://gist.github.com/c911dc984865b0ddd01a51060d58c339>
+- python38Packages.bokeh <https://gist.github.com/ebd91b13a9e195af69f8d594fc626876>
+- python38Packages.boto <https://gist.github.com/ff14aa7205a86afd590dc684cdc457d5>
+- python38Packages.bottleneck <https://gist.github.com/93ad8b923472d7accc5c03d5f4e72978>
+- python38Packages.brotlipy <https://gist.github.com/c8a351cdd9fab34c7d7da97977fa876f>
+- python38Packages.colorcet <https://gist.github.com/03f77a0516ab6b5cbbff8c75a1c9b4e5>
+- python38Packages.colorspacious <https://gist.github.com/c91ce318b4b4a138459c1fb3122416f7>
+- python38Packages.construct <https://gist.github.com/90e4e1ed8d144849500c0c959c2df05d>
+- python38Packages.descartes <https://gist.github.com/c02d1b71c715fe86ee0fe571b0d74c7d>
+- python38Packages.emcee <https://gist.github.com/86bc82a49dd3637717b63e4b71b76d3f>
+- python38Packages.fastprogress <https://gist.github.com/813b63413f02e3aac41f043c3e30267a>
+- python38Packages.folium <https://gist.github.com/14d2f9fc48cff8f276ded3264e1a73b2>
+- python38Packages.fsspec <https://gist.github.com/69c718f7dd077ee5323f534ec088dbfa>
+- python38Packages.google-api-core <https://gist.github.com/774770d05c80d533312a5fa13c5589ce>
+- python38Packages.google-auth <https://gist.github.com/0602ba5e505f95428a81dbf5e47c65e1>
+- python38Packages.google-auth-oauthlib <https://gist.github.com/a9d4205fbf7d9f6f7e8acfa5752ff661>
+- python38Packages.google-cloud-core <https://gist.github.com/52b335d4b75ad7f55e4ee93f34185ed3>
+- python38Packages.google-cloud-iam <https://gist.github.com/3d921de37ac10718682c5c4d5714e852>
+- python38Packages.google-cloud-kms <https://gist.github.com/ecd89430daaa75aa0a27bc7efe9d37a8>
+- python38Packages.google-cloud-storage <https://gist.github.com/0238699d894123675abdd63e8b55f795>
+- python38Packages.google-cloud-testutils <https://gist.github.com/16765f4a50ef93f33db7451442e6e385>
+- python38Packages.google-resumable-media <https://gist.github.com/b394cace7a02ea9ef4f5f2e33c15baa8>
+- python38Packages.httpbin <https://gist.github.com/988b29968528d6461cf0b5a4f8340eb9>
+- python38Packages.httpcore <https://gist.github.com/fae964df5a9c30f6e3b5b45487bb81d2>
+- python38Packages.httplib2 <https://gist.github.com/912c5491da0cffc261907641ee39431b>
+- python38Packages.httpretty <https://gist.github.com/539d7e3a13ad77759a4eff64216fd1ae>
+- python38Packages.httpx <https://gist.github.com/ec0794f1a6a17e5c88c70addd4e77d66>
+- python38Packages.imagecodecs-lite <https://gist.github.com/f42b46e4246eb0350cc9efe12dddc733>
+- python38Packages.imageio <https://gist.github.com/9550754353d4f6d14943576c1b838947>
+- python38Packages.jaraco_collections <https://gist.github.com/0e080efcd1a1a15d3643a5018416c28f>
+- python38Packages.jaraco_functools <https://gist.github.com/f1aa9896f17acc661606272871c1bc14>
+- python38Packages.jaraco_text <https://gist.github.com/d9f99d2908c64b6c35dc045de6f10150>
+- python38Packages.matplotlib <https://gist.github.com/8b199e15fa749496ecd6714d6640d871>
+- python38Packages.nose-randomly <https://gist.github.com/997ad5f46b86b5f8d19e320d9dc65784>
+- python38Packages.numba <https://gist.github.com/3888baeb5aef30e1794be5208e12d720>
+- python38Packages.numexpr <https://gist.github.com/7aa22595d8e1c021144713db023578e7>
+- python38Packages.numpy <https://gist.github.com/f452c8688f7a3413d13651f19aca6cb3>
+- python38Packages.oauth2client <https://gist.github.com/52bfabb9050332951c9f4b0757306215>
+- python38Packages.pillow <https://gist.github.com/de4cae0884f702695c943ee5b8f9b4c9>
+- python38Packages.portend <https://gist.github.com/e77f24cff9bac8ee22f3def010e33e76>
+- python38Packages.pproxy <https://gist.github.com/cfaaacd592750da0d9c9247d2084e933>
+- python38Packages.pyerfa <https://gist.github.com/674aaf5c55524c6dcb794db31b47dcf7>
+- python38Packages.pyopengl <https://gist.github.com/4585dbb1e61edf4c42cf23a49960baeb>
+- python38Packages.pyrr <https://gist.github.com/afeab4f0b8293137a5f9286b54014f25>
+- python38Packages.soundfile <https://gist.github.com/3ea40feff456ede14314168aaf7108ad> (python38Packages.pysoundfile)
+- python38Packages.pytest-arraydiff <https://gist.github.com/67955c8d8c1ea34c000e8e391c6fe3a8>
+- python38Packages.pytest-black <https://gist.github.com/8cd9b39fd2a3b28ad18afaefd0062ced>
+- python38Packages.pytest-doctestplus <https://gist.github.com/479462428552c28c87020ca80508ccfc>
+- python38Packages.pytest-filter-subpackage <https://gist.github.com/291f9c098b62e4426a870841579fe480>
+- python38Packages.pytest-httpbin <https://gist.github.com/639bb3cd9a929873f41a7e1a40782a62>
+- python38Packages.pytest-mpl <https://gist.github.com/9700106ed9759ed9e8e40dc7863a400e>
+- python38Packages.pytest-randomly <https://gist.github.com/6b607c953680d98c1b3a87c2d9bb0d1b>
+- python38Packages.pytest-vcr <https://gist.github.com/eaf3874b7c9ca1cdeb45987b8675ce8a>
+- python38Packages.pytools <https://gist.github.com/ec760d21ab0f5ed2a2c98c6f4e4266b4>
+- python38Packages.qimage2ndarray <https://gist.github.com/b0eb6495d9957f4338dc020913994cf8>
+- python38Packages.reportlab <https://gist.github.com/cf8fc5cabc8cce8e601b3b920063917f>
+- python38Packages.shapely <https://gist.github.com/06a262afe0be182fbfe8546b02bb3313>
+- python38Packages.smart-open <https://gist.github.com/353d0df6012b1aaf341d6d2eda2e5fed>
+- python38Packages.sounddevice <https://gist.github.com/d2e685b17032c6892fc43e2371002a99>
+- python38Packages.spglib <https://gist.github.com/1257becd0f626e9abbb7d3dd292f2041>
+- python38Packages.srsly <https://gist.github.com/37c83f7454e010c06dd612a800b44839>
+- python38Packages.tables <https://gist.github.com/8e18e67e79d93d12ed5f0287b20dea19>
+- python38Packages.tempora <https://gist.github.com/637566bdf47ff85bbf5a4e7538f37b58>
+- python38Packages.tifffile <https://gist.github.com/dd6a4d0e669c25da0cb175d5a005446b>
+- python38Packages.traits <https://gist.github.com/294faeb92ded33268811f9031872bb22>
+- python38Packages.uncertainties <https://gist.github.com/57d2101f159478f2a1a371d63bbbfe9d>
+- python38Packages.uvicorn <https://gist.github.com/fc8021ca6d6877f0cef336122c15b88f>
+- python38Packages.uvloop <https://gist.github.com/22f91c73b509799e5ad29dd2643418b8>
+- python38Packages.vcrpy <https://gist.github.com/ef0a5512a9cc2036520cfc08e8e8864c>
+- python39Packages.Rtree <https://gist.github.com/ec1324dc7c9b76ea2de21a0fe10a4bf2>
+- python39Packages.aiohttp <https://gist.github.com/1ad5a633ad75fbbc67abd3b515c3b852>
+- python39Packages.aiohttp-cors <https://gist.github.com/367d922d036bf7c93de965445b365d20>
+- python39Packages.aioresponses <https://gist.github.com/db8a7321538ef74590f9807d01f1fbc7>
+- python39Packages.backports_functools_lru_cache <https://gist.github.com/a90fa56a196fc2a164db99c7709f7e60>
+- python39Packages.black <https://gist.github.com/95d40d4f58c9aad158ef0286921601ec>
+- python39Packages.bokeh <https://gist.github.com/9b6f2ec4b6588ed7fd6bbafced0fb7af>
+- python39Packages.bottleneck <https://gist.github.com/a468ba811f445a453fc04d5b8c4fb84f>
+- python39Packages.brotlipy <https://gist.github.com/4edfda442e61cd032aa57029f589eb39>
+- python39Packages.colorcet <https://gist.github.com/54c65ac111b73d5524746efd6de27fce>
+- python39Packages.construct <https://gist.github.com/38938aee6ff2ae00e5946c2463c102a1>
+- python39Packages.descartes <https://gist.github.com/ffe29b0b6815c7be7bf32790e788f3f7>
+- python39Packages.emcee <https://gist.github.com/7f90d801eb26b9ec083a9722b72642c6>
+- python39Packages.folium <https://gist.github.com/c9a71a25f2cad11476bbfd668a735129>
+- python39Packages.fsspec <https://gist.github.com/af720304b45ed75b0823b41786207659>
+- python39Packages.google-auth <https://gist.github.com/6e2432243906600852bfe0a6fca6199f>
+- python39Packages.google-auth-oauthlib <https://gist.github.com/87f23b219e78e2fed33043160765e919>
+- python39Packages.httpbin <https://gist.github.com/36e67fdcebab2a65b9d76c1b4a6ff6e2>
+- python39Packages.httplib2 <https://gist.github.com/23acdfaec658454f478f908cfe14bec0>
+- python39Packages.httpretty <https://gist.github.com/8e48d0aa202261ab973f657c4ff56592>
+- python39Packages.imagecodecs-lite <https://gist.github.com/ed7c2233472ce1b46c63b2d022bf1065>
+- python39Packages.jaraco_collections <https://gist.github.com/8da05da4ef1b18edf7b09212eeadfae5>
+- python39Packages.jaraco_functools <https://gist.github.com/ad9201be499661414e2c1a2f1df6ac44>
+- python39Packages.jaraco_text <https://gist.github.com/f0d119217afe772615efcaca9a63c13d>
+- python39Packages.matplotlib <https://gist.github.com/65411a09d29052ddf47b896caba8e97e>
+- python39Packages.nose-randomly <https://gist.github.com/10bc5fd6c0b66c1064d42f3783da5214>
+- python39Packages.numexpr <https://gist.github.com/ee352491e78ec491a66c9b805db89dcf>
+- python39Packages.numpy <https://gist.github.com/a03f6de8548c982af091ba3266b1e648>
+- python39Packages.oauth2client <https://gist.github.com/2b2a9fcd223208ecd6a5db18f41e1b53>
+- python39Packages.pillow <https://gist.github.com/d1291dbfcebf64c5f083de47105d7bae>
+- python39Packages.portend <https://gist.github.com/9a82028470d9885c10b7505b9cd05999>
+- python39Packages.pyerfa <https://gist.github.com/43afc67bf082e00314a4802ba507ff8a>
+- python39Packages.pytest-arraydiff <https://gist.github.com/98c572a21b4904041b26b7ed542b00a9>
+- python39Packages.pytest-black <https://gist.github.com/c6591e97ea9de3ade60ec9ee141f4995>
+- python39Packages.pytest-doctestplus <https://gist.github.com/36c1f10c46f63ad80f441225ec87919e>
+- python39Packages.pytest-filter-subpackage <https://gist.github.com/979000e93e71bd9d384855d3a8740040>
+- python39Packages.pytest-httpbin <https://gist.github.com/4a723bd0a62dc2627ef3318077be093d>
+- python39Packages.pytest-mpl <https://gist.github.com/e0380db23bff8ad19f1e179995dc4477>
+- python39Packages.pytest-randomly <https://gist.github.com/5acb4a3823a801471a03c2f7c1331434>
+- python39Packages.pytest-vcr <https://gist.github.com/9636668423496290f8be4799badc7246>
+- python39Packages.pytools <https://gist.github.com/396f8e97fb5afa08d84c3629b088280a>
+- python39Packages.reportlab <https://gist.github.com/d2c9ffb2848d55aa97afd4382866abe8>
+- python39Packages.shapely <https://gist.github.com/4d007664c7f157defad45c5d41d6241a>
+- python39Packages.spglib <https://gist.github.com/41fa7edc2773a5d19d1523a5c091ec49>
+- python39Packages.tables <https://gist.github.com/8739685dfe38ef172ef1f9c12e883c3e>
+- python39Packages.tempora <https://gist.github.com/aea588f573be8c6822cbdfea00f6759d>
+- python39Packages.tifffile <https://gist.github.com/0eacbb1f44d6d1604ef03a585006ab1f>
+- python39Packages.traits <https://gist.github.com/150a7ddcff4e43e8c9c6d23ebad4427a>
+- python39Packages.uncertainties <https://gist.github.com/0638ea41a260cbc79ea658c54f3bd1f4>
+- python39Packages.uvicorn <https://gist.github.com/10c70ed3c97fab6f9cc2a852aef887fd>
+- python39Packages.uvloop <https://gist.github.com/670a1740b2316e28f766ff81c9507079>
+- python39Packages.vcrpy <https://gist.github.com/53824c8e8c7affa3d9a7197bf9a250d9>
+- qrupdate <https://gist.github.com/f803982751eede6d5aff61abd79985bb>
+- suitesparse <https://gist.github.com/c100e2b1a29196317015bc0bb4058d40> (suitesparse_5_3)
+- sundials <https://gist.github.com/0b2ca61fae8639aa34cb14c516ba35a9>
+
+  3142 packages skipped due to time constraints:
+
+- DisnixWebService
+- MACS2
+- MIDIVisualizer
+- R
+- abcl
+- actdiag (python38Packages.actdiag)
+- adapta-gtk-theme
+- adoptopenjdk-icedtea-web
+- aiodnsbrute
+- alloy (alloy5)
+- ...
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 126114` at 88765346 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  102 packages marked as broken and skipped:
+
+- blastem
+- cassandra_2_1
+- cassandra_2_2
+- clmagma
+- cura_stable
+- deeptools
+- displaycal
+- forge
+- gnuradio3_7
+- gnuradio3_7Packages.ais
+- gnuradio3_7Packages.gnuradio
+- gnuradio3_7Packages.gsm
+- gnuradio3_7Packages.limesdr
+- gnuradio3_7Packages.nacl
+- gnuradio3_7Packages.osmosdr
+- gnuradio3_7Packages.rds
+- grass
+- gtkd
+- hplipWithPlugin_3_16_11
+- hplipWithPlugin_3_18_5
+- hplip_3_16_11
+- hplip_3_18_5
+- impressive
+- invoice2data
+- julia
+- julia-lts
+- julia_10
+- loxodo
+- luxcorerender
+- magma
+- metamorphose2
+- ocropus
+- odpdown
+- openems
+- opentsdb
+- pig
+- plover.stable
+- polymake
+- processing
+- pulseeffects-legacy
+- pulseeffects-pw
+- python38Packages.HTSeq
+- python38Packages.caffe
+- python38Packages.cnvkit
+- python38Packages.dask-gateway
+- python38Packages.dask-jobqueue
+- python38Packages.dask-ml
+- python38Packages.dask-mpi
+- python38Packages.dask-xgboost
+- python38Packages.datashader
+- python38Packages.fipy
+- python38Packages.foundationdb51
+- python38Packages.foundationdb52
+- python38Packages.foundationdb60
+- python38Packages.foundationdb61
+- python38Packages.ignite
+- python38Packages.pycuda
+- python38Packages.pygmt
+- python38Packages.python-csxcad
+- python38Packages.python-openems
+- python38Packages.pytorchWithCuda
+- python38Packages.spacy
+- python38Packages.spacy-transformers
+- python38Packages.streamz
+- python38Packages.stumpy
+- python38Packages.tensorflowWithCuda
+- python38Packages.textacy
+- python38Packages.thinc
+- python39Packages.HTSeq
+- python39Packages.caffe
+- python39Packages.cnvkit
+- python39Packages.dask-gateway
+- python39Packages.dask-jobqueue
+- python39Packages.dask-mpi
+- python39Packages.dask-xgboost
+- python39Packages.fipy
+- python39Packages.foundationdb51
+- python39Packages.foundationdb52
+- python39Packages.foundationdb60
+- python39Packages.foundationdb61
+- python39Packages.ignite
+- python39Packages.pycuda
+- python39Packages.pygmt
+- python39Packages.python-csxcad
+- python39Packages.python-openems
+- python39Packages.pytorchWithCuda
+- python39Packages.streamz
+- python39Packages.tensorflowWithCuda
+- python39Packages.thinc
+- qlandkartegt
+- rainbowstream
+- scribus
+- spark
+- spring
+- springLobby
+- termplay
+- tilix
+- torchat
+- truvari
+- winpdb
+- xfitter
+- yaxg
+
+  139 packages failed to build:
+
+- arpack <https://gist.github.com/1ccf7a8897d35be788071c00b934302c>
+- black <https://gist.github.com/f5eaf9b30b2cc1f39b64ccfae12eec5a> (python38Packages.black)
+- blas <https://gist.github.com/61f4946dd998c0f4b42a5c658dffdcf6>
+- csdp <https://gist.github.com/9678ab6ff138a33624222bc399bbff54>
+- lapack <https://gist.github.com/6b1849ce4339e14d1746a9f3e4a74334>
+- openblas <https://gist.github.com/488d419a3660227ab6b00415d5054a7b> (openblasCompat)
+- python38Packages.Rtree <https://gist.github.com/c7a093d26f34c7af7a3012de08a40fef>
+- python38Packages.aiohttp <https://gist.github.com/e7aa3d4dde61f337f71c58dc22e7fa41>
+- python38Packages.aiohttp-cors <https://gist.github.com/f90b361c2a523631859d38d93984f5a2>
+- python38Packages.aioresponses <https://gist.github.com/0cbf6dafb29442427448248efa17fdcc>
+- python38Packages.arrayqueues <https://gist.github.com/ff0aefeaa6ad7d451bfa0f0eb0f28517>
+- python38Packages.backports_functools_lru_cache <https://gist.github.com/b81b77723c9d3c0502d91d62dd713af0>
+- python38Packages.bokeh <https://gist.github.com/f54c693b870f7842f0988048e9251840>
+- python38Packages.boto <https://gist.github.com/0b9fb4915de3195e088778958fa7d8b7>
+- python38Packages.bottleneck <https://gist.github.com/dfba62eeccacbbe125d0ce236486c916>
+- python38Packages.brotlipy <https://gist.github.com/885e2dac6ab9af9fc2eb84e1a6d78fed>
+- python38Packages.cheroot <https://gist.github.com/7922ba3990f2dda4a90c151312dd4816>
+- python38Packages.colorcet <https://gist.github.com/04ba2e6d1da6f574e643e940034de47e>
+- python38Packages.colorspacious <https://gist.github.com/f0f62b74ecd4da2ae06b367852a96496>
+- python38Packages.construct <https://gist.github.com/d0835c8233eae2578e29e8f1965db087>
+- python38Packages.descartes <https://gist.github.com/87b61ba5e0c693482b61b3fb2d09536e>
+- python38Packages.emcee <https://gist.github.com/c5b635930cce77e4cbaf35846740bbb9>
+- python38Packages.fastprogress <https://gist.github.com/7c1a1fba6c75abb3bd14f97d9680c76d>
+- python38Packages.folium <https://gist.github.com/105411e434cba90ee0a87952dda8f1d1>
+- python38Packages.fsspec <https://gist.github.com/73443aad23747abc8115ddaa5e69d8ef>
+- python38Packages.google-auth <https://gist.github.com/4b53039c83d8c68c5a90c492af9de722>
+- python38Packages.google-auth-oauthlib <https://gist.github.com/acb13d66b5447a8f974e404acb4f2024>
+- python38Packages.h5py <https://gist.github.com/59f7b2b9fcd9ed0dab23962f6be3e136>
+- python38Packages.hickle <https://gist.github.com/ba6478af89c3d9bdbefd6a2c025c4273>
+- python38Packages.httpbin <https://gist.github.com/ba33ed352ae83f8ef00e553ce02a1bc7>
+- python38Packages.httpcore <https://gist.github.com/e57467a427aee6edc916a87487994a96>
+- python38Packages.httplib2 <https://gist.github.com/9409c96fdbf4370c5eff4c682d38c718>
+- python38Packages.httpretty <https://gist.github.com/95fe3c25a25347138439ae0fd0272922>
+- python38Packages.httpx <https://gist.github.com/06a9c8060462e36794b059ff35d2a1fb>
+- python38Packages.imagecodecs-lite <https://gist.github.com/91996ce33981b1bf2be2d113d17f9579>
+- python38Packages.imageio <https://gist.github.com/fe74c2c25afbfe99167998200bbf15a1>
+- python38Packages.jaraco_collections <https://gist.github.com/75a700ee2c082ac41e487ee2900ecb40>
+- python38Packages.jaraco_functools <https://gist.github.com/f57d3812940cbc8f12382cac82fadd98>
+- python38Packages.jaraco_text <https://gist.github.com/81626972a4d345d9493a8553a8438081>
+- python38Packages.keras-applications <https://gist.github.com/e590404bc15255b570e6a681bf116c34>
+- python38Packages.matplotlib <https://gist.github.com/88f40e75bd382de8c324a420479546cf>
+- python38Packages.nose-randomly <https://gist.github.com/bfef151b7f221c323571e0f2c8e5523f>
+- python38Packages.numba <https://gist.github.com/a14fb238a09e18668f5a4d80af43ba6d>
+- python38Packages.numexpr <https://gist.github.com/ea070c3d410727df8ed701a1c8cc0bc8>
+- python38Packages.numpy <https://gist.github.com/d2ba3dc24bca46d4726fad7e85b33f94>
+- python38Packages.oauth2client <https://gist.github.com/6726b7d67dffe9b75601e52849df98c5>
+- python38Packages.opt-einsum <https://gist.github.com/fbaa60d7cf855cbd51f8df88e2cb4cab>
+- python38Packages.pillow <https://gist.github.com/c9023685b96bf616647a015d7a0238c8>
+- python38Packages.portend <https://gist.github.com/d3280f5eaefcf7a508f1e8a5559c9356>
+- python38Packages.pproxy <https://gist.github.com/de5ac83e4cf13aae8972d31e2256c825>
+- python38Packages.pyerfa <https://gist.github.com/af6cea7db70cf3ea2784debff39e86b1>
+- python38Packages.pyls-black <https://gist.github.com/49fa57f80e84e632746990038d5a8543>
+- python38Packages.pyopengl <https://gist.github.com/91b99845588302f409eecbe3456607fd>
+- python38Packages.pyrr <https://gist.github.com/f64bd37bcb0d689bfc787a2694b66b3d>
+- python38Packages.soundfile <https://gist.github.com/f1f0ed60d1034e57d0a7f4dd149ef452> (python38Packages.pysoundfile)
+- python38Packages.pytest-arraydiff <https://gist.github.com/daad9d960875da2b39204fed7e1a0240>
+- python38Packages.pytest-black <https://gist.github.com/87471c602a16c92ac8985f9731dd8578>
+- python38Packages.pytest-doctestplus <https://gist.github.com/b46f493fa5500d4218932dd6bf8b2d28>
+- python38Packages.pytest-filter-subpackage <https://gist.github.com/0662c44bfe254428cc55ecb0a1e8162f>
+- python38Packages.pytest-httpbin <https://gist.github.com/c7bbf92d0a752611b0a78f1413a23f46>
+- python38Packages.pytest-mpl <https://gist.github.com/4f0df8f9f3d102fc5dec6e3d1bccca84>
+- python38Packages.pytest-randomly <https://gist.github.com/31e49e38c43e7fe6eb72853cb624ab4c>
+- python38Packages.pytest-vcr <https://gist.github.com/09a7439098a2211861d5bd58a4b9d030>
+- python38Packages.pytools <https://gist.github.com/1352503845df374d0d44818a10c71871>
+- python38Packages.qimage2ndarray <https://gist.github.com/c420a6c76a9faaa6b66e51b3df25dd27>
+- python38Packages.reportlab <https://gist.github.com/10f0081784759a20cd5d8d852e7a7512>
+- python38Packages.rtmixer <https://gist.github.com/c7e54e9b968b5c37cd981ae997fd1e69>
+- python38Packages.shapely <https://gist.github.com/c70315e7aca904d410fb9326764ea7f0>
+- python38Packages.smart-open <https://gist.github.com/999378287c6f149d5390a574f11318fe>
+- python38Packages.sounddevice <https://gist.github.com/242408c0a13e626fce7bf5639eb5788b>
+- python38Packages.spglib <https://gist.github.com/0d8b7574401f2afcd4985f8f05cc334a>
+- python38Packages.tables <https://gist.github.com/d4936fa9538776564b34f18705cb81b4>
+- python38Packages.tempora <https://gist.github.com/23f0d9a684bda26aca2231f9622c496c>
+- python38Packages.tifffile <https://gist.github.com/04bb4e0b823375dce880d36c7310c65a>
+- python38Packages.traits <https://gist.github.com/67d5b4877074802ecb1aa65b42fd96f1>
+- python38Packages.uncertainties <https://gist.github.com/51375ff7f13740dcc2393d42c70f2337>
+- python38Packages.uvicorn <https://gist.github.com/ee861831c7e554b3afbb39463bc163da>
+- python38Packages.uvloop <https://gist.github.com/e969518ab69ece840966b926e8448ffe>
+- python38Packages.vcrpy <https://gist.github.com/c105f0d86e07b1ec73cdf46355426fb1>
+- python38Packages.zeep <https://gist.github.com/a05451622c3927080265e20316b3cdea>
+- python39Packages.Rtree <https://gist.github.com/5f0cd108e0956cc5a6e5148c06e2df2a>
+- python39Packages.aiohttp <https://gist.github.com/271c8e533c70b373e39db6b1cc88773a>
+- python39Packages.aiohttp-cors <https://gist.github.com/d14ee261d0570b1e9aff74eb26be1486>
+- python39Packages.aioresponses <https://gist.github.com/f5b7d5db4b006fea4044ed92635dda70>
+- python39Packages.backports_functools_lru_cache <https://gist.github.com/47564fc5f0da802363efaace48824fb1>
+- python39Packages.black <https://gist.github.com/40f20446edc4c9910cf485bb180d3583>
+- python39Packages.bokeh <https://gist.github.com/ae5f8be29402f60594ce8d49e178a29d>
+- python39Packages.bottleneck <https://gist.github.com/2e7a120f6e010890a0d2bbc115d549a3>
+- python39Packages.brotlipy <https://gist.github.com/a553d3b7e0b1e5012f661042eff2079f>
+- python39Packages.colorcet <https://gist.github.com/0a9da1fb628bf46b4a921925bd514901>
+- python39Packages.construct <https://gist.github.com/19aee247c452527558d20c98118160cc>
+- python39Packages.descartes <https://gist.github.com/219c6b8e20d876b85c5c644ad04c99d7>
+- python39Packages.emcee <https://gist.github.com/b7c5c67c57c95c5502180441a24d4b80>
+- python39Packages.folium <https://gist.github.com/ac32e453164520ba26253682f6388dd6>
+- python39Packages.fsspec <https://gist.github.com/70fd75d4488bb5889a6f5c577bb280c6>
+- python39Packages.google-auth <https://gist.github.com/5e716432a25bb6d5826d3e367cec7a71>
+- python39Packages.google-auth-oauthlib <https://gist.github.com/d6419748650edcff4635accdcfc02466>
+- python39Packages.httpbin <https://gist.github.com/1ecee2d204efd1a1d7d4dd6d7e39a0f0>
+- python39Packages.httpcore <https://gist.github.com/e22bc89bf840695868915e0bdc9b756f>
+- python39Packages.httplib2 <https://gist.github.com/d292b961a02b0b9bca23b72f37146378>
+- python39Packages.httpretty <https://gist.github.com/55f80fee5decbfadd169cb5a3caf3580>
+- python39Packages.httpx <https://gist.github.com/94ad3747e7b17ef02bdd916cf16ac255>
+- python39Packages.imagecodecs-lite <https://gist.github.com/971625d1b22d8e297e0e35b4d836ef43>
+- python39Packages.imageio <https://gist.github.com/96b09aea5092f7bf4119d16a7ccc919e>
+- python39Packages.jaraco_collections <https://gist.github.com/873defe5a68a6ab3806bccee3eb06007>
+- python39Packages.jaraco_functools <https://gist.github.com/287d939b45af21fca5b71ddac2f1d394>
+- python39Packages.jaraco_text <https://gist.github.com/dbe2cf5c0bad3e65174a9a6eebb81609>
+- python39Packages.matplotlib <https://gist.github.com/804f46f5d981589c1b1a9521c2156cf4>
+- python39Packages.nose-randomly <https://gist.github.com/fc3eff669def1d5daed34ec6b39c6bbd>
+- python39Packages.numexpr <https://gist.github.com/2526943126f0b0675ad0bf375334ec3d>
+- python39Packages.numpy <https://gist.github.com/27b6302f1ca0081fde4cdd54a6704e00>
+- python39Packages.oauth2client <https://gist.github.com/f3b867752694821e0f241d7a8c986fb4>
+- python39Packages.pillow <https://gist.github.com/4393b6ba13041a801178f24e0e835ad8>
+- python39Packages.portend <https://gist.github.com/aa7f0b72d755022f0b0e8e206e2c4aed>
+- python39Packages.pproxy <https://gist.github.com/588209b03ad877ca0a18c4b3dacee489>
+- python39Packages.pyerfa <https://gist.github.com/57502417d710a1ddb633d79cc5307ecb>
+- python39Packages.soundfile <https://gist.github.com/1df24af4b52bc154af034613a57cb30e> (python39Packages.pysoundfile)
+- python39Packages.pytest-arraydiff <https://gist.github.com/fae3943c8529a91789f18f47408094f4>
+- python39Packages.pytest-black <https://gist.github.com/6fdbb259e1112f46ceb9e98cfcd19657>
+- python39Packages.pytest-doctestplus <https://gist.github.com/0c1e0615d0b9268c32933d28524e62a9>
+- python39Packages.pytest-filter-subpackage <https://gist.github.com/f8352ac6eae79d7372e24d27c81e7539>
+- python39Packages.pytest-httpbin <https://gist.github.com/533a77e6bf528ed57fab7f4ab1c57c94>
+- python39Packages.pytest-mpl <https://gist.github.com/c7f4c249a074c856ffe9e3c2d5f51146>
+- python39Packages.pytest-randomly <https://gist.github.com/a85c886a5273e3d31baf0bbaaab3472a>
+- python39Packages.pytest-vcr <https://gist.github.com/ece7431838344f2113811959b425fb93>
+- python39Packages.pytools <https://gist.github.com/63ded6d4cb615bfabf4f6f13d00bdc15>
+- python39Packages.reportlab <https://gist.github.com/d9eb722d693d457da5ac800fdc3c308a>
+- python39Packages.shapely <https://gist.github.com/926563240ac41e568ddb179b144c6cf7>
+- python39Packages.spglib <https://gist.github.com/8e2dc67129e94735f984292d0b564c0d>
+- python39Packages.tables <https://gist.github.com/709a9d42c031641a5958fb3a8747cb84>
+- python39Packages.tempora <https://gist.github.com/7bc808e4b5fc8f3da9588c99cb36a5a5>
+- python39Packages.tifffile <https://gist.github.com/ecc464bd454329191834986b9ea0f936>
+- python39Packages.traits <https://gist.github.com/ce4e78c7b2ad817db938f981a5dfeed5>
+- python39Packages.uncertainties <https://gist.github.com/e445462d363895effc517f2f29d413f9>
+- python39Packages.uvicorn <https://gist.github.com/87da0a99d76ebc2938b71144c3fcf7fb>
+- python39Packages.uvloop <https://gist.github.com/58695d8e7948b5f97848a4bc8c8912c4>
+- python39Packages.vcrpy <https://gist.github.com/d6ba5f8a5dfd108ca550689f2686a629>
+- qrupdate <https://gist.github.com/4ff3938cdeb2daf7620b92d2c034d573>
+- suitesparse <https://gist.github.com/bff2063be2353aa6fd6062e9cb9fc04e> (suitesparse_5_3)
+
+  2808 packages skipped due to time constraints:
+
+- DisnixWebService
+- MACS2
+- MIDIVisualizer
+- R
+- abcl
+- actdiag (python38Packages.actdiag)
+- adapta-gtk-theme
+- adoptopenjdk-icedtea-web
+- aiodnsbrute
+- alloy (alloy5)
+- ...
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
