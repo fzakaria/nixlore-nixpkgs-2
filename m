@@ -1,15 +1,29 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: Parse as CommonMark
-Date: Mon, 07 Jun 2021 13:02:29 +0000
-Message-ID: <125838.merged.1623070949@nixpkgs.nixlore.dev>
-In-Reply-To: <125838@nixpkgs.nixlore.dev>
-References: <125838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.tls: 0.13.1 -> 0.13.2
+Date: Mon, 07 Jun 2021 13:05:25 +0000
+Message-ID: <125882.rc646568529@nixpkgs.nixlore.dev>
+In-Reply-To: <125882.patch.fd41faaabef7@nixpkgs.nixlore.dev>
+References: <125882@nixpkgs.nixlore.dev> <125882.patch.fd41faaabef7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125838
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125882#discussion_r646568529
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f92034d30bc7f8708b8f8cef134b67ad2670a3f.
+> diff --git a/pkgs/development/ocaml-modules/tls/default.nix b/pkgs/development/ocaml-modules/tls/default.nix
+> @@ -4,25 +4,43 @@
+> [...]
+>    };
+>  
+> +  minimumOCamlVersion = "4.08";
+>    useDune2 = true;
+>  
+>    doCheck = true;
+> -  checkInputs = [ cstruct-unix ounit2 alcotest ];
+> +  checkInputs = [
+
+Needs `randomconv` as well now, apparently.
+
+<https://github.com/mirleft/ocaml-tls/compare/v0.13.1...v0.13.2#diff-4e4385427f3692f3a121bc8d987899d17f5a6090784b51f47b76423cfbd4a358R39>
