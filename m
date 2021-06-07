@@ -1,112 +1,36 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] darwin.xattr: init at 61.60.1
-Date: Mon, 07 Jun 2021 15:04:20 +0000
-Message-ID: <126079.patch.8ec25ac58240@nixpkgs.nixlore.dev>
-In-Reply-To: <126079@nixpkgs.nixlore.dev>
-References: <126079@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clapper: init at 0.4.0
+Date: Mon, 07 Jun 2021 15:06:06 +0000
+Message-ID: <126080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126079/commits/8ec25ac582402e773d2426d3581a18c7d74a9255
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126080
+X-GitHub-Login: tomfitzhenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/darwin/xattr/default.nix | 73 +++++++++++++++++++++++
- pkgs/top-level/darwin-packages.nix        |  2 +
- 2 files changed, 75 insertions(+)
- create mode 100644 pkgs/os-specific/darwin/xattr/default.nix
+###### Motivation for this change
+A GNOME media player build using GJS with GTK4 toolkit. The media player is using GStreamer as a media backend and renders everything via OpenGL.
 
-diff --git a/pkgs/os-specific/darwin/xattr/default.nix b/pkgs/os-specific/darwin/xattr/default.nix
-new file mode 100644
-index 000000000000..1aa8b49e88aa
---- /dev/null
-+++ b/pkgs/os-specific/darwin/xattr/default.nix
-@@ -0,0 +1,73 @@
-+{ lib
-+, stdenv
-+, fetchzip
-+, buildPythonPackage
-+, python
-+, ed
-+, unifdef
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "xattr";
-+  version = "61.60.1";
-+
-+  src = fetchzip rec {
-+    url = "https://opensource.apple.com/tarballs/python_modules/python_modules-${version}.tar.gz";
-+    sha256 = "19kydl7w4vpdi7zmfd5z9vjkq24jfk2cv4j0pppw69j06czhdwwi";
-+  };
-+
-+  sourceRoot = "${src.name}/Modules/xattr-0.6.4";
-+  format = "other";
-+
-+  nativeBuildInputs = [
-+    ed
-+    unifdef
-+  ];
-+
-+  makeFlags = [
-+    "OBJROOT=$(PWD)"
-+    "DSTROOT=${placeholder "out"}"
-+    "OSL=${placeholder "doc"}/share/xattr/OpenSourceLicenses"
-+    "OSV=${placeholder "doc"}/share/xattr/OpenSourceVersions"
-+  ];
-+
-+  # need to use `out` instead of `bin` since buildPythonPackage ignores the latter
-+  outputs = [ "out" "doc" "python" ];
-+
-+  # We need to patch a reference to gnutar in an included Makefile
-+  postUnpack = ''
-+    chmod u+w $sourceRoot/..
-+  '';
-+
-+  postPatch = ''
-+    substituteInPlace ../Makefile.inc --replace gnutar tar
-+    substituteInPlace Makefile --replace "/usr" ""
-+  '';
-+
-+  preInstall = ''
-+    # prevent setup.py from trying to download setuptools
-+    sed -i xattr-*/setup.py -e '/ez_setup/d'
-+
-+    # create our custom target dirs we patch in
-+    mkdir -p "$doc/share/xattr/"OpenSource{Licenses,Versions}
-+    mkdir -p "$python/lib/${python.libPrefix}"
-+  '';
-+
-+  # move python package to its own output to reduce clutter
-+  postInstall = ''
-+    mv "$out/lib/python" "$python/${python.sitePackages}"
-+    rmdir "$out/lib"
-+  '';
-+
-+  makeWrapperArgs = [
-+    "--prefix" "PYTHONPATH" ":" "${placeholder "python"}/${python.sitePackages}"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Display and manipulate extended attributes";
-+    license = [ licenses.psfl licenses.mit ]; # see $doc/share/xattr/OpenSourceLicenses
-+    maintainers = [ maintainers.sternenseemann ];
-+    homepage = "https://opensource.apple.com/source/python_modules/";
-+    platforms = lib.platforms.darwin;
-+  };
-+}
-diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index a7f29d672611..2e031e27307a 100644
---- a/pkgs/top-level/darwin-packages.nix
-+++ b/pkgs/top-level/darwin-packages.nix
-@@ -156,6 +156,8 @@ impure-cmds // appleSourcePackages // chooseLibs // {
- 
-   usr-include = callPackage ../os-specific/darwin/usr-include { };
- 
-+  xattr = pkgs.python3Packages.callPackage ../os-specific/darwin/xattr { };
-+
-   inherit (pkgs.callPackages ../os-specific/darwin/xcode { })
-     xcode_8_1 xcode_8_2
-     xcode_9_1 xcode_9_2 xcode_9_4 xcode_9_4_1
+https://github.com/Rafostar/clapper
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126080
+base-commit: 85568eb45cefe1838fe3f6d2eef8dcccdf04ceab
