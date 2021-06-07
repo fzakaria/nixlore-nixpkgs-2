@@ -1,93 +1,45 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Firefox_shows_public_certificate_authorities_as_=E2=80=9Cno?= =?utf-8?q?t_recognized_by_Mozilla=E2=80=9D?=
-Date: Mon, 07 Jun 2021 13:17:10 +0000
-Message-ID: <126065.c855919189@nixpkgs.nixlore.dev>
-In-Reply-To: <126065@nixpkgs.nixlore.dev>
-References: <126065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.garminconnect-aio: init at 0.1.4
+Date: Mon, 07 Jun 2021 13:20:55 +0000
+Message-ID: <126067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126065#issuecomment-855919189
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126067
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```js
-  /**
-   * Returns whether the issuer of the current certificate chain is
-   * built-in (returns false) or imported (returns true).
-   */
-  _hasCustomRoot() {
-    let issuerCert = null;
-    issuerCert = this._secInfo.succeededCertChain[
-      this._secInfo.succeededCertChain.length - 1
-    ];
+###### Motivation for this change
+Python module to interact with Garmin Connect
 
-    return !issuerCert.isBuiltInRoot;
-  },
-```
-browser/base/content/browser-siteIdentity.js
+https://github.com/cyberjunky/python-garminconnect-aio
 
-Looks to be this `isBuiltInRoot` attribute, which is ultimately hooked into this function:
-```c
-// The term "builtin root" traditionally refers to a root CA certificate that
-// has been added to the NSS trust store, because it has been approved
-// for inclusion according to the Mozilla CA policy, and might be accepted
-// by Mozilla applications as an issuer for certificates seen on the public web.
-Result IsCertBuiltInRoot(CERTCertificate* cert, bool& result) {
-  if (NS_FAILED(BlockUntilLoadableCertsLoaded())) {
-    return Result::FATAL_ERROR_LIBRARY_FAILURE;
-  }
+This is a Home Assistant dependency.
 
-  result = false;
-#ifdef DEBUG
-  nsCOMPtr<nsINSSComponent> component(do_GetService(PSM_COMPONENT_CONTRACTID));
-  if (!component) {
-    return Result::FATAL_ERROR_LIBRARY_FAILURE;
-  }
-  nsresult rv = component->IsCertTestBuiltInRoot(cert, &result);
-  if (NS_FAILED(rv)) {
-    return Result::FATAL_ERROR_LIBRARY_FAILURE;
-  }
-  if (result) {
-    return Success;
-  }
-#endif  // DEBUG
-  AutoSECMODListReadLock lock;
-  for (SECMODModuleList* list = SECMOD_GetDefaultModuleList(); list;
-       list = list->next) {
-    for (int i = 0; i < list->module->slotCount; i++) {
-      PK11SlotInfo* slot = list->module->slots[i];
-      // We're searching for the "builtin root module", which is a module that
-      // contains an object with a CKA_CLASS of CKO_NETSCAPE_BUILTIN_ROOT_LIST.
-      // We use PK11_HasRootCerts() to identify a module with that property.
-      // In the past, we exclusively used the PKCS#11 module named nssckbi,
-      // which is provided by the NSS library.
-      // Nowadays, some distributions use a replacement module, which contains
-      // the builtin roots, but which also contains additional CA certificates,
-      // such as CAs trusted in a local deployment.
-      // We want to be able to distinguish between these two categories,
-      // because a CA, which may issue certificates for the public web,
-      // is expected to comply with additional requirements.
-      // If the certificate has attribute CKA_NSS_MOZILLA_CA_POLICY set to true,
-      // then we treat it as a "builtin root".
-      if (PK11_IsPresent(slot) && PK11_HasRootCerts(slot)) {
-        CK_OBJECT_HANDLE handle = PK11_FindCertInSlot(slot, cert, nullptr);
-        if (handle != CK_INVALID_HANDLE &&
-            PK11_HasAttributeSet(slot, handle, CKA_NSS_MOZILLA_CA_POLICY,
-                                 false)) {
-          // Attribute was found, and is set to true
-          result = true;
-          break;
-        }
-      }
-    }
-  }
-  return Success;
-}
-```
-security/certverifier/CertVerifier.cpp
+- Target Home Assistant release: current
 
-So it comes down to the `CKA_NSS_MOZILLA_CA_POLICY` attribute on a certificate. Why do we loose that when using p11-kit? I guess this could be because of `certdata2pem.py` used in the cacert package.
+ToDo:
 
-But apparently p11-kit should support CKA_NSS_MOZILLA_CA_POLICY, see https://github.com/p11-glue/p11-kit/pull/46/files. So maybe it is a problem in our p11-kit packaging.
+- [ ] Update `component-packages`
+- [ ] Enable tests in Home Assistant
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126067
+base-commit: 1fe827462c840649f77cf1e2d722c60a640d7787
