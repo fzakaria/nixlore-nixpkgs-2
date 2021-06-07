@@ -1,31 +1,92 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] erlangR21: 21.3.8.23 -> 21.3.8.24
-Date: Mon, 07 Jun 2021 22:56:37 +0000
-Message-ID: <126132.patch.dbe0a27c5945@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] nixos/wireless: make wireless.interfaces mandatory
+Date: Mon, 07 Jun 2021 22:56:38 +0000
+Message-ID: <126132.patch.f47f003719c7@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/dbe0a27c5945f18ed6dc9fb028414c67d7f8a617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/f47f003719c73e765cf4338a5540e2fb08c1fd6a
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This is the only way to solve issue #101963, for now.
 ---
- pkgs/development/interpreters/erlang/R21.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-2105.xml    |  9 +++++++
+ .../services/networking/wpa_supplicant.nix    | 27 +++++++------------
+ 2 files changed, 19 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/development/interpreters/erlang/R21.nix b/pkgs/development/interpreters/erlang/R21.nix
-index 3959c13e57bc..7706bd69fbf5 100644
---- a/pkgs/development/interpreters/erlang/R21.nix
-+++ b/pkgs/development/interpreters/erlang/R21.nix
-@@ -1,6 +1,6 @@
- { mkDerivation }:
+diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
+index 54abbb6e38e4..bdc2386f24c8 100644
+--- a/nixos/doc/manual/release-notes/rl-2105.xml
++++ b/nixos/doc/manual/release-notes/rl-2105.xml
+@@ -181,6 +181,15 @@
+     <para>GNOME desktop environment was upgraded to 40, see the release notes for <link xlink:href="https://help.gnome.org/misc/release-notes/40.0/">40.0</link> and <link xlink:href="https://help.gnome.org/misc/release-notes/3.38/">3.38</link>. The <code>gnome3</code> attribute set has been renamed to <code>gnome</code> and so have been the NixOS options.</para>
+    </listitem>
  
- mkDerivation {
--  version = "21.3.8.23";
--  sha256 = "sha256-zIEXn2HuXeRKHfXmm0AAv9rEqqc4gIgaYek0hSUK5YU=";
-+  version = "21.3.8.24";
-+  sha256 = "sha256-FNs+M4KFFKzfb4EG513HtyQ9eRRtxSPMpYq0bmRgY3g=";
- }
++   <listitem>
++    <para>
++     Enabling wireless networking now requires specifying at least one network
++     interface using <xref linkend="opt-networking.wireless.interfaces"/>.
++     This is to avoid a race condition with the card initialisation (see
++     <link xlink:href="https://github.com/NixOS/nixpkgs/issues/101963">issue
++     #101963</link> for more information).
++    </para>
++   </listitem>
+    <listitem>
+     <para>
+      If you are using <option>services.udev.extraRules</option> to assign
+diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+index 8a0685c3d96b..d9308b37064a 100644
+--- a/nixos/modules/services/networking/wpa_supplicant.nix
++++ b/nixos/modules/services/networking/wpa_supplicant.nix
+@@ -40,8 +40,7 @@ in {
+         default = [];
+         example = [ "wlan0" "wlan1" ];
+         description = ''
+-          The interfaces <command>wpa_supplicant</command> will use. If empty, it will
+-          automatically use all wireless interfaces.
++          The interfaces <command>wpa_supplicant</command> will use.
+         '';
+       };
+ 
+@@ -220,7 +219,14 @@ in {
+   };
+ 
+   config = mkIf cfg.enable {
+-    assertions = flip mapAttrsToList cfg.networks (name: cfg: {
++    assertions = [
++      { assertion = cfg.interfaces != [];
++        message = ''
++          No network interfaces for wpa_supplicant have been configured.
++          Please, specify at least one using networking.wireless.interfaces.
++        '';
++      }
++    ] ++ flip mapAttrsToList cfg.networks (name: cfg: {
+       assertion = with cfg; count (x: x != null) [ psk pskRaw auth ] <= 1;
+       message = ''options networking.wireless."${name}".{psk,pskRaw,auth} are mutually exclusive'';
+     });
+@@ -255,20 +261,7 @@ in {
+         then echo >&2 "<3>/etc/wpa_supplicant.conf present but ignored. Generated ${configFile} is used instead."
+         fi
+         iface_args="-s -u -D${cfg.driver} ${configStr}"
+-        ${if ifaces == [] then ''
+-          for i in $(cd /sys/class/net && echo *); do
+-            DEVTYPE=
+-            UEVENT_PATH=/sys/class/net/$i/uevent
+-            if [ -e "$UEVENT_PATH" ]; then
+-              source "$UEVENT_PATH"
+-              if [ "$DEVTYPE" = "wlan" -o -e /sys/class/net/$i/wireless ]; then
+-                args+="''${args:+ -N} -i$i $iface_args"
+-              fi
+-            fi
+-          done
+-        '' else ''
+-          args="${concatMapStringsSep " -N " (i: "-i${i} $iface_args") ifaces}"
+-        ''}
++        args="${concatMapStringsSep " -N " (i: "-i${i} $iface_args") ifaces}"
+         exec wpa_supplicant $args
+       '';
+     };
