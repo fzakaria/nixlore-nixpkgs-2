@@ -1,15 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jnetod" <jnetod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.minio: 7.0.2 -> 7.0.3
-Date: Mon, 07 Jun 2021 22:00:55 +0000
-Message-ID: <125937.merged.1623103255@nixpkgs.nixlore.dev>
-In-Reply-To: <125937@nixpkgs.nixlore.dev>
-References: <125937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] terra: Update, CUDA support, and LLVM split-outputs fix
+Date: Mon, 07 Jun 2021 22:07:23 +0000
+Message-ID: <125896.rc646972991@nixpkgs.nixlore.dev>
+In-Reply-To: <125896.patch.c49d9adc385c@nixpkgs.nixlore.dev>
+References: <125896@nixpkgs.nixlore.dev> <125896.patch.c49d9adc385c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125937
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125896#discussion_r646972991
+X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2ed2666f2f584fb756e7af996cd560cf794de9a.
+> diff --git a/pkgs/development/compilers/terra/default.nix b/pkgs/development/compilers/terra/default.nix
+> @@ -1,68 +1,87 @@
+> [...]
+> -}:
+> +{ lib, stdenv, fetchurl, fetchFromGitHub, llvmPackages, ncurses, cmake, libxml2
+> +, symlinkJoin, breakpointHook, cudaPackages, enableCUDA ? false }:
+>  
+>  let
+> -  luajitArchive = "LuaJIT-2.0.5.tar.gz";
+> +  luajitRev = "9143e86498436892cb4316550be4d45b68a61224";
+> +  luajitArchive = "LuaJIT-${luajitRev}.tar.gz";
+
+```suggestion
+  luajitBase = "LuaJIT-${luajitRev}";
+  luajitArchive = "${luajitBase}.tar.gz";
+```
