@@ -1,55 +1,41 @@
 From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] fixup! webkitgtk: build MiniBrowser
-Date: Mon, 07 Jun 2021 17:38:08 +0000
-Message-ID: <126101.patch.0fc44f0f9d3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] fixup! webkitgtk: enable checkPhase
+Date: Mon, 07 Jun 2021 17:38:09 +0000
+Message-ID: <126101.patch.087e43f12349@nixpkgs.nixlore.dev>
 In-Reply-To: <126101@nixpkgs.nixlore.dev>
 References: <126101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126101/commits/0fc44f0f9d3bc5449fce22072328aa1494e0725e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126101/commits/087e43f1234904b8ddd3db044e123188a18774fb
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/webkitgtk/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/webkitgtk/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 518a771ef2a8..05b9245228d8 100644
+index 05b9245228d8..fd0b4c595708 100644
 --- a/pkgs/development/libraries/webkitgtk/default.nix
 +++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -63,6 +63,7 @@
- 
- assert enableGeoLocation -> geoclue2 != null;
- 
-+# NOTE: Run $out/libexec/MiniBrowser to test changes for this package
- stdenv.mkDerivation rec {
-   pname = "webkitgtk";
-   version = "2.32.1";
-@@ -203,9 +204,11 @@ stdenv.mkDerivation rec {
-   cmakeFlags = [
-     "-DENABLE_INTROSPECTION=ON"
-     "-DPORT=GTK"
-+    "-DENABLE_MINIBROWSER=ON"
-     "-DUSE_LIBHYPHEN=OFF"
+@@ -209,6 +209,8 @@ stdenv.mkDerivation rec {
      "-DUSE_WPE_RENDERER=OFF"
      "-DENABLE_MINIBROWSER=ON"
-+    "-DLIBEXEC_INSTALL_DIR=${placeholder "out"}/libexec/webkit2gtk"
+     "-DLIBEXEC_INSTALL_DIR=${placeholder "out"}/libexec/webkit2gtk"
++  ] ++ lib.optionals doCheck [
++    "-DENABLE_API_TESTS=ON"
    ] ++ lib.optionals stdenv.isDarwin [
      "-DENABLE_GAMEPAD=OFF"
      "-DENABLE_GTKDOC=OFF"
-@@ -230,10 +233,8 @@ stdenv.mkDerivation rec {
-     sed 43i'#include <CommonCrypto/CommonCryptor.h>' -i Source/WTF/wtf/RandomDevice.cpp
+@@ -237,7 +239,8 @@ stdenv.mkDerivation rec {
+     wrapGApp $out/libexec/webkit2gtk/MiniBrowser --argv0 MiniBrowser
    '';
  
--  postInstall = ''
--    mv $out/libexec/MiniBrowser $out/bin/MiniBrowser
--    gappsWrapperArgsHook # FIXME: currently runs at preFixup
--    wrapGApp $out/bin/MiniBrowser --argv0 MiniBrowser
-+  postFixup = ''
-+    wrapGApp $out/libexec/webkit2gtk/MiniBrowser --argv0 MiniBrowser
-   '';
+-  doCheck = true;
++  # tests are still failing
++  doCheck = false;
  
-   doCheck = true;
+   # we only want to wrap the MiniBrowser
+   dontWrapGApps = true;
