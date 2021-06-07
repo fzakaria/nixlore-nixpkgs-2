@@ -1,27 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc/manual/stdenv: improve cmake documentation
-Date: Mon, 07 Jun 2021 15:11:57 +0000
-Message-ID: <126032.rc646683973@nixpkgs.nixlore.dev>
-In-Reply-To: <126032.patch.d0644c2bee4a@nixpkgs.nixlore.dev>
-References: <126032@nixpkgs.nixlore.dev> <126032.patch.d0644c2bee4a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.octavius: 0.2.0 -> 1.2.2
+Date: Mon, 07 Jun 2021 15:14:28 +0000
+Message-ID: <125891.rc646686240@nixpkgs.nixlore.dev>
+In-Reply-To: <125891.patch.0506e465a156@nixpkgs.nixlore.dev>
+References: <125891@nixpkgs.nixlore.dev> <125891.patch.0506e465a156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126032#discussion_r646683973
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125891#discussion_r646686240
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -1057,7 +1057,55 @@ The `validatePkgConfig` hook validates all pkg-config (`.pc`) files in a package
+> diff --git a/pkgs/development/ocaml-modules/octavius/default.nix b/pkgs/development/ocaml-modules/octavius/default.nix
+> @@ -1,24 +1,23 @@
 > [...]
-> +
-> +Flags passed to cmake. `cmakeFlags = "-DBUILD_SHARED_LIB=ON -DENABLE_LTO=ON";`
-> +
-> +##### cmakeFlagsArray
-> +
-> +Flag array passed to cmake. `cmakeFlagsArray = [ "-DBUILD_SHARED_LIB=ON" "-DENABLE_LTO=ON" ];`
-> +
-> +::: note
+> +  version = "1.2.2";
+>  
+> -stdenv.mkDerivation {
+> -  name = "ocaml${ocaml.version}-octavius-0.2.0";
+>    src = fetchurl {
+> -    url = "https://github.com/ocaml-doc/octavius/releases/download/v0.2.0/octavius-0.2.0.tbz";
+> -    sha256 = "02milzzlr4xk5aymg2fjz27f528d5pyscqvld3q0dm41zcpkz5ml";
+> +    url = "https://github.com/ocaml-doc/octavius/archive/refs/tags/v${version}.tar.gz";
 
-These will need to use the `{.note}` notation until https://github.com/jgm/commonmark-hs/issues/75 is fixed.
+Please use `fetchzip` or `fetchFromGitHub`.
