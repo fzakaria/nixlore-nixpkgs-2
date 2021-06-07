@@ -1,12 +1,12 @@
 From: "jnetod" <jnetod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] terra: Update, CUDA support, and LLVM split-outputs fix
-Date: Mon, 07 Jun 2021 22:16:16 +0000
-Message-ID: <125896.rc646976981@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jun 2021 22:17:04 +0000
+Message-ID: <125896.rc646977313@nixpkgs.nixlore.dev>
 In-Reply-To: <125896.patch.c49d9adc385c@nixpkgs.nixlore.dev>
 References: <125896@nixpkgs.nixlore.dev> <125896.patch.c49d9adc385c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125896#discussion_r646976981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125896#discussion_r646977313
 X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/compilers/terra/default.nix b/pkgs/development/compilers/terra/default.nix
 > @@ -1,68 +1,87 @@
 > [...]
-> +      clang-unwrapped.lib
-> +    ];
-> +  };
-> +  cuda = cudaPackages.cudatoolkit_11;
-> +in stdenv.mkDerivation rec {
->    pname = "terra";
-> -  version = "1.0.0pre1175_${builtins.substring 0 7 src.rev}";
-> +  version = "1.0.0-beta3";
+> -    owner  = "zdevito";
+> -    repo   = "terra";
+> -    rev    = "ef6a75ffee15a30f3c74f4e6943851cfbc0fec3d";
+> -    sha256 = "0aky17vbv3d9zng34hp17p9zb00dbzwhvzsdjzrrqvk9lmyvix0s";
+> +    owner = "terralang";
+> +    repo = "terra";
+> +    rev = "release-${version}";
+> +    sha256 = "15ik32xnwyf3g57jvvaz24f6a18lv3a86341rzjbs30kd5045qzd";
 
 ```suggestion
-  version = "1.0.0-beta3_${builtins.substring 0 7 src.rev}";
+    rev = "8f3b656ff5345717fffcbd476c431167e1a6fe7c";
+    sha256 = "07b0jjppdsdvxa0229gb0399v18xwikhv10fm3rkl4s3z9gifzpd";
 ```
