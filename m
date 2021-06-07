@@ -1,82 +1,67 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.smbprotocol: init at 1.5.1
-Date: Mon, 07 Jun 2021 07:07:33 +0000
-Message-ID: <126046.patch.52b3e47413be@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.s3fs: 0.5.2 -> 2021.5.0
+Date: Mon, 07 Jun 2021 07:07:34 +0000
+Message-ID: <126046.patch.ee9c929fc7bb@nixpkgs.nixlore.dev>
 In-Reply-To: <126046@nixpkgs.nixlore.dev>
 References: <126046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126046/commits/52b3e47413be15d9798e78ef44d71e126f85c209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126046/commits/ee9c929fc7bbe1e2e3252146eed040dc18e73c4e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/smbprotocol/default.nix    | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/smbprotocol/default.nix
+ .../python-modules/s3fs/default.nix           | 26 ++++++++++++++-----
+ 1 file changed, 20 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/smbprotocol/default.nix b/pkgs/development/python-modules/smbprotocol/default.nix
-new file mode 100644
-index 000000000000..517acd6f9cca
---- /dev/null
-+++ b/pkgs/development/python-modules/smbprotocol/default.nix
-@@ -0,0 +1,43 @@
+diff --git a/pkgs/development/python-modules/s3fs/default.nix b/pkgs/development/python-modules/s3fs/default.nix
+index 86701865861f..63a9e722f2c1 100644
+--- a/pkgs/development/python-modules/s3fs/default.nix
++++ b/pkgs/development/python-modules/s3fs/default.nix
+@@ -1,24 +1,38 @@
+-{ lib, buildPythonPackage, fetchPypi, docutils, aiobotocore, fsspec }:
 +{ lib
 +, buildPythonPackage
-+, cryptography
-+, fetchFromGitHub
-+, pyspnego
-+, pytest-mock
-+, pytestCheckHook
-+, pythonOlder
-+, six
++, fetchPypi
++, docutils
++, aiobotocore
++, fsspec
 +}:
-+
-+buildPythonPackage rec {
-+  pname = "smbprotocol";
-+  version = "1.5.1";
-+  disabled = pythonOlder "3.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "jborean93";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1ym0fvljbwgl1h7f63m3psbsvqm64fipsrrmbqb97hrhfdzxqxpa";
-+  };
+ 
+ buildPythonPackage rec {
+   pname = "s3fs";
+-  version = "0.5.2";
++  version = "2021.5.0";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "87e5210415db17b9de18c77bcfc4a301570cc9030ee112b77dc47ab82426bae1";
++    sha256 = "sha256-cEJVMIFMaC3E9829ofKTCtgy2/G+40G1yQURxUzBJpA=";
+   };
+ 
+-  buildInputs = [ docutils ];
+-  propagatedBuildInputs = [ aiobotocore fsspec ];
++  buildInputs = [
++    docutils
++  ];
 +
 +  propagatedBuildInputs = [
-+    cryptography
-+    pyspnego
-+    six
++    aiobotocore
++    fsspec
 +  ];
-+
-+  checkInputs = [
-+    pytest-mock
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "smbprotocol" ];
-+
-+  meta = with lib; {
-+    description = "Python SMBv2 and v3 Client";
-+    homepage = "https://github.com/jborean93/smbprotocol";
-+    license = with licenses; [ mit ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4d89276911c0..cd657f8656cb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7713,6 +7713,8 @@ in {
  
-   smartypants = callPackage ../development/python-modules/smartypants { };
+   # Depends on `moto` which has a long dependency chain with exact
+   # version requirements that can't be made to work with current
+   # pythonPackages.
+   doCheck = false;
  
-+  smbprotocol = callPackage ../development/python-modules/smbprotocol { };
++  pythonImportsCheck = [ "s3fs" ];
 +
-   smbus-cffi = callPackage ../development/python-modules/smbus-cffi { };
- 
-   smdebug-rulesconfig = callPackage ../development/python-modules/smdebug-rulesconfig { };
+   meta = with lib; {
+-    description = "S3FS builds on boto3 to provide a convenient Python filesystem interface for S3.";
++    description = "S3FS builds on boto3 to provide a convenient Python filesystem interface for S3";
+     homepage = "https://github.com/dask/s3fs/";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ teh ];
