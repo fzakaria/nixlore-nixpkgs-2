@@ -1,51 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mudlet: 4.9.1 -> 4.12.0
-Date: Mon, 07 Jun 2021 21:34:20 +0000
-Message-ID: <126121.c856278966@nixpkgs.nixlore.dev>
-In-Reply-To: <126121@nixpkgs.nixlore.dev>
-References: <126121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana-image-renderer: 2.1.0 -> 3.0.0
+Date: Mon, 07 Jun 2021 21:46:28 +0000
+Message-ID: <126125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126121#issuecomment-856278966
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126125
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126121` at e9805918 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+###### Motivation for this change
+ChangeLog: https://github.com/grafana/grafana-image-renderer/releases/tag/v3.0.0
 
-- mudlet
+###### Things done
 
-  3 suggestions:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/games/mudlet/default.nix:27:3:
-```
-   |
-27 |   installPhase =  ''
-   |   ^
-```
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/games/mudlet/default.nix:53:5:
-```
-   |
-53 |     license = licenses.gpl2;
-   |     ^
-```
-- warning: unused-argument
-
-Unused argument: `fetchpatch`.
-Near pkgs/games/mudlet/default.nix:1:20:
-```
-  |
-1 | { fetchFromGitHub, fetchpatch, lib, stdenv, wrapQtAppsHook, git, pcre, pugixml, qtbase, libsForQt5, libsecret, qtmultimedia, qttools, yajl, libzip, hunspell
-  |                    ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126125
+base-commit: 1d1c6753c6fdbfb345743858131899d70431de84
