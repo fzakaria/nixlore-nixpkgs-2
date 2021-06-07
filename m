@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "egasimus" <egasimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: x265: build of v3.4 failing on aarch64
-Date: Mon, 07 Jun 2021 13:06:33 +0000
-Message-ID: <101288.closed.1623071193@nixpkgs.nixlore.dev>
-In-Reply-To: <101288@nixpkgs.nixlore.dev>
-References: <101288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn2nix: expose yarnPostBuild
+Date: Mon, 07 Jun 2021 14:35:32 +0000
+Message-ID: <101521.c855983875@nixpkgs.nixlore.dev>
+In-Reply-To: <101521@nixpkgs.nixlore.dev>
+References: <101521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101288
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101521#issuecomment-855983875
+X-GitHub-Login: egasimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@SuperSandro2000 do you know what needs to be done to get this into mainline?
