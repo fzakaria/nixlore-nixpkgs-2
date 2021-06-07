@@ -1,131 +1,132 @@
 From: "Luke Granger-Brown" <git@lukegb.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] gvisor: 2019-11-14 -> 20210518.0
-Date: Mon, 07 Jun 2021 02:05:19 +0000
-Message-ID: <126034.patch.5b30dd9b1c6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] envoy: 1.16.2 -> 1.17.3
+Date: Mon, 07 Jun 2021 02:05:20 +0000
+Message-ID: <126034.patch.00e54055e1e7@nixpkgs.nixlore.dev>
 In-Reply-To: <126034@nixpkgs.nixlore.dev>
 References: <126034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126034/commits/5b30dd9b1c6a62cd10f3854117cf61ed2c2d841a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126034/commits/00e54055e1e7d3fbaacced361a8999a6e2ac8104
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also now seems to depend on protoc, but we substitute out the
-version of protoc so that we don't download the binary artifacts,
-and instead compile protoc from support.
-
-TBD: using the Nixpkgs built version of protoc instead of building from
-source.
 ---
- .../virtualization/gvisor/default.nix         | 35 +++++++++++++++----
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 30 insertions(+), 7 deletions(-)
+ pkgs/servers/http/envoy/default.nix | 33 +++++++++++++++++------------
+ pkgs/top-level/all-packages.nix     |  5 ++++-
+ 2 files changed, 23 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/gvisor/default.nix b/pkgs/applications/virtualization/gvisor/default.nix
-index e6b83286c00d..4cd043d4eb6d 100644
---- a/pkgs/applications/virtualization/gvisor/default.nix
-+++ b/pkgs/applications/virtualization/gvisor/default.nix
-@@ -1,6 +1,8 @@
- { lib
- , buildBazelPackage
+diff --git a/pkgs/servers/http/envoy/default.nix b/pkgs/servers/http/envoy/default.nix
+index 57c0e22d8aff..d26782560a47 100644
+--- a/pkgs/servers/http/envoy/default.nix
++++ b/pkgs/servers/http/envoy/default.nix
+@@ -3,7 +3,9 @@
  , fetchFromGitHub
-+, callPackage
-+, bash
- , cacert
- , git
- , glibcLocales
-@@ -9,6 +11,7 @@
- , iptables
- , makeWrapper
- , procps
-+, protobuf
+ , stdenv
+ , cmake
++, gn
+ , go
++, jdk
+ , ninja
  , python3
- }:
+ , nixosTests
+@@ -15,8 +17,8 @@ let
+     # However, the version string is more useful for end-users.
+     # These are contained in a attrset of their own to make it obvious that
+     # people should update both.
+-    version = "1.16.2";
+-    commit = "e98e41a8e168af7acae8079fc0cd68155f699aa3";
++    version = "1.17.3";
++    commit = "46bf743b97d0d3f01ff437b2f10cc0bd9cdfe6e4";
+   };
+ in
+ buildBazelPackage rec {
+@@ -26,7 +28,7 @@ buildBazelPackage rec {
+     owner = "envoyproxy";
+     repo = "envoy";
+     rev = srcVer.commit;
+-    hash = "sha256-aWVMRKFCZzf9/96NRPCP4jiW38DJhXyi0gEqW7uIpnQ=";
++    hash = "sha256:09zzr4h3zjsb2rkxrvlazpx0jy33yn9j65ilxiqbvv0ckaralqfc";
  
-@@ -16,9 +19,12 @@ let
-   preBuild = ''
-     patchShebangs .
+     extraPostFetch = ''
+       chmod -R +w $out
+@@ -36,29 +38,29 @@ buildBazelPackage rec {
+     '';
+   };
  
-+    substituteInPlace tools/defs.bzl \
-+      --replace "#!/bin/bash" "#!${bash}/bin/bash"
-+
-     # Tell rules_go to use the Go binary found in the PATH
-     sed -E -i \
--      -e 's|go_version\s*=\s*"[^"]+",|go_version = "host",|g' \
-+      -e 's|go_version\s*=\s*"[^"]+"|go_version = "host"|g' \
-       WORKSPACE
- 
-     # The gazelle Go tooling needs CA certs
-@@ -31,20 +37,37 @@ let
-     export GOPATH=
+-  patches = [
+-    # Quiche needs to be updated to compile under newer GCC.
+-    # This is a manual backport of https://github.com/envoyproxy/envoy/pull/13949.
+-    ./0001-quiche-update-QUICHE-tar-13949.patch
+-
+-    # upb needs to be updated to compile under newer GCC.
+-    # This is a manual backport of https://github.com/protocolbuffers/upb/commit/9bd23dab4240b015321a53c45b3c9e4847fbf020.
+-    ./0002-Add-upb-patch-to-make-it-compile-under-GCC10.patch
+-  ];
+   postPatch = ''
+     sed -i 's,#!/usr/bin/env python3,#!${python3}/bin/python,' bazel/foreign_cc/luajit.patch
++    sed -i '/javabase=/d' .bazelrc
++    # Patch paths to build tools, and disable gold because it just segfaults.
++    substituteInPlace bazel/external/wee8.genrule_cmd \
++      --replace '"''$$gn"' '"''$$(command -v gn)"' \
++      --replace '"''$$ninja"' '"''$$(command -v ninja)"' \
++      --replace '"''$$WEE8_BUILD_ARGS"' '"''$$WEE8_BUILD_ARGS use_gold=false"'
    '';
  
-+  # Patch the protoc alias so that it always builds from source.
-+  rulesProto = fetchFromGitHub {
-+    owner = "bazelbuild";
-+    repo = "rules_proto";
-+    rev = "f7a30f6f80006b591fa7c437fe5a951eb10bcbcf";
-+    sha256 = "10bcw0ir0skk7h33lmqm38n9w4nfs24mwajnngkbs6jb5wsvkqv8";
-+    extraPostFetch = ''
-+      sed -i 's|name = "protoc"|name = "_protoc_original"|' $out/proto/private/BUILD.release
-+      cat <<EOF >>$out/proto/private/BUILD.release
-+      alias(name = "protoc", actual = "@com_github_protocolbuffers_protobuf//:protoc", visibility = ["//visibility:public"])
-+      EOF
-+    '';
-+  };
+   nativeBuildInputs = [
+     cmake
+     python3
++    gn
+     go
++    jdk
+     ninja
+   ];
+ 
+   fetchAttrs = {
+-    sha256 = "0q72c2zrl5vc8afkhkwyalb2h0mxn3133d4b9z4gag0p95wbwgc0";
++    sha256 = "sha256:1cy2b73x8jzczq9z9c1kl7zrg5iasvsakb50zxn4mswpmajkbj5h";
+     dontUseCmakeConfigure = true;
++    dontUseGnConfigure = true;
+     preInstall = ''
+       # Strip out the path to the build location (by deleting the comment line).
+       find $bazelOut/external -name requirements.bzl | while read requirements; do
+@@ -78,10 +80,14 @@ buildBazelPackage rec {
+       >$bazelOut/external/config_validation_pip3/PyYAML-5.3.1-cp38-cp38-linux_x86_64.whl
+       >$bazelOut/external/protodoc_pip3/PyYAML-5.3.1-cp38-cp38-linux_x86_64.whl
+       >$bazelOut/external/thrift_pip3/thrift-0.13.0-cp38-cp38-linux_x86_64.whl
 +
- in buildBazelPackage rec {
-   name = "gvisor-${version}";
--  version = "2019-11-14";
-+  version = "20210518.0";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo  = "gvisor";
--    rev   = "release-20191114.0";
--    sha256 = "0kyixjjlws9iz2r2srgpdd4rrq94vpxkmh2rmmzxd9mcqy2i9bg1";
-+    rev   = "release-${version}";
-+    sha256 = "15a6mlclnyfc9mx3bjksnnf4vla0xh0rv9kxdp34la4gw3c4hksn";
-   };
- 
-   nativeBuildInputs = [ git glibcLocales go makeWrapper python3 ];
- 
-   bazelTarget = "//runsc:runsc";
-+  bazelFlags = [
-+    "--override_repository=rules_proto=${rulesProto}"
-+  ];
- 
-   # gvisor uses the Starlark implementation of rules_cc, not the built-in one,
-   # so we shouldn't delete it from our dependencies.
-@@ -76,14 +99,14 @@ in buildBazelPackage rec {
-       rm -f "$bazelOut"/java.log "$bazelOut"/java.log.*
++      # Remove Unix timestamps from go cache.
++      rm -rf $bazelOut/external/bazel_gazelle_go_repository_cache/{gocache,pkg/mod/cache,pkg/sumdb}
      '';
- 
--    sha256 = "0fhmlq0d2317gwhma2mz1anb69j4chybk90j71j88wpgw1hxbk34";
-+    sha256 = "13pahppm431m198v5bffrzq5iw8m79riplbfqp0afh384ln669hb";
+   };
+   buildAttrs = {
+     dontUseCmakeConfigure = true;
++    dontUseGnConfigure = true;
+     dontUseNinjaInstall = true;
+     preConfigure = ''
+       sed -i 's,#!/usr/bin/env bash,#!${stdenv.shell},' $bazelOut/external/rules_foreign_cc/tools/build_defs/framework.bzl
+@@ -98,7 +104,6 @@ buildBazelPackage rec {
+     '';
    };
  
-   buildAttrs = {
-     inherit preBuild;
- 
-     installPhase = ''
--      install -Dm755 bazel-bin/runsc/*_pure_stripped/runsc $out/bin/runsc
-+      install -Dm755 bazel-out/*/bin/runsc/runsc_/runsc $out/bin/runsc
- 
-       # Needed for the 'runsc do' subcomand
-       wrapProgram $out/bin/runsc \
+-  fetchConfigured = true;
+   removeRulesCC = false;
+   removeLocalConfigCc = true;
+   removeLocal = false;
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c537b0545a37..72a53a99cb49 100644
+index 72a53a99cb49..d238973c554f 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -24160,7 +24160,7 @@ in
-   gv = callPackage ../applications/misc/gv { };
+@@ -19098,7 +19098,10 @@ in
  
-   gvisor = callPackage ../applications/virtualization/gvisor {
--    go = go_1_14;
-+    go = go_1_16;
-   };
+   engelsystem = callPackage ../servers/web-apps/engelsystem { php = php74; };
  
-   gvisor-containerd-shim = callPackage ../applications/virtualization/gvisor/containerd-shim.nix { };
+-  envoy = callPackage ../servers/http/envoy { };
++  envoy = callPackage ../servers/http/envoy {
++    go = go_1_15;
++    jdk = openjdk11;
++  };
+ 
+   etcd = callPackage ../servers/etcd { };
+   etcd_3_4 = callPackage ../servers/etcd/3.4.nix { };
