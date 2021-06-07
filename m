@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The NixOS logo looks squashed
-Date: Mon, 07 Jun 2021 13:59:22 +0000
-Message-ID: <99676.c855954240@nixpkgs.nixlore.dev>
-In-Reply-To: <99676@nixpkgs.nixlore.dev>
-References: <99676@nixpkgs.nixlore.dev>
+Subject: Re: Packaging Request: EmissionControl2
+Date: Mon, 07 Jun 2021 13:59:36 +0000
+Message-ID: <99638.c855954456@nixpkgs.nixlore.dev>
+In-Reply-To: <99638@nixpkgs.nixlore.dev>
+References: <99638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99676#issuecomment-855954240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99638#issuecomment-855954456
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
