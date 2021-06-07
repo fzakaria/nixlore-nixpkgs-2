@@ -1,55 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gwe: init at 0.15.3
-Date: Mon, 07 Jun 2021 18:58:27 +0000
-Message-ID: <126110.c856181779@nixpkgs.nixlore.dev>
-In-Reply-To: <126110@nixpkgs.nixlore.dev>
-References: <126110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [WIP] webkitgtk: Fix Darwin issues
+Date: Mon, 07 Jun 2021 19:00:51 +0000
+Message-ID: <126101.rc646863147@nixpkgs.nixlore.dev>
+In-Reply-To: <126101.rc646849718@nixpkgs.nixlore.dev>
+References: <126101@nixpkgs.nixlore.dev> <126101.rc646849718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126110#issuecomment-856181779
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126101#discussion_r646863147
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126110` at 2f3e0cf3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
+> @@ -222,6 +230,17 @@ stdenv.mkDerivation rec {
+>      sed 43i'#include <CommonCrypto/CommonCryptor.h>' -i Source/WTF/wtf/RandomDevice.cpp
+>    '';
+> 
+> +  postInstall = ''
+> +    mv $out/libexec/MiniBrowser $out/bin/MiniBrowser
 
-  2 packages built successfully:
+To encourage people to actually run it when creating PRs by improving discoverability.
 
-- python38Packages.injector
-- python39Packages.injector
-
---------
-
-Result of `nixpkgs-review pr 126110` at 2f3e0cf3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package skipped due to time constraints:
-
-- gwe
-
-  2 packages built successfully:
-
-- python38Packages.injector
-- python39Packages.injector
-
-  2 suggestions:
-
-- warning: meson-cmake <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/meson-cmake.md>
-
-Meson uses CMake as a fallback dependency resolution method and it likely is not necessary here. The message about cmake not being found is purely informational.
-
-Near pkgs/tools/misc/gwe/default.nix:53:3:
-```
-   |
-53 |   nativeBuildInputs = [
-   |   ^
-```
-- warning: unused-argument
-
-Unused argument: `makeWrapper`.
-Near pkgs/tools/misc/gwe/default.nix:5:3:
-```
-  |
-5 | , makeWrapper
-  |   ^
-```
+It looks like I got the source path wrong however, and it's actually `libexec/webkit2gtk-4.0/MiniBrowser`. It took a while to figure out because of the time it takes to compile WebKit.
