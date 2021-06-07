@@ -1,44 +1,23 @@
-From: "eyJhb" <eyJhb@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/bind: refactor zones from a list to attrset
-Date: Mon, 07 Jun 2021 10:40:44 +0000
-Message-ID: <121172.c855816946@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jun 2021 11:24:40 +0000
+Message-ID: <121172.c855844120@nixpkgs.nixlore.dev>
 In-Reply-To: <121172@nixpkgs.nixlore.dev>
 References: <121172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121172#issuecomment-855816946
-X-GitHub-Login: eyJhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121172#issuecomment-855844120
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @Infinisil @eyJhb This doesn't seem to work for me. I'm trying to do on 21.05:
-> 
-> ```nix
-> {
->   services.bind = {
->     enable = true;
->     zones = {
->       "nh2.me" = {
->         file = "/var/db/bind/nh2.me";
->         master = true;
->         extraConfig = "";
->       };
->     };
->   };
-> }
-> ```
-> 
-> but I get:
-> 
-> ```
-> while evaluating 'concatMapStrings' at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/strings.nix:31:25, called from /nix/var/nix/profiles/per-user/root/channels/nixos/nixos/modules/services/networking/bind.nix:35:10:
-> value is a set while a list was expected, at /nix/var/nix/profiles/per-user/root/channels/nixos/lib/strings.nix:31:46
-> ```
-> 
-> Am I using it wrong?
+@eyJhb Sorry, I was wrong: This is a 20.09 machine, not 21.05. Stable link to the code from the trace:
 
-I am not sure what thou fault might be, the 21.05 line 35, does not seem to match anything of important. Or am I missing something?
-https://github.com/NixOS/nixpkgs/blob/nixos-21.05/nixos/modules/services/networking/bind.nix#L35
+https://github.com/NixOS/nixpkgs/blob/b52409e65eb55d4f75ccf1561f4d87c1a43f7b2f/nixos/modules/services/networking/bind.nix#L35
 
-Can you paste output of nix-info? Also, create a issue would be better and tag this PR :)
+**Edit:** And that also means that this PR isn't actually in what I'm running.
+
+So my bad. I need to upgrade this machine to 21.05 if I want your change to work.
+
+Thanks!
