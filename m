@@ -1,54 +1,15 @@
-From: =?utf-8?q?F=C3=A9lix_Baylac-Jacqu=C3=A9?= <felix@alternativebit.fr>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dino: 0.2.0 -> 0.2.1
-Date: Mon, 07 Jun 2021 19:37:36 +0000
-Message-ID: <126115.patch.70173c151911@nixpkgs.nixlore.dev>
-In-Reply-To: <126115@nixpkgs.nixlore.dev>
-References: <126115@nixpkgs.nixlore.dev>
+Subject: Re: builds.sr.ht doesn't work
+Date: Mon, 07 Jun 2021 19:37:55 +0000
+Message-ID: <126111.c856203847@nixpkgs.nixlore.dev>
+In-Reply-To: <126111@nixpkgs.nixlore.dev>
+References: <126111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126115/commits/70173c1519118a5ec79b8e7969b2f91c78e8c297
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126111#issuecomment-856203847
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://nvd.nist.gov/vuln/detail/CVE-2021-33896.
-
-The current 9acb54df9254609f2fe4de83c9047d408412de28 patch landed in
-dino as 4592b72dfa324d8a4b9f8c25b359110889b2206c. Removing it from the
-patch list.
----
- .../networking/instant-messengers/dino/default.nix  | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
-index d07b7d2912a3..d4332c0265c5 100644
---- a/pkgs/applications/networking/instant-messengers/dino/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/dino/default.nix
-@@ -18,24 +18,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dino";
--  version = "0.2.0";
-+  version = "0.2.1";
- 
-   src = fetchFromGitHub {
-     owner = "dino";
-     repo = "dino";
-     rev = "v${version}";
--    sha256 = "0wy1hb3kz3k4gqqwx308n37cqag2d017jwfz0b5s30nkx2pbwspw";
-+    sha256 = "11m38syqzb1z92wmdaf45gryl6gjxwbcnk32j4p984ipqj2vdzd8";
-   };
- 
--  patches = [
--    # Fixes https://github.com/dino/dino/issues/1010 (double' is not a supported generic type argument)
--    (fetchpatch {
--      name = "dino-vala-boxing.patch";
--      url = "https://github.com/dino/dino/commit/9acb54df9254609f2fe4de83c9047d408412de28.patch";
--      sha256 = "1jz4r7d8b1ljwgq846wihp864b6gjdkgh6fnmxh13b2i10x52xsm";
--    })
--  ];
--
-   nativeBuildInputs = [
-     vala
-     cmake
+I’ve noticed this too. Running buildsrht-initdb fixes it, not sure why sometimes it doesn’t run or if it’s due to a change, or some race condition.
