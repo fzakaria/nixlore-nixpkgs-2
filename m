@@ -1,17 +1,15 @@
-From: "ztzg" <ztzg@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] nixos/lib/make-ext4-fs: Fix: `resize2fs -M' can leave insufficient slack
-Date: Mon, 07 Jun 2021 11:48:05 +0000
-Message-ID: <125159.c855858045@nixpkgs.nixlore.dev>
-In-Reply-To: <125159@nixpkgs.nixlore.dev>
-References: <125159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Fix issues with GHC outside of stdenv on Darwin
+Date: Mon, 07 Jun 2021 12:52:21 +0000
+Message-ID: <125367.c855898308@nixpkgs.nixlore.dev>
+In-Reply-To: <125367@nixpkgs.nixlore.dev>
+References: <125367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125159#issuecomment-855858045
-X-GitHub-Login: ztzg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125367#issuecomment-855898308
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samueldr, @Mic92: Could we get this fix in 21.05?
-
-P.-S. -- I have appended some additional details to https://github.com/NixOS/nixpkgs/pull/125121#issuecomment-855819167.
+cc @Ericson2314 & @matthewbauer if they can help out somehow.
