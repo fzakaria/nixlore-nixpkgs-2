@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: radeon-profile-deamon
-Date: Mon, 07 Jun 2021 13:59:26 +0000
-Message-ID: <100158.c855954305@nixpkgs.nixlore.dev>
-In-Reply-To: <100158@nixpkgs.nixlore.dev>
-References: <100158@nixpkgs.nixlore.dev>
+Subject: Re: make a test case just for login in gnome
+Date: Mon, 07 Jun 2021 13:59:38 +0000
+Message-ID: <100109.c855954485@nixpkgs.nixlore.dev>
+In-Reply-To: <100109@nixpkgs.nixlore.dev>
+References: <100109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100158#issuecomment-855954305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100109#issuecomment-855954485
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
