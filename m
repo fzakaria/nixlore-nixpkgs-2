@@ -1,13 +1,13 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "natto1784" <natto1784@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/hydra: add doas for running as postgres
-Date: Mon, 07 Jun 2021 16:40:26 +0000
-Message-ID: <126086.rc646766890@nixpkgs.nixlore.dev>
-In-Reply-To: <126086.patch.a930514891d6@nixpkgs.nixlore.dev>
-References: <126086@nixpkgs.nixlore.dev> <126086.patch.a930514891d6@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jun 2021 16:40:54 +0000
+Message-ID: <126086.rc646767227@nixpkgs.nixlore.dev>
+In-Reply-To: <126086.rc646766890@nixpkgs.nixlore.dev>
+References: <126086@nixpkgs.nixlore.dev> <126086.rc646766890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126086#discussion_r646766890
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126086#discussion_r646767227
+X-GitHub-Login: natto1784
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > -  [services.sourcehut](options.html#opt-services.sourcehut.enable).
 > -
 
-Probably didn't intend to remove this, right?
+ah sorry i messed up stuff
