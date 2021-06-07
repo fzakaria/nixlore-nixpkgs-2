@@ -1,51 +1,39 @@
-From: "Mihai Fufezan" <fufexan@pm.me>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] helvum: add desktop entry
-Date: Mon, 07 Jun 2021 22:55:21 +0000
-Message-ID: <126132.patch.1855676cc293@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] python3Packages.aioswitcher: 1.2.3 -> 1.2.5
+Date: Mon, 07 Jun 2021 22:55:22 +0000
+Message-ID: <126132.patch.b60097fa3fb4@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/1855676cc2939dceb31cec010a647d99e018bfb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/b60097fa3fb4b93faac91bbeba75437ea0af89e5
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/helvum/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/aioswitcher/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/audio/helvum/default.nix b/pkgs/applications/audio/helvum/default.nix
-index 1c2acb36f00d..1ecf9c56e861 100644
---- a/pkgs/applications/audio/helvum/default.nix
-+++ b/pkgs/applications/audio/helvum/default.nix
-@@ -1,5 +1,7 @@
- { lib
- , fetchFromGitLab
-+, makeDesktopItem
-+, copyDesktopItems
- , rustPlatform
- , pkg-config
- , clang
-@@ -23,11 +25,19 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/development/python-modules/aioswitcher/default.nix b/pkgs/development/python-modules/aioswitcher/default.nix
+index 1ab0db664f54..2535253dc2a3 100644
+--- a/pkgs/development/python-modules/aioswitcher/default.nix
++++ b/pkgs/development/python-modules/aioswitcher/default.nix
+@@ -12,14 +12,14 @@
  
-   cargoSha256 = "sha256-uNTSU06Fz/ud04K40e98rb7o/uAht0DsiJOXeHX72vw=";
+ buildPythonPackage rec {
+   pname = "aioswitcher";
+-  version = "1.2.3";
++  version = "1.2.5";
+   format = "pyproject";
  
--  nativeBuildInputs = [ clang pkg-config ];
-+  nativeBuildInputs = [ clang copyDesktopItems pkg-config ];
-   buildInputs = [ glib gtk4 pipewire ];
+   src = fetchFromGitHub {
+     owner = "TomerFi";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-Qp5iVk71JxhPVrytWuXkzpqPNPmMQubO0t9sgeQfO8c=";
++    sha256 = "sha256-eiWmB2DVNAYHPHfnVwv0+4A/wYLgtAa1ReGsmwiIvAk=";
+   };
  
-   LIBCLANG_PATH = "${libclang.lib}/lib";
- 
-+  desktopItems = makeDesktopItem {
-+    name = "Helvum";
-+    exec = pname;
-+    desktopName = "Helvum";
-+    genericName = "Helvum";
-+    categories = "AudioVideo;";
-+  };
-+
-   meta = with lib; {
-     description = "A GTK patchbay for pipewire";
-     homepage = "https://gitlab.freedesktop.org/ryuukyu/helvum";
+   nativeBuildInputs = [
