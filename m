@@ -1,27 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.octavius: 0.2.0 -> 1.2.2
-Date: Mon, 07 Jun 2021 16:20:32 +0000
-Message-ID: <125891.rc646746856@nixpkgs.nixlore.dev>
-In-Reply-To: <125891.rc646686240@nixpkgs.nixlore.dev>
-References: <125891@nixpkgs.nixlore.dev> <125891.rc646686240@nixpkgs.nixlore.dev>
+Subject: Re: `pkexec` always fails (exit code 127)
+Date: Mon, 07 Jun 2021 16:27:54 +0000
+Message-ID: <126026.c856083601@nixpkgs.nixlore.dev>
+In-Reply-To: <126026@nixpkgs.nixlore.dev>
+References: <126026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125891#discussion_r646746856
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126026#issuecomment-856083601
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/octavius/default.nix b/pkgs/development/ocaml-modules/octavius/default.nix
-> @@ -1,24 +1,23 @@
-> [...]
-> +  version = "1.2.2";
->  
-> -stdenv.mkDerivation {
-> -  name = "ocaml${ocaml.version}-octavius-0.2.0";
->    src = fetchurl {
-> -    url = "https://github.com/ocaml-doc/octavius/releases/download/v0.2.0/octavius-0.2.0.tbz";
-> -    sha256 = "02milzzlr4xk5aymg2fjz27f528d5pyscqvld3q0dm41zcpkz5ml";
-> +    url = "https://github.com/ocaml-doc/octavius/archive/refs/tags/v${version}.tar.gz";
+I was able to fix this issue by unsetting `SHELL`, and running `pkexec` from `/run/wrappers/bin/pkexec`.
 
-Done.
+Now, I'm stuck at https://github.com/NixOS/nixpkgs/issues/18012. When manually following the steps specified in that issue, i can get the program to function just fine. However, I'm unsure how to do this from inside a derivation, without opening seperate terminals and such. 
+
+Do you have an idea on how to fix this?
