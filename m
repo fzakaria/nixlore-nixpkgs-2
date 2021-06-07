@@ -1,42 +1,43 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] gpg-tui: 0.2.0 -> 0.3.0
-Date: Mon, 07 Jun 2021 22:55:33 +0000
-Message-ID: <126132.patch.f7c86a3262f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] evcxr: 0.9.0 -> 0.10.0
+Date: Mon, 07 Jun 2021 22:55:34 +0000
+Message-ID: <126132.patch.1ff9abd35624@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/f7c86a3262f71e56ba6f2c5a0cac0b37383989a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/1ff9abd35624d4f3dc35a02ad1c0ef4611a06dbf
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+ChangeLog: https://github.com/google/evcxr/blob/v0.10.0/RELEASE_NOTES.md#version-0100
 ---
- pkgs/tools/security/gpg-tui/default.nix | 6 +++---
+ pkgs/development/interpreters/evcxr/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/security/gpg-tui/default.nix b/pkgs/tools/security/gpg-tui/default.nix
-index 840907e53d28..756dff04c918 100644
---- a/pkgs/tools/security/gpg-tui/default.nix
-+++ b/pkgs/tools/security/gpg-tui/default.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/development/interpreters/evcxr/default.nix b/pkgs/development/interpreters/evcxr/default.nix
+index a6e995c9bcc4..7dabff3d2e5e 100644
+--- a/pkgs/development/interpreters/evcxr/default.nix
++++ b/pkgs/development/interpreters/evcxr/default.nix
+@@ -3,16 +3,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "gpg-tui";
--  version = "0.2.0";
-+  version = "0.3.0";
+   pname = "evcxr";
+-  version = "0.9.0";
++  version = "0.10.0";
  
    src = fetchFromGitHub {
-     owner = "orhun";
-     repo = "gpg-tui";
+     owner = "google";
+     repo = "evcxr";
      rev = "v${version}";
--    sha256 = "sha256-PwKfsIwGw4aUu8DF9VeuFzafp116E3jetsN4bS5YtRY=";
-+    sha256 = "sha256-5vhFgJZY1yaYFPS2qvrYGX3xyT0PbRKW2jmR4gz12Co=";
+-    sha256 = "sha256-89+RZrG/QUo3JY9N5eTiMigUnlUP+wZWRW8PSnCcsrY=";
++    sha256 = "sha256-EPxWLPw+V5eIm+eL8m8Xw14adgshthJSDRyWohsJH88=";
    };
  
--  cargoSha256 = "sha256-6IRjfYntKQXrrl7ix+e6PEQX1bmiAW8Kd79mczCpaUY=";
-+  cargoSha256 = "sha256-g38L/FgqAsFh/ECZnNkJVCC/44z5VW3WK8mgIEEy7BQ=";
+-  cargoSha256 = "sha256-gZLSTWS5cLfJvk4/tv8FG2I2vH3PKljWbJDOflNDmTQ=";
++  cargoSha256 = "sha256-5jGrv0YRVMo2X9p/WPgjYV3z193hl2+NiFTZr3v0Iik=";
  
-   nativeBuildInputs = [
-     gpgme # for gpgme-config
+   RUST_SRC_PATH = "${rustPlatform.rustLibSrc}";
+ 
