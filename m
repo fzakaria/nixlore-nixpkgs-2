@@ -1,76 +1,42 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.georss-ingv-centro-nazionale-terremoti-client: init at 0.4
-Date: Mon, 07 Jun 2021 22:55:32 +0000
-Message-ID: <126132.patch.465b080671dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] gpg-tui: 0.2.0 -> 0.3.0
+Date: Mon, 07 Jun 2021 22:55:33 +0000
+Message-ID: <126132.patch.f7c86a3262f7@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/465b080671dd7e7a4429efb7e65129cab906efb8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/f7c86a3262f71e56ba6f2c5a0cac0b37383989a8
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/georss-ingv-centro-nazionale-terremoti-client/default.nix
+ pkgs/tools/security/gpg-tui/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/georss-ingv-centro-nazionale-terremoti-client/default.nix b/pkgs/development/python-modules/georss-ingv-centro-nazionale-terremoti-client/default.nix
-new file mode 100644
-index 000000000000..a4b317407ea2
---- /dev/null
-+++ b/pkgs/development/python-modules/georss-ingv-centro-nazionale-terremoti-client/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, georss-client
-+, pytestCheckHook
-+, pythonOlder
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "georss-ingv-centro-nazionale-terremoti-client";
-+  version = "0.4";
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "exxamalte";
-+    repo = "python-georss-ingv-centro-nazionale-terremoti-client";
-+    rev = "v${version}";
-+    sha256 = "06qhxczznckb208bnfly0q5099scq1yj5rk67a6fqczpsmzcln6x";
-+  };
-+
-+  propagatedBuildInputs = [
-+    georss-client
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "georss_ingv_centro_nazionale_terremoti_client" ];
-+
-+  meta = with lib; {
-+    description = "Python library for accessing the INGV Centro Nazionale Terremoti GeoRSS feed";
-+    homepage = "https://github.com/exxamalte/python-georss-ingv-centro-nazionale-terremoti-client";
-+    license = with licenses; [ asl20 ];
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7962322be1b0..8875385f4e9e 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2752,6 +2752,8 @@ in {
+diff --git a/pkgs/tools/security/gpg-tui/default.nix b/pkgs/tools/security/gpg-tui/default.nix
+index 840907e53d28..756dff04c918 100644
+--- a/pkgs/tools/security/gpg-tui/default.nix
++++ b/pkgs/tools/security/gpg-tui/default.nix
+@@ -9,16 +9,16 @@
  
-   georss-ign-sismologia-client = callPackage ../development/python-modules/georss-ign-sismologia-client { };
+ rustPlatform.buildRustPackage rec {
+   pname = "gpg-tui";
+-  version = "0.2.0";
++  version = "0.3.0";
  
-+  georss-ingv-centro-nazionale-terremoti-client = callPackage ../development/python-modules/georss-ingv-centro-nazionale-terremoti-client { };
-+
-   georss-nrcan-earthquakes-client = callPackage ../development/python-modules/georss-nrcan-earthquakes-client { };
+   src = fetchFromGitHub {
+     owner = "orhun";
+     repo = "gpg-tui";
+     rev = "v${version}";
+-    sha256 = "sha256-PwKfsIwGw4aUu8DF9VeuFzafp116E3jetsN4bS5YtRY=";
++    sha256 = "sha256-5vhFgJZY1yaYFPS2qvrYGX3xyT0PbRKW2jmR4gz12Co=";
+   };
  
-   georss-qld-bushfire-alert-client = callPackage ../development/python-modules/georss-qld-bushfire-alert-client { };
+-  cargoSha256 = "sha256-6IRjfYntKQXrrl7ix+e6PEQX1bmiAW8Kd79mczCpaUY=";
++  cargoSha256 = "sha256-g38L/FgqAsFh/ECZnNkJVCC/44z5VW3WK8mgIEEy7BQ=";
+ 
+   nativeBuildInputs = [
+     gpgme # for gpgme-config
