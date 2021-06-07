@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-option coredump with std::bad_alloc
+Subject: Re: Impossible (?) to customise DBus system config
 Date: Mon, 07 Jun 2021 13:59:21 +0000
-Message-ID: <100081.c855954219@nixpkgs.nixlore.dev>
-In-Reply-To: <100081@nixpkgs.nixlore.dev>
-References: <100081@nixpkgs.nixlore.dev>
+Message-ID: <100205.c855954218@nixpkgs.nixlore.dev>
+In-Reply-To: <100205@nixpkgs.nixlore.dev>
+References: <100205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100081#issuecomment-855954219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100205#issuecomment-855954218
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
