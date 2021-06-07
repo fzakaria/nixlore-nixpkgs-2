@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add a flag to services for wrapping them with rr
-Date: Mon, 07 Jun 2021 13:59:08 +0000
-Message-ID: <100443.c855954066@nixpkgs.nixlore.dev>
-In-Reply-To: <100443@nixpkgs.nixlore.dev>
-References: <100443@nixpkgs.nixlore.dev>
+Subject: Re: opensmtpd: missing makemap binary
+Date: Mon, 07 Jun 2021 13:59:11 +0000
+Message-ID: <100419.c855954105@nixpkgs.nixlore.dev>
+In-Reply-To: <100419@nixpkgs.nixlore.dev>
+References: <100419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100443#issuecomment-855954066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100419#issuecomment-855954105
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
