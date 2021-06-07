@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: netdata: cloud streaming support
-Date: Fri, 28 May 2021 16:14:05 +0000
-Message-ID: <91549.c850525588@nixpkgs.nixlore.dev>
-In-Reply-To: <91549@nixpkgs.nixlore.dev>
-References: <91549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Rewrite raspberrypi-builder.sh based on extlinux
+Date: Mon, 07 Jun 2021 13:57:35 +0000
+Message-ID: <91295.c855952923@nixpkgs.nixlore.dev>
+In-Reply-To: <91295@nixpkgs.nixlore.dev>
+References: <91295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/91549#issuecomment-850525588
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/91295#issuecomment-855952923
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, missed this but the pr looks good! I propose we backport this to stable?
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
