@@ -1,27 +1,23 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] doc: Parse as CommonMark
-Date: Mon, 07 Jun 2021 02:33:38 +0000
-Message-ID: <125838.rc646235801@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jun 2021 02:34:12 +0000
+Message-ID: <125838.rc646235948@nixpkgs.nixlore.dev>
 In-Reply-To: <125838.patch.3c78ad2561a8@nixpkgs.nixlore.dev>
 References: <125838@nixpkgs.nixlore.dev> <125838.patch.3c78ad2561a8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125838#discussion_r646235801
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125838#discussion_r646235948
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/contributing/contributing-to-documentation.chapter.md b/doc/contributing/contributing-to-documentation.chapter.md
-> @@ -22,3 +22,78 @@ $ nix-shell
->  ```
+> diff --git a/doc/contributing/coding-conventions.chapter.md b/doc/contributing/coding-conventions.chapter.md
+> @@ -462,9 +462,9 @@ Preferred source hash type is sha256. There are several ways to get it.
 >  
->  If the build succeeds, the manual will be in `./result/share/doc/nixpkgs/manual.html`.
-> +
-> +## Syntax {#sec-contributing-markup}
-> +
-> +As per [RFC 0062](https://github.com/NixOS/rfcs/pull/72), all new documentation content should be written in [CommonMark](https://commonmark.org/) Markdown dialect.
+>      For package updates it is enough to change one symbol to make hash fake. For new packages, you can use `lib.fakeSha256`, `lib.fakeSha512` or any other fake hash.
+>  
+> -    This is last resort method when reconstructing source URL is non-trivial and `nix-prefetch-url -A` isn't applicable (for example, [one of `kodi` dependencies](https://github.com/NixOS/nixpkgs/blob/d2ab091dd308b99e4912b805a5eb088dd536adb9/pkgs/applications/video/kodi/default.nix#L73")). The easiest way then would be replace hash with a fake one and rebuild. Nix build will fail and error message will contain desired hash.
+> +    This is last resort method when reconstructing source URL is non-trivial and `nix-prefetch-url -A` isn’t applicable (for example, [one of `kodi` dependencies](https://github.com/NixOS/nixpkgs/blob/d2ab091dd308b99e4912b805a5eb088dd536adb9/pkgs/applications/video/kodi/default.nix#L73)). The easiest way then would be replace hash with a fake one and rebuild. Nix build will fail and error message will contain desired hash.
 
-```suggestion
-As per [RFC 0072](https://github.com/NixOS/rfcs/pull/72), all new documentation content should be written in [CommonMark](https://commonmark.org/) Markdown dialect.
-```
+Why is this switching to fancy quote a character?
