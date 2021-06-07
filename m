@@ -1,10 +1,12 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: =?utf-8?q?F=C3=A9lix_Baylac-Jacqu=C3=A9?= <felix@alternativebit.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dino: 0.2.0 -> 0.2.1
-Date: Mon, 07 Jun 2021 19:37:35 +0000
-Message-ID: <126115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dino: 0.2.0 -> 0.2.1
+Date: Mon, 07 Jun 2021 19:37:36 +0000
+Message-ID: <126115.patch.70173c151911@nixpkgs.nixlore.dev>
+In-Reply-To: <126115@nixpkgs.nixlore.dev>
+References: <126115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126115/commits/70173c1519118a5ec79b8e7969b2f91c78e8c297
 X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,27 +17,38 @@ Fixes https://nvd.nist.gov/vuln/detail/CVE-2021-33896.
 The current 9acb54df9254609f2fe4de83c9047d408412de28 patch landed in
 dino as 4592b72dfa324d8a4b9f8c25b359110889b2206c. Removing it from the
 patch list.
-
-CC @andir
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126115
-base-commit: 2d8ab98b1e04f174265bcb1132f4b89f864f89f3
+ .../networking/instant-messengers/dino/default.nix  | 13 ++-----------
+ 1 file changed, 2 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
+index d07b7d2912a3..d4332c0265c5 100644
+--- a/pkgs/applications/networking/instant-messengers/dino/default.nix
++++ b/pkgs/applications/networking/instant-messengers/dino/default.nix
+@@ -18,24 +18,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dino";
+-  version = "0.2.0";
++  version = "0.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "dino";
+     repo = "dino";
+     rev = "v${version}";
+-    sha256 = "0wy1hb3kz3k4gqqwx308n37cqag2d017jwfz0b5s30nkx2pbwspw";
++    sha256 = "11m38syqzb1z92wmdaf45gryl6gjxwbcnk32j4p984ipqj2vdzd8";
+   };
+ 
+-  patches = [
+-    # Fixes https://github.com/dino/dino/issues/1010 (double' is not a supported generic type argument)
+-    (fetchpatch {
+-      name = "dino-vala-boxing.patch";
+-      url = "https://github.com/dino/dino/commit/9acb54df9254609f2fe4de83c9047d408412de28.patch";
+-      sha256 = "1jz4r7d8b1ljwgq846wihp864b6gjdkgh6fnmxh13b2i10x52xsm";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     vala
+     cmake
