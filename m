@@ -1,184 +1,94 @@
-From: "Babbaj" <babbaj45@gmail.com>
+From: =?utf-8?q?Nicol=C3=A1s_Kennedy?= <nicolas@nicbk.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] depotdownloader: init at 2.4.1
-Date: Mon, 07 Jun 2021 22:56:25 +0000
-Message-ID: <126132.patch.5ca6e077e495@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] veikk-linux-driver-gui: init at 2.0
+Date: Mon, 07 Jun 2021 22:56:26 +0000
+Message-ID: <126132.patch.e4db82c143ae@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/5ca6e077e4959a9adc4eaa9c5c2a40aa6a94d0e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/e4db82c143aeffd81040ed8a933c86a06f5c6bf3
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Add configuration utility to configure VEIKK brand digitizers
 ---
- pkgs/tools/misc/depotdownloader/default.nix | 49 ++++++++++++
- pkgs/tools/misc/depotdownloader/deps.nix    | 88 +++++++++++++++++++++
- pkgs/top-level/all-packages.nix             |  2 +
- 3 files changed, 139 insertions(+)
- create mode 100644 pkgs/tools/misc/depotdownloader/default.nix
- create mode 100644 pkgs/tools/misc/depotdownloader/deps.nix
+ maintainers/maintainer-list.nix               | 10 ++++++
+ .../misc/veikk-linux-driver-gui/default.nix   | 32 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 44 insertions(+)
+ create mode 100644 pkgs/tools/misc/veikk-linux-driver-gui/default.nix
 
-diff --git a/pkgs/tools/misc/depotdownloader/default.nix b/pkgs/tools/misc/depotdownloader/default.nix
-new file mode 100644
-index 000000000000..384234f1f9c2
---- /dev/null
-+++ b/pkgs/tools/misc/depotdownloader/default.nix
-@@ -0,0 +1,49 @@
-+{ stdenv, lib, fetchFromGitHub, fetchurl, linkFarmFromDrvs, makeWrapper
-+,  dotnet-sdk_5, dotnetPackages
-+}:
-+
-+let
-+  fetchNuGet = {name, version, sha256}: fetchurl {
-+    name = "nuget-${name}-${version}.nupkg";
-+    url = "https://www.nuget.org/api/v2/package/${name}/${version}";
-+    inherit sha256;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1989c99c1ea2..2448ad3f93da 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7261,6 +7261,16 @@
+     githubId = 10180857;
+     name = "Anmol Sethi";
+   };
++  nicbk = {
++    email = "nicolas@nicbk.com";
++    github = "nicbk";
++    githubId = 77309427;
++    name = "Nicolás Kennedy";
++    keys = [{
++      longkeyid = "rsa4096/0xC061089EFEBF7A35";
++      fingerprint = "7BC1 77D9 C222 B1DC FB2F  0484 C061 089E FEBF 7A35";
++    }];
 +  };
-+  deps = import ./deps.nix fetchNuGet;
-+in
-+stdenv.mkDerivation rec {
-+  pname = "depotdownloader";
-+  version = "2.4.1";
+   nichtsfrei = {
+     email = "philipp.eder@posteo.net";
+     github = "nichtsfrei";
+diff --git a/pkgs/tools/misc/veikk-linux-driver-gui/default.nix b/pkgs/tools/misc/veikk-linux-driver-gui/default.nix
+new file mode 100644
+index 000000000000..e216823f7ab6
+--- /dev/null
++++ b/pkgs/tools/misc/veikk-linux-driver-gui/default.nix
+@@ -0,0 +1,32 @@
++{ lib, mkDerivation, fetchFromGitHub, gnumake, qmake }:
++
++mkDerivation rec {
++  name = "veikk-linux-driver-gui";
++  version = "2.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "SteamRE";
-+    repo = "DepotDownloader";
-+    rev = "DepotDownloader_${version}";
-+    sha256 = "1ldwda7wyvzqvqv1wshvqvqaimlm0rcdzhy9yn5hvxyswc0jxirr";
++    owner = "jlam55555";
++    repo = name;
++    rev = "v${version}";
++    sha256 = "02g1q79kwjlzg95w38a1d7nxvcry8xcsvhax2js4c7xqvzhkki5j";
 +  };
 +
-+  nativeBuildInputs = [ dotnet-sdk_5 dotnetPackages.Nuget makeWrapper ];
++  nativeBuildInputs = [ qmake ];
 +
-+  buildPhase = ''
-+    export DOTNET_CLI_TELEMETRY_OPTOUT=1
-+    export DOTNET_NOLOGO=1
-+    export HOME=$TMP/home
-+
-+    nuget sources Add -Name tmpsrc -Source $TMP/nuget
-+    nuget init ${linkFarmFromDrvs "deps" deps} $TMP/nuget
-+
-+    dotnet restore --source $TMP/nuget DepotDownloader/DepotDownloader.csproj
-+    dotnet publish --no-restore -c Release --output $out
++  postBuild = ''
++    make all clean
 +  '';
 +
 +  installPhase = ''
-+    makeWrapper ${dotnet-sdk_5}/bin/dotnet $out/bin/$pname \
-+      --add-flags $out/DepotDownloader.dll
++    mkdir -p $out/bin
++    cp veikk-linux-driver-gui $out/bin
 +  '';
 +
 +  meta = with lib; {
-+    description = "Steam depot downloader utilizing the SteamKit2 library.";
-+    license = licenses.gpl2Only;
-+    maintainers = [ maintainers.babbaj ];
-+    platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" ];
++    description = "Configuration tool for the VEIKK Linux driver";
++    homepage = "https://github.com/jlam55555/veikk-linux-driver-gui/";
++    license = licenses.unfree;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ nicbk ];
 +  };
 +}
-diff --git a/pkgs/tools/misc/depotdownloader/deps.nix b/pkgs/tools/misc/depotdownloader/deps.nix
-new file mode 100644
-index 000000000000..6f061186f826
---- /dev/null
-+++ b/pkgs/tools/misc/depotdownloader/deps.nix
-@@ -0,0 +1,88 @@
-+fetchNuGet:
-+[
-+  (fetchNuGet {
-+    name = "protobuf-net";
-+    version = "3.0.101";
-+    sha256 = "0594qckbc0lh61sw74ihaq4qmvf1lf133vfa88n443mh7lxm2fwf";
-+  })
-+  (fetchNuGet {
-+    name = "SteamKit2";
-+    version = "2.4.0-Alpha.2";
-+    sha256 = "1r6chqdp912pr8f8d7px2vp4y1ydx0kida7d5a1hbf6b7acnsg7d";
-+  })
-+  (fetchNuGet {
-+    name = "protobuf-net.Core";
-+    version = "3.0.101";
-+    sha256 = "1kvn9rnm6f0jxs0s9scyyx2f2p8rk03qzc1f6ijv1g6xgkpxkq1m";
-+  })
-+  (fetchNuGet {
-+    name = "Microsoft.NETCore.App";
-+    version = "2.0.0";
-+    sha256 = "0j8xkssrashyxrmdraci6kmj2gdrdxb0z61jwnzf1r9r2kqrd7d2";
-+  })
-+  (fetchNuGet {
-+    name = "Microsoft.NETCore.DotNetAppHost";
-+    version = "2.0.0";
-+    sha256 = "0yixdk1rslbznrl50d6pyhg50xxr6jbfb1qpy2yd8xv44s4shgwd";
-+  })
-+  (fetchNuGet {
-+    name = "Microsoft.NETCore.DotNetHostPolicy";
-+    version = "2.0.0";
-+    sha256 = "1zz9yfzcvcai4il78s3phjp1hryib2zk3w2r16v3fxm2yllssyaf";
-+  })
-+  (fetchNuGet {
-+    name = "Microsoft.NETCore.DotNetHostResolver";
-+    version = "2.0.0";
-+    sha256 = "0xy45xqmdqz7r6v0g8m7c1rp761ghavjl8nzxiyrpbp0wccxl3xb";
-+  })
-+  (fetchNuGet {
-+    name = "Microsoft.NETCore.Platforms";
-+    version = "5.0.0";
-+    sha256 = "0mwpwdflidzgzfx2dlpkvvnkgkr2ayaf0s80737h4wa35gaj11rc";
-+  })
-+  (fetchNuGet {
-+    name = "Microsoft.Win32.Registry";
-+    version = "5.0.0";
-+    sha256 = "102hvhq2gmlcbq8y2cb7hdr2dnmjzfp2k3asr1ycwrfacwyaak7n";
-+  })
-+  (fetchNuGet {
-+    name = "NETStandard.Library";
-+    version = "2.0.0";
-+    sha256 = "1bc4ba8ahgk15m8k4nd7x406nhi0kwqzbgjk2dmw52ss553xz7iy";
-+  })
-+  (fetchNuGet {
-+    name = "System.Collections.Immutable";
-+    version = "1.7.1";
-+    sha256 = "1nh4nlxfc7lbnbl86wwk1a3jwl6myz5j6hvgh5sp4krim9901hsq";
-+  })
-+  (fetchNuGet {
-+    name = "System.Memory";
-+    version = "4.5.4";
-+    sha256 = "14gbbs22mcxwggn0fcfs1b062521azb9fbb7c113x0mq6dzq9h6y";
-+  })
-+  (fetchNuGet {
-+    name = "System.Reflection.Emit";
-+    version = "4.7.0";
-+    sha256 = "121l1z2ypwg02yz84dy6gr82phpys0njk7yask3sihgy214w43qp";
-+  })
-+  (fetchNuGet {
-+    name = "System.Reflection.Emit.Lightweight";
-+    version = "4.7.0";
-+    sha256 = "0mbjfajmafkca47zr8v36brvknzks5a7pgb49kfq2d188pyv6iap";
-+  })
-+  (fetchNuGet {
-+    name = "System.Runtime.CompilerServices.Unsafe";
-+    version = "4.5.3";
-+    sha256 = "1afi6s2r1mh1kygbjmfba6l4f87pi5sg13p4a48idqafli94qxln";
-+  })
-+  (fetchNuGet {
-+    name = "System.Security.AccessControl";
-+    version = "5.0.0";
-+    sha256 = "17n3lrrl6vahkqmhlpn3w20afgz09n7i6rv0r3qypngwi7wqdr5r";
-+  })
-+  (fetchNuGet {
-+    name = "System.Security.Principal.Windows";
-+    version = "5.0.0";
-+    sha256 = "1mpk7xj76lxgz97a5yg93wi8lj0l8p157a5d50mmjy3gbz1904q8";
-+  })
-+]
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 530ba52493ec..cf046756b25c 100644
+index cf046756b25c..dfdcf9bfe783 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -30348,6 +30348,8 @@ in
+@@ -876,6 +876,8 @@ in
  
-   darling-dmg = callPackage ../tools/filesystems/darling-dmg { };
+   tnat64 = callPackage ../tools/networking/tnat64 { };
  
-+  depotdownloader = callPackage ../tools/misc/depotdownloader { };
++  veikk-linux-driver-gui = libsForQt5.callPackage ../tools/misc/veikk-linux-driver-gui { };
 +
-   desmume = callPackage ../misc/emulators/desmume { inherit (pkgs.gnome2) gtkglext libglade; };
+   xcd = callPackage ../tools/misc/xcd { };
  
-   dbacl = callPackage ../tools/misc/dbacl { };
+   xtrt = callPackage ../tools/archivers/xtrt { };
