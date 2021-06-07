@@ -1,12 +1,12 @@
 From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] darwin bootstrap-tools bump LLVM to 11
-Date: Mon, 07 Jun 2021 20:43:59 +0000
-Message-ID: <121055.rc646927094@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jun 2021 20:44:16 +0000
+Message-ID: <121055.rc646927234@nixpkgs.nixlore.dev>
 In-Reply-To: <121055.rc646160625@nixpkgs.nixlore.dev>
 References: <121055@nixpkgs.nixlore.dev> <121055.rc646160625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121055#discussion_r646927094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121055#discussion_r646927234
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    #define TARGET_OS_LINUX         0
 > +    #define TARGET_OS_MAC               1
 
-Overridden installPhase did the trick.
+Should I go ahead and mark this ready for review?
