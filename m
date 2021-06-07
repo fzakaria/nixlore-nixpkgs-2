@@ -1,46 +1,44 @@
-From: "Nicolas B. Pierron" <nicolas.b.pierron@nbp.name>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-bin: Avoid including both the wrapped and unwrapped version when using nix run command.
-Date: Mon, 07 Jun 2021 16:08:25 +0000
-Message-ID: <126087.patch.440f0ac46667@nixpkgs.nixlore.dev>
-In-Reply-To: <126087@nixpkgs.nixlore.dev>
-References: <126087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] isync: 1.4.1 -> 1.4.2
+Date: Mon, 07 Jun 2021 16:11:20 +0000
+Message-ID: <126088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126087/commits/440f0ac4666724ebd6ba53228639cbaf0f0594f5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126088
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In order to make the man pages accessible, the previous code used
-nix-support/propagated-user-env-packages. However this file is also used to set
-the PATH when the application is executed with `nix run`, thus including the
-wrapped and the wrappee in the environment.
 
-Having the wrappee enumerated first in the environment caused `firefox` to
-default to the wrappee, and as such not being able to find a proper GTK. This
-was a source of failures while opening a file-picker.
+###### Motivation for this change
 
-This change removes the code to propagate the wrappe in the environment, as the
-man pages are already linked in the wrapper output.
+Possible remote code execution in isync/mbsync.
 
-(cherry picked from commit efef092ba59259fb2654038bbd952baca5c8bab7)
+https://www.openwall.com/lists/oss-security/2021/06/07/1
+
+Fixes: CVE-2021-3578
+
+Backport to 21.05, the changelog says it's a maintenance/security release. Don't expect breaking changes.
+
+https://sourceforge.net/projects/isync/files/isync/1.4.2/
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/applications/networking/browsers/firefox/wrapper.nix | 4 ----
- 1 file changed, 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-index 793e8688a5fa..13becfc4f629 100644
---- a/pkgs/applications/networking/browsers/firefox/wrapper.nix
-+++ b/pkgs/applications/networking/browsers/firefox/wrapper.nix
-@@ -303,10 +303,6 @@ let
-             ln -sLt $out/lib/mozilla/pkcs11-modules $ext/lib/mozilla/pkcs11-modules/*
-         done
- 
--        # For manpages, in case the program supplies them
--        mkdir -p $out/nix-support
--        echo ${browser} > $out/nix-support/propagated-user-env-packages
--
- 
-         #########################
-         #                       #
+GitHub: https://github.com/NixOS/nixpkgs/pull/126088
+base-commit: 602163952d956b5614ad7794e8ec277fd10bd5b3
