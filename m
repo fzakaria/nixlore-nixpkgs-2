@@ -1,42 +1,97 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gup: 0.7.0 -> 0.8.0
-Date: Mon, 07 Jun 2021 12:38:46 +0000
-Message-ID: <126059.c855889451@nixpkgs.nixlore.dev>
-In-Reply-To: <126059@nixpkgs.nixlore.dev>
-References: <126059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpdk-kmods: init at 2021-04-21
+Date: Mon, 07 Jun 2021 12:42:39 +0000
+Message-ID: <126060.c855891889@nixpkgs.nixlore.dev>
+In-Reply-To: <126060@nixpkgs.nixlore.dev>
+References: <126060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126059#issuecomment-855889451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126060#issuecomment-855891889
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126059` at e3cf1c63 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 126060` at 1fc10269 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built successfully:
+  3 packages marked as broken and skipped:
 
-- gup
+- linuxPackages_hardkernel_4_14.dpdk-kmods
+- linuxPackages_hardkernel_latest.dpdk-kmods
+- linuxPackages_testing_bcachefs.dpdk-kmods
 
-  2 suggestions:
+  11 packages skipped due to time constraints:
+
+- linuxPackages-libre.dpdk-kmods
+- linuxPackages.dpdk-kmods (linuxPackages_5_10.dpdk-kmods)
+- linuxPackages_4_4.dpdk-kmods
+- linuxPackages_4_9.dpdk-kmods
+- linuxPackages_5_12.dpdk-kmods (linuxPackages_latest.dpdk-kmods)
+- linuxPackages_hardened.dpdk-kmods
+- linuxPackages_latest-libre.dpdk-kmods
+- linuxPackages_latest_hardened.dpdk-kmods
+- linuxPackages_lqx.dpdk-kmods
+- linuxPackages_xanmod.dpdk-kmods
+- ...
+
+  4 packages built successfully:
+
+- linuxPackages_4_14.dpdk-kmods
+- linuxPackages_4_19.dpdk-kmods
+- linuxPackages_5_11.dpdk-kmods
+- linuxPackages_5_4.dpdk-kmods
+
+  1 suggestion:
 
 - warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
 `installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/development/tools/build-managers/gup/default.nix:17:3:
+Near pkgs/os-specific/linux/dpdk-kmods/default.nix:20:3:
 ```
    |
-17 |   installPhase = ''
+20 |   installPhase = ''
    |   ^
 ```
+--------
+
+Result of `nixpkgs-review pr 126060` at 1fc10269 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- linuxPackages_hardkernel_4_14.dpdk-kmods
+- linuxPackages_hardkernel_latest.dpdk-kmods
+
+  12 packages skipped due to time constraints:
+
+- linuxPackages-libre.dpdk-kmods
+- linuxPackages.dpdk-kmods (linuxPackages_5_10.dpdk-kmods)
+- linuxPackages_4_14.dpdk-kmods
+- linuxPackages_4_19.dpdk-kmods
+- linuxPackages_4_4.dpdk-kmods
+- linuxPackages_5_11.dpdk-kmods
+- linuxPackages_5_4.dpdk-kmods
+- linuxPackages_hardened.dpdk-kmods
+- linuxPackages_latest-libre.dpdk-kmods
+- linuxPackages_latest_hardened.dpdk-kmods
+- ...
+
+  4 packages built successfully:
+
+- linuxPackages_4_9.dpdk-kmods
+- linuxPackages_5_12.dpdk-kmods (linuxPackages_latest.dpdk-kmods)
+- linuxPackages_lqx.dpdk-kmods
+- linuxPackages_zen.dpdk-kmods
+
+  1 suggestion:
+
 - warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
 
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
 
-Near pkgs/development/tools/build-managers/gup/default.nix:16:3:
+Near pkgs/os-specific/linux/dpdk-kmods/default.nix:20:3:
 ```
    |
-16 |   buildPhase = "make python";
+20 |   installPhase = ''
    |   ^
 ```
