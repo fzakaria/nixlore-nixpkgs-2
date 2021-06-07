@@ -1,48 +1,39 @@
 From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] libime: 1.0.3 -> 1.0.7
-Date: Mon, 07 Jun 2021 17:03:21 +0000
-Message-ID: <126093.patch.b951fc0e94d1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] xcb-imdkit: 1.0.2 -> 1.0.3
+Date: Mon, 07 Jun 2021 17:03:22 +0000
+Message-ID: <126093.patch.46ac936b00b1@nixpkgs.nixlore.dev>
 In-Reply-To: <126093@nixpkgs.nixlore.dev>
 References: <126093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126093/commits/b951fc0e94d198449d1cf0ca8071ff10ba5f76f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126093/commits/46ac936b00b1a54a77ffa705c01842d3862f349b
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This fixes an input issue with alacritty/xterm, see https://github.com/fcitx/fcitx5/issues/254
 ---
- pkgs/development/libraries/libime/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/xcb-imdkit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/libime/default.nix b/pkgs/development/libraries/libime/default.nix
-index f9fcdedf1803..4f0caa7cc33c 100644
---- a/pkgs/development/libraries/libime/default.nix
-+++ b/pkgs/development/libraries/libime/default.nix
-@@ -18,21 +18,21 @@ let
-     url = "https://download.fcitx-im.org/data/lm_sc.3gm.arpa-${arpaVer}.tar.bz2";
-     sha256 = "0bqy3l7mif0yygjrcm65qallszgn17mvgyxhvz7a54zaamyan6vm";
-   };
--  dictVer = "20200715";
-+  dictVer = "20210402";
-   dict = fetchurl {
-     url = "https://download.fcitx-im.org/data/dict.utf8-${dictVer}.tar.xz";
--    sha256 = "1ln7r64j8mc7wz4j0q4v8wd68wy7qqz4bz1dpxk7zqbdvza6rhr3";
-+    sha256 = "sha256-gYz7tama5bQMJwe2FYc09KEBlkRIU0AMvWsUUFWS2A0=";
-   };
- in
+diff --git a/pkgs/development/libraries/xcb-imdkit/default.nix b/pkgs/development/libraries/xcb-imdkit/default.nix
+index a3bcc822b367..b2e56c8193b5 100644
+--- a/pkgs/development/libraries/xcb-imdkit/default.nix
++++ b/pkgs/development/libraries/xcb-imdkit/default.nix
+@@ -10,13 +10,13 @@
+ 
  stdenv.mkDerivation rec {
-   pname = "libime";
--  version = "1.0.3";
-+  version = "1.0.7";
+   pname = "xcb-imdkit";
+-  version = "1.0.2";
++  version = "1.0.3";
  
    src = fetchFromGitHub {
      owner = "fcitx";
-     repo = "libime";
+     repo = "xcb-imdkit";
      rev = version;
--    sha256 = "sha256-Ykj4/3yKUqK0BRqW1E2zFYNgeUOXQ1DsotmKU6c8vEg=";
-+    sha256 = "sha256-q/SXS6pT4vBkCkCTarPVHrZPXijYnc2t51YGRvzQ0FY=";
-     fetchSubmodules = true;
+-    sha256 = "sha256-ISaVsMtDsyfhbhsAwDSWkQ7ZcpNtvC7M9NFQsWA5ju8=";
++    sha256 = "sha256-IPuTRSgmrnCJRgGWcE4JRaxd0sGCcHrKRnn2B1OdDMU=";
    };
  
+   nativeBuildInputs = [
