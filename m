@@ -1,40 +1,53 @@
 From: "Brian Leung" <leungbk@mailfence.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] emacsPackages.git-undo: init at 2019-10-13
-Date: Mon, 07 Jun 2021 22:56:31 +0000
-Message-ID: <126132.patch.775fff5f4eb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] emacsPackages.youtube-dl: init at 2018-10-12
+Date: Mon, 07 Jun 2021 22:56:32 +0000
+Message-ID: <126132.patch.7effa65f2cff@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/775fff5f4eb3dbe6c960a960c084651e1599055d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/7effa65f2cff37ef163bb87efd2260b976e1584f
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emacs/elisp-packages/git-undo/default.nix | 36 +++++++++++++++++++
  .../emacs/elisp-packages/manual-packages.nix  |  2 ++
+ .../elisp-packages/youtube-dl/default.nix     | 36 +++++++++++++++++++
  2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/editors/emacs/elisp-packages/git-undo/default.nix
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/youtube-dl/default.nix
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/git-undo/default.nix b/pkgs/applications/editors/emacs/elisp-packages/git-undo/default.nix
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index 9e0631c5d112..3e2579bd6b60 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -212,6 +212,8 @@
+ 
+   tramp = callPackage ./tramp { };
+ 
++  youtube-dl = callPackage ./youtube-dl { };
++
+   zeitgeist = callPackage ./zeitgeist { };
+ 
+   # From old emacsPackages (pre emacsPackagesNg)
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/youtube-dl/default.nix b/pkgs/applications/editors/emacs/elisp-packages/youtube-dl/default.nix
 new file mode 100644
-index 000000000000..1b4da6340dc2
+index 000000000000..c99693463a64
 --- /dev/null
-+++ b/pkgs/applications/editors/emacs/elisp-packages/git-undo/default.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/youtube-dl/default.nix
 @@ -0,0 +1,36 @@
 +{ stdenv, fetchFromGitHub, emacs, lib }:
 +
 +stdenv.mkDerivation {
-+  pname = "git-undo";
-+  version = "2019-10-13";
++  pname = "youtube-dl";
++  version = "2018-10-12";
 +
 +  src = fetchFromGitHub {
-+    owner = "jwiegley";
-+    repo = "git-undo-el";
-+    rev = "cf31e38e7889e6ade7d2d2b9f8719fd44f52feb5";
-+    sha256 = "sha256-cVkK9EF6qQyVV3uVqnBEjF8e9nEx/8ixnM8PvxqCyYE=";
++    owner = "skeeto";
++    repo = "youtube-dl-emacs";
++    rev = "af877b5bc4f01c04fccfa7d47a2c328926f20ef4";
++    sha256 = "sha256-Etl95rcoRACDPjcTPQqYK2L+w8OZbOrTrRT0JadMdH4=";
 +  };
 +
 +  buildInputs = [ emacs ];
@@ -53,23 +66,10 @@ index 000000000000..1b4da6340dc2
 +  '';
 +
 +  meta = {
-+    description = "Revert region to most recent Git-historical version";
-+    homepage = "https://github.com/jwiegley/git-undo-el";
-+    license = lib.licenses.gpl2Plus;
++    description = "Emacs frontend to the youtube-dl utility";
++    homepage = "https://github.com/skeeto/youtube-dl-emacs";
++    license = lib.licenses.unlicense;
 +    maintainers = with lib.maintainers; [ leungbk ];
 +    platforms = emacs.meta.platforms;
 +  };
 +}
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-index 061d58fbc5bc..9e0631c5d112 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
-@@ -88,6 +88,8 @@
-     };
-   };
- 
-+  git-undo = callPackage ./git-undo { };
-+
-   haskell-unicode-input-method = melpaBuild {
-     pname = "emacs-haskell-unicode-input-method";
-     version = "20110905.2307";
