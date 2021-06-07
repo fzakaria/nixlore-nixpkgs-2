@@ -1,38 +1,37 @@
-From: "panicgh" <panicgh@users.noreply.github.com>
+From: "Nicolas Benes" <nb.linux@xandea.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cppzmq: align drafts CMake flag with zeromq
-Date: Mon, 07 Jun 2021 09:48:56 +0000
-Message-ID: <126053@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cppzmq: align drafts CMake flag with zeromq
+Date: Mon, 07 Jun 2021 09:48:57 +0000
+Message-ID: <126053.patch.d67e121f91cb@nixpkgs.nixlore.dev>
+In-Reply-To: <126053@nixpkgs.nixlore.dev>
+References: <126053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126053
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126053/commits/d67e121f91cb4ab6758741fbb609ecbe753d4d3b
 X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 The `zeromq` pkg has an `enableDrafts` attribute which sets the CMake
 flag `ENABLE_DRAFTS=ON`. This makes library functions under development
 visible. This change aligns `cppzmq` to enable draft functions when they
 are enabled in `zeromq`.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126053
-base-commit: 41387135ddb01d84049d1931292cacabbde54a34
+ pkgs/development/libraries/cppzmq/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/libraries/cppzmq/default.nix b/pkgs/development/libraries/cppzmq/default.nix
+index 9237c3bd3071..3b68ff6e9b74 100644
+--- a/pkgs/development/libraries/cppzmq/default.nix
++++ b/pkgs/development/libraries/cppzmq/default.nix
+@@ -18,7 +18,9 @@ stdenv.mkDerivation rec {
+     # Tests try to download googletest at compile time; there is no option
+     # to use a system one and no simple way to download it beforehand.
+     "-DCPPZMQ_BUILD_TESTS=OFF"
+-  ];
++  ]
++  # enable drafts if zeromq has them
++  ++ builtins.filter (a: a == "-DENABLE_DRAFTS=ON") zeromq.cmakeFlags;
+ 
+   meta = with lib; {
+     homepage = "https://github.com/zeromq/cppzmq";
