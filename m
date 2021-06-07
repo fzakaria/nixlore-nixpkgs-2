@@ -1,48 +1,75 @@
-From: "Ryan Burns" <rtburns@protonmail.com>
+From: "Brian Leung" <leungbk@mailfence.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] stockfish: 12 -> 13
-Date: Mon, 07 Jun 2021 22:56:28 +0000
-Message-ID: <126132.patch.d35310c8641c@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] emacsPackages.isearch-plus: init at 2021-01-01
+Date: Mon, 07 Jun 2021 22:56:29 +0000
+Message-ID: <126132.patch.3e0d7b632e8e@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/d35310c8641c9eec74e53079a15757ee2cf126ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/3e0d7b632e8ebf3350848a521940e82657b590b6
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/stockfish/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../elisp-packages/isearch-plus/default.nix   | 36 +++++++++++++++++++
+ .../emacs/elisp-packages/manual-packages.nix  |  2 ++
+ 2 files changed, 38 insertions(+)
+ create mode 100644 pkgs/applications/editors/emacs/elisp-packages/isearch-plus/default.nix
 
-diff --git a/pkgs/games/stockfish/default.nix b/pkgs/games/stockfish/default.nix
-index ef9c7fbe4d64..b09dc523d1ac 100644
---- a/pkgs/games/stockfish/default.nix
-+++ b/pkgs/games/stockfish/default.nix
-@@ -12,13 +12,13 @@ let
-            if stdenv.isi686 then "x86-32" else
-            if stdenv.isAarch64 then "armv8" else
-            "unknown";
--    version = "12";
-+    version = "13";
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/isearch-plus/default.nix b/pkgs/applications/editors/emacs/elisp-packages/isearch-plus/default.nix
+new file mode 100644
+index 000000000000..64cfbde98b77
+--- /dev/null
++++ b/pkgs/applications/editors/emacs/elisp-packages/isearch-plus/default.nix
+@@ -0,0 +1,36 @@
++{ stdenv, fetchFromGitHub, emacs, lib }:
++
++stdenv.mkDerivation {
++  pname = "isearch-plus";
++  version = "2021-01-01";
++
++  src = fetchFromGitHub {
++    owner = "emacsmirror";
++    repo = "isearch-plus";
++    rev = "376a8f9f8a9666d7e61d125abcdb645847cb8619";
++    sha256 = "sha256-Kd5vpu+mI1tJPcsu7EpnnBcPVdVAijkAeTz+bLB3WlQ=";
++  };
++
++  buildInputs = [ emacs ];
++
++  buildPhase = ''
++    runHook preBuild
++    emacs -L . --batch -f batch-byte-compile *.el
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    install -d $out/share/emacs/site-lisp
++    install *.el *.elc $out/share/emacs/site-lisp
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Extensions to isearch";
++    homepage = "https://www.emacswiki.org/emacs/download/isearch%2b.el";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ leungbk ];
++    platforms = emacs.meta.platforms;
++  };
++}
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+index 80cc7578b4fb..fc71bc574b6a 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+@@ -111,6 +111,8 @@
  
--    nnueFile = "nn-82215d0fd0df.nnue";
-+    nnueFile = "nn-62ef826d1a6d.nnue";
-     nnue = fetchurl {
-       name = nnueFile;
-       url = "https://tests.stockfishchess.org/api/nn/${nnueFile}";
--      sha256 = "1r4yqrh4di05syyhl84hqcz84djpbd605b27zhbxwg6zs07ms8c2";
-+      sha256 = "0qsy9rr4zgxrpgwhwbi96z01a2560am2b00q2klbj4bd39nq5vv2";
-     };
- in
+   helm-words = callPackage ./helm-words { };
  
-@@ -28,7 +28,7 @@ stdenv.mkDerivation {
++  isearch-plus = callPackage ./isearch-plus { };
++
+   jam-mode = callPackage ./jam-mode { };
  
-   src = fetchurl {
-     url = "https://github.com/official-stockfish/Stockfish/archive/sf_${version}.tar.gz";
--    sha256 = "16980aicm5i6i9252239q4f9bcxg1gnqkv6nphrmpz4drg8i3v6i";
-+    sha256 = "0qhxp2w543psanzhzn8jhfafx8aip57v9nsvafbwa5xynchlgl8m";
-   };
- 
-   # This addresses a linker issue with Darwin
+   llvm-mode = trivialBuild {
