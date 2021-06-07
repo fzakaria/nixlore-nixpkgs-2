@@ -1,23 +1,19 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chia: 1.1.5 -> 1.1.7
-Date: Mon, 07 Jun 2021 10:09:10 +0000
-Message-ID: <126041.c855797055@nixpkgs.nixlore.dev>
-In-Reply-To: <126041@nixpkgs.nixlore.dev>
-References: <126041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: add `interfaceName` option
+Date: Mon, 07 Jun 2021 10:11:19 +0000
+Message-ID: <125731.c855798652@nixpkgs.nixlore.dev>
+In-Reply-To: <125731@nixpkgs.nixlore.dev>
+References: <125731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126041#issuecomment-855797055
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125731#issuecomment-855798652
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126041` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+>  I'm curious what the motivation is to rename it.
 
-  3 packages built:
+Not rename it, just make it able to pass it in from a variable, so I don’t have to reference a magical string from the rest of my configurations that might change. e.g. I have some firewall rules in my nix config that reference the tailscale interface, and it’s just not correct if I can’t pass the name from the nix config.
 
-- chia
-- python38Packages.chiapos
-- python39Packages.chiapos
-
-deploying on my node, will approve right after
+Besides that, I might want to have multiple tailscale networks running in the future, which would require multiple interfaces.
