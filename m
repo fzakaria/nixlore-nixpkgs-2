@@ -1,34 +1,31 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv/native: fix bintools import
-Date: Mon, 07 Jun 2021 05:55:53 +0000
-Message-ID: <126043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv/native: fix bintools import
+Date: Mon, 07 Jun 2021 05:55:54 +0000
+Message-ID: <126043.patch.fa38ff677af7@nixpkgs.nixlore.dev>
+In-Reply-To: <126043@nixpkgs.nixlore.dev>
+References: <126043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126043/commits/fa38ff677af719ad8a44e9c70dc6f4fc0c5e09e9
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix cygwin stdenv
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126043
-base-commit: 6d84e50b1989ac38c332cfd682660527c2c0cc65
+ pkgs/stdenv/native/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/stdenv/native/default.nix b/pkgs/stdenv/native/default.nix
+index 010b4141e876..87862b84bc1b 100644
+--- a/pkgs/stdenv/native/default.nix
++++ b/pkgs/stdenv/native/default.nix
+@@ -132,7 +132,7 @@ in
+       inherit lib nativePrefix;
+       bintools = import ../../build-support/bintools-wrapper {
+         name = "bintools";
+-        inherit stdenvNoCC nativePrefix;
++        inherit lib stdenvNoCC nativePrefix;
+         nativeTools = true;
+         nativeLibc = true;
+       };
