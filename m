@@ -1,23 +1,52 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "ianthehenry" <ianthehenry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: Parse as CommonMark
-Date: Mon, 07 Jun 2021 02:35:59 +0000
-Message-ID: <125838.rc646236424@nixpkgs.nixlore.dev>
-In-Reply-To: <125838.patch.6ecc641d087d@nixpkgs.nixlore.dev>
-References: <125838@nixpkgs.nixlore.dev> <125838.patch.6ecc641d087d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3: set an explicit high priority
+Date: Mon, 07 Jun 2021 02:36:05 +0000
+Message-ID: <126038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125838#discussion_r646236424
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126038
+X-GitHub-Login: ianthehenry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/builders/images/snaptools.section.md b/doc/builders/images/snaptools.section.md
-> @@ -14,7 +14,7 @@ Currently, `makeSnap` does not support creating GUI stubs.
->  
->  The following expression packages GNU Hello as a Snapcraft snap.
->  
-> -```{#ex-snapTools-buildSnap-hello .nix}
-> +``` {#ex-snapTools-buildSnap-hello .nix}
+Currently there are multiple derivations named `python3`, none of which have an explicit `meta.priority`. This means that `nix-env -i python3` will give a different result than `nix-env -iA nixpkgs.python3`, and `nix-env -u` is not useful when you have `nixpkgs.python3` installed.
 
-mmdoc doesn't support this kind of thing
+So we explicitly raise the priority of `nixpkgs.python3`, so that `nix-env -i python3` will no longer try to install an alpha version of python3 just because it has a higher version number.
+
+###### Motivation for this change
+
+Fixes https://github.com/NixOS/nixpkgs/issues/126036
+
+###### Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+I verified this change by using `nix-env -qa`:
+```
+$ nix-env -qa python3 --json -f . | jq '.[] |= .meta.priority'   {
+  "python310": null,
+  "python36": null,
+  "python36Full": null,
+  "python37Full": null,
+  "python37": null,
+  "gnuradio3_8Packages.python": -10,
+  "python38": null,
+  "python38Full": null,
+  "python3Full": -10,
+  "sourcehut.python": -10,
+  "python39": null,
+  "python39Full": null
+}
+```
+Which does not include `python3` because it's identical to `sourcehut.python3`, but can be confirmed separately:
+```
+$ nix-env -qaA python3 --json -f . | jq '.[] |= .meta.priority'
+{
+  "python3": -10
+}
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126038
+base-commit: dd03217d4944e2ce7f1991dbeacb482e8d5cc2ff
