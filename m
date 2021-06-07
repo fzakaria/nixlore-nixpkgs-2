@@ -1,25 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] firefox-bin: Avoid including both the wrapped and unwrapped versions.
-Date: Mon, 07 Jun 2021 17:13:03 +0000
-Message-ID: <126087.c856114157@nixpkgs.nixlore.dev>
-In-Reply-To: <126087@nixpkgs.nixlore.dev>
-References: <126087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libserdes: init at 6.2.0
+Date: Mon, 07 Jun 2021 17:17:56 +0000
+Message-ID: <126095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126087#issuecomment-856114157
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126095
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126087` at 440f0ac4 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  1 package skipped due to time constraints:
+Add [libserdes](https://github.com/confluentinc/libserdes/) library, which provides [Avro and Schema Registry support](https://docs.confluent.io/platform/current/app-development/index.html#c-c) for C and C++ applications.
 
-- slimerjs
+Kafkacat can [use this for deserializing Avro messages](https://github.com/edenhill/kafkacat#requirements) and I intend to submit a PR adding this and Avro libraries as a dependency to the kafkacat derivation, should this one be accepted.
 
-  3 packages built successfully:
+###### Things done
 
-- dropbox
-- dropbox-cli
-- mate.caja-dropbox
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126095
+base-commit: 50f15c610a027f3f101a01c52f04d8476c3c87f5
