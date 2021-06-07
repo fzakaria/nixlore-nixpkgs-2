@@ -1,38 +1,42 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbus: fix eval on BSD
-Date: Mon, 07 Jun 2021 12:48:16 +0000
-Message-ID: <126063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbus: fix eval on BSD
+Date: Mon, 07 Jun 2021 12:48:17 +0000
+Message-ID: <126063.patch.ffe689d6e26e@nixpkgs.nixlore.dev>
+In-Reply-To: <126063@nixpkgs.nixlore.dev>
+References: <126063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126063/commits/ffe689d6e26e72b7ee549af8f41ccefd6df9f4fe
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 audit and libapparmor are libraries for Linux kernel features, so they
 should only be used on Linux, not excluded specifically for Darwin.
-
-Tested building for NetBSD from Linux with pkgsCross.x86_64-netbsd.dbus.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126063
-base-commit: 1c50387848bb0d24cb737390322761410b482667
+ pkgs/development/libraries/dbus/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
+index e9543fd95f93..1d1df0d24fc7 100644
+--- a/pkgs/development/libraries/dbus/default.nix
++++ b/pkgs/development/libraries/dbus/default.nix
+@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
+       libICE
+       libSM
+     ] ++ lib.optional enableSystemd systemd
+-    ++ lib.optionals (!stdenv.isDarwin) [ audit libapparmor ];
++    ++ lib.optionals stdenv.isLinux [ audit libapparmor ];
+   # ToDo: optional selinux?
+ 
+   configureFlags = [
+@@ -84,7 +84,7 @@ stdenv.mkDerivation rec {
+     "--with-systemdsystemunitdir=${placeholder "out"}/etc/systemd/system"
+     "--with-systemduserunitdir=${placeholder "out"}/etc/systemd/user"
+   ] ++ lib.optional (!x11Support) "--without-x"
+-  ++ lib.optionals (!stdenv.isDarwin) [ "--enable-apparmor" "--enable-libaudit" ];
++  ++ lib.optionals stdenv.isLinux [ "--enable-apparmor" "--enable-libaudit" ];
+ 
+   # Enable X11 autolaunch support in libdbus. This doesn't actually depend on X11
+   # (it just execs dbus-launch in dbus.tools), contrary to what the configure script demands.
