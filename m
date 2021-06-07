@@ -1,35 +1,41 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.johnpapa.vscode-peacock: init at 3.9.1
-Date: Mon, 07 Jun 2021 19:13:25 +0000
-Message-ID: <126113@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.johnpapa.vscode-peacock: init at 3.9.1
+Date: Mon, 07 Jun 2021 19:13:26 +0000
+Message-ID: <126113.patch.d1cec23113bb@nixpkgs.nixlore.dev>
+In-Reply-To: <126113@nixpkgs.nixlore.dev>
+References: <126113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126113
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126113/commits/d1cec23113bb57063a795333635b8f77e901e70a
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add vscode extension [Peacock](https://marketplace.visualstudio.com/items?itemName=johnpapa.vscode-peacock)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126113
-base-commit: e3d7328926bc7ceed29b6b605cba1cedcb380832
+ pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 4e7713bdc5fd..e315ccb1dd55 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -660,6 +660,18 @@ let
+         };
+       };
+ 
++      johnpapa.vscode-peacock = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "vscode-peacock";
++          publisher = "johnpapa";
++          version = "3.9.1";
++          sha256 = "1g7apzzgfm8s9sjavhwr8jpf9slhq8b9jfkww3q5n41mzzx8m94p";
++        };
++        meta = with lib; {
++          license = licenses.mit;
++        };
++      };
++
+       jpoissonnier.vscode-styled-components = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "vscode-styled-components";
