@@ -1,33 +1,21 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "nbp" <nbp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux: enable ikheaders as optional module
-Date: Mon, 07 Jun 2021 09:26:16 +0000
-Message-ID: <126052.patch.b95ebdd0ff4a@nixpkgs.nixlore.dev>
-In-Reply-To: <126052@nixpkgs.nixlore.dev>
-References: <126052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-bin: Avoid including both the wrapped and unwrapped versions.
+Date: Mon, 07 Jun 2021 09:35:46 +0000
+Message-ID: <125669.c855773815@nixpkgs.nixlore.dev>
+In-Reply-To: <125669@nixpkgs.nixlore.dev>
+References: <125669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126052/commits/b95ebdd0ff4a8083757626d43b65f76f62d3bebb
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125669#issuecomment-855773815
+X-GitHub-Login: nbp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This module provides kernel headers in procfs at runtime, when loaded.
-Enabling this option has no runtime overhead if not used and a small
-memory overhead if loaded.
----
- pkgs/os-specific/linux/kernel/common-config.nix | 1 +
- 1 file changed, 1 insertion(+)
+> Actually, this creates `share/man/man`... so it would seem better to simply remove this piece of code.
 
-diff --git a/pkgs/os-specific/linux/kernel/common-config.nix b/pkgs/os-specific/linux/kernel/common-config.nix
-index 776a422df735..e5b3a2c9c3f9 100644
---- a/pkgs/os-specific/linux/kernel/common-config.nix
-+++ b/pkgs/os-specific/linux/kernel/common-config.nix
-@@ -845,6 +845,7 @@ let
- 
-       X86_AMD_PLATFORM_DEVICE = yes;
- 
-+      IKHEADERS = whenAtLeast "5.2" module; # kernel headers, required to build eBPF tracing program
-     } // optionalAttrs (stdenv.hostPlatform.system == "x86_64-linux" || stdenv.hostPlatform.system == "aarch64-linux") {
-       # Enable CPU/memory hotplug support
-       # Allows you to dynamically add & remove CPUs/memory to a VM client running NixOS without requiring a reboot
+I do not think so, as `man` does not exist in the target directory. `ln -s` will not create a directory to store a symbolic link in it, it would if the man directory existed.
+
+Also this code is used a few lines above to handle icons.
+
+edit: Oh …, so the man directory is already cloned using the previous command … I'll update my patch by removing this line.
