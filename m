@@ -1,29 +1,42 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.georss-qld-bushfire-alert-client: 0.4 -> 0.5
-Date: Mon, 07 Jun 2021 22:39:00 +0000
-Message-ID: <126129.c856308172@nixpkgs.nixlore.dev>
-In-Reply-To: <126129@nixpkgs.nixlore.dev>
-References: <126129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-image-renderer: 2.1.0 -> 3.0.0
+Date: Mon, 07 Jun 2021 22:40:44 +0000
+Message-ID: <126125.c856308813@nixpkgs.nixlore.dev>
+In-Reply-To: <126125@nixpkgs.nixlore.dev>
+References: <126125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126129#issuecomment-856308172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126125#issuecomment-856308813
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126129` at 2c195191 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 126125` at 3bc85d5c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+  1 package built successfully:
 
-- python38Packages.georss-qld-bushfire-alert-client
-- python39Packages.georss-qld-bushfire-alert-client
+- grafana-image-renderer
 
---------
+  2 suggestions:
 
-Result of `nixpkgs-review pr 126129` at 2c195191 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
 
-  2 packages built successfully:
+yarn is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
 
-- python38Packages.georss-qld-bushfire-alert-client
-- python39Packages.georss-qld-bushfire-alert-client
+Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:292:7:
+```
+    |
+292 |       buildInputs = [ yarn nodejs rsync ] ++ extraBuildInputs;
+    |       ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+rsync is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:292:7:
+```
+    |
+292 |       buildInputs = [ yarn nodejs rsync ] ++ extraBuildInputs;
+    |       ^
+```
