@@ -1,19 +1,15 @@
-From: "sayanarijit" <sayanarijit@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xplr: 0.13.1 -> 0.14.0
-Date: Mon, 07 Jun 2021 08:49:51 +0000
-Message-ID: <126051.c855739241@nixpkgs.nixlore.dev>
-In-Reply-To: <126051@nixpkgs.nixlore.dev>
-References: <126051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] tor-browser-bundle-bin: 10.0.16 -> 10.0.17
+Date: Mon, 07 Jun 2021 08:53:55 +0000
+Message-ID: <126030.merged.1623056035@nixpkgs.nixlore.dev>
+In-Reply-To: <126030@nixpkgs.nixlore.dev>
+References: <126030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126051#issuecomment-855739241
-X-GitHub-Login: sayanarijit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126030
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126051` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- xplr
+Merged into release-21.05 as 60f3e3675b13f5c9d788f54939ac747bb66e6ff9.
