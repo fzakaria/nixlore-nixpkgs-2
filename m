@@ -1,23 +1,37 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Firefox_shows_public_certificate_authorities_as_=E2=80=9Cno?= =?utf-8?q?t_recognized_by_Mozilla=E2=80=9D?=
-Date: Mon, 07 Jun 2021 14:47:08 +0000
-Message-ID: <126065.c856000709@nixpkgs.nixlore.dev>
-In-Reply-To: <126065@nixpkgs.nixlore.dev>
-References: <126065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] amdvlk: 2021.Q2.2 -> 2021.Q2.4
+Date: Mon, 07 Jun 2021 14:58:43 +0000
+Message-ID: <126078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126065#issuecomment-856000709
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126078
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> (they build it with meson):
+###### Motivation for this change
+2021.Q2.4 was released (and [.3](https://github.com/GPUOpen-Drivers/AMDVLK/releases/tag/v-2021.Q2.3) before that): https://github.com/GPUOpen-Drivers/AMDVLK/releases/tag/v-2021.Q2.4
 
-There was an attempt to build p11-kit with meson before, in #73341, although that seems to have stalled.
+Also update the documentation as requested in #121010.
 
-> `/usr/share/pki/ca-trust-source` comes from [the `ca-certificates` package](https://src.fedoraproject.org/rpms/ca-certificates/tree/rawhide), and contains `ca-bundle.trust.p11-kit`
+###### Things done
 
-So maybe we should also modify our `cacert` package to include this?
+- [x] Tested vkcube
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-On a side-note, Arch Linux also seems to use a different [cacertdata2pem.py](https://github.com/archlinux/svntogit-packages/blob/master/nss/trunk/certdata2pem.py) script from us, which looks like it generates a file like this.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126078
+base-commit: 65c7bed5d2149a97922246e043377e7b3bc6eda2
