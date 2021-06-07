@@ -1,41 +1,39 @@
-From: "Dennis Bogers" <dennis@bogers.xyz>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.octref.vetur: init at 0.34.1
-Date: Mon, 07 Jun 2021 22:16:41 +0000
-Message-ID: <126128.patch.bab440458c3d@nixpkgs.nixlore.dev>
-In-Reply-To: <126128@nixpkgs.nixlore.dev>
-References: <126128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.georss-qld-bushfire-alert-client: 0.4 -> 0.5
+Date: Mon, 07 Jun 2021 22:19:32 +0000
+Message-ID: <126129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126128/commits/bab440458c3d767efe2b4219d22c4aa644a2efe7
-X-GitHub-Login: DenzoNL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126129
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+###### Motivation for this change
+Update to latest upstream release 0.5
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index d9ac9f19f375..1ca566bf7f27 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -841,6 +841,18 @@ let
-         };
-       };
- 
-+      octref.vetur = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          name = "vetur";
-+          publisher = "octref";
-+          version = "0.34.1";
-+          sha256 = "09w3bik1mxs7qac67wgrc58vl98ham3syrn2anycpwd7135wlpby";
-+        };
-+        meta = {
-+          license = lib.licenses.mit;
-+        };
-+      };
-+
-       redhat.java = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "java";
+Change log: https://github.com/exxamalte/python-georss-qld-bushfire-alert-client/blob/master/CHANGELOG.md#05-07062021
+
+- Related Home Assistant change: https://github.com/home-assistant/core/pull/51602
+- Target Home Assistant release: current (only dependency update, no code changes)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126129
+base-commit: c2ed2666f2f584fb756e7af996cd560cf794de9a
