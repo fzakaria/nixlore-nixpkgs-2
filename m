@@ -1,19 +1,40 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nyxt: fix darwin build
-Date: Mon, 07 Jun 2021 16:13:28 +0000
-Message-ID: <126082.c856073294@nixpkgs.nixlore.dev>
-In-Reply-To: <126082@nixpkgs.nixlore.dev>
-References: <126082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] isync: 1.3.5 -> 1.3.6
+Date: Mon, 07 Jun 2021 16:15:43 +0000
+Message-ID: <126089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126082#issuecomment-856073294
-X-GitHub-Login: midchildan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126089
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've pushed a few more fixes that does the following:
 
-* Add `dontStrip = true` to `nyxt` to fix the Linux build. Stripping results in a crash, likely because the resulting binary is already stripped once in `lispPackages.nyxt`.
-* Actually run the `checkPhase`, and make it `installCheckPhase` because it needs to run after `installPhase`. I've also disabled it for Darwin because the test would initialize the GTK runtime, which I suspect would fail on Hydra.
-* Add `runHook` as suggested by @r-rmcgibbo
+###### Motivation for this change
+
+Fixes: CVE-2021-3578
+
+https://sourceforge.net/projects/isync/files/isync/1.3.6/
+
+Master and release-21.05 are on 1.4.x, which we will not backport.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126089
+base-commit: c93d7181db6c6ebdacba4d7e38b590de295cbc38
