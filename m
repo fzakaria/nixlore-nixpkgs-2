@@ -1,27 +1,36 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/geoipupdater: Fix initial setup, add stricter security, fix a filename
-Date: Mon, 07 Jun 2021 12:19:42 +0000
-Message-ID: <126058.rc646534901@nixpkgs.nixlore.dev>
-In-Reply-To: <126058.rc646508137@nixpkgs.nixlore.dev>
-References: <126058@nixpkgs.nixlore.dev> <126058.rc646508137@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dpdk-kmods: init at 2021-04-21
+Date: Mon, 07 Jun 2021 12:25:57 +0000
+Message-ID: <126060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126058#discussion_r646534901
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126060
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/geoipupdate.nix b/nixos/modules/services/misc/geoipupdate.nix
-> @@ -139,7 +150,40 @@ in
-> [...]
-> +        SystemCallFilter = [ "@system-service" "~@privileged" "~@resources" ];
-> +        RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
-> +        RestrictRealtime = true;
-> +        RestrictNamespaces = true;
-> +        MemoryDenyWriteExecute = true;
-> +        LockPersonality = true;
-> +        SystemCallArchitectures = "native";
-> +        DeviceAllow = "";
+In the last release dpdk moved the uio_igb driver to a different package
+Without it dpdk is not very useful.
 
-Yeah, you're right, it is. I'll remove it and `DevicePolicy`.
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126060
+base-commit: f7351d0ea85804f3ff96de741d31e38361fcecc6
