@@ -1,34 +1,49 @@
-From: "natto1784" <natto1784@users.noreply.github.com>
+From: "natto1784" <singh.amneesh1784@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/hydra: add doas for running as postgresql superuser
-Date: Mon, 07 Jun 2021 17:06:24 +0000
-Message-ID: <126094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/hydra: add doas for running as postgresql superuser
+Date: Mon, 07 Jun 2021 17:06:25 +0000
+Message-ID: <126094.patch.245e10a7f606@nixpkgs.nixlore.dev>
+In-Reply-To: <126094@nixpkgs.nixlore.dev>
+References: <126094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126094/commits/245e10a7f6063fb4b3129f6b3da2468b95ecaff1
 X-GitHub-Login: natto1784
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`hydra-init` service gives the error `/etc/sudoers not present` for people who use `doas` and have `security.sudo.enable` set to `false`
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126094
-base-commit: 12e7af1cfb3ab5bbbbd1d213a0b17c11ce9d3f2f
+ .../services/continuous-integration/hydra/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
+index 0103cd723d2f..6eb71201136a 100644
+--- a/nixos/modules/services/continuous-integration/hydra/default.nix
++++ b/nixos/modules/services/continuous-integration/hydra/default.nix
+@@ -294,7 +294,10 @@ in
+         environment = env // {
+           HYDRA_DBI = "${env.HYDRA_DBI};application_name=hydra-init";
+         };
+-        preStart = ''
++        preStart = 
++        let
++          runAs = if config.security.sudo.enable then "${pkgs.sudo}/bin/sudo" else "${pkgs.doas}/bin/doas";
++        in ''
+           mkdir -p ${baseDir}
+           chown hydra.hydra ${baseDir}
+           chmod 0750 ${baseDir}
+@@ -310,11 +313,11 @@ in
+ 
+           ${optionalString haveLocalDB ''
+             if ! [ -e ${baseDir}/.db-created ]; then
+-              ${pkgs.sudo}/bin/sudo -u ${config.services.postgresql.superUser} ${config.services.postgresql.package}/bin/createuser hydra
+-              ${pkgs.sudo}/bin/sudo -u ${config.services.postgresql.superUser} ${config.services.postgresql.package}/bin/createdb -O hydra hydra
++              ${runAs} -u ${config.services.postgresql.superUser} ${config.services.postgresql.package}/bin/createuser hydra
++              ${runAs} -u ${config.services.postgresql.superUser} ${config.services.postgresql.package}/bin/createdb -O hydra hydra
+               touch ${baseDir}/.db-created
+             fi
+-            echo "create extension if not exists pg_trgm" | ${pkgs.sudo}/bin/sudo -u ${config.services.postgresql.superUser} -- ${config.services.postgresql.package}/bin/psql hydra
++            echo "create extension if not exists pg_trgm" | ${runAs} -u ${config.services.postgresql.superUser} -- ${config.services.postgresql.package}/bin/psql hydra
+           ''}
+ 
+           if [ ! -e ${cfg.gcRootsDir} ]; then
