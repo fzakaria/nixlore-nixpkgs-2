@@ -1,31 +1,52 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer: 2021-05-31 -> 2021-06-07
-Date: Mon, 07 Jun 2021 17:56:24 +0000
-Message-ID: <126098.c856143913@nixpkgs.nixlore.dev>
-In-Reply-To: <126098@nixpkgs.nixlore.dev>
-References: <126098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element: 1.7.29 -> 1.7.30
+Date: Mon, 07 Jun 2021 18:01:53 +0000
+Message-ID: <126102.c856147249@nixpkgs.nixlore.dev>
+In-Reply-To: <126102@nixpkgs.nixlore.dev>
+References: <126102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126098#issuecomment-856143913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126102#issuecomment-856147249
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126098` at 9d6ec2ea run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 126102` at 445e3ce0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built successfully:
+  1 package built successfully:
 
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vscode-extensions.matklad.rust-analyzer
+- element-desktop
 
---------
+  3 suggestions:
 
-Result of `nixpkgs-review pr 126098` at 9d6ec2ea run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
 
-  3 packages built successfully:
+rsync is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
 
-- rust-analyzer
-- rust-analyzer-unwrapped
-- vscode-extensions.matklad.rust-analyzer
+Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:292:7:
+```
+    |
+292 |       buildInputs = [ yarn nodejs rsync ] ++ extraBuildInputs;
+    |       ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:332:7:
+```
+    |
+332 |       installPhase = attrs.installPhase or ''
+    |       ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+yarn is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:292:7:
+```
+    |
+292 |       buildInputs = [ yarn nodejs rsync ] ++ extraBuildInputs;
+    |       ^
+```
