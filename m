@@ -1,27 +1,62 @@
-From: "est31" <est31@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shared-mime-info: 1.13.1 -> 2.1
-Date: Mon, 07 Jun 2021 12:46:37 +0000
-Message-ID: <126050.rc646553933@nixpkgs.nixlore.dev>
-In-Reply-To: <126050.rc646545444@nixpkgs.nixlore.dev>
-References: <126050@nixpkgs.nixlore.dev> <126050.rc646545444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] nixos/wireless: make wireless.interfaces mandatory
+Date: Mon, 07 Jun 2021 12:52:19 +0000
+Message-ID: <125917.c855898277@nixpkgs.nixlore.dev>
+In-Reply-To: <125917@nixpkgs.nixlore.dev>
+References: <125917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126050#discussion_r646553933
-X-GitHub-Login: est31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125917#issuecomment-855898277
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/misc/shared-mime-info/default.nix b/pkgs/data/misc/shared-mime-info/default.nix
-> @@ -1,5 +1,9 @@
-> [...]
-> +, lib
-> +, fetchFromGitLab
-> +, fetchpatch
-> +, meson
-> +, ninja
->  , pkg-config
->  , gettext
->  , perlPackages
+On closer look I would like the original PR reverted, extended, and
+reopened. I think might be a fine idea to add a list of mandatory
+interfaces, but I don’t think it is such a good idea to casually remove
+the feature of detecting interfaces.
 
-Good point. perl seems to be present since the commit that introduced the file, 67d41efde183d84f967e350e3e75d8f8dedd165d . I'm not sure it was never needed though, as I can't find any perl scripts in the shared-mime-info git repo, neither in 2.1, nor in 0.21 which is the first version added in the commit referenced earlier. I'll remove it and try it out.
+On June 7, 2021, GitHub ***@***.***> wrote:
+>  I’m not keen on backporting this new breaking change.
+>  
+>  I haven’t  looked in to this change much. To be honest I find it a
+> bit
+>  weird to require specifying interfaces.  I don’t necessarily know
+> about
+>  or want to specify the interfaces I want wireless on. Typically I
+> just
+>  enable “wireless” and then if I plug in a new wireless card it works
+>  okay. I have similar concerns about but being and  to generally
+> enable
+>  dhcp, but that is another concern.
+>  
+>  My feeling is users in general don’t really want their boot to fail
+> if
+>  their network card is missing. 
+>  
+>  On June 6, 2021, GitHub ***@***.***> wrote:
+>  > maybe we can revert this, and just make it a warning?
+>  >
+>  > Or add networking.wireless.enable = lib.mkForce false; suggestion
+> to
+>  > error.
+>  >
+>  > cc @grahamc <https://github.com/grahamc> curious your opinion
+>  >
+>  
+>  —
+>  You are receiving this because you were mentioned.
+>  Reply to this email directly, view it on GitHub
+>  <https://github.com/NixOS/nixpkgs/pull/125917#issuecomment-
+> 855484906>,
+>  or unsubscribe <https://github.com/notifications/unsubscribe-
+>  auth/AAASXLGLC4ZD3U27C6EVUT3TRQDR3ANCNFSM46FVAICA>.
+>  
+> —
+> You are receiving this because you are subscribed to this thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/125917#issuecomment-855893623>,
+> or unsubscribe <https://github.com/notifications/unsubscribe-
+> auth/AAASXLDDB56TPTRAJVL4LVLTRS5PBANCNFSM46FVAICA>.
+>
