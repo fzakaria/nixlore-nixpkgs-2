@@ -1,36 +1,65 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xsnow: 1.42 -> 3.3.0
-Date: Mon, 07 Jun 2021 12:50:03 +0000
-Message-ID: <126064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xsnow: 1.42 -> 3.3.0
+Date: Mon, 07 Jun 2021 12:50:04 +0000
+Message-ID: <126064.patch.c1fad71988be@nixpkgs.nixlore.dev>
+In-Reply-To: <126064@nixpkgs.nixlore.dev>
+References: <126064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126064/commits/c1fad71988be88cede81f300248348801f0acc8a
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Since this package was last updated, xsnow has been relicensed, and
 then forked.  It's also had its build system replaced.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126064
-base-commit: 1c50387848bb0d24cb737390322761410b482667
+ pkgs/games/xsnow/default.nix | 28 ++++++++++++++--------------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
+
+diff --git a/pkgs/games/xsnow/default.nix b/pkgs/games/xsnow/default.nix
+index de07821c36a6..ba0fcf784f4e 100644
+--- a/pkgs/games/xsnow/default.nix
++++ b/pkgs/games/xsnow/default.nix
+@@ -1,26 +1,26 @@
+-{ lib, stdenv, fetchurl, libXt, libXpm, libXext, imake, gccmakedep }:
++{ lib, stdenv, fetchurl, pkg-config, libxml2, gtk3-x11, libXt, libXpm }:
+ 
+ stdenv.mkDerivation rec {
+-
+-  version = "1.42";
+   pname = "xsnow";
++  version = "3.3.0";
+ 
+   src = fetchurl {
+-    url = "https://janswaal.home.xs4all.nl/Xsnow/${pname}-${version}.tar.gz";
+-    sha256 = "06jnbp88wc9i9dbmy7kggplw4hzlx2bhghxijmlhkjlizgqwimyh";
++    url = "https://ratrabbit.nl/downloads/xsnow/xsnow-${version}.tar.gz";
++    sha256 = "1xnpqbamhglv7xsxzlrlpvsz6bbzlrvdpn5x2n9baww9kcrkbwjg";
+   };
+ 
+-  nativeBuildInputs = [ imake gccmakedep ];
+-  buildInputs = [
+-    libXt libXpm libXext
+-  ];
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ gtk3-x11 libxml2 libXt libXpm ];
++
++  makeFlags = [ "gamesdir=$(out)/bin" ];
+ 
+-  makeFlags = [ "BINDIR=$(out)/bin" "MANPATH=$(out)/share/man" ];
++  enableParallelBuilding = true;
+ 
+-  meta = {
++  meta = with lib; {
+     description = "An X-windows application that will let it snow on the root, in between and on windows";
+-    homepage = "http://janswaal.home.xs4all.nl/Xsnow/";
+-    license = lib.licenses.unfree;
+-    maintainers = [ lib.maintainers.robberer ];
++    homepage = "https://ratrabbit.nl/ratrabbit/xsnow/";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ robberer ];
++    platforms = platforms.unix;
+   };
+ }
