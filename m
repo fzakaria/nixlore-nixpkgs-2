@@ -1,57 +1,36 @@
 From: "Ivar Scholten" <ivar.scholten@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] zenith: add nvidia gpu support
-Date: Mon, 07 Jun 2021 17:23:02 +0000
-Message-ID: <126097.patch.fdc5a3792e9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zenith-nvidia: init at 0.12.0
+Date: Mon, 07 Jun 2021 17:23:03 +0000
+Message-ID: <126097.patch.58644bf681c1@nixpkgs.nixlore.dev>
 In-Reply-To: <126097@nixpkgs.nixlore.dev>
 References: <126097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126097/commits/fdc5a3792e9d4bee5c5f8707a86bfd0a827114d8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126097/commits/58644bf681c1d63d1681508b9e3e4ffc61191804
 X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/zenith/default.nix | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/tools/system/zenith/default.nix b/pkgs/tools/system/zenith/default.nix
-index 8fc9637bfb9f..1e36614c4274 100644
---- a/pkgs/tools/system/zenith/default.nix
-+++ b/pkgs/tools/system/zenith/default.nix
-@@ -1,4 +1,11 @@
--{ lib, stdenv, rustPlatform, fetchFromGitHub, IOKit }:
-+{ lib
-+, stdenv
-+, rustPlatform
-+, fetchFromGitHub
-+, IOKit
-+, nvidiaSupport ? false
-+, makeWrapper
-+}:
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zenith";
-@@ -11,12 +18,20 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "1bn364rmp0q86rd7vgv4n7x09cdf9m4njcaq92jnk85ni6h147ax";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 19cbe826b9fd..bc016184feda 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10109,6 +10109,13 @@ in
+     inherit (darwin.apple_sdk.frameworks) IOKit;
    };
  
-+  cargoBuildFlags = lib.optionals nvidiaSupport [ "--features" "nvidia" ];
-   cargoSha256 = "0c2mk2bcz4qjyqmf11yqhnhy4pqxr77b3c1gvr5jfmjshx4ff7v2";
- 
-+  nativeBuildInputs = lib.optional nvidiaSupport makeWrapper;
-   buildInputs = lib.optionals stdenv.isDarwin [ IOKit ];
- 
-+  postInstall = lib.optionalString nvidiaSupport ''
-+    wrapProgram $out/bin/zenith \
-+      --suffix LD_LIBRARY_PATH : "/run/opengl-driver/lib"
-+  '';
++  # Nvidia support does not require any propietary libraries, so CI can build it.
++  # Note that when enabling this unconditionally, non-nvidia users will always have an empty "GPU" section.
++  zenith-nvidia = callPackage ../tools/system/zenith {
++    inherit (darwin.apple_sdk.frameworks) IOKit;
++    nvidiaSupport = true;
++  };
 +
-   meta = with lib; {
--    description = "Sort of like top or htop but with zoom-able charts, network, and disk usage";
-+    description = "Sort of like top or htop but with zoom-able charts, network, and disk usage"
-+      + lib.optionalString nvidiaSupport ", and NVIDIA GPU usage";
-     homepage = "https://github.com/bvaisvil/zenith";
-     license = licenses.mit;
-     maintainers = with maintainers; [ bbigras ];
+   zerotierone = callPackage ../tools/networking/zerotierone { };
+ 
+   zerofree = callPackage ../tools/filesystems/zerofree { };
