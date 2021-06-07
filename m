@@ -1,94 +1,86 @@
-From: =?utf-8?q?Nicol=C3=A1s_Kennedy?= <nicolas@nicbk.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] veikk-linux-driver-gui: init at 2.0
-Date: Mon, 07 Jun 2021 22:56:26 +0000
-Message-ID: <126132.patch.e4db82c143ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] ocamlPackages.cooltt: init at unstable-2021-05-25
+Date: Mon, 07 Jun 2021 22:56:27 +0000
+Message-ID: <126132.patch.c965819d9d13@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/e4db82c143aeffd81040ed8a933c86a06f5c6bf3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/c965819d9d13d9f019c745c4730a63f3c4e08735
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add configuration utility to configure VEIKK brand digitizers
 ---
- maintainers/maintainer-list.nix               | 10 ++++++
- .../misc/veikk-linux-driver-gui/default.nix   | 32 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 3 files changed, 44 insertions(+)
- create mode 100644 pkgs/tools/misc/veikk-linux-driver-gui/default.nix
+ .../ocaml-modules/cooltt/default.nix          | 47 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/cooltt/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 1989c99c1ea2..2448ad3f93da 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7261,6 +7261,16 @@
-     githubId = 10180857;
-     name = "Anmol Sethi";
-   };
-+  nicbk = {
-+    email = "nicolas@nicbk.com";
-+    github = "nicbk";
-+    githubId = 77309427;
-+    name = "Nicolás Kennedy";
-+    keys = [{
-+      longkeyid = "rsa4096/0xC061089EFEBF7A35";
-+      fingerprint = "7BC1 77D9 C222 B1DC FB2F  0484 C061 089E FEBF 7A35";
-+    }];
-+  };
-   nichtsfrei = {
-     email = "philipp.eder@posteo.net";
-     github = "nichtsfrei";
-diff --git a/pkgs/tools/misc/veikk-linux-driver-gui/default.nix b/pkgs/tools/misc/veikk-linux-driver-gui/default.nix
+diff --git a/pkgs/development/ocaml-modules/cooltt/default.nix b/pkgs/development/ocaml-modules/cooltt/default.nix
 new file mode 100644
-index 000000000000..e216823f7ab6
+index 000000000000..2ece4543c2a7
 --- /dev/null
-+++ b/pkgs/tools/misc/veikk-linux-driver-gui/default.nix
-@@ -0,0 +1,32 @@
-+{ lib, mkDerivation, fetchFromGitHub, gnumake, qmake }:
++++ b/pkgs/development/ocaml-modules/cooltt/default.nix
+@@ -0,0 +1,47 @@
++{ lib
++, fetchFromGitHub
++, buildDunePackage
++, cmdliner
++, menhir
++, menhirLib
++, ppx_deriving
++, ppxlib
++, uuseg
++, uutf
++}:
 +
-+mkDerivation rec {
-+  name = "veikk-linux-driver-gui";
-+  version = "2.0";
++buildDunePackage {
++  pname = "cooltt";
++  version = "unstable-2021-05-25";
++
++  minimumOCamlVersion = "4.10";
++
++  useDune2 = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "jlam55555";
-+    repo = name;
-+    rev = "v${version}";
-+    sha256 = "02g1q79kwjlzg95w38a1d7nxvcry8xcsvhax2js4c7xqvzhkki5j";
++    owner = "RedPRL";
++    repo = "cooltt";
++    rev = "8ac06cbf7e05417d777f3ac6a471fe3576249f79";
++    sha256 = "sha256-JBLNJaRuP/gwlg8RS3cpOpzxChOVKfmFulf5HKhhHh4=";
 +  };
 +
-+  nativeBuildInputs = [ qmake ];
++  nativeBuildInputs = [
++    cmdliner
++    menhir
++    ppxlib
++  ];
 +
-+  postBuild = ''
-+    make all clean
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp veikk-linux-driver-gui $out/bin
-+  '';
++  propagatedBuildInputs = [
++    menhirLib
++    ppx_deriving
++    uuseg
++    uutf
++  ];
 +
 +  meta = with lib; {
-+    description = "Configuration tool for the VEIKK Linux driver";
-+    homepage = "https://github.com/jlam55555/veikk-linux-driver-gui/";
-+    license = licenses.unfree;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ nicbk ];
++    homepage = "https://github.com/RedPRL/cooltt";
++    description = "A cool implementation of normalization by evaluation (nbe) & elaboration for Cartesian cubical type theory";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ fortuneteller2k ];
 +  };
 +}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index cf046756b25c..dfdcf9bfe783 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -876,6 +876,8 @@ in
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 1fba72891300..92894bf7a3bb 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -191,6 +191,8 @@ let
  
-   tnat64 = callPackage ../tools/networking/tnat64 { };
+     containers-data = callPackage ../development/ocaml-modules/containers/data.nix { };
  
-+  veikk-linux-driver-gui = libsForQt5.callPackage ../tools/misc/veikk-linux-driver-gui { };
++    cooltt = callPackage ../development/ocaml-modules/cooltt { };
 +
-   xcd = callPackage ../tools/misc/xcd { };
+     cow = callPackage ../development/ocaml-modules/cow { };
  
-   xtrt = callPackage ../tools/archivers/xtrt { };
+     cpdf = callPackage ../development/ocaml-modules/cpdf { };
