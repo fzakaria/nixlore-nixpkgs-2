@@ -1,34 +1,38 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.jupyter_core: Mark as disabled
-Date: Mon, 07 Jun 2021 18:09:56 +0000
-Message-ID: <126108@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.jupyter_core: Mark as disabled
+Date: Mon, 07 Jun 2021 18:09:57 +0000
+Message-ID: <126108.patch.f034da74441e@nixpkgs.nixlore.dev>
+In-Reply-To: <126108@nixpkgs.nixlore.dev>
+References: <126108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126108
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126108/commits/f034da74441ed3789c5033357de0cb787f430dcd
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version doesn't support Python 2.x anymore
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126108
-base-commit: 12e7af1cfb3ab5bbbbd1d213a0b17c11ce9d3f2f
+ pkgs/development/python-modules/jupyter_core/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/development/python-modules/jupyter_core/default.nix b/pkgs/development/python-modules/jupyter_core/default.nix
+index cff5dc194aa4..cdd0485b6843 100644
+--- a/pkgs/development/python-modules/jupyter_core/default.nix
++++ b/pkgs/development/python-modules/jupyter_core/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
++, isPy3k
+ , ipython
+ , traitlets
+ , glibcLocales
+@@ -12,6 +13,7 @@
+ buildPythonPackage rec {
+   pname = "jupyter_core";
+   version = "4.7.1";
++  disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
