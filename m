@@ -1,23 +1,27 @@
 From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: Simplify generic.nix
-Date: Mon, 07 Jun 2021 07:04:00 +0000
-Message-ID: <125916.rc646320979@nixpkgs.nixlore.dev>
-In-Reply-To: <125916.rc646113503@nixpkgs.nixlore.dev>
-References: <125916@nixpkgs.nixlore.dev> <125916.rc646113503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/grafana: Remove duplicate plugins and add service script error handling
+Date: Mon, 07 Jun 2021 07:06:44 +0000
+Message-ID: <125703.rc646322383@nixpkgs.nixlore.dev>
+In-Reply-To: <125703.rc646112198@nixpkgs.nixlore.dev>
+References: <125703@nixpkgs.nixlore.dev> <125703.rc646112198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125916#discussion_r646320979
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125703#discussion_r646322383
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/CODEOWNERS b/.github/CODEOWNERS
-> @@ -199,9 +199,9 @@
->  /doc/languages-frameworks/php.section.md @NixOS/php
->  /nixos/tests/php                         @NixOS/php
->  /pkgs/build-support/build-pecl.nix       @NixOS/php
-> -/pkgs/development/interpreters/php       @NixOS/php
-> +/pkgs/development/interpreters/php       @NixOS/php @jtojnar
+> diff --git a/nixos/modules/services/monitoring/grafana.nix b/nixos/modules/services/monitoring/grafana.nix
+> @@ -337,11 +337,13 @@ in {
+> [...]
+>      };
+> +
+>      declarativePlugins = mkOption {
+>        type = with types; nullOr (listOf path);
+>        default = null;
+>        description = "If non-null, then a list of packages containing Grafana plugins to install. If set, plugins cannot be manually installed.";
+>        example = literalExample "with pkgs.grafanaPlugins; [ grafana-piechart-panel ]";
+> +      apply = x: if isList x then lib.unique x else x;
 
-I agree, but we should probably do that for all the lines, so maybe it fits better in a follow-up PR?
+Sure!
