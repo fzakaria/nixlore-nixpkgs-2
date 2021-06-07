@@ -1,25 +1,34 @@
-From: "tfc" <tfc@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos test ref/02 normalise test driver nix expressions
-Date: Mon, 07 Jun 2021 06:30:37 +0000
-Message-ID: <125973.rc646304302@nixpkgs.nixlore.dev>
-In-Reply-To: <125973.patch.3884ff70badc@nixpkgs.nixlore.dev>
-References: <125973@nixpkgs.nixlore.dev> <125973.patch.3884ff70badc@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/gnome: fix option label
+Date: Mon, 07 Jun 2021 06:34:54 +0000
+Message-ID: <126045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125973#discussion_r646304302
-X-GitHub-Login: tfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126045
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-> @@ -973,7 +973,7 @@ def subtest(name: str) -> Iterator[None]:
->  
->  
->  if __name__ == "__main__":
-> -    arg_parser = argparse.ArgumentParser()
-> +    arg_parser = argparse.ArgumentParser(prog="@name@")
+###### Motivation for this change
+It is no longer GNOME 3.
 
-i stumble on this one: it appears evitable to do raw text-sustitution-preprocessing on the test script. if we open this box, then questions arise why we don't substitute/insert a lot of other things, too.
+###### Things done
 
-or am i seeing this wrong and this has nothing to do with substitution? i stumble on the surrounding `@`s
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126045
+base-commit: 6d84e50b1989ac38c332cfd682660527c2c0cc65
