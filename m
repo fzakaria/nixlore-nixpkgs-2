@@ -1,13 +1,13 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/geoipupdate: Replace the old `geoip-updater` module
-Date: Sun, 06 Jun 2021 18:49:17 +0000
-Message-ID: <121145.rc646172278@nixpkgs.nixlore.dev>
-In-Reply-To: <121145.patch.f5f8341c76ff@nixpkgs.nixlore.dev>
-References: <121145@nixpkgs.nixlore.dev> <121145.patch.f5f8341c76ff@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jun 2021 07:24:43 +0000
+Message-ID: <121145.rc646333124@nixpkgs.nixlore.dev>
+In-Reply-To: <121145.rc646172278@nixpkgs.nixlore.dev>
+References: <121145@nixpkgs.nixlore.dev> <121145.rc646172278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121145#discussion_r646172278
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121145#discussion_r646333124
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +            geoipupdateConf = pkgs.writeText "discourse.conf" (geoipupdateKeyValue cfg.settings);
 
-discourse? :eyes:
+Oops! I'll fix that in a follow-up.
