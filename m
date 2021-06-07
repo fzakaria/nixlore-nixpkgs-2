@@ -1,21 +1,38 @@
-From: "nbp" <nbp@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-bin: Avoid including both the wrapped and unwrapped versions.
-Date: Mon, 07 Jun 2021 09:35:46 +0000
-Message-ID: <125669.c855773815@nixpkgs.nixlore.dev>
-In-Reply-To: <125669@nixpkgs.nixlore.dev>
-References: <125669@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cppzmq: align drafts CMake flag with zeromq
+Date: Mon, 07 Jun 2021 09:48:56 +0000
+Message-ID: <126053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125669#issuecomment-855773815
-X-GitHub-Login: nbp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126053
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Actually, this creates `share/man/man`... so it would seem better to simply remove this piece of code.
+###### Motivation for this change
 
-I do not think so, as `man` does not exist in the target directory. `ln -s` will not create a directory to store a symbolic link in it, it would if the man directory existed.
+The `zeromq` pkg has an `enableDrafts` attribute which sets the CMake
+flag `ENABLE_DRAFTS=ON`. This makes library functions under development
+visible. This change aligns `cppzmq` to enable draft functions when they
+are enabled in `zeromq`.
 
-Also this code is used a few lines above to handle icons.
+###### Things done
 
-edit: Oh …, so the man directory is already cloned using the previous command … I'll update my patch by removing this line.
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126053
+base-commit: 41387135ddb01d84049d1931292cacabbde54a34
