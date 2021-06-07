@@ -1,36 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "NetaliDev" <NetaliDev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] i3-balance-workspace: 1.8.3 -> 1.8.4
-Date: Mon, 07 Jun 2021 13:45:43 +0000
-Message-ID: <126068.patch.7182afa8e4c1@nixpkgs.nixlore.dev>
-In-Reply-To: <126068@nixpkgs.nixlore.dev>
-References: <126068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/pam_mount: add support for FUSE-filesystems
+Date: Mon, 07 Jun 2021 13:46:54 +0000
+Message-ID: <126069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126068/commits/7182afa8e4c1d316e8084fee28dc4d960fa8f0c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126069
+X-GitHub-Login: NetaliDev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/window-managers/i3/balance-workspace.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+I want to use FUSE filesystems (bindfs to be exact) with pam_mount. For this I have added the configurable extension of the searchpath of pam_mount and made some global FUSE mount options configurable.
 
-diff --git a/pkgs/applications/window-managers/i3/balance-workspace.nix b/pkgs/applications/window-managers/i3/balance-workspace.nix
-index 18e9167227fe..335b18d3eb86 100644
---- a/pkgs/applications/window-managers/i3/balance-workspace.nix
-+++ b/pkgs/applications/window-managers/i3/balance-workspace.nix
-@@ -2,11 +2,11 @@
- 
- buildPythonPackage rec {
-   pname = "i3-balance-workspace";
--  version = "1.8.3";
-+  version = "1.8.4";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1gndzrwff8gfdqjjxv4zf2h2k0x7y97w1c3mrjpihz8xd0hbnk4d";
-+    sha256 = "bb220eb373e290312b0aafe3d7b1cc1cca34c93189a4fca5bee93ef39aafbe3d";
-   };
- 
-   propagatedBuildInputs = [ i3ipc ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126069
+base-commit: 475c007da0232769d26363545b0557c3056ebffa
