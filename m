@@ -1,69 +1,46 @@
-From: "lassulus" <lassulus@lassul.us>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.subliminal: readd again
-Date: Mon, 07 Jun 2021 22:55:41 +0000
-Message-ID: <126132.patch.4db27f00209f@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] gupnp: apply the patch for CVE-2021-33516
+Date: Mon, 07 Jun 2021 22:55:42 +0000
+Message-ID: <126132.patch.b37c8ee8ee7d@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/4db27f00209f3cbaf17577619fb91f870c5be109
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/b37c8ee8ee7deaa32eed611e5e2d52b968c4ee8a
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes CVE-2021-33516.
+https://discourse.gnome.org/t/security-relevant-releases-for-gupnp-issue-cve-2021-33516/6536
 ---
- pkgs/development/python-modules/subliminal/default.nix | 5 ++---
- pkgs/top-level/python-packages.nix                     | 2 ++
- 2 files changed, 4 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/gupnp/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/python-modules/subliminal/default.nix b/pkgs/development/python-modules/subliminal/default.nix
-index 77ddb125a94b..cedbb7bcf786 100644
---- a/pkgs/development/python-modules/subliminal/default.nix
-+++ b/pkgs/development/python-modules/subliminal/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , fetchPypi
- , buildPythonPackage
--, isPy3k
- , guessit
- , babelfish
- , enzyme
-@@ -16,7 +15,6 @@
- , appdirs
- , rarfile
- , pytz
--, futures
- , sympy
- , vcrpy
- , pytest
-@@ -38,7 +36,7 @@ buildPythonPackage rec {
-     guessit babelfish enzyme beautifulsoup4 requests
-     click dogpile_cache stevedore chardet pysrt six
-     appdirs rarfile pytz
--  ] ++ lib.optional (!isPy3k) futures;
-+  ];
- 
-   checkInputs = [
-     sympy vcrpy pytest pytest-flakes
-@@ -47,6 +45,7 @@ buildPythonPackage rec {
- 
-   # https://github.com/Diaoul/subliminal/pull/963
-   doCheck = false;
-+  pythonImportsCheck = [ "subliminal" ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/Diaoul/subliminal";
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8875385f4e9e..35935450e2a9 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8098,6 +8098,8 @@ in {
- 
-   subdownloader = callPackage ../development/python-modules/subdownloader { };
- 
-+  subliminal = callPackage ../development/python-modules/subliminal { };
-+
-   subunit = callPackage ../development/python-modules/subunit {
-     inherit (pkgs) subunit cppunit check;
+diff --git a/pkgs/development/libraries/gupnp/default.nix b/pkgs/development/libraries/gupnp/default.nix
+index bd8151d603e9..c91d25123f61 100644
+--- a/pkgs/development/libraries/gupnp/default.nix
++++ b/pkgs/development/libraries/gupnp/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv
+ , fetchurl
++, fetchpatch
+ , meson
+ , ninja
+ , pkg-config
+@@ -28,6 +29,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-96AwfqUfXkTRuDL0k92QRURKOk4hHvhd/Zql3W6up9E=";
    };
+ 
++  patches = [
++    (fetchpatch {
++      name = "CVE-2021-33516.patch";
++      url = "https://gitlab.gnome.org/GNOME/gupnp/-/commit/ca6ec9dcb26fd7a2a630eb6a68118659b589afac.patch";
++      sha256 = "sha256-G7e/xNQB7Kp2fPzqVeD/cH3h1co9hZXh55QOUBnAnvU=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     meson
+     ninja
