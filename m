@@ -1,92 +1,78 @@
 From: "midchildan" <git@midchildan.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] webkitgtk: hide WebKitWebProcess in the macOS Dock
-Date: Mon, 07 Jun 2021 17:38:06 +0000
-Message-ID: <126101.patch.b563847f7259@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] webkitgtk: build MiniBrowser
+Date: Mon, 07 Jun 2021 17:38:07 +0000
+Message-ID: <126101.patch.e4c5363e7156@nixpkgs.nixlore.dev>
 In-Reply-To: <126101@nixpkgs.nixlore.dev>
 References: <126101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126101/commits/b563847f7259ce28cdb9d809cd9345700f0e2e98
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126101/commits/e4c5363e7156fcd73b0215bff5ea6ee00d133ac0
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...bProcess-from-being-in-the-dock-or-p.patch | 51 +++++++++++++++++++
- .../libraries/webkitgtk/default.nix           |  4 ++
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/libraries/webkitgtk/0001-Prevent-WebKitWebProcess-from-being-in-the-dock-or-p.patch
+ pkgs/development/libraries/webkitgtk/default.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/webkitgtk/0001-Prevent-WebKitWebProcess-from-being-in-the-dock-or-p.patch b/pkgs/development/libraries/webkitgtk/0001-Prevent-WebKitWebProcess-from-being-in-the-dock-or-p.patch
-new file mode 100644
-index 000000000000..2e722f1ac82d
---- /dev/null
-+++ b/pkgs/development/libraries/webkitgtk/0001-Prevent-WebKitWebProcess-from-being-in-the-dock-or-p.patch
-@@ -0,0 +1,51 @@
-+--- a/Source/WebKit/PlatformGTK.cmake
-++++ b/Source/WebKit/PlatformGTK.cmake
-+@@ -32,6 +32,10 @@
-+     "SourcesGTK.txt"
-+ )
-+ 
-++find_library(APPKIT_FRAMEWORK NAMES AppKit)
-++target_link_libraries(WebKit PRIVATE ${APPKIT_FRAMEWORK})
-++list(APPEND WebKit_SOURCES WebProcess/gtk/NSApplicationActivationPolicy.mm)
-++
-+ if (NOT USE_GTK4)
-+     list(APPEND WebKit_SOURCES
-+         UIProcess/ViewGestureController.cpp
-+--- a/Source/WebKit/WebProcess/gtk/WebProcessMainGtk.cpp
-++++ b/Source/WebKit/WebProcess/gtk/WebProcessMainGtk.cpp
-+@@ -31,6 +31,7 @@
-+ #include "WebProcess.h"
-+ #include <WebCore/GtkVersioning.h>
-+ #include <libintl.h>
-++#include "NSApplicationActivationPolicy.h"
-+ 
-+ #if PLATFORM(X11)
-+ #include <X11/Xlib.h>
-+@@ -64,6 +65,7 @@
-+ 
-+         bindtextdomain(GETTEXT_PACKAGE, LOCALEDIR);
-+         bind_textdomain_codeset(GETTEXT_PACKAGE, "UTF-8");
-++        SetActivationPolicyProhibited ();
-+ 
-+         return true;
-+     }
-+--- /dev/null
-++++ b/Source/WebKit/WebProcess/gtk/NSApplicationActivationPolicy.h
-+@@ -0,0 +1,4 @@
-++
-++// This is the C "trampoline" function that will be used
-++// to invoke a specific Objective-C method FROM C++
-++void SetActivationPolicyProhibited ();
-+--- /dev/null
-++++ b/Source/WebKit/WebProcess/gtk/NSApplicationActivationPolicy.mm
-+@@ -0,0 +1,10 @@
-++#include "config.h"
-++#import "NSApplicationActivationPolicy.h"
-++#import <AppKit/AppKit.h>
-++
-++// C "trampoline" function to invoke Objective-C method
-++void SetActivationPolicyProhibited ()
-++{
-++    [NSApp setActivationPolicy: NSApplicationActivationPolicyProhibited];
-++    return;
-++}
 diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index 5dd8a8520279..1da871f9cca2 100644
+index 1da871f9cca2..518a771ef2a8 100644
 --- a/pkgs/development/libraries/webkitgtk/default.nix
 +++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -107,6 +107,10 @@ stdenv.mkDerivation rec {
-       sha256 = "sha256-78iP+T2vaIufO8TmIPO/tNDgmBgzlDzalklrOPrtUeo=";
-       excludes = [ "Source/WebKit/ChangeLog" ];
-     })
-+
-+    # hides webkit processes from the macOS Dock
-+    # https://source.atlas.engineer/view/repository/macports-port
-+    ./0001-Prevent-WebKitWebProcess-from-being-in-the-dock-or-p.patch
-   ];
+@@ -56,7 +56,9 @@
+ , xdg-dbus-proxy
+ , substituteAll
+ , glib
++, glib-networking
+ , addOpenGLRunpath
++, wrapGAppsHook
+ }:
  
-   preConfigure = lib.optionalString (stdenv.hostPlatform != stdenv.buildPlatform) ''
+ assert enableGeoLocation -> geoclue2 != null;
+@@ -134,6 +136,7 @@ stdenv.mkDerivation rec {
+     python3
+     ruby
+     glib # for gdbus-codegen
++    wrapGAppsHook # for MiniBrowser
+   ] ++ lib.optionals stdenv.isLinux [
+     wayland # for wayland-scanner
+   ];
+@@ -152,6 +155,7 @@ stdenv.mkDerivation rec {
+     libgcrypt
+     libidn
+     libintl
++    glib-networking # for MiniBrowser
+   ] ++ lib.optionals stdenv.isLinux [
+     libmanette
+   ] ++ [
+@@ -201,10 +205,10 @@ stdenv.mkDerivation rec {
+     "-DPORT=GTK"
+     "-DUSE_LIBHYPHEN=OFF"
+     "-DUSE_WPE_RENDERER=OFF"
++    "-DENABLE_MINIBROWSER=ON"
+   ] ++ lib.optionals stdenv.isDarwin [
+     "-DENABLE_GAMEPAD=OFF"
+     "-DENABLE_GTKDOC=OFF"
+-    "-DENABLE_MINIBROWSER=OFF"
+     "-DENABLE_QUARTZ_TARGET=ON"
+     "-DENABLE_VIDEO=ON"
+     "-DENABLE_WEBGL=OFF"
+@@ -226,8 +230,17 @@ stdenv.mkDerivation rec {
+     sed 43i'#include <CommonCrypto/CommonCryptor.h>' -i Source/WTF/wtf/RandomDevice.cpp
+   '';
+ 
++  postInstall = ''
++    mv $out/libexec/MiniBrowser $out/bin/MiniBrowser
++    gappsWrapperArgsHook # FIXME: currently runs at preFixup
++    wrapGApp $out/bin/MiniBrowser --argv0 MiniBrowser
++  '';
++
+   doCheck = true;
+ 
++  # we only want to wrap the MiniBrowser
++  dontWrapGApps = true;
++
+   requiredSystemFeatures = [ "big-parallel" ];
+ 
+   meta = with lib; {
