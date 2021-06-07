@@ -1,39 +1,82 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] python3Packages.aioswitcher: 1.2.3 -> 1.2.5
-Date: Mon, 07 Jun 2021 22:55:22 +0000
-Message-ID: <126132.patch.b60097fa3fb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python3Packages.georss-client: init at 0.13
+Date: Mon, 07 Jun 2021 22:55:23 +0000
+Message-ID: <126132.patch.fa7df615575a@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/b60097fa3fb4b93faac91bbeba75437ea0af89e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/fa7df615575a0defaf31d71600fb8a6901fdd93d
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aioswitcher/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/georss-client/default.nix  | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/georss-client/default.nix
 
-diff --git a/pkgs/development/python-modules/aioswitcher/default.nix b/pkgs/development/python-modules/aioswitcher/default.nix
-index 1ab0db664f54..2535253dc2a3 100644
---- a/pkgs/development/python-modules/aioswitcher/default.nix
-+++ b/pkgs/development/python-modules/aioswitcher/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/georss-client/default.nix b/pkgs/development/python-modules/georss-client/default.nix
+new file mode 100644
+index 000000000000..e142942f9394
+--- /dev/null
++++ b/pkgs/development/python-modules/georss-client/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildPythonPackage
++, dateparser
++, fetchFromGitHub
++, haversine
++, pytestCheckHook
++, pythonOlder
++, requests
++, xmltodict
++}:
++
++buildPythonPackage rec {
++  pname = "georss-client";
++  version = "0.13";
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "exxamalte";
++    repo = "python-georss-client";
++    rev = "v${version}";
++    sha256 = "1pvx2qb8gs2f7bb8xxq689ydxirsl3bcgsbi5qv5klc4c051dj8i";
++  };
++
++  propagatedBuildInputs = [
++    haversine
++    xmltodict
++    requests
++    dateparser
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "georss_client" ];
++
++  meta = with lib; {
++    description = "Python library for accessing GeoRSS feeds";
++    homepage = "https://github.com/exxamalte/python-georss-client";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b291e1fd4c15..22c0ec7d1dad 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2742,6 +2742,8 @@ in {
  
- buildPythonPackage rec {
-   pname = "aioswitcher";
--  version = "1.2.3";
-+  version = "1.2.5";
-   format = "pyproject";
+   geopy = callPackage ../development/python-modules/geopy { };
  
-   src = fetchFromGitHub {
-     owner = "TomerFi";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-Qp5iVk71JxhPVrytWuXkzpqPNPmMQubO0t9sgeQfO8c=";
-+    sha256 = "sha256-eiWmB2DVNAYHPHfnVwv0+4A/wYLgtAa1ReGsmwiIvAk=";
-   };
++  georss-client = callPackage ../development/python-modules/georss-client { };
++
+   getmac = callPackage ../development/python-modules/getmac { };
  
-   nativeBuildInputs = [
+   getkey = callPackage ../development/python-modules/getkey { };
