@@ -1,58 +1,48 @@
-From: "Bart Brouns" <bart@magnetophon.nl>
+From: "seb314" <seb314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] uhhyou.lv2: unstable-2020-07-31 -> unstable-2021-02-08
-Date: Mon, 07 Jun 2021 22:55:00 +0000
-Message-ID: <126132.patch.a0ce2860ae06@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] matrix-commander: gpl3Only => gpl3Plus & unstable-2021-04-18 -> unstable-2021-05-26 (#125700)
+Date: Mon, 07 Jun 2021 22:55:01 +0000
+Message-ID: <126132.patch.e1d945b31551@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/a0ce2860ae06d58eac29f02521f79c09a07628a3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/e1d945b31551fc6b60067903cc64fe7e8ffa2f9b
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/uhhyou.lv2/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../instant-messengers/matrix-commander/default.nix       | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/audio/uhhyou.lv2/default.nix b/pkgs/applications/audio/uhhyou.lv2/default.nix
-index 9c748929d625..eb590c22bbfc 100644
---- a/pkgs/applications/audio/uhhyou.lv2/default.nix
-+++ b/pkgs/applications/audio/uhhyou.lv2/default.nix
-@@ -14,14 +14,14 @@ stdenv.mkDerivation rec {
-   # this is what upstream calls the package, see:
-   # https://github.com/ryukau/LV2Plugins#uhhyou-plugins-lv2
-   pname = "uhhyou.lv2";
--  version = "unstable-2020-07-31";
-+  version = "unstable-2021-02-08";
+diff --git a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix b/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
+index 71f98bc08a6e..2ebf762c418b 100644
+--- a/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
++++ b/pkgs/applications/networking/instant-messengers/matrix-commander/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "matrix-commander";
+-  version = "unstable-2021-04-18";
++  version = "unstable-2021-05-26";
  
    src = fetchFromGitHub {
-     owner = "ryukau";
-     repo =  "LV2Plugins";
--    rev = "6189be67acaeb95452f8adab73a731d94a7b6f47";
-+    rev = "df67460fc344f94db4306d4ee21e4207e657bbee";
-     fetchSubmodules = true;
--    sha256 = "049gigx2s89z8vf17gscs00c150lmcdwya311nbrwa18fz4bx242";
-+    sha256 = "1a23av35cw26zgq93yzmmw35084hsj29cb7sb04j2silv5qisila";
+     owner = "8go";
+     repo = "matrix-commander";
+-    rev = "3e89a5f4c98dd191880ae371cc63eb9282d7d91f";
+-    sha256 = "08nwwszp1kv5b7bgf6mmfn42slxkyhy98x18xbn4pglc4bj32iql";
++    rev = "06b4738bc74ee86fb3ac88c04b8230abf82e7421";
++    sha256 = "1skpq3xfnz11m298qnsw68xv391p5qg47flagzsk86pnzi841vc1";
    };
  
-   nativeBuildInputs = [ pkg-config python3 ];
-@@ -31,8 +31,7 @@ stdenv.mkDerivation rec {
-   makeFlags = [ "PREFIX=$(out)" ];
- 
-   prePatch = ''
--    patchShebangs generate-ttl.sh
--    cp patch/NanoVG.cpp lib/DPF/dgl/src/NanoVG.cpp
-+    patchShebangs generate-ttl.sh patch.sh patch/apply.sh
-   '';
- 
-   enableParallelBuilding = true;
-@@ -41,6 +40,7 @@ stdenv.mkDerivation rec {
-     description = "Audio plugins for Linux";
-     longDescription = ''
-       Plugin List:
-+      - CollidingCombSynth
-       - CubicPadSynth
-       - EnvelopedSine
-       - EsPhaser
+   buildInputs = [
+@@ -35,7 +35,7 @@ stdenv.mkDerivation {
+   meta = with lib; {
+     description = "Simple but convenient CLI-based Matrix client app for sending and receiving";
+     homepage = "https://github.com/8go/matrix-commander";
+-    license = licenses.gpl3Only;
++    license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+     maintainers = [ maintainers.seb314 ];
+   };
