@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: buildPythonPackage: perform tests in separate derivation
-Date: Fri, 04 Jun 2021 14:02:56 +0000
-Message-ID: <90240.c854747640@nixpkgs.nixlore.dev>
-In-Reply-To: <90240@nixpkgs.nixlore.dev>
-References: <90240@nixpkgs.nixlore.dev>
+Subject: Re: buildPythonPackage: use python-build instead of pip in build phase
+Date: Mon, 07 Jun 2021 12:57:43 +0000
+Message-ID: <90132.c855902332@nixpkgs.nixlore.dev>
+In-Reply-To: <90132@nixpkgs.nixlore.dev>
+References: <90132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/90240#issuecomment-854747640
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90132#issuecomment-855902332
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
