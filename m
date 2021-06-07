@@ -1,12 +1,12 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/doc: convert boot problems section to CommonMark
-Date: Mon, 07 Jun 2021 01:18:20 +0000
-Message-ID: <125608.rc646218561@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jun 2021 01:19:13 +0000
+Message-ID: <125608.rc646218695@nixpkgs.nixlore.dev>
 In-Reply-To: <125608.patch.77cfa5fd07fb@nixpkgs.nixlore.dev>
 References: <125608@nixpkgs.nixlore.dev> <125608.patch.77cfa5fd07fb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125608#discussion_r646218561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125608#discussion_r646218695
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,37 @@
 > [...]
 > +
-> +: Boot into rescue mode (a.k.a. single user mode). This will cause systemd to start nothing but the unit `rescue.target`, which runs `sulogin` to prompt for the root password and start a root login shell. Exiting the shell causes the system to continue with the normal boot process.
+> +`boot.debug1devices`
 > +
-> +`systemd.log_level=debug systemd.log_target=console`
+> +: Like `boot.debug1`, but runs stage1 until kernel modules are loaded and device nodes are created. This may help with e.g. making the keyboard work.
 > +
-> +: Make systemd very verbose and send log messages to the console instead of the journal.
+> +`boot.debug1mounts`
 > +
-> +: For more parameters recognised by systemd, see systemd(1).
+> +: Like `boot.debug1` or `boot.debug1devices`, but runs stage1 until all filesystems that are mounted during initrd are mounted (see [neededForBoot](options.html#opt-fileSystems._name_.neededForBoot)). As a motivating example, this could be useful if you've forgotten to set [neededForBoot](options.html#opt-fileSystems._name_.neededForBoot) on a file system.
 
-This does not belong to the definition list.
+You should just use `#opt-fileSystems._name_.neededForBoot`, see https://github.com/NixOS/nixpkgs/issues/102246#issuecomment-854457067
