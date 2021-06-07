@@ -1,15 +1,18 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: add sourcehut to release notes
-Date: Mon, 07 Jun 2021 16:02:30 +0000
-Message-ID: <126084.merged.1623081750@nixpkgs.nixlore.dev>
-In-Reply-To: <126084@nixpkgs.nixlore.dev>
-References: <126084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] firefox-bin: Avoid including both the wrapped and unwrapped versions.
+Date: Mon, 07 Jun 2021 16:08:24 +0000
+Message-ID: <126087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126084
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126087
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5b5933d349cc4e0db7b96459c0c02f93a91be377.
+# Description
+Backport of #125669 to `release-21.05`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126087
+base-commit: 60f3e3675b13f5c9d788f54939ac747bb66e6ff9
