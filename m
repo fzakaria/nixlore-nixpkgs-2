@@ -1,33 +1,45 @@
-From: "evenbrenden" <evenbrenden@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] jotta-cli: 0.9.39536 -> 0.11.44593
-Date: Mon, 07 Jun 2021 07:49:32 +0000
-Message-ID: <126048@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] 21.05 beta release
+Date: Mon, 07 Jun 2021 07:49:33 +0000
+Message-ID: <126048.patch.12c5acf3760c@nixpkgs.nixlore.dev>
+In-Reply-To: <126048@nixpkgs.nixlore.dev>
+References: <126048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126048/commits/12c5acf3760c8b88d0f2ae9578c4805da7866ed1
 X-GitHub-Login: evenbrenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126048
-base-commit: 6d84e50b1989ac38c332cfd682660527c2c0cc65
+ nixos/modules/misc/version.nix | 2 +-
+ nixos/release.nix              | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/misc/version.nix b/nixos/modules/misc/version.nix
+index a6fffb76f6e8..5127ef341a32 100644
+--- a/nixos/modules/misc/version.nix
++++ b/nixos/modules/misc/version.nix
+@@ -76,7 +76,7 @@ in
+     defaultChannel = mkOption {
+       internal = true;
+       type = types.str;
+-      default = "https://nixos.org/channels/nixos-unstable";
++      default = "https://nixos.org/channels/nixos-21.05";
+       description = "Default NixOS channel to which the root user is subscribed.";
+     };
+ 
+diff --git a/nixos/release.nix b/nixos/release.nix
+index 2367e79e4ad0..37dd3ff6055f 100644
+--- a/nixos/release.nix
++++ b/nixos/release.nix
+@@ -12,7 +12,7 @@ let
+ 
+   version = fileContents ../.version;
+   versionSuffix =
+-    (if stableBranch then "." else "pre") + "${toString nixpkgs.revCount}.${nixpkgs.shortRev}";
++    (if stableBranch then "." else "beta") + "${toString (nixpkgs.revCount - 291486)}.${nixpkgs.shortRev}";
+ 
+   # Run the tests for each platform.  You can run a test by doing
+   # e.g. ‘nix-build -A tests.login.x86_64-linux’, or equivalently,
