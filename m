@@ -1,86 +1,48 @@
-From: "fortuneteller2k" <lythe1107@gmail.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] ocamlPackages.cooltt: init at unstable-2021-05-25
-Date: Mon, 07 Jun 2021 22:56:27 +0000
-Message-ID: <126132.patch.c965819d9d13@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] stockfish: 12 -> 13
+Date: Mon, 07 Jun 2021 22:56:28 +0000
+Message-ID: <126132.patch.d35310c8641c@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/c965819d9d13d9f019c745c4730a63f3c4e08735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/d35310c8641c9eec74e53079a15757ee2cf126ac
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/cooltt/default.nix          | 47 +++++++++++++++++++
- pkgs/top-level/ocaml-packages.nix             |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/ocaml-modules/cooltt/default.nix
+ pkgs/games/stockfish/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/cooltt/default.nix b/pkgs/development/ocaml-modules/cooltt/default.nix
-new file mode 100644
-index 000000000000..2ece4543c2a7
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/cooltt/default.nix
-@@ -0,0 +1,47 @@
-+{ lib
-+, fetchFromGitHub
-+, buildDunePackage
-+, cmdliner
-+, menhir
-+, menhirLib
-+, ppx_deriving
-+, ppxlib
-+, uuseg
-+, uutf
-+}:
-+
-+buildDunePackage {
-+  pname = "cooltt";
-+  version = "unstable-2021-05-25";
-+
-+  minimumOCamlVersion = "4.10";
-+
-+  useDune2 = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "RedPRL";
-+    repo = "cooltt";
-+    rev = "8ac06cbf7e05417d777f3ac6a471fe3576249f79";
-+    sha256 = "sha256-JBLNJaRuP/gwlg8RS3cpOpzxChOVKfmFulf5HKhhHh4=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmdliner
-+    menhir
-+    ppxlib
-+  ];
-+
-+  propagatedBuildInputs = [
-+    menhirLib
-+    ppx_deriving
-+    uuseg
-+    uutf
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/RedPRL/cooltt";
-+    description = "A cool implementation of normalization by evaluation (nbe) & elaboration for Cartesian cubical type theory";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ fortuneteller2k ];
-+  };
-+}
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 1fba72891300..92894bf7a3bb 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -191,6 +191,8 @@ let
+diff --git a/pkgs/games/stockfish/default.nix b/pkgs/games/stockfish/default.nix
+index ef9c7fbe4d64..b09dc523d1ac 100644
+--- a/pkgs/games/stockfish/default.nix
++++ b/pkgs/games/stockfish/default.nix
+@@ -12,13 +12,13 @@ let
+            if stdenv.isi686 then "x86-32" else
+            if stdenv.isAarch64 then "armv8" else
+            "unknown";
+-    version = "12";
++    version = "13";
  
-     containers-data = callPackage ../development/ocaml-modules/containers/data.nix { };
+-    nnueFile = "nn-82215d0fd0df.nnue";
++    nnueFile = "nn-62ef826d1a6d.nnue";
+     nnue = fetchurl {
+       name = nnueFile;
+       url = "https://tests.stockfishchess.org/api/nn/${nnueFile}";
+-      sha256 = "1r4yqrh4di05syyhl84hqcz84djpbd605b27zhbxwg6zs07ms8c2";
++      sha256 = "0qsy9rr4zgxrpgwhwbi96z01a2560am2b00q2klbj4bd39nq5vv2";
+     };
+ in
  
-+    cooltt = callPackage ../development/ocaml-modules/cooltt { };
-+
-     cow = callPackage ../development/ocaml-modules/cow { };
+@@ -28,7 +28,7 @@ stdenv.mkDerivation {
  
-     cpdf = callPackage ../development/ocaml-modules/cpdf { };
+   src = fetchurl {
+     url = "https://github.com/official-stockfish/Stockfish/archive/sf_${version}.tar.gz";
+-    sha256 = "16980aicm5i6i9252239q4f9bcxg1gnqkv6nphrmpz4drg8i3v6i";
++    sha256 = "0qhxp2w543psanzhzn8jhfafx8aip57v9nsvafbwa5xynchlgl8m";
+   };
+ 
+   # This addresses a linker issue with Darwin
