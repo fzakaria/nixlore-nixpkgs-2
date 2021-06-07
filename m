@@ -1,19 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] todoman: 3.9.0 -> 4.0.0
-Date: Mon, 07 Jun 2021 00:46:23 +0000
-Message-ID: <125901.r676922597@nixpkgs.nixlore.dev>
-In-Reply-To: <125901@nixpkgs.nixlore.dev>
-References: <125901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-20.09] tor-browser-bundle-bin: 10.0.16 -> 10.0.17
+Date: Mon, 07 Jun 2021 00:46:55 +0000
+Message-ID: <126029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125901#pullrequestreview-676922597
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126029
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+# Description
+Backport of #125922 to `release-20.09`.
 
-diff LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126029
+base-commit: 1f44c30a1a2a2d16469b2584243619b26d45d6a9
