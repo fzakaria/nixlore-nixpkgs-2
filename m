@@ -1,15 +1,27 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Firefox_shows_public_certificate_authorities_as_=E2=80=9Cno?= =?utf-8?q?t_recognized_by_Mozilla=E2=80=9D?=
-Date: Mon, 07 Jun 2021 13:55:18 +0000
-Message-ID: <126065.c855951174@nixpkgs.nixlore.dev>
-In-Reply-To: <126065@nixpkgs.nixlore.dev>
-References: <126065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] reason: ppxlib migration
+Date: Mon, 07 Jun 2021 13:57:11 +0000
+Message-ID: <126066.rc646612503@nixpkgs.nixlore.dev>
+In-Reply-To: <126066.patch.e10c73b29135@nixpkgs.nixlore.dev>
+References: <126066@nixpkgs.nixlore.dev> <126066.patch.e10c73b29135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126065#issuecomment-855951174
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126066#discussion_r646612503
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason why this doesn't happen with firefox esr 78 is that that uses an older version of nss, in which we didn't have p11-kit support yet.
+> diff --git a/pkgs/development/compilers/reason/default.nix b/pkgs/development/compilers/reason/default.nix
+> @@ -13,11 +13,27 @@ stdenv.mkDerivation rec {
+> [...]
+> +    menhir
+> +  ];
+> +
+> +  propagatedBuildInputs = [
+> +    menhirLib
+> +    merlin-extend
+> +    ppxlib
+> +  ];
+
+Why is `ppxlib` propagated?
