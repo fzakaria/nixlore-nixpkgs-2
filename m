@@ -1,41 +1,39 @@
-From: "David" <dlesl@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] rebar3: 3.16.0 -> 3.16.1
-Date: Mon, 07 Jun 2021 07:51:10 +0000
-Message-ID: <126048.patch.8d31a9d6449a@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] mediatomb: use ffmpeg instead of ffmpeg_3 (#123487)
+Date: Mon, 07 Jun 2021 07:51:11 +0000
+Message-ID: <126048.patch.989c0342061b@nixpkgs.nixlore.dev>
 In-Reply-To: <126048@nixpkgs.nixlore.dev>
 References: <126048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126048/commits/8d31a9d6449a92dba8b91c5d8d08c9fd28ff3b54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126048/commits/989c0342061bcb06874dc6e18c6353f35a474fc2
 X-GitHub-Login: evenbrenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d706be982af01d39a22fdea6a6d3cfe067909d77)
+(cherry picked from commit 81abd8d0acc938f147ce98176b6cf679d398d2cc)
 ---
- pkgs/development/tools/build-managers/rebar3/default.nix | 4 ++--
+ pkgs/servers/mediatomb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/build-managers/rebar3/default.nix b/pkgs/development/tools/build-managers/rebar3/default.nix
-index d6798c2d8e39..d551b98b5b84 100644
---- a/pkgs/development/tools/build-managers/rebar3/default.nix
-+++ b/pkgs/development/tools/build-managers/rebar3/default.nix
-@@ -3,7 +3,7 @@
-   writeScript, common-updater-scripts, coreutils, git, gnused, nix, rebar3-nix }:
+diff --git a/pkgs/servers/mediatomb/default.nix b/pkgs/servers/mediatomb/default.nix
+index d84aa954a00f..6294f9df2bd3 100644
+--- a/pkgs/servers/mediatomb/default.nix
++++ b/pkgs/servers/mediatomb/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchgit
+-, sqlite, expat, mp4v2, flac, spidermonkey_68, taglib, libexif, curl, ffmpeg_3, file
++, sqlite, expat, mp4v2, flac, spidermonkey_68, taglib, libexif, curl, ffmpeg, file
+ , pkg-config, autoreconfHook }:
  
- let
--  version = "3.16.0";
-+  version = "3.16.1";
-   owner = "erlang";
-   deps = import ./rebar-deps.nix { inherit fetchFromGitHub fetchHex; };
-   rebar3 = stdenv.mkDerivation rec {
-@@ -16,7 +16,7 @@ let
-       inherit owner;
-       repo = pname;
-       rev = version;
--      sha256 = "1yqvm37l5rn5dyg4sc2hv47930s2524qrdpnjwy3zqa27r7k5n36";
-+      sha256 = "0dhwlx7zykf9y3znk2k8fxrq5j43jy3c3gd76k74q34p1xbajgzr";
-     };
+ stdenv.mkDerivation rec {
+@@ -12,7 +12,7 @@ stdenv.mkDerivation rec {
+     sha256 = "1mimslr4q6mky865y6561rr64cbn4gf0qc2dhgb31hxp4rc1kmzd";
+   };
  
-     buildInputs = [ erlang ];
+-  buildInputs = [ sqlite expat spidermonkey_68 taglib libexif curl ffmpeg_3 file mp4v2 flac
++  buildInputs = [ sqlite expat spidermonkey_68 taglib libexif curl ffmpeg file mp4v2 flac
+                   pkg-config autoreconfHook ];
+ 
+   meta = with lib; {
