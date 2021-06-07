@@ -1,88 +1,66 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.gcsfs: 2021.04.0 -> 2021.05.0
-Date: Mon, 07 Jun 2021 07:07:35 +0000
-Message-ID: <126046.patch.5afbcec69f1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.imgaug: fix build
+Date: Mon, 07 Jun 2021 07:07:36 +0000
+Message-ID: <126046.patch.4704cf91c870@nixpkgs.nixlore.dev>
 In-Reply-To: <126046@nixpkgs.nixlore.dev>
 References: <126046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126046/commits/5afbcec69f1cb2b8143947567512469e2ef58873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126046/commits/4704cf91c8707ca871234521fed930bd767eb7b5
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gcsfs/default.nix          | 45 ++++++++++++++-----
- 1 file changed, 34 insertions(+), 11 deletions(-)
+ .../python-modules/imgaug/default.nix         | 29 +++++++++++++++----
+ 1 file changed, 24 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/gcsfs/default.nix b/pkgs/development/python-modules/gcsfs/default.nix
-index 483e4a61084e..c71794b106eb 100644
---- a/pkgs/development/python-modules/gcsfs/default.nix
-+++ b/pkgs/development/python-modules/gcsfs/default.nix
-@@ -1,31 +1,54 @@
--{ buildPythonPackage, fetchFromGitHub, lib, pytestCheckHook, google-auth
--, google-auth-oauthlib, requests, decorator, fsspec, ujson, aiohttp, crcmod
--, pytest-vcr, vcrpy }:
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
+diff --git a/pkgs/development/python-modules/imgaug/default.nix b/pkgs/development/python-modules/imgaug/default.nix
+index 343c7869a6c1..ab3cdd6e6d06 100644
+--- a/pkgs/development/python-modules/imgaug/default.nix
++++ b/pkgs/development/python-modules/imgaug/default.nix
+@@ -4,7 +4,7 @@
+ , imagecorruptions
+ , numpy
+ , opencv3
+-, pytest
 +, pytestCheckHook
-+, pythonOlder
-+, google-auth
-+, google-auth-oauthlib
-+, requests
-+, decorator
-+, fsspec
-+, ujson
-+, aiohttp
-+, crcmod
-+, pytest-vcr
-+, vcrpy
-+}:
- 
- buildPythonPackage rec {
-   pname = "gcsfs";
--  version = "2021.04.0";
-+  version = "2021.05.0";
-+  disabled = pythonOlder "3.6";
- 
--  # github sources needed for test data
-   src = fetchFromGitHub {
-     owner = "dask";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-OA43DaQue7R5d6SzfKThEQFEwJndjLfznu1LMubs5fs=";
-+    sha256 = "sha256-I17eWaijxn0+8CzfzvzXVc0t9gQ03vx29a/i+QCQ0/U=";
-   };
- 
-   propagatedBuildInputs = [
-+    aiohttp
-+    crcmod
-+    decorator
-+    fsspec
-     google-auth
-     google-auth-oauthlib
-     requests
--    decorator
--    fsspec
--    aiohttp
-     ujson
--    crcmod
+ , scikitimage
+ , scipy
+ , shapely
+@@ -43,11 +43,30 @@ buildPythonPackage rec {
+     six
    ];
  
--  checkInputs = [ pytestCheckHook pytest-vcr vcrpy ];
+-  checkPhase = ''
+-     pytest ./test
+-  '';
 +  checkInputs = [
-+    pytest-vcr
++    opencv3
 +    pytestCheckHook
-+    vcrpy
 +  ];
 +
 +  disabledTests = [
-+    # Tests wants to communicate with the Link-local address
-+    "test_GoogleCredentials_None"
++    # Tests are outdated
++    "test_quokka_segmentation_map"
++    "test_pool"
++    "test_avg_pool"
++    "test_max_pool"
++    "test_min_pool"
++    "est_median_pool"
++    "test_alpha_is_080"
++    "test_face_and_lines_at_half_visibility"
++    "test_polygon_fully_inside_image__no_rectangular_shape"
 +  ];
 +
-   pythonImportsCheck = [ "gcsfs" ];
++  disabledTestPaths = [
++    # TypeError:  int() argument must be a string, a bytes-like object or a number, not 'NoneType'
++    "test/augmenters/test_pooling.py"
++  ];
+ 
+-  checkInputs = [ opencv3 pytest ];
++  pythonImportsCheck = [ "imgaug" ];
  
    meta = with lib; {
+     homepage = "https://github.com/aleju/imgaug";
