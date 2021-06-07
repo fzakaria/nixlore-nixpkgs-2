@@ -1,15 +1,15 @@
-From: "acowley" <acowley@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: KDE contains emoji picker app, but no emojis
-Date: Fri, 04 Jun 2021 16:24:40 +0000
-Message-ID: <99678.c854856060@nixpkgs.nixlore.dev>
-In-Reply-To: <99678@nixpkgs.nixlore.dev>
-References: <99678@nixpkgs.nixlore.dev>
+Subject: Re: Upgrade python sip
+Date: Mon, 07 Jun 2021 13:59:09 +0000
+Message-ID: <99936.c855954085@nixpkgs.nixlore.dev>
+In-Reply-To: <99936@nixpkgs.nixlore.dev>
+References: <99936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99678#issuecomment-854856060
-X-GitHub-Login: acowley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99936#issuecomment-855954085
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still an issue.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
