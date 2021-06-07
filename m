@@ -1,33 +1,62 @@
-From: "lucc" <lucc@users.noreply.github.com>
+From: "Lucas Hoffmann" <lucc@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nvimpager: 0.9 -> 0.10
-Date: Mon, 07 Jun 2021 00:33:34 +0000
-Message-ID: <126027@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nvimpager: 0.9 -> 0.10
+Date: Mon, 07 Jun 2021 00:33:35 +0000
+Message-ID: <126027.patch.5175b5497c2b@nixpkgs.nixlore.dev>
+In-Reply-To: <126027@nixpkgs.nixlore.dev>
+References: <126027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126027/commits/5175b5497c2bee2408d1d39d5523530bbc64aa34
 X-GitHub-Login: lucc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Patch the makefile as it assumes it is run in a git checkout and not
+from an extracted tarball.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126027
-base-commit: 37e366dd8c416fbe9a6f30d7b00e311041935f54
+ pkgs/tools/misc/nvimpager/default.nix | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/misc/nvimpager/default.nix b/pkgs/tools/misc/nvimpager/default.nix
+index 61f9e7262c92..92281e5d6f20 100644
+--- a/pkgs/tools/misc/nvimpager/default.nix
++++ b/pkgs/tools/misc/nvimpager/default.nix
+@@ -1,31 +1,32 @@
+ { fetchFromGitHub
+ , lib, stdenv
+ , ncurses, neovim, procps
+-, pandoc, lua51Packages, util-linux
++, scdoc, lua51Packages, util-linux
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "nvimpager";
+-  version = "0.9";
++  version = "0.10";
+ 
+   src = fetchFromGitHub {
+     owner = "lucc";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1xy5387szfw0bp8dr7d4z33wd4xva7q219rvz8gc0vvv1vsy73va";
++    sha256 = "sha256-okYnPwuxU/syxcKIMUBc25r791D6Bug2w2axH4vvmAY=";
+   };
+ 
+   buildInputs = [
+     ncurses # for tput
+     procps # for nvim_get_proc() which uses ps(1)
+   ];
+-  nativeBuildInputs = [ pandoc ];
++  nativeBuildInputs = [ scdoc ];
+ 
+   makeFlags = [ "PREFIX=$(out)" ];
+-  buildFlags = [ "nvimpager.configured" ];
++  buildFlags = [ "nvimpager.configured" "nvimpager.1" ];
+   preBuild = ''
+     patchShebangs nvimpager
+     substituteInPlace nvimpager --replace ':-nvim' ':-${neovim}/bin/nvim'
++    substituteInPlace makefile --replace '$(shell git log -1 --no-show-signature --pretty="%ct")' 1623019602
+     '';
+ 
+   doCheck = true;
