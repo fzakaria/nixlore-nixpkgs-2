@@ -1,27 +1,27 @@
-From: "tomfitzhenry" <tomfitzhenry@users.noreply.github.com>
+From: "midchildan" <midchildan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clapper: init at 0.4.0
-Date: Mon, 07 Jun 2021 15:08:49 +0000
-Message-ID: <126080.rc646680292@nixpkgs.nixlore.dev>
-In-Reply-To: <126080.patch.d4726d156e22@nixpkgs.nixlore.dev>
-References: <126080@nixpkgs.nixlore.dev> <126080.patch.d4726d156e22@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nyxt: fix darwin build
+Date: Mon, 07 Jun 2021 15:10:12 +0000
+Message-ID: <126082.rc646682371@nixpkgs.nixlore.dev>
+In-Reply-To: <126082.patch.c6598c61e741@nixpkgs.nixlore.dev>
+References: <126082@nixpkgs.nixlore.dev> <126082.patch.c6598c61e741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126080#discussion_r646680292
-X-GitHub-Login: tomfitzhenry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126082#discussion_r646682371
+X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/clapper/default.nix b/pkgs/applications/video/clapper/default.nix
-> @@ -0,0 +1,77 @@
+> diff --git a/pkgs/applications/networking/browsers/nyxt/default.nix b/pkgs/applications/networking/browsers/nyxt/default.nix
+> @@ -12,36 +22,62 @@ stdenv.mkDerivation rec {
 > [...]
-> +  ];
-> +  buildInputs = [
-> +    gjs
-> +    gst_all_1.gstreamer
-> +    gst_all_1.gst-plugins-base
-> +    gst_all_1.gst-plugins-good
-> +    gst_all_1.gst-plugins-bad
-> +    gst_all_1.gst-plugins-ugly
+> -    glib gdk-pixbuf cairo
+> -    mime-types pango gtk3
+> -    glib-networking gsettings-desktop-schemas
+> -    xclip notify-osd enchant
+> -  ] ++ gstBuildInputs;
+> +  ]);
+>  
+> -  GST_PLUGIN_SYSTEM_PATH_1_0 = lib.concatMapStringsSep ":" (p: "${p}/lib/gstreamer-1.0") gstBuildInputs;
 
-I don't think we should be depending on this package, and instead should rely on gstreamer inspection.
+Setting `GST_PLUGIN_SYSTEM_PATH_1_0` is handled by `wrapGApps`.  It suffices to put these in `buildInputs`.
