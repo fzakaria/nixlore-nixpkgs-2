@@ -1,39 +1,41 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Victor Freire" <victor@freire.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 037/100] gitAndTools.tig: 2.5.3 -> 2.5.4
-Date: Mon, 07 Jun 2021 22:55:36 +0000
-Message-ID: <126132.patch.0e976a1596da@nixpkgs.nixlore.dev>
+Subject: [PATCH 038/100] dotnetPackages.YamlDotNet: 11.1.1
+Date: Mon, 07 Jun 2021 22:55:37 +0000
+Message-ID: <126132.patch.10e5ee7f98bd@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/0e976a1596dab1d4b741f43dc285b995e19f52d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/10e5ee7f98bd130f794a1d3416af2fe68bd52aeb
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/jonas/tig/releases/tag/tig-2.5.4
 ---
- .../version-management/git-and-tools/tig/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/dotnet-packages.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/tig/default.nix b/pkgs/applications/version-management/git-and-tools/tig/default.nix
-index 753a3443c315..fd57eb22186f 100644
---- a/pkgs/applications/version-management/git-and-tools/tig/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/tig/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tig";
--  version = "2.5.3";
-+  version = "2.5.4";
- 
-   src = fetchFromGitHub {
-     owner = "jonas";
-     repo = pname;
-     rev = "${pname}-${version}";
--    sha256 = "sha256-BXs7aKUYiU5L2OjhhmJ+dkHvNcrnw5qREwOTB6npLnw=";
-+    sha256 = "sha256-dZqqUydZ4q/mDEjtojpMGfzAmW3yCNDvT9oCEmhq1hg=";
+diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
+index 7b25818dcef9..bc19cf245b41 100644
+--- a/pkgs/top-level/dotnet-packages.nix
++++ b/pkgs/top-level/dotnet-packages.nix
+@@ -977,4 +977,18 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
+     };
    };
  
-   nativeBuildInputs = [ makeWrapper autoreconfHook asciidoc xmlto docbook_xsl docbook_xml_dtd_45 findXMLCatalogs pkg-config ];
++  YamlDotNet = fetchNuGet {
++    baseName = "YamlDotNet";
++    version = "11.1.1";
++    sha256 = "rwZ/QyDVrN3wGrEYKY3QY5Xqo2Tp3FkR6dh4QrC+QS0=";
++    outputFiles = [ "lib/*" ];
++
++    meta = with lib; {
++      description = "YamlDotNet is a .NET library for YAML";
++      homepage = "https://github.com/aaubry/YamlDotNet";
++      license = licenses.mit;
++      maintainers = [ maintainers.ratsclub ];
++    };
++  };
++
+ }; in self
