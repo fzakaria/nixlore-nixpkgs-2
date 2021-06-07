@@ -1,44 +1,48 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fcitx5*: bump fcitx5 packages
-Date: Mon, 07 Jun 2021 17:03:20 +0000
-Message-ID: <126093@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libime: 1.0.3 -> 1.0.7
+Date: Mon, 07 Jun 2021 17:03:21 +0000
+Message-ID: <126093.patch.b951fc0e94d1@nixpkgs.nixlore.dev>
+In-Reply-To: <126093@nixpkgs.nixlore.dev>
+References: <126093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126093/commits/b951fc0e94d198449d1cf0ca8071ff10ba5f76f4
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump.
-
-This update contains a bug fix of an input issue with alacritty/xterm, see https://github.com/fcitx/fcitx5/issues/254
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-```
-1 package marked as broken and skipped:
-libsForQt512.fcitx5-qt
-
-15 packages built:
-fcitx5 fcitx5-chinese-addons fcitx5-configtool fcitx5-gtk fcitx5-lua fcitx5-m17n fcitx5-mozc fcitx5-rime fcitx5-table-extra fcitx5-table-other fcitx5-with-addons libime libsForQt5.fcitx5-qt libsForQt514.fcitx5-qt xcb-imdkit
-```
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126093
-base-commit: 12e7af1cfb3ab5bbbbd1d213a0b17c11ce9d3f2f
+ pkgs/development/libraries/libime/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/libime/default.nix b/pkgs/development/libraries/libime/default.nix
+index f9fcdedf1803..4f0caa7cc33c 100644
+--- a/pkgs/development/libraries/libime/default.nix
++++ b/pkgs/development/libraries/libime/default.nix
+@@ -18,21 +18,21 @@ let
+     url = "https://download.fcitx-im.org/data/lm_sc.3gm.arpa-${arpaVer}.tar.bz2";
+     sha256 = "0bqy3l7mif0yygjrcm65qallszgn17mvgyxhvz7a54zaamyan6vm";
+   };
+-  dictVer = "20200715";
++  dictVer = "20210402";
+   dict = fetchurl {
+     url = "https://download.fcitx-im.org/data/dict.utf8-${dictVer}.tar.xz";
+-    sha256 = "1ln7r64j8mc7wz4j0q4v8wd68wy7qqz4bz1dpxk7zqbdvza6rhr3";
++    sha256 = "sha256-gYz7tama5bQMJwe2FYc09KEBlkRIU0AMvWsUUFWS2A0=";
+   };
+ in
+ stdenv.mkDerivation rec {
+   pname = "libime";
+-  version = "1.0.3";
++  version = "1.0.7";
+ 
+   src = fetchFromGitHub {
+     owner = "fcitx";
+     repo = "libime";
+     rev = version;
+-    sha256 = "sha256-Ykj4/3yKUqK0BRqW1E2zFYNgeUOXQ1DsotmKU6c8vEg=";
++    sha256 = "sha256-q/SXS6pT4vBkCkCTarPVHrZPXijYnc2t51YGRvzQ0FY=";
+     fetchSubmodules = true;
+   };
+ 
