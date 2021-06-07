@@ -1,28 +1,28 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.georss-nrcan-earthquakes-client: init at 0.2
-Date: Mon, 07 Jun 2021 22:55:27 +0000
-Message-ID: <126132.patch.1cd6de004b89@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python3Packages.georss-tfs-incidents-client: init at 0.2
+Date: Mon, 07 Jun 2021 22:55:28 +0000
+Message-ID: <126132.patch.cb45d56fa77d@nixpkgs.nixlore.dev>
 In-Reply-To: <126132@nixpkgs.nixlore.dev>
 References: <126132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/1cd6de004b897313b69d11f61ae63ae2a7f15923
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126132/commits/cb45d56fa77d4eea2602147c57dabca4d4da6045
 X-GitHub-Login: akino11111
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 37 +++++++++++++++++++
+ .../georss-tfs-incidents-client/default.nix   | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/georss-nrcan-earthquakes-client/default.nix
+ create mode 100644 pkgs/development/python-modules/georss-tfs-incidents-client/default.nix
 
-diff --git a/pkgs/development/python-modules/georss-nrcan-earthquakes-client/default.nix b/pkgs/development/python-modules/georss-nrcan-earthquakes-client/default.nix
+diff --git a/pkgs/development/python-modules/georss-tfs-incidents-client/default.nix b/pkgs/development/python-modules/georss-tfs-incidents-client/default.nix
 new file mode 100644
-index 000000000000..fc482e220c9b
+index 000000000000..27d43d900fd6
 --- /dev/null
-+++ b/pkgs/development/python-modules/georss-nrcan-earthquakes-client/default.nix
++++ b/pkgs/development/python-modules/georss-tfs-incidents-client/default.nix
 @@ -0,0 +1,37 @@
 +{ lib
 +, buildPythonPackage
@@ -33,15 +33,15 @@ index 000000000000..fc482e220c9b
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "georss-nrcan-earthquakes-client";
++  pname = "georss-tfs-incidents-client";
 +  version = "0.2";
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "exxamalte";
-+    repo = "python-georss-nrcan-earthquakes-client";
++    repo = "python-georss-tfs-incidents-client";
 +    rev = "v${version}";
-+    sha256 = "0d5cdvi35wj30yvql1sr5n4vz0g4ydrslhql3bya1b7pndfs0h3y";
++    sha256 = "10qscn7kncb7h0b8mjykkf5kmm3ga9l8gss4acb888iaigcjgavf";
 +  };
 +
 +  propagatedBuildInputs = [
@@ -52,24 +52,24 @@ index 000000000000..fc482e220c9b
 +    pytestCheckHook
 +  ];
 +
-+  pythonImportsCheck = [ "georss_nrcan_earthquakes_client" ];
++  pythonImportsCheck = [ "georss_tfs_incidents_client" ];
 +
 +  meta = with lib; {
-+    description = "Python library for accessing Natural Resources Canada Earthquakes feed";
-+    homepage = "https://github.com/exxamalte/python-georss-nrcan-earthquakes-client";
++    description = "Python library for accessing Tasmania Fire Service Incidents feed";
++    homepage = "https://github.com/exxamalte/python-georss-tfs-incidents-client";
 +    license = with licenses; [ asl20 ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index bdac8ef02f66..3f79f0391c23 100644
+index 3f79f0391c23..6e56fd190961 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2750,6 +2750,8 @@ in {
+@@ -2752,6 +2752,8 @@ in {
  
-   georss-generic-client = callPackage ../development/python-modules/georss-generic-client { };
+   georss-nrcan-earthquakes-client = callPackage ../development/python-modules/georss-nrcan-earthquakes-client { };
  
-+  georss-nrcan-earthquakes-client = callPackage ../development/python-modules/georss-nrcan-earthquakes-client { };
++  georss-tfs-incidents-client = callPackage ../development/python-modules/georss-tfs-incidents-client { };
 +
    getmac = callPackage ../development/python-modules/getmac { };
  
