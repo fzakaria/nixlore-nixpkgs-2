@@ -1,46 +1,27 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "lucc" <lucc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tor-browser-bundle-bin: 10.0.16 -> 10.0.17
-Date: Mon, 07 Jun 2021 00:47:05 +0000
-Message-ID: <126030.patch.debf52168f6f@nixpkgs.nixlore.dev>
-In-Reply-To: <126030@nixpkgs.nixlore.dev>
-References: <126030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nvimpager: 0.9 -> 0.10
+Date: Mon, 07 Jun 2021 00:47:41 +0000
+Message-ID: <126027.rc646213089@nixpkgs.nixlore.dev>
+In-Reply-To: <126027.rc646212735@nixpkgs.nixlore.dev>
+References: <126027@nixpkgs.nixlore.dev> <126027.rc646212735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126030/commits/debf52168f6f839d386067805e940276a5c361d5
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126027#discussion_r646213089
+X-GitHub-Login: lucc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0fc1a3d0d89ce06992714c690449c45713af75a6)
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/misc/nvimpager/default.nix b/pkgs/tools/misc/nvimpager/default.nix
+> @@ -1,31 +1,32 @@
+> [...]
+>  
+>    makeFlags = [ "PREFIX=$(out)" ];
+> -  buildFlags = [ "nvimpager.configured" ];
+> +  buildFlags = [ "nvimpager.configured" "nvimpager.1" ];
+>    preBuild = ''
+>      patchShebangs nvimpager
+>      substituteInPlace nvimpager --replace ':-nvim' ':-${neovim}/bin/nvim'
+> +    substituteInPlace makefile --replace '$(shell git log -1 --no-show-signature --pretty="%ct")' 1623019602
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 72b17400df30..09128301d6c8 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -88,19 +88,19 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
- 
-   # Upstream source
--  version = "10.0.16";
-+  version = "10.0.17";
- 
-   lang = "en-US";
- 
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
--      sha256 = "07h2gd6cwwq17lrwjpfah1xvr8ny8700qvi971qacrr7ssicw2pw";
-+      sha256 = "13x38n1cvqmxjz0jf2fda8lx2k25szzmg7gvv08z3q5na7109m2m";
-     };
- 
-     i686-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
--      sha256 = "145kniiby5nnd0ll3v2gggzxz52bqbrdp72hvh96i8qnzi0fq25a";
-+      sha256 = "0f0ndwmzh732svwbcf1lbxlvdxw4i4d56w9xdl5fxd4n7ivqml1q";
-     };
-   };
- in
+That number is the output of the shell command that it replaces. The makefile assumes that it is run in a git checkout and inspects the last commit date. That is the unix timestamp of the commit.
