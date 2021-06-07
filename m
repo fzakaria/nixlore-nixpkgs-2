@@ -1,15 +1,15 @@
-From: "egasimus" <egasimus@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn2nix: expose yarnPostBuild
-Date: Mon, 07 Jun 2021 14:35:32 +0000
-Message-ID: <101521.c855983875@nixpkgs.nixlore.dev>
-In-Reply-To: <101521@nixpkgs.nixlore.dev>
-References: <101521@nixpkgs.nixlore.dev>
+Subject: Re: foundationdb60: flow/Knobs.cpp:131:63: error: 'log' was not declared in this scope
+Date: Mon, 07 Jun 2021 16:50:15 +0000
+Message-ID: <101509.c856099467@nixpkgs.nixlore.dev>
+In-Reply-To: <101509@nixpkgs.nixlore.dev>
+References: <101509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101521#issuecomment-855983875
-X-GitHub-Login: egasimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101509#issuecomment-856099467
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 do you know what needs to be done to get this into mainline?
+This was fixed in cd98de0816ea0ea159f4e09cc3509b5085579a8a, so closing.
