@@ -1,39 +1,38 @@
 From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] xcb-imdkit: 1.0.2 -> 1.0.3
-Date: Mon, 07 Jun 2021 17:03:22 +0000
-Message-ID: <126093.patch.46ac936b00b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] fcitx5-chinese-addons: 5.0.3 -> 5.0.6
+Date: Mon, 07 Jun 2021 17:03:23 +0000
+Message-ID: <126093.patch.1be94227254e@nixpkgs.nixlore.dev>
 In-Reply-To: <126093@nixpkgs.nixlore.dev>
 References: <126093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126093/commits/46ac936b00b1a54a77ffa705c01842d3862f349b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126093/commits/1be94227254e6529e20e0e3989264efdf979e183
 X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes an input issue with alacritty/xterm, see https://github.com/fcitx/fcitx5/issues/254
 ---
- pkgs/development/libraries/xcb-imdkit/default.nix | 4 ++--
+ pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/xcb-imdkit/default.nix b/pkgs/development/libraries/xcb-imdkit/default.nix
-index a3bcc822b367..b2e56c8193b5 100644
---- a/pkgs/development/libraries/xcb-imdkit/default.nix
-+++ b/pkgs/development/libraries/xcb-imdkit/default.nix
-@@ -10,13 +10,13 @@
+diff --git a/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix b/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix
+index 6d3952c9c225..3a4a38c6b708 100644
+--- a/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix
++++ b/pkgs/tools/inputmethods/fcitx5/fcitx5-chinese-addons.nix
+@@ -31,13 +31,13 @@ in
  
- stdenv.mkDerivation rec {
-   pname = "xcb-imdkit";
--  version = "1.0.2";
-+  version = "1.0.3";
+ mkDerivation rec {
+   pname = "fcitx5-chinese-addons";
+-  version = "5.0.3";
++  version = "5.0.6";
  
    src = fetchFromGitHub {
      owner = "fcitx";
-     repo = "xcb-imdkit";
+     repo = "fcitx5-chinese-addons";
      rev = version;
--    sha256 = "sha256-ISaVsMtDsyfhbhsAwDSWkQ7ZcpNtvC7M9NFQsWA5ju8=";
-+    sha256 = "sha256-IPuTRSgmrnCJRgGWcE4JRaxd0sGCcHrKRnn2B1OdDMU=";
+-    sha256 = "sha256-kCihpRUtUXrqqf7FPQp8ZRexiygOuDVOdQwVx7tSn+c=";
++    sha256 = "sha256-+DhXFqUxECGZYHAmEw5cZJQnRHHgvT0nVVqY9DXgWBU=";
    };
  
-   nativeBuildInputs = [
+   cmakeFlags = [
