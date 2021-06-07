@@ -1,52 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "tcmal" <tcmal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pyathena: init at 2.3.0
-Date: Mon, 07 Jun 2021 16:19:07 +0000
-Message-ID: <126085.c856077558@nixpkgs.nixlore.dev>
-In-Reply-To: <126085@nixpkgs.nixlore.dev>
-References: <126085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] lldb: fix python lldb library
+Date: Mon, 07 Jun 2021 16:21:52 +0000
+Message-ID: <126091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126085#issuecomment-856077558
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126091
+X-GitHub-Login: tcmal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126085` at 38eb3e72 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages built successfully:
+###### Motivation for this change
 
-- python38Packages.pyathena
-- python39Packages.pyathena
+Fixes #125183, and should also fix CodeLLDB. Propagated back to LLDB5.
 
-  1 suggestion:
+###### Things done
 
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/pyathena/default.nix:36:0:
-```
-   |
-36 |     description = "Python DB API 2.0 (PEP 249) client for Amazon Athena";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 126085` at 38eb3e72 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.pyathena
-- python39Packages.pyathena
-
-  1 suggestion:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/pyathena/default.nix:36:0:
-```
-   |
-36 |     description = "Python DB API 2.0 (PEP 249) client for Amazon Athena";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126091
+base-commit: 272b93463ebd3ba7797bd7544e27543513941dea
