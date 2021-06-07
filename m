@@ -1,50 +1,49 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] signal-desktop: 5.2.1 -> 5.3.0
-Date: Mon, 07 Jun 2021 07:50:33 +0000
-Message-ID: <126048.patch.8eb8032b1d94@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] lean: substitute release commit sha1
+Date: Mon, 07 Jun 2021 07:50:34 +0000
+Message-ID: <126048.patch.97eba634e44b@nixpkgs.nixlore.dev>
 In-Reply-To: <126048@nixpkgs.nixlore.dev>
 References: <126048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126048/commits/8eb8032b1d942e154346c320f2dee7ed7c518370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126048/commits/97eba634e44b1f07e4d622c91e4f7907c5754f9b
 X-GitHub-Login: evenbrenden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5be62dca8cf20107e8c14723aad18eee103e3ff2)
 ---
- .../instant-messengers/signal-desktop/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/science/logic/lean/default.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index ac035335b240..0f0e5f062dca 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -25,7 +25,7 @@ let
-       else "");
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.2.1"; # Please backport all updates to the stable channel.
-+  version = "5.3.0"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -35,7 +35,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "0hkl8h49565kncvczv5fv4gak55lycygwb8i8igkgc4my0ykzs2z";
-+    sha256 = "15lclxw3njih90zlh2n90v8ljg0wnglw5w8jrpa7rbd789yagvq7";
+diff --git a/pkgs/applications/science/logic/lean/default.nix b/pkgs/applications/science/logic/lean/default.nix
+index aa7fe5ab9147..214f4e218fd3 100644
+--- a/pkgs/applications/science/logic/lean/default.nix
++++ b/pkgs/applications/science/logic/lean/default.nix
+@@ -7,7 +7,11 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     owner  = "leanprover-community";
+     repo   = "lean";
+-    rev    = "v${version}";
++    # lean's version string contains the commit sha1 it was built
++    # from. this is then used to check whether an olean file should be
++    # rebuilt. don't use a tag as rev because this will get replaced into
++    # src/githash.h.in in preConfigure.
++    rev    = "a5822ea47ebc52eec6323d8f1b60f6ec025daf99";
+     sha256 = "sha256-gJhbkl19iilNyfCt2TfPmghYA3yCjg6kS+yk/x/k14Y=";
    };
  
-   nativeBuildInputs = [
-@@ -134,7 +134,7 @@ in stdenv.mkDerivation rec {
-       --replace /opt/Signal/signal-desktop $out/bin/signal-desktop
+@@ -20,6 +24,13 @@ stdenv.mkDerivation rec {
+   # library.
+   doCheck = true;
  
-     autoPatchelf --no-recurse -- $out/lib/Signal/
--    patchelf --add-needed ${libpulseaudio}/lib/libpulse.so $out/lib/Signal/resources/app.asar.unpacked/node_modules/ringrtc/build/linux/libringrtc.node
-+    patchelf --add-needed ${libpulseaudio}/lib/libpulse.so $out/lib/Signal/resources/app.asar.unpacked/node_modules/ringrtc/build/linux/libringrtc-x64.node
-   '';
++  preConfigure = assert builtins.stringLength src.rev == 40; ''
++     substituteInPlace src/githash.h.in \
++       --subst-var-by GIT_SHA1 "${src.rev}"
++     substituteInPlace library/init/version.lean.in \
++       --subst-var-by GIT_SHA1 "${src.rev}"
++  '';
++
+   postPatch = "patchShebangs .";
  
-   # Tests if the application launches and waits for "Link your phone to Signal Desktop":
+   postInstall = lib.optionalString stdenv.isDarwin ''
