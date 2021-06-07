@@ -1,41 +1,25 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/gnome: fix option label
-Date: Mon, 07 Jun 2021 06:34:55 +0000
-Message-ID: <126045.patch.99fcca7b6bc8@nixpkgs.nixlore.dev>
-In-Reply-To: <126045@nixpkgs.nixlore.dev>
-References: <126045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos test ref/02 normalise test driver nix expressions
+Date: Mon, 07 Jun 2021 06:49:06 +0000
+Message-ID: <125973.rc646312904@nixpkgs.nixlore.dev>
+In-Reply-To: <125973.rc646304302@nixpkgs.nixlore.dev>
+References: <125973@nixpkgs.nixlore.dev> <125973.rc646304302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126045/commits/99fcca7b6bc850e1c1c47e9fbad41fc3264170f6
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125973#discussion_r646312904
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is no longer GNOME 3.
----
- nixos/modules/services/x11/desktop-managers/gnome.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
+> @@ -973,7 +973,7 @@ def subtest(name: str) -> Iterator[None]:
+>  
+>  
+>  if __name__ == "__main__":
+> -    arg_parser = argparse.ArgumentParser()
+> +    arg_parser = argparse.ArgumentParser(prog="@name@")
 
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
-index 2b2ee019aeb2..b0859321a525 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
-@@ -180,7 +180,7 @@ in
-       enable = mkOption {
-         type = types.bool;
-         default = false;
--        description = "Enable Gnome 3 desktop manager.";
-+        description = "Enable GNOME desktop manager.";
-       };
- 
-       sessionPath = mkOption {
-@@ -283,7 +283,7 @@ in
-     (mkIf (cfg.enable || flashbackEnabled) {
-       # Seed our configuration into nixos-generate-config
-       system.nixos-generate-config.desktopConfiguration = [''
--        # Enable the GNOME 3 Desktop Environment.
-+        # Enable the GNOME Desktop Environment.
-         services.xserver.displayManager.gdm.enable = true;
-         services.xserver.desktopManager.gnome.enable = true;
-       ''];
+ok it's too early in the day for me, it is about substitution of course.
+
+but i don't understand why we need to mix such things again. initially, you wanted to refactor the driver a bit to prepare for the upcoming tmux changes. now i am reviewing all kinds of different things that i wasn't expecting and this with all the coupled discussions drags too much time. i won't be able to timely accompany such efforts if we keep mixing things up.
