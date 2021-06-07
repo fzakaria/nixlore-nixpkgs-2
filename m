@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: fix darwin build
-Date: Mon, 07 Jun 2021 05:31:15 +0000
-Message-ID: <126021.c855591543@nixpkgs.nixlore.dev>
-In-Reply-To: <126021@nixpkgs.nixlore.dev>
-References: <126021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navit: remove
+Date: Mon, 07 Jun 2021 05:34:43 +0000
+Message-ID: <125903.c855593277@nixpkgs.nixlore.dev>
+In-Reply-To: <125903@nixpkgs.nixlore.dev>
+References: <125903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126021#issuecomment-855591543
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125903#issuecomment-855593277
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyway, this seems intended usage by upstream.
+Dropped the package, and added an entry in `aliases.nix`.
