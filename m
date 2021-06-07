@@ -1,17 +1,17 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.octavius: 0.2.0 -> 1.2.2
-Date: Mon, 07 Jun 2021 19:54:34 +0000
-Message-ID: <125891.r677825866@nixpkgs.nixlore.dev>
-In-Reply-To: <125891@nixpkgs.nixlore.dev>
-References: <125891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnetCorePackages.*_5*: 5.0.0 -> 5.0.6
+Date: Mon, 07 Jun 2021 20:26:24 +0000
+Message-ID: <125736.c856231283@nixpkgs.nixlore.dev>
+In-Reply-To: <125736@nixpkgs.nixlore.dev>
+References: <125736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125891#pullrequestreview-677825866
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125736#issuecomment-856231283
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> @jonringer Do you use the updated dotnet SDK to regenerate it? The update script will pick it from your system by default.
 
-This breaks a few things (e.g., `ocaml-ng.ocamlPackages_4_07.core`).
+I believe I did `NIX_PATH=nixpkgs=$PWD` but I'll try again today
