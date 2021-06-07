@@ -1,61 +1,19 @@
-From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: llvm_11: build from git
-Date: Mon, 07 Jun 2021 09:16:51 +0000
-Message-ID: <114828.c855760485@nixpkgs.nixlore.dev>
+Date: Mon, 07 Jun 2021 09:57:15 +0000
+Message-ID: <114828.c855788539@nixpkgs.nixlore.dev>
 In-Reply-To: <114828@nixpkgs.nixlore.dev>
 References: <114828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114828#issuecomment-855760485
-X-GitHub-Login: attila-lendvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/114828#issuecomment-855788539
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is somewhat offtopic here, sorry about that!
+Indeed, aliases aren't built on Hydra and there doesn't seem to be an existing way to bypass that in `aliases.nix`:
 
-but is there a way to get llvmPackages_git binaries from hydra, without local recompilation?
+https://github.com/NixOS/nixpkgs/blob/41387135ddb01d84049d1931292cacabbde54a34/pkgs/top-level/aliases.nix#L6-L18
 
-this is what i'm doing in my `default.nix` for a project:
-```
-{}:
-
-let
-
-  # to use llvm from the unstable channel
-  pkgs = import (fetchTarball https://github.com/NixOS/nixpkgs/archive/nixpkgs-unstable.tar.gz) {};
-  #pkgs = import <nixpkgs> {};
-  llvmPackages = pkgs.llvmPackages_git;
-
-in
-
-llvmPackages.clang.stdenv.mkDerivation {
-  pname = "clasp";
-  version = "unstable";
-
-  src = ./.;
-
-  nativeBuildInputs = with pkgs; [
-    python git sbcl wafHook
-    llvmPackages.llvm
-    llvmPackages.clang
-    libffi.dev boehmgc.dev
-  ];
-
-  buildInputs = with pkgs; [
-    llvmPackages.libclang.out
-    libffi boehmgc
-    gmp zlib ncurses
-    libelf libbsd boost
-  ];
-
-  buildTargets = "build_cboehm";
-  installTargets = "install_cboehm";
-
-  shellHook =
-  ''
-    alias ..='cd ..'
-    alias ...='cd ../..'
-  '';
-}
-```
+This may or may not be desirable but in any case `llvmPackages_git` isn't useful yet and updates require quite some effort ATM: #125698 (and I lack motivation to deal with some of those issues).
