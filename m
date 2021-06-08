@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_factorio:_1.1.32_=E2=86=92_1.1.34?=
-Date: Tue, 08 Jun 2021 17:08:10 +0000
-Message-ID: <125523.c856943229@nixpkgs.nixlore.dev>
-In-Reply-To: <125523@nixpkgs.nixlore.dev>
-References: <125523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbt: 1.5.1 -> 1.5.3
+Date: Tue, 08 Jun 2021 18:13:32 +0000
+Message-ID: <125251.merged.1623176012@nixpkgs.nixlore.dev>
+In-Reply-To: <125251@nixpkgs.nixlore.dev>
+References: <125251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125523#issuecomment-856943229
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125251
+X-GitHub-Login: NeQuissimus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PS: Looks like it doesn't merge because we concurrently updated the derivation, so I'm anyhow happy to use your version instead.
+Merged into master as 8582f4cd830b0b2fc8e9a4eb28d69340fb1e8014.
