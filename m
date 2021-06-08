@@ -1,34 +1,63 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] althttpd: init at unstable-2021-05-07
-Date: Tue, 08 Jun 2021 17:01:15 +0000
-Message-ID: <126233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] althttpd: init at unstable-2021-05-07
+Date: Tue, 08 Jun 2021 17:01:16 +0000
+Message-ID: <126233.patch.8327060fd779@nixpkgs.nixlore.dev>
+In-Reply-To: <126233@nixpkgs.nixlore.dev>
+References: <126233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126233/commits/8327060fd7791a7e764a46b0e108c05ae46ac364
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Saw it on [HN](https://news.ycombinator.com/item?id=27431910)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126233
-base-commit: 4044744e2e3e07bd46c17c1265bbe9e5ff257f1b
+ pkgs/servers/althttpd/default.nix | 24 ++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix   |  2 ++
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/servers/althttpd/default.nix
+
+diff --git a/pkgs/servers/althttpd/default.nix b/pkgs/servers/althttpd/default.nix
+new file mode 100644
+index 000000000000..dfb073aa11fb
+--- /dev/null
++++ b/pkgs/servers/althttpd/default.nix
+@@ -0,0 +1,24 @@
++{ lib, stdenv, fetchfossil }:
++
++stdenv.mkDerivation rec {
++  pname = "althttpd";
++  version = "unstable-2021-05-07";
++
++  src = fetchfossil {
++    url = "https://sqlite.org/althttpd/";
++    rev = "2c5e3f9f7051a578";
++    sha256 = "sha256-+RuogtQAc+zjCWTOiOunu1pXf3LxfdWYQX+24ysJ7uY=";
++  };
++
++  installPhase = ''
++    install -Dm755 -t $out/bin althttpd
++  '';
++
++  meta = with lib; {
++    description = "The Althttpd webserver";
++    homepage = "https://sqlite.org/althttpd/";
++    license = licenses.publicDomain;
++    maintainers = with maintainers; [ siraben ];
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4988effa1769..a95088c7cc07 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -176,6 +176,8 @@ in
+ 
+   alda = callPackage ../development/interpreters/alda { };
+ 
++  althttpd = callPackage ../servers/althttpd { };
++
+   among-sus = callPackage ../games/among-sus { };
+ 
+   ankisyncd = callPackage ../servers/ankisyncd { };
