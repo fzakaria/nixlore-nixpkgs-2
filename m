@@ -1,37 +1,48 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/gitlab: add container registry & extraEnv option
-Date: Tue, 08 Jun 2021 19:31:01 +0000
-Message-ID: <126253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/gitlab: add extraEnv option
+Date: Tue, 08 Jun 2021 19:31:02 +0000
+Message-ID: <126253.patch.7135ac0e0054@nixpkgs.nixlore.dev>
+In-Reply-To: <126253@nixpkgs.nixlore.dev>
+References: <126253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126253/commits/7135ac0e005453a8e94854ded879fd1bcc741220
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-container registry: Enable the gitlab docker container registry
-
-extraEnv: This allows users to define custom environment variables for gitlab, without having to modify the service file directly
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This allows users to define custom environment variables for gitlab,
+without having to modify the service file directly
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126253
-base-commit: c21b54701b857dd6d2e594d95b404226830786e8
+ nixos/modules/services/misc/gitlab.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 253d87537cfe..9f4af76b1cf6 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -156,7 +156,7 @@ let
+     prometheus_multiproc_dir = "/run/gitlab";
+     RAILS_ENV = "production";
+     MALLOC_ARENA_MAX = "2";
+-  };
++  } // cfg.extraEnv;
+ 
+   gitlab-rake = pkgs.stdenv.mkDerivation {
+     name = "gitlab-rake";
+@@ -277,6 +277,14 @@ in {
+         '';
+       };
+ 
++      extraEnv = mkOption {
++        type = types.attrsOf types.str;
++        default = {};
++        description = ''
++          Additional environment variables for the GitLab environment.
++        '';
++      };
++
+       backup.startAt = mkOption {
+         type = with types; either str (listOf str);
+         default = [];
