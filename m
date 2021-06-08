@@ -1,15 +1,31 @@
-From: "ilmari-lauhakangas" <ilmari-lauhakangas@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FileZilla file dialogs cause crash with GLib-GIO-ERROR **: No GSettings schemas are installed on the system
-Date: Tue, 08 Jun 2021 04:50:50 +0000
-Message-ID: <122574.c856437171@nixpkgs.nixlore.dev>
-In-Reply-To: <122574@nixpkgs.nixlore.dev>
-References: <122574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
+Date: Tue, 08 Jun 2021 15:24:05 +0000
+Message-ID: <123046.rc647551581@nixpkgs.nixlore.dev>
+In-Reply-To: <123046.rc646045547@nixpkgs.nixlore.dev>
+References: <123046@nixpkgs.nixlore.dev> <123046.rc646045547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122574#issuecomment-856437171
-X-GitHub-Login: ilmari-lauhakangas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#discussion_r647551581
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently it needs wrapGAppsHook
+> diff --git a/pkgs/applications/office/paperless-ng/default.nix b/pkgs/applications/office/paperless-ng/default.nix
+> @@ -0,0 +1,195 @@
+> [...]
+> +    whitenoise
+> +    whoosh
+> +    zope_interface
+> +  ];
+> +
+> +  doCheck = true;
+> +  checkInputs = with py.pkgs.pythonPackages; [
+> +    pytest
+
+```nix
+preCheck = ''
+  export SOMETHING=SOMETHING
+'';
+```
