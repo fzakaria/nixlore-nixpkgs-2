@@ -1,42 +1,37 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] firefox: use nss without p11-kit
-Date: Tue, 08 Jun 2021 21:31:36 +0000
-Message-ID: <126271@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] firefox: use nss without p11-kit
+Date: Tue, 08 Jun 2021 21:31:37 +0000
+Message-ID: <126271.patch.42e25d855fa9@nixpkgs.nixlore.dev>
+In-Reply-To: <126271@nixpkgs.nixlore.dev>
+References: <126271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126271/commits/42e25d855fa959b7832fbdbc0a384294460d9258
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Quickfix to allow firefox to recognize certificates as trusted by
 Mozilla.
 
-Downside: NixOS managed certificates will not be passed into firefox anymore until we fixup cacert.
-
 Related: #126065
-
-CC: @rnhmjoj @NixOS/nixos-release-managers
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126271
-base-commit: e075fef89f1ef6d09e85201ace4a7a53385a78c1
+ pkgs/applications/networking/browsers/firefox/common.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index e35fd6ca701b..a44fb2032f48 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -116,7 +116,9 @@ let
+                 then overrideCC stdenv llvmPackages.clangUseLLVM
+                 else stdenv;
+ 
+-  nss_pkg = if lib.versionOlder ffversion "83" then nss_3_53 else nss;
++  # Disable p11-kit support in nss until our cacert packages has caught up exposing CKA_NSS_MOZILLA_CA_POLICY
++  # https://github.com/NixOS/nixpkgs/issues/126065
++  nss_pkg = if lib.versionOlder ffversion "83" then nss_3_53 else nss.override { useP11kit = false; };
+ 
+   # --enable-release adds -ffunction-sections & LTO that require a big amount of
+   # RAM and the 32-bit memory space cannot handle that linking
