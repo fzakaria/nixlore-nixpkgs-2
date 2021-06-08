@@ -1,36 +1,48 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "oxalica" <oxalicc@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/26] [21.05] Staging next
-Date: Tue, 08 Jun 2021 19:26:06 +0000
-Message-ID: <126251@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/26] kbd: patch paths to decompressors
+Date: Tue, 08 Jun 2021 19:26:07 +0000
+Message-ID: <126251.patch.b35b0a5f041c@nixpkgs.nixlore.dev>
+In-Reply-To: <126251@nixpkgs.nixlore.dev>
+References: <126251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126251/commits/b35b0a5f041cc00e2d38980166e1325585b90e0f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-21.05
-
-previous 21.05 staging next PR: #124341
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 449132738dc3128f664772f571ae2f39a17b39ab)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126251
-base-commit: 20fb5871648830ba1d96929042b99d1ba09baf5d
+ pkgs/os-specific/linux/kbd/default.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/os-specific/linux/kbd/default.nix b/pkgs/os-specific/linux/kbd/default.nix
+index 467de4b029a9..f362745e8d14 100644
+--- a/pkgs/os-specific/linux/kbd/default.nix
++++ b/pkgs/os-specific/linux/kbd/default.nix
+@@ -8,6 +8,10 @@
+ , check
+ , pam
+ , coreutils
++, gzip
++, bzip2
++, xz
++, zstd
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -38,6 +42,13 @@ stdenv.mkDerivation rec {
+       mv fgGIod/trf{,-fgGIod}.map
+       mv colemak/{en-latin9,colemak}.map
+       popd
++
++      # Fix paths to decompressors. Trailing space to avoid replacing `xz` in `".xz"`.
++      substituteInPlace src/libkbdfile/kbdfile.c \
++        --replace 'gzip '  '${gzip}/bin/gzip ' \
++        --replace 'bzip2 ' '${bzip2.bin}/bin/bzip2 ' \
++        --replace 'xz '    '${xz.bin}/bin/xz ' \
++        --replace 'zstd '  '${zstd.bin}/bin/zstd '
+     '';
+ 
+   postInstall = ''
