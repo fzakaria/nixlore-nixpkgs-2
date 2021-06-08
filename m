@@ -1,49 +1,33 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] openafs_1_9, linuxPackages.openafs_1_9: 1.9.0 -> 1.9.1
-Date: Tue, 08 Jun 2021 15:13:11 +0000
-Message-ID: <126216.c856858434@nixpkgs.nixlore.dev>
-In-Reply-To: <126216@nixpkgs.nixlore.dev>
-References: <126216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform_1_0_0: init at 1.0.0
+Date: Tue, 08 Jun 2021 15:15:07 +0000
+Message-ID: <126219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126216#issuecomment-856858434
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126219
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126216` at ba61fdde run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  3 packages marked as broken and skipped:
+###### Things done
 
-- linuxPackages_hardkernel_4_14.openafs_1_9
-- linuxPackages_hardkernel_latest.openafs_1_9
-- linuxPackages_testing_bcachefs.openafs_1_9
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  3 packages failed to build:
-
-- linuxPackages_hardened.openafs_1_9 <https://gist.github.com/469a8be983b0d67703116018efba4e65>
-- linuxPackages_latest_hardened.openafs_1_9 <https://gist.github.com/f614ba3c2570aa67f632da5d8d14a9ef>
-- linuxPackages_xanmod.openafs_1_9 <https://gist.github.com/f8950a70b420043b93fe46f672994ccf>
-
-  9 packages skipped due to time constraints:
-
-- linuxPackages-libre.openafs_1_9
-- linuxPackages.openafs_1_9 (linuxPackages_5_10.openafs_1_9)
-- linuxPackages_4_14.openafs_1_9
-- linuxPackages_4_4.openafs_1_9
-- linuxPackages_4_9.openafs_1_9
-- linuxPackages_5_11.openafs_1_9
-- linuxPackages_5_12.openafs_1_9 (linuxPackages_latest.openafs_1_9)
-- linuxPackages_latest-libre.openafs_1_9
-- linuxPackages_zen.openafs_1_9
-
-  4 packages built successfully:
-
-- linuxPackages_4_19.openafs_1_9
-- linuxPackages_5_4.openafs_1_9
-- linuxPackages_lqx.openafs_1_9
-- openafs_1_9
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126219
+base-commit: af51d708572f8ebb9fc0020ca62ae780955b0503
