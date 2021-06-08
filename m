@@ -1,35 +1,37 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mvapich: fix default compilers
-Date: Tue, 08 Jun 2021 16:10:35 +0000
-Message-ID: <126227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mvapich: fix default compilers
+Date: Tue, 08 Jun 2021 16:10:36 +0000
+Message-ID: <126227.patch.a2f1504ff815@nixpkgs.nixlore.dev>
+In-Reply-To: <126227@nixpkgs.nixlore.dev>
+References: <126227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126227/commits/a2f1504ff815f88686894f4af39997c4bf6aaa22
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Fix some typos which resulted in an infinite recursion when mpic++ was called.
-Also optimize the substitution to work with a non-gcc compiler.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Fix some typos which resulted in an infinite recursion
+when mpic++ was called.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126227
-base-commit: f2f583eceb7b6ab9a7f0c9b14dfaac9d0b059a10
+ pkgs/development/libraries/mvapich/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/mvapich/default.nix b/pkgs/development/libraries/mvapich/default.nix
+index 71c6ce38f952..704a28dbb8cd 100644
+--- a/pkgs/development/libraries/mvapich/default.nix
++++ b/pkgs/development/libraries/mvapich/default.nix
+@@ -56,9 +56,9 @@ stdenv.mkDerivation rec {
+     done
+ 
+     # Ensure the default compilers are the ones mvapich was built with
+-    substituteInPlace $out/bin/mpicc --replace 'CC="gcc"' 'CC=${stdenv.cc}/bin/gcc'
+-    substituteInPlace $out/bin/mpicxx --replace 'CXX="g++"' 'CC=${stdenv.cc}/bin/g++'
+-    substituteInPlace $out/bin/mpifort --replace 'FC="gfortran"' 'CC=${gfortran}/bin/gfortran'
++    substituteInPlace $out/bin/mpicc --replace 'CC="gcc"' 'CC=${stdenv.cc}/bin/cc'
++    substituteInPlace $out/bin/mpicxx --replace 'CXX="g++"' 'CXX=${stdenv.cc}/bin/c++'
++    substituteInPlace $out/bin/mpifort --replace 'FC="gfortran"' 'FC=${gfortran}/bin/gfortran'
+   '';
+ 
+   enableParallelBuilding = true;
