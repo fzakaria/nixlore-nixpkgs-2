@@ -1,40 +1,33 @@
-From: "mupdt" <25388474+mupdt@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.grafana: 1.5.0 -> 1.10.0
-Date: Tue, 08 Jun 2021 15:10:42 +0000
-Message-ID: <126217.patch.a5d51a575cf6@nixpkgs.nixlore.dev>
-In-Reply-To: <126217@nixpkgs.nixlore.dev>
-References: <126217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 7.5.7 -> 8.0.0
+Date: Tue, 08 Jun 2021 15:11:04 +0000
+Message-ID: <126218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126217/commits/a5d51a575cf6392b06bcab001c35149f09fc39c4
-X-GitHub-Login: mupdt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126218
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cluster/terraform-providers/providers.json         | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 252b6272703e..0fe5b452ffc8 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -378,11 +378,13 @@
-     "version": "3.47.0"
-   },
-   "grafana": {
--    "owner": "terraform-providers",
-+    "owner": "grafana",
-+    "provider-source-address": "registry.terraform.io/grafana/grafana",
-     "repo": "terraform-provider-grafana",
--    "rev": "v1.5.0",
--    "sha256": "0zy3bqgpxymp2zygaxzllk1ysdankwxa1sy1djfgr4fs2nlggkwi",
--    "version": "1.5.0"
-+    "rev": "v1.10.0",
-+    "sha256": "0q3j30q1zxpdm0fmda3ivnl754q2p61xn9l30l0a3n0r5b25w8pk",
-+    "vendorSha256": null,
-+    "version": "1.10.0"
-   },
-   "gridscale": {
-     "owner": "terraform-providers",
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126218
+base-commit: 73125980f8d8c52be26edfe60191bf7b240e5610
