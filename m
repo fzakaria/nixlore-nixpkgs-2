@@ -1,27 +1,31 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: convert assertions and warnings section to CommonMark
-Date: Tue, 08 Jun 2021 02:58:05 +0000
-Message-ID: <125604.rc647074200@nixpkgs.nixlore.dev>
-In-Reply-To: <125604.rc646219166@nixpkgs.nixlore.dev>
-References: <125604@nixpkgs.nixlore.dev> <125604.rc646219166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] doc/manual/stdenv: improve cmake documentation
+Date: Tue, 08 Jun 2021 03:01:46 +0000
+Message-ID: <126032.rc647075395@nixpkgs.nixlore.dev>
+In-Reply-To: <126032.patch.d0644c2bee4a@nixpkgs.nixlore.dev>
+References: <126032@nixpkgs.nixlore.dev> <126032.patch.d0644c2bee4a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125604#discussion_r647074200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126032#discussion_r647075395
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/from_md/development/assertions.section.xml b/nixos/doc/manual/from_md/development/assertions.section.xml
-> @@ -0,0 +1,58 @@
+> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+> @@ -1057,7 +1057,55 @@ The `validatePkgConfig` hook validates all pkg-config (`.pc`) files in a package
 > [...]
-> +      This example, extracted from the
-> +      <link xlink:href="https://github.com/NixOS/nixpkgs/blob/release-17.09/nixos/modules/services/logging/syslogd.nix"><literal>syslogd</literal>
-> +      module</link> shows how to use <literal>assertions</literal>.
-> +      Since there can only be one active syslog daemon at a time, an
-> +      assertion is useful to prevent such a broken system from being
-> +      built.
-> +    </para>
-> +    <programlisting language="bash">
+> +##### cmakeFlagsArray
+> +
+> +Flag array passed to cmake. `cmakeFlagsArray = [ "-DBUILD_SHARED_LIB=ON" "-DENABLE_LTO=ON" ];`
+> +
+> +::: note
+> +::: title
+> +Caution with whitespace
+> +:::
 
-Let's do that as a separate PR.
+Is this nested admonition supported, @jtojnar? 
+I think this is the way to change it, but I haven't tested it:
+```suggestion
+# Caution with whitespace
+```
