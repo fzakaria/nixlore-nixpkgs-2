@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 389-base: Add CVE-2021-3514
-Date: Tue, 08 Jun 2021 12:02:48 +0000
-Message-ID: <126193.c856704261@nixpkgs.nixlore.dev>
-In-Reply-To: <126193@nixpkgs.nixlore.dev>
-References: <126193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tests.writers: give all test derivations unique names
+Date: Tue, 08 Jun 2021 12:05:31 +0000
+Message-ID: <126188.c856706062@nixpkgs.nixlore.dev>
+In-Reply-To: <126188@nixpkgs.nixlore.dev>
+References: <126188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126193#issuecomment-856704261
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126188#issuecomment-856706062
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The process '/usr/bin/git' failed with exit code 1
+@ofborg build tests.writers
