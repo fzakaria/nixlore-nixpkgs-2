@@ -1,19 +1,36 @@
-From: "musfay" <musfay@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentabletdriver: 0.5.3.1 -> 0.5.3.2
-Date: Tue, 08 Jun 2021 06:51:27 +0000
-Message-ID: <126134.c856502998@nixpkgs.nixlore.dev>
-In-Reply-To: <126134@nixpkgs.nixlore.dev>
-References: <126134@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor-browser-bundle-bin: pname="tor-browser" to make `nix run` work
+Date: Tue, 08 Jun 2021 06:58:26 +0000
+Message-ID: <126164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126134#issuecomment-856502998
-X-GitHub-Login: musfay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126164
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126134` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Changing `pname` from `"tor-browser-bundle-bin"` to `tor-browser` enable users run it directly with
+```console
+$ nix run nixpkgs#tor-browser
+```
+###### Things done
 
-  1 package built:
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- opentabletdriver
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126164
+base-commit: c5bff358e90389c33ce3cfb23facc5e660fe82b8
