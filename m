@@ -1,52 +1,38 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] agate: 3.0.3 -> 3.1.0
-Date: Tue, 08 Jun 2021 13:50:17 +0000
-Message-ID: <126209.patch.3fd62910383a@nixpkgs.nixlore.dev>
-In-Reply-To: <126209@nixpkgs.nixlore.dev>
-References: <126209@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.wide-word: unbreak
+Date: Tue, 08 Jun 2021 13:51:20 +0000
+Message-ID: <126210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126209/commits/3fd62910383a19fc910a38ea6ba9c3b35f9ed9c6
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126210
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/gemini/agate/default.nix | 13 +++----------
- 1 file changed, 3 insertions(+), 10 deletions(-)
+tests added breaking constraints
 
-diff --git a/pkgs/servers/gemini/agate/default.nix b/pkgs/servers/gemini/agate/default.nix
-index 5585926da581..faaef53f164e 100644
---- a/pkgs/servers/gemini/agate/default.nix
-+++ b/pkgs/servers/gemini/agate/default.nix
-@@ -2,26 +2,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "agate";
--  version = "3.0.3";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "mbrubeck";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-0sh9OuX52kvhTt681uZesOUttrxH8ZMxn6mTILQDQuU=";
-+    sha256 = "sha256-miIMz4Lk4R5So96Ceqe1Fl5ozpf47qWq0GgtKFDDCCA=";
-   };
- 
--  cargoSha256 = "sha256-JBmSa2sc/eor0bCcIMhGGLmcJN+wCloP0Ao9DBybQbc=";
-+  cargoSha256 = "sha256-NZpqCl37dZUvXmn4Q1Pvbz3LSxk1s0s5x1CBO0POA/4=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [ libiconv Security ];
- 
--  checkFlags = [
--    # Username and Password use the same ports and causes collision
--    # https://github.com/mbrubeck/agate/issues/50
--    "--skip username"
--    "--skip password"
--  ];
--
-   doInstallCheck = true;
-   installCheckPhase = ''
-     runHook preInstallCheck
+What's the current thread to discuss haskell infra improvements ?
+I would like to be able to commit changes directly to master instead of haskell-updates and wonder if we could have some github runners to help in that regards.
+
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126210
+base-commit: 118b28a127c79dbae8c513742fbb17f300407a4b
