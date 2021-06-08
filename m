@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_agate:_3.0.3_=E2=86=92_3.1.0?=
-Date: Tue, 08 Jun 2021 20:54:09 +0000
-Message-ID: <126175.c857134475@nixpkgs.nixlore.dev>
-In-Reply-To: <126175@nixpkgs.nixlore.dev>
-References: <126175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unifi6: 6.1.71 -> 6.2.25
+Date: Tue, 08 Jun 2021 20:56:55 +0000
+Message-ID: <126122.r678993389@nixpkgs.nixlore.dev>
+In-Reply-To: <126122@nixpkgs.nixlore.dev>
+References: <126122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126175#issuecomment-857134475
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126122#pullrequestreview-678993389
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Builds happily, nixos x86_64 and macos 10.15.
+Approved.
+
+Reviewed-by: Patryk27 <Patryk27@users.noreply.github.com>
