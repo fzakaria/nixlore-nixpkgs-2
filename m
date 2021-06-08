@@ -1,35 +1,35 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zchunk: 1.1.9 -> 1.1.11
-Date: Tue, 08 Jun 2021 04:58:35 +0000
-Message-ID: <126146.rc647110710@nixpkgs.nixlore.dev>
-In-Reply-To: <126146.rc647084473@nixpkgs.nixlore.dev>
-References: <126146@nixpkgs.nixlore.dev> <126146.rc647084473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/btrfs: handle new checksum types in initrd
+Date: Tue, 08 Jun 2021 04:58:46 +0000
+Message-ID: <126158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126146#discussion_r647110710
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126158
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/zchunk/default.nix b/pkgs/development/libraries/zchunk/default.nix
-> @@ -11,15 +11,15 @@
-> [...]
->    outputs = [ "out" "lib" "dev" ];
->  
->    src = fetchFromGitHub {
->      owner = "zchunk";
->      repo = pname;
->      rev = version;
-> -    hash = "sha256-MqnHtqOjLl6R5GZ4f2UX1iLoO9FUT2IfZlSN58wW8JA=";
-> +    sha256 = "1x7nrrhcafml6sgqr5h73v3hlcyq2275npngik4j6kr7wlj9dsmg";
 
-For all intents and purposes, they are interchangeable.
+###### Motivation for this change
+Can't mount a root formatted with those otherwise
 
-`hash` parameter allows other hash formats besides SHA256, therefore it is future-proof.
-Nonetheless, there is no difference between using `sha256` and `hash` (except some minor annoyances).
+###### Things done
 
-On the other hand, some legacy fetchers, like `fetchgit, fetchsvn` &c, weren't updated yet. But they are rarely used, the chance you will come across one of them is small. Just use `hash` and be happy.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-About the SRI format, `sha256-<crazy string>=`, it is just a new format for sharing hashes. The new `nixUnstable` tools use it by default.
-As far as I remember, this format can be used in any place a hash is required (including fetchers and some special builders).
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126158
+base-commit: f210479f20e15fd83facffa8f0639870a78ab11c
