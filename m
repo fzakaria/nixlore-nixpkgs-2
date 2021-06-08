@@ -1,42 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shattered-pixel-dungeon: 0.9.2b -> 0.9.3
-Date: Tue, 08 Jun 2021 15:17:39 +0000
-Message-ID: <126215.c856862239@nixpkgs.nixlore.dev>
-In-Reply-To: <126215@nixpkgs.nixlore.dev>
-References: <126215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] survex: init at 1.2.44
+Date: Tue, 08 Jun 2021 15:18:58 +0000
+Message-ID: <126145.rc647546727@nixpkgs.nixlore.dev>
+In-Reply-To: <126145.rc647282699@nixpkgs.nixlore.dev>
+References: <126145@nixpkgs.nixlore.dev> <126145.rc647282699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126215#issuecomment-856862239
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126145#discussion_r647546727
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126215` at 9306fb9f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/survex/default.nix b/pkgs/applications/misc/survex/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ docbook5 x11 libGL libGLU docbook2x autoreconfHook pkg-config wxGTK30-gtk3 ffmpeg proj python (perl532.withPackages (perlPackages: with perlPackages; [ LocalePO ] )) ];
+> +
+> +  src = builtins.fetchGit {
+> +    url = "git://git.survex.com/survex";
+> +    rev = "38bc41554efda8c15494ca44e5fc17c8146a077f";
+> +    ref = "refs/tags/${version}";
+> +  };
 
-  1 package built successfully:
-
-- shattered-pixel-dungeon
-
-  2 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/games/shattered-pixel-dungeon/default.nix:68:3:
-```
-   |
-68 |   installPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/games/shattered-pixel-dungeon/default.nix:59:3:
-```
-   |
-59 |   buildPhase = ''
-   |   ^
-```
+It is an official mirror, yes.
