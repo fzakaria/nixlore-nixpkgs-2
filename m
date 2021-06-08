@@ -1,15 +1,16 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.cairo2: 0.6.1 -> 0.6.2
-Date: Tue, 08 Jun 2021 05:07:07 +0000
-Message-ID: <125841.merged.1623128827@nixpkgs.nixlore.dev>
-In-Reply-To: <125841@nixpkgs.nixlore.dev>
-References: <125841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pleroma: init at 2.3.50
+Date: Tue, 08 Jun 2021 05:28:55 +0000
+Message-ID: <125934.c856454239@nixpkgs.nixlore.dev>
+In-Reply-To: <125934@nixpkgs.nixlore.dev>
+References: <125934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125841
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125934#issuecomment-856454239
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea8ebdb04473b0e3f68e674503f962cdd255b7e2.
+Also very random question. Did you try running that already for a little bit?
+I had some weird error on app I'm running using Tesla as well when I upgraded to erlang24. Some http request failing with the `:nxdomain` error. Wondering if you saw the same. If you did not, no worries.
