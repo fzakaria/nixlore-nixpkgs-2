@@ -1,37 +1,15 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steamPackages.steam-runtime: 0.20210317.0 -> 0.20210527.0
-Date: Tue, 08 Jun 2021 02:55:37 +0000
-Message-ID: <126148.patch.35f8de4d628a@nixpkgs.nixlore.dev>
-In-Reply-To: <126148@nixpkgs.nixlore.dev>
-References: <126148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] i3-balance-workspace: 1.8.3 -> 1.8.4
+Date: Tue, 08 Jun 2021 03:02:22 +0000
+Message-ID: <126068.merged.1623121342@nixpkgs.nixlore.dev>
+In-Reply-To: <126068@nixpkgs.nixlore.dev>
+References: <126068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126148/commits/35f8de4d628ad855fb9d8b725a26fc872ecf1420
-X-GitHub-Login: davidak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126068
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2033f37fb284bd55159ea1650aa93a635caaffb3)
----
- pkgs/games/steam/runtime.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/steam/runtime.nix b/pkgs/games/steam/runtime.nix
-index 4f373b9be30f..94bcd6211c7f 100644
---- a/pkgs/games/steam/runtime.nix
-+++ b/pkgs/games/steam/runtime.nix
-@@ -4,11 +4,11 @@ stdenv.mkDerivation rec {
- 
-   name = "steam-runtime";
-   # from https://repo.steampowered.com/steamrt-images-scout/snapshots/
--  version = "0.20200720.0";
-+  version = "0.20210527.0";
- 
-   src = fetchurl {
-     url = "https://repo.steampowered.com/steamrt-images-scout/snapshots/${version}/steam-runtime.tar.xz";
--    sha256 = "03qdlr1xk84jb4c60ilis00vjhj70bxc0bbgk5g5b1883l2frljd";
-+    sha256 = "1880d1byn265w0vy5p98d8w8virnbywj707ydybj7rixhid2gzdc";
-     name = "scout-runtime-${version}.tar.gz";
-   };
- 
+Merged into master as 4cbe74ea209a8a5ce1e6941bd130dfe81689132b.
