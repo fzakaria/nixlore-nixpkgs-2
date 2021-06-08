@@ -1,42 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpg-tui: 0.3.0 -> 0.4.0
-Date: Tue, 08 Jun 2021 04:34:49 +0000
-Message-ID: <126157.patch.91953dbf607b@nixpkgs.nixlore.dev>
-In-Reply-To: <126157@nixpkgs.nixlore.dev>
-References: <126157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zchunk: 1.1.9 -> 1.1.11
+Date: Tue, 08 Jun 2021 04:58:35 +0000
+Message-ID: <126146.rc647110710@nixpkgs.nixlore.dev>
+In-Reply-To: <126146.rc647084473@nixpkgs.nixlore.dev>
+References: <126146@nixpkgs.nixlore.dev> <126146.rc647084473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126157/commits/91953dbf607bee5508c8de785f42e01fe7339346
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126146#discussion_r647110710
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/gpg-tui/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/libraries/zchunk/default.nix b/pkgs/development/libraries/zchunk/default.nix
+> @@ -11,15 +11,15 @@
+> [...]
+>    outputs = [ "out" "lib" "dev" ];
+>  
+>    src = fetchFromGitHub {
+>      owner = "zchunk";
+>      repo = pname;
+>      rev = version;
+> -    hash = "sha256-MqnHtqOjLl6R5GZ4f2UX1iLoO9FUT2IfZlSN58wW8JA=";
+> +    sha256 = "1x7nrrhcafml6sgqr5h73v3hlcyq2275npngik4j6kr7wlj9dsmg";
 
-diff --git a/pkgs/tools/security/gpg-tui/default.nix b/pkgs/tools/security/gpg-tui/default.nix
-index 756dff04c918..8b45a675b1fa 100644
---- a/pkgs/tools/security/gpg-tui/default.nix
-+++ b/pkgs/tools/security/gpg-tui/default.nix
-@@ -9,16 +9,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gpg-tui";
--  version = "0.3.0";
-+  version = "0.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "orhun";
-     repo = "gpg-tui";
-     rev = "v${version}";
--    sha256 = "sha256-5vhFgJZY1yaYFPS2qvrYGX3xyT0PbRKW2jmR4gz12Co=";
-+    sha256 = "sha256-5noaBfOpUck8+FQQDohKfThN3jJ9ogvZ8iMdySlwENE=";
-   };
- 
--  cargoSha256 = "sha256-g38L/FgqAsFh/ECZnNkJVCC/44z5VW3WK8mgIEEy7BQ=";
-+  cargoSha256 = "sha256-OMbyoAVKnnLbFSO7gqxjBXmIjJg4K2ioE0ClYu9UyW4=";
- 
-   nativeBuildInputs = [
-     gpgme # for gpgme-config
+For all intents and purposes, they are interchangeable.
+
+`hash` parameter allows other hash formats besides SHA256, therefore it is future-proof.
+Nonetheless, there is no difference between using `sha256` and `hash` (except some minor annoyances).
+
+On the other hand, some legacy fetchers, like `fetchgit, fetchsvn` &c, weren't updated yet. But they are rarely used, the chance you will come across one of them is small. Just use `hash` and be happy.
+
+About the SRI format, `sha256-<crazy string>=`, it is just a new format for sharing hashes. The new `nixUnstable` tools use it by default.
+As far as I remember, this format can be used in any place a hash is required (including fetchers and some special builders).
