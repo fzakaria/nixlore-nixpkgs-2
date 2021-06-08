@@ -1,34 +1,38 @@
-From: "bhankas" <bhankas@users.noreply.github.com>
+From: "Payas Relekar" <relekarpayas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Picard: 2.6.2 -> 2.6.3
-Date: Tue, 08 Jun 2021 15:48:15 +0000
-Message-ID: <126222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Picard: 2.6.2 -> 2.6.3
+Date: Tue, 08 Jun 2021 15:48:16 +0000
+Message-ID: <126222.patch.d8e656dbcf40@nixpkgs.nixlore.dev>
+In-Reply-To: <126222@nixpkgs.nixlore.dev>
+References: <126222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126222/commits/d8e656dbcf400a6249886e5e620a151b9b3d42f5
 X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Upstream package update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126222
-base-commit: 718c1fb6540bab84ecac22601bc84d8350b8c088
+ pkgs/applications/audio/picard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/audio/picard/default.nix b/pkgs/applications/audio/picard/default.nix
+index 28d0ae6f5f44..49aa0ba47147 100644
+--- a/pkgs/applications/audio/picard/default.nix
++++ b/pkgs/applications/audio/picard/default.nix
+@@ -18,13 +18,13 @@ let
+ in
+ pythonPackages.buildPythonApplication rec {
+   pname = "picard";
+-  version = "2.6.2";
++  version = "2.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "metabrainz";
+     repo = pname;
+     rev = "release-${version}";
+-    sha256 = "1dhkdzc3601rhg8pqljbv3dz7j0mx75brpfhlizhgwgv65qk3ifj";
++    sha256 = "sha256-bSqGgRXqHGjT+OYCEafsT/btVe+n91+L0kB8fnrywss=";
+   };
+ 
+   nativeBuildInputs = [ gettext qt5.wrapQtAppsHook qt5.qtbase ]
