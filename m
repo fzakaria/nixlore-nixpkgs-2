@@ -1,32 +1,38 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eid-mw: 5.0.21 -> 5.0.23
-Date: Tue, 08 Jun 2021 07:45:28 +0000
-Message-ID: <126169.c856539419@nixpkgs.nixlore.dev>
-In-Reply-To: <126169@nixpkgs.nixlore.dev>
-References: <126169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [20.09] dino: 0.1.0 -> 0.1.2
+Date: Tue, 08 Jun 2021 07:45:30 +0000
+Message-ID: <126172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126169#issuecomment-856539419
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126172
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126169` at 45096ecf run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Fixes nvd.nist.gov/vuln/detail/CVE-2021-33896. Port of https://github.com/NixOS/nixpkgs/pull/126115 .
 
-  1 package built successfully:
+Note: 20.09 is still using the 0.1.x dino lineage, we can't backport
+the unstable and 21.05 0.2.x fix, we have to port a fix.
 
-- eid-mw
+The libsignal patch landed in the upstream tree, we can drop the patch.
 
-  1 suggestion:
+###### Things done
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-`lgpl3` is a deprecated license, please check if project uses `lgpl3Plus` or `lgpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/security/eid-mw/default.nix:75:5:
-```
-   |
-75 |     license = licenses.lgpl3;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126172
+base-commit: 1a40a7254eaedb560b47096c7b1ae368ad716279
