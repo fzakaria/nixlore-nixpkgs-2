@@ -1,23 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "globin" <globin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: use nss without p11-kit
-Date: Tue, 08 Jun 2021 22:02:05 +0000
-Message-ID: <126271.rc647825646@nixpkgs.nixlore.dev>
-In-Reply-To: <126271.rc647821782@nixpkgs.nixlore.dev>
-References: <126271@nixpkgs.nixlore.dev> <126271.rc647821782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 7.5.7 -> 8.0.0
+Date: Tue, 08 Jun 2021 22:06:24 +0000
+Message-ID: <126218.c857206021@nixpkgs.nixlore.dev>
+In-Reply-To: <126218@nixpkgs.nixlore.dev>
+References: <126218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126271#discussion_r647825646
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126218#issuecomment-857206021
+X-GitHub-Login: globin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-> @@ -116,7 +116,7 @@ let
->                  then overrideCC stdenv llvmPackages.clangUseLLVM
->                  else stdenv;
->  
-> -  nss_pkg = if lib.versionOlder ffversion "83" then nss_3_53 else nss;
-> +  nss_pkg = if lib.versionOlder ffversion "83" then nss_3_53 else nss.override { useP11kit = false; };
-
-Yes, done.
+Why did you open this PR if you first apparently didn't even test and then later post that it doesn't build?
