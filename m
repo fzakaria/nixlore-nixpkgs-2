@@ -1,12 +1,12 @@
 From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] frr: init at 7.5.1
-Date: Tue, 08 Jun 2021 19:15:10 +0000
-Message-ID: <124506.rc647726225@nixpkgs.nixlore.dev>
+Date: Tue, 08 Jun 2021 19:22:02 +0000
+Message-ID: <124506.rc647730434@nixpkgs.nixlore.dev>
 In-Reply-To: <124506.rc646555752@nixpkgs.nixlore.dev>
 References: <124506@nixpkgs.nixlore.dev> <124506.rc646555752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124506#discussion_r647726225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124506#discussion_r647730434
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                Type = "forking";
 > +                PIDFile = "/run/frr/${daemon}.pid";
 
- I found `install -m 0755 -o frr -g frr -d /run/frr` in preStart, this is ugly, will convert this into RuntimeDir.
+Or maybe use upstream `frrinit.sh`. Or think about it.
