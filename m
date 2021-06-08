@@ -1,38 +1,31 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gcsfuse: 0.35.0 -> 0.35.1
-Date: Tue, 08 Jun 2021 03:33:37 +0000
-Message-ID: <126149.patch.ee63aff6918e@nixpkgs.nixlore.dev>
-In-Reply-To: <126149@nixpkgs.nixlore.dev>
-References: <126149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zchunk: 1.1.9 -> 1.1.11
+Date: Tue, 08 Jun 2021 03:36:54 +0000
+Message-ID: <126146.rc647085820@nixpkgs.nixlore.dev>
+In-Reply-To: <126146.rc647084473@nixpkgs.nixlore.dev>
+References: <126146@nixpkgs.nixlore.dev> <126146.rc647084473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126149/commits/ee63aff6918e40a264165f0c7b04e96eb5fec94d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126146#discussion_r647085820
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/gcsfuse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/zchunk/default.nix b/pkgs/development/libraries/zchunk/default.nix
+> @@ -11,15 +11,15 @@
+> [...]
+>    outputs = [ "out" "lib" "dev" ];
+>  
+>    src = fetchFromGitHub {
+>      owner = "zchunk";
+>      repo = pname;
+>      rev = version;
+> -    hash = "sha256-MqnHtqOjLl6R5GZ4f2UX1iLoO9FUT2IfZlSN58wW8JA=";
+> +    sha256 = "1x7nrrhcafml6sgqr5h73v3hlcyq2275npngik4j6kr7wlj9dsmg";
 
-diff --git a/pkgs/tools/filesystems/gcsfuse/default.nix b/pkgs/tools/filesystems/gcsfuse/default.nix
-index ee7f86760707..92d35338d180 100644
---- a/pkgs/tools/filesystems/gcsfuse/default.nix
-+++ b/pkgs/tools/filesystems/gcsfuse/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoPackage rec {
-   pname = "gcsfuse";
--  version = "0.35.0";
-+  version = "0.35.1";
- 
-   src = fetchFromGitHub {
-     owner = "googlecloudplatform";
-     repo = "gcsfuse";
-     rev = "v${version}";
--    sha256 = "sha256-GJ21Cqd/W/PocmN1p4OeeUdswhH7fSmAMiNTs0X3564=";
-+    sha256 = "sha256-A6vhdECKMq0kcR7mUTPu9F0N7gVj7tOg7UXeJ/gmbnM=";
-   };
- 
-   goPackagePath = "github.com/googlecloudplatform/gcsfuse";
+Hey @AndersonTorres!
+
+I tried to understand the whole "when to use hash and when to use sha256" by looking at [the manual for fetchfromgithub](https://nixos.org/manual/nixpkgs/stable/#fetchfromgithub) it just mentions 'sha256' as an argument.
+
+Why is hash preferred?
