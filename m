@@ -1,33 +1,74 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] quickjs: 2020-11-08 -> 2021-03-27, edbrowse: 3.7.7 -> 3.8.0
-Date: Tue, 08 Jun 2021 01:20:12 +0000
-Message-ID: <126140@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] quickjs: 2020-11-08 -> 2021-03-27
+Date: Tue, 08 Jun 2021 01:20:13 +0000
+Message-ID: <126140.patch.bab9dcdaac3b@nixpkgs.nixlore.dev>
+In-Reply-To: <126140@nixpkgs.nixlore.dev>
+References: <126140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126140
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126140/commits/bab9dcdaac3b3676e50e4cb1f97fdf786f402343
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126140
-base-commit: f210479f20e15fd83facffa8f0639870a78ab11c
+ .../interpreters/quickjs/default.nix          | 32 +++++++++++++++----
+ 1 file changed, 26 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/interpreters/quickjs/default.nix b/pkgs/development/interpreters/quickjs/default.nix
+index ac70a50eaa72..4bc0ec528a01 100644
+--- a/pkgs/development/interpreters/quickjs/default.nix
++++ b/pkgs/development/interpreters/quickjs/default.nix
+@@ -1,17 +1,37 @@
+-{ lib, stdenv, fetchurl }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, texinfo
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "quickjs";
+-  version = "2020-11-08";
++  version = "2021-03-27";
+ 
+-  src = fetchurl {
+-    url = "https://bellard.org/${pname}/${pname}-${version}.tar.xz";
+-    sha256 = "0yqqcjxi3cqagw184mqrxpvqg486x7c233r3cp9mxachngd6779f";
++  src = fetchFromGitHub {
++    owner = "bellard";
++    repo = pname;
++    rev = "b5e62895c619d4ffc75c9d822c8d85f1ece77e5b";
++    hash = "sha256-VMaxVVQuJ3DAwYrC14uJqlRBg0//ugYvtyhOXsTUbCA=";
+   };
+ 
+   makeFlags = [ "prefix=${placeholder "out"}" ];
+   enableParallelBuilding = true;
+ 
++  nativeBuildInputs = [
++    texinfo
++  ];
++
++  postBuild = ''
++    (cd doc
++     makeinfo *texi)
++  '';
++
++  postInstall = ''
++    (cd doc
++     install -Dt $out/share/doc *texi *info)
++  '';
++
+   doInstallCheck = true;
+   installCheckPhase = ''
+     PATH="$out/bin:$PATH"
+@@ -32,7 +52,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "A small and embeddable Javascript engine";
+     homepage = "https://bellard.org/quickjs/";
+-    maintainers = with maintainers; [ stesie ];
++    maintainers = with maintainers; [ stesie AndersonTorres ];
+     platforms = platforms.linux;
+     license = licenses.mit;
+   };
