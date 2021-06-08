@@ -1,81 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.python-slugify: 4.0.1 -> 5.0.2
-Date: Tue, 08 Jun 2021 19:36:43 +0000
-Message-ID: <126255.patch.255e90f767c3@nixpkgs.nixlore.dev>
-In-Reply-To: <126255@nixpkgs.nixlore.dev>
-References: <126255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] sbt: 1.5.1 -> 1.5.3
+Date: Tue, 08 Jun 2021 19:37:58 +0000
+Message-ID: <126237.c857053924@nixpkgs.nixlore.dev>
+In-Reply-To: <126237@nixpkgs.nixlore.dev>
+References: <126237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126255/commits/255e90f767c31b5bf1f8c02ef5969da3cdac4999
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126237#issuecomment-857053924
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/python-slugify/default.nix | 51 ++++++++++++-------
- 1 file changed, 33 insertions(+), 18 deletions(-)
+Result of `nixpkgs-review pr 126237` at 3b8a94b6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/python-slugify/default.nix b/pkgs/development/python-modules/python-slugify/default.nix
-index fd488f4be9d3..14d15df16f68 100644
---- a/pkgs/development/python-modules/python-slugify/default.nix
-+++ b/pkgs/development/python-modules/python-slugify/default.nix
-@@ -1,25 +1,40 @@
--{ lib, fetchPypi, buildPythonPackage, python, text-unidecode }:
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, pytestCheckHook
-+, python
-+, pythonOlder
-+, text-unidecode
-+, unidecode
-+}:
- 
- buildPythonPackage rec {
--    pname = "python-slugify";
--    version = "4.0.1";
-+  pname = "python-slugify";
-+  version = "5.0.2";
-+  disabled = pythonOlder "3.6";
- 
--    src = fetchPypi {
--      inherit pname version;
--      sha256 = "69a517766e00c1268e5bbfc0d010a0a8508de0b18d30ad5a1ff357f8ae724270";
--    };
-+  src = fetchPypi {
-+    inherit pname version;
-+    sha256 = "sha256-8TODoLn8vmSaGJK5yOtPjqsdbYS4S7emJDF6+pgVnKs=";
-+  };
- 
--    propagatedBuildInputs = [ text-unidecode ];
-+  propagatedBuildInputs = [
-+    text-unidecode
-+    unidecode
-+  ];
- 
--    checkPhase = ''
--      ${python.interpreter} test.py
--    '';
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
--    meta = with lib; {
--      homepage = "https://github.com/un33k/python-slugify";
--      description = "A Python Slugify application that handles Unicode";
--      license = licenses.mit;
--      platforms = platforms.all;
--      maintainers = with maintainers; [ vrthra ];
--    };
-+  pytestFlagsArray = [ "test.py" ];
-+
-+  pythonImportsCheck = [ "slugify" ];
-+
-+  meta = with lib; {
-+    description = "Python Slugify application that handles Unicode";
-+    homepage = "https://github.com/un33k/python-slugify";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ vrthra ];
-+  };
- }
+  1 package failed to build:
+
+- sbt-with-scala-native <https://gist.github.com/3e0a3970b13d56cff9cd40cfc062f4e9>
+
+  1 package built successfully:
+
+- sbt (simpleBuildTool)
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 126237` at 3b8a94b6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- sbt (simpleBuildTool)
+- sbt-with-scala-native
