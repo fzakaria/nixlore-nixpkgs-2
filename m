@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] discord-canary: 0.0.123 -> 0.0.124
-Date: Tue, 08 Jun 2021 15:08:55 +0000
-Message-ID: <125899.merged.1623164935@nixpkgs.nixlore.dev>
-In-Reply-To: <125899@nixpkgs.nixlore.dev>
-References: <125899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-velbus: 2.1.2 -> 2.1.4
+Date: Tue, 08 Jun 2021 15:15:32 +0000
+Message-ID: <125935.c856860410@nixpkgs.nixlore.dev>
+In-Reply-To: <125935@nixpkgs.nixlore.dev>
+References: <125935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125899
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125935#issuecomment-856860410
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 3d04c4066f84c40bcc32746c735308d58b7e04b8.
+It's fine with 64 threads :smile:
