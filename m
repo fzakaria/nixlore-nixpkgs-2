@@ -1,41 +1,17 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "higebu" <higebu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/btrfs: handle new checksum types in initrd
-Date: Tue, 08 Jun 2021 04:58:47 +0000
-Message-ID: <126158.patch.e85f2f43bda6@nixpkgs.nixlore.dev>
-In-Reply-To: <126158@nixpkgs.nixlore.dev>
-References: <126158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gobgp: 2.27.0 -> 2.28.0
+Date: Tue, 08 Jun 2021 05:14:19 +0000
+Message-ID: <126153.r678092992@nixpkgs.nixlore.dev>
+In-Reply-To: <126153@nixpkgs.nixlore.dev>
+References: <126153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126158/commits/e85f2f43bda6e0fe245005b710091f854a7f0200
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126153#pullrequestreview-678092992
+X-GitHub-Login: higebu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't mount a root formatted with those otherwise
----
- nixos/modules/tasks/filesystems/btrfs.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/tasks/filesystems/btrfs.nix b/nixos/modules/tasks/filesystems/btrfs.nix
-index c0ff28039b16..ae1dab5b8d8d 100644
---- a/nixos/modules/tasks/filesystems/btrfs.nix
-+++ b/nixos/modules/tasks/filesystems/btrfs.nix
-@@ -55,7 +55,16 @@ in
-     (mkIf enableBtrfs {
-       system.fsPackages = [ pkgs.btrfs-progs ];
- 
--      boot.initrd.kernelModules = mkIf inInitrd [ "btrfs" "crc32c" ];
-+      boot.initrd.kernelModules = mkIf inInitrd [ "btrfs" ];
-+      boot.initrd.availableKernelModules = mkIf inInitrd (
-+        [ "crc32c" ]
-+        ++ optionals (config.boot.kernelPackages.kernel.kernelAtLeast "5.5") [
-+          # Needed for mounting filesystems with new checksums
-+          "xxhash_generic"
-+          "blake2b_generic"
-+          "sha256_generic" # Should be baked into our kernel, just to be sure
-+        ]
-+      );
- 
-       boot.initrd.extraUtilsCommands = mkIf inInitrd
-       ''
+Reviewed-by: higebu <higebu@users.noreply.github.com>
