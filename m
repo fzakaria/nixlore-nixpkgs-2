@@ -1,27 +1,17 @@
-From: "ribose-jeffreylau" <ribose-jeffreylau@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rnp: init at 0.15.1
-Date: Mon, 07 Jun 2021 05:34:41 +0000
-Message-ID: <118744.rc646282238@nixpkgs.nixlore.dev>
-In-Reply-To: <118744.rc646047090@nixpkgs.nixlore.dev>
-References: <118744@nixpkgs.nixlore.dev> <118744.rc646047090@nixpkgs.nixlore.dev>
+Subject: Re: Notifications and other popups are treated like "normal" windows on Plasma Wayland
+Date: Tue, 08 Jun 2021 08:34:12 +0000
+Message-ID: <118650.c856574252@nixpkgs.nixlore.dev>
+In-Reply-To: <118650@nixpkgs.nixlore.dev>
+References: <118650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118744#discussion_r646282238
-X-GitHub-Login: ribose-jeffreylau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118650#issuecomment-856574252
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/rnp/default.nix b/pkgs/tools/security/rnp/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "rnpgp";
-> +    repo = "rnp";
-> +    rev = "v${version}";
-> +    sha256 = "1l7y99rcss5w24lil6nqwr0dzh2jvq0qxmdvq7j5yx3fdssd5xsv";
-> +  };
-> +
-> +  buildInputs = [ zlib bzip2 json_c botan2 gtest python3 gnupg ];
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks for the suggestion.  I tried moving `gtest` to `checkInputs` but `buildPhase` would fail.  Since it is a build-time dependency, I've decided to move it to `nativeBuildInputs` instead.
+https://discourse.nixos.org/t/plasma-wayland-session-not-available-from-sddm/13447/3
