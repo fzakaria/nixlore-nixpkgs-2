@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/doc: convert boot problems section to CommonMark
-Date: Tue, 08 Jun 2021 03:15:17 +0000
-Message-ID: <125608.rc647079578@nixpkgs.nixlore.dev>
-In-Reply-To: <125608.rc646218561@nixpkgs.nixlore.dev>
-References: <125608@nixpkgs.nixlore.dev> <125608.rc646218561@nixpkgs.nixlore.dev>
+Date: Tue, 08 Jun 2021 03:15:24 +0000
+Message-ID: <125608.rc647079610@nixpkgs.nixlore.dev>
+In-Reply-To: <125608.rc646218695@nixpkgs.nixlore.dev>
+References: <125608@nixpkgs.nixlore.dev> <125608.rc646218695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125608#discussion_r647079578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125608#discussion_r647079610
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,37 @@
 > [...]
 > +
-> +: Boot into rescue mode (a.k.a. single user mode). This will cause systemd to start nothing but the unit `rescue.target`, which runs `sulogin` to prompt for the root password and start a root login shell. Exiting the shell causes the system to continue with the normal boot process.
+> +`boot.debug1devices`
 > +
-> +`systemd.log_level=debug systemd.log_target=console`
+> +: Like `boot.debug1`, but runs stage1 until kernel modules are loaded and device nodes are created. This may help with e.g. making the keyboard work.
 > +
-> +: Make systemd very verbose and send log messages to the console instead of the journal.
+> +`boot.debug1mounts`
 > +
-> +: For more parameters recognised by systemd, see systemd(1).
+> +: Like `boot.debug1` or `boot.debug1devices`, but runs stage1 until all filesystems that are mounted during initrd are mounted (see [neededForBoot](options.html#opt-fileSystems._name_.neededForBoot)). As a motivating example, this could be useful if you've forgotten to set [neededForBoot](options.html#opt-fileSystems._name_.neededForBoot) on a file system.
 
-I merged into one definition.
+Great, fixed!
