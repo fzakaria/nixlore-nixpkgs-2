@@ -1,15 +1,19 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fcitx5*: bump fcitx5 packages
-Date: Tue, 08 Jun 2021 19:53:53 +0000
-Message-ID: <126093.merged.1623182033@nixpkgs.nixlore.dev>
-In-Reply-To: <126093@nixpkgs.nixlore.dev>
-References: <126093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tektoncd-cli: 0.18.0 -> 0.19.0
+Date: Tue, 08 Jun 2021 19:54:16 +0000
+Message-ID: <126256.c857069069@nixpkgs.nixlore.dev>
+In-Reply-To: <126256@nixpkgs.nixlore.dev>
+References: <126256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126093
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126256#issuecomment-857069069
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6608fbb1adc171bc1a9f9414a5e2cb1b479973a.
+Result of `nixpkgs-review pr 126256` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- tektoncd-cli
