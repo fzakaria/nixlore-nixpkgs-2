@@ -1,31 +1,27 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc/manual/stdenv: improve cmake documentation
-Date: Tue, 08 Jun 2021 03:01:46 +0000
-Message-ID: <126032.rc647075395@nixpkgs.nixlore.dev>
-In-Reply-To: <126032.patch.d0644c2bee4a@nixpkgs.nixlore.dev>
-References: <126032@nixpkgs.nixlore.dev> <126032.patch.d0644c2bee4a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: convert boot problems section to CommonMark
+Date: Tue, 08 Jun 2021 03:06:13 +0000
+Message-ID: <125608.rc647076749@nixpkgs.nixlore.dev>
+In-Reply-To: <125608.rc646218561@nixpkgs.nixlore.dev>
+References: <125608@nixpkgs.nixlore.dev> <125608.rc646218561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126032#discussion_r647075395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125608#discussion_r647076749
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-> @@ -1057,7 +1057,55 @@ The `validatePkgConfig` hook validates all pkg-config (`.pc`) files in a package
+> diff --git a/nixos/doc/manual/administration/boot-problems.section.md b/nixos/doc/manual/administration/boot-problems.section.md
+> @@ -0,0 +1,37 @@
 > [...]
-> +##### cmakeFlagsArray
 > +
-> +Flag array passed to cmake. `cmakeFlagsArray = [ "-DBUILD_SHARED_LIB=ON" "-DENABLE_LTO=ON" ];`
+> +: Boot into rescue mode (a.k.a. single user mode). This will cause systemd to start nothing but the unit `rescue.target`, which runs `sulogin` to prompt for the root password and start a root login shell. Exiting the shell causes the system to continue with the normal boot process.
 > +
-> +::: note
-> +::: title
-> +Caution with whitespace
-> +:::
+> +`systemd.log_level=debug systemd.log_target=console`
+> +
+> +: Make systemd very verbose and send log messages to the console instead of the journal.
+> +
+> +: For more parameters recognised by systemd, see systemd(1).
 
-Is this nested admonition supported, @jtojnar? 
-I think this is the way to change it, but I haven't tested it:
-```suggestion
-# Caution with whitespace
-```
+I know what I have doesn't match the original, but I feel like this paragraph only applies to that systemd item, not the rest of the text.
