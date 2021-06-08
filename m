@@ -1,36 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.snitun: 0.21.0 -> 0.27.0
-Date: Tue, 08 Jun 2021 23:04:06 +0000
-Message-ID: <126279@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.hass-nabucasa: allow later snitun releases
+Date: Tue, 08 Jun 2021 23:04:07 +0000
+Message-ID: <126279.patch.96af64292ae3@nixpkgs.nixlore.dev>
+In-Reply-To: <126279@nixpkgs.nixlore.dev>
+References: <126279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126279
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126279/commits/96af64292ae353975851cb8fb2370c2ddea6e4a7
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.27.0
-
-Change log: https://github.com/NabuCasa/snitun/releases/tag/0.27.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126279
-base-commit: 38a0226d57cfbbedbcf813ef9c29049f525c78aa
+ .../python-modules/hass-nabucasa/default.nix         | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index 1abd9648e952..f69f140017e0 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -24,10 +24,6 @@ buildPythonPackage rec {
+     sha256 = "sha256-eQdbAQRKqnJGxnSTkk3gld9TX9MpP3J8LFNYH6peVIY=";
+   };
+ 
+-  postPatch = ''
+-    sed -i 's/"acme.*"/"acme"/' setup.py
+-  '';
+-
+   propagatedBuildInputs = [
+     acme
+     aiohttp
+@@ -44,11 +40,17 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  postPatch = ''
++    sed -i 's/"acme.*"/"acme"/' setup.py
++    substituteInPlace setup.py \
++      --replace "snitun==" "snitun>="
++  '';
++
+   pythonImportsCheck = [ "hass_nabucasa" ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/NabuCasa/hass-nabucasa";
+-    description = "Home Assistant cloud integration by Nabu Casa, inc.";
++    description = "Python module for the Home Assistant cloud integration";
+     license = licenses.gpl3Only;
+     maintainers = with maintainers; [ Scriptkiddi ];
+   };
