@@ -1,27 +1,17 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] survex: init at 1.2.44
-Date: Tue, 08 Jun 2021 15:50:38 +0000
-Message-ID: <126145.rc647575388@nixpkgs.nixlore.dev>
-In-Reply-To: <126145.rc647222041@nixpkgs.nixlore.dev>
-References: <126145@nixpkgs.nixlore.dev> <126145.rc647222041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steam/fhsenv: add pipewire as hard requirement
+Date: Tue, 08 Jun 2021 15:51:13 +0000
+Message-ID: <126142.c856888954@nixpkgs.nixlore.dev>
+In-Reply-To: <126142@nixpkgs.nixlore.dev>
+References: <126142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126145#discussion_r647575388
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126142#issuecomment-856888954
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/survex/default.nix b/pkgs/applications/misc/survex/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +, docbook5
-> +}:
-> +
-> +stdenv.mkDerivation rec {
-> +  pname = "survex";
-> +  version = "1.2.44";
-> +
-> +  nativeBuildInputs = [ docbook5 x11 libGL libGLU docbook2x autoreconfHook pkg-config wxGTK30-gtk3 ffmpeg proj python (perl532.withPackages (perlPackages: with perlPackages; [ LocalePO ] )) ];
+going to merge this, as the only downside is a slightly larger closure.
 
-How's this look? e1f89e528cf
+And for people already using pipewire, there's likely to be no additional cost.
