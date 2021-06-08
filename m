@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] make-wrapper: prevent duplicate path entries
-Date: Sun, 06 Jun 2021 18:57:27 +0000
-Message-ID: <104665.c855445318@nixpkgs.nixlore.dev>
-In-Reply-To: <104665@nixpkgs.nixlore.dev>
-References: <104665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgresql: Support include directives
+Date: Tue, 08 Jun 2021 07:02:26 +0000
+Message-ID: <104790.closed.1623135746@nixpkgs.nixlore.dev>
+In-Reply-To: <104790@nixpkgs.nixlore.dev>
+References: <104790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104665#issuecomment-855445318
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104790
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Closed without merging.
