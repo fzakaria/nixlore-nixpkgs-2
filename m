@@ -1,15 +1,18 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] phpPackages.composer: 2.1.1 -> 2.1.2
-Date: Tue, 08 Jun 2021 11:52:27 +0000
-Message-ID: <126194.merged.1623153147@nixpkgs.nixlore.dev>
-In-Reply-To: <126194@nixpkgs.nixlore.dev>
-References: <126194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-20.09] 389-base: Add CVE-2021-3514
+Date: Tue, 08 Jun 2021 11:54:24 +0000
+Message-ID: <126196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126194
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126196
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 541e7d51c5e3d113f870c33670cf3bc421ff5984.
+# Description
+Backport of #126193 to `release-20.09`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126196
+base-commit: 9d68c7e8da3406bff7a7ac0205b4b61736f45263
