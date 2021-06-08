@@ -1,46 +1,40 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpPackages.composer: 2.1.1 -> 2.1.2
-Date: Tue, 08 Jun 2021 06:50:33 +0000
-Message-ID: <126163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpPackages.composer: 2.1.1 -> 2.1.2
+Date: Tue, 08 Jun 2021 06:50:34 +0000
+Message-ID: <126163.patch.b30d8c49e83a@nixpkgs.nixlore.dev>
+In-Reply-To: <126163@nixpkgs.nixlore.dev>
+References: <126163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126163/commits/b30d8c49e83aab896aa7468aa9585f50f4877c63
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/composer/composer/releases/tag/2.1.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- adminer
-- bookstack
-- php74Packages.composer
-- php74Packages.php-parallel-lint
-- php80Packages.composer
-- php80Packages.php-parallel-lint
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126163
-base-commit: c5bff358e90389c33ce3cfb23facc5e660fe82b8
+ pkgs/development/php-packages/composer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/composer/default.nix b/pkgs/development/php-packages/composer/default.nix
+index f749ddf8cc49..b86980031fbe 100644
+--- a/pkgs/development/php-packages/composer/default.nix
++++ b/pkgs/development/php-packages/composer/default.nix
+@@ -1,14 +1,14 @@
+ { mkDerivation, fetchurl, makeWrapper, unzip, lib, php }:
+ let
+   pname = "composer";
+-  version = "2.1.1";
++  version = "2.1.2";
+ in
+ mkDerivation {
+   inherit pname version;
+ 
+   src = fetchurl {
+     url = "https://getcomposer.org/download/${version}/composer.phar";
+-    sha256 = "1ki106973q74inwgd4hjmml905rqg82808qq4wiysrkr7mzmfnj4";
++    sha256 = "0gd4hxkxdds3nxpbcd38chrkijha31p6nygdq3f73mbb984h3v1d";
+   };
+ 
+   dontUnpack = true;
