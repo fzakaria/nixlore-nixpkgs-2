@@ -1,43 +1,58 @@
-From: "ajs124" <git@ajs124.de>
+From: "Andreas Rammhold" <andreas@rammhold.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/26] cacert: 3.63 -> 3.66
-Date: Tue, 08 Jun 2021 19:26:12 +0000
-Message-ID: <126251.patch.ffcb3c66fafa@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/26] cacerts: Make updater script aware of the nss_latest attribute
+Date: Tue, 08 Jun 2021 19:26:13 +0000
+Message-ID: <126251.patch.e2960f429bb5@nixpkgs.nixlore.dev>
 In-Reply-To: <126251@nixpkgs.nixlore.dev>
 References: <126251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126251/commits/ffcb3c66fafa1cbbf04ea56a310a5a53ee559bd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126251/commits/e2960f429bb5e8b14f34bf0cb057e7294bc59f2f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mozilla says this is CA version 2.50, up from 2.48 in nss 3.63
+Usually, on the stable channel, we have a nss_latest attribute that is
+more up to date than the nss attribute (which is usually frozen during
+branch-off and only receives security updates). Cacerts are a sensitive
+matter and should be updated more frequently than the stable NSS package,
+if required. By making the update script aware of the nss_latest
+attribute we can prefer that when it exists.
 
-(cherry picked from commit e579e93b6517c29af8b84641d2ec16a064d34c8b)
+By having this change in the unstable branch of Nixpgks we can carry it
+from release to release without requiring more churn from those doing
+the stable release maintenance.
+
+(cherry picked from commit 4e318bcca19e7972d1fa8b15c4eadf85e3d5a6a1)
 ---
- pkgs/data/misc/cacert/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/data/misc/cacert/update.sh | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/data/misc/cacert/default.nix b/pkgs/data/misc/cacert/default.nix
-index 17bb30a54b85..b4a8ebc4ef27 100644
---- a/pkgs/data/misc/cacert/default.nix
-+++ b/pkgs/data/misc/cacert/default.nix
-@@ -10,7 +10,7 @@
- with lib;
+diff --git a/pkgs/data/misc/cacert/update.sh b/pkgs/data/misc/cacert/update.sh
+index 7bf3d46cb02f..1c286dc6206f 100755
+--- a/pkgs/data/misc/cacert/update.sh
++++ b/pkgs/data/misc/cacert/update.sh
+@@ -12,6 +12,14 @@
+ #
+ # As of this writing there are a few magnitudes more packages depending on
+ # cacert than on nss.
++#
++# If the current nixpkgs revision contains the attribute `nss_latest` that will
++# be used instead of `nss`. This is done to help the stable branch maintenance
++# where (usually) after branch-off during the first Firefox upgrade that
++# requries a new NSS version that attribute is introduced.
++# By having this change in the unstable branch we can safely carry it from
++# release to release without requiring more backport churn on those doing the
++# stable maintenance.
  
- let
--  version = "3.63";
-+  version = "3.66";
  
-   underscoreVersion = builtins.replaceStrings ["."] ["_"] version;
- in
-@@ -20,7 +20,7 @@ stdenv.mkDerivation {
+ set -ex
+@@ -20,7 +28,7 @@ BASEDIR="$(dirname "$0")/../../../.."
  
-   src = fetchurl {
-     url = "mirror://mozilla/security/nss/releases/NSS_${underscoreVersion}_RTM/src/nss-${version}.tar.gz";
--    sha256 = "0892xbjcaw6g4rd2rs4qa37nbda248cjrgxa4faaw0licbpjyb8q";
-+    sha256 = "1jfdnh5l4k57r2vb07s06hqi7m2qzk0d9x25lsdsrw3cflx9x9w9";
-   };
  
-   certdata2pem = fetchurl {
+ CURRENT_PATH=$(nix-build --no-out-link -A cacert.out)
+-PATCHED_PATH=$(nix-build --no-out-link -E "with import $BASEDIR {}; (cacert.overrideAttrs (_: { inherit (nss) src version; })).out")
++PATCHED_PATH=$(nix-build --no-out-link -E "with import $BASEDIR {}; let nss_pkg = pkgs.nss_latest or pkgs.nss; in (cacert.overrideAttrs (_: { inherit (nss_pkg) src version; })).out")
+ 
+ # Check the hash of the etc subfolder
+ # We can't check the entire output as that contains the nix-support folder
