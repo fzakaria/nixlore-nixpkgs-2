@@ -1,15 +1,17 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: check for targetPlatform.linker to determine if gold is available
-Date: Tue, 08 Jun 2021 20:42:13 +0000
-Message-ID: <126205.merged.1623184933@nixpkgs.nixlore.dev>
-In-Reply-To: <126205@nixpkgs.nixlore.dev>
-References: <126205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/rebase.yml: remove
+Date: Tue, 08 Jun 2021 20:45:20 +0000
+Message-ID: <126192.c857124275@nixpkgs.nixlore.dev>
+In-Reply-To: <126192@nixpkgs.nixlore.dev>
+References: <126192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126205
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126192#issuecomment-857124275
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 4f97d789369588700b3b06eca81f5f0085da5d81.
+> Just removing the action because you did not get a response, does not seem like a good course of action.
+
+If I can't even get a response in a reasonable time how long is going to take to actually get the token added and the PR merged?
