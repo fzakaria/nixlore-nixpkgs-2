@@ -1,31 +1,26 @@
-From: "wizeman" <wizeman@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepassxc: build in release mode instead of debug mode
-Date: Tue, 08 Jun 2021 02:10:30 +0000
-Message-ID: <125505.c856383407@nixpkgs.nixlore.dev>
-In-Reply-To: <125505@nixpkgs.nixlore.dev>
-References: <125505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpvScripts.youtube-quality: init at unstable-2020-02-11
+Date: Tue, 08 Jun 2021 02:19:21 +0000
+Message-ID: <125284.rc647061484@nixpkgs.nixlore.dev>
+In-Reply-To: <125284.rc647031141@nixpkgs.nixlore.dev>
+References: <125284@nixpkgs.nixlore.dev> <125284.rc647031141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125505#issuecomment-856383407
-X-GitHub-Login: wizeman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125284#discussion_r647061484
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah, I'm being a bit slow here, sorry :) So why didn't this show up so far? It seems the last Hydra jobs went through:
-> https://hydra.nixos.org/job/nixpkgs/staging-next/keepassxc.x86_64-linux
+> diff --git a/pkgs/applications/video/mpv/scripts/youtube-quality.nix b/pkgs/applications/video/mpv/scripts/youtube-quality.nix
+> @@ -0,0 +1,39 @@
+> +{ lib
+> +, stdenvNoCC
+> +, fetchFromGitHub
+> +, oscSupport ? false
+> +}:
+> +
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "mpv-playlistmanager";
 
-Ok, I did some more investigation and now I'm thinking you have really good points!
-
-I compared the raw logfile of NixOS's hydra vs my own Hydra instance and there is a major difference:
-```diff
- patching file src/autotype/mac/CMakeLists.txt
- configuring
- fixing cmake files...
--cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DCMAKE_SKIP...
-+cmake flags: -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Debug -DCMAKE_SKIP...
-```
-
-So by default, it's compiling in debug mode on my Hydra instance but in release mode in NixOS's hydra!
-
-I have no idea why this is happening though...
+#126143
