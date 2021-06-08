@@ -1,27 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] survex: init at 1.2.44
-Date: Tue, 08 Jun 2021 07:48:24 +0000
-Message-ID: <126145.rc647198729@nixpkgs.nixlore.dev>
-In-Reply-To: <126145.patch.fb41ef3aaf69@nixpkgs.nixlore.dev>
-References: <126145@nixpkgs.nixlore.dev> <126145.patch.fb41ef3aaf69@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.construct: Remove pytest-benchmark check dependency
+Date: Tue, 08 Jun 2021 07:52:10 +0000
+Message-ID: <126173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126145#discussion_r647198729
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126173
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/survex/default.nix b/pkgs/applications/misc/survex/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +      licensed under the GPL. It is designed to be portable and can be run on a
-> +      variety of platforms, including Linux/Unix, macOS, and Microsoft Windows.
-> +    '';
-> +    homepage = "https://www.gnu.org/software/hello/manual/";
-> +    changelog = "https://git.savannah.gnu.org/cgit/hello.git/plain/NEWS?h=v${version}";
-> +    license = licenses.gpl2;
-> +    maintainers = [ maintainers.matthewcroughan ];
-> +    platforms = platforms.all;
+###### Motivation for this change
 
-This is a default.
+No need to pull it in at all when the benchmarks are skipped anyways.
+
+<del>Also disable one of its dependencies, py-cpuinfo, on RISC-V since it's unsupported.</del> Dropping this for now since upstream has finally added RISC-V support recently, pending release.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126173
+base-commit: b3b6583cdcb87b08df723e094894981846ea6ac5
