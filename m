@@ -1,36 +1,39 @@
-From: "alsvartr" <alsvartr@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: plank: gsettings schema not installed
-Date: Tue, 08 Jun 2021 14:00:54 +0000
-Message-ID: <126212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc: auto-generate asserts and attrset library docs
+Date: Tue, 08 Jun 2021 14:06:02 +0000
+Message-ID: <126213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126212
-X-GitHub-Login: alsvartr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126213
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Schema files stored in /nix/store/a50527864xv4zk74mgyfc2qm48806bw9-plank-0.11.89/share/gsettings-schemas/plank-0.11.89/glib-2.0/schemas/ but not installed in gsettings, so other applications can't get it (for example dash-to-plank gnome extension).
-I suppose that maybe directory need to be added to XDG_DATA_DIRS so gsettings can find schema.
+Marking this draft because I haven't had a chance to do the side-by-side diff of the manual output yet.
 
-**To Reproduce**
-1. install nixos.plank
-2. gsettings list-schemas | grep plank
+###### Motivation for this change
+ [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md)
 
-**Expected behavior**
-Schema installed in gsettings.
+If all the docs are auto-generated, it should be easier to convert
+them to Commonmark.
 
-**Notify maintainers**
-@davidak 
+###### Things done
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.12.7, NixOS, 21.05.804.5de44c15758 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(root): `"nixos-21.05.804.5de44c15758, home-manager-20.09, nixos-hardware, nixos-unstable-21.11pre294109.fbfb79400a0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/126212
+GitHub: https://github.com/NixOS/nixpkgs/pull/126213
+base-commit: ed817b4b617f6c28008e0abf4774099d56243364
