@@ -1,15 +1,15 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geonkick: 2.6.1 -> 2.7.0
-Date: Tue, 25 May 2021 19:41:19 +0000
-Message-ID: <111184.closed.1621971679@nixpkgs.nixlore.dev>
-In-Reply-To: <111184@nixpkgs.nixlore.dev>
-References: <111184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glibc: Add an environment variable for specifying an NSS search path
+Date: Tue, 08 Jun 2021 07:36:31 +0000
+Message-ID: <111194.c856533582@nixpkgs.nixlore.dev>
+In-Reply-To: <111194@nixpkgs.nixlore.dev>
+References: <111194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111184
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111194#issuecomment-856533582
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This would really help me, what is needed to make this happen?
