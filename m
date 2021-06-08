@@ -1,24 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Move CompCert into coqPackages.
-Date: Tue, 08 Jun 2021 17:16:16 +0000
-Message-ID: <126214.c856948505@nixpkgs.nixlore.dev>
-In-Reply-To: <126214@nixpkgs.nixlore.dev>
-References: <126214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: check for targetPlatform.linker to determine if gold is available
+Date: Tue, 08 Jun 2021 17:16:19 +0000
+Message-ID: <126205.c856948540@nixpkgs.nixlore.dev>
+In-Reply-To: <126205@nixpkgs.nixlore.dev>
+References: <126205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126214#issuecomment-856948505
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126205#issuecomment-856948540
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So it turns out that this error was already present in `master`... I just ran `NIXPKGS_ALLOW_UNFREE=1 nix build -f . coqPackages_8_11.VST` and got:
-
-```
-builder for '/nix/store/jp4xk0pnkkb57vbz50g1p025aygi2h8j-compcert-3.7.drv' failed with exit code 2; last 10 log lines:
-  File "cparser/pre_parser.mli", line 114, characters 10-56:
-  114 |   include MenhirLib.IncrementalEngine.INCREMENTAL_ENGINE
-                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  Error: Unbound module MenhirLib
-  make[2]: *** [Makefile.extr:117: cparser/pre_parser.cmi] Error 2
-```
+`linker == "gold"` would be gold is the default linker *everywhere*, which hasn't been set up yet. I think you want to change the conditions so it's that or what we we've got, so "use gold if gold is the default, or bfd is the default and these other conditions are met".
