@@ -1,15 +1,29 @@
-From: "vojta001" <vojta001@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add a Nice priority level to Restic.nix
-Date: Tue, 08 Jun 2021 06:43:21 +0000
-Message-ID: <126096.c856497471@nixpkgs.nixlore.dev>
-In-Reply-To: <126096@nixpkgs.nixlore.dev>
-References: <126096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] survex: init at 1.2.44
+Date: Tue, 08 Jun 2021 06:46:55 +0000
+Message-ID: <126145.rc647157342@nixpkgs.nixlore.dev>
+In-Reply-To: <126145.patch.fb41ef3aaf69@nixpkgs.nixlore.dev>
+References: <126145@nixpkgs.nixlore.dev> <126145.patch.fb41ef3aaf69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126096#issuecomment-856497471
-X-GitHub-Login: vojta001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126145#discussion_r647157342
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't you use `systemd.services.restic-backups-<name>.serviceConfig.CPUSchedulingPriority=<priority>`?
+> diff --git a/pkgs/applications/misc/survex/default.nix b/pkgs/applications/misc/survex/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Free Software/Open Source software package for mapping caves";
+> +    longDescription = ''
+> +      Survex is a Free Software/Open Source software package for mapping caves,
+> +      licensed under the GPL. It is designed to be portable and can be run on a
+> +      variety of platforms, including Linux/Unix, macOS, and Microsoft Windows.
+> +    '';
+> +    homepage = "https://www.gnu.org/software/hello/manual/";
+
+```suggestion
+    homepage = "https://survex.com/";
+```
