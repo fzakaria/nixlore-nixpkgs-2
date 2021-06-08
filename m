@@ -1,39 +1,52 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teams: add an argument for enabling rect-overlay
-Date: Tue, 08 Jun 2021 20:03:23 +0000
-Message-ID: <126259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams: add an argument for enabling rect-overlay
+Date: Tue, 08 Jun 2021 20:03:24 +0000
+Message-ID: <126259.patch.c878a8a47fdc@nixpkgs.nixlore.dev>
+In-Reply-To: <126259@nixpkgs.nixlore.dev>
+References: <126259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126259/commits/c878a8a47fdc73302a8539c892446bae8ab05fb4
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The rect-overlay doesn’t work on non-composited window managers
+such as i3 but it’s not a problem for others. Make the choice
+available via an argument to the derivation.
 
-The rect-overlay doesn’t work on non-composited window managers such as i3 but it’s not a problem for others. Make the choice available via an argument to the derivation.
-
-The setting defaults to `false` so that it works for a broader set of users.
+The setting defaults to `false` so that it works for a broader
+set of users.
 
 See also: #99279.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126259
-base-commit: 0d1dae018c481a34aac6a6ac16eca48855b90319
+ .../networking/instant-messengers/teams/default.nix          | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
+index cd7efb7ad89c..6941322ad887 100644
+--- a/pkgs/applications/networking/instant-messengers/teams/default.nix
++++ b/pkgs/applications/networking/instant-messengers/teams/default.nix
+@@ -12,7 +12,8 @@
+ , coreutils
+ , gawk
+ , xdg-utils
+-, systemd }:
++, systemd
++, enableRectOverlay ? false }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "teams";
+@@ -57,9 +58,11 @@ stdenv.mkDerivation rec {
+ 
+     ln -s $out/opt/teams/teams $out/bin/
+ 
++    ${lib.optionalString (!enableRectOverlay) ''
+     # Work-around screen sharing bug
+     # https://docs.microsoft.com/en-us/answers/questions/42095/sharing-screen-not-working-anymore-bug.html
+     rm $out/opt/teams/resources/app.asar.unpacked/node_modules/slimcore/bin/rect-overlay
++    ''}
+ 
+     runHook postInstall
+   '';
