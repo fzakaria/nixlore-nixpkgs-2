@@ -1,22 +1,22 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnetCorePackages.*_5*: 5.0.0 -> 5.0.6
-Date: Tue, 08 Jun 2021 17:26:38 +0000
-Message-ID: <125736.c856955289@nixpkgs.nixlore.dev>
-In-Reply-To: <125736@nixpkgs.nixlore.dev>
-References: <125736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.s3fs: 0.5.2 -> 2021.5.0
+Date: Tue, 08 Jun 2021 18:20:05 +0000
+Message-ID: <126046.rc647690470@nixpkgs.nixlore.dev>
+In-Reply-To: <126046.rc647499862@nixpkgs.nixlore.dev>
+References: <126046@nixpkgs.nixlore.dev> <126046.rc647499862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125736#issuecomment-856955289
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126046#discussion_r647690470
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-current status:
-```
-8 packages failed to build:
-fsharp41 github-runner msbuild omnisharp-roslyn python-language-server roslyn ryujinx wasabibackend
+> diff --git a/pkgs/development/python-modules/fsspec/default.nix b/pkgs/development/python-modules/fsspec/default.nix
+> @@ -43,8 +54,10 @@ buildPythonPackage rec {
+>      "test_touch"
+>    ];
+>  
+> +  pythonImportsCheck = [ "" ];
 
-14 packages built:
-btcpayserver dotnet-sdk_3 dotnet-sdk_5 dotnetCorePackages.aspnetcore_3_1 dotnetCorePackages.aspnetcore_5_0 dotnetCorePackages.net_5_0 dotnetCorePackages.netcore_3_1 jellyfin jetbrains.rider nbxplorer opentabletdriver osu-lazer radarr vscode-extensions.ms-vsliveshare.vsliveshare
-```
+Thanks, fixed.
