@@ -1,36 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.python-telegram-bot: 13.5 -> 13.6
-Date: Tue, 08 Jun 2021 19:51:34 +0000
-Message-ID: <126258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.cachetools: 4.2.1 -> 4.2.2
+Date: Tue, 08 Jun 2021 19:51:35 +0000
+Message-ID: <126258.patch.1955749c6c3e@nixpkgs.nixlore.dev>
+In-Reply-To: <126258@nixpkgs.nixlore.dev>
+References: <126258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126258/commits/1955749c6c3e5c7372a4a59e54a63d355cb1032b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 13.6
-
-Change log: https://github.com/python-telegram-bot/python-telegram-bot/releases/tag/v13.6
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126258
-base-commit: 7843fd5f9bc85e6749998bb27d23f5292b700502
+ pkgs/development/python-modules/cachetools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cachetools/default.nix b/pkgs/development/python-modules/cachetools/default.nix
+index a160c5ea94c5..fe7ad48274ea 100644
+--- a/pkgs/development/python-modules/cachetools/default.nix
++++ b/pkgs/development/python-modules/cachetools/default.nix
+@@ -7,7 +7,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "cachetools";
+-  version = "4.2.1";
++  version = "4.2.2";
+ 
+   disabled = isPy27;
+ 
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+     owner = "tkem";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1b662ph8m2d05d2vi3izgnr6v7h9zfvscfsaaw8nhdmmm15ivfa6";
++    sha256 = "sha256-JTm8ht2Ubn34uQLR0yjUjXSdDQggWfYUlS0T628OUoI=";
+   };
+ 
+   checkInputs = [ pytestCheckHook ];
