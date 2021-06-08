@@ -1,27 +1,22 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] reason: ppxlib migration
-Date: Tue, 08 Jun 2021 21:10:55 +0000
-Message-ID: <126066.rc647796026@nixpkgs.nixlore.dev>
-In-Reply-To: <126066.rc646612503@nixpkgs.nixlore.dev>
-References: <126066@nixpkgs.nixlore.dev> <126066.rc646612503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-slugify: 4.0.1 -> 5.0.2
+Date: Tue, 08 Jun 2021 21:12:36 +0000
+Message-ID: <126255.c857154535@nixpkgs.nixlore.dev>
+In-Reply-To: <126255@nixpkgs.nixlore.dev>
+References: <126255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126066#discussion_r647796026
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126255#issuecomment-857154535
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/reason/default.nix b/pkgs/development/compilers/reason/default.nix
-> @@ -13,11 +13,27 @@ stdenv.mkDerivation rec {
-> [...]
-> +    menhir
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    menhirLib
-> +    merlin-extend
-> +    ppxlib
-> +  ];
+`nixpkgs-review` reports no new failures on macos 10.15.
 
-Let's delay adding it until it breaks somewhere. I guess that will be the way to be sure of it.
+On nixos x86_64, `homeassistant` fails with:
+
+```
+ERROR: Could not find a version that satisfies the requirement python-slugify==4.0.1 (from homeassistant)
+ERROR: No matching distribution found for python-slugify==4.0.1
+```
