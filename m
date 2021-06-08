@@ -1,36 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/26] postgresql_9_6: 9.6.21 -> 9.6.22
-Date: Tue, 08 Jun 2021 19:26:25 +0000
-Message-ID: <126251.patch.4a7770bfd625@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/26] Merge pull request #125820 from NixOS/backport-125751-to-staging-21.05
+Date: Tue, 08 Jun 2021 19:26:26 +0000
+Message-ID: <126251.patch.15087f578cb6@nixpkgs.nixlore.dev>
 In-Reply-To: <126251@nixpkgs.nixlore.dev>
 References: <126251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126251/commits/4a7770bfd62539cd15570a765496c96210246007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126251/commits/15087f578cb661d95e1baa945820cc61933494f1
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2021-32027, CVE-2021-32028
-(cherry picked from commit 062e1e595fe8bde889c73c2954fb2c5617dcf42c)
----
- pkgs/servers/sql/postgresql/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/default.nix b/pkgs/servers/sql/postgresql/default.nix
-index 1f6d59a5b3e2..6ab4ecbec4ba 100644
---- a/pkgs/servers/sql/postgresql/default.nix
-+++ b/pkgs/servers/sql/postgresql/default.nix
-@@ -196,9 +196,9 @@ let
- in self: {
- 
-   postgresql_9_6 = self.callPackage generic {
--    version = "9.6.21";
-+    version = "9.6.22";
-     psqlSchema = "9.6";
--    sha256 = "0d0ngpadf1i7c0i2psaxcbmiwx8334ibcsn283n9fp4853pyl3wk";
-+    sha256 = "0c19kzrj5ib5ygmavf5d6qvxdwrxzzz6jz1r2dl5b815208cscix";
-     this = self.postgresql_9_6;
-     thisAttr = "postgresql_9_6";
-     inherit self;
+[nixlore: commit 15087f578cb661d95e1baa945820cc61933494f1 is a merge and has no patch of its own.]
