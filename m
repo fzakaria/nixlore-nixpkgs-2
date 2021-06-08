@@ -1,49 +1,37 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] papermc: 1.16.5r488 -> 1.16.5r771
-Date: Mon, 07 Jun 2021 23:55:20 +0000
-Message-ID: <126133.c856335574@nixpkgs.nixlore.dev>
-In-Reply-To: <126133@nixpkgs.nixlore.dev>
-References: <126133@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim.tests: added more tests
+Date: Tue, 08 Jun 2021 00:10:25 +0000
+Message-ID: <126135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126133#issuecomment-856335574
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126135
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126133` at b2c045c0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+to check for creation of vi/vim aliases.
+These tests also now follow the coding conventions of having tests in
+passthru.test .
 
-  1 package built successfully:
+###### Motivation for this change
 
-- papermc
+###### Things done
 
-  2 suggestions:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/games/papermc/default.nix:18:3:
-```
-   |
-18 |   buildPhase = ''
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/games/papermc/default.nix:24:3:
-```
-   |
-24 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 126133` at b2c045c0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- papermc
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126135
+base-commit: 272b93463ebd3ba7797bd7544e27543513941dea
