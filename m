@@ -1,13 +1,13 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/19] Kernels 2021-06-03
-Date: Tue, 08 Jun 2021 13:56:30 +0000
-Message-ID: <125469.rc647467329@nixpkgs.nixlore.dev>
+Date: Tue, 08 Jun 2021 14:23:20 +0000
+Message-ID: <125469.rc647493108@nixpkgs.nixlore.dev>
 In-Reply-To: <125469.rc647464064@nixpkgs.nixlore.dev>
 References: <125469@nixpkgs.nixlore.dev> <125469.rc647464064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125469#discussion_r647467329
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125469#discussion_r647493108
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 >    linux-rt = linuxPackages-rt.kernel;
 >    linux-rt_latest = linuxPackages-rt_latest.kernel;
 
-Another possibility could be to delay 5.11 removal until linux-rt-5.12 gets released
+OMG! Did I do this? 😊 Let me fix this quickly before anyone noticed 🙂  Thanks!
