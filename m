@@ -1,63 +1,31 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] althttpd: init at unstable-2021-05-07
-Date: Tue, 08 Jun 2021 17:01:16 +0000
-Message-ID: <126233.patch.8327060fd779@nixpkgs.nixlore.dev>
-In-Reply-To: <126233@nixpkgs.nixlore.dev>
-References: <126233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: check for targetPlatform.linker to determine if gold is available
+Date: Tue, 08 Jun 2021 17:01:58 +0000
+Message-ID: <126205.rc647631042@nixpkgs.nixlore.dev>
+In-Reply-To: <126205.patch.036eef1d1e5d@nixpkgs.nixlore.dev>
+References: <126205@nixpkgs.nixlore.dev> <126205.patch.036eef1d1e5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126233/commits/8327060fd7791a7e764a46b0e108c05ae46ac364
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126205#discussion_r647631042
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/althttpd/default.nix | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix   |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/servers/althttpd/default.nix
+> diff --git a/pkgs/development/compilers/ghc/8.10.4.nix b/pkgs/development/compilers/ghc/8.10.4.nix
+> @@ -91,7 +91,7 @@ let
+>  
+>    # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
+>    # see #84670 and #49071 for more background.
+> -  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
+> +  useLdGold = targetPlatform.isLinux && targetPlatform.linker == "bfd" && !targetPlatform.isMusl;
 
-diff --git a/pkgs/servers/althttpd/default.nix b/pkgs/servers/althttpd/default.nix
-new file mode 100644
-index 000000000000..dfb073aa11fb
---- /dev/null
-+++ b/pkgs/servers/althttpd/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, stdenv, fetchfossil }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "althttpd";
-+  version = "unstable-2021-05-07";
-+
-+  src = fetchfossil {
-+    url = "https://sqlite.org/althttpd/";
-+    rev = "2c5e3f9f7051a578";
-+    sha256 = "sha256-+RuogtQAc+zjCWTOiOunu1pXf3LxfdWYQX+24ysJ7uY=";
-+  };
-+
-+  installPhase = ''
-+    install -Dm755 -t $out/bin althttpd
-+  '';
-+
-+  meta = with lib; {
-+    description = "The Althttpd webserver";
-+    homepage = "https://sqlite.org/althttpd/";
-+    license = licenses.publicDomain;
-+    maintainers = with maintainers; [ siraben ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 4988effa1769..a95088c7cc07 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -176,6 +176,8 @@ in
- 
-   alda = callPackage ../development/interpreters/alda { };
- 
-+  althttpd = callPackage ../servers/althttpd { };
-+
-   among-sus = callPackage ../games/among-sus { };
- 
-   ankisyncd = callPackage ../servers/ankisyncd { };
+What does `targetPlatform.linker == "bfd"` mean?
+
+(Also, why does this mean that gold should be used?)
+
+-------------------------------
+
+One other question I had: what made you want to change/fix this?  Were you seeing a problem that `targetPlatform.useLLVM` wasn't catching?
+
+Ideally I guess there would be a comment here explaining the reasoning for the check.  At the very least, I don't know what is going on here (although I did sort of understand the `!useLLVM` check).
