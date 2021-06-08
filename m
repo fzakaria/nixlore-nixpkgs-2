@@ -1,27 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] reason: ppxlib migration
-Date: Tue, 08 Jun 2021 21:00:55 +0000
-Message-ID: <126066.rc647790230@nixpkgs.nixlore.dev>
-In-Reply-To: <126066.rc646612503@nixpkgs.nixlore.dev>
-References: <126066@nixpkgs.nixlore.dev> <126066.rc646612503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-engineio: 4.0.0 -> 4.2.0
+Date: Tue, 08 Jun 2021 21:01:54 +0000
+Message-ID: <126186.c857143573@nixpkgs.nixlore.dev>
+In-Reply-To: <126186@nixpkgs.nixlore.dev>
+References: <126186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126066#discussion_r647790230
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126186#issuecomment-857143573
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/reason/default.nix b/pkgs/development/compilers/reason/default.nix
-> @@ -13,11 +13,27 @@ stdenv.mkDerivation rec {
-> [...]
-> +    menhir
-> +  ];
-> +
-> +  propagatedBuildInputs = [
-> +    menhirLib
-> +    merlin-extend
-> +    ppxlib
-> +  ];
+This causes a new failure for `aioambient` on macos 10.15 & nixos x86_64.
 
-What if Result might be part of OCaml compiler already in newer version?
+```
+E           aioambient.errors.WebsocketError: One or more namespaces failed to connect
+```
