@@ -1,69 +1,15 @@
-From: "Konstantin Alekseev" <mail@kalekseev.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/26] sqlite: 3.35.2 -> 3.35.5
-Date: Tue, 08 Jun 2021 19:26:09 +0000
-Message-ID: <126251.patch.7f0f0b2807a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/26] Merge pull request #125143 from NixOS/backport-124971-to-staging-21.05
+Date: Tue, 08 Jun 2021 19:26:10 +0000
+Message-ID: <126251.patch.890d9c809c31@nixpkgs.nixlore.dev>
 In-Reply-To: <126251@nixpkgs.nixlore.dev>
 References: <126251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126251/commits/7f0f0b2807a73b5e65baf0c8d4bd0937984ac230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126251/commits/890d9c809c3137a23dcea439dee5846534265f40
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3c1bcd240bb437680b69775d5c324449a02dd135)
----
- pkgs/development/libraries/sqlite/default.nix | 9 +++++++--
- pkgs/development/libraries/sqlite/tools.nix   | 4 ++--
- 2 files changed, 9 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
-index 50b52b905a92..e2331d89751a 100644
---- a/pkgs/development/libraries/sqlite/default.nix
-+++ b/pkgs/development/libraries/sqlite/default.nix
-@@ -12,12 +12,12 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "sqlite";
--  version = "3.35.2";
-+  version = "3.35.5";
- 
-   # NB! Make sure to update ./tools.nix src (in the same directory).
-   src = fetchurl {
-     url = "https://sqlite.org/2021/sqlite-autoconf-${archiveVersion version}.tar.gz";
--    sha256 = "1bfczv5006ycwr1vw7xbq7cmys0jvfr8awmx7wi1b40zyj0yss8j";
-+    sha256 = "9StypcMZw+UW7XqS4SMTmm6Hrwii3EPXdXck9hMubbA=";
-   };
- 
-   outputs = [ "bin" "dev" "out" ];
-@@ -25,6 +25,11 @@ stdenv.mkDerivation rec {
- 
-   buildInputs = [ zlib ] ++ optionals interactive [ readline ncurses ];
- 
-+  # required for aarch64 but applied for all arches for simplicity
-+  preConfigure = ''
-+    patchShebangs configure
-+  '';
-+
-   configureFlags = [ "--enable-threadsafe" ] ++ optional interactive "--enable-readline";
- 
-   NIX_CFLAGS_COMPILE = toString [
-diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
-index 45bcda727edf..298e87516fef 100644
---- a/pkgs/development/libraries/sqlite/tools.nix
-+++ b/pkgs/development/libraries/sqlite/tools.nix
-@@ -4,11 +4,11 @@ let
-   archiveVersion = import ./archive-version.nix lib;
-   mkTool = { pname, makeTarget, description, homepage }: stdenv.mkDerivation rec {
-     inherit pname;
--    version = "3.35.2";
-+    version = "3.35.5";
- 
-     src = assert version == sqlite.version; fetchurl {
-       url = "https://sqlite.org/2021/sqlite-src-${archiveVersion version}.zip";
--      sha256 = "00w7qggrdxpcrs4rfpqkjhcghi8pcx6zzjim9wlz6vsrxlr9dwva";
-+      sha256 = "9StypcMZw+UW7XqS4SMTmm6Hrwii3EPXdXck9hMubbA=";
-     };
- 
-     nativeBuildInputs = [ unzip ];
+[nixlore: commit 890d9c809c3137a23dcea439dee5846534265f40 is a merge and has no patch of its own.]
