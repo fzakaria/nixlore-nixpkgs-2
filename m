@@ -1,10 +1,12 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nettle: 3.7.2 -> 3.7.3
-Date: Tue, 08 Jun 2021 16:44:04 +0000
-Message-ID: <126231@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nettle: 3.7.2 -> 3.7.3
+Date: Tue, 08 Jun 2021 16:44:05 +0000
+Message-ID: <126231.patch.be77650f3c4c@nixpkgs.nixlore.dev>
+In-Reply-To: <126231@nixpkgs.nixlore.dev>
+References: <126231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126231/commits/be77650f3c4c72d32718acbc63be98340b9f795a
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 See https://lists.gnu.org/archive/html/info-gnu/2021-06/msg00002.html
 for release information.
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126231
-base-commit: e0215aad2554ca61d5519b30c526f782fc297c1d
+ pkgs/development/libraries/nettle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/nettle/default.nix b/pkgs/development/libraries/nettle/default.nix
+index 3eec9c97ff10..0e3c18c0ac30 100644
+--- a/pkgs/development/libraries/nettle/default.nix
++++ b/pkgs/development/libraries/nettle/default.nix
+@@ -1,10 +1,10 @@
+ { callPackage, fetchurl }:
+ 
+ callPackage ./generic.nix rec {
+-  version = "3.7.2";
++  version = "3.7.3";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/nettle/nettle-${version}.tar.gz";
+-    sha256 = "0qpi1qp3bcvqdsaxy2pzg530db95x8qjahkynxgwvr6dy5760ald";
++    sha256 = "1w5wwc3q0r97d2ifhx77cw7y8s20bm8x52is9j93p2h47yq5w7v6";
+   };
+ }
