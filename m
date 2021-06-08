@@ -1,37 +1,52 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agate: 3.0.3 -> 3.1.0
-Date: Tue, 08 Jun 2021 13:50:16 +0000
-Message-ID: <126209@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agate: 3.0.3 -> 3.1.0
+Date: Tue, 08 Jun 2021 13:50:17 +0000
+Message-ID: <126209.patch.3fd62910383a@nixpkgs.nixlore.dev>
+In-Reply-To: <126209@nixpkgs.nixlore.dev>
+References: <126209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126209/commits/3fd62910383a19fc910a38ea6ba9c3b35f9ed9c6
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump agate to `3.1.0`
-
-Also removed the test skips that we're resolved last version
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126209
-base-commit: 8f34dc40570e4bc8e395c36be751c64ca177b38d
+ pkgs/servers/gemini/agate/default.nix | 13 +++----------
+ 1 file changed, 3 insertions(+), 10 deletions(-)
+
+diff --git a/pkgs/servers/gemini/agate/default.nix b/pkgs/servers/gemini/agate/default.nix
+index 5585926da581..faaef53f164e 100644
+--- a/pkgs/servers/gemini/agate/default.nix
++++ b/pkgs/servers/gemini/agate/default.nix
+@@ -2,26 +2,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "agate";
+-  version = "3.0.3";
++  version = "3.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "mbrubeck";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-0sh9OuX52kvhTt681uZesOUttrxH8ZMxn6mTILQDQuU=";
++    sha256 = "sha256-miIMz4Lk4R5So96Ceqe1Fl5ozpf47qWq0GgtKFDDCCA=";
+   };
+ 
+-  cargoSha256 = "sha256-JBmSa2sc/eor0bCcIMhGGLmcJN+wCloP0Ao9DBybQbc=";
++  cargoSha256 = "sha256-NZpqCl37dZUvXmn4Q1Pvbz3LSxk1s0s5x1CBO0POA/4=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ libiconv Security ];
+ 
+-  checkFlags = [
+-    # Username and Password use the same ports and causes collision
+-    # https://github.com/mbrubeck/agate/issues/50
+-    "--skip username"
+-    "--skip password"
+-  ];
+-
+   doInstallCheck = true;
+   installCheckPhase = ''
+     runHook preInstallCheck
