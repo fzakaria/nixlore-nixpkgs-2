@@ -1,56 +1,36 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.hupper: 1.10.2 -> 1.10.3
-Date: Tue, 08 Jun 2021 19:24:17 +0000
-Message-ID: <126246.r678919235@nixpkgs.nixlore.dev>
-In-Reply-To: <126246@nixpkgs.nixlore.dev>
-References: <126246@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/26] [21.05] Staging next
+Date: Tue, 08 Jun 2021 19:26:06 +0000
+Message-ID: <126251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126246#pullrequestreview-678919235
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126251
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Jobset: https://hydra.nixos.org/jobset/nixpkgs/staging-21.05
 
-LGTM
+previous 21.05 staging next PR: #124341
 
-Result of nixpkgs-review pr 126246 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  34 packages built:
+###### Things done
 
-- buildbot (python38Packages.buildbot)
-- buildbot-full (python38Packages.buildbot-full)
-- buildbot-ui (python38Packages.buildbot-ui)
-- datasette (python38Packages.datasette)
-- devpi-client
-- devpi-server
-- python38Packages.cornice
-- python38Packages.deform
-- python38Packages.hupper
-- python38Packages.pypugjs
-- python38Packages.pyramid
-- python38Packages.pyramid_beaker
-- python38Packages.pyramid_chameleon
-- python38Packages.pyramid_exclog
-- python38Packages.pyramid_hawkauth
-- python38Packages.pyramid_jinja2
-- python38Packages.pyramid_mako
-- python38Packages.pyramid_multiauth
-- python39Packages.buildbot
-- python39Packages.buildbot-full
-- python39Packages.buildbot-ui
-- python39Packages.cornice
-- python39Packages.datasette
-- python39Packages.deform
-- python39Packages.hupper
-- python39Packages.pypugjs
-- python39Packages.pyramid
-- python39Packages.pyramid_beaker
-- python39Packages.pyramid_chameleon
-- python39Packages.pyramid_exclog
-- python39Packages.pyramid_hawkauth
-- python39Packages.pyramid_jinja2
-- python39Packages.pyramid_mako
-- python39Packages.pyramid_multiauth
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126251
+base-commit: 20fb5871648830ba1d96929042b99d1ba09baf5d
