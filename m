@@ -1,38 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.hatasmota: 0.2.14 -> 0.2.19
-Date: Tue, 08 Jun 2021 19:23:18 +0000
-Message-ID: <126250.patch.8748fffb7658@nixpkgs.nixlore.dev>
-In-Reply-To: <126250@nixpkgs.nixlore.dev>
-References: <126250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hupper: 1.10.2 -> 1.10.3
+Date: Tue, 08 Jun 2021 19:24:17 +0000
+Message-ID: <126246.r678919235@nixpkgs.nixlore.dev>
+In-Reply-To: <126246@nixpkgs.nixlore.dev>
+References: <126246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126250/commits/8748fffb765869cbc10607218b63c375a96a900d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126246#pullrequestreview-678919235
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/hatasmota/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/hatasmota/default.nix b/pkgs/development/python-modules/hatasmota/default.nix
-index abfc4523965f..9a7ab056a311 100644
---- a/pkgs/development/python-modules/hatasmota/default.nix
-+++ b/pkgs/development/python-modules/hatasmota/default.nix
-@@ -7,13 +7,13 @@
- 
- buildPythonPackage rec {
-   pname = "hatasmota";
--  version = "0.2.14";
-+  version = "0.2.19";
- 
-   src = fetchFromGitHub {
-     owner = "emontnemery";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-sCGUlEN1ejWhc2+9JRQ7UPqueq30u8gGSPRxbs4cnLE=";
-+    sha256 = "sha256-h1idJJd2lPV3+tAE59gzITa7jmtBhcEpRuyflf76EAk=";
-   };
- 
-   propagatedBuildInputs = [
+LGTM
+
+Result of nixpkgs-review pr 126246 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  34 packages built:
+
+- buildbot (python38Packages.buildbot)
+- buildbot-full (python38Packages.buildbot-full)
+- buildbot-ui (python38Packages.buildbot-ui)
+- datasette (python38Packages.datasette)
+- devpi-client
+- devpi-server
+- python38Packages.cornice
+- python38Packages.deform
+- python38Packages.hupper
+- python38Packages.pypugjs
+- python38Packages.pyramid
+- python38Packages.pyramid_beaker
+- python38Packages.pyramid_chameleon
+- python38Packages.pyramid_exclog
+- python38Packages.pyramid_hawkauth
+- python38Packages.pyramid_jinja2
+- python38Packages.pyramid_mako
+- python38Packages.pyramid_multiauth
+- python39Packages.buildbot
+- python39Packages.buildbot-full
+- python39Packages.buildbot-ui
+- python39Packages.cornice
+- python39Packages.datasette
+- python39Packages.deform
+- python39Packages.hupper
+- python39Packages.pypugjs
+- python39Packages.pyramid
+- python39Packages.pyramid_beaker
+- python39Packages.pyramid_chameleon
+- python39Packages.pyramid_exclog
+- python39Packages.pyramid_hawkauth
+- python39Packages.pyramid_jinja2
+- python39Packages.pyramid_mako
+- python39Packages.pyramid_multiauth
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
