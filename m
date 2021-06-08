@@ -1,19 +1,30 @@
-From: "zraexy" <zraexy@users.noreply.github.com>
+From: "Xe" <Xe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos rpi bootloader: install files for raspberry pi 4 (rpi4)
-Date: Sun, 06 Jun 2021 17:44:25 +0000
-Message-ID: <112677.c855435304@nixpkgs.nixlore.dev>
-In-Reply-To: <112677@nixpkgs.nixlore.dev>
-References: <112677@nixpkgs.nixlore.dev>
+Subject: Re: virt-sparsify -- libguestfs: error: cannot find any suitable libguestfs supermin, fixed or old-style appliance on LIBGUESTFS_PATH
+Date: Tue, 08 Jun 2021 14:13:53 +0000
+Message-ID: <112920.c856805473@nixpkgs.nixlore.dev>
+In-Reply-To: <112920@nixpkgs.nixlore.dev>
+References: <112920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112677#issuecomment-855435304
-X-GitHub-Login: zraexy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/112920#issuecomment-856805473
+X-GitHub-Login: Xe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As the author of this PR, I'm personally more interested in making Tow-Boot and a traditional UEFI installation the preferred way to install. This is messy business, I'd love to let Tow-Boot handle it all. I think @samueldr has done a lot of thinking to arrive at a good model with some fun paths to take things in if it goes well.
+I just ran into this today too:
 
-While Tow-Boot may be the better solution long term, it is a fundamentally different approach. Unless there is a plan is to completely remove this approach, it would be good to have support for all Pi versions.
+```
+[nix-shell:~]$ virt-sparsify --compress tadar.qcow2 tadar.qcow2c
+[   0.3] Create overlay file in /home/cadey/tmp to protect source disk
+[   0.4] Examine source disk
+.virt-sparsify-wrapped: error: libguestfs error: cannot find any suitable
+libguestfs supermin, fixed or old-style appliance on LIBGUESTFS_PATH
+(search path:
+/nix/store/r0a5l4q7gbz80k8z9lqxr6g1ac7i3b6r-libguestfs-1.40.2/lib64/guestfs)
 
-@samueldr Thoughts?
+If reporting bugs, run .virt-sparsify-wrapped with debugging enabled and
+include the complete output:
+
+  .virt-sparsify-wrapped -v -x [...]
+```
