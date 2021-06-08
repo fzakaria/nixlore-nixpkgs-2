@@ -1,35 +1,41 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Atemu" <atemu.main@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/btrfs: handle new checksum types in initrd
-Date: Tue, 08 Jun 2021 04:58:46 +0000
-Message-ID: <126158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/btrfs: handle new checksum types in initrd
+Date: Tue, 08 Jun 2021 04:58:47 +0000
+Message-ID: <126158.patch.e85f2f43bda6@nixpkgs.nixlore.dev>
+In-Reply-To: <126158@nixpkgs.nixlore.dev>
+References: <126158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126158/commits/e85f2f43bda6e0fe245005b710091f854a7f0200
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Can't mount a root formatted with those otherwise
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126158
-base-commit: f210479f20e15fd83facffa8f0639870a78ab11c
+ nixos/modules/tasks/filesystems/btrfs.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/tasks/filesystems/btrfs.nix b/nixos/modules/tasks/filesystems/btrfs.nix
+index c0ff28039b16..ae1dab5b8d8d 100644
+--- a/nixos/modules/tasks/filesystems/btrfs.nix
++++ b/nixos/modules/tasks/filesystems/btrfs.nix
+@@ -55,7 +55,16 @@ in
+     (mkIf enableBtrfs {
+       system.fsPackages = [ pkgs.btrfs-progs ];
+ 
+-      boot.initrd.kernelModules = mkIf inInitrd [ "btrfs" "crc32c" ];
++      boot.initrd.kernelModules = mkIf inInitrd [ "btrfs" ];
++      boot.initrd.availableKernelModules = mkIf inInitrd (
++        [ "crc32c" ]
++        ++ optionals (config.boot.kernelPackages.kernel.kernelAtLeast "5.5") [
++          # Needed for mounting filesystems with new checksums
++          "xxhash_generic"
++          "blake2b_generic"
++          "sha256_generic" # Should be baked into our kernel, just to be sure
++        ]
++      );
+ 
+       boot.initrd.extraUtilsCommands = mkIf inInitrd
+       ''
