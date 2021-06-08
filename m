@@ -1,27 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/geoipupdate: Replace the old `geoip-updater` module
-Date: Mon, 07 Jun 2021 15:52:47 +0000
-Message-ID: <121145.rc646725068@nixpkgs.nixlore.dev>
-In-Reply-To: <121145.rc646172278@nixpkgs.nixlore.dev>
-References: <121145@nixpkgs.nixlore.dev> <121145.rc646172278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden_rs: 1.20.0 -> 1.21.0
+Date: Tue, 08 Jun 2021 03:16:54 +0000
+Message-ID: <121343.c856406048@nixpkgs.nixlore.dev>
+In-Reply-To: <121343@nixpkgs.nixlore.dev>
+References: <121343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121145#discussion_r646725068
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121343#issuecomment-856406048
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/geoipupdate.nix b/nixos/modules/services/misc/geoipupdate.nix
-> @@ -0,0 +1,145 @@
-> [...]
-> +                  else if true  ==   v then "1"
-> +                  else if false ==   v then "0"
-> +                  else if isList     v then lib.concatMapStringsSep " " mkValueString v
-> +                  else throw "unsupported type ${typeOf v}: ${(lib.generators.toPretty {}) v}";
-> +              };
-> +            };
-> +
-> +            geoipupdateConf = pkgs.writeText "discourse.conf" (geoipupdateKeyValue cfg.settings);
-
-Fixed in #126058.
+@K900 go for it!
