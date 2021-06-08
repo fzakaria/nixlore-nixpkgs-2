@@ -1,37 +1,39 @@
-From: "saschagrunert" <saschagrunert@users.noreply.github.com>
+From: "Sascha Grunert" <sgrunert@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildah: 1.21.0 -> 1.21.1
-Date: Tue, 08 Jun 2021 06:15:48 +0000
-Message-ID: <126159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildah: 1.21.0 -> 1.21.1
+Date: Tue, 08 Jun 2021 06:15:49 +0000
+Message-ID: <126159.patch.c000ab82ccac@nixpkgs.nixlore.dev>
+In-Reply-To: <126159@nixpkgs.nixlore.dev>
+References: <126159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126159/commits/c000ab82ccacef48c223947d9acf918ec739e48a
 X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Update to the latest release.
-
-cc @NixOS/podman
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Sascha Grunert <sgrunert@redhat.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126159
-base-commit: ea8ebdb04473b0e3f68e674503f962cdd255b7e2
+ pkgs/development/tools/buildah/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/buildah/default.nix b/pkgs/development/tools/buildah/default.nix
+index 86aef4de9b8e..e3828eb7f14c 100644
+--- a/pkgs/development/tools/buildah/default.nix
++++ b/pkgs/development/tools/buildah/default.nix
+@@ -14,13 +14,13 @@
+ 
+ buildGoModule rec {
+   pname = "buildah";
+-  version = "1.21.0";
++  version = "1.21.1";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = "buildah";
+     rev = "v${version}";
+-    sha256 = "sha256-uNb5HCEft1vXASli+2zdKWzFzsAlI9/ILBWa7OQZBwE=";
++    sha256 = "sha256-Wes52lTcv3Jb6gJeUS6fmf4Nee3qEcc3SibaTFvQ8sQ=";
+   };
+ 
+   outputs = [ "out" "man" ];
