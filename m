@@ -1,24 +1,37 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "saschagrunert" <saschagrunert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "nixos/wireless: make wireless.interfaces mandatory"
-Date: Tue, 08 Jun 2021 05:43:02 +0000
-Message-ID: <126075.rc647126798@nixpkgs.nixlore.dev>
-In-Reply-To: <126075.rc646988068@nixpkgs.nixlore.dev>
-References: <126075@nixpkgs.nixlore.dev> <126075.rc646988068@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] buildah: 1.21.0 -> 1.21.1
+Date: Tue, 08 Jun 2021 06:15:48 +0000
+Message-ID: <126159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126075#discussion_r647126798
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126159
+X-GitHub-Login: saschagrunert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-> @@ -40,7 +40,8 @@ in {
->          default = [];
->          example = [ "wlan0" "wlan1" ];
->          description = ''
-> -          The interfaces <command>wpa_supplicant</command> will use.
-> +          The interfaces <command>wpa_supplicant</command> will use. If empty, it will
-> +          automatically use all wireless interfaces.
+###### Motivation for this change
 
-Done.
+Update to the latest release.
+
+cc @NixOS/podman
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126159
+base-commit: ea8ebdb04473b0e3f68e674503f962cdd255b7e2
