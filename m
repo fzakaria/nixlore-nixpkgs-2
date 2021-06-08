@@ -1,36 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.plugwise: 0.9.4 -> 0.10.0
-Date: Tue, 08 Jun 2021 20:13:40 +0000
-Message-ID: <126264@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.plugwise: 0.9.4 -> 0.10.0
+Date: Tue, 08 Jun 2021 20:13:41 +0000
+Message-ID: <126264.patch.77a3e577517d@nixpkgs.nixlore.dev>
+In-Reply-To: <126264@nixpkgs.nixlore.dev>
+References: <126264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126264
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126264/commits/77a3e577517daf38bd7534ff194c7f7fc572cd71
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.10.0
-
-Change log: https://github.com/plugwise/python-plugwise/releases/tag/0.10.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126264
-base-commit: 7bf7d9f8a741674f612987e879bd9bb2fb32a95f
+ pkgs/development/python-modules/plugwise/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/plugwise/default.nix b/pkgs/development/python-modules/plugwise/default.nix
+index d62c2e8bb72b..299e2af2f958 100644
+--- a/pkgs/development/python-modules/plugwise/default.nix
++++ b/pkgs/development/python-modules/plugwise/default.nix
+@@ -19,13 +19,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "plugwise";
+-  version = "0.9.4";
++  version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = "python-plugwise";
+     rev = version;
+-    sha256 = "sha256-5r+Xe3EKLjuR7mPGEPOKzhE7G6OzNEClf847Px9VdWU=";
++    sha256 = "sha256-M0Zwao8I8PRxxF9xvtzFeCFK9+eMlXYcWJarfHSGAlw=";
+   };
+ 
+   propagatedBuildInputs = [
