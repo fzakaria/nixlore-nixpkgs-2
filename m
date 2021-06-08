@@ -1,22 +1,23 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.selectors34: drop
-Date: Tue, 08 Jun 2021 15:24:01 +0000
-Message-ID: <124897.rc647551507@nixpkgs.nixlore.dev>
-In-Reply-To: <124897.rc642867605@nixpkgs.nixlore.dev>
-References: <124897@nixpkgs.nixlore.dev> <124897.rc642867605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] numix-solarized-gtk-theme: 20200910 -> 20210522
+Date: Tue, 08 Jun 2021 15:27:29 +0000
+Message-ID: <124939.r678673021@nixpkgs.nixlore.dev>
+In-Reply-To: <124939@nixpkgs.nixlore.dev>
+References: <124939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124897#discussion_r647551507
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124939#pullrequestreview-678673021
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -7535,8 +7535,6 @@ in {
->  
->    selectors2 = callPackage ../development/python-modules/selectors2 { };
->  
-> -  selectors34 = callPackage ../development/python-modules/selectors34 { };
+Approved.
 
-Sorry, I'm still not sure what you are requesting here .. we usually don't put notes on removed python packages as we do with with application packages.
+LGTM
+
+Result of nixpkgs-review pr 124939 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- numix-solarized-gtk-theme
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
