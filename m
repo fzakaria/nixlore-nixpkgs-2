@@ -1,37 +1,36 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] teams: 1.4.00.7556 -> 1.4.00.13653
-Date: Tue, 08 Jun 2021 19:26:43 +0000
-Message-ID: <126252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] teams: 1.4.00.7556 -> 1.4.00.13653
+Date: Tue, 08 Jun 2021 19:26:44 +0000
+Message-ID: <126252.patch.7963eb827ea6@nixpkgs.nixlore.dev>
+In-Reply-To: <126252@nixpkgs.nixlore.dev>
+References: <126252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126252/commits/7963eb827ea60e6e4c591b1f11cdbab3c371ae0f
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-A new version of Teams was [released](https://teams.microsoft.com/downloads/).
-
-No idea what changed overall but `libvulkan.so` made its appearance to the set of bundled libraries, whatever that might mean.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126252
-base-commit: c21b54701b857dd6d2e594d95b404226830786e8
+ .../networking/instant-messengers/teams/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
+index cd7efb7ad89c..db8d4472b07d 100644
+--- a/pkgs/applications/networking/instant-messengers/teams/default.nix
++++ b/pkgs/applications/networking/instant-messengers/teams/default.nix
+@@ -16,11 +16,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "teams";
+-  version = "1.4.00.7556";
++  version = "1.4.00.13653";
+ 
+   src = fetchurl {
+     url = "https://packages.microsoft.com/repos/ms-teams/pool/main/t/teams/teams_${version}_amd64.deb";
+-    sha256 = "0yak3jxh0gdn57wjss0s7sdjssf1b70j0klrcpv66bizqvw1xl7b";
++    sha256 = "1kx4j837fd344zy90nl0j3r8cdvihy6i6gf56wd5n56zngx1fhjv";
+   };
+ 
+   nativeBuildInputs = [ dpkg autoPatchelfHook wrapGAppsHook ];
