@@ -1,18 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/19] Kernels 2021-06-03
-Date: Tue, 08 Jun 2021 15:05:15 +0000
-Message-ID: <125469.c856848754@nixpkgs.nixlore.dev>
-In-Reply-To: <125469@nixpkgs.nixlore.dev>
-References: <125469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubebuilder: init at 3.0.1
+Date: Tue, 08 Jun 2021 15:10:24 +0000
+Message-ID: <125242.rc647538819@nixpkgs.nixlore.dev>
+In-Reply-To: <125242.patch.08ae5f5caf18@nixpkgs.nixlore.dev>
+References: <125242@nixpkgs.nixlore.dev> <125242.patch.08ae5f5caf18@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125469#issuecomment-856848754
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125242#discussion_r647538819
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-while evaluating the attribute 'src' of the derivation 'linux-config-5.12.9' at /var/lib/ofborg/checkout/repo/38dca4e3aa6bca43ea96d2fcc04e8229/mr-est/ofborg-evaluator-1/pkgs/stdenv/generic/make-derivation.nix:201:11:
-hash '' has wrong length for hash type 'sha256'
+> diff --git a/pkgs/applications/networking/cluster/kubebuilder/default.nix b/pkgs/applications/networking/cluster/kubebuilder/default.nix
+> @@ -0,0 +1,50 @@
+> +{ lib
+> +, buildGoModule
+> +, fetchFromGitHub
+> +, installShellFiles
+> +, makeWrapper
+> +, git
+> +, go ? false }:
+
+```suggestion
+, go
+}:
 ```
