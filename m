@@ -1,17 +1,17 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "mdevlamynck" <mdevlamynck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pleroma: init at 2.3.50
-Date: Tue, 08 Jun 2021 07:42:54 +0000
-Message-ID: <125934.c856537740@nixpkgs.nixlore.dev>
-In-Reply-To: <125934@nixpkgs.nixlore.dev>
-References: <125934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] all Jetbrains products: update to latest version
+Date: Tue, 08 Jun 2021 07:44:23 +0000
+Message-ID: <126014.r678194221@nixpkgs.nixlore.dev>
+In-Reply-To: <126014@nixpkgs.nixlore.dev>
+References: <126014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125934#issuecomment-856537740
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126014#pullrequestreview-678194221
+X-GitHub-Login: mdevlamynck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NICE!!
+Approved.
 
-Trying this out on my instance.
+Reviewed-by: mdevlamynck <mdevlamynck@users.noreply.github.com>
