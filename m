@@ -1,45 +1,23 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] blender: add libharu as dependency
-Date: Tue, 08 Jun 2021 16:36:38 +0000
-Message-ID: <126230.patch.d847851a3719@nixpkgs.nixlore.dev>
-In-Reply-To: <126230@nixpkgs.nixlore.dev>
-References: <126230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8821ce: unstable-2021-03-21 -> 2021-06-06
+Date: Tue, 08 Jun 2021 16:38:27 +0000
+Message-ID: <126229.rc647613964@nixpkgs.nixlore.dev>
+In-Reply-To: <126229.patch.57e51b50b7f7@nixpkgs.nixlore.dev>
+References: <126229@nixpkgs.nixlore.dev> <126229.patch.57e51b50b7f7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126230/commits/d847851a3719ebc53c653250f808905d496aafc1
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126229#discussion_r647613964
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows to export Grease Pencil drawings as pdfs. For more
-information, see:
+> diff --git a/pkgs/os-specific/linux/rtl8821ce/default.nix b/pkgs/os-specific/linux/rtl8821ce/default.nix
+> @@ -2,13 +2,13 @@
+>  
+>  stdenv.mkDerivation rec {
+>    pname = "rtl8821ce-${kernel.version}";
 
-https://wiki.blender.org/wiki/Reference/Release_Notes/2.93/Grease_Pencil
-
-https://developer.blender.org/rBa8a92cd15a52
----
- pkgs/applications/misc/blender/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index cf5ede1c7feb..305ab8917130 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -12,7 +12,7 @@
- , pugixml, llvmPackages, SDL, Cocoa, CoreGraphics, ForceFeedback, OpenAL, OpenGL
- , potrace
- , openxr-loader
--, embree, gmp
-+, embree, gmp, libharu
- }:
- 
- with lib;
-@@ -48,6 +48,7 @@ stdenv.mkDerivation rec {
-       gmp
-       pugixml
-       potrace
-+      libharu
-     ]
-     ++ (if (!stdenv.isDarwin) then [
-       libXi libX11 libXext libXrender
+```suggestion
+  pname = "rtl8821ce";
+```
