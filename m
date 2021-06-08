@@ -1,27 +1,19 @@
-From: "woffs" <woffs@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] frr: init at 7.5.1
-Date: Tue, 08 Jun 2021 19:22:02 +0000
-Message-ID: <124506.rc647730434@nixpkgs.nixlore.dev>
-In-Reply-To: <124506.rc646555752@nixpkgs.nixlore.dev>
-References: <124506@nixpkgs.nixlore.dev> <124506.rc646555752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] retro-gtk: init at 1.0.2
+Date: Tue, 08 Jun 2021 19:46:27 +0000
+Message-ID: <124168.c857062254@nixpkgs.nixlore.dev>
+In-Reply-To: <124168@nixpkgs.nixlore.dev>
+References: <124168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124506#discussion_r647730434
-X-GitHub-Login: woffs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124168#issuecomment-857062254
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/frr.nix b/nixos/modules/services/networking/frr.nix
-> @@ -0,0 +1,186 @@
-> [...]
-> +          in
-> +            nameValuePair daemon ({
-> +              wantedBy = [ "multi-user.target" ];
-> +              restartTriggers = [ (configFile service) ];
-> +
-> +              serviceConfig = {
-> +                Type = "forking";
-> +                PIDFile = "/run/frr/${daemon}.pid";
+Result of `nixpkgs-review pr 124168` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Or maybe use upstream `frrinit.sh`. Or think about it.
+  1 package built:
+
+- retro-gtk
