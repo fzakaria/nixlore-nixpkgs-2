@@ -1,12 +1,12 @@
 From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] survex: init at 1.2.44
-Date: Tue, 08 Jun 2021 15:19:56 +0000
-Message-ID: <126145.rc647547593@nixpkgs.nixlore.dev>
-In-Reply-To: <126145.rc647273266@nixpkgs.nixlore.dev>
-References: <126145@nixpkgs.nixlore.dev> <126145.rc647273266@nixpkgs.nixlore.dev>
+Date: Tue, 08 Jun 2021 15:20:47 +0000
+Message-ID: <126145.rc647548423@nixpkgs.nixlore.dev>
+In-Reply-To: <126145.rc647222041@nixpkgs.nixlore.dev>
+References: <126145@nixpkgs.nixlore.dev> <126145.rc647222041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126145#discussion_r647547593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126145#discussion_r647548423
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/applications/misc/survex/default.nix b/pkgs/applications/misc/survex/default.nix
 > @@ -0,0 +1,59 @@
 > [...]
-> +  # https://gitweb.gentoo.org/repo/gentoo.git/tree/app-text/sgmltools-lite/sgmltools-lite-3.0.3-r15.ebuild?id=0b8b716331049599ea3299981e3a9ea6e258c5e0
+> +, docbook5
+> +}:
 > +
-> +  preConfigure = ''
-> +    echo "" > doc/Makefile.am
-> +  '';
+> +stdenv.mkDerivation rec {
+> +  pname = "survex";
+> +  version = "1.2.44";
 > +
-> +  postConfigure = ''
-> +#    substituteInPlace doc/Makefile --replace "docbook2man" "docbook2man --sgml" # Will be needed once sgmltools-lite is packaged.
+> +  nativeBuildInputs = [ docbook5 x11 libGL libGLU docbook2x autoreconfHook pkg-config wxGTK30-gtk3 ffmpeg proj python (perl532.withPackages (perlPackages: with perlPackages; [ LocalePO ] )) ];
 
-Why would you remove the comment? It explains the state of the doc being compiled. Is it considered bad to have comments in Nixpkgs?
+Probably most of them. I did not understand the distinction between `nativeBuildInputs` and `buildInputs`, now that I do I will correct this.
