@@ -1,36 +1,38 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hunspellDicts: add Hebrew dictionary
-Date: Tue, 08 Jun 2021 19:13:33 +0000
-Message-ID: <126249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hunspellDicts: add Hebrew dictionary
+Date: Tue, 08 Jun 2021 19:13:34 +0000
+Message-ID: <126249.patch.56574c52f437@nixpkgs.nixlore.dev>
+In-Reply-To: <126249@nixpkgs.nixlore.dev>
+References: <126249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126249/commits/56574c52f4378e61edb0e3e4b9d65d6748169403
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Simple addition of the Hebrew dictionary to Hunspell.
-
-Note: Tested in LibreOffice
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126249
-base-commit: 806ef6817a79e261af71a099996a47013d412087
+ pkgs/development/libraries/hunspell/dictionaries.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
+index f1bcd4ad00c0..f2c6165df844 100644
+--- a/pkgs/development/libraries/hunspell/dictionaries.nix
++++ b/pkgs/development/libraries/hunspell/dictionaries.nix
+@@ -784,4 +784,15 @@ in rec {
+       maintainers = with maintainers; [ louisdk1 ];
+     };
+   };
++
++  /* HEBREW */
++
++  he_IL = he-il;
++  he-il = mkDictFromLibreOffice {
++    shortName = "he-il";
++    dictFileName = "he_IL";
++    shortDescription = "Hebrew (Israel)";
++    readmeFile = "README_he_IL.txt";
++    license = with lib.licenses; [ agpl3Plus ];
++  };
+ }
