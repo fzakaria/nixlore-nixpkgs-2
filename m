@@ -1,44 +1,31 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] elpa-generated.nix bugfix: erase redundant, outdated shell-command-plus
-Date: Tue, 08 Jun 2021 03:49:13 +0000
-Message-ID: <126151.patch.69eec4f26a81@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] melpa-packages: edit a comment
+Date: Tue, 08 Jun 2021 03:49:14 +0000
+Message-ID: <126151.patch.045afcce0fb9@nixpkgs.nixlore.dev>
 In-Reply-To: <126151@nixpkgs.nixlore.dev>
 References: <126151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126151/commits/69eec4f26a8109109f98d7715b9fb77f7751163c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126151/commits/045afcce0fb910e02f23dbbe28ef0ec728128d4c
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emacs/elisp-packages/elpa-generated.nix       | 15 ---------------
- 1 file changed, 15 deletions(-)
+ .../editors/emacs/elisp-packages/melpa-packages.nix             | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix
-index 39a14ab0330f..946cef998c1e 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-generated.nix
-@@ -3396,21 +3396,6 @@
-           license = lib.licenses.free;
-         };
-       }) {};
--    shell-command-plus = callPackage ({ elpaBuild, emacs, fetchurl, lib }:
--      elpaBuild {
--        pname = "shell-command-plus";
--        ename = "shell-command+";
--        version = "2.1.0";
--        src = fetchurl {
--          url = "https://elpa.gnu.org/packages/shell-command+-2.1.0.tar";
--          sha256 = "1jyrnv89989bi03m5h8dj0cllsw3rvyxkiyfrh9v6gpxjwfy8lmq";
--        };
--        packageRequires = [ emacs ];
--        meta = {
--          homepage = "https://elpa.gnu.org/packages/shell-command+.html";
--          license = lib.licenses.free;
--        };
--      }) {};
-     shen-mode = callPackage ({ elpaBuild, fetchurl, lib }:
-       elpaBuild {
-         pname = "shen-mode";
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+index 9e7662fe4902..5e1485ea42b1 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
+@@ -8,7 +8,7 @@ To update the list of packages from MELPA,
+ 2. Check for evaluation errors:
+      env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate --show-trace ../../../../../ -A emacs.pkgs.melpaStablePackages
+      env NIXPKGS_ALLOW_BROKEN=1 nix-instantiate --show-trace ../../../../../ -A emacs.pkgs.melpaPackages
+-3. Run `git commit -m "melpa-packages: $(date -Idate)" recipes-archive-melpa.json`
++3. Run `git commit -m "melpa-packages $(date -Idate)" recipes-archive-melpa.json`
+ 
+ ## Update from overlay
+ 
