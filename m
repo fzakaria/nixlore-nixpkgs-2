@@ -1,19 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: 5.0.1 -> 5.1.0
-Date: Tue, 08 Jun 2021 06:34:23 +0000
-Message-ID: <126150.c856491863@nixpkgs.nixlore.dev>
-In-Reply-To: <126150@nixpkgs.nixlore.dev>
-References: <126150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.reglang: init at 1.1.2
+Date: Tue, 08 Jun 2021 06:34:45 +0000
+Message-ID: <126106.rc647150708@nixpkgs.nixlore.dev>
+In-Reply-To: <126106.patch.9116b718439b@nixpkgs.nixlore.dev>
+References: <126106@nixpkgs.nixlore.dev> <126106.patch.9116b718439b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126150#issuecomment-856491863
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126106#discussion_r647150708
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126150` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/coq-modules/reglang/default.nix b/pkgs/development/coq-modules/reglang/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    { case = isEq "8.12"; out = "1.1.2"; }
+> +    { case = isEq "8.11"; out = "1.1.2"; }
+> +    { case = isEq "8.10"; out = "1.1.2"; }
+> +  ] null;
+> +
+> +  # mlPlugin = true;
+> +
+> +  propagatedBuildInputs = [ mathcomp ];
 
-  1 package built:
-
-- gdu
+Do you really need all of `mathcomp`? The `ssreflect` part seems enough.
