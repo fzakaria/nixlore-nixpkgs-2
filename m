@@ -1,16 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pleroma: init at 2.3.50
-Date: Tue, 08 Jun 2021 05:28:55 +0000
-Message-ID: <125934.c856454239@nixpkgs.nixlore.dev>
-In-Reply-To: <125934@nixpkgs.nixlore.dev>
-References: <125934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/test-driver: Run commands with pipefail set
+Date: Tue, 08 Jun 2021 07:01:46 +0000
+Message-ID: <125683.c856510306@nixpkgs.nixlore.dev>
+In-Reply-To: <125683@nixpkgs.nixlore.dev>
+References: <125683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125934#issuecomment-856454239
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125683#issuecomment-856510306
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also very random question. Did you try running that already for a little bit?
-I had some weird error on app I'm running using Tesla as well when I upgraded to erlang24. Some http request failing with the `:nxdomain` error. Wondering if you saw the same. If you did not, no worries.
+I see. The database warning doesn't appear in the successful evaluations I checked, so it seemed out of place, but I don't know much about Hydra :shrug:
