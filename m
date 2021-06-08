@@ -1,76 +1,69 @@
-From: "oxalica" <oxalicc@pm.me>
+From: "Konstantin Alekseev" <mail@kalekseev.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/26] nixos/tests/kbd-setfont-decompress: init
-Date: Tue, 08 Jun 2021 19:26:08 +0000
-Message-ID: <126251.patch.a9f685005e0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/26] sqlite: 3.35.2 -> 3.35.5
+Date: Tue, 08 Jun 2021 19:26:09 +0000
+Message-ID: <126251.patch.7f0f0b2807a7@nixpkgs.nixlore.dev>
 In-Reply-To: <126251@nixpkgs.nixlore.dev>
 References: <126251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126251/commits/a9f685005e0aa72b1587dc24a0726087036a2a36
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126251/commits/7f0f0b2807a73b5e65baf0c8d4bd0937984ac230
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7fb927c9e54170c43e2579d1f0f20efd719ca7e8)
+(cherry picked from commit 3c1bcd240bb437680b69775d5c324449a02dd135)
 ---
- nixos/tests/all-tests.nix              |  1 +
- nixos/tests/kbd-setfont-decompress.nix | 21 +++++++++++++++++++++
- pkgs/os-specific/linux/kbd/default.nix |  4 +++-
- 3 files changed, 25 insertions(+), 1 deletion(-)
- create mode 100644 nixos/tests/kbd-setfont-decompress.nix
+ pkgs/development/libraries/sqlite/default.nix | 9 +++++++--
+ pkgs/development/libraries/sqlite/tools.nix   | 4 ++--
+ 2 files changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index e3f92ce451ce..1b8bf7a7b70b 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -200,6 +200,7 @@ in
-   jitsi-meet = handleTest ./jitsi-meet.nix {};
-   k3s = handleTest ./k3s.nix {};
-   kafka = handleTest ./kafka.nix {};
-+  kbd-setfont-decompress = handleTest ./kbd-setfont-decompress.nix {};
-   keepalived = handleTest ./keepalived.nix {};
-   keepassxc = handleTest ./keepassxc.nix {};
-   kerberos = handleTest ./kerberos/default.nix {};
-diff --git a/nixos/tests/kbd-setfont-decompress.nix b/nixos/tests/kbd-setfont-decompress.nix
-new file mode 100644
-index 000000000000..c3a495afac84
---- /dev/null
-+++ b/nixos/tests/kbd-setfont-decompress.nix
-@@ -0,0 +1,21 @@
-+import ./make-test-python.nix ({ lib, pkgs, ... }:
-+{
-+  name = "kbd-setfont-decompress";
-+
-+  meta.maintainers = with lib.maintainers; [ oxalica ];
-+
-+  machine = { ... }: {};
-+
-+  testScript = ''
-+    machine.succeed("gzip -cd ${pkgs.terminus_font}/share/consolefonts/ter-v16b.psf.gz >font.psf")
-+    machine.succeed("gzip <font.psf >font.psf.gz")
-+    machine.succeed("bzip2 <font.psf >font.psf.bz2")
-+    machine.succeed("xz <font.psf >font.psf.xz")
-+    machine.succeed("zstd <font.psf >font.psf.zst")
-+    # setfont returns 0 even on error.
-+    assert machine.succeed("PATH= ${pkgs.kbd}/bin/setfont font.psf.gz  2>&1") == ""
-+    assert machine.succeed("PATH= ${pkgs.kbd}/bin/setfont font.psf.bz2 2>&1") == ""
-+    assert machine.succeed("PATH= ${pkgs.kbd}/bin/setfont font.psf.xz  2>&1") == ""
-+    assert machine.succeed("PATH= ${pkgs.kbd}/bin/setfont font.psf.zst 2>&1") == ""
+diff --git a/pkgs/development/libraries/sqlite/default.nix b/pkgs/development/libraries/sqlite/default.nix
+index 50b52b905a92..e2331d89751a 100644
+--- a/pkgs/development/libraries/sqlite/default.nix
++++ b/pkgs/development/libraries/sqlite/default.nix
+@@ -12,12 +12,12 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "sqlite";
+-  version = "3.35.2";
++  version = "3.35.5";
+ 
+   # NB! Make sure to update ./tools.nix src (in the same directory).
+   src = fetchurl {
+     url = "https://sqlite.org/2021/sqlite-autoconf-${archiveVersion version}.tar.gz";
+-    sha256 = "1bfczv5006ycwr1vw7xbq7cmys0jvfr8awmx7wi1b40zyj0yss8j";
++    sha256 = "9StypcMZw+UW7XqS4SMTmm6Hrwii3EPXdXck9hMubbA=";
+   };
+ 
+   outputs = [ "bin" "dev" "out" ];
+@@ -25,6 +25,11 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ zlib ] ++ optionals interactive [ readline ncurses ];
+ 
++  # required for aarch64 but applied for all arches for simplicity
++  preConfigure = ''
++    patchShebangs configure
 +  '';
-+})
-diff --git a/pkgs/os-specific/linux/kbd/default.nix b/pkgs/os-specific/linux/kbd/default.nix
-index f362745e8d14..c7a59e59cab6 100644
---- a/pkgs/os-specific/linux/kbd/default.nix
-+++ b/pkgs/os-specific/linux/kbd/default.nix
-@@ -61,7 +61,9 @@ stdenv.mkDerivation rec {
-   buildInputs = [ check pam ];
-   nativeBuildInputs = [ autoreconfHook pkg-config flex ];
++
+   configureFlags = [ "--enable-threadsafe" ] ++ optional interactive "--enable-readline";
  
--  passthru.tests = nixosTests.keymap;
-+  passthru.tests = {
-+    inherit (nixosTests) keymap kbd-setfont-decompress;
-+  };
+   NIX_CFLAGS_COMPILE = toString [
+diff --git a/pkgs/development/libraries/sqlite/tools.nix b/pkgs/development/libraries/sqlite/tools.nix
+index 45bcda727edf..298e87516fef 100644
+--- a/pkgs/development/libraries/sqlite/tools.nix
++++ b/pkgs/development/libraries/sqlite/tools.nix
+@@ -4,11 +4,11 @@ let
+   archiveVersion = import ./archive-version.nix lib;
+   mkTool = { pname, makeTarget, description, homepage }: stdenv.mkDerivation rec {
+     inherit pname;
+-    version = "3.35.2";
++    version = "3.35.5";
  
-   meta = with lib; {
-     homepage = "https://kbd-project.org/";
+     src = assert version == sqlite.version; fetchurl {
+       url = "https://sqlite.org/2021/sqlite-src-${archiveVersion version}.zip";
+-      sha256 = "00w7qggrdxpcrs4rfpqkjhcghi8pcx6zzjim9wlz6vsrxlr9dwva";
++      sha256 = "9StypcMZw+UW7XqS4SMTmm6Hrwii3EPXdXck9hMubbA=";
+     };
+ 
+     nativeBuildInputs = [ unzip ];
