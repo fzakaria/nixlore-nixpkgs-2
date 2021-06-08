@@ -1,37 +1,48 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tektoncd-cli: 0.18.0 -> 0.19.0
-Date: Tue, 08 Jun 2021 19:44:57 +0000
-Message-ID: <126256@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tektoncd-cli: 0.18.0 -> 0.19.0
+Date: Tue, 08 Jun 2021 19:44:58 +0000
+Message-ID: <126256.patch.8c3fbc315db2@nixpkgs.nixlore.dev>
+In-Reply-To: <126256@nixpkgs.nixlore.dev>
+References: <126256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126256/commits/8c3fbc315db20cbb5f36cfea2e389a15c0b49059
 X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump tektoncd-cli/tkn to `0.19.0`
-
-Commented out version check as it currently outputs empty without a remote tekton cluster
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126256
-base-commit: e1a98c34349e931481231cc3e46d1656b6f0ed7d
+ .../networking/cluster/tektoncd-cli/default.nix            | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
+index 979216b3ccd5..03f02c55ad2d 100644
+--- a/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
++++ b/pkgs/applications/networking/cluster/tektoncd-cli/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "tektoncd-cli";
+-  version = "0.18.0";
++  version = "0.19.0";
+ 
+   src = fetchFromGitHub {
+     owner = "tektoncd";
+     repo = "cli";
+     rev = "v${version}";
+-    sha256 = "sha256-vZxpfVMUl1EZwCuLlwmSKWrz86aTjWYlAIwO4b9ACqk=";
++    sha256 = "sha256-fWcHjpfbpj2lrJ0FawhQJuSxAEX1WwOY7m+CAgag4qk=";
+   };
+ 
+   vendorSha256 = null;
+@@ -43,7 +43,8 @@ buildGoModule rec {
+   installCheckPhase = ''
+     runHook preInstallCheck
+     $out/bin/tkn --help
+-    $out/bin/tkn version | grep "Client version: ${version}"
++    # New tkn version functionality outputs empty https://github.com/tektoncd/cli/issues/1389
++    # $out/bin/tkn version | grep "Client version: ${version}"
+     runHook postInstallCheck
+   '';
+ 
