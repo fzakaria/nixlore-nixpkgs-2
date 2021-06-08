@@ -1,15 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dlesl" <dlesl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnetCorePackages.*_5*: 5.0.0 -> 5.0.6
+Subject: Re: [PATCH 0/4] rebar3Relx: ignore deps in other profiles
 Date: Tue, 08 Jun 2021 17:20:22 +0000
-Message-ID: <125736.c856951209@nixpkgs.nixlore.dev>
-In-Reply-To: <125736@nixpkgs.nixlore.dev>
-References: <125736@nixpkgs.nixlore.dev>
+Message-ID: <125965.rc647643539@nixpkgs.nixlore.dev>
+In-Reply-To: <125965.rc646215741@nixpkgs.nixlore.dev>
+References: <125965@nixpkgs.nixlore.dev> <125965.rc646215741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125736#issuecomment-856951209
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125965#discussion_r647643539
+X-GitHub-Login: dlesl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe as a compromise, I can merged this to `staging-next`, and we can just stabilize there?
+> diff --git a/pkgs/development/tools/build-managers/rebar3/default.nix b/pkgs/development/tools/build-managers/rebar3/default.nix
+> @@ -1,5 +1,5 @@
+>  { lib, stdenv, fetchFromGitHub,
+> -  fetchHex, erlang, makeWrapper,
+> +  fetchHex, erlang, makeWrapper, runCommand,
+
+thanks, missed this!
