@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghc: check for targetPlatform.linker to determine if gold is available
-Date: Tue, 08 Jun 2021 12:20:27 +0000
-Message-ID: <126205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.*: use gold based on targetPlatform.linker
+Date: Tue, 08 Jun 2021 12:20:28 +0000
+Message-ID: <126205.patch.036eef1d1e5d@nixpkgs.nixlore.dev>
+In-Reply-To: <126205@nixpkgs.nixlore.dev>
+References: <126205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126205/commits/036eef1d1e5d902486ca6a3f7c48f0a31e3c053c
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,29 +17,82 @@ useLdGold previously just checked for useLLVM which (currently) implies
 `targetPlatform` as it actually tells us which bintools package we can
 expect.
 
-I'm not handling `linker == "gold"` so far. This doesn't seem to happen
-in any case so far, so it is hard to tell what it would imply. Maybe
-`${bintools}/bin/ld` would be gold in that case, so it'd be wrong to
-pass `-fuse-ld=gold`?
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+`linker == "bfd"` implies that we are using the `binutils` package, so
+gold is available, so we can use it unless musl is the libc. `linker ==
+"gold"` implies that gold is the default linker already and we should
+absolutely use it.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126205
-base-commit: 118b28a127c79dbae8c513742fbb17f300407a4b
+ pkgs/development/compilers/ghc/8.10.4.nix | 5 +++--
+ pkgs/development/compilers/ghc/8.8.4.nix  | 5 +++--
+ pkgs/development/compilers/ghc/9.0.1.nix  | 5 +++--
+ pkgs/development/compilers/ghc/head.nix   | 5 +++--
+ 4 files changed, 12 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/compilers/ghc/8.10.4.nix b/pkgs/development/compilers/ghc/8.10.4.nix
+index da957f93520b..6787e8e591b6 100644
+--- a/pkgs/development/compilers/ghc/8.10.4.nix
++++ b/pkgs/development/compilers/ghc/8.10.4.nix
+@@ -89,9 +89,10 @@ let
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+-  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
++  # Use gold either following the default, or to avoid the BFD linker due to some bugs / perf issues.
++  # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
+   # see #84670 and #49071 for more background.
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
++  useLdGold = targetPlatform.linker == "gold" || (targetPlatform.linker == "bfd" && !targetPlatform.isMusl);
+ 
+ in
+ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
+index b0336ad3992d..14e48de475ab 100644
+--- a/pkgs/development/compilers/ghc/8.8.4.nix
++++ b/pkgs/development/compilers/ghc/8.8.4.nix
+@@ -98,9 +98,10 @@ let
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+-  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
++  # Use gold either following the default, or to avoid the BFD linker due to some bugs / perf issues.
++  # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
+   # see #84670 and #49071 for more background.
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
++  useLdGold = targetPlatform.linker == "gold" || (targetPlatform.linker == "bfd" && !targetPlatform.isMusl);
+ 
+ in
+ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/compilers/ghc/9.0.1.nix b/pkgs/development/compilers/ghc/9.0.1.nix
+index 58beef5d6882..ab9356656ee0 100644
+--- a/pkgs/development/compilers/ghc/9.0.1.nix
++++ b/pkgs/development/compilers/ghc/9.0.1.nix
+@@ -90,9 +90,10 @@ let
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+-  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
++  # Use gold either following the default, or to avoid the BFD linker due to some bugs / perf issues.
++  # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
+   # see #84670 and #49071 for more background.
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
++  useLdGold = targetPlatform.linker == "gold" || (targetPlatform.linker == "bfd" && !targetPlatform.isMusl);
+ 
+ in
+ stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/compilers/ghc/head.nix b/pkgs/development/compilers/ghc/head.nix
+index a0ca13270a24..3d5715972684 100644
+--- a/pkgs/development/compilers/ghc/head.nix
++++ b/pkgs/development/compilers/ghc/head.nix
+@@ -100,9 +100,10 @@ let
+ 
+   targetCC = builtins.head toolsForTarget;
+ 
+-  # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
++  # Use gold either following the default, or to avoid the BFD linker due to some bugs / perf issues.
++  # But we cannot avoid BFD when using musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
+   # see #84670 and #49071 for more background.
+-  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
++  useLdGold = targetPlatform.linker == "gold" || (targetPlatform.linker == "bfd" && !targetPlatform.isMusl);
+ 
+ in
+ stdenv.mkDerivation (rec {
