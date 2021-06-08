@@ -1,37 +1,39 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] python3Packages.mypy-boto3-s3: 1.17.71 -> 1.17.88
-Date: Tue, 08 Jun 2021 06:38:00 +0000
-Message-ID: <126162.patch.bfa0dbbcc5ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] python3Packages.mypy-boto3-builder: 4.12.0 -> 4.14.1
+Date: Tue, 08 Jun 2021 06:38:01 +0000
+Message-ID: <126162.patch.2094feb2e74d@nixpkgs.nixlore.dev>
 In-Reply-To: <126162@nixpkgs.nixlore.dev>
 References: <126162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126162/commits/bfa0dbbcc5ac2dfc1bf05d04d67ac54f698cfab4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126162/commits/2094feb2e74deaf8edab85f31e7d8c2cccaf4f5a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mypy-boto3-s3/default.nix | 4 ++--
+ .../development/python-modules/mypy-boto3-builder/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3-s3/default.nix b/pkgs/development/python-modules/mypy-boto3-s3/default.nix
-index af97c5e103f2..bbbcc5a14923 100644
---- a/pkgs/development/python-modules/mypy-boto3-s3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3-s3/default.nix
-@@ -8,12 +8,12 @@
+diff --git a/pkgs/development/python-modules/mypy-boto3-builder/default.nix b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
+index 860646af9c65..0c871c90a3a5 100644
+--- a/pkgs/development/python-modules/mypy-boto3-builder/default.nix
++++ b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
+@@ -14,14 +14,14 @@
  
  buildPythonPackage rec {
-   pname = "mypy-boto3-s3";
--  version = "1.17.71";
-+  version = "1.17.88";
+   pname = "mypy-boto3-builder";
+-  version = "4.12.0";
++  version = "4.14.1";
    disabled = pythonOlder "3.6";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "0zgx3f41j80xy203jwms7j72svxy10ry5v9w3ql817ai4lcrspnn";
-+    sha256 = "sha256-ba7ohsScaag3tDnUbs1eWYO/YSWcgJlo9VpkdU40x5o=";
+   src = fetchFromGitHub {
+     owner = "vemel";
+     repo = "mypy_boto3_builder";
+     rev = version;
+-    sha256 = "09kbmrpnph5kbxlqqavpxg3l85dmk3vzmwawa4s09y9gknxxkcv9";
++    sha256 = "sha256-y55bPi70ldd528Olr2atXHm5JHiLNBZ396D9qwbBmkc=";
    };
  
    propagatedBuildInputs = [
