@@ -1,38 +1,27 @@
-From: "Payas Relekar" <relekarpayas@gmail.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Picard: 2.6.2 -> 2.6.3
-Date: Tue, 08 Jun 2021 15:48:16 +0000
-Message-ID: <126222.patch.d8e656dbcf40@nixpkgs.nixlore.dev>
-In-Reply-To: <126222@nixpkgs.nixlore.dev>
-References: <126222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] survex: init at 1.2.44
+Date: Tue, 08 Jun 2021 15:50:38 +0000
+Message-ID: <126145.rc647575388@nixpkgs.nixlore.dev>
+In-Reply-To: <126145.rc647222041@nixpkgs.nixlore.dev>
+References: <126145@nixpkgs.nixlore.dev> <126145.rc647222041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126222/commits/d8e656dbcf400a6249886e5e620a151b9b3d42f5
-X-GitHub-Login: bhankas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126145#discussion_r647575388
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/picard/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/survex/default.nix b/pkgs/applications/misc/survex/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +, docbook5
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "survex";
+> +  version = "1.2.44";
+> +
+> +  nativeBuildInputs = [ docbook5 x11 libGL libGLU docbook2x autoreconfHook pkg-config wxGTK30-gtk3 ffmpeg proj python (perl532.withPackages (perlPackages: with perlPackages; [ LocalePO ] )) ];
 
-diff --git a/pkgs/applications/audio/picard/default.nix b/pkgs/applications/audio/picard/default.nix
-index 28d0ae6f5f44..49aa0ba47147 100644
---- a/pkgs/applications/audio/picard/default.nix
-+++ b/pkgs/applications/audio/picard/default.nix
-@@ -18,13 +18,13 @@ let
- in
- pythonPackages.buildPythonApplication rec {
-   pname = "picard";
--  version = "2.6.2";
-+  version = "2.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "metabrainz";
-     repo = pname;
-     rev = "release-${version}";
--    sha256 = "1dhkdzc3601rhg8pqljbv3dz7j0mx75brpfhlizhgwgv65qk3ifj";
-+    sha256 = "sha256-bSqGgRXqHGjT+OYCEafsT/btVe+n91+L0kB8fnrywss=";
-   };
- 
-   nativeBuildInputs = [ gettext qt5.wrapQtAppsHook qt5.qtbase ]
+How's this look? e1f89e528cf
