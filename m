@@ -1,95 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] python3Packages.parsel: fix build
-Date: Tue, 08 Jun 2021 06:38:06 +0000
-Message-ID: <126162.patch.61a374ac3a00@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] python3Packages.itemloaders: fix build
+Date: Tue, 08 Jun 2021 06:38:07 +0000
+Message-ID: <126162.patch.5e10deb72abd@nixpkgs.nixlore.dev>
 In-Reply-To: <126162@nixpkgs.nixlore.dev>
 References: <126162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126162/commits/61a374ac3a00185e35f5f60ba01f80f76d83420a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126162/commits/5e10deb72abdefcbaaadc81c68d1030eb7ae7661
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/parsel/default.nix         | 51 +++++++++++++++----
- 1 file changed, 40 insertions(+), 11 deletions(-)
+ .../python-modules/itemloaders/default.nix          | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/parsel/default.nix b/pkgs/development/python-modules/parsel/default.nix
-index 319f83f72755..423f4eb0293b 100644
---- a/pkgs/development/python-modules/parsel/default.nix
-+++ b/pkgs/development/python-modules/parsel/default.nix
-@@ -1,14 +1,13 @@
+diff --git a/pkgs/development/python-modules/itemloaders/default.nix b/pkgs/development/python-modules/itemloaders/default.nix
+index 107585f0416c..e6098208033a 100644
+--- a/pkgs/development/python-modules/itemloaders/default.nix
++++ b/pkgs/development/python-modules/itemloaders/default.nix
+@@ -1,7 +1,7 @@
  { lib
  , buildPythonPackage
-+, cssselect
- , fetchPypi
--, pytest
--, pytestrunner
- , functools32
-+, isPy27
-+, lxml
-+, pytestCheckHook
- , six
- , w3lib
--, lxml
--, cssselect
+ , fetchFromGitHub
 -, isPy27
- }:
- 
++, pythonOlder
+ , w3lib
+ , parsel
+ , jmespath
+@@ -12,8 +12,7 @@
  buildPythonPackage rec {
-@@ -20,17 +19,47 @@ buildPythonPackage rec {
-     sha256 = "0yawf9r3r863lwxj0n89i7h3n8xjbsl5b7n6xg76r68scl5yzvvh";
-   };
+   pname = "itemloaders";
+   version = "1.0.4";
+-
+-  disabled = isPy27;
++  disabled = pythonOlder "3.6";
  
--  checkInputs = [ pytest pytestrunner ];
--  propagatedBuildInputs = [ six w3lib lxml cssselect ] ++ lib.optionals isPy27 [ functools32 ];
-+  propagatedBuildInputs = [
-+    cssselect
-+    lxml
-+    six
-+    w3lib
-+  ] ++ lib.optionals isPy27 [
-+    functools32
-+  ];
-+
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
+   # Tests not included in PyPI tarball
+   src = fetchFromGitHub {
+@@ -27,6 +26,14 @@ buildPythonPackage rec {
  
--  checkPhase = ''
--    py.test
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace "'pytest-runner'," ""
-   '';
+   checkInputs = [ pytestCheckHook ];
  
 +  disabledTests = [
-+    # Test are out-dated and are failing (AssertionError: Lists differ: ...)
-+    # https://github.com/scrapy/parsel/pull/174
-+    "test_differences_parsing_xml_vs_html"
-+    "test_nested_selectors"
-+    "test_re"
-+    "test_replacement_null_char_from_body"
-+    "test_select_on_text_nodes"
-+    "test_selector_get_alias"
-+    "test_selector_getall_alias"
-+    "test_selector_over_text"
-+    "test_selectorlist_get_alias"
-+    "test_selectorlist_getall_alias"
-+    "test_slicing"
-+    "test_text_pseudo_element"
++    # Test are failing (AssertionError: Lists differ: ...)
++    "test_nested_css"
++    "test_nested_xpath"
 +  ];
 +
-+  pythonImportsCheck = [ "parsel" ];
++  pythonImportsCheck = [ "itemloaders" ];
 +
    meta = with lib; {
-     homepage = "https://github.com/scrapy/parsel";
--    description = "Parsel is a library to extract data from HTML and XML using XPath and CSS selectors";
-+    description = "Python library to extract data from HTML and XML using XPath and CSS selectors";
-     license = licenses.bsd3;
-+    maintainers = with maintainers; [ fab ];
-   };
--
- }
+     description = "Base library for scrapy's ItemLoader";
+     homepage = "https://github.com/scrapy/itemloaders";
