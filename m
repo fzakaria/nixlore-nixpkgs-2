@@ -1,23 +1,49 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "queezle42" <queezle42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghc: check for targetPlatform.linker to determine if gold is available
-Date: Tue, 08 Jun 2021 17:20:31 +0000
-Message-ID: <126205.rc647643624@nixpkgs.nixlore.dev>
-In-Reply-To: <126205.rc647631042@nixpkgs.nixlore.dev>
-References: <126205@nixpkgs.nixlore.dev> <126205.rc647631042@nixpkgs.nixlore.dev>
+Subject: steam: Bind mount for /etc/resolv.conf fails often
+Date: Tue, 08 Jun 2021 17:21:59 +0000
+Message-ID: <126234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126205#discussion_r647643624
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126234
+X-GitHub-Login: queezle42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/8.10.4.nix b/pkgs/development/compilers/ghc/8.10.4.nix
-> @@ -91,7 +91,7 @@ let
->  
->    # ld.gold is disabled for musl libc due to https://sourceware.org/bugzilla/show_bug.cgi?id=23856
->    # see #84670 and #49071 for more background.
-> -  useLdGold = targetPlatform.isLinux && !(targetPlatform.useLLVM or false) && !targetPlatform.isMusl;
-> +  useLdGold = targetPlatform.isLinux && targetPlatform.linker == "bfd" && !targetPlatform.isMusl;
+**Describe the bug**
+Starting a game in Steam fails with the following message:
+`bwrap: Can't bind mount /oldroot/etc/resolv.conf on /newroot/etc/resolv.conf: No such file or directory`
 
-https://www.phoronix.com/scan.php?page=news_item&px=GNU-Gold-Stagnate-F31
+This does not happen all the time, but quite often (>50%); when it happens once it will happen until I restart Steam.
+
+I'm using systemd-resolved (`services.resolved.enable = true`), so `/etc/resolv.conf` is a symlink to `/etc/static/resolv.conf`, which is a symlink to `/run/systemd/resolve/stub-resolv.conf`.
+
+I assume that `resolv.conf` pointing to `/run` might interfere with the setup of the steam runtime somehow, but that's just a guess.
+
+**Notify maintainers**
+
+@jagajaga
+@jonringer
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.12.7, NixOS, 21.11.20210601.1c2986b (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210503_6d2553a`
+ - nixpkgs: `/nix/store/ypgnj9x286v31wf3061j60vqmyq7pc45-source`
+```
+I had the problem with that revision; now I'm using steam from `nixpkgs/2033f37fb284bd55159ea1650aa93a635caaffb3` (because of the new runtime version), but the problem persists.
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+- programs.steam.enable
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/126234
