@@ -1,60 +1,34 @@
-From: "Ben Siraphob" <bensiraphob@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fossil: 2.14 -> 2.15.1
-Date: Tue, 08 Jun 2021 16:57:26 +0000
-Message-ID: <126232.patch.f0b227212496@nixpkgs.nixlore.dev>
-In-Reply-To: <126232@nixpkgs.nixlore.dev>
-References: <126232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] althttpd: init at unstable-2021-05-07
+Date: Tue, 08 Jun 2021 17:01:15 +0000
+Message-ID: <126233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126232/commits/f0b2272124962d245bd1a56c73d77c51f2ce913f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126233
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/fossil/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Saw it on [HN](https://news.ycombinator.com/item?id=27431910)
 
-diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
-index af2ed175ac87..70729a6648cd 100644
---- a/pkgs/applications/version-management/fossil/default.nix
-+++ b/pkgs/applications/version-management/fossil/default.nix
-@@ -15,7 +15,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fossil";
--  version = "2.14";
-+  version = "2.15.1";
- 
-   src = fetchurl {
-     urls =
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-         "https://www.fossil-scm.org/index.html/uv/fossil-src-${version}.tar.gz"
-       ];
-     name = "${pname}-${version}.tar.gz";
--    sha256 = "sha256-uNDJIBlt2K4pFS+nRI5ROh+nxYiHG3heP7/Ae0KgX7k=";
-+    sha256 = "sha256-gNJ5I8ZjsqLHEPiujNVJhi4E+MBChXBidMNK48jKF9E=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles tcl ];
-@@ -31,6 +31,8 @@ stdenv.mkDerivation rec {
-   buildInputs = [ zlib openssl readline sqlite which ed ]
-     ++ lib.optional stdenv.isDarwin libiconv;
- 
-+  enableParallelBuilding = true;
-+
-   doCheck = stdenv.hostPlatform == stdenv.buildPlatform;
- 
-   configureFlags = [ "--disable-internal-sqlite" ]
-@@ -61,8 +63,9 @@ stdenv.mkDerivation rec {
-       many such systems in use today. Fossil strives to distinguish itself
-       from the others by being extremely simple to setup and operate.
-     '';
--    homepage = "http://www.fossil-scm.org/";
-+    homepage = "https://www.fossil-scm.org/";
-     license = licenses.bsd2;
-     maintainers = with maintainers; [ maggesi viric ];
-+    platforms = platforms.all;
-   };
- }
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126233
+base-commit: 4044744e2e3e07bd46c17c1265bbe9e5ff257f1b
