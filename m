@@ -1,25 +1,18 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpPackages.composer: 2.1.1 -> 2.1.2
-Date: Tue, 08 Jun 2021 11:49:08 +0000
-Message-ID: <126163.c856695363@nixpkgs.nixlore.dev>
-In-Reply-To: <126163@nixpkgs.nixlore.dev>
-References: <126163@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] phpPackages.composer: 2.1.1 -> 2.1.2
+Date: Tue, 08 Jun 2021 11:49:17 +0000
+Message-ID: <126194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126163#issuecomment-856695363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126194
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-20.09`, because it was unable to cherry-pick the commit(s).
+# Description
+Backport of #126163 to `release-21.05`.
 
-Please cherry-pick the changes locally:
-```bash
-git fetch origin release-20.09
-git worktree add -d .worktree/backport-126163-to-release-20.09 origin/release-20.09
-cd .worktree/backport-126163-to-release-20.09
-git checkout -b backport-126163-to-release-20.09
-ancref=$(git merge-base c5bff358e90389c33ce3cfb23facc5e660fe82b8 b30d8c49e83aab896aa7468aa9585f50f4877c63)
-git cherry-pick -x $ancref..b30d8c49e83aab896aa7468aa9585f50f4877c63
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126194
+base-commit: 633ab195e912f7e29ddc49434e58cd764a84b4d8
