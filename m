@@ -1,33 +1,33 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libgudev: support cross-compilation by disabling introspection and vala
-Date: Tue, 08 Jun 2021 07:00:01 +0000
-Message-ID: <126165.patch.20d9ca119b1d@nixpkgs.nixlore.dev>
-In-Reply-To: <126165@nixpkgs.nixlore.dev>
-References: <126165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.composer: 2.1.1 -> 2.1.2
+Date: Tue, 08 Jun 2021 07:13:07 +0000
+Message-ID: <126163.c856518056@nixpkgs.nixlore.dev>
+In-Reply-To: <126163@nixpkgs.nixlore.dev>
+References: <126163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126165/commits/20d9ca119b1d4368eb825ef46889653f236df6d2
-X-GitHub-Login: erdnaxe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126163#issuecomment-856518056
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 05aa68850cc55bad5a1829f0bd3995c82a8029db)
----
- pkgs/development/libraries/libgudev/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+Result of `nixpkgs-review pr 126163` at b30d8c49 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libgudev/default.nix b/pkgs/development/libraries/libgudev/default.nix
-index a35cf51679ce..6fd108b3b7a6 100644
---- a/pkgs/development/libraries/libgudev/default.nix
-+++ b/pkgs/development/libraries/libgudev/default.nix
-@@ -37,6 +37,9 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     # There's a dependency cycle with umockdev and the tests fail to LD_PRELOAD anyway
-     "-Dtests=disabled"
-+  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
-+    "-Dintrospection=disabled"
-+    "-Dvapi=disabled"
-   ];
- 
-   passthru = {
+  2 packages built successfully:
+
+- adminer
+- bookstack
+
+--------
+
+Result of `nixpkgs-review pr 126163` at b30d8c49 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built successfully:
+
+- adminer
+- bookstack
+- php74Packages.composer
+- php74Packages.php-parallel-lint
+- php80Packages.composer
+- php80Packages.php-parallel-lint
