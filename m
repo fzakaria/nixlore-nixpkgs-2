@@ -1,15 +1,33 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] isync: 1.3.5 -> 1.3.6
-Date: Tue, 08 Jun 2021 11:33:59 +0000
-Message-ID: <126089.c856686609@nixpkgs.nixlore.dev>
-In-Reply-To: <126089@nixpkgs.nixlore.dev>
-References: <126089@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] 389-base: Add CVE-2021-3514
+Date: Tue, 08 Jun 2021 11:49:02 +0000
+Message-ID: <126193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126089#issuecomment-856686609
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126193
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I just meant "users can/should already switch to NixOS 21.05 anyway" as an "excuse" for not testing the binaries thoroughly (you didn't check "Tested execution of all binary files" and I only ran `--version` and `--help` and lack a proper test setup for NixOS 20.09 - normally I perform more extensive testing).
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126193
+base-commit: 7e529086a7ce588380178733a42ff2a293ac080c
