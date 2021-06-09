@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/rebase.yml: remove
-Date: Wed, 09 Jun 2021 13:48:21 +0000
-Message-ID: <126192.c857709854@nixpkgs.nixlore.dev>
-In-Reply-To: <126192@nixpkgs.nixlore.dev>
-References: <126192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] althttpd: init at unstable-2021-05-07
+Date: Wed, 09 Jun 2021 13:48:25 +0000
+Message-ID: <126233.merged.1623246505@nixpkgs.nixlore.dev>
+In-Reply-To: <126233@nixpkgs.nixlore.dev>
+References: <126233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126192#issuecomment-857709854
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126233
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zowoq If no such action exists yet, I'd really encourage to write on outside of nixpkgs and then we can just use it here?
+Merged into master as 2533bf8cd403346297213777957a7ae8747af679.
