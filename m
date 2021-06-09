@@ -1,38 +1,125 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] esbuild: 0.12.6 -> 0.12.7
-Date: Wed, 09 Jun 2021 05:43:44 +0000
-Message-ID: <126311.patch.ea74607aecd5@nixpkgs.nixlore.dev>
-In-Reply-To: <126311@nixpkgs.nixlore.dev>
-References: <126311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-slugify: 4.0.1 -> 5.0.2
+Date: Wed, 09 Jun 2021 05:55:58 +0000
+Message-ID: <126255.c857401281@nixpkgs.nixlore.dev>
+In-Reply-To: <126255@nixpkgs.nixlore.dev>
+References: <126255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126311/commits/ea74607aecd5ee9df69ec8cb53461e6639a50ce2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126255#issuecomment-857401281
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/esbuild/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 126255` at 255e90f7 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/esbuild/default.nix b/pkgs/development/tools/esbuild/default.nix
-index 2aa67483337c..894168145aee 100644
---- a/pkgs/development/tools/esbuild/default.nix
-+++ b/pkgs/development/tools/esbuild/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "esbuild";
--  version = "0.12.6";
-+  version = "0.12.7";
- 
-   src = fetchFromGitHub {
-     owner = "evanw";
-     repo = "esbuild";
-     rev = "v${version}";
--    sha256 = "sha256-ncRHsYxG4XVT7TUJv+VgXMsLmQ52+/dXUlgMy8QnzNc=";
-+    sha256 = "sha256-LHM3dlVfwgA1HJPg/77Er/RWEDVmmQuuhrS5KzTAtV0=";
-   };
- 
-   vendorSha256 = "sha256-2ABWPqhK2Cf4ipQH7XvRrd+ZscJhYPc3SV2cGT0apdg=";
+  1 package marked as broken and skipped:
+
+- python38Packages.spacy-transformers
+
+  1 package failed to build:
+
+- home-assistant
+
+  28 packages built successfully:
+
+- aws-sam-cli
+- cookiecutter (python38Packages.cookiecutter)
+- csvkit
+- kaggle (python38Packages.kaggle)
+- kcc
+- papis (python38Packages.papis)
+- python38Packages.agate
+- python38Packages.agate-dbf
+- python38Packages.agate-excel
+- python38Packages.agate-sql
+- python38Packages.mesa
+- python38Packages.pyruckus
+- python38Packages.python-slugify
+- python38Packages.sphinx-material
+- python38Packages.transformers
+- python39Packages.agate
+- python39Packages.agate-dbf
+- python39Packages.agate-excel
+- python39Packages.agate-sql
+- python39Packages.cookiecutter
+- python39Packages.kaggle
+- python39Packages.mesa
+- python39Packages.papis
+- python39Packages.pyruckus
+- python39Packages.python-slugify
+- python39Packages.sphinx-material
+- python39Packages.transformers
+- transifex-client
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `python`.
+Near pkgs/development/python-modules/python-slugify/default.nix:5:3:
+```
+  |
+5 | , python
+  |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 126255` at 255e90f7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- home-assistant
+
+  3 packages skipped due to time constraints:
+
+- python38Packages.spacy-transformers
+- python38Packages.transformers
+- python39Packages.transformers
+
+  26 packages built successfully:
+
+- aws-sam-cli
+- cookiecutter (python38Packages.cookiecutter)
+- csvkit
+- kaggle (python38Packages.kaggle)
+- kcc
+- papis (python38Packages.papis)
+- python38Packages.agate
+- python38Packages.agate-dbf
+- python38Packages.agate-excel
+- python38Packages.agate-sql
+- python38Packages.mesa
+- python38Packages.pyruckus
+- python38Packages.python-slugify
+- python38Packages.sphinx-material
+- python39Packages.agate
+- python39Packages.agate-dbf
+- python39Packages.agate-excel
+- python39Packages.agate-sql
+- python39Packages.cookiecutter
+- python39Packages.kaggle
+- python39Packages.mesa
+- python39Packages.papis
+- python39Packages.pyruckus
+- python39Packages.python-slugify
+- python39Packages.sphinx-material
+- transifex-client
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `python`.
+Near pkgs/development/python-modules/python-slugify/default.nix:5:3:
+```
+  |
+5 | , python
+  |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
