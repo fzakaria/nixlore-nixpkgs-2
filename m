@@ -1,18 +1,16 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
-Date: Tue, 08 Jun 2021 20:00:39 +0000
-Message-ID: <123046.r678948700@nixpkgs.nixlore.dev>
-In-Reply-To: <123046@nixpkgs.nixlore.dev>
-References: <123046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] neovide: init at ba42855
+Date: Wed, 09 Jun 2021 03:18:38 +0000
+Message-ID: <122998.c857340241@nixpkgs.nixlore.dev>
+In-Reply-To: <122998@nixpkgs.nixlore.dev>
+References: <122998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#pullrequestreview-678948700
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122998#issuecomment-857340241
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-I prefer the previous `checkPhase` approach which is simpler and uses less code.
-@SuperSandro2000, if you really think `pytestCheckHook` is more appropriate here I'll approve this PR.
+@bnjmnt4n that `ninja: fatal: posix_spawn: No such file or directory` is probably a sandboxing problem, you have no /bin/sh in your build environment (or well, that's what I have... execsnoop --fails ♥)
+looks like #124372 / #124215 which is now fixed if you upgrade
