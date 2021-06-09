@@ -1,19 +1,33 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: Auto-update: 26 new, 70 changed.
-Date: Wed, 09 Jun 2021 23:37:48 +0000
-Message-ID: <126412.c858169548@nixpkgs.nixlore.dev>
-In-Reply-To: <126412@nixpkgs.nixlore.dev>
-References: <126412@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ansible_2_10: 2.10.9 -> 2.10.10
+Date: Wed, 09 Jun 2021 23:39:06 +0000
+Message-ID: <126417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126412#issuecomment-858169548
-X-GitHub-Login: chkno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126417
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Great, thank you! I'm actually really happy about how easy it is to review these. The convention with suffixing the name of the author is a good idea in general, but the extension that we had in first should not be renamed due to backwards compatibility.
+###### Motivation for this change
 
-Ok.  Fixed.
+###### Things done
 
-It feels crummy picking one of the _five_ hide-activities-button extensions to get the unqualified `hide-activities-button` name.  It feels like picking a 'winner' in some sense — the power of defaults is very strong.  I haven't vetted any of these extensions or their authors.  But you're right about backwards compatibility; breaking existing configs is also bad.  Turning unqualified names into aliases that emit deprecation warnings when a challenger appears feels like more trouble & churn than it's worth. While slightly arbitrary, I guess "first extension to support gnome-shell 38 or 40 wins the unqualified name" is a good-enough naming policy.  :)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126417
+base-commit: 90d944e42fdd0e2ee641312286aad6d2bb769ce7
