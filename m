@@ -1,37 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pysonos: 0.0.50 -> 0.0.51
-Date: Wed, 09 Jun 2021 21:47:11 +0000
-Message-ID: <126406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pysonos: 0.0.50 -> 0.0.51
+Date: Wed, 09 Jun 2021 21:47:12 +0000
+Message-ID: <126406.patch.5ff8c7392e72@nixpkgs.nixlore.dev>
+In-Reply-To: <126406@nixpkgs.nixlore.dev>
+References: <126406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126406/commits/5ff8c7392e7296d9052c085d9cd5dc13acc7b23b
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Change log: https://github.com/amelchio/pysonos/releases/tag/v0.0.51
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/51669
-- Target Home Assistant release: 2021.7.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126406
-base-commit: 037912425f9979618845efaa541336bcc7eb0b3a
+ pkgs/development/python-modules/pysonos/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pysonos/default.nix b/pkgs/development/python-modules/pysonos/default.nix
+index cdd5291af99d..63dbe7625351 100644
+--- a/pkgs/development/python-modules/pysonos/default.nix
++++ b/pkgs/development/python-modules/pysonos/default.nix
+@@ -14,7 +14,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pysonos";
+-  version = "0.0.50";
++  version = "0.0.51";
+ 
+   disabled = !isPy3k;
+ 
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "amelchio";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-iyFdT+RH2dtMtD+jSLFuAVE1DIQn6k9ONLOXNFhpuHs=";
++    sha256 = "sha256-MjsbqrH4SWnnwGe9BVHaValoQEiaaZVhFdn6MDoEyZs=";
+   };
+ 
+   propagatedBuildInputs = [
