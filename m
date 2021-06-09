@@ -1,62 +1,52 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Dehumanizer77" <Dehumanizer77@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/tests/custom-ca: disable firefox test integration
-Date: Wed, 09 Jun 2021 12:55:31 +0000
-Message-ID: <126358.patch.e9434d672849@nixpkgs.nixlore.dev>
-In-Reply-To: <126358@nixpkgs.nixlore.dev>
-References: <126358@nixpkgs.nixlore.dev>
+Subject: Prometheus node exporter version info not shown
+Date: Wed, 09 Jun 2021 13:00:00 +0000
+Message-ID: <126359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126358/commits/e9434d6728495be25023cc014d25bd9036eddd06
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126359
+X-GitHub-Login: Dehumanizer77
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Firefox has been decoupled from the system certificate store since the
-nss p11-kit integration in combination with our cacert package does not
-expose CKA_NSS_MOZILLA_CA_POLICY, which among other things is required
-for addon updates.
+**Describe the bug**
+node_exporter_build_info metric showing empty "branch", "revision" and "version" labels
 
-(cherry picked from commit 2d4ed9bae6f9c80d75cf5ef18ccdac85cf889ff3)
+**To Reproduce**
+Steps to reproduce the behavior:
+1. enable services.prometheus.exporters.node
+2. rebuild
+3. check the value of node_exporter_build_info metric at http://localhost:9100/metrics
+4. values of branch, revision and version labels are empty strings
+
+**Expected behavior**
+correctly populated branch, revision and version labels in the above mentioned metric
+
+**Screenshots**
+
+**Additional context**
+It's apparently a build problem, when using a compiled binary from prometheus.io, it shows everything correctly
+
+**Notify maintainers**
+@benley @fpletz @globin @Frostman
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.72, NixOS, 21.05pre-git (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.12`
+ - channels(root): `"nixos-19.09pre191505.7d5375ebf4c"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
 ---
- nixos/tests/custom-ca.nix | 20 +++++++++++++++++---
- 1 file changed, 17 insertions(+), 3 deletions(-)
-
-diff --git a/nixos/tests/custom-ca.nix b/nixos/tests/custom-ca.nix
-index 7ce1101911db..26f29a3e68fe 100644
---- a/nixos/tests/custom-ca.nix
-+++ b/nixos/tests/custom-ca.nix
-@@ -107,8 +107,15 @@ in
-           '';
-         };
- 
--      environment.systemPackages = with pkgs;
--        [ xdotool firefox chromium falkon midori ];
-+      environment.systemPackages = with pkgs; [
-+        xdotool
-+        # Firefox was disabled here, because we needed to disable p11-kit support in nss,
-+        # which is why it will not use the system certificate store for the time being.
-+        # firefox
-+        chromium
-+        falkon
-+        midori
-+      ];
-     };
- 
-   testScript = ''
-@@ -145,7 +152,14 @@ in
-     with subtest("Unknown CA is untrusted in curl"):
-         machine.fail("curl -fv https://bad.example.com")
- 
--    browsers = ["firefox", "chromium", "falkon", "midori"]
-+    browsers = [
-+      # Firefox was disabled here, because we needed to disable p11-kit support in nss,
-+      # which is why it will not use the system certificate store for the time being.
-+      # "firefox",
-+      "chromium",
-+      "falkon",
-+      "midori"
-+    ]
-     errors = ["Security Risk", "not private", "Certificate Error", "Security"]
- 
-     machine.wait_for_x()
+GitHub: https://github.com/NixOS/nixpkgs/issues/126359
