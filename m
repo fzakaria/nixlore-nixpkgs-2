@@ -1,29 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/functions/generators: convert to CommonMark
-Date: Wed, 09 Jun 2021 10:52:26 +0000
-Message-ID: <126004.rc648188998@nixpkgs.nixlore.dev>
-In-Reply-To: <126004.patch.606bf6dc17b6@nixpkgs.nixlore.dev>
-References: <126004@nixpkgs.nixlore.dev> <126004.patch.606bf6dc17b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kaidan: init at 0.8.0
+Date: Wed, 09 Jun 2021 10:53:15 +0000
+Message-ID: <125884.rc648189601@nixpkgs.nixlore.dev>
+In-Reply-To: <125884.rc646058092@nixpkgs.nixlore.dev>
+References: <125884@nixpkgs.nixlore.dev> <125884.rc646058092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126004#discussion_r648188998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125884#discussion_r648189601
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/functions/generators.section.md b/doc/functions/generators.section.md
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/development/libraries/qxmpp/default.nix b/pkgs/development/libraries/qxmpp/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +    merge = "diff3";
-> +  };
-> +}
-> +```
+> +    gst-plugins-good
+> +  ]);
+> +  cmakeFlags = [ "-DWITH_GSTREAMER=ON" ];
 > +
-> +This will produce the following INI file as nix string:
-> +
-> +```
+> +  meta = with lib; {
+> +    description = "Cross-platform C++ XMPP client and server library";
+> +    homepage = "https://github.com/qxmpp-project/qxmpp";
+> +    license = licenses.lgpl21;
 
-```suggestion
-```INI
-```
+Actually it is lgpl21Plus https://github.com/qxmpp-project/qxmpp/blob/master/src/client/QXmppArchiveManager.cpp#L15. The license texts for both are the same.
