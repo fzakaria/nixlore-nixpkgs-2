@@ -1,17 +1,29 @@
-From: "stig" <stig@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-iam-authenticator: 0.5.2 -> 0.5.3
-Date: Wed, 09 Jun 2021 10:01:55 +0000
-Message-ID: <126335.c857562512@nixpkgs.nixlore.dev>
-In-Reply-To: <126335@nixpkgs.nixlore.dev>
-References: <126335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ambee: init at 0.2.1
+Date: Wed, 09 Jun 2021 10:02:40 +0000
+Message-ID: <126326.c857562962@nixpkgs.nixlore.dev>
+In-Reply-To: <126326@nixpkgs.nixlore.dev>
+References: <126326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126335#issuecomment-857562512
-X-GitHub-Login: stig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126326#issuecomment-857562962
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review @srhb! 
+Result of `nixpkgs-review pr 126326` at 7c915252 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This is my first time contributing to nixpkgs, and I don't know Go at all, so could do with some handholding. I tried adding `-mod=readonly` / `-mod=mod` to `buildFlagsArray`, but it didn't appear to do any good. Do you have a suggestion for how to proceed?
+  2 packages built successfully:
+
+- python38Packages.ambee
+- python39Packages.ambee
+
+--------
+
+Result of `nixpkgs-review pr 126326` at 7c915252 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.ambee
+- python39Packages.ambee
