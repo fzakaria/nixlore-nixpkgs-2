@@ -1,50 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] python3Packages.azure-mgmt-servicefabric: 0.5.0 -> 1.0.0
-Date: Wed, 09 Jun 2021 21:42:52 +0000
-Message-ID: <126405.patch.23ad3929d5d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/18] python3Packages.azure-mgmt-sql: 2.0.0 -> 2.1.0
+Date: Wed, 09 Jun 2021 21:42:53 +0000
+Message-ID: <126405.patch.bbbc394aa59c@nixpkgs.nixlore.dev>
 In-Reply-To: <126405@nixpkgs.nixlore.dev>
 References: <126405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126405/commits/23ad3929d5d33d3da740032a347658464bbbc3ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126405/commits/bbbc394aa59c79f4f769851993a349a1300e1e96
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-servicefabric/default.nix     | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/azure-mgmt-sql/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-servicefabric/default.nix b/pkgs/development/python-modules/azure-mgmt-servicefabric/default.nix
-index abb117d00466..661a507291d1 100644
---- a/pkgs/development/python-modules/azure-mgmt-servicefabric/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-servicefabric/default.nix
-@@ -6,23 +6,25 @@
- , msrest
- , msrestazure
- , azure-common
-+, azure-mgmt-core
- , azure-mgmt-nspkg
- }:
+diff --git a/pkgs/development/python-modules/azure-mgmt-sql/default.nix b/pkgs/development/python-modules/azure-mgmt-sql/default.nix
+index e41e13f2b581..83cffa0a295c 100644
+--- a/pkgs/development/python-modules/azure-mgmt-sql/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-sql/default.nix
+@@ -11,12 +11,12 @@
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-servicefabric";
--  version = "0.5.0";
-+  version = "1.0.0";
+   pname = "azure-mgmt-sql";
+-  version = "2.0.0";
++  version = "2.1.0";
  
    src = fetchPypi {
      inherit pname version;
      extension = "zip";
--    sha256 = "5771f24516c8d4a27f5569f23f3a606f6f106e4ad502eec7f38aedfcd3eadc74";
-+    sha256 = "de35e117912832c1a9e93109a8d24cab94f55703a9087b2eb1c5b0655b3b1913";
+-    sha256 = "191accd6e5b47f93a10cebb94e2ca5086f0b6f4afd0290b8596206cd4acb0d5c";
++    sha256 = "5474387ec3417b0a277de2b42c6d1992256a6a9717ca1ada0e8dad01238b9919";
    };
  
    propagatedBuildInputs = [
-     msrest
-     msrestazure
-     azure-common
-+    azure-mgmt-core
-     azure-mgmt-nspkg
-   ];
- 
