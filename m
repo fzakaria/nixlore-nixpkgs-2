@@ -1,15 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentabletdriver: 0.5.3.1 -> 0.5.3.2
-Date: Wed, 09 Jun 2021 11:15:33 +0000
-Message-ID: <126134.merged.1623237333@nixpkgs.nixlore.dev>
-In-Reply-To: <126134@nixpkgs.nixlore.dev>
-References: <126134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aws-iam-authenticator: 0.5.2 -> 0.5.3
+Date: Wed, 09 Jun 2021 11:16:48 +0000
+Message-ID: <126335.c857609278@nixpkgs.nixlore.dev>
+In-Reply-To: <126335@nixpkgs.nixlore.dev>
+References: <126335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126134
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126335#issuecomment-857609278
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7ca6fea256a0ced897ad249a5fa643eb5784437e.
+I think the easiest solution right now is to force go mod to revendor:
+```
+# Upstream has inconsistent vendoring, see <issue link>
+deleteVendor = true;
+vendorSha256 = "0000000000000000000000000000000000000000000000000000";
+```
+Then adjust vendorSha256 according to the build error.
