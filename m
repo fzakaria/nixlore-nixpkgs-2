@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Update python3Packages.{markupsafe,jinja2,itsdangerous,werkzeug,flask,click}
-Date: Tue, 08 Jun 2021 21:14:44 +0000
-Message-ID: <125414.c857156608@nixpkgs.nixlore.dev>
-In-Reply-To: <125414@nixpkgs.nixlore.dev>
-References: <125414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tensorflow: 2.4.1 -> 2.5.0
+Date: Wed, 09 Jun 2021 02:44:56 +0000
+Message-ID: <125328.c857328292@nixpkgs.nixlore.dev>
+In-Reply-To: <125328@nixpkgs.nixlore.dev>
+References: <125328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125414#issuecomment-857156608
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125328#issuecomment-857328292
+X-GitHub-Login: CMCDragonkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: the new 1.4.4 version of maestral (python3 only) now also requires click >= 8.
+If we want TF to be able to load keras weights with the new hdf5, we need TF 2.5.
+
+We could have this working and backport it to 21.05 to resolve this issue: https://github.com/NixOS/nixpkgs/issues/124599
