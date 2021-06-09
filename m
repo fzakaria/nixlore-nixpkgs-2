@@ -1,39 +1,37 @@
-From: "Otavio Salvador" <otavio@ossystems.com.br>
+From: "hrdinka" <hrdinka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitRepo: 2.15.3 -> 2.15.4
-Date: Wed, 09 Jun 2021 11:55:58 +0000
-Message-ID: <126353.patch.963b1f068a48@nixpkgs.nixlore.dev>
-In-Reply-To: <126353@nixpkgs.nixlore.dev>
-References: <126353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] attract-mode: ffmpeg_3 -> ffmpeg
+Date: Wed, 09 Jun 2021 11:56:55 +0000
+Message-ID: <126354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126353/commits/963b1f068a4840f12bc465e10178e8c754f65fb7
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126354
+X-GitHub-Login: hrdinka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Otavio Salvador <otavio@ossystems.com.br>
----
- pkgs/applications/version-management/git-repo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/version-management/git-repo/default.nix b/pkgs/applications/version-management/git-repo/default.nix
-index 75a9fe377649..c84375cfece5 100644
---- a/pkgs/applications/version-management/git-repo/default.nix
-+++ b/pkgs/applications/version-management/git-repo/default.nix
-@@ -4,13 +4,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "git-repo";
--  version = "2.15.3";
-+  version = "2.15.4";
- 
-   src = fetchFromGitHub {
-     owner = "android";
-     repo = "tools_repo";
-     rev = "v${version}";
--    sha256 = "sha256-SuHp6C5ueUErvRiWDQNEmCybFIa7Iu7C/FtnHys9XqU=";
-+    sha256 = "1ayw2pz9falcsi528q63z3w7npzkk7y8z258danqh41j6q9871js";
-   };
- 
-   # Fix 'NameError: name 'ssl' is not defined'
+Replace insecure FFMPEG v3 with current version.
+
+See https://github.com/NixOS/nixpkgs/issues/120705
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126354
+base-commit: 3fcf9a6af852942cfb3319f7efc5cd11a9bae794
