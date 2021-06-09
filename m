@@ -1,31 +1,29 @@
-From: =?utf-8?q?Th=C3=A9o_Zimmermann?= <theo.zimmermann@inria.fr>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkCoqDerivation: fix useDune2
-Date: Wed, 09 Jun 2021 13:16:59 +0000
-Message-ID: <126361.patch.7925b8022a9a@nixpkgs.nixlore.dev>
-In-Reply-To: <126361@nixpkgs.nixlore.dev>
-References: <126361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] symfony-cli: init at 4.25.2
+Date: Wed, 09 Jun 2021 13:17:46 +0000
+Message-ID: <126356.c857686331@nixpkgs.nixlore.dev>
+In-Reply-To: <126356@nixpkgs.nixlore.dev>
+References: <126356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126361/commits/7925b8022a9a5a1a4a5c1c4de22c420a64d959b9
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126356#issuecomment-857686331
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/build-support/coq/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Have built the CLI locally and it seems to work (don't have a Symfony Cloud Account so cannot test that portion). Tested a local symfony application with `symfony server:start` - it did pickup the php executable from my PATH and ran the application fine.
 
-diff --git a/pkgs/build-support/coq/default.nix b/pkgs/build-support/coq/default.nix
-index 03922303ee34..ba300f2f8cf5 100644
---- a/pkgs/build-support/coq/default.nix
-+++ b/pkgs/build-support/coq/default.nix
-@@ -57,7 +57,7 @@ let
-   append-version = p: n: p + display-pkg n "" coqPackages.${n}.version + "-";
-   prefix-name = foldl append-version "" namePrefix;
-   var-coqlib-install = (optionalString (versions.isGe "8.7" coq.coq-version) "COQMF_") + "COQLIB";
--  useDune2 = args.useDune2 or useDune2ifVersion fetched.version;
-+  useDune2 = args.useDune2 or (useDune2ifVersion fetched.version);
- in
- 
- stdenv.mkDerivation (removeAttrs ({
+##### Reviewed points
+
+- [x] package build on x86_64-linux
+- [x] executables tested on x86_64-linux
+
+##### Possible improvements
+
+- [x] `meta.maintainers` is set - if you want you can add yourself to https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix in a separate commit and add `maintainers = with maintainers; [ drupol ];` to the `meta` attribute.
+- Should the EULA be linked somewhere? (https://symfony.com/legal/cli-eula)
+
+##### Comments
+
+- the commit title should be in the format "(pkg-name | nixos/<module>): (from -> to | init at version | refactor | etc)" so "symfony-cli: init at 4.25.2"
