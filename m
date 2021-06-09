@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwarden_rs: 1.20.0 -> 1.21.0
-Date: Tue, 08 Jun 2021 09:29:01 +0000
-Message-ID: <121343.c856614370@nixpkgs.nixlore.dev>
-In-Reply-To: <121343@nixpkgs.nixlore.dev>
-References: <121343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] texlive: add new tlpdb parser [WIP]
+Date: Wed, 09 Jun 2021 03:26:29 +0000
+Message-ID: <121511.c857342803@nixpkgs.nixlore.dev>
+In-Reply-To: <121511@nixpkgs.nixlore.dev>
+References: <121511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121343#issuecomment-856614370
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121511#issuecomment-857342803
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Submitted as #126187 .
+@xworld21 I don't have too much time to review this right now. This is a big change, and I'm not clear on why we are worse off without this. Also, it makes me wonder if interpreting json from nix causes any regression in cpu/memory needed to evaluate the `texlive` packages. Another concern that I have is that this is written elegantly but still in Perl, and it might be harder for people in the community to maintain/review this if they don't know Perl.
