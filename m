@@ -1,34 +1,59 @@
-From: "berberman" <berberman@users.noreply.github.com>
+From: "Potato Hatsue" <1793913507@qq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.nvfetcher: move overrideCabal to configuration-nix.nix
-Date: Wed, 09 Jun 2021 13:18:29 +0000
-Message-ID: <126362@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.nvfetcher: move overrideCabal to configuration-nix.nix
+Date: Wed, 09 Jun 2021 13:18:30 +0000
+Message-ID: <126362.patch.b5c7ad1d8776@nixpkgs.nixlore.dev>
+In-Reply-To: <126362@nixpkgs.nixlore.dev>
+References: <126362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126362/commits/b5c7ad1d8776c3232ce20d9f526b5f17223d4fc4
 X-GitHub-Login: berberman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/124719#issuecomment-850235853
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126362
-base-commit: 8ba5828c24dca90fd409be95568bf8c28fab2ae0
+ .../haskell-modules/configuration-nix.nix            | 12 ++++++++++++
+ pkgs/top-level/all-packages.nix                      |  8 +-------
+ 2 files changed, 13 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 538d5381a96a..238f7c38bc13 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -833,4 +833,16 @@ self: super: builtins.intersectAttrs super {
+       sed -i 's|"tophat"|"./dist/build/tophat/tophat"|' app-test-bin/*.hs
+     '' + (drv.postPatch or "");
+   });
++
++  # Runtime dependencies and CLI completion
++  nvfetcher = generateOptparseApplicativeCompletion "nvfetcher" (overrideCabal
++    super.nvfetcher (drv: {
++      buildTools = drv.buildTools or [ ] ++ [ pkgs.makeWrapper ];
++      postInstall = drv.postInstall or "" + ''
++        wrapProgram "$out/bin/nvfetcher" --prefix 'PATH' ':' "${
++          pkgs.lib.makeBinPath [ pkgs.nvchecker pkgs.nix-prefetch-git ]
++        }"
++      '';
++    }));
++
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c537b0545a37..2b33d4b98f5d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7202,13 +7202,7 @@ in
+ 
+   nvchecker = with python3Packages; toPythonApplication nvchecker;
+ 
+-  nvfetcher = with haskell.lib; overrideCabal (justStaticExecutables haskellPackages.nvfetcher) (drv: {
+-    executableToolDepends = [ makeWrapper ];
+-    postInstall = ''
+-      wrapProgram $out/bin/nvfetcher \
+-        --prefix PATH ":" "${nvchecker}/bin:${nix-prefetch-git}/bin"
+-    '';
+-  });
++  nvfetcher = haskell.lib.justStaticExecutables haskellPackages.nvfetcher;
+ 
+   miller = callPackage ../tools/text/miller { };
+ 
