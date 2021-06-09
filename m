@@ -1,31 +1,21 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] survex: init at 1.2.44
-Date: Wed, 09 Jun 2021 06:53:35 +0000
-Message-ID: <126145.rc648016857@nixpkgs.nixlore.dev>
-In-Reply-To: <126145.rc647273266@nixpkgs.nixlore.dev>
-References: <126145@nixpkgs.nixlore.dev> <126145.rc647273266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.gleam-vim: init at 2020-06-24
+Date: Wed, 09 Jun 2021 06:55:39 +0000
+Message-ID: <126314.c857436941@nixpkgs.nixlore.dev>
+In-Reply-To: <126314@nixpkgs.nixlore.dev>
+References: <126314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126145#discussion_r648016857
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126314#issuecomment-857436941
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/survex/default.nix b/pkgs/applications/misc/survex/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  # https://gitweb.gentoo.org/repo/gentoo.git/tree/app-text/sgmltools-lite/sgmltools-lite-3.0.3-r15.ebuild?id=0b8b716331049599ea3299981e3a9ea6e258c5e0
-> +
-> +  preConfigure = ''
-> +    echo "" > doc/Makefile.am
-> +  '';
-> +
-> +  postConfigure = ''
-> +#    substituteInPlace doc/Makefile --replace "docbook2man" "docbook2man --sgml" # Will be needed once sgmltools-lite is packaged.
+Result of `nixpkgs-review pr 126314` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Should be:
+  3 packages built:
 
-```suggestion
-    # substituteInPlace doc/Makefile --replace "docbook2man" "docbook2man --sgml" # Will be needed once sgmltools-lite is packaged.
-```
+- spacevim
+- tests.vim.nvim_via_override-test
+- vimPlugins.vim-clap
