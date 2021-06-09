@@ -1,21 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eduardosm" <eduardosm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph-csi: init at 3.3.1
-Date: Wed, 09 Jun 2021 12:44:35 +0000
-Message-ID: <123472.rc648264617@nixpkgs.nixlore.dev>
-In-Reply-To: <123472.patch.68fe11fc8f4b@nixpkgs.nixlore.dev>
-References: <123472@nixpkgs.nixlore.dev> <123472.patch.68fe11fc8f4b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] python3Packages.sip: 5.5.0 -> 6.1.1, pythonPackages.pyqt5: 5.15.2 -> 5.15.4, python3Packages.pyqt-builder: 1.6.0 -> 1.10.1
+Date: Wed, 09 Jun 2021 13:55:23 +0000
+Message-ID: <123378.rc648326862@nixpkgs.nixlore.dev>
+In-Reply-To: <123378.rc648263016@nixpkgs.nixlore.dev>
+References: <123378@nixpkgs.nixlore.dev> <123378.rc648263016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123472#discussion_r648264617
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123378#discussion_r648326862
+X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/ceph-csi/default.nix b/pkgs/tools/filesystems/ceph-csi/default.nix
-> @@ -0,0 +1,34 @@
-> +{ stdenv, lib, go, ceph, fetchFromGitHub }:
-> +
-> +stdenv.mkDerivation rec{
+> diff --git a/pkgs/development/python-modules/pyqt/5.x.nix b/pkgs/development/python-modules/pyqt/5.x.nix
+> @@ -155,7 +159,7 @@ in buildPythonPackage rec {
+>    meta = with lib; {
+>      description = "Python bindings for Qt5";
+>      homepage    = "http://www.riverbankcomputing.co.uk";
 
-Please use buildGoModule.
+Done, also fixed for `pythonPackages.sip`
