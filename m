@@ -1,31 +1,37 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] survex: init at 1.2.44
-Date: Wed, 09 Jun 2021 06:49:15 +0000
-Message-ID: <126145.rc648014292@nixpkgs.nixlore.dev>
-In-Reply-To: <126145.rc647289255@nixpkgs.nixlore.dev>
-References: <126145@nixpkgs.nixlore.dev> <126145.rc647289255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway: add postSessionCommands
+Date: Wed, 09 Jun 2021 06:49:49 +0000
+Message-ID: <126313.c857433019@nixpkgs.nixlore.dev>
+In-Reply-To: <126313@nixpkgs.nixlore.dev>
+References: <126313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126145#discussion_r648014292
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126313#issuecomment-857433019
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/survex/default.nix b/pkgs/applications/misc/survex/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +, ffmpeg
-> +, proj
-> +, perl532
-> +, unscii
-> +, python
-> +, libGL
-> +, libGLU
-> +, x11
+Result of `nixpkgs-review pr 126313` at e2cb7cc6 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Actually it seems like xlibsWrapper shouldn't be used in general.
+  1 package skipped due to time constraints:
 
-https://github.com/NixOS/nixpkgs/blob/15c093a16789a66befd3acb56a6bc18441b7b2b8/pkgs/top-level/all-packages.nix#L18617-L18618
+- nixos-install-tools
 
-Could you remove it and manually add whatever X11-relevant libraries it asks for?
+  2 packages built successfully:
+
+- sway
+- waybar
+
+--------
+
+Result of `nixpkgs-review pr 126313` at e2cb7cc6 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package skipped due to time constraints:
+
+- nixos-install-tools
+
+  2 packages built successfully:
+
+- sway
+- waybar
