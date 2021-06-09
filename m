@@ -1,15 +1,22 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsixel: mark as insecure
-Date: Wed, 09 Jun 2021 17:46:25 +0000
-Message-ID: <111579.c857905859@nixpkgs.nixlore.dev>
-In-Reply-To: <111579@nixpkgs.nixlore.dev>
-References: <111579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] glibc: 2.32-35 -> 2.33-42
+Date: Wed, 09 Jun 2021 22:50:30 +0000
+Message-ID: <111616.c858151620@nixpkgs.nixlore.dev>
+In-Reply-To: <111616@nixpkgs.nixlore.dev>
+References: <111616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111579#issuecomment-857905859
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111616#issuecomment-858151620
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ctrlcctrlv it's nice to see that maintenance of `libsixel` is continued. The `libsixel` package in nixpkgs currently does not have an active maintainer (even though @dotlambda marked the package as insecure, it does not mean that they are necessarily interested in maintaining the package). I have opened a new issue calling for volunteers to take on maintainership of this package and to consider to switch to `libsixel/libsixel` as the upstream repository: #126388
+Rebased onto staging now and started a new evaluation. Since I didn't find any other broken packages (see https://hydra.nixos.org/eval/1673862) I think we're mostly done with the "fix fallout" phase.
+
+The following things have to be done
+
+* Review of the changes (especially my changes to the stdenv bootstrap!)
+* Build a new bootstrap tarball, upload it to tarballs.nixos.org (and perhaps run a last Hydra eval)
+
+cc @vcunat @FRidh @Ericson2314 it'd be very nice if you could take a look :)
