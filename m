@@ -1,57 +1,34 @@
-From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tt-rss-plugin-tumblr-gdpr: 2.1 -> 2.2
-Date: Wed, 09 Jun 2021 19:57:41 +0000
-Message-ID: <126396.patch.9d92027751b0@nixpkgs.nixlore.dev>
-In-Reply-To: <126396@nixpkgs.nixlore.dev>
-References: <126396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lucenepp: use fetchFromGitHub
+Date: Wed, 09 Jun 2021 20:04:24 +0000
+Message-ID: <126397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126396/commits/9d92027751b016fa94f7ecccc8c5e40a4c6fe831
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126397
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/tt-rss/plugin-tumblr-gdpr/default.nix | 11 +++++++----
- 1 file changed, 7 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/tt-rss/plugin-tumblr-gdpr/default.nix b/pkgs/servers/tt-rss/plugin-tumblr-gdpr/default.nix
-index 7df8b7175936..d09598a241fa 100644
---- a/pkgs/servers/tt-rss/plugin-tumblr-gdpr/default.nix
-+++ b/pkgs/servers/tt-rss/plugin-tumblr-gdpr/default.nix
-@@ -2,19 +2,22 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tt-rss-plugin-tumblr-gdpr";
--  version = "2.1";
-+  version = "2.2";
- 
-   src = fetchFromGitHub {
-     owner = "GregThib";
-     repo = "ttrss-tumblr-gdpr";
-     rev = "v${version}";
--    sha256 = "09cbghi5b6ww4i5677i39qc9rhpq70xmygp0d7x30239r3i23rpq";
-+    sha256 = "sha256-oCdpgfOvXNui2KaS48WeyVy8Of6IlPOxQR6gmPiyH0s=";
-   };
- 
-   installPhase = ''
--    mkdir -p $out/tumblr_gdpr
-+    runHook preInstall
- 
-+    mkdir -p $out/tumblr_gdpr
-     cp init.php $out/tumblr_gdpr
-+
-+    runHook postInstall
-   '';
- 
-   meta = with lib; {
-@@ -24,7 +27,7 @@ stdenv.mkDerivation rec {
- 
-       The name of the plugin in TT-RSS is 'tumblr_gdpr'.
-     '';
--    license = licenses.gpl3;
-+    license = licenses.gpl3Only;
-     homepage = "https://github.com/GregThib/ttrss-tumblr-gdpr";
-     maintainers = with maintainers; [ das_j ];
-     platforms = platforms.all;
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126397
+base-commit: 83f6711464e03a856fb554693fe2e0f3af2ab0d5
