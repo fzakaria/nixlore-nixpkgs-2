@@ -1,22 +1,54 @@
-From: "kanashimia" <kanashimia@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Use systemd Out-Of-Memory Killer
-Date: Wed, 09 Jun 2021 01:12:27 +0000
-Message-ID: <113903.c857296349@nixpkgs.nixlore.dev>
-In-Reply-To: <113903@nixpkgs.nixlore.dev>
-References: <113903@nixpkgs.nixlore.dev>
+Subject: Re: pythonPackages.watchdog 2.0.0 is broken on darwin
+Date: Wed, 09 Jun 2021 10:32:12 +0000
+Message-ID: <113777.c857582249@nixpkgs.nixlore.dev>
+In-Reply-To: <113777@nixpkgs.nixlore.dev>
+References: <113777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113903#issuecomment-857296349
-X-GitHub-Login: kanashimia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/113777#issuecomment-857582249
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What does everyone think about turning oomd on by default? At least my system livelocks so badly (for dozens of minutes) without oomd that it is frankly unconscionable to be shipped to end users that way.
+  Here's what I tried, from a checkout of master:
 
-Note that turning this on by default is a _horrible_ idea, as of:
-> How will this work if everything is in the same cgroup?
-> It will not work as systemd-oomd acts on a per-cgroup level. Applications will need to spawn processes into separate cgroups > (e.g. with systemd-run) or use a desktop environment (e.g. GNOME, KDE) that does this for them.
+  ```
+  > NIXPKGS_ALLOW_BROKEN=1 nix-build --no-out-link -E 'let pkgs = import ./. {}; apple_sdk_11_0 = pkgs.callPackage pkgs/os-specific/darwin/apple-sdk-11.0 {}; in pkgs.python3Packages.watchdog.override {inherit (apple_sdk_11_0.frameworks) CoreServices; }'
+  ... [Elided]
+  The following paths did not match any rewrite rule
+    /usr/lib/libobjc.A.dylib
+  ... [Elided]
+  ```
+```
+Errors occurred during rewrite of /nix/store/30f0jc58f542qlli3zachx2ncx17jgfa-apple-framework-CoreFoundation-11.0.0/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation.tbd                                                   
+Rewrite config:
+Exact mappings:                                                                 
+Errors occurred during rewrite of /nix/store/6dax4h9wc21h0a2h5bmqwkpyr4sgxx25-apple-framework-CoreFoundation-11.0.0/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation.tbd
+Rewrite config:                                                                 
+Exact mappings:                                                                 
+Prefix mappings:                                                                
+  - /System/Library/Frameworks/CoreFoundation.framework/ -> /nix/store/6dax4h9wc21h0a2h5bmqwkpyr4sgxx25-apple-framework-CoreFoundation-11.0.0/Library/Frameworks/CoreFoundation.framework/              
+Required prefix: /nix/store             
+Check existence of resulting paths: yes
 
-In practice it means that it will kill _whole user session_ if you are using a window manager.
-I have managed to [hack around xmonad](https://github.com/kanashimia/nixos/blob/e2931ba7c3e59392b73085f7b6e04197a8df8831/modules/window-managers/xmonad/xmonad.hs#L20-L26) to start every app in a separate cgroup using `systemd-run` , but requiring every user to do this is bogus.
+Prefix mappings:
+  - /System/Library/Frameworks/CoreFoundation.framework/ -> /nix/store/30f0jc58f542qlli3zachx2ncx17jgfa-apple-framework-CoreFoundation-11.0.0/Library/Frameworks/CoreFoundation.framework/
+Required prefix: /nix/store
+Check existence of resulting paths: yes
+
+The following paths did not match any rewrite rule
+  /usr/lib/libobjc.A.dylib
+The following paths did not match any rewrite rule
+  /usr/lib/libobjc.A.dylib
+libc++abi.dylib: terminating with uncaught exception of type rewrite_errors: Rewriting failed
+libc++abi.dylib: terminating with uncaught exception of type rewrite_errors: Rewriting failed
+/nix/store/vnazyva3nawmvmhsxl8d2698wqg3743l-stdenv-darwin/setup: line 1329: 4818
+3 Abort trap: 6           rewrite-tbd -p /System/Library/Frameworks/CoreFoundation.framework/:$out/Library/Frameworks/CoreFoundation.framework/ -r /nix/store "$tbd"
+/nix/store/vnazyva3nawmvmhsxl8d2698wqg3743l-stdenv-darwin/setup: line 1329: 4818
+2 Abort trap: 6           rewrite-tbd -p /System/Library/Frameworks/CoreFoundation.framework/:$out/Library/Frameworks/CoreFoundation.framework/ -r /nix/store "$tbd"
+post-installation fixup
+builder for '/nix/store/y8kvzqx49krhb8mvas81y5kb8d4m5fpq-apple-framework-CoreFoundation-11.0.0.drv' failed with exit code 134
+```
+I suspect the problem is trying to `rewrite-tbd` with the 10.12 darwin-stubs, which could explain missing dylibs. The usual 10.12 `apple_sdk` expression explicitly depends on `darwin-stubs` but `apple_sdk_11_0` does not so I'm not able to override it. I'm not sure why this is, @thefloweringash?
