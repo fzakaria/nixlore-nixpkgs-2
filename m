@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firefox: use nss without p11-kit
-Date: Wed, 09 Jun 2021 12:51:21 +0000
-Message-ID: <126271.merged.1623243081@nixpkgs.nixlore.dev>
-In-Reply-To: <126271@nixpkgs.nixlore.dev>
-References: <126271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] openblas: 0.3.13 -> 0.3.15
+Date: Wed, 09 Jun 2021 12:51:54 +0000
+Message-ID: <126114.c857667471@nixpkgs.nixlore.dev>
+In-Reply-To: <126114@nixpkgs.nixlore.dev>
+References: <126114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126271
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126114#issuecomment-857667471
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2701c3115291f445a1e72d17f791f0a200c6740.
+This is already in staging with #122035, assuming it wasn't reverted.
