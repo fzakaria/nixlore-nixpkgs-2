@@ -1,17 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] anup: init at 0.4.0
-Date: Wed, 09 Jun 2021 13:47:32 +0000
-Message-ID: <126100.r679676709@nixpkgs.nixlore.dev>
-In-Reply-To: <126100@nixpkgs.nixlore.dev>
-References: <126100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fossil: 2.14 -> 2.15.1
+Date: Wed, 09 Jun 2021 13:47:48 +0000
+Message-ID: <126232.rc648319368@nixpkgs.nixlore.dev>
+In-Reply-To: <126232.rc648297764@nixpkgs.nixlore.dev>
+References: <126232@nixpkgs.nixlore.dev> <126232.rc648297764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126100#pullrequestreview-679676709
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126232#discussion_r648319368
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
+> @@ -49,7 +51,7 @@ stdenv.mkDerivation rec {
+>      INSTALLDIR=$out/bin make install
+>  
+>      installManPage fossil.1
+> -    installShellCompletion --name fossil.bash tools/fossil-autocomplete.bash
+> +    installShellCompletion --name fossil.bbash tools/fossil-autocomplete.bash
 
-Also please squash all package related commits.
+Oops, must have been a typo.
