@@ -1,41 +1,15 @@
-From: "Victor Freire" <victor@freire.dev.br>
+From: "ratsclub" <ratsclub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotnetPackages.YamlDotNet: remove
-Date: Wed, 09 Jun 2021 04:09:54 +0000
-Message-ID: <126304.patch.fbc06db82fca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetPackages.YamlDotNet: remove
+Date: Wed, 09 Jun 2021 04:10:11 +0000
+Message-ID: <126304.c857356795@nixpkgs.nixlore.dev>
 In-Reply-To: <126304@nixpkgs.nixlore.dev>
 References: <126304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126304/commits/fbc06db82fcac9c5866c9c02aef57deacf09f50a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126304#issuecomment-857356795
 X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/dotnet-packages.nix | 14 --------------
- 1 file changed, 14 deletions(-)
-
-diff --git a/pkgs/top-level/dotnet-packages.nix b/pkgs/top-level/dotnet-packages.nix
-index f3310d90b126..4dc848c08c6f 100644
---- a/pkgs/top-level/dotnet-packages.nix
-+++ b/pkgs/top-level/dotnet-packages.nix
-@@ -481,18 +481,4 @@ let self = dotnetPackages // overrides; dotnetPackages = with self; {
-     outputFiles = [ "*" ];
-   };
- 
--  YamlDotNet = fetchNuGet {
--    baseName = "YamlDotNet";
--    version = "11.1.1";
--    sha256 = "rwZ/QyDVrN3wGrEYKY3QY5Xqo2Tp3FkR6dh4QrC+QS0=";
--    outputFiles = [ "lib/*" ];
--
--    meta = with lib; {
--      description = "YamlDotNet is a .NET library for YAML";
--      homepage = "https://github.com/aaubry/YamlDotNet";
--      license = licenses.mit;
--      maintainers = [ maintainers.ratsclub ];
--    };
--  };
--
- }; in self
+There's no release note because I added this package a week ago.
