@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package Activity journal for Zeitgeist
-Date: Mon, 07 Jun 2021 12:58:07 +0000
-Message-ID: <100580.c855902612@nixpkgs.nixlore.dev>
-In-Reply-To: <100580@nixpkgs.nixlore.dev>
-References: <100580@nixpkgs.nixlore.dev>
+Subject: Re: broadcom-wl-dkms: Doesn't compile with kernel >= 5.9
+Date: Wed, 09 Jun 2021 21:17:42 +0000
+Message-ID: <101040.c858108747@nixpkgs.nixlore.dev>
+In-Reply-To: <101040@nixpkgs.nixlore.dev>
+References: <101040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100580#issuecomment-855902612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101040#issuecomment-858108747
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
