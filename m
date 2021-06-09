@@ -1,39 +1,40 @@
-From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ocamlPackages.lwt:_5.4.0_=E2=86=92_5.4.1?=
-Date: Wed, 09 Jun 2021 07:20:45 +0000
-Message-ID: <126321.patch.c87db00b2e80@nixpkgs.nixlore.dev>
-In-Reply-To: <126321@nixpkgs.nixlore.dev>
-References: <126321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.bme680: 1.0.5 -> 1.1.1
+Date: Wed, 09 Jun 2021 07:22:06 +0000
+Message-ID: <126322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126321/commits/c87db00b2e80d0bfdb2d9ec0c8c07cca986d1f5b
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126322
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 13e6c217524f53e44e65a55d58461b12fadc2043)
----
- pkgs/development/ocaml-modules/lwt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/ocaml-modules/lwt/default.nix b/pkgs/development/ocaml-modules/lwt/default.nix
-index ee0c3b5b00cc..b0f73546eed9 100644
---- a/pkgs/development/ocaml-modules/lwt/default.nix
-+++ b/pkgs/development/ocaml-modules/lwt/default.nix
-@@ -8,13 +8,13 @@ let inherit (lib) optional versionAtLeast; in
- 
- buildDunePackage rec {
-   pname = "lwt";
--  version = "5.4.0";
-+  version = "5.4.1";
- 
-   useDune2 = true;
- 
-   src = fetchzip {
-     url = "https://github.com/ocsigen/${pname}/archive/${version}.tar.gz";
--    sha256 = "1ay1zgadnw19r9hl2awfjr22n37l7rzxd9v73pjbahavwm2ay65d";
-+    sha256 = "0cq2qy23sa1a5zk6nja3c652mp29i84yfrkcwks6i8sdqwli36jy";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+Update to latest upstream release 1.1.1
+
+Change log: https://github.com/pimoroni/bme680-python/releases/tag/v1.1.1
+
+- Related Home Assistant change: -
+- Target Home Assistant release: current (only dependency update, no code changes)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126322
+base-commit: e1a98c34349e931481231cc3e46d1656b6f0ed7d
