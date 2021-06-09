@@ -1,15 +1,17 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchCargoTarball: Normalize the fetched files to make hashes more stable?
-Date: Wed, 09 Jun 2021 18:14:27 +0000
-Message-ID: <121259.c857936413@nixpkgs.nixlore.dev>
-In-Reply-To: <121259@nixpkgs.nixlore.dev>
-References: <121259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] texlive: add new tlpdb parser [WIP]
+Date: Wed, 09 Jun 2021 18:20:35 +0000
+Message-ID: <121511.c857943460@nixpkgs.nixlore.dev>
+In-Reply-To: <121511@nixpkgs.nixlore.dev>
+References: <121511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121259#issuecomment-857936413
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121511#issuecomment-857943460
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see why adding lock files should be a problem. Other language frameworks dump massive package indices into nixpkgs which seems to be accepted as well. If there is a discussion going on about this, could you please share the URL? Thanks.
+@veprbl many thanks for the directions. That's ok. My target for now is generating the config files properly (first `fmtutil.cnf`, then `language.*` *including lua* and font maps), and more efficiently. Then eventually run the postaction scripts for the handful of packages that need them. I believe I can do all of those with some tweaks to `tl2nix.sed`, and that should be easy to review.
+
+Long term, a proper parser would be nice. I am concerned about `tl2nix.sed` producing valid expressions, but with wrong details, because of changes in the database invalidating the (undocumented) assumptions.
