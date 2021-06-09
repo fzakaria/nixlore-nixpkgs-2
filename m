@@ -1,34 +1,33 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zanshin: use `boost` instead of `boost160`
-Date: Wed, 09 Jun 2021 18:59:05 +0000
-Message-ID: <126391@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zanshin: use `boost` instead of `boost160`
+Date: Wed, 09 Jun 2021 18:59:06 +0000
+Message-ID: <126391.patch.ba65f9762022@nixpkgs.nixlore.dev>
+In-Reply-To: <126391@nixpkgs.nixlore.dev>
+References: <126391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126391/commits/ba65f9762022e499d0a2aa56c08cc31001b0a422
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I also tested this with `boost17x`, so when #120259 is merged, this will still work.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126391
-base-commit: cd92f32734cf1a73d66fdcc064561f0398c7fa15
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8f19cd1a6790..b4280a30d074 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27892,9 +27892,7 @@ in
+ 
+   zam-plugins = callPackage ../applications/audio/zam-plugins { };
+ 
+-  zanshin = libsForQt5.callPackage ../applications/office/zanshin {
+-    boost = boost160;
+-  };
++  zanshin = libsForQt5.callPackage ../applications/office/zanshin { };
+ 
+   zathura = callPackage ../applications/misc/zathura { };
+ 
