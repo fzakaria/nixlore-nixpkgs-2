@@ -1,40 +1,53 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signal-desktop: 5.4.0 -> 5.4.1
-Date: Wed, 09 Jun 2021 10:08:19 +0000
-Message-ID: <126343.patch.6a11eafbc9ee@nixpkgs.nixlore.dev>
-In-Reply-To: <126343@nixpkgs.nixlore.dev>
-References: <126343@nixpkgs.nixlore.dev>
+Subject: writeShellScript rejects valid scripts that use extglob
+Date: Wed, 09 Jun 2021 10:13:27 +0000
+Message-ID: <126344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126343/commits/6a11eafbc9eede9d6f981a8d1b52fae7ccc2591b
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126344
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/signal-desktop/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-index a512e3a004d0..67a52113df32 100644
---- a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
-@@ -28,7 +28,7 @@ let
-       else "");
- in stdenv.mkDerivation rec {
-   pname = "signal-desktop";
--  version = "5.4.0"; # Please backport all updates to the stable channel.
-+  version = "5.4.1"; # Please backport all updates to the stable channel.
-   # All releases have a limited lifetime and "expire" 90 days after the release.
-   # When releases "expire" the application becomes unusable until an update is
-   # applied. The expiration date for the current release can be extracted with:
-@@ -38,7 +38,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://updates.signal.org/desktop/apt/pool/main/s/signal-desktop/signal-desktop_${version}_amd64.deb";
--    sha256 = "046xy033ars70ay5ryj39i5053py00xj92ajdg212pamq415z1zb";
-+    sha256 = "1f1narpqj8gcyi4r574nqm1cbyi3azk1y7d1j300scr51gk74fq6";
-   };
- 
-   nativeBuildInputs = [
+`writeShellScript` and `writeShellScriptBin`'s check phase runs the script with `${stdenv.shell} -n` which ignores all commands, including `shopt`, so any script that sets and uses extglob (an option that alters bash's syntax) is rejected, even if valid.
+
+**To Reproduce**
+
+1. Try to build the following derivation:
+
+```nix
+pkgs.writeShellScript "foo" ''
+  shopt -s extglob
+  echo @(foo|bar)
+''
+```
+
+2. Get this error:
+
+```
+error: builder for '/nix/store/gqpa7fk8v7fr5zzl44l1brc0gc408ks0-foo.drv' failed with exit code 2;
+       last 2 log lines:
+       > /nix/store/d6yjx34nqr4x970dcy9rrnajsdvy9mp3-foo: line 3: syntax error near unexpected token `('
+       > /nix/store/d6yjx34nqr4x970dcy9rrnajsdvy9mp3-foo: line 3: `echo @(foo|bar)'
+```
+
+**Expected behavior**
+
+This is a valid bash script, so it probably shouldn't be rejected.
+
+**Additional context**
+
+I'm running into this problem because Home Manager's [bash module](https://github.com/nix-community/home-manager/blob/aa36e2d6b481a54b95fbddbecb76076e0f38eb89/modules/programs/bash.nix#L171) uses `writeShellScript` to write the user's initialisation files, and I happen to set and use extglob in my `.bashrc`.
+
+Of course, an immediate solution would be to stop using `writeShellScript` there, but I'm wondering if this problem could arise in other situations.
+
+**Notify maintainers**
+
+It seems like @grwlf added `writeShellScriptBin` and then @deliciouslytyped added `writeShellScript`.
+Also pinging @rycee
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/126344
