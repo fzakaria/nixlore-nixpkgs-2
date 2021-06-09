@@ -1,36 +1,31 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: The vim wrapper doesn't wrap enough
-Date: Wed, 09 Jun 2021 17:04:52 +0000
-Message-ID: <126386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ligjpeg-turbo: v7 and 8 abi compatibility
+Date: Wed, 09 Jun 2021 17:09:47 +0000
+Message-ID: <126383.rc648509373@nixpkgs.nixlore.dev>
+In-Reply-To: <126383.patch.37da9fdd2241@nixpkgs.nixlore.dev>
+References: <126383@nixpkgs.nixlore.dev> <126383.patch.37da9fdd2241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126386
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126383#discussion_r648509373
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When I install
+> diff --git a/pkgs/development/libraries/libjpeg-turbo/default.nix b/pkgs/development/libraries/libjpeg-turbo/default.nix
+> @@ -1,6 +1,12 @@
+> [...]
+> +, stdenv
+> +, fetchFromGitHub
+> +, cmake
+> +, nasm
+>  , openjdk
+>  , enableJava ? false # whether to build the java wrapper
+> +, enableJpeg7 ? false # whether to build libjpeg.so.7
+> +, enableJpeg8 ? false # whether to build libjpeg.so.8
 
-```nix
-pkgs.vim_configurable.customize {
-  name = "vim";
-  vimrcConfig = {
-    # ...
-  };
-}
-```
+Is it allowed to set both of these to `true`? What happens in that case?
 
-I expect to get a package functionally equivalent to `pkgs.vim_configurable` except that it uses the specified config. Instead, it seems like the wrapper only wraps `vim` and its man pages by default, and adds `gvim` if you ask it to, but does not expose the other executables in `/bin` (`view`, `vimdiff`, ...), nor the `.desktop` files and icons (in `/share/desktop` and `/share/icons`).
+If it's not allowed, it would make sense to add an evaluation-time assertion that ensures that only one of them is true.
 
-The wrapper should
-
-- at least: provide a way to include those things
-- at most: include everything in the underlying `pkgs.vim_configurable` by default, which is the expected behaviour IMHO.
-
-**Notify maintainers**
-@matix2267 @teto @lovek323 @equirosa
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/126386
+Also, does `whether to build libjpeg.so.7` mean it just creates the additional file, or is the unversioned `libturbojpeg.so` file then linked to thiis version?
