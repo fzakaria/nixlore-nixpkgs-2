@@ -1,34 +1,37 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] koka: 2.1.1 -> 2.1.4
-Date: Wed, 09 Jun 2021 07:46:09 +0000
-Message-ID: <126324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] koka: 2.1.1 -> 2.1.4
+Date: Wed, 09 Jun 2021 07:46:10 +0000
+Message-ID: <126324.patch.815b084bffc7@nixpkgs.nixlore.dev>
+In-Reply-To: <126324@nixpkgs.nixlore.dev>
+References: <126324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126324/commits/815b084bffc70d8aed9a4eca08afa60ecc852506
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I can't seem to build Haskell packages on darwin in general (`ld failed in phase 'Merge objects'`) 😕, so unable to test this on darwin.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126324
-base-commit: e1a98c34349e931481231cc3e46d1656b6f0ed7d
+ pkgs/development/compilers/koka/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/koka/default.nix b/pkgs/development/compilers/koka/default.nix
+index 6523dcca2f62..30e273271ae3 100644
+--- a/pkgs/development/compilers/koka/default.nix
++++ b/pkgs/development/compilers/koka/default.nix
+@@ -4,12 +4,12 @@
+ , parsec, process, regex-compat, text, time }:
+ 
+ let
+-  version = "2.1.1";
++  version = "2.1.4";
+   src = fetchFromGitHub {
+     owner = "koka-lang";
+     repo = "koka";
+     rev = "v${version}";
+-    sha256 = "sha256-cq+dljfTKJh5NgwQfxQQP9jRcg2PQxxBVEgQ59ll36o=";
++    sha256 = "sha256-MPMA8ZErEKv1SrkliLsy35k88GrdsPqIK6yokQreIjE=";
+     fetchSubmodules = true;
+   };
+   kklib = stdenv.mkDerivation {
