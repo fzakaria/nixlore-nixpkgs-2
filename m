@@ -1,29 +1,32 @@
-From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kdenlive: Add turion as maintainer
-Date: Wed, 09 Jun 2021 09:29:59 +0000
-Message-ID: <126339.patch.1b7e0d91ec10@nixpkgs.nixlore.dev>
-In-Reply-To: <126339@nixpkgs.nixlore.dev>
-References: <126339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashrom: Build and install manpage
+Date: Wed, 09 Jun 2021 09:36:10 +0000
+Message-ID: <126275.c857545345@nixpkgs.nixlore.dev>
+In-Reply-To: <126275@nixpkgs.nixlore.dev>
+References: <126275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126339/commits/1b7e0d91ec1070c8fa013b386a8fa30e849715f1
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126275#issuecomment-857545345
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/kde/kdenlive/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 126275` at 58d75c81 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/kde/kdenlive/default.nix b/pkgs/applications/kde/kdenlive/default.nix
-index 3beaa4427d79..8ec2d2a81b04 100644
---- a/pkgs/applications/kde/kdenlive/default.nix
-+++ b/pkgs/applications/kde/kdenlive/default.nix
-@@ -102,5 +102,6 @@ mkDerivation {
- 
-   meta = {
-     license = with lib.licenses; [ gpl2Plus ];
-+    maintainers = with lib.maintainers; [ turion ];
-   };
- }
+  1 package built successfully:
+
+- flashrom
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/misc/flashrom/default.nix:35:5:
+```
+   |
+35 |     license = licenses.gpl2;
+   |     ^
+```
