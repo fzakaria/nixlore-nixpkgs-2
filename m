@@ -1,16 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: switch name to lowercase
-Date: Wed, 09 Jun 2021 13:40:10 +0000
-Message-ID: <126355.c857703564@nixpkgs.nixlore.dev>
-In-Reply-To: <126355@nixpkgs.nixlore.dev>
-References: <126355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] timewarrior: 1.4.2 -> 1.4.3
+Date: Wed, 09 Jun 2021 13:40:20 +0000
+Message-ID: <126360.rc648312505@nixpkgs.nixlore.dev>
+In-Reply-To: <126360.rc648292658@nixpkgs.nixlore.dev>
+References: <126360@nixpkgs.nixlore.dev> <126360.rc648292658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126355#issuecomment-857703564
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126360#discussion_r648312505
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you mean to the mixed case versions. Interesting, I hadn't thought about that.
-Most of the extensions already use lowercase. I would say personally no, however If you feel strongly about it, I'm open to it.
+> diff --git a/pkgs/applications/misc/timewarrior/default.nix b/pkgs/applications/misc/timewarrior/default.nix
+> @@ -1,18 +1,20 @@
+> [...]
+>      rev = "v${version}";
+> -    sha256 = "0qvhpva0hmhybn0c2aajndw5vnxar1jw4pjjajd2k2cr6vax29dw";
+> +    sha256 = "00ydikzmxym5jhv6w1ii12a6zw5ighddbzxsw03xg8yabzzfnvzw";
+>      fetchSubmodules = true;
+>    };
+>  
+> -  nativeBuildInputs = [ cmake ];
+> +  nativeBuildInputs = [ cmake asciidoctor ];
+
+I was somehow confused about ascidoc and ascidoctor
