@@ -1,33 +1,33 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/13] php.extensions.pcov: 1.0.8 -> 1.0.9
-Date: Wed, 09 Jun 2021 11:32:25 +0000
-Message-ID: <126351.patch.8a5d4b63280a@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/13] php.extensions.mongodb: 1.9.0 -> 1.9.1
+Date: Wed, 09 Jun 2021 11:32:26 +0000
+Message-ID: <126351.patch.06ea32f7bf01@nixpkgs.nixlore.dev>
 In-Reply-To: <126351@nixpkgs.nixlore.dev>
 References: <126351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126351/commits/8a5d4b63280a8e08589c676a108fe1fd64885c0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126351/commits/06ea32f7bf0153575fb03519c38a0bd9151c7e38
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/pcov/default.nix | 4 ++--
+ pkgs/development/php-packages/mongodb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/pcov/default.nix b/pkgs/development/php-packages/pcov/default.nix
-index 8511ccbebc54..f0e3e75c71c3 100644
---- a/pkgs/development/php-packages/pcov/default.nix
-+++ b/pkgs/development/php-packages/pcov/default.nix
-@@ -3,8 +3,8 @@
+diff --git a/pkgs/development/php-packages/mongodb/default.nix b/pkgs/development/php-packages/mongodb/default.nix
+index f8cd990d2670..bec701a7fc59 100644
+--- a/pkgs/development/php-packages/mongodb/default.nix
++++ b/pkgs/development/php-packages/mongodb/default.nix
+@@ -4,8 +4,8 @@
  buildPecl {
-   pname = "pcov";
+   pname = "mongodb";
  
--  version = "1.0.8";
--  sha256 = "sha256-6rbniyxLIHPW/e+eWZN1qS8F1rOB7ld1N8JKUS1geRQ=";
-+  version = "1.0.9";
-+  sha256 = "0q2ig5lxzpwz3qgr05wcyh5jzhfxlygkv6nj6jagkhiialng2710";
+-  version = "1.9.0";
+-  sha256 = "16mbw3p80qxsj86nmjbfch8wv6jaq8wbz4rlpmixvhj9nwbp37hs";
++  version = "1.9.1";
++  sha256 = "1mzyssy2a89grw7rwmh0x22lql377nmnqlcv9piam1c32qiwxlg9";
  
-   buildInputs = [ pcre2 ];
- 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [
