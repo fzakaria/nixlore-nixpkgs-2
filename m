@@ -1,15 +1,15 @@
-From: "Shados" <Shados@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: microcodeIntel update makes ASUS UX305CA unbootable
-Date: Wed, 09 Jun 2021 08:43:37 +0000
-Message-ID: <105172.c857507833@nixpkgs.nixlore.dev>
-In-Reply-To: <105172@nixpkgs.nixlore.dev>
-References: <105172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] GH Action: merge staging(-next) periodically
+Date: Wed, 09 Jun 2021 12:04:36 +0000
+Message-ID: <105153.c857636872@nixpkgs.nixlore.dev>
+In-Reply-To: <105153@nixpkgs.nixlore.dev>
+References: <105153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105172#issuecomment-857507833
-X-GitHub-Login: Shados
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/105153#issuecomment-857636872
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Boots OK with the even-newer `microcode-20210608` files.
+An automatic merge from master to staging-next [failed](https://github.com/NixOS/nixpkgs/actions/runs/921617504).
