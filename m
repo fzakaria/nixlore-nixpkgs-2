@@ -1,39 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] python3Packages.azure-core: 1.14.0 -> 1.15.0
-Date: Wed, 09 Jun 2021 21:42:39 +0000
-Message-ID: <126405.patch.64f992646ad5@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] python3Packages.azure-mgmt-cognitiveservices: 11.0.0 -> 12.0.0
+Date: Wed, 09 Jun 2021 21:42:40 +0000
+Message-ID: <126405.patch.2b0cfab2b4d2@nixpkgs.nixlore.dev>
 In-Reply-To: <126405@nixpkgs.nixlore.dev>
 References: <126405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126405/commits/64f992646ad550577cb588d1ebb00a976c2acfc3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126405/commits/2b0cfab2b4d2979ac0c4e44d728844691e081286
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/azure-core/default.nix | 4 ++--
+ .../python-modules/azure-mgmt-cognitiveservices/default.nix   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-core/default.nix b/pkgs/development/python-modules/azure-core/default.nix
-index e5394a616e80..6718ca1d5042 100644
---- a/pkgs/development/python-modules/azure-core/default.nix
-+++ b/pkgs/development/python-modules/azure-core/default.nix
-@@ -14,14 +14,14 @@
- }:
+diff --git a/pkgs/development/python-modules/azure-mgmt-cognitiveservices/default.nix b/pkgs/development/python-modules/azure-mgmt-cognitiveservices/default.nix
+index 09800f9cef36..cb782c6e58e3 100644
+--- a/pkgs/development/python-modules/azure-mgmt-cognitiveservices/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-cognitiveservices/default.nix
+@@ -9,12 +9,12 @@
  
  buildPythonPackage rec {
--  version = "1.14.0";
-+  version = "1.15.0";
-   pname = "azure-core";
-   disabled = isPy27;
+   pname = "azure-mgmt-cognitiveservices";
+-  version = "11.0.0";
++  version = "12.0.0";
  
    src = fetchPypi {
      inherit pname version;
      extension = "zip";
--    sha256 = "f32bb64aabe61f496255c16dd6c555a027da628109460bf27311cee0caf78f96";
-+    sha256 = "197917b98fec661c35392e32abec4f690ac2117371a814e25e57c224ce23cf1f";
+-    sha256 = "71414e3cd7445e44fc18f217f2d22df05c36877e1233328b2297d07ddf27e82a";
++    sha256 = "73054bd19866577e7e327518afc8f47e1639a11aea29a7466354b81804f4a676";
    };
  
    propagatedBuildInputs = [
