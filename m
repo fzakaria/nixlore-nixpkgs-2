@@ -1,22 +1,24 @@
-From: "dukc" <dukc@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam startup fails on missing `libpipewire-0.3.so.0` library
-Date: Wed, 09 Jun 2021 11:53:38 +0000
-Message-ID: <124308.c857630414@nixpkgs.nixlore.dev>
-In-Reply-To: <124308@nixpkgs.nixlore.dev>
-References: <124308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.imread: 0.7.0 -> 0.7.4, python3Packages.mahotas: 1.4.10 -> 1.4.11
+Date: Wed, 09 Jun 2021 12:32:27 +0000
+Message-ID: <124362.c857654672@nixpkgs.nixlore.dev>
+In-Reply-To: <124362@nixpkgs.nixlore.dev>
+References: <124362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124308#issuecomment-857630414
-X-GitHub-Login: dukc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124362#issuecomment-857654672
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For those who are like me and install user software with `nix-env -f ~/install.nix -ir ".*" `, this workaround works, at /home/[username]/install.nix:
-```
-let pkgs = import <nixpkgs> {}; in
-{ # possibly other packages...
-  steam = pkgs.steam.override { extraLibraries = pkgs: [ pkgs.pipewire ]; };
- # possibly other packages...
-}
-```
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 124362` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+4 packages built:
+
+- python38Packages.imread
+- python38Packages.mahotas
+- python39Packages.imread
+- python39Packages.mahotas
