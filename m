@@ -1,20 +1,17 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.10.3 -> 1.11.0
-Date: Wed, 09 Jun 2021 08:47:08 +0000
-Message-ID: <126303.r679379848@nixpkgs.nixlore.dev>
-In-Reply-To: <126303@nixpkgs.nixlore.dev>
-References: <126303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: Improve extensions meta and codeowner data
+Date: Wed, 09 Jun 2021 08:47:49 +0000
+Message-ID: <126191.r679380578@nixpkgs.nixlore.dev>
+In-Reply-To: <126191@nixpkgs.nixlore.dev>
+References: <126191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126303#pullrequestreview-679379848
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126191#pullrequestreview-679380578
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks like it pulled from the cache but it ran fine, version looked good
-bumped the v8 lib as expected too
-
-Reviewed-by: 06kellyjac <06kellyjac@users.noreply.github.com>
+Reviewed-by: talyz <talyz@users.noreply.github.com>
