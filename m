@@ -1,20 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pynobo: init at 1.2.0
-Date: Wed, 09 Jun 2021 09:07:00 +0000
-Message-ID: <126332.c857524368@nixpkgs.nixlore.dev>
-In-Reply-To: <126332@nixpkgs.nixlore.dev>
-References: <126332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpsoffice: fix crash
+Date: Wed, 09 Jun 2021 09:08:30 +0000
+Message-ID: <126302.c857525431@nixpkgs.nixlore.dev>
+In-Reply-To: <126302@nixpkgs.nixlore.dev>
+References: <126302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126332#issuecomment-857524368
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126302#issuecomment-857525431
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126332` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  2 packages built:
-
-- python38Packages.pynobo
-- python39Packages.pynobo
+https://discourse.nixos.org/t/prs-ready-for-review/3032/541
