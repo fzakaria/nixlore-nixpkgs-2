@@ -1,37 +1,37 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] python3Packages.azure-mgmt-sql: 2.0.0 -> 2.1.0
-Date: Wed, 09 Jun 2021 21:42:53 +0000
-Message-ID: <126405.patch.bbbc394aa59c@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] python3Packages.azure-mgmt-web: 2.0.0 -> 3.0.0
+Date: Wed, 09 Jun 2021 21:42:54 +0000
+Message-ID: <126405.patch.6fa2aeff206f@nixpkgs.nixlore.dev>
 In-Reply-To: <126405@nixpkgs.nixlore.dev>
 References: <126405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126405/commits/bbbc394aa59c79f4f769851993a349a1300e1e96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126405/commits/6fa2aeff206f90957ef2eef36b7eb3c67223890c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/azure-mgmt-sql/default.nix | 4 ++--
+ pkgs/development/python-modules/azure-mgmt-web/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-sql/default.nix b/pkgs/development/python-modules/azure-mgmt-sql/default.nix
-index e41e13f2b581..83cffa0a295c 100644
---- a/pkgs/development/python-modules/azure-mgmt-sql/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-sql/default.nix
+diff --git a/pkgs/development/python-modules/azure-mgmt-web/default.nix b/pkgs/development/python-modules/azure-mgmt-web/default.nix
+index 9bd5371412d7..b2643eb336c8 100644
+--- a/pkgs/development/python-modules/azure-mgmt-web/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-web/default.nix
 @@ -11,12 +11,12 @@
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-sql";
+   pname = "azure-mgmt-web";
 -  version = "2.0.0";
-+  version = "2.1.0";
++  version = "3.0.0";
  
    src = fetchPypi {
      inherit pname version;
      extension = "zip";
--    sha256 = "191accd6e5b47f93a10cebb94e2ca5086f0b6f4afd0290b8596206cd4acb0d5c";
-+    sha256 = "5474387ec3417b0a277de2b42c6d1992256a6a9717ca1ada0e8dad01238b9919";
+-    sha256 = "0040e1c9c795f7bebe43647ff30b62cb0db7175175df5cbfa1e554a6a277b81e";
++    sha256 = "274239993a4705c9e1135842137d77a703f63d14ee5c1a5ee87fe1f8a471a061";
    };
  
    propagatedBuildInputs = [
