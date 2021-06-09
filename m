@@ -1,15 +1,26 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "JohnAZoidberg" <JohnAZoidberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orchis: rename to orchis-theme
-Date: Wed, 09 Jun 2021 15:13:33 +0000
-Message-ID: <126377.c857789904@nixpkgs.nixlore.dev>
-In-Reply-To: <126377@nixpkgs.nixlore.dev>
-References: <126377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flashrom: Build and install manpage
+Date: Wed, 09 Jun 2021 15:19:23 +0000
+Message-ID: <126275.rc648415563@nixpkgs.nixlore.dev>
+In-Reply-To: <126275.rc648296193@nixpkgs.nixlore.dev>
+References: <126275@nixpkgs.nixlore.dev> <126275.rc648296193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126377#issuecomment-857789904
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126275#discussion_r648415563
+X-GitHub-Login: JohnAZoidberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fortuneteller2k great idea! Added.
+> diff --git a/pkgs/tools/misc/flashrom/default.nix b/pkgs/tools/misc/flashrom/default.nix
+> @@ -18,6 +18,13 @@ stdenv.mkDerivation rec {
+>      sha256 = "0ax4kqnh7kd3z120ypgp73qy1knz47l6qxsqzrfkd97mh5cdky71";
+>    };
+>  
+> +  # Meson build doesn't build and install manpage. Only Makefile can.
+> +  # Build manpage from source directory. Here we're inside the ./build subdirectory
+> +  postInstall = ''
+> +    make flashrom.8 -C ..
+> +    install -D -m 0644 ../flashrom.8 $out/share/man/man8/flashrom.8
+
+Oh good idea, thanks.
