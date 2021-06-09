@@ -1,38 +1,46 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-iam-authenticator: 0.5.2 -> 0.5.3
-Date: Wed, 09 Jun 2021 09:42:41 +0000
-Message-ID: <126335.c857549561@nixpkgs.nixlore.dev>
-In-Reply-To: <126335@nixpkgs.nixlore.dev>
-References: <126335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lldb: fix python lldb library
+Date: Wed, 09 Jun 2021 09:43:05 +0000
+Message-ID: <126091.c857549831@nixpkgs.nixlore.dev>
+In-Reply-To: <126091@nixpkgs.nixlore.dev>
+References: <126091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126335#issuecomment-857549561
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126091#issuecomment-857549831
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
-
-Looks to me like there's some inconsistent vendoring going on though, maybe upstream messed up their vendor dir/go.mod?
-
 ```
-go: inconsistent vendoring in /build/source:
-        github.com/aws/aws-sdk-go@v1.37.1: is explicitly required in go.mod, but vendor/modules.txt indicates github.com/aws/aws-sdk-go@v1.30.0
-
-        To ignore the vendor directory, use -mod=readonly or -mod=mod.
-        To sync the vendor directory, run:
-                go mod vendor
-error: builder for '/nix/store/nbvq1cmkw4qcxgrq0d9glzyizyia8g68-aws-iam-authenticator-0.5.3.drv' failed with exit code 1;
-       last 10 log lines:
-       > patching sources
-       > configuring
-       > building
-       > Building subPackage ./cmd/aws-iam-authenticator
-       > go: inconsistent vendoring in /build/source:
-       >    github.com/aws/aws-sdk-go@v1.37.1: is explicitly required in go.mod, but vendor/modules.txt indicates github.com/aws/aws-sdk-go@v1.30.0
-       >
-       >       To ignore the vendor directory, use -mod=readonly or -mod=mod.
-       >         To sync the vendor directory, run:
-       >             go mod vendor
- ```
+$ /nix/store/lbqzyhwdp09vicl8dyj170bi48w01s2r-lldb-11.1.0/bin/lldb
+(lldb) script
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'lldb'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+NameError: name 'run_one_line' is not defined
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+NameError: name 'run_one_line' is not defined
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+NameError: name 'run_one_line' is not defined
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+NameError: name 'run_one_line' is not defined
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+NameError: name 'run_one_line' is not defined
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+NameError: name 'run_one_line' is not defined
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+NameError: name 'run_python_interpreter' is not defined
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+NameError: name 'lldb' is not defined
+(lldb)
+```
