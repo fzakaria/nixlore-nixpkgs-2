@@ -1,15 +1,27 @@
-From: "kalbasit" <kalbasit@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-lfs: configure repository and install git-lfs purely
-Date: Tue, 08 Jun 2021 12:13:24 +0000
-Message-ID: <120270.c856712041@nixpkgs.nixlore.dev>
-In-Reply-To: <120270@nixpkgs.nixlore.dev>
-References: <120270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/matrix-synapse: migrate to generators.toYAML and other cleanup
+Date: Wed, 09 Jun 2021 19:58:13 +0000
+Message-ID: <120260.rc648640214@nixpkgs.nixlore.dev>
+In-Reply-To: <120260.rc643028549@nixpkgs.nixlore.dev>
+References: <120260@nixpkgs.nixlore.dev> <120260.rc643028549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120270#issuecomment-856712041
-X-GitHub-Login: kalbasit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120260#discussion_r648640214
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@lukegb yes I realized that a flag is needed so I'm going to mark this PR as a draft as I'm considering doing a proper flag for it and file it upstream first.
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -674,6 +675,25 @@ rec {
+> [...]
+> +       => 1.2
+> +       toFloat "-4.2"
+> +       => -4
+> +       toFloat "1"
+> +       => error: Could not convert 1 to float.
+> +  */
+> +  # Obviously, it is a bit hacky to use fromJSON this way.
+> +  toFloat = str:
+
+@Infinisil (or somebody else), could you maybe approve this addition to `lib/strings.nix`
