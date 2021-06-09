@@ -1,15 +1,15 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kwallet is not unlocked with SDDM
-Date: Wed, 09 Jun 2021 10:18:02 +0000
-Message-ID: <101904.closed.1623233882@nixpkgs.nixlore.dev>
-In-Reply-To: <101904@nixpkgs.nixlore.dev>
-References: <101904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab: Update update.py for the upstream change in repo name
+Date: Wed, 09 Jun 2021 16:55:04 +0000
+Message-ID: <101992.closed.1623257704@nixpkgs.nixlore.dev>
+In-Reply-To: <101992@nixpkgs.nixlore.dev>
+References: <101992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101904
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101992
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.
