@@ -1,34 +1,53 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vowpal-wabbit: use boost17x
-Date: Wed, 09 Jun 2021 20:58:09 +0000
-Message-ID: <126400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vowpal-wabbit: use boost17x
+Date: Wed, 09 Jun 2021 20:58:10 +0000
+Message-ID: <126400.patch.f2e402f9cd60@nixpkgs.nixlore.dev>
+In-Reply-To: <126400@nixpkgs.nixlore.dev>
+References: <126400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126400/commits/f2e402f9cd60d82a708a270ffa6ca67e5d3cb23c
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126400
-base-commit: d7d0a67765b7aac64806200fdd1a647649e6990a
+ .../science/machine-learning/vowpal-wabbit/default.nix        | 4 ++--
+ pkgs/top-level/all-packages.nix                               | 4 +++-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/science/machine-learning/vowpal-wabbit/default.nix b/pkgs/applications/science/machine-learning/vowpal-wabbit/default.nix
+index de6f92129838..d1523b571f4b 100644
+--- a/pkgs/applications/science/machine-learning/vowpal-wabbit/default.nix
++++ b/pkgs/applications/science/machine-learning/vowpal-wabbit/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, boost169, flatbuffers, fmt, rapidjson, spdlog, zlib }:
++{ lib, stdenv, fetchFromGitHub, cmake, boost, flatbuffers, fmt, rapidjson, spdlog, zlib }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "vowpal-wabbit";
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ cmake ];
+ 
+   buildInputs = [
+-    boost169
++    boost
+     flatbuffers
+     fmt
+     rapidjson
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 89e316fbcd04..b7b3bec2f2a5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4359,7 +4359,9 @@ in
+ 
+   vorta = libsForQt5.callPackage ../applications/backup/vorta { };
+ 
+-  vowpal-wabbit = callPackage ../applications/science/machine-learning/vowpal-wabbit { };
++  vowpal-wabbit = callPackage ../applications/science/machine-learning/vowpal-wabbit {
++    boost = boost17x;
++  };
+ 
+   utahfs = callPackage ../applications/networking/utahfs { };
+ 
