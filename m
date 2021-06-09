@@ -1,35 +1,35 @@
-From: "maaslalani" <maaslalani@users.noreply.github.com>
+From: "Maas Lalani" <maaslalani0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] slides: init at 0.2.0
-Date: Wed, 09 Jun 2021 03:01:55 +0000
-Message-ID: <126299@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] add maintainer: maaslalani
+Date: Wed, 09 Jun 2021 03:01:56 +0000
+Message-ID: <126299.patch.c2148bebe7e6@nixpkgs.nixlore.dev>
+In-Reply-To: <126299@nixpkgs.nixlore.dev>
+References: <126299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126299/commits/c2148bebe7e6bfc0d3dd4a54901b84dbb48e4e4b
 X-GitHub-Login: maaslalani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Packages https://github.com/maaslalani/slides: A terminal based presentation tool.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126299
-base-commit: c481994ff521d62952cc36a146ad00abb51ef05d
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 2448ad3f93da..66734b103c83 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -6140,6 +6140,12 @@
+     githubId = 36235154;
+     name = "Sean Haugh";
+   };
++  maaslalani = {
++    email = "maaslalani0@gmail.com";
++    github = "maaslalani";
++    githubId = 42545625;
++    name = "Maas Lalani";
++  };
+   madjar = {
+     email = "georges.dubus@compiletoi.net";
+     github = "madjar";
