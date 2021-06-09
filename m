@@ -1,33 +1,40 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] asciidoc: 9.0.4 -> 9.1
-Date: Wed, 09 Jun 2021 23:54:30 +0000
-Message-ID: <126421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] asciidoc: 9.0.4 -> 9.1
+Date: Wed, 09 Jun 2021 23:54:31 +0000
+Message-ID: <126421.patch.33f82fc7f7b3@nixpkgs.nixlore.dev>
+In-Reply-To: <126421@nixpkgs.nixlore.dev>
+References: <126421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126421/commits/33f82fc7f7b3c2ff232ed2050f60261a84ff2185
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126421
-base-commit: 6c3e91c6caac37df6a2f3257fe92871d9b2bdeda
+ pkgs/tools/typesetting/asciidoc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/asciidoc/default.nix b/pkgs/tools/typesetting/asciidoc/default.nix
+index 6716d764d5d3..ce3b142fbc57 100644
+--- a/pkgs/tools/typesetting/asciidoc/default.nix
++++ b/pkgs/tools/typesetting/asciidoc/default.nix
+@@ -146,7 +146,7 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "asciidoc";
+-  version = "9.0.4";
++  version = "9.1.0";
+ 
+   # Note: a substitution to improve reproducibility should be updated once 10.0.0 is
+   # released. See the comment in `patchPhase` for more information.
+@@ -154,7 +154,7 @@ stdenv.mkDerivation rec {
+     owner = "asciidoc";
+     repo = "asciidoc-py3";
+     rev = version;
+-    sha256 = "1gspxw5i0axymxdjzj5rmhf10gyl2gqr666gz141nv042l9dm5vi";
++    sha256 = "1clf1axkns23wfmh48xfspzsnw04pjh4mq1pshpzvj0cwxhz0yaq";
+   };
+ 
+   nativeBuildInputs = [ python3 unzip autoreconfHook ];
