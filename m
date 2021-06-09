@@ -1,42 +1,49 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lucenepp: use fetchFromGitHub
-Date: Wed, 09 Jun 2021 20:04:25 +0000
-Message-ID: <126397.patch.259261e13d7b@nixpkgs.nixlore.dev>
-In-Reply-To: <126397@nixpkgs.nixlore.dev>
-References: <126397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-rss-plugin-tumblr-gdpr: 2.1 -> 2.2
+Date: Wed, 09 Jun 2021 20:12:11 +0000
+Message-ID: <126396.c858069281@nixpkgs.nixlore.dev>
+In-Reply-To: <126396@nixpkgs.nixlore.dev>
+References: <126396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126397/commits/259261e13d7bbfaf37afc4b989fbf825d60939b5
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126396#issuecomment-858069281
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lucene++/default.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 126396` at dc75ed2f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/lucene++/default.nix b/pkgs/development/libraries/lucene++/default.nix
-index 2761329ea23c..79e28cc7bb4a 100644
---- a/pkgs/development/libraries/lucene++/default.nix
-+++ b/pkgs/development/libraries/lucene++/default.nix
-@@ -1,13 +1,14 @@
--{ lib, stdenv, fetchurl, cmake, boost, gtest }:
-+{ lib, stdenv, fetchFromGitHub, cmake, boost, gtest }:
- 
- stdenv.mkDerivation rec {
-   pname = "lucene++";
-   version = "3.0.7";
- 
--  src = fetchurl {
--    url = "https://github.com/luceneplusplus/LucenePlusPlus/"
--        + "archive/rel_${version}.tar.gz";
--    sha256 = "032yb35b381ifm7wb8cy2m3yndklnxyi5cgprjh48jqy641z46bc";
-+  src = fetchFromGitHub {
-+    owner = "luceneplusplus";
-+    repo = "LucenePlusPlus";
-+    rev = "rel_${version}";
-+    sha256 = "06b37fly6l27zc6kbm93f6khfsv61w792j8xihfagpcm9cfz2zi1";
-   };
- 
-   postPatch = ''
+  1 package built successfully:
+
+- tt-rss-plugin-tumblr-gdpr
+
+  2 suggestions:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/tt-rss/plugin-tumblr-gdpr/default.nix:14:3:
+```
+   |
+14 |   installPhase = ''
+   |   ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/servers/tt-rss/plugin-tumblr-gdpr/default.nix:27:5:
+```
+   |
+27 |     license = licenses.gpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 126396` at 9d920277 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- tt-rss-plugin-tumblr-gdpr
