@@ -1,57 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libharu: use fetchFromGitHub and switch to pname
-Date: Wed, 09 Jun 2021 10:54:18 +0000
-Message-ID: <126338.c857595630@nixpkgs.nixlore.dev>
-In-Reply-To: <126338@nixpkgs.nixlore.dev>
-References: <126338@nixpkgs.nixlore.dev>
+Subject: Re: tdesktop (telegram desktop): calls don't work on latest unstable (crash)
+Date: Wed, 09 Jun 2021 10:54:55 +0000
+Message-ID: <126285.c857596007@nixpkgs.nixlore.dev>
+In-Reply-To: <126285@nixpkgs.nixlore.dev>
+References: <126285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126338#issuecomment-857595630
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126285#issuecomment-857596007
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126338` at e0ccffa8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> Another idea which I'm currently working on is libtgvoip upgrade, as it seems that it wasn't updated since forever (1 year)
 
-  5 packages marked as broken and skipped:
+I completely forgot about that package (but I'm not maintaining it so that makes sense :D), sounds like it's time to add an update script for Telegram-Desktop to keep the dependencies in sync.
 
-- openems
-- python38Packages.python-csxcad
-- python38Packages.python-openems
-- python39Packages.python-csxcad
-- python39Packages.python-openems
-
-  6 packages built successfully:
-
-- gawkextlib.haru
-- hyp2mat
-- libharu
-- saga
-- wt (wt4)
-- wt3
-
---------
-
-Result of `nixpkgs-review pr 126338` at 0b95a112 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package skipped due to time constraints:
-
-- blender
-
-  14 packages built successfully:
-
-- emboss
-- fileshelter
-- gawk-with-extensions
-- gawkextlib.haru
-- hyp2mat
-- libharu
-- openems
-- python38Packages.python-csxcad
-- python38Packages.python-openems
-- python39Packages.python-csxcad
-- python39Packages.python-openems
-- saga
-- wt (wt4)
-- wt3
+Looking at `git submodule status` Telegram-Desktop 2.7.5 currently depends on https://github.com/telegramdesktop/libtgvoip/commit/13a5fcb16b04472d808ce122abd695dbf5d206cd so maybe that version will work?
