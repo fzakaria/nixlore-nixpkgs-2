@@ -1,33 +1,43 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alienarena: 7.65 -> 7.71.2
-Date: Wed, 09 Jun 2021 23:12:22 +0000
-Message-ID: <126414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alienarena: 7.65 -> 7.71.2
+Date: Wed, 09 Jun 2021 23:12:23 +0000
+Message-ID: <126414.patch.d5df1b0f5dad@nixpkgs.nixlore.dev>
+In-Reply-To: <126414@nixpkgs.nixlore.dev>
+References: <126414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126414/commits/d5df1b0f5dad1b6d0970dbe6050ab63ba5da38dd
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126414
-base-commit: a7dbeef25977d4b790b8192b43939435e1858362
+ pkgs/games/alienarena/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/games/alienarena/default.nix b/pkgs/games/alienarena/default.nix
+index 84badc8d8537..39b232b267c3 100644
+--- a/pkgs/games/alienarena/default.nix
++++ b/pkgs/games/alienarena/default.nix
+@@ -1,12 +1,14 @@
+-{ lib, stdenv, fetchurl, pkg-config, libjpeg, libX11, libXxf86vm, curl, libogg
++{ lib, stdenv, fetchsvn, pkg-config, libjpeg, libX11, libXxf86vm, curl, libogg
+ , libvorbis, freetype, openal, libGL }:
+ 
+-stdenv.mkDerivation {
+-  name = "alienarena-7.65";
++stdenv.mkDerivation rec {
++  pname = "alienarena";
++  version = "7.71.2";
+ 
+-  src = fetchurl {
+-    url = "https://icculus.org/alienarena/Files/alienarena-7.65-linux20130207.tar.gz";
+-    sha256 = "03nnv4m2xmswr0020hssajncdb8sy95jp5yccsm53sgxga4r8igg";
++  src = fetchsvn {
++    url = "svn://svn.icculus.org/alienarena/trunk";
++    rev = "5673";
++    sha256 = "1qfrgrp7nznk5n1jqvjba6l1w8y2ixzyx9swkpvd02rdwlwrp9kw";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
