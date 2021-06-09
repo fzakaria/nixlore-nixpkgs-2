@@ -1,17 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "piegamesde" <piegamesde@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] python3Packages.azure*: bump
-Date: Wed, 09 Jun 2021 23:01:14 +0000
-Message-ID: <126405.c858155834@nixpkgs.nixlore.dev>
-In-Reply-To: <126405@nixpkgs.nixlore.dev>
-References: <126405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: Auto-update: 26 new, 70 changed.
+Date: Wed, 09 Jun 2021 23:03:16 +0000
+Message-ID: <126412.r680214173@nixpkgs.nixlore.dev>
+In-Reply-To: <126412@nixpkgs.nixlore.dev>
+References: <126412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126405#issuecomment-858155834
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126412#pullrequestreview-680214173
+X-GitHub-Login: piegamesde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The commit adding PyGithub is after the commit that uses it. If you don't want to reorder the commits into an order where everything builds, maybe squash so we don't break bisection?
+Changes requested.
 
-pygithub wasn't used in azure-cli 2.23, so it should be harmless
+Great, thank you! I'm actually really happy about how easy it is to review these. The convention with suffixing the name of the author is a good idea in general, but the extension that we had in first should not be renamed due to backwards compatibility.
