@@ -1,63 +1,35 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openblas: Enable riscv64-linux
-Date: Wed, 09 Jun 2021 19:33:55 +0000
-Message-ID: <126393.patch.dd39a58f900d@nixpkgs.nixlore.dev>
-In-Reply-To: <126393@nixpkgs.nixlore.dev>
-References: <126393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] apfsprogs: init at 2021.05.07
+Date: Wed, 09 Jun 2021 19:35:57 +0000
+Message-ID: <126394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126393/commits/dd39a58f900d046696c73efde0cdbd7e0d11191b
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126394
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/math/openblas/default.nix         | 23 ++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+###### Motivation for this change
+This adds apfsprogs, which contains the program apfsck to fsck an APFS filesystem and mkapfs to create a new APFS filesystem.
+I'll add the kernel modules to mount an APFS filesystem in a different PR. Until then, the apfs-fuse program is also available.
 
-diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-index 8c52a3d4fd1e..5d3c3f40f1d4 100644
---- a/pkgs/development/libraries/science/math/openblas/default.nix
-+++ b/pkgs/development/libraries/science/math/openblas/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, perl, which
-+{ lib, stdenv, fetchFromGitHub, fetchpatch, perl, which
- # Most packages depending on openblas expect integer width to match
- # pointer width, but some expect to use 32-bit integers always
- # (for compatibility with reference BLAS).
-@@ -94,6 +94,13 @@ let
-       DYNAMIC_ARCH = setDynamicArch true;
-       USE_OPENMP = !stdenv.hostPlatform.isMusl;
-     };
-+
-+    riscv64-linux = {
-+      BINARY = 64;
-+      TARGET = setTarget "RISCV64_GENERIC";
-+      DYNAMIC_ARCH = setDynamicArch false;
-+      USE_OPENMP = true;
-+    };
-   };
- in
- 
-@@ -133,6 +140,20 @@ stdenv.mkDerivation rec {
-     sha256 = "1qjr02cqncv20abdp1yzr55n7smhx6h9chqvb0xbp18byynvj87w";
-   };
- 
-+  # remove both patches when updating to 0.3.16
-+  patches = [
-+    (fetchpatch {
-+      name = "riscv64-imin-fix-wrong-comparison.patch";
-+      url = "https://github.com/xianyi/OpenBLAS/commit/1e0192a5ccac28fc0c749f49d36ec7eda9757428.patch";
-+      sha256 = "0kjkmrj8023vcjxhgin5dqs5w3gf93hzhwdhg0vsjhdra2ghkwzj";
-+    })
-+    (fetchpatch {
-+      name = "riscv64-generic-use-generic-kernel-for-dsdot.patch";
-+      url = "https://github.com/xianyi/OpenBLAS/commit/3521cd48cbfb3d50f6ae9a10377382d37075c696.patch";
-+      sha256 = "0ljwbldff4db377s8rzmqxrszilqdivy656yqvfq46x5338v3gi0";
-+    })
-+  ];
-+
-   inherit blas64;
- 
-   # Some hardening features are disabled due to sporadic failures in
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126394
+base-commit: e233cf240a7023c4de1df65ffde11ae70ad978b9
