@@ -1,17 +1,15 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: 0.9.1 -> 0.9.4
-Date: Wed, 09 Jun 2021 13:21:08 +0000
-Message-ID: <125653.c857688936@nixpkgs.nixlore.dev>
-In-Reply-To: <125653@nixpkgs.nixlore.dev>
-References: <125653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glmark2: 2017-09-01 -> 2021.02
+Date: Wed, 09 Jun 2021 13:21:17 +0000
+Message-ID: <125981.merged.1623244877@nixpkgs.nixlore.dev>
+In-Reply-To: <125981@nixpkgs.nixlore.dev>
+References: <125981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125653#issuecomment-857688936
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125981
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm a bit confused why it needs the linker `aarch64-linux-gnu-gcc` when the target is `aarch64-unknown-linux-gnu`
-
-I'm wondering if it's an issue caused the version update to the `libc` crate in just, or if this an issue across all rust aarch64 builds with rust ?
+Merged into master as 1ff2de3b13d87a08d17c8dd58ef179aeada03a54.
