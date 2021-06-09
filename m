@@ -1,17 +1,15 @@
-From: "CMCDragonkai" <CMCDragonkai@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tensorflow: 2.4.1 -> 2.5.0
-Date: Wed, 09 Jun 2021 03:53:11 +0000
-Message-ID: <125328.c857350982@nixpkgs.nixlore.dev>
-In-Reply-To: <125328@nixpkgs.nixlore.dev>
-References: <125328@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.lwt:_5.4.0_=E2=86=92_5.4.1?=
+Date: Wed, 09 Jun 2021 07:17:24 +0000
+Message-ID: <125332.merged.1623223044@nixpkgs.nixlore.dev>
+In-Reply-To: <125332@nixpkgs.nixlore.dev>
+References: <125332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125328#issuecomment-857350982
-X-GitHub-Login: CMCDragonkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125332
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This will need to be packaged up as well!! https://pypi.org/project/keras-nightly/#history
-
-Can someone else who is familiar with keras set this up?
+Merged into master as e1a98c34349e931481231cc3e46d1656b6f0ed7d.
