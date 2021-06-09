@@ -1,22 +1,27 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: writeShellScript rejects valid scripts that use extglob
-Date: Wed, 09 Jun 2021 18:37:30 +0000
-Message-ID: <126344.c857963257@nixpkgs.nixlore.dev>
-In-Reply-To: <126344@nixpkgs.nixlore.dev>
-References: <126344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] php.extensions: Updates to multiple extensions
+Date: Wed, 09 Jun 2021 18:42:36 +0000
+Message-ID: <126351.rc648579716@nixpkgs.nixlore.dev>
+In-Reply-To: <126351.rc648283100@nixpkgs.nixlore.dev>
+References: <126351@nixpkgs.nixlore.dev> <126351.rc648283100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126344#issuecomment-857963257
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126351#discussion_r648579716
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reason changing the interface came to mind, is that the problem is that you need to parametrize over another thing. 
-Overrides are another way to do this, but then the thing you want to parametrize should be reasonably accessible.
+> diff --git a/pkgs/development/php-packages/couchbase/default.nix b/pkgs/development/php-packages/couchbase/default.nix
+> @@ -10,37 +10,27 @@ buildPecl {
+> [...]
+> -         elif test -f "$phpincludedir/ext/igbinary/igbinary.h"; then
+> -           igbinary_inc_path="$phpincludedir"
+> -      +  elif test -f "${php.extensions.igbinary.dev}/include/ext/igbinary/igbinary.h"; then
+> -      +    igbinary_inc_path="${php.extensions.igbinary.dev}/include"
+> -         fi
+> -         if test "$igbinary_inc_path" = ""; then
+> -           AC_MSG_WARN([Cannot find igbinary.h])
+>      '')
 
-The arguments to `writeTextFile` are basically the right thing, we just need to be able to use them.
-
-I don't know enough about internals to judge whether wrapping it in `makeOverridable` makes sense, but there doesn't seem to be a `.override` hanging off the result, so it wouldn't shadow anything. I think it could make sense to make `writeTextFile` overridable since that's the lynchpin and a lot of things are just wrappers around that.
-
-Then, if I'm thinking about this correctly, you could override the `checkPhase` argument in an appropriate way.
+Fixed :)
