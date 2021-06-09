@@ -1,23 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.snitun: 0.21.0 -> 0.27.0
-Date: Wed, 09 Jun 2021 07:41:07 +0000
-Message-ID: <126279.c857465690@nixpkgs.nixlore.dev>
-In-Reply-To: <126279@nixpkgs.nixlore.dev>
-References: <126279@nixpkgs.nixlore.dev>
+Subject: Re: auto-cpufreq: should start on boot if enabled
+Date: Wed, 09 Jun 2021 07:42:53 +0000
+Message-ID: <126320.c857466787@nixpkgs.nixlore.dev>
+In-Reply-To: <126320@nixpkgs.nixlore.dev>
+References: <126320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126279#issuecomment-857465690
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126320#issuecomment-857466787
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126279` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- home-assistant
-- python38Packages.hass-nabucasa
-- python38Packages.snitun
-- python39Packages.hass-nabucasa
-- python39Packages.snitun
+https://github.com/NixOS/nixpkgs/issues/81138
