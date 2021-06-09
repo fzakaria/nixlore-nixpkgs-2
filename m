@@ -1,32 +1,27 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions: Auto-update: 26 new, 70 changed.
-Date: Wed, 09 Jun 2021 22:33:36 +0000
-Message-ID: <126412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions: Auto-update
+Date: Wed, 09 Jun 2021 22:33:37 +0000
+Message-ID: <126412.patch.f5cec70c8a07@nixpkgs.nixlore.dev>
+In-Reply-To: <126412@nixpkgs.nixlore.dev>
+References: <126412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126412/commits/f5cec70c8a075bd28d8893d498d9b6b018ad7680
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I added an extension to the Gnome Extensions database and I'd like to use it in Nix.
-
-Also: This is the first mundane update using the new automatic Gnome extension packaging mechanism.  It seems to have gone pretty smoothly.  Kudos and thanks to @piegamesde who created the new mechanism in https://github.com/NixOS/nixpkgs/pull/118232 !
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126412
-base-commit: a7dbeef25977d4b790b8192b43939435e1858362
+ .../desktops/gnome/extensions/collisions.json |  16 ++
+ .../gnome/extensions/extensionRenames.nix     |   9 +
+ .../desktops/gnome/extensions/extensions.json | 166 ++++++++++--------
+ 3 files changed, 121 insertions(+), 70 deletions(-)
+
+[nixlore: this patch is 772854 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/desktops/gnome/extensions/collisions.json b/pkgs/desktops/gnome/extensions/collisions.json
+diff --git a/pkgs/desktops/gnome/extensions/extensionRenames.nix b/pkgs/desktops/gnome/extensions/extensionRenames.nix
+diff --git a/pkgs/desktops/gnome/extensions/extensions.json b/pkgs/desktops/gnome/extensions/extensions.json
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/f5cec70c8a075bd28d8893d498d9b6b018ad7680.patch
