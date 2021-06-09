@@ -1,24 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] symfony-cli: init at 4.25.2
-Date: Wed, 09 Jun 2021 13:14:10 +0000
-Message-ID: <126356.rc648288707@nixpkgs.nixlore.dev>
-In-Reply-To: <126356.patch.f1bbe0c2cacb@nixpkgs.nixlore.dev>
-References: <126356@nixpkgs.nixlore.dev> <126356.patch.f1bbe0c2cacb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] [Backport release-21.05] Kernels 2021-06-03
+Date: Wed, 09 Jun 2021 13:14:32 +0000
+Message-ID: <126239.merged.1623244472@nixpkgs.nixlore.dev>
+In-Reply-To: <126239@nixpkgs.nixlore.dev>
+References: <126239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126356#discussion_r648288707
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126239
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
-> @@ -0,0 +1,26 @@
-> +{ stdenv, fetchurl, lib }:
-> +
-> +stdenv.mkDerivation rec {
-
-```suggestion
-stdenvNoCC.mkDerivation rec {
-```
-stdenvNoCC can probably be used here. Please test this.
+Merged into release-21.05 as 1ccfdad225b5e56dde21ab4f656a53a2483264d4.
