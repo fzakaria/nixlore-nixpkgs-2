@@ -1,19 +1,17 @@
-From: "LouisDK1" <LouisDK1@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hdhomerun-config-gui: install path correction and warning about libhdhomerun version added
-Date: Wed, 09 Jun 2021 20:34:07 +0000
-Message-ID: <123390.c858081867@nixpkgs.nixlore.dev>
-In-Reply-To: <123390@nixpkgs.nixlore.dev>
-References: <123390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.websockets: 8.1 -> 9.1
+Date: Wed, 09 Jun 2021 20:52:07 +0000
+Message-ID: <123283.c858092178@nixpkgs.nixlore.dev>
+In-Reply-To: <123283@nixpkgs.nixlore.dev>
+References: <123283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123390#issuecomment-858081867
-X-GitHub-Login: LouisDK1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123283#issuecomment-858092178
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @LouisDK1 please resolve the merge conflict
+> commit message: chai -> chia
 
-I changed the position of the comment as requested by you but  apparently the build fails.
-
-Should I place the comment somewhere else instead?
+Thanks. I really hope that I'm not ordering a "Masala chia" next time.
