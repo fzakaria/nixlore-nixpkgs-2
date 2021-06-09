@@ -1,15 +1,17 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "cpcloud" <cpcloud@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Move CompCert into coqPackages.
-Date: Wed, 09 Jun 2021 10:37:12 +0000
-Message-ID: <126214.c857585399@nixpkgs.nixlore.dev>
-In-Reply-To: <126214@nixpkgs.nixlore.dev>
-References: <126214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zenith: add nvidia GPU support
+Date: Wed, 09 Jun 2021 10:40:49 +0000
+Message-ID: <126097.c857587616@nixpkgs.nixlore.dev>
+In-Reply-To: <126097@nixpkgs.nixlore.dev>
+References: <126097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126214#issuecomment-857585399
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126097#issuecomment-857587616
+X-GitHub-Login: cpcloud
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CompCert 3.8+ includes a new `-use-external-MenhirLib` configure option which we do not use in the derivation. This might be what makes the compilation pass for these versions.
+This is awesome!
+
+![image](https://user-images.githubusercontent.com/417981/121340412-92c32900-c8ed-11eb-8c73-0da0970c6382.png)
