@@ -1,19 +1,27 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.10.3 -> 1.11.0
-Date: Wed, 09 Jun 2021 08:45:21 +0000
-Message-ID: <126303.c857509181@nixpkgs.nixlore.dev>
-In-Reply-To: <126303@nixpkgs.nixlore.dev>
-References: <126303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vaultwarden: update to 1.21.0, rename from bitwarden_rs
+Date: Wed, 09 Jun 2021 08:46:26 +0000
+Message-ID: <126187.rc648098076@nixpkgs.nixlore.dev>
+In-Reply-To: <126187.rc647872212@nixpkgs.nixlore.dev>
+References: <126187@nixpkgs.nixlore.dev> <126187.rc647872212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126303#issuecomment-857509181
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126187#discussion_r648098076
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126303` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/nixos/modules/services/security/vaultwarden/default.nix b/nixos/modules/services/security/vaultwarden/default.nix
+> @@ -106,20 +110,20 @@ in {
+> [...]
+>        inherit group;
+>        isSystemUser = true;
+>      };
+> -    users.groups.bitwarden_rs = { };
+> +    users.groups.vaultwarden = { };
+>  
+> -    systemd.services.bitwarden_rs = {
+> +    systemd.services.vaultwarden = {
 
-  1 package built:
-
-- deno
+Thanks, added!
