@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.parmap: 1.2 -> 1.2.3
-Date: Wed, 09 Jun 2021 21:24:35 +0000
-Message-ID: <125876.rc648695072@nixpkgs.nixlore.dev>
-In-Reply-To: <125876.patch.3829f1e36054@nixpkgs.nixlore.dev>
-References: <125876@nixpkgs.nixlore.dev> <125876.patch.3829f1e36054@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jun 2021 21:48:17 +0000
+Message-ID: <125876.rc648707943@nixpkgs.nixlore.dev>
+In-Reply-To: <125876.rc648695072@nixpkgs.nixlore.dev>
+References: <125876@nixpkgs.nixlore.dev> <125876.rc648695072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125876#discussion_r648695072
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125876#discussion_r648707943
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  minimalOCamlVersion = "4.03";
 
-There is a typo here.
+Done.
