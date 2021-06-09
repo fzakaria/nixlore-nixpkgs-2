@@ -1,35 +1,40 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "ash lea" <example@thisismyactual.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netbsd: add aliases for i486 and i586
-Date: Wed, 09 Jun 2021 22:06:23 +0000
-Message-ID: <126408@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netbsd: add aliases for i486 and i586
+Date: Wed, 09 Jun 2021 22:06:24 +0000
+Message-ID: <126408.patch.b864a5b8b28b@nixpkgs.nixlore.dev>
+In-Reply-To: <126408@nixpkgs.nixlore.dev>
+References: <126408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126408/commits/b864a5b8b28ba2bb82b3e9321ecf56a90cafddaf
 X-GitHub-Login: ashkitten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-allows building for `i486-netbsd` and `i586-netbsd`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126408
-base-commit: dbc6affe798ff152d2799994b73b5a77ff0d7fc5
+ pkgs/os-specific/bsd/netbsd/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/os-specific/bsd/netbsd/default.nix b/pkgs/os-specific/bsd/netbsd/default.nix
+index d53a1afe5e6c..479ab92c7973 100644
+--- a/pkgs/os-specific/bsd/netbsd/default.nix
++++ b/pkgs/os-specific/bsd/netbsd/default.nix
+@@ -67,6 +67,8 @@ in lib.makeScopeWithSplicing
+     HOST_SH = stdenv'.shell;
+ 
+     MACHINE_ARCH = {
++      i486 = "i386";
++      i586 = "i386";
+       i686 = "i386";
+     }.${stdenv'.hostPlatform.parsed.cpu.name}
+       or stdenv'.hostPlatform.parsed.cpu.name;
+@@ -74,6 +76,8 @@ in lib.makeScopeWithSplicing
+     MACHINE = {
+       x86_64 = "amd64";
+       aarch64 = "evbarm64";
++      i486 = "i386";
++      i586 = "i386";
+       i686 = "i386";
+     }.${stdenv'.hostPlatform.parsed.cpu.name}
+       or stdenv'.hostPlatform.parsed.cpu.name;
