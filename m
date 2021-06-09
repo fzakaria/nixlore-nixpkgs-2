@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blender: add libharu as dependency
-Date: Wed, 09 Jun 2021 21:37:21 +0000
-Message-ID: <126230.c858119446@nixpkgs.nixlore.dev>
-In-Reply-To: <126230@nixpkgs.nixlore.dev>
-References: <126230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus: fix eval on BSD
+Date: Wed, 09 Jun 2021 21:40:03 +0000
+Message-ID: <126063.merged.1623274803@nixpkgs.nixlore.dev>
+In-Reply-To: <126063@nixpkgs.nixlore.dev>
+References: <126063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126230#issuecomment-858119446
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126063
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@risicle Makes me curious: Is it virtualized on macOS or on Linux?
+Merged into master as b223fa619ed56bfa643f885767623ab1513838a8.
