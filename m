@@ -1,19 +1,35 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jakuzure" <jakuzure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zanshin: use `boost` instead of `boost160`
-Date: Wed, 09 Jun 2021 20:40:00 +0000
-Message-ID: <126391.r680126586@nixpkgs.nixlore.dev>
-In-Reply-To: <126391@nixpkgs.nixlore.dev>
-References: <126391@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: license update to AGPLv3
+Date: Wed, 09 Jun 2021 20:42:19 +0000
+Message-ID: <126399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126391#pullrequestreview-680126586
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126399
+X-GitHub-Login: jakuzure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+See: https://github.com/grafana/grafana/commit/8db3eb90ae8c20e1a2bbbad300e0683def9bf8fb
 
-Looks sensible to me, `nixpkgs-review` happy, nixos x86_64
+###### Motivation for this change
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126399
+base-commit: d7d0a67765b7aac64806200fdd1a647649e6990a
