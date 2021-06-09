@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell-generic-builder: allow passing flags to the test suite(s)
-Date: Wed, 09 Jun 2021 13:23:20 +0000
-Message-ID: <126364@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell-generic-builder: allow passing flags to the test suite(s)
+Date: Wed, 09 Jun 2021 13:23:21 +0000
+Message-ID: <126364.patch.57ec1813fff2@nixpkgs.nixlore.dev>
+In-Reply-To: <126364@nixpkgs.nixlore.dev>
+References: <126364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126364
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126364/commits/57ec1813fff2e48e011dc95b02e986c0573c3cda
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -28,27 +30,61 @@ with `--test-option`.
      According to the cabal-install man page this also allows passing
      special variables which are substituted for other values
      depending on context.
-
-###### Motivation for this change
-
-Add a clean way (without abusing `testTarget`) to pass extra flags to test suites and/or `./Setup test`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126364
-base-commit: 8ba5828c24dca90fd409be95568bf8c28fab2ae0
+ pkgs/development/haskell-modules/configuration-common.nix | 7 ++-----
+ pkgs/development/haskell-modules/generic-builder.nix      | 8 ++++++--
+ 2 files changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 3a3282d2ab73..468961fc26d4 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1928,9 +1928,7 @@ EOT
+   # Disable flaky tests
+   # https://github.com/DavidEichmann/alpaca-netcode/issues/2
+   alpaca-netcode = overrideCabal super.alpaca-netcode {
+-    # use testTarget to also pass some flags to the test suite.
+-    # TODO: We should add proper support for this to the builder.
+-    testTarget = "test --test-options='-p \"!/[NOCI]/\"'";
++    testFlags = [ "--pattern" "!/[NOCI]/" ];
+   };
+ 
+   # Tests require to run a binary which isn't built
+@@ -1941,8 +1939,7 @@ EOT
+   # this, run tests with only a single job.
+   # https://github.com/vmchale/libarchive/issues/20
+   libarchive = overrideCabal super.libarchive {
+-    # TODO: We should add proper support for this to the builder.
+-    testTarget = "libarchive-test --test-options='-j1'";
++    testFlags = [ "-j1" ];
+   };
+ 
+   # unrestrict bounds for hashable and semigroups
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index b91da1669527..2b2f23e20eaf 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -58,7 +58,7 @@ in
+ , pkg-configDepends ? [], libraryPkgconfigDepends ? [], executablePkgconfigDepends ? [], testPkgconfigDepends ? [], benchmarkPkgconfigDepends ? []
+ , testDepends ? [], testHaskellDepends ? [], testSystemDepends ? [], testFrameworkDepends ? []
+ , benchmarkDepends ? [], benchmarkHaskellDepends ? [], benchmarkSystemDepends ? [], benchmarkFrameworkDepends ? []
+-, testTarget ? ""
++, testTarget ? "", testFlags ? []
+ , broken ? false
+ , preCompileBuildDriver ? null, postCompileBuildDriver ? null
+ , preUnpack ? null, postUnpack ? null
+@@ -454,9 +454,13 @@ stdenv.mkDerivation ({
+ 
+   inherit doCheck;
+ 
++  # Run test suite(s) and pass `checkFlags` as well as `checkFlagsArray`.
++  # `testFlags` are added to `checkFlagsArray` each prefixed with
++  # `--test-option`, so Cabal passes it to the underlying test suite binary.
+   checkPhase = ''
+     runHook preCheck
+-    ${setupCommand} test ${testTarget}
++    checkFlagsArray+=(${lib.escapeShellArgs (builtins.map (opt: "--test-option=${opt}") testFlags)})
++    ${setupCommand} test ${testTarget} $checkFlags ''${checkFlagsArray:+"''${checkFlagsArray[@]}"}
+     runHook postCheck
+   '';
+ 
