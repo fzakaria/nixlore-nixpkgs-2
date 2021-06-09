@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alembic: 1.8.1 -> 1.8.2
-Date: Wed, 09 Jun 2021 01:37:48 +0000
-Message-ID: <126292.patch.2956aa12ad7b@nixpkgs.nixlore.dev>
-In-Reply-To: <126292@nixpkgs.nixlore.dev>
-References: <126292@nixpkgs.nixlore.dev>
+Subject: Re: tdesktop (telegram desktop): calls don't work on latest unstable (crash)
+Date: Wed, 09 Jun 2021 01:51:32 +0000
+Message-ID: <126285.c857309193@nixpkgs.nixlore.dev>
+In-Reply-To: <126285@nixpkgs.nixlore.dev>
+References: <126285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126292/commits/2956aa12ad7b26c206a5997392587b5f7db0ff4f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126285#issuecomment-857309193
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/alembic/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I debuged the issue and found that disabling RTC_DCHECK_IS_ON fixes the issue (also building in release but it's autoconf so I'm not touching it)
 
-diff --git a/pkgs/development/libraries/alembic/default.nix b/pkgs/development/libraries/alembic/default.nix
-index 333dbb053f52..0ed9aa204706 100644
---- a/pkgs/development/libraries/alembic/default.nix
-+++ b/pkgs/development/libraries/alembic/default.nix
-@@ -3,13 +3,13 @@
- stdenv.mkDerivation rec
- {
-   pname = "alembic";
--  version = "1.8.1";
-+  version = "1.8.2";
+https://groups.google.com/g/discuss-webrtc/c/2-mNO1w1rv4
+
+```patch
+--- a/pkgs/development/libraries/libtgvoip/default.nix
++++ b/pkgs/development/libraries/libtgvoip/default.nix
+@@ -21,6 +21,10 @@ stdenv.mkDerivation rec {
+   buildInputs = [ openssl libopus alsaLib libpulseaudio ];
+   enableParallelBuilding = true;
  
-   src = fetchFromGitHub {
-     owner = "alembic";
-     repo = "alembic";
-     rev = version;
--    sha256 = "sha256-ObjpWreabeVzKYVgC62JaoGUf1BZCxP0STjox3akDvo=";
-+    sha256 = "sha256-e87pnWIV8fbjEQa5iXRPXA9MkJN9NwY9PW/QI+cVSKo=";
-   };
- 
-   outputs = [ "bin" "dev" "out" "lib" ];
++  postPatch = ''
++    sed "s|#define RTC_DCHECK_IS_ON 1|#define RTC_DCHECK_IS_ON 0|g" -i webrtc_dsp/rtc_base/checks.h
++  '';
++
+   meta = {
+     description = "VoIP library for Telegram clients";
+     license = licenses.unlicense;
+```
+
+Another idea which I'm currently working on is libtgvoip upgrade, as it seems that it wasn't updated since forever (1 year) and the new version has CMake, which automatically gets built as arelease build
+
+tdesktop doesn't like the new version
