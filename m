@@ -1,33 +1,33 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/13] php.extensions: Updates to multiple extensions
-Date: Wed, 09 Jun 2021 11:32:21 +0000
-Message-ID: <126351@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/13] php.extensions.xdebug: 3.0.3 -> 3.0.4
+Date: Wed, 09 Jun 2021 11:32:22 +0000
+Message-ID: <126351.patch.a4e774d3b066@nixpkgs.nixlore.dev>
+In-Reply-To: <126351@nixpkgs.nixlore.dev>
+References: <126351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126351/commits/a4e774d3b066572b5e76055d04dd1e9ca5cee651
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126351
-base-commit: 799fbc3e3c6c1fe946a290e9231f9fc2e6873b76
+ pkgs/development/php-packages/xdebug/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/php-packages/xdebug/default.nix b/pkgs/development/php-packages/xdebug/default.nix
+index eaadb4b1f544..43387380ddac 100644
+--- a/pkgs/development/php-packages/xdebug/default.nix
++++ b/pkgs/development/php-packages/xdebug/default.nix
+@@ -3,8 +3,8 @@
+ buildPecl {
+   pname = "xdebug";
+ 
+-  version = "3.0.3";
+-  sha256 = "sha256-5yZagVGOOX+XLcki50bRpIRTcXf/SJVDUWfRCeKTJDI=";
++  version = "3.0.4";
++  sha256 = "1bvjmnx9bcfq4ikp02kiqg0f7ccgx4mkmz5d7g6v0d263x4r0wmj";
+ 
+   doCheck = true;
+   checkTarget = "test";
