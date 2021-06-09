@@ -1,29 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] timewarrior: 1.4.2 -> 1.4.3
-Date: Wed, 09 Jun 2021 13:18:33 +0000
-Message-ID: <126360.rc648292658@nixpkgs.nixlore.dev>
-In-Reply-To: <126360.patch.6850357e888d@nixpkgs.nixlore.dev>
-References: <126360@nixpkgs.nixlore.dev> <126360.patch.6850357e888d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libharu: use fetchFromGitHub and switch to pname
+Date: Wed, 09 Jun 2021 13:20:12 +0000
+Message-ID: <126338.rc648294101@nixpkgs.nixlore.dev>
+In-Reply-To: <126338.patch.0b95a112a53e@nixpkgs.nixlore.dev>
+References: <126338@nixpkgs.nixlore.dev> <126338.patch.0b95a112a53e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126360#discussion_r648292658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126338#discussion_r648294101
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/timewarrior/default.nix b/pkgs/applications/misc/timewarrior/default.nix
-> @@ -1,18 +1,20 @@
+> diff --git a/pkgs/development/libraries/libharu/default.nix b/pkgs/development/libraries/libharu/default.nix
+> @@ -1,10 +1,13 @@
 > [...]
->      rev = "v${version}";
-> -    sha256 = "0qvhpva0hmhybn0c2aajndw5vnxar1jw4pjjajd2k2cr6vax29dw";
-> +    sha256 = "00ydikzmxym5jhv6w1ii12a6zw5ighddbzxsw03xg8yabzzfnvzw";
->      fetchSubmodules = true;
->    };
+> +  version = "2.3.0";
 >  
-> -  nativeBuildInputs = [ cmake ];
-> +  nativeBuildInputs = [ cmake asciidoctor ];
+> -  src = fetchzip {
+> -    url = "https://github.com/libharu/libharu/archive/RELEASE_2_3_0.tar.gz";
+> +  src = fetchFromGitHub {
+> +    owner = "libharu";
+> +    repo = pname;
+> +    rev = "RELEASE_2_3_0";
 
-> A notable change is the transition from roff man pages to asciidoc generated man pages.
-
-Why are you using asciidoctor then?
+```suggestion
+    rev = "RELEASE_${lib.replaceStrings ["."] ["_"] version}";
+```
