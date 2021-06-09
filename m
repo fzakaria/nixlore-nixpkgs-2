@@ -1,23 +1,15 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fossil: 2.14 -> 2.15.1
-Date: Wed, 09 Jun 2021 13:47:48 +0000
-Message-ID: <126232.rc648319368@nixpkgs.nixlore.dev>
-In-Reply-To: <126232.rc648297764@nixpkgs.nixlore.dev>
-References: <126232@nixpkgs.nixlore.dev> <126232.rc648297764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: symlink Discord to discord to be consistent
+Date: Wed, 09 Jun 2021 13:47:49 +0000
+Message-ID: <126254.c857709471@nixpkgs.nixlore.dev>
+In-Reply-To: <126254@nixpkgs.nixlore.dev>
+References: <126254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126232#discussion_r648319368
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126254#issuecomment-857709471
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/fossil/default.nix b/pkgs/applications/version-management/fossil/default.nix
-> @@ -49,7 +51,7 @@ stdenv.mkDerivation rec {
->      INSTALLDIR=$out/bin make install
->  
->      installManPage fossil.1
-> -    installShellCompletion --name fossil.bash tools/fossil-autocomplete.bash
-> +    installShellCompletion --name fossil.bbash tools/fossil-autocomplete.bash
-
-Oops, must have been a typo.
+I've been hit by that multiple times as well. It also makes it compatible with `nix run`.
