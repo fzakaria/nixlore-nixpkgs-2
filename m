@@ -1,23 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 29.2.0 -> 29.2.1
-Date: Wed, 09 Jun 2021 17:18:17 +0000
-Message-ID: <126341.rc648515249@nixpkgs.nixlore.dev>
-In-Reply-To: <126341.patch.dc30d972bbac@nixpkgs.nixlore.dev>
-References: <126341@nixpkgs.nixlore.dev> <126341.patch.dc30d972bbac@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] matrix-appservice-irc: 0.26.0 -> 0.26.1
+Date: Wed, 09 Jun 2021 17:22:41 +0000
+Message-ID: <126370.c857886380@nixpkgs.nixlore.dev>
+In-Reply-To: <126370@nixpkgs.nixlore.dev>
+References: <126370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126341#discussion_r648515249
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126370#issuecomment-857886380
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-> @@ -202,7 +201,6 @@ stdenv.mkDerivation rec {
->      done
->  
->      # Remove unneeded SDK data from installation
-> -    # TODO: move to a separate output?
->      rm -rf $out/{include,share/idl,lib/palemoon-devel-${version}}
+Result of `nixpkgs-review pr 126370` at 19a1348f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-should this go into a "dev" output?
+  2 packages built successfully:
+
+- matrix-appservice-irc
+- nixos-install-tools
