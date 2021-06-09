@@ -1,15 +1,19 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "wagnerf42" <wagnerf42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] darwin bootstrap-tools bump LLVM to 11
-Date: Wed, 09 Jun 2021 10:34:19 +0000
-Message-ID: <121055.c857583539@nixpkgs.nixlore.dev>
-In-Reply-To: <121055@nixpkgs.nixlore.dev>
-References: <121055@nixpkgs.nixlore.dev>
+Subject: Re: nvidiaLegacy340 not working: using the wrong libGL.so file
+Date: Wed, 09 Jun 2021 12:37:21 +0000
+Message-ID: <120602.c857657915@nixpkgs.nixlore.dev>
+In-Reply-To: <120602@nixpkgs.nixlore.dev>
+References: <120602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121055#issuecomment-857583539
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120602#issuecomment-857657915
+X-GitHub-Login: wagnerf42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann, that's upcoming. We need this intermediate bootstrap-tools built first.
+hey thanks for the help.
+
+so i tested `hardware.opengl.setLdLibraryPath` and it makes opengl work except for steam which is still broken.
+
+i'd rather be in favor of simply adding the two missing links.
