@@ -1,15 +1,19 @@
-From: "stig" <stig@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-iam-authenticator: 0.5.2 -> 0.5.3
-Date: Wed, 09 Jun 2021 20:20:09 +0000
-Message-ID: <126335.c858073874@nixpkgs.nixlore.dev>
-In-Reply-To: <126335@nixpkgs.nixlore.dev>
-References: <126335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minia: use `boost` instead of `boost159`
+Date: Wed, 09 Jun 2021 20:30:56 +0000
+Message-ID: <126390.r680119516@nixpkgs.nixlore.dev>
+In-Reply-To: <126390@nixpkgs.nixlore.dev>
+References: <126390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126335#issuecomment-858073874
-X-GitHub-Login: stig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126390#pullrequestreview-680119516
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@srhb Wow, thank you - what a great first experience contributing to this project :-)
+Approved.
+
+`nixpkgs-review` happy, nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
