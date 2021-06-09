@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: libvirt fails when redirecting a usb device to the vm
-Date: Wed, 09 Jun 2021 00:41:00 +0000
-Message-ID: <106594.c857285951@nixpkgs.nixlore.dev>
-In-Reply-To: <106594@nixpkgs.nixlore.dev>
-References: <106594@nixpkgs.nixlore.dev>
+Subject: Re: Failed to authenticate with gpg on ssh session with initrd gpgcard option activated
+Date: Wed, 09 Jun 2021 00:41:01 +0000
+Message-ID: <106563.c857285956@nixpkgs.nixlore.dev>
+In-Reply-To: <106563@nixpkgs.nixlore.dev>
+References: <106563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106594#issuecomment-857285951
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106563#issuecomment-857285956
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
