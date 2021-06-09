@@ -1,54 +1,33 @@
-From: "natto1784" <singh.amneesh1784@gmail.com>
+From: "kamadorueda" <kamadorueda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.presence-nvim: init at 2021-06-08
-Date: Wed, 09 Jun 2021 00:56:35 +0000
-Message-ID: <126286.patch.82d14e2474c0@nixpkgs.nixlore.dev>
-In-Reply-To: <126286@nixpkgs.nixlore.dev>
-References: <126286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git: 2.31.1 -> 2.32.0
+Date: Wed, 09 Jun 2021 01:11:48 +0000
+Message-ID: <126287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126286/commits/82d14e2474c0bf53e94f280c015f8507548ed4cf
-X-GitHub-Login: natto1784
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126287
+X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
- pkgs/misc/vim-plugins/vim-plugin-names |  1 +
- 2 files changed, 13 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
-index 9b28224a310d..f1a062646883 100644
---- a/pkgs/misc/vim-plugins/generated.nix
-+++ b/pkgs/misc/vim-plugins/generated.nix
-@@ -3995,6 +3995,18 @@ final: prev:
-     meta.homepage = "https://github.com/nvim-lua/popup.nvim/";
-   };
- 
-+  presence-nvim = buildVimPluginFrom2Nix {
-+    pname = "presence-nvim";
-+    version = "2021-06-08";
-+    src = fetchFromGitHub {
-+      owner = "andweeb";
-+      repo = "presence.nvim";
-+      rev = "f4c1e227be0a0c863c2de201155401950eda572e";
-+      sha256 = "08s4az1gv6r5sl0jqkaf4yzibglibb7n2sivh7qccj8dz8id3883";
-+    };
-+    meta.homepage = "https://github.com/andweeb/presence.nvim/";
-+  };
-+
-   PreserveNoEOL = buildVimPluginFrom2Nix {
-     pname = "PreserveNoEOL";
-     version = "2013-06-14";
-diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
-index c17da77231c4..1a2457d36d37 100644
---- a/pkgs/misc/vim-plugins/vim-plugin-names
-+++ b/pkgs/misc/vim-plugins/vim-plugin-names
-@@ -20,6 +20,7 @@ AndrewRadev/sideways.vim@main
- AndrewRadev/splitjoin.vim@main
- andsild/peskcolor.vim
- andviro/flake8-vim
-+andweeb/presence.nvim
- andymass/vim-matchup
- andys8/vim-elm-syntax
- antoinemadec/coc-fzf
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126287
+base-commit: 06c19c70ccfb873fd08ae729ecad4910ca4719be
