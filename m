@@ -1,33 +1,38 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ansible_2_9: 2.9.21 -> 2.9.22
-Date: Wed, 09 Jun 2021 23:39:08 +0000
-Message-ID: <126418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ansible_2_9: 2.9.21 -> 2.9.22
+Date: Wed, 09 Jun 2021 23:39:09 +0000
+Message-ID: <126418.patch.53448012e83d@nixpkgs.nixlore.dev>
+In-Reply-To: <126418@nixpkgs.nixlore.dev>
+References: <126418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126418/commits/53448012e83d6b9872b345ede9873e4ffbc4acea
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126418
-base-commit: 90d944e42fdd0e2ee641312286aad6d2bb769ce7
+ pkgs/development/python-modules/ansible/legacy.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/ansible/legacy.nix b/pkgs/development/python-modules/ansible/legacy.nix
+index 2779feffee87..174ab6dc6c46 100644
+--- a/pkgs/development/python-modules/ansible/legacy.nix
++++ b/pkgs/development/python-modules/ansible/legacy.nix
+@@ -18,13 +18,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "ansible";
+-  version = "2.9.21";
++  version = "2.9.22";
+ 
+   src = fetchFromGitHub {
+     owner = "ansible";
+     repo = "ansible";
+     rev = "v${version}";
+-    sha256 = "1pfiwq2wfw11vmxdq2yhk86hm5jljlrnphlzfjr01kwzfikkdp5m";
++    sha256 = "0gkv59cfxzs0ahgkxmmx9sqnfb2xqr10q4yh2662nbzajmvqmfgm";
+   };
+ 
+   prePatch = ''
