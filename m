@@ -1,33 +1,40 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] php.extensions.event: 3.0.2 -> 3.0.4
-Date: Wed, 09 Jun 2021 11:32:31 +0000
-Message-ID: <126351.patch.b169c6d5e833@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] php.extensions.maxminddb: 1.10.0 -> 1.10.1
+Date: Wed, 09 Jun 2021 11:32:32 +0000
+Message-ID: <126351.patch.9e12aefc411d@nixpkgs.nixlore.dev>
 In-Reply-To: <126351@nixpkgs.nixlore.dev>
 References: <126351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126351/commits/b169c6d5e8338b7d9ed4f2dc7bc83c7d5c184b7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126351/commits/9e12aefc411d846b1fe2d909dff08d28bf24b5ee
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/event/default.nix | 4 ++--
+ pkgs/development/php-packages/maxminddb/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/event/default.nix b/pkgs/development/php-packages/event/default.nix
-index 420f2385e544..727543e6ee63 100644
---- a/pkgs/development/php-packages/event/default.nix
-+++ b/pkgs/development/php-packages/event/default.nix
-@@ -2,8 +2,8 @@
+diff --git a/pkgs/development/php-packages/maxminddb/default.nix b/pkgs/development/php-packages/maxminddb/default.nix
+index ae7ef3d0602f..eae232b6c017 100644
+--- a/pkgs/development/php-packages/maxminddb/default.nix
++++ b/pkgs/development/php-packages/maxminddb/default.nix
+@@ -1,7 +1,7 @@
+ { buildPecl, lib, fetchFromGitHub, libmaxminddb }:
+ let
+   pname = "maxminddb";
+-  version = "1.10.0";
++  version = "1.10.1";
+ in
  buildPecl {
-   pname = "event";
+   inherit pname version;
+@@ -10,7 +10,7 @@ buildPecl {
+     owner = "maxmind";
+     repo = "MaxMind-DB-Reader-php";
+     rev = "v${version}";
+-    sha256 = "sha256-2SnajDdO5uAYcuVpEbOuFlZzMxwo/EqFtUSr9XxT0KQ=";
++    sha256 = "1m5y733x4ykldi1pym54mdahfwfnwy2r1n6fnndwi8jz9px9pa5k";
+   };
  
--  version = "3.0.2";
--  sha256 = "1ws4l014z52vb23xbsfj6viwkf7fmh462af639xgbp0n6syf77dq";
-+  version = "3.0.4";
-+  sha256 = "13yb3zvlx43cncawymiwbqyz8gzpq1g03vd0xjlw9vz75b4mwn1x";
- 
-   configureFlags = [
-     "--with-event-libevent-dir=${libevent.dev}"
+   buildInputs = [ libmaxminddb ];
