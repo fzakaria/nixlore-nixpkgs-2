@@ -1,33 +1,36 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] alsaUtils: 1.2.4 -> 1.2.5
-Date: Wed, 09 Jun 2021 23:26:07 +0000
-Message-ID: <126416@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] alsaUtils: 1.2.4 -> 1.2.5
+Date: Wed, 09 Jun 2021 23:26:08 +0000
+Message-ID: <126416.patch.52e0564c92bf@nixpkgs.nixlore.dev>
+In-Reply-To: <126416@nixpkgs.nixlore.dev>
+References: <126416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126416/commits/52e0564c92bf63e80afe0739e548085f5d1757ed
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126416
-base-commit: 6c3e91c6caac37df6a2f3257fe92871d9b2bdeda
+ pkgs/os-specific/linux/alsa-utils/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/alsa-utils/default.nix b/pkgs/os-specific/linux/alsa-utils/default.nix
+index dd747bbbf6fc..298d9d196351 100644
+--- a/pkgs/os-specific/linux/alsa-utils/default.nix
++++ b/pkgs/os-specific/linux/alsa-utils/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "alsa-utils";
+-  version = "1.2.4";
++  version = "1.2.5";
+ 
+   src = fetchurl {
+     url = "mirror://alsa/utils/${pname}-${version}.tar.bz2";
+-    sha256 = "09m4dnn4kplawprd2bl15nwa0b4r1brab3x44ga7f1fyk7aw5zwq";
++    sha256 = "15wrl7jsprpcqdk01a3hdh2lak5jhp5jgflkr80h1crqb3q0m5q9";
+   };
+ 
+   nativeBuildInputs = [ gettext makeWrapper ];
