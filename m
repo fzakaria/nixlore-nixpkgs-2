@@ -1,34 +1,33 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] helix: init at 0.3.0
-Date: Wed, 09 Jun 2021 23:20:50 +0000
-Message-ID: <126208.rc648745616@nixpkgs.nixlore.dev>
-In-Reply-To: <126208.patch.90396777fb56@nixpkgs.nixlore.dev>
-References: <126208@nixpkgs.nixlore.dev> <126208.patch.90396777fb56@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] alsaPlugins: 1.2.2 -> 1.2.5
+Date: Wed, 09 Jun 2021 23:24:13 +0000
+Message-ID: <126415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126208#discussion_r648745616
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126415
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/helix/default.nix b/pkgs/applications/editors/helix/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    fetchSubmodules = true;
-> +    sha256 = "sha256-XyXlzm+fJyW+wg7XRealIvse+eO5AZw/6qprkq9ORV0=";
-> +  };
-> +
-> +  cargoSha256 = "sha256-Gm5ZEFATsHyzL/yVrXZb/neGcTdrSq55rfma4pxM2XA=";
-> +
+###### Motivation for this change
 
-```suggestion
-  checkFlags = [
-    "--skip buffer::tests::index_of_panics_on_out_of_bounds" 
-    "--skip buffer::tests::pos_of_panics_on_out_of_bounds"
-    "--skip buffer::Buffer::pos_of"
-    "--skip buffer::Buffer::index_of"
-  ];
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126415
+base-commit: 6c3e91c6caac37df6a2f3257fe92871d9b2bdeda
