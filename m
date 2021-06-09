@@ -1,73 +1,71 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "pca006132" <pca006132@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ligjpeg-turbo: v7 and 8 abi compatibility
-Date: Wed, 09 Jun 2021 16:23:05 +0000
-Message-ID: <126383.patch.37da9fdd2241@nixpkgs.nixlore.dev>
-In-Reply-To: <126383@nixpkgs.nixlore.dev>
-References: <126383@nixpkgs.nixlore.dev>
+Subject: termpdfpy is broken
+Date: Wed, 09 Jun 2021 16:30:27 +0000
+Message-ID: <126384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126383/commits/37da9fdd2241e86bba02bcdc7ce3927d1f5a8a38
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126384
+X-GitHub-Login: pca006132
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Add build-time flags as explained in the BUILDING.md
-  to build the library with v7 and v8 abi compatibility
----
- .../libraries/libjpeg-turbo/default.nix        | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+**Describe the bug**
 
-diff --git a/pkgs/development/libraries/libjpeg-turbo/default.nix b/pkgs/development/libraries/libjpeg-turbo/default.nix
-index 1ac842e5593c..964a007cc80b 100644
---- a/pkgs/development/libraries/libjpeg-turbo/default.nix
-+++ b/pkgs/development/libraries/libjpeg-turbo/default.nix
-@@ -1,10 +1,18 @@
--{ lib, stdenv, fetchFromGitHub, cmake, nasm
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, cmake
-+, nasm
- , openjdk
- , enableJava ? false # whether to build the java wrapper
-+, enableJpeg7 ? false # whether to build libjpeg with v7 compatibility
-+, enableJpeg8 ? false # whether to build libjpeg with v8 compatibility
- , enableStatic ? stdenv.hostPlatform.isStatic
- , enableShared ? !stdenv.hostPlatform.isStatic
- }:
- 
-+assert !(enableJpeg7 && enableJpeg8);  # pick only one or none, not both
-+
- stdenv.mkDerivation rec {
- 
-   pname = "libjpeg-turbo";
-@@ -20,7 +28,7 @@ stdenv.mkDerivation rec {
-   # This is needed by freeimage
-   patches = [ ./0001-Compile-transupp.c-as-part-of-the-library.patch ]
-     ++ lib.optional (stdenv.hostPlatform.libc or null == "msvcrt")
--      ./mingw-boolean.patch;
-+    ./mingw-boolean.patch;
- 
-   outputs = [ "bin" "dev" "dev_private" "out" "man" "doc" ];
- 
-@@ -40,6 +48,10 @@ stdenv.mkDerivation rec {
-     "-DENABLE_SHARED=${if enableShared then "1" else "0"}"
-   ] ++ lib.optionals enableJava [
-     "-DWITH_JAVA=1"
-+  ] ++ lib.optionals enableJpeg7 [
-+    "-DWITH_JPEG7=1"
-+  ] ++ lib.optionals enableJpeg8 [
-+    "-DWITH_JPEG8=1"
-   ] ++ lib.optionals stdenv.hostPlatform.isRiscV [
-     # https://github.com/libjpeg-turbo/libjpeg-turbo/issues/428
-     # https://github.com/libjpeg-turbo/libjpeg-turbo/commit/88bf1d16786c74f76f2e4f6ec2873d092f577c75
-@@ -53,7 +65,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://libjpeg-turbo.org/";
-     description = "A faster (using SIMD) libjpeg implementation";
-     license = licenses.ijg; # and some parts under other BSD-style licenses
--    maintainers = with maintainers; [ vcunat colemickens ];
-+    maintainers = with maintainers; [ vcunat colemickens kamadorueda ];
-     platforms = platforms.all;
-   };
- }
+termpdfpy unable to run due to missing symbol:
+```
+$ termpdf.py test.pdf 
+Traceback (most recent call last):
+  File "/nix/store/72fs82gv91m6d0119233lby6phms0bna-termpdf.py-2019-10-03/bin/.termpdf.py-wrapped", line 55, in <module>
+    import fitz
+  File "/nix/store/vys3h1vxw2ha9a7345w33q1p1rlslasv-python3.8-pymupdf-1.18.0/lib/python3.8/site-packages/fitz/__init__.py", line 3, in <module>
+    from fitz.fitz import *
+  File "/nix/store/vys3h1vxw2ha9a7345w33q1p1rlslasv-python3.8-pymupdf-1.18.0/lib/python3.8/site-packages/fitz/fitz.py", line 18, in <module>
+    from . import _fitz
+ImportError: /nix/store/vys3h1vxw2ha9a7345w33q1p1rlslasv-python3.8-pymupdf-1.18.0/lib/python3.8/site-packages/fitz/_fitz.cpython-38-x86_64-linux-gnu.so: undefined symbol: jpeg_resync_to_restart
+```
+It seems that others also faced this problem: [PyMuPDF#609](https://github.com/pymupdf/PyMuPDF/issues/609) but managed to fix it via running the [installation script](https://github.com/pymupdf/PyMuPDF/blob/master/installation/ubuntu/ubuntu_pymupdf.sh) which contains a specific line patching the MuPDF source before compilation:
+```
+# replace files in mupdf source
+cp ../PyMuPDF/fitz/_config.h include/mupdf/fitz/config.h
+```and it seems that there is no such modification here in https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/pymupdf/default.nix
+
+I did not test this so I'm not sure if this is the cause of the problem, just trying to bring some relevant information.
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install termpdfpy by `nix-env -iA termpdfpy`
+2. Run it with any pdf: `termpdf.py test.pdf`
+3. Check the error message
+
+**Expected behavior**
+Run successfully.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+@teto
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.119, NixOS, 20.09.4242.cee3ca37c68 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.11`
+ - channels(pca): `"home-manager-20.09, nixpkgs-20.09.4316.85ed11208f8, nixpkgs-unstable-21.11pre294396.3bc8e5cd23b"`
+ - channels(root): `"nixos-20.09.4242.cee3ca37c68, nixpkgs-21.03pre243353.6d4b93323e7"`
+ - nixpkgs: `/home/pca/.nix-defexpr/channels/nixpkgs
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/126384
