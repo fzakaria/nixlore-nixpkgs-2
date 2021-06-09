@@ -1,27 +1,35 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python3Packages.mypy-boto3-builder: 4.12.0 -> 4.14.1
-Date: Wed, 09 Jun 2021 11:18:11 +0000
-Message-ID: <126162.rc648204853@nixpkgs.nixlore.dev>
-In-Reply-To: <126162.patch.8d022afa239d@nixpkgs.nixlore.dev>
-References: <126162@nixpkgs.nixlore.dev> <126162.patch.8d022afa239d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] busybox: 1.32.1 -> 1.33.1; clarify license
+Date: Wed, 09 Jun 2021 11:18:29 +0000
+Message-ID: <126348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126162#discussion_r648204853
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126348
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scrapy/default.nix b/pkgs/development/python-modules/scrapy/default.nix
-> @@ -1,64 +1,74 @@
-> [...]
-> -, itemloaders
->  }:
-> 
->  buildPythonPackage rec {
-> -  version = "2.4.1";
-> -  pname = "Scrapy";
-> +  pname = "scrapy";
-> +  # 2.5.0 require h2<4
+The patch for CVE-2021-28831 is included in this release.
 
-Would you mind checking whether we can apply https://github.com/scrapy/scrapy/commit/c5b1ee810167266fcd259f263dbfc0fe0204761a?
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126348
+base-commit: 93121f097083966bf6922c597794eb734d76f865
