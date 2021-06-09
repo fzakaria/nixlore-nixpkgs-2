@@ -1,35 +1,39 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.audioread: remove input pytestrunner
-Date: Wed, 09 Jun 2021 07:26:27 +0000
-Message-ID: <126323@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.audioread: remove input pytestrunner
+Date: Wed, 09 Jun 2021 07:26:28 +0000
+Message-ID: <126323.patch.1588db35a242@nixpkgs.nixlore.dev>
+In-Reply-To: <126323@nixpkgs.nixlore.dev>
+References: <126323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126323/commits/1588db35a24255ccc2f09e5a37af8e716f5d3a98
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-unnecessary build input propagated into other packages
-
-###### Things done
-remove nativeBuildInput pytestrunner
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126323
-base-commit: e1a98c34349e931481231cc3e46d1656b6f0ed7d
+ pkgs/development/python-modules/audioread/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/audioread/default.nix b/pkgs/development/python-modules/audioread/default.nix
+index a4f6d9057654..d2964accc144 100644
+--- a/pkgs/development/python-modules/audioread/default.nix
++++ b/pkgs/development/python-modules/audioread/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , buildPythonPackage
+ , fetchPypi
+-, pytestrunner
+ }:
+ 
+ buildPythonPackage rec {
+@@ -13,8 +12,6 @@ buildPythonPackage rec {
+     sha256 = "a3480e42056c8e80a8192a54f6729a280ef66d27782ee11cbd63e9d4d1523089";
+   };
+ 
+-  nativeBuildInputs = [ pytestrunner ];
+-
+   # No tests, need to disable or py3k breaks
+   doCheck = false;
+ 
