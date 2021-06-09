@@ -1,38 +1,48 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/18] python3Packages.azure-mgmt-compute: 20.0.0 -> 21.0.0
-Date: Wed, 09 Jun 2021 21:42:41 +0000
-Message-ID: <126405.patch.c53352a7c501@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/18] python3Packages.azure-mgmt-containerregistry: 2.8.0 -> 8.0.0
+Date: Wed, 09 Jun 2021 21:42:42 +0000
+Message-ID: <126405.patch.aadf6b94f12f@nixpkgs.nixlore.dev>
 In-Reply-To: <126405@nixpkgs.nixlore.dev>
 References: <126405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126405/commits/c53352a7c501ff1d4ea6d7f75f605beb872946fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126405/commits/aadf6b94f12f2b78ff1ef09a291ce32560fba43f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/azure-mgmt-compute/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../azure-mgmt-containerregistry/default.nix               | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-compute/default.nix b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-index c03855f816fd..171c45220d17 100644
---- a/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
+index 821c7db0d324..8bc79a7df2ff 100644
+--- a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
+@@ -1,21 +1,22 @@
+ { lib, buildPythonPackage, fetchPypi, isPy27
+ , azure-common
++, azure-mgmt-core
+ , msrest
+ , msrestazure
  }:
  
  buildPythonPackage rec {
--  version = "20.0.0";
-+  version = "21.0.0";
-   pname = "azure-mgmt-compute";
+-  version = "2.8.0";
++  version = "8.0.0";
+   pname = "azure-mgmt-containerregistry";
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
+-    sha256 = "193k07a77z7bj61zn2gxvvfqi20cgxksvxp7if71bwsl1l2y2jxj";
++    sha256 = "480eb5d1bb910da4e87a5d7047e2f3e426083b14911ac64c48badd0218e9e756";
      extension = "zip";
--    sha256 = "7920bea2e11d78fa616992813aea470a8fb50eab2e646e032e138f93d53b70e8";
-+    sha256 = "9227c3755a70bc377d70e35e1fc6f1fab109dd88974fd2c7129867ccaa10f813";
    };
  
-   propagatedBuildInputs = [
+-  propagatedBuildInputs = [ azure-common msrest msrestazure ];
++  propagatedBuildInputs = [ azure-common azure-mgmt-core msrest msrestazure ];
+ 
+   # no tests included
+   doCheck = false;
