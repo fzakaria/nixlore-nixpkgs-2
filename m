@@ -1,17 +1,22 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ctrlcctrlv" <ctrlcctrlv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] glibc: 2.32-35 -> 2.33-42
-Date: Sun, 06 Jun 2021 19:37:20 +0000
-Message-ID: <111616.c855451052@nixpkgs.nixlore.dev>
-In-Reply-To: <111616@nixpkgs.nixlore.dev>
-References: <111616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libsixel: mark as insecure
+Date: Wed, 09 Jun 2021 14:11:08 +0000
+Message-ID: <111579.c857728449@nixpkgs.nixlore.dev>
+In-Reply-To: <111579@nixpkgs.nixlore.dev>
+References: <111579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111616#issuecomment-855451052
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111579#issuecomment-857728449
+X-GitHub-Login: ctrlcctrlv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bootstrap tools you've built are already using the bootstrap-tools I added in the commit and I'm pretty sure that this makes a difference already. Apart from that I'm not sure which state exactly I used (it's not necessarily a commited state). In the end this was primarily to check whether the approach works fine.
+How to roll this back?
 
-How about building fresh bootstrap tools from the latest rev in the branch and check for their reproducibility then? Also we'd need @vcunat or @edolstra to push them to tarballs.nixos.org in the end, so at least another maintainer who can verify reproducibility.
+I'm libsixel's *de facto* maintainer now.
+
+I fixed one CVE, libsixel/libsixel#8.
+I think the other one is invalid, see https://github.com/saitoha/libsixel/issues/134#issuecomment-857726044.
+
+I suppose you'll want a release? What else? You'll have to start pointing to the new repository too I imagine.
