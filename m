@@ -1,41 +1,33 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] php.extensions.pinba: 1.1.2-dev -> 1.1.2
-Date: Wed, 09 Jun 2021 11:32:33 +0000
-Message-ID: <126351.patch.92ea0e7f42a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] php.extensions.swoole: 4.6.4 -> 4.6.7
+Date: Wed, 09 Jun 2021 11:32:34 +0000
+Message-ID: <126351.patch.2fc95948446d@nixpkgs.nixlore.dev>
 In-Reply-To: <126351@nixpkgs.nixlore.dev>
 References: <126351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126351/commits/92ea0e7f42a61e5d640feb80de190252f16b5ee5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126351/commits/2fc95948446d0b3ef0284956fc62b9e968dc9376
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/pinba/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/php-packages/swoole/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/php-packages/pinba/default.nix b/pkgs/development/php-packages/pinba/default.nix
-index 0373e74d9fca..1649da7c6545 100644
---- a/pkgs/development/php-packages/pinba/default.nix
-+++ b/pkgs/development/php-packages/pinba/default.nix
-@@ -1,14 +1,14 @@
--{ buildPecl, lib, fetchFromGitHub, php }:
-+{ buildPecl, lib, fetchFromGitHub }:
- 
+diff --git a/pkgs/development/php-packages/swoole/default.nix b/pkgs/development/php-packages/swoole/default.nix
+index ef228c2ddc3e..c9ec1b3938f0 100644
+--- a/pkgs/development/php-packages/swoole/default.nix
++++ b/pkgs/development/php-packages/swoole/default.nix
+@@ -3,8 +3,8 @@
  buildPecl {
-   pname = "pinba";
--  version = "1.1.2-dev";
-+  version = "1.1.2";
+   pname = "swoole";
  
-   src = fetchFromGitHub {
-     owner = "tony2001";
-     repo = "pinba_extension";
--    rev = "edbc313f1b4fb8407bf7d5acf63fbb0359c7fb2e";
--    sha256 = "02sljqm6griw8ccqavl23f7w1hp2zflcv24lpf00k6pyrn9cwx80";
-+    rev = "RELEASE_1_1_2";
-+    sha256 = "0wqcqq6sb51wiawa37hbd1h9dbvmyyndzdvz87xqji7lpr9vn8jy";
-   };
+-  version = "4.6.4";
+-  sha256 = "0hgndnn27q7fbsb0nw6bfdg0kyy5di9vrmf7g53jc6lsnf73ha31";
++  version = "4.6.7";
++  sha256 = "107wp403z8skkqrcm240vyyy6wqx5a4v2bqhlshlknyi14r2v165";
  
-   meta = with lib; {
+   buildInputs = [ valgrind pcre2 ];
+   internalDeps = lib.optionals (lib.versionOlder php.version "7.4") [ php.extensions.hash ];
