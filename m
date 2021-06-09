@@ -1,19 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.gleam-vim: init at 2020-06-24
-Date: Wed, 09 Jun 2021 06:50:22 +0000
-Message-ID: <126314.c857433372@nixpkgs.nixlore.dev>
-In-Reply-To: <126314@nixpkgs.nixlore.dev>
-References: <126314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] survex: init at 1.2.44
+Date: Wed, 09 Jun 2021 06:51:02 +0000
+Message-ID: <126145.rc648015331@nixpkgs.nixlore.dev>
+In-Reply-To: <126145.rc647282699@nixpkgs.nixlore.dev>
+References: <126145@nixpkgs.nixlore.dev> <126145.rc647282699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126314#issuecomment-857433372
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126145#discussion_r648015331
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for this!
+> diff --git a/pkgs/applications/misc/survex/default.nix b/pkgs/applications/misc/survex/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ docbook5 x11 libGL libGLU docbook2x autoreconfHook pkg-config wxGTK30-gtk3 ffmpeg proj python (perl532.withPackages (perlPackages: with perlPackages; [ LocalePO ] )) ];
+> +
+> +  src = builtins.fetchGit {
+> +    url = "git://git.survex.com/survex";
+> +    rev = "38bc41554efda8c15494ca44e5fc17c8146a077f";
+> +    ref = "refs/tags/${version}";
+> +  };
 
-Great to see somebody else interested in gleam!
-
-This looks good to me, leaving this open one more day in case people want to have a look at it.
+Then can we bump the package to 1.2.45 or does something prevent us from doing so?
