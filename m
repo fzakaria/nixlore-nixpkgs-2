@@ -1,39 +1,74 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.wled: 0.4.4 -> 0.5.0
-Date: Wed, 09 Jun 2021 07:10:30 +0000
-Message-ID: <126319@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.wled: 0.4.4 -> 0.5.0
+Date: Wed, 09 Jun 2021 07:10:31 +0000
+Message-ID: <126319.patch.1e73c70f8984@nixpkgs.nixlore.dev>
+In-Reply-To: <126319@nixpkgs.nixlore.dev>
+References: <126319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126319
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126319/commits/1e73c70f898411454537e6ac2638bdb9994542ed
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.5.0
-
-Change log: https://github.com/frenck/python-wled/releases/tag/v0.5.0
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/51632
-- Target Home Assistant release: 2021.7.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126319
-base-commit: d85d5dd92bc7883b054c3905c5da0b0b0060b41a
+ .../python-modules/wled/default.nix           | 21 +++++++++++++++----
+ 1 file changed, 17 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/python-modules/wled/default.nix b/pkgs/development/python-modules/wled/default.nix
+index 92dbc210c6de..d28c77a8c283 100644
+--- a/pkgs/development/python-modules/wled/default.nix
++++ b/pkgs/development/python-modules/wled/default.nix
+@@ -4,6 +4,7 @@
+ , fetchFromGitHub
+ , aiohttp
+ , backoff
++, poetry-core
+ , packaging
+ , yarl
+ , aresponses
+@@ -13,16 +14,21 @@
+ 
+ buildPythonPackage rec {
+   pname = "wled";
+-  version = "0.4.4";
+-  disabled = pythonOlder "3.7";
++  version = "0.5.0";
++  disabled = pythonOlder "3.8";
++  format = "pyproject";
+ 
+   src = fetchFromGitHub {
+     owner = "frenck";
+     repo = "python-wled";
+     rev = "v${version}";
+-    sha256 = "1adh23v4c9kia3ddqdq0brksd5rhgh4ff7l5hil8klx4dmkrjfz3";
++    sha256 = "123806fmdihdf9y8dqp5rli5c4i9a74j9rmhay8m68igm1326d5f";
+   };
+ 
++  nativeBuildInputs = [
++    poetry-core
++  ];
++
+   propagatedBuildInputs = [
+     aiohttp
+     backoff
+@@ -36,10 +42,17 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  postPatch = ''
++    # Upstream doesn't set a version for the pyproject.toml
++    substituteInPlace pyproject.toml \
++      --replace "0.0.0" "${version}" \
++      --replace "--cov" ""
++  '';
++
+   pythonImportsCheck = [ "wled" ];
+ 
+   meta = with lib; {
+-    description = "Asynchronous Python client for WLED";
++    description = "Python client for WLED";
+     homepage = "https://github.com/frenck/python-wled";
+     license = licenses.mit;
+     maintainers = with maintainers; [ hexa ];
