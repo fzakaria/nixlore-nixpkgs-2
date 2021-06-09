@@ -1,76 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.aiotractive: init at 0.5.1
-Date: Wed, 09 Jun 2021 08:38:46 +0000
-Message-ID: <126328.patch.a87aa4a2769b@nixpkgs.nixlore.dev>
-In-Reply-To: <126328@nixpkgs.nixlore.dev>
-References: <126328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koka: 2.1.1 -> 2.1.4
+Date: Wed, 09 Jun 2021 08:41:31 +0000
+Message-ID: <126324.c857506300@nixpkgs.nixlore.dev>
+In-Reply-To: <126324@nixpkgs.nixlore.dev>
+References: <126324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126328/commits/a87aa4a2769b8675d9750d7e3b61ca6a515b1656
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126324#issuecomment-857506300
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/aiotractive/default.nix    | 37 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiotractive/default.nix
+Result of `nixpkgs-review pr 126324` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/aiotractive/default.nix b/pkgs/development/python-modules/aiotractive/default.nix
-new file mode 100644
-index 000000000000..78d9ef43501e
---- /dev/null
-+++ b/pkgs/development/python-modules/aiotractive/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, aiohttp
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pythonOlder
-+, yarl
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "aiotractive";
-+  version = "0.5.1";
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "zhulik";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "09zbca84dn1sprwqpfanmxxnmaknbzjz98xa87agpgy8xb3wpw7j";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+    yarl
-+  ];
-+
-+  # Project has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "aiotractive" ];
-+
-+  meta = with lib; {
-+    description = "Python client for the Tractive REST API";
-+    homepage = "https://github.com/zhulik/aiotractive";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index c6d4128719f9..a22762ab6a65 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -353,6 +353,8 @@ in {
- 
-   aiosyncthing = callPackage ../development/python-modules/aiosyncthing { };
- 
-+  aiotractive = callPackage ../development/python-modules/aiotractive { };
-+
-   aiounifi = callPackage ../development/python-modules/aiounifi { };
- 
-   aiounittest = callPackage ../development/python-modules/aiounittest { };
+  1 package built:
+
+- koka
