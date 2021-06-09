@@ -1,15 +1,15 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] darwin bootstrap-tools bump LLVM to 11
-Date: Wed, 09 Jun 2021 06:23:21 +0000
-Message-ID: <121055.merged.1623219801@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jun 2021 10:11:46 +0000
+Message-ID: <121055.c857569378@nixpkgs.nixlore.dev>
 In-Reply-To: <121055@nixpkgs.nixlore.dev>
 References: <121055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121055
-X-GitHub-Login: LnL7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121055#issuecomment-857569378
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bdffd0b276befa8782ef4936a59b32e7bdcfc2df.
+What happened to the global `llvmPackages` bump?
