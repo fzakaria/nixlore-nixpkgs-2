@@ -1,23 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "grische" <grische@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mkYarnPackage/mkYarnModules has no documentation
-Date: Wed, 09 Jun 2021 06:23:48 +0000
-Message-ID: <95821.c857417362@nixpkgs.nixlore.dev>
-In-Reply-To: <95821@nixpkgs.nixlore.dev>
-References: <95821@nixpkgs.nixlore.dev>
+Subject: Re: mutableUsers=false and root.hashedPassword is set, yet nixos-install prompts for password:
+Date: Wed, 09 Jun 2021 07:26:26 +0000
+Message-ID: <95778.c857456741@nixpkgs.nixlore.dev>
+In-Reply-To: <95778@nixpkgs.nixlore.dev>
+References: <95778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95821#issuecomment-857417362
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95778#issuecomment-857456741
+X-GitHub-Login: grische
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I am currently looking to utilise yarn, followed the documentation here [nixos.wiki/wiki/Node.js](https://nixos.wiki/wiki/Node.js) which recommends it usage, however the examples given in the guide appear to be non functional.
-> 
-> ```
-> [nix-shell:~]$ nix-build
-> error: attribute 'name' missing, at /nix/store/bvd1riwpnm70apxvm1irxmixsk015f7f-nixpkgs-21.11pre294296.12e7af1cfb3/nixpkgs/pkgs/development/tools/yarn2nix-moretea/yarn2nix/default.nix:239:15
-> ```
+This issue is still present in 21.05 and is not limited to nixos-install. 
+On a fresh installation, the following configuration can show the problem with a simple nixos-rebuild.
 
-try pname instead
-if you get it working update the wiki
+* this simple config will not produce a password entry in `/etc/shadow`: https://gist.github.com/grische/e539d807401baf1ebd5991fa8b009802
+  ```
+  [root@cs-nixos:~]# grep root /etc/shadow
+  root:!:1::::::
+  ```
+* changing `mutableUsers = false;` will produce a password entry in `/etc/shadow`
+  ```
+  [root@cs-nixos:~]# grep root /etc/shadow
+  root:$6$970P0wvKXqp8ZGO6$HbAHNz1fgC8mbJgKtjBt3dr3L2SrUEDNUnbp0OPHqI.WK8iW/O.B9WeHcK3B1oBkS/1k2tYDR5pnjXaXzszcF/:1::::::
+  ```
