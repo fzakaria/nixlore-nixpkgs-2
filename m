@@ -1,27 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] timewarrior: 1.4.2 -> 1.4.3
-Date: Wed, 09 Jun 2021 13:40:20 +0000
-Message-ID: <126360.rc648312505@nixpkgs.nixlore.dev>
-In-Reply-To: <126360.rc648292658@nixpkgs.nixlore.dev>
-References: <126360@nixpkgs.nixlore.dev> <126360.rc648292658@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jun 2021 13:40:26 +0000
+Message-ID: <126360.merged.1623246026@nixpkgs.nixlore.dev>
+In-Reply-To: <126360@nixpkgs.nixlore.dev>
+References: <126360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126360#discussion_r648312505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126360
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/timewarrior/default.nix b/pkgs/applications/misc/timewarrior/default.nix
-> @@ -1,18 +1,20 @@
-> [...]
->      rev = "v${version}";
-> -    sha256 = "0qvhpva0hmhybn0c2aajndw5vnxar1jw4pjjajd2k2cr6vax29dw";
-> +    sha256 = "00ydikzmxym5jhv6w1ii12a6zw5ighddbzxsw03xg8yabzzfnvzw";
->      fetchSubmodules = true;
->    };
->  
-> -  nativeBuildInputs = [ cmake ];
-> +  nativeBuildInputs = [ cmake asciidoctor ];
-
-I was somehow confused about ascidoc and ascidoctor
+Merged into master as c8d0be2f01b4419f0cb270db860e39867611eee7.
