@@ -1,36 +1,37 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mix-release: add rebar dependency
-Date: Wed, 09 Jun 2021 03:17:11 +0000
-Message-ID: <126300@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mix-release: add rebar dependency
+Date: Wed, 09 Jun 2021 03:17:12 +0000
+Message-ID: <126300.patch.215dcfb707f8@nixpkgs.nixlore.dev>
+In-Reply-To: <126300@nixpkgs.nixlore.dev>
+References: <126300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126300
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126300/commits/215dcfb707f8a1d266ae9fe6fc62ca19ad02c819
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-mix-release does need the rebar dependency for some of the older mix dependencies.
-Plausible has one of them
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126300
-base-commit: 00ee61b3cc858ebf7652b7317a3d91a59d3e85f1
+ pkgs/development/beam-modules/mix-release.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/beam-modules/mix-release.nix b/pkgs/development/beam-modules/mix-release.nix
+index e096bdee0cfd..80e8721302e8 100644
+--- a/pkgs/development/beam-modules/mix-release.nix
++++ b/pkgs/development/beam-modules/mix-release.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, elixir, erlang, findutils, hex, rebar3, fetchMixDeps, makeWrapper, git, ripgrep }:
++{ stdenv, lib, elixir, erlang, findutils, hex, rebar, rebar3, fetchMixDeps, makeWrapper, git, ripgrep }:
+ 
+ { pname
+ , version
+@@ -32,6 +32,8 @@ stdenv.mkDerivation (overridable // {
+   HEX_OFFLINE = 1;
+   DEBUG = if enableDebugInfo then 1 else 0; # for Rebar3 compilation
+   # the api with `mix local.rebar rebar path` makes a copy of the binary
++  # some older dependencies still use rebar
++  MIX_REBAR = "${rebar}/bin/rebar";
+   MIX_REBAR3 = "${rebar3}/bin/rebar3";
+ 
+   postUnpack = ''
