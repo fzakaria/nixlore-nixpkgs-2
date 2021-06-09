@@ -1,27 +1,25 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] survex: init at 1.2.44
-Date: Wed, 09 Jun 2021 16:42:53 +0000
-Message-ID: <126145.rc648489868@nixpkgs.nixlore.dev>
-In-Reply-To: <126145.patch.fb41ef3aaf69@nixpkgs.nixlore.dev>
-References: <126145@nixpkgs.nixlore.dev> <126145.patch.fb41ef3aaf69@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages_git: fix variable shadowing
+Date: Wed, 09 Jun 2021 16:51:35 +0000
+Message-ID: <126385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126145#discussion_r648489868
-X-GitHub-Login: MatthewCroughan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126385
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/survex/default.nix b/pkgs/applications/misc/survex/default.nix
-> @@ -14,34 +15,52 @@
-> [...]
-> -  postConfigure = ''
->      # substituteInPlace doc/Makefile --replace "docbook2man" "docbook2man --sgml" # Will be needed once sgmltools-lite is packaged.
-> +    for perltool in './extract-msgs.pl' './gettexttomsg.pl' '$(srcdir)/gdtconvert' '$(srcdir)/gen_img2aven'; do
-> +      substituteInPlace src/Makefile.am \
-> +        --replace "$perltool" "${perlenv}/bin/perl $perltool"
-> +    done
-> +    substituteInPlace lib/Makefile.am \
-> +      --replace '$(srcdir)/make-pixel-font' '${perlenv}/bin/perl $(srcdir)/make-pixel-font'
+###### Motivation for this change
 
-@OPNA2608 What exactly does this do differently? My solution seems to work, but this is much more complex. What is the benefit from the added complexity?
+The first substitution was not passed to the 2nd re.sub call as seems to
+be the intention of the original change.
+
+
+###### Things done
+
+I haven't executed the script after this as I just spotted the typo while browsing the repo.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126385
+base-commit: 135ba31fa74c8f40bee9807e076c7b889c094c7c
