@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: updateScript: Default to keep-going true when using commit feature
-Date: Wed, 09 Jun 2021 00:41:30 +0000
-Message-ID: <99450.c857286133@nixpkgs.nixlore.dev>
-In-Reply-To: <99450@nixpkgs.nixlore.dev>
-References: <99450@nixpkgs.nixlore.dev>
+Subject: Re: `python3 -m venv` creates virtualenv with read-only files that cannot be replaced
+Date: Wed, 09 Jun 2021 01:40:16 +0000
+Message-ID: <99156.c857305374@nixpkgs.nixlore.dev>
+In-Reply-To: <99156@nixpkgs.nixlore.dev>
+References: <99156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99450#issuecomment-857286133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/99156#issuecomment-857305374
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
