@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xorgproto: 2021.3->2021.4 & xkeyboard_config: 2.31->2.32
-Date: Wed, 09 Jun 2021 13:49:51 +0000
-Message-ID: <125788.closed.1623246591@nixpkgs.nixlore.dev>
-In-Reply-To: <125788@nixpkgs.nixlore.dev>
-References: <125788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.ocplib-endian: 1.0 -> 1.1
+Date: Wed, 09 Jun 2021 15:08:39 +0000
+Message-ID: <125815.merged.1623251319@nixpkgs.nixlore.dev>
+In-Reply-To: <125815@nixpkgs.nixlore.dev>
+References: <125815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125788
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125815
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as cb431689195dd109ee8aa9e4cdf8d7227179c46a.
