@@ -1,15 +1,18 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.octref.vetur: init at 0.34.1
-Date: Wed, 09 Jun 2021 02:43:01 +0000
-Message-ID: <126128.merged.1623206581@nixpkgs.nixlore.dev>
-In-Reply-To: <126128@nixpkgs.nixlore.dev>
-References: <126128@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] nixos/nvidia: fix hardware.nvidia.package example
+Date: Wed, 09 Jun 2021 02:44:06 +0000
+Message-ID: <126297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126128
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126297
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c22d10a9fdacb91a78af8b2d5db68a6e0cb0e29.
+# Description
+Backport of #126283 to `release-21.05`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126297
+base-commit: a76d51dc52ed08f16f9747c4685ec78c1b9a5c4c
