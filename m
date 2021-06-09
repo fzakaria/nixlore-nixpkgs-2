@@ -1,39 +1,17 @@
-From: "DavHau" <hsngrmpf+github@gmail.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.audioread: remove input pytestrunner
-Date: Wed, 09 Jun 2021 07:26:28 +0000
-Message-ID: <126323.patch.1588db35a242@nixpkgs.nixlore.dev>
-In-Reply-To: <126323@nixpkgs.nixlore.dev>
-References: <126323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.7.6 -> 3.7.8
+Date: Wed, 09 Jun 2021 07:26:47 +0000
+Message-ID: <126290.r679300156@nixpkgs.nixlore.dev>
+In-Reply-To: <126290@nixpkgs.nixlore.dev>
+References: <126290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126323/commits/1588db35a24255ccc2f09e5a37af8e716f5d3a98
-X-GitHub-Login: DavHau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126290#pullrequestreview-679300156
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/audioread/default.nix | 3 ---
- 1 file changed, 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/audioread/default.nix b/pkgs/development/python-modules/audioread/default.nix
-index a4f6d9057654..d2964accc144 100644
---- a/pkgs/development/python-modules/audioread/default.nix
-+++ b/pkgs/development/python-modules/audioread/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, pytestrunner
- }:
- 
- buildPythonPackage rec {
-@@ -13,8 +12,6 @@ buildPythonPackage rec {
-     sha256 = "a3480e42056c8e80a8192a54f6729a280ef66d27782ee11cbd63e9d4d1523089";
-   };
- 
--  nativeBuildInputs = [ pytestrunner ];
--
-   # No tests, need to disable or py3k breaks
-   doCheck = false;
- 
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>
