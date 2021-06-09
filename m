@@ -1,17 +1,15 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.3.1 -> 3.4.0
-Date: Wed, 09 Jun 2021 21:50:18 +0000
-Message-ID: <126378.r680177428@nixpkgs.nixlore.dev>
-In-Reply-To: <126378@nixpkgs.nixlore.dev>
-References: <126378@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lucenepp: use fetchFromGitHub
+Date: Wed, 09 Jun 2021 21:52:56 +0000
+Message-ID: <126397.merged.1623275576@nixpkgs.nixlore.dev>
+In-Reply-To: <126397@nixpkgs.nixlore.dev>
+References: <126397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126378#pullrequestreview-680177428
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126397
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-@t0yv0 I think the commit also should match the format that you have in the PR title, can you fix that?
+Merged into master as dbc6affe798ff152d2799994b73b5a77ff0d7fc5.
