@@ -1,23 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mudlet: 4.9.1 -> 4.12.0
-Date: Wed, 09 Jun 2021 11:13:24 +0000
-Message-ID: <126121.rc648201906@nixpkgs.nixlore.dev>
-In-Reply-To: <126121.patch.b3f2fda8075b@nixpkgs.nixlore.dev>
-References: <126121@nixpkgs.nixlore.dev> <126121.patch.b3f2fda8075b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opentabletdriver: 0.5.3.1 -> 0.5.3.2
+Date: Wed, 09 Jun 2021 11:15:33 +0000
+Message-ID: <126134.merged.1623237333@nixpkgs.nixlore.dev>
+In-Reply-To: <126134@nixpkgs.nixlore.dev>
+References: <126134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126121#discussion_r648201906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126134
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/mudlet/default.nix b/pkgs/games/mudlet/default.nix
-> @@ -1,24 +1,24 @@
-> -{ fetchFromGitHub, fetchpatch, lib, stdenv, wrapQtAppsHook, git, pcre, pugixml, qtbase, libsForQt5, qtmultimedia, qttools, yajl, libzip, hunspell
-> -, boost, libGLU, lua, cmake,  which, }:
-> +{ fetchFromGitHub, fetchpatch, lib, stdenv, wrapQtAppsHook, git, pcre, pugixml, qtbase, libsForQt5, libsecret, qtmultimedia, qttools, yajl, libzip, hunspell
-
-```suggestion
-{ fetchFromGitHub, lib, stdenv, wrapQtAppsHook, git, pcre, pugixml, qtbase, libsForQt5, libsecret, qtmultimedia, qttools, yajl, libzip, hunspell
-```
+Merged into master as 7ca6fea256a0ced897ad249a5fa643eb5784437e.
