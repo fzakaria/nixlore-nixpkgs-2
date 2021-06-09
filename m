@@ -1,35 +1,47 @@
-From: "turion" <turion@users.noreply.github.com>
+From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] WIP: agdaPackages.stdlib: 1.6 -> 1.7_rc2
-Date: Wed, 09 Jun 2021 09:24:42 +0000
-Message-ID: <126337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] WIP build agda stdlib
+Date: Wed, 09 Jun 2021 09:24:43 +0000
+Message-ID: <126337.patch.ff559cc62a73@nixpkgs.nixlore.dev>
+In-Reply-To: <126337@nixpkgs.nixlore.dev>
+References: <126337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126337/commits/ff559cc62a7349f8c21328c32836412fe8a6ab1f
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* [ ] Replace with 1.7 once it's released
-* [ ] Needs Agda 2.6.2 to compile I believe
-* [ ] Check whether it breaks dependent agda libraries
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126337
-base-commit: e1a98c34349e931481231cc3e46d1656b6f0ed7d
+ .../development/libraries/agda/standard-library/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/agda/standard-library/default.nix b/pkgs/development/libraries/agda/standard-library/default.nix
+index b77c9044834f..c3efede1c858 100644
+--- a/pkgs/development/libraries/agda/standard-library/default.nix
++++ b/pkgs/development/libraries/agda/standard-library/default.nix
+@@ -2,13 +2,13 @@
+ 
+ mkDerivation rec {
+   pname = "standard-library";
+-  version = "1.6";
++  version = "1.7-rc2";
+ 
+   src = fetchFromGitHub {
+     repo = "agda-stdlib";
+     owner = "agda";
+     rev = "v${version}";
+-    sha256 = "1smvnid7r1mc4lp34pfrbzgzrcl0gmw0dlkga8z0r3g2zhj98lz1";
++    sha256 = "0hbc39wg0hr72zpalm8xs4m4gp2w7pll8r6227da3kbik8x2qdz5";
+   };
+ 
+   nativeBuildInputs = [ (ghcWithPackages (self : [ self.filemanip ])) ];
+@@ -16,7 +16,7 @@ mkDerivation rec {
+     runhaskell GenerateEverything.hs
+     # We will only build/consider Everything.agda, in particular we don't want Everything*.agda
+     # do be copied to the store.
+-    rm EverythingSafe.agda EverythingSafeGuardedness.agda EverythingSafeSizedTypes.agda
++    rm EverythingSafe.agda
+   '';
+ 
+   passthru.tests = { inherit (nixosTests) agda; };
