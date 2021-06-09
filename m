@@ -1,19 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: builds.sr.ht doesn't work
-Date: Wed, 09 Jun 2021 22:35:33 +0000
-Message-ID: <126111.c858145923@nixpkgs.nixlore.dev>
-In-Reply-To: <126111@nixpkgs.nixlore.dev>
-References: <126111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc/haskell: begin bringing back haskell documentation to the nixpkgs manual
+Date: Wed, 09 Jun 2021 22:36:33 +0000
+Message-ID: <126382.c858146305@nixpkgs.nixlore.dev>
+In-Reply-To: <126382@nixpkgs.nixlore.dev>
+References: <126382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126111#issuecomment-858145923
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126382#issuecomment-858146305
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the original issue was because of the buildsrht/buildssrht confusion in `srht-update-profiles`, but [Drew is saying](https://lists.sr.ht/~sircmpwn/sr.ht-discuss/%3C20210609155741.pajmqdu5qcezbsmt%40tsurf%3E) it's a one-off problem that may not be needed anymore. This patch allows the preStart to proceed even if that script fails. If this works and we see that the whole thing is not needed we can remove that part of the script.
-
-https://github.com/tomberek/nixpkgs/commit/20cab8aad8871b8cf1e1a9e46110a569925b6e35
-
-@misuzu: does this work for you?
+One tendency of me is too give a too high level insight, so your concern about the tutorial style is very valid. I'm hoping this can be solved by coming up with a sensible order to things in our section…
