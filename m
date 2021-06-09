@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_reproxy:_0.7.0_=E2=86=92_0.8.0?=
-Date: Wed, 09 Jun 2021 13:20:40 +0000
-Message-ID: <126346.merged.1623244840@nixpkgs.nixlore.dev>
-In-Reply-To: <126346@nixpkgs.nixlore.dev>
-References: <126346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 5.6.20278.0524 -> 5.6.22045.0607
+Date: Wed, 09 Jun 2021 13:20:59 +0000
+Message-ID: <126352.r679643538@nixpkgs.nixlore.dev>
+In-Reply-To: <126352@nixpkgs.nixlore.dev>
+References: <126352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126352#pullrequestreview-679643538
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bafaaa60c910f6fed07b73ee9b0896330fab8275.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
