@@ -1,27 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.rasterio:_1.1.5_=E2=86=92_1.2.6?=
-Date: Wed, 09 Jun 2021 13:54:38 +0000
-Message-ID: <123589.rc648326141@nixpkgs.nixlore.dev>
-In-Reply-To: <123589.rc644892025@nixpkgs.nixlore.dev>
-References: <123589@nixpkgs.nixlore.dev> <123589.rc644892025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] mjolnir: init at 1.1.20, nixos/mjolnir: init, nixos/pantalaimon: init
+Date: Wed, 09 Jun 2021 16:47:24 +0000
+Message-ID: <123896.rc648493220@nixpkgs.nixlore.dev>
+In-Reply-To: <123896.patch.b8448def21e5@nixpkgs.nixlore.dev>
+References: <123896@nixpkgs.nixlore.dev> <123896.patch.b8448def21e5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123589#discussion_r648326141
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123896#discussion_r648493220
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rasterio/default.nix b/pkgs/development/python-modules/rasterio/default.nix
-> @@ -1,24 +1,25 @@
+> diff --git a/nixos/modules/services/matrix/pantalaimon-options.nix b/nixos/modules/services/matrix/pantalaimon-options.nix
+> @@ -0,0 +1,69 @@
 > [...]
->      repo = "rasterio";
->      rev = version;
-> -    sha256 = "168b6hmx026jsvhnq6s5k0qfhzda02mmx1alax6wqk16mk63mqcz";
-> +    sha256 = "sha256-0tq/0fba+/G9eWq2U1ERqCmEArTLDCiGn30DIJ8oC6g=";
->    };
->  
-> -  checkInputs = [ boto3 pytest pytestcov packaging hypothesis ] ++ lib.optional (!isPy3k) mock;
-> +  checkInputs = [ pytest pytestcov hypothesis shapely ];
+> +      default = "warning";
+> +      description = ''
+> +        Set the log level of the daemon.
+> +      '';
+> +    };
+> +
+> +    homeserver = mkOption {
+> +      type = types.str;
 
-No idea. Maybe ask on the python nix matrix channel.
+```suggestion
+      type = types.str;
+      example = "https://matrix.org";
+```
