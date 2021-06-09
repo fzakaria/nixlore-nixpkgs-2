@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph-csi: init at 3.3.1
-Date: Wed, 09 Jun 2021 10:17:12 +0000
-Message-ID: <123472.c857572756@nixpkgs.nixlore.dev>
-In-Reply-To: <123472@nixpkgs.nixlore.dev>
-References: <123472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.websockets: 8.1 -> 9.1
+Date: Wed, 09 Jun 2021 11:30:30 +0000
+Message-ID: <123283.r679533114@nixpkgs.nixlore.dev>
+In-Reply-To: <123283@nixpkgs.nixlore.dev>
+References: <123283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123472#issuecomment-857572756
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123283#pullrequestreview-679533114
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+As far as Onionshare is concerned, :heavy_check_mark:.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/542
+As far as Chia is concerned, the pytestCheckPhase now takes hours and fails. Looking into it. Did anyone get it to run?
