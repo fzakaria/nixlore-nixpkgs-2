@@ -1,42 +1,101 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] topgrade: 6.9.1 -> 7.0.1
-Date: Wed, 09 Jun 2021 14:05:14 +0000
-Message-ID: <126373.patch.b62bab62adaf@nixpkgs.nixlore.dev>
-In-Reply-To: <126373@nixpkgs.nixlore.dev>
-References: <126373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: 1.32.1 -> 1.33.1; clarify license
+Date: Wed, 09 Jun 2021 14:12:38 +0000
+Message-ID: <126348.c857729597@nixpkgs.nixlore.dev>
+In-Reply-To: <126348@nixpkgs.nixlore.dev>
+References: <126348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126373/commits/b62bab62adafd2b096ca405e5e9c2fdef0bd6e3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126348#issuecomment-857729597
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/topgrade/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 126348` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/topgrade/default.nix b/pkgs/tools/misc/topgrade/default.nix
-index 42624df8a062..7677a756737e 100644
---- a/pkgs/tools/misc/topgrade/default.nix
-+++ b/pkgs/tools/misc/topgrade/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "topgrade";
--  version = "6.9.1";
-+  version = "7.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "r-darwish";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-FaN1/S/VzHnaQp+UOmvNGaWDEFijVEI7GWkAmnln3jE=";
-+    sha256 = "sha256-86lBEtwybHrcm7G0ZIbfOHSZPBzNERHGqrTR4YbpDnE=";
-   };
- 
--  cargoSha256 = "sha256-Vq2gorQJbLfxKWKbYYOVaHPN0uITbGs1CgkwBtPwSrk=";
-+  cargoSha256 = "sha256-yZIh01A1yC1ZeDDyXeh1C3abPfbW2JuJ7TIsVO1weZk=";
- 
-   buildInputs = lib.optional stdenv.isDarwin Foundation;
- 
+  2 packages marked as broken and skipped:
+
+- nix-exec
+- ovftool
+
+  2 packages blacklisted:
+
+- tests.nixos-functions.nixos-test
+- tests.trivial
+
+  73 packages built:
+
+- bootiso
+- bundix
+- busybox
+- busybox-sandbox-shell
+- cabal2nix
+- cachix
+- common-updater-scripts
+- crate2nix
+- crystal2nix
+- dep2nix
+- dydisnix
+- epson-escpr2
+- fcron
+- fusionInventory
+- go2nix
+- haskellPackages.cachix
+- haskellPackages.hercules-ci-agent
+- haskellPackages.hercules-ci-cnix-expr
+- haskellPackages.hercules-ci-cnix-store
+- haskellPackages.nix-paths
+- haskellPackages.update-nix-fetchgit
+- hercules-ci-agent
+- hydra-unstable
+- lazpaint
+- libnixxml
+- lightdm
+- lightdm-enso-os-greeter
+- lightdm-mini-greeter
+- lightdm-tiny-greeter
+- lightdm_gtk_greeter
+- lightdm_qt
+- lispPackages.quicklisp-to-nix
+- lispPackages.quicklisp-to-nix-system-info
+- molly-guard
+- nix (nixStable)
+- nix-bundle
+- nix-direnv
+- nix-doc
+- nix-du
+- nix-index
+- nix-pin
+- nix-plugins
+- nix-prefetch
+- nix-prefetch-bzr
+- nix-prefetch-cvs
+- nix-prefetch-docker
+- nix-prefetch-git
+- nix-prefetch-hg
+- nix-prefetch-scripts
+- nix-prefetch-svn
+- nix-serve
+- nix-update
+- nix-update-source
+- nixStatic
+- nixUnstable
+- nixos-install-tools
+- nixos-generators
+- nixos-rebuild
+- nixos-shell
+- nixpkgs-review
+- nixui
+- nvfetcher
+- pantheon.elementary-greeter
+- pipework
+- python38Packages.nix-kernel
+- python38Packages.nixpkgs
+- python38Packages.pythonix
+- python39Packages.nix-kernel
+- python39Packages.nixpkgs
+- python39Packages.pythonix
+- update-nix-fetchgit
+- vgo2nix
+- vulnix
