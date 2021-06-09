@@ -1,68 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "DavHau" <DavHau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.bme680: 1.0.5 -> 1.1.1
-Date: Wed, 09 Jun 2021 07:22:07 +0000
-Message-ID: <126322.patch.318689f6d5d6@nixpkgs.nixlore.dev>
-In-Reply-To: <126322@nixpkgs.nixlore.dev>
-References: <126322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.audioread: remove input pytestrunner
+Date: Wed, 09 Jun 2021 07:26:27 +0000
+Message-ID: <126323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126322/commits/318689f6d5d6c6e4f54e295c4a7e20f7a31811c1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126323
+X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/bme680/default.nix         | 21 +++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+###### Motivation for this change
+unnecessary build input propagated into other packages
 
-diff --git a/pkgs/development/python-modules/bme680/default.nix b/pkgs/development/python-modules/bme680/default.nix
-index cdae502e7e59..9797a7ab0d8f 100644
---- a/pkgs/development/python-modules/bme680/default.nix
-+++ b/pkgs/development/python-modules/bme680/default.nix
-@@ -1,30 +1,39 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, mock
- , smbus-cffi
- , pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "bme680";
--  version = "1.0.5";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "pimoroni";
-     repo = "bme680-python";
-     rev = "v${version}";
--    sha256 = "sha256-oIXh1JnGTI/Cj4MQFpWq+sWR2X+ioCsK0Q+T7wPITCQ=";
-+    sha256 = "sha256-gmdRxMJ0DoCyNcb/bYp746PBi4HktHAAYOcSQJ0Uheg=";
-   };
- 
--  propagatedBuildInputs = [ smbus-cffi ];
-+  propagatedBuildInputs = [
-+    smbus-cffi
-+  ];
- 
-   preBuild = ''
-     cd library
-   '';
--  checkInputs = [ pytestCheckHook ];
- 
--  # next release will have tests, but not the current one
--  doCheck = false;
-+  checkInputs = [
-+    mock
-+    pytestCheckHook
-+  ];
-+
-+  postPatch = ''
-+    substituteInPlace library/setup.cfg \
-+      --replace "smbus" "smbus-cffi"
-+  '';
- 
-   pythonImportsCheck = [ "bme680" ];
- 
+###### Things done
+remove nativeBuildInput pytestrunner
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126323
+base-commit: e1a98c34349e931481231cc3e46d1656b6f0ed7d
