@@ -1,12 +1,12 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.pyathena: init at 2.3.0
-Date: Wed, 09 Jun 2021 10:58:22 +0000
-Message-ID: <126085.rc648192803@nixpkgs.nixlore.dev>
+Date: Wed, 09 Jun 2021 10:58:34 +0000
+Message-ID: <126085.rc648192923@nixpkgs.nixlore.dev>
 In-Reply-To: <126085.patch.7c02bd1fae16@nixpkgs.nixlore.dev>
 References: <126085@nixpkgs.nixlore.dev> <126085.patch.7c02bd1fae16@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126085#discussion_r648192803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126085#discussion_r648192923
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,41 @@
 > [...]
 > +
-> +  meta = with pkgs.lib; {
-> +    homepage = "https://github.com/laughingman7743/PyAthena/";
-> +    license = licenses.mit;
-> +    description = "Python DB API 2.0 (PEP 249) client for Amazon Athena";
-> +    maintainers = with maintainers; [
-> +      turion
-> +    ];
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "08fl653yayvqi991zvcai5ifcxwy9ip6xh0cr3lbimggjnjgwsl5";
+> +  };
+> +
+> +  checkInputs = [
+> +    sqlalchemy
 
-```suggestion
-    maintainers = with maintainers; [ turion ];
-```
+Are we missing pytestCheckHook here?
