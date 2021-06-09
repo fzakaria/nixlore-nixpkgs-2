@@ -1,33 +1,27 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesa-demos: Configure --with-system-data-files
-Date: Wed, 09 Jun 2021 04:11:56 +0000
-Message-ID: <126305.patch.b3f37af99468@nixpkgs.nixlore.dev>
-In-Reply-To: <126305@nixpkgs.nixlore.dev>
-References: <126305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] survex: init at 1.2.44
+Date: Wed, 09 Jun 2021 04:12:51 +0000
+Message-ID: <126145.rc647951656@nixpkgs.nixlore.dev>
+In-Reply-To: <126145.rc647273266@nixpkgs.nixlore.dev>
+References: <126145@nixpkgs.nixlore.dev> <126145.rc647273266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126305/commits/b3f37af994686fded62c3e0da03c1e807a328f91
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126145#discussion_r647951656
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #126301.
+> diff --git a/pkgs/applications/misc/survex/default.nix b/pkgs/applications/misc/survex/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  # https://gitweb.gentoo.org/repo/gentoo.git/tree/app-text/sgmltools-lite/sgmltools-lite-3.0.3-r15.ebuild?id=0b8b716331049599ea3299981e3a9ea6e258c5e0
+> +
+> +  preConfigure = ''
+> +    echo "" > doc/Makefile.am
+> +  '';
+> +
+> +  postConfigure = ''
+> +#    substituteInPlace doc/Makefile --replace "docbook2man" "docbook2man --sgml" # Will be needed once sgmltools-lite is packaged.
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
----
- pkgs/tools/graphics/mesa-demos/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/tools/graphics/mesa-demos/default.nix b/pkgs/tools/graphics/mesa-demos/default.nix
-index 14b7a038a130..550b06d0f0e2 100644
---- a/pkgs/tools/graphics/mesa-demos/default.nix
-+++ b/pkgs/tools/graphics/mesa-demos/default.nix
-@@ -12,6 +12,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [ freeglut glew libX11 libXext libGL libGLU mesa mesa.osmesa wayland ];
-   nativeBuildInputs = [ pkg-config ];
- 
-+  configureFlags = [ "--with-system-data-files" ];
-   enableParallelBuilding = true;
- 
-   meta = with lib; {
+The indentation should be just two spaces, correct?
