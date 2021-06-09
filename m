@@ -1,48 +1,41 @@
-From: "jbalme" <jbalme@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: steam: needs networkmanager to avoid crash for some users
-Date: Wed, 09 Jun 2021 16:11:53 +0000
-Message-ID: <126381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] doc/haskell: begin bringing back haskell documentation to the nixpkgs manual
+Date: Wed, 09 Jun 2021 16:14:21 +0000
+Message-ID: <126382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126381
-X-GitHub-Login: jbalme
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126382
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Upstream bug https://github.com/ValveSoftware/steam-for-linux/issues/7813 which I've been hit with has been isolated to a dependency on 32-bit libnm (in `networkmanager`). Adding it to `extraLibraries` solves the problem for me.
+###### Motivation for this change
 
-Another workaround is to disable the "remember password" option, but this is rather undesirable :)
+Finally found some motivation to start working on this. I did not feel like it'd be a good idea to just translate the reStructured text 1:1 to nixpkgs, so I've taken the approach of rewriting the documentation from scratch while roughly following along the lines of what we have <https://haskell4nix.readthedocs.io/nixpkgs-users-guide.html>.
 
-**Additional context**
-Logs and other info are in the upstream bug report.
+This is probably gonna cause a lot of unnecessary (work for me), but it is also more fun. Additionally it makes it easier to clean up stuff that is outdated by now (references to GHC 7.x, the `haskell-` `pname`-prefix that no longer exists etc.).
 
-**Notify maintainers**
+Also I'd like the general user guide to become more an overview and to move the how-tos in the FAQ section.
 
-@jonringer
+cc @cdepillabout @maralorn feedback appreciated and stop me if this is going in the wrong direction for you.
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.37, NixOS, 21.11.20210606.fbfb794 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210601_5985b8b`
- - channels(root): `"nixos-21.05pre275232.29b0d4d0b60"`
- - channels(user): `"nixos-21.05pre277486.f5e8bdd07d1"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-(I use Flakes, so the old channels are not used.)
+###### Things done
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/126381
+GitHub: https://github.com/NixOS/nixpkgs/pull/126382
+base-commit: 135ba31fa74c8f40bee9807e076c7b889c094c7c
