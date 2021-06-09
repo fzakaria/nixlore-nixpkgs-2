@@ -1,52 +1,33 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xkeyboard_config: 2.31 -> 2.33
-Date: Wed, 09 Jun 2021 13:40:47 +0000
-Message-ID: <126367.patch.b1370dea545c@nixpkgs.nixlore.dev>
-In-Reply-To: <126367@nixpkgs.nixlore.dev>
-References: <126367@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers.kafka-connect: init at 0.2.3
+Date: Wed, 09 Jun 2021 13:40:49 +0000
+Message-ID: <126368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126367/commits/b1370dea545cdd80b19bc8eb68a1a6dfee36f657
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126368
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/tags/xkeyboard-config-2.33
----
- pkgs/servers/x11/xorg/default.nix   | 6 +++---
- pkgs/servers/x11/xorg/tarballs.list | 2 +-
- 2 files changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index a7d52d0ff37e..bf7e462cbd3d 100644
---- a/pkgs/servers/x11/xorg/default.nix
-+++ b/pkgs/servers/x11/xorg/default.nix
-@@ -2523,11 +2523,11 @@ lib.makeScope newScope (self: with self; {
-   }) {};
- 
-   xkeyboardconfig = callPackage ({ stdenv, pkg-config, fetchurl, libX11, xorgproto, python3 }: stdenv.mkDerivation {
--    name = "xkeyboard-config-2.31";
-+    name = "xkeyboard-config-2.33";
-     builder = ./builder.sh;
-     src = fetchurl {
--      url = "mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.31.tar.bz2";
--      sha256 = "18xddaxh83zm698syh50w983jg6b7b8zgv0dfaf7ha485hgihi6s";
-+      url = "mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.33.tar.bz2";
-+      sha256 = "1g6kn7l0mixw50kgn7d97gwv1990c5rczr2x776q3xywss8dfzv5";
-     };
-     hardeningDisable = [ "bindnow" "relro" ];
-     nativeBuildInputs = [ pkg-config python3 ];
-diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 1a04dbf476e3..b44eebe6409f 100644
---- a/pkgs/servers/x11/xorg/tarballs.list
-+++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -75,7 +75,7 @@ mirror://xorg/individual/app/xwininfo-1.1.4.tar.bz2
- mirror://xorg/individual/app/xwud-1.0.5.tar.bz2
- mirror://xorg/individual/data/xbitmaps-1.1.2.tar.bz2
- mirror://xorg/individual/data/xcursor-themes-1.0.6.tar.bz2
--mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.31.tar.bz2
-+mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.33.tar.bz2
- mirror://xorg/individual/doc/xorg-docs-1.7.1.tar.bz2
- mirror://xorg/individual/doc/xorg-sgml-doctools-1.11.tar.bz2
- mirror://xorg/individual/driver/xf86-input-evdev-2.10.6.tar.bz2
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126368
+base-commit: c8d0be2f01b4419f0cb270db860e39867611eee7
