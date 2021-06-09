@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.ocplib-endian: 1.0 -> 1.1
-Date: Wed, 09 Jun 2021 15:08:39 +0000
-Message-ID: <125815.merged.1623251319@nixpkgs.nixlore.dev>
-In-Reply-To: <125815@nixpkgs.nixlore.dev>
-References: <125815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hunspell-dicts: add Dutch dictionary
+Date: Wed, 09 Jun 2021 16:24:31 +0000
+Message-ID: <125729.rc648475799@nixpkgs.nixlore.dev>
+In-Reply-To: <125729.rc646007354@nixpkgs.nixlore.dev>
+References: <125729@nixpkgs.nixlore.dev> <125729.rc646007354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125815
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125729#discussion_r648475799
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb431689195dd109ee8aa9e4cdf8d7227179c46a.
+> diff --git a/pkgs/development/libraries/hunspell/dictionaries.nix b/pkgs/development/libraries/hunspell/dictionaries.nix
+> @@ -784,4 +785,39 @@ in rec {
+> [...]
+> +      mv nl.dic nl_NL.dic
+> +      '';
+> +
+> +    dictFileName = "nl_NL";
+> +    readmeFile = "README.md";
+> +
+> +    postInstall = ''
+> +      install -Dm644 LICENSE.txt "$out/share/licenses/${name}/LICENSE.txt"
+
+hmm okay
