@@ -1,42 +1,33 @@
-From: "Christian Mainka" <Christian.Mainka@rub.de>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] joplin-desktop: 1.7.11 -> 1.8.5
-Date: Wed, 09 Jun 2021 11:31:20 +0000
-Message-ID: <126350.patch.9d37e06ec499@nixpkgs.nixlore.dev>
-In-Reply-To: <126350@nixpkgs.nixlore.dev>
-References: <126350@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/13] php.extensions: Updates to multiple extensions
+Date: Wed, 09 Jun 2021 11:32:21 +0000
+Message-ID: <126351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126350/commits/9d37e06ec499953965c4264c02051be1b2a108f4
-X-GitHub-Login: CheariX
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126351
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/joplin-desktop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
-index 9c559a364ef9..2d9a2ca59045 100644
---- a/pkgs/applications/misc/joplin-desktop/default.nix
-+++ b/pkgs/applications/misc/joplin-desktop/default.nix
-@@ -2,7 +2,7 @@
- 
- let
-   pname = "joplin-desktop";
--  version = "1.7.11";
-+  version = "1.8.5";
-   name = "${pname}-${version}";
- 
-   inherit (stdenv.hostPlatform) system;
-@@ -16,8 +16,8 @@ let
-   src = fetchurl {
-     url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}.${suffix}";
-     sha256 = {
--      x86_64-linux = "11vjipvhfvf6wxldcg743anma005j8dbbngqk6sq9hlf677ahxii";
--      x86_64-darwin = "1l7m86jlf1m066n6rwmh5fkpx2pj3wj5h9ncxdd24v0zll6ki8vs";
-+      x86_64-linux = "11csbr72i5kac2bk7wpa877lay2z1n58s0yildkfnjy552ihdxny";
-+      x86_64-darwin = "1n0ni3ixml99ag83bcn5wg6f0kldjhwkkddd9km37ykr8vxxl952";
-     }.${system} or throwSystem;
-   };
- 
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [X] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126351
+base-commit: 799fbc3e3c6c1fe946a290e9231f9fc2e6873b76
