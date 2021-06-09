@@ -1,22 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jep: init at 3.9.1
-Date: Wed, 09 Jun 2021 13:19:01 +0000
-Message-ID: <124184.rc648293038@nixpkgs.nixlore.dev>
-In-Reply-To: <124184.patch.1be939305a88@nixpkgs.nixlore.dev>
-References: <124184@nixpkgs.nixlore.dev> <124184.patch.1be939305a88@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] expat: 2.2.10 -> 2.4.1 (CVE-2013-0340)
+Date: Wed, 09 Jun 2021 13:49:11 +0000
+Message-ID: <124212.c857710456@nixpkgs.nixlore.dev>
+In-Reply-To: <124212@nixpkgs.nixlore.dev>
+References: <124212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124184#discussion_r648293038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124212#issuecomment-857710456
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jep/default.nix b/pkgs/development/python-modules/jep/default.nix
-> @@ -0,0 +1,42 @@
-> +{ lib, python, fetchPypi, buildPythonPackage, numpy, jre, numpySupport ? true }:
+> if there are no more changes needed on my side, could you approve the PR so the it no longer communicates "not ready" to the rest of the world?
 
-```suggestion
-{ lib, python, fetchPypi, buildPythonPackage, numpy, jre }:
-```
-or is there any compelling reason to turn it off?
+That doesn't really matter is not blocking any merge.
