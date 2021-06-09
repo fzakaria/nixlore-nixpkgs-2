@@ -1,19 +1,36 @@
 From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tt-rss: `Schema version is wrong, please upgrade the database.` after upgrade from 20.09 to 21.05
-Date: Wed, 09 Jun 2021 19:53:49 +0000
-Message-ID: <126374.c858049087@nixpkgs.nixlore.dev>
-In-Reply-To: <126374@nixpkgs.nixlore.dev>
-References: <126374@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tt-rss-plugin-tumblr-gdpr: 2.1 -> 2.2
+Date: Wed, 09 Jun 2021 19:57:40 +0000
+Message-ID: <126396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126374#issuecomment-858049087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126396
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the same problem and used the same solution.
+###### Motivation for this change
 
-We can add this to the startup script but then it would be impossible to downgrade. I don't know what the best option is.
+Current version is incompatible with the current version of tt-rss. It prevents adding new feeds. 21.05 is also affected so I intend to backport. Note that the new release only contains one commit, which is the fix, so the backport seems low risk enough to me.
+I have run this for a day, it will get a bit more testing during review :)
 
-Unrelated, maybe you'd be interested in reviewing  https://github.com/NixOS/nixpkgs/pull/122095
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126396
+base-commit: 83f6711464e03a856fb554693fe2e0f3af2ab0d5
