@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: neovim and coc-python: no python interpreter
-Date: Fri, 04 Jun 2021 15:05:28 +0000
-Message-ID: <98166.c854799019@nixpkgs.nixlore.dev>
-In-Reply-To: <98166@nixpkgs.nixlore.dev>
-References: <98166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix #98209. Test all agda packages
+Date: Wed, 09 Jun 2021 09:38:18 +0000
+Message-ID: <98214.c857546727@nixpkgs.nixlore.dev>
+In-Reply-To: <98214@nixpkgs.nixlore.dev>
+References: <98214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/98166#issuecomment-854799019
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98214#issuecomment-857546727
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+@ofborg build agdaPackages.standard-library.passthru.tests
