@@ -1,40 +1,41 @@
 From: "Elis Hirwing" <elis@hirwing.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/13] php.extensions.maxminddb: 1.10.0 -> 1.10.1
-Date: Wed, 09 Jun 2021 11:32:32 +0000
-Message-ID: <126351.patch.9e12aefc411d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/13] php.extensions.pinba: 1.1.2-dev -> 1.1.2
+Date: Wed, 09 Jun 2021 11:32:33 +0000
+Message-ID: <126351.patch.92ea0e7f42a6@nixpkgs.nixlore.dev>
 In-Reply-To: <126351@nixpkgs.nixlore.dev>
 References: <126351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126351/commits/9e12aefc411d846b1fe2d909dff08d28bf24b5ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126351/commits/92ea0e7f42a61e5d640feb80de190252f16b5ee5
 X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/php-packages/maxminddb/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/php-packages/pinba/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/php-packages/maxminddb/default.nix b/pkgs/development/php-packages/maxminddb/default.nix
-index ae7ef3d0602f..eae232b6c017 100644
---- a/pkgs/development/php-packages/maxminddb/default.nix
-+++ b/pkgs/development/php-packages/maxminddb/default.nix
-@@ -1,7 +1,7 @@
- { buildPecl, lib, fetchFromGitHub, libmaxminddb }:
- let
-   pname = "maxminddb";
--  version = "1.10.0";
-+  version = "1.10.1";
- in
+diff --git a/pkgs/development/php-packages/pinba/default.nix b/pkgs/development/php-packages/pinba/default.nix
+index 0373e74d9fca..1649da7c6545 100644
+--- a/pkgs/development/php-packages/pinba/default.nix
++++ b/pkgs/development/php-packages/pinba/default.nix
+@@ -1,14 +1,14 @@
+-{ buildPecl, lib, fetchFromGitHub, php }:
++{ buildPecl, lib, fetchFromGitHub }:
+ 
  buildPecl {
-   inherit pname version;
-@@ -10,7 +10,7 @@ buildPecl {
-     owner = "maxmind";
-     repo = "MaxMind-DB-Reader-php";
-     rev = "v${version}";
--    sha256 = "sha256-2SnajDdO5uAYcuVpEbOuFlZzMxwo/EqFtUSr9XxT0KQ=";
-+    sha256 = "1m5y733x4ykldi1pym54mdahfwfnwy2r1n6fnndwi8jz9px9pa5k";
+   pname = "pinba";
+-  version = "1.1.2-dev";
++  version = "1.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "tony2001";
+     repo = "pinba_extension";
+-    rev = "edbc313f1b4fb8407bf7d5acf63fbb0359c7fb2e";
+-    sha256 = "02sljqm6griw8ccqavl23f7w1hp2zflcv24lpf00k6pyrn9cwx80";
++    rev = "RELEASE_1_1_2";
++    sha256 = "0wqcqq6sb51wiawa37hbd1h9dbvmyyndzdvz87xqji7lpr9vn8jy";
    };
  
-   buildInputs = [ libmaxminddb ];
+   meta = with lib; {
