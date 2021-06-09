@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: journald: log nixos-version in entries
-Date: Wed, 09 Jun 2021 13:02:55 +0000
-Message-ID: <106081.closed.1623243775@nixpkgs.nixlore.dev>
-In-Reply-To: <106081@nixpkgs.nixlore.dev>
-References: <106081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] cdparanoia: cleanup, fix build on powerpc
+Date: Wed, 09 Jun 2021 23:43:14 +0000
+Message-ID: <106413.c858171507@nixpkgs.nixlore.dev>
+In-Reply-To: <106413@nixpkgs.nixlore.dev>
+References: <106413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106081
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106413#issuecomment-858171507
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Can confirm that this fixes the build on riscv64 as well. Let's get this merged.
