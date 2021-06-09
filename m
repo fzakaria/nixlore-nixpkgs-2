@@ -1,51 +1,35 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "turion" <turion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: Revert a patch to fix the build with LLVM 12
-Date: Wed, 09 Jun 2021 09:21:31 +0000
-Message-ID: <126336.patch.950b321244d5@nixpkgs.nixlore.dev>
-In-Reply-To: <126336@nixpkgs.nixlore.dev>
-References: <126336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] WIP: agdaPackages.stdlib: 1.6 -> 1.7_rc2
+Date: Wed, 09 Jun 2021 09:24:42 +0000
+Message-ID: <126337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126336/commits/950b321244d541e3c4d05bb163912d53c6c063df
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126337
+X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build was failing with:
-clang++: error: unknown argument: '-fsanitize-ignorelist=../../tools/cfi/ignores.txt'
----
- .../networking/browsers/chromium/common.nix          | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+* [ ] Replace with 1.7 once it's released
+* [ ] Needs Agda 2.6.2 to compile I believe
+* [ ] Check whether it breaks dependent agda libraries
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index 7e95da747d1e..57cac0919129 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -54,9 +54,9 @@ let
-   # source tree.
-   extraAttrs = buildFun base;
- 
--  githubPatch = commit: sha256: fetchpatch {
-+  githubPatch = { commit, sha256, revert ? false }: fetchpatch {
-     url = "https://github.com/chromium/chromium/commit/${commit}.patch";
--    inherit sha256;
-+    inherit sha256 revert;
-   };
- 
-   mkGnFlags =
-@@ -166,6 +166,14 @@ let
-       # Fix the build by adding a missing dependency (s. https://crbug.com/1197837):
-       ./patches/fix-missing-atspi2-dependency.patch
-       ./patches/closure_compiler-Use-the-Java-binary-from-the-system.patch
-+    ] ++ lib.optionals (chromiumVersionAtLeast "93") [
-+      # We need to revert this patch to build M93 with LLVM 12.
-+      (githubPatch {
-+        # Reland "Replace 'blacklist' with 'ignorelist' in ./tools/msan/."
-+        commit = "9d080c0934b848ee4a05013c78641e612fcc1e03";
-+        sha256 = "1bxdhxmiy6h4acq26lq43x2mxx6rawmfmlgsh5j7w8kyhkw5af0c";
-+        revert = true;
-+      })
-     ];
- 
-     postPatch = ''
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126337
+base-commit: e1a98c34349e931481231cc3e46d1656b6f0ed7d
