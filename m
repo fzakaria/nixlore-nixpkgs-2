@@ -1,53 +1,33 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] doc/release-notes: mention security.wrappers changes
-Date: Wed, 09 Jun 2021 01:24:18 +0000
-Message-ID: <126289.patch.27b0c53d237b@nixpkgs.nixlore.dev>
-In-Reply-To: <126289@nixpkgs.nixlore.dev>
-References: <126289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stevenblack-blocklist: 3.7.6 -> 3.7.8
+Date: Wed, 09 Jun 2021 01:26:43 +0000
+Message-ID: <126290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126289/commits/27b0c53d237b6c0411dc5798376b0ba6fbad0df0
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126290
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/from_md/release-notes/rl-2111.section.xml   | 10 ++++++++++
- nixos/doc/manual/release-notes/rl-2111.section.md      |  2 ++
- 2 files changed, 12 insertions(+)
+###### Motivation for this change
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index c723a6dd2add..d6bb5d06ede5 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -244,6 +244,16 @@
-   <section xml:id="sec-release-21.11-incompatibilities">
-     <title>Backward Incompatibilities</title>
-     <itemizedlist>
-+      <listitem>
-+        <para>
-+          The <literal>security.wrappers</literal> option now requires
-+          to always specify an owner, group and whether the
-+          setuid/setgid bit should be set. This is motivated by the fact
-+          that before NixOS 21.11, specifying either setuid or setgid
-+          but not owner/group resulted in wrappers owned by
-+          nobody/nogroup, which is unsafe.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           The <literal>paperless</literal> module and package have been
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index 440069988d0c..a96d8ada4d9e 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -75,6 +75,8 @@ subsonic-compatible api. Available as [navidrome](#opt-services.navidrome.enable
- 
- ## Backward Incompatibilities {#sec-release-21.11-incompatibilities}
- 
-+- The `security.wrappers` option now requires to always specify an owner, group and whether the setuid/setgid bit should be set.
-+  This is motivated by the fact that before NixOS 21.11, specifying either setuid or setgid but not owner/group resulted in wrappers owned by nobody/nogroup, which is unsafe.
- 
- - The `paperless` module and package have been removed. All users should migrate to the
-   successor `paperless-ng` instead. The Paperless project [has been
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126290
+base-commit: 06c19c70ccfb873fd08ae729ecad4910ca4719be
