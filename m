@@ -1,32 +1,35 @@
 From: "toonn" <toonn@toonn.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/54] portaudio: Fix version mashup
-Date: Wed, 09 Jun 2021 22:27:56 +0000
-Message-ID: <126411.patch.9e9782a9c064@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/54] cups: Change condition so patch won't remain forever
+Date: Wed, 09 Jun 2021 22:27:57 +0000
+Message-ID: <126411.patch.2ac563cab3b7@nixpkgs.nixlore.dev>
 In-Reply-To: <126411@nixpkgs.nixlore.dev>
 References: <126411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126411/commits/9e9782a9c0646cadc2853697f08812ba0d8cdd4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126411/commits/2ac563cab3b78e3407237fd26ee9bd587bf467df
 X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Pavol Rusnak <pavol@rusnak.io>
+By changing the condition for the patch it'll hopefully break when the
+version is updated for Darwin and not stick around forever.
+
+Co-authored-by: Sandro Jäckel <sandro.jaeckel@gmail.com>
 ---
- pkgs/development/libraries/portaudio/default.nix | 2 +-
+ pkgs/misc/cups/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/portaudio/default.nix b/pkgs/development/libraries/portaudio/default.nix
-index 68780a162bb8..c1c76a900175 100644
---- a/pkgs/development/libraries/portaudio/default.nix
-+++ b/pkgs/development/libraries/portaudio/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/misc/cups/default.nix b/pkgs/misc/cups/default.nix
+index bbada33054d3..38026adc52c1 100644
+--- a/pkgs/misc/cups/default.nix
++++ b/pkgs/misc/cups/default.nix
+@@ -40,7 +40,7 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   pname = "portaudio";
--  version =  "190700_20210406";
-+  version = "190700_20210406";
+   outputs = [ "out" "lib" "dev" "man" ];
  
-   src = fetchurl {
-     url = "http://files.portaudio.com/archives/pa_stable_v${version}.tgz";
+-  patches = lib.optional (version == "2.2.6") ./0001-TargetConditionals.patch;
++  patches = lib.optional stdenv.isDarwin ./0001-TargetConditionals.patch;
+ 
+   postPatch = ''
+     substituteInPlace cups/testfile.c \
