@@ -1,15 +1,15 @@
-From: "Zimmi48" <Zimmi48@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Move CompCert into coqPackages.
-Date: Wed, 09 Jun 2021 13:21:56 +0000
-Message-ID: <126214.c857689543@nixpkgs.nixlore.dev>
-In-Reply-To: <126214@nixpkgs.nixlore.dev>
-References: <126214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 5.4.0 -> 5.4.1
+Date: Wed, 09 Jun 2021 13:22:23 +0000
+Message-ID: <126343.merged.1623244943@nixpkgs.nixlore.dev>
+In-Reply-To: <126343@nixpkgs.nixlore.dev>
+References: <126343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126214#issuecomment-857689543
-X-GitHub-Login: Zimmi48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126343
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right. Thanks for the info and sorry for reading my build log too fast. @vbgl: Can we reintroduce a version of Menhir below `20210419`?
+Merged into master as ad27d1d64fc5f0cd53450ed6413d9151652a383c.
