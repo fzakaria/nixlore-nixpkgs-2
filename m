@@ -1,43 +1,68 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] symfony-cli: init at 4.25.2
-Date: Wed, 09 Jun 2021 12:18:14 +0000
-Message-ID: <126356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] symfony-cli: init at 4.25.2
+Date: Wed, 09 Jun 2021 12:18:15 +0000
+Message-ID: <126356.patch.f1bbe0c2cacb@nixpkgs.nixlore.dev>
+In-Reply-To: <126356@nixpkgs.nixlore.dev>
+References: <126356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126356/commits/f1bbe0c2cacba75b96311ea0ffea8cd1222ed1ed
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-I need this binary so I searched and found this article: https://discourse.nixos.org/t/what-is-the-right-way-to-install-symfony-cli/12845
-
-I just updated the version and the checksum, and everything works.
-
-Credits to the original author.
-
-This package is a proprietary package, no sources are available.
-
-###### Things done
-
-Provide a new package
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126356
-base-commit: 29536e96508f57aaf0b5aaba59abc6ef2880ab6f
+ .../development/tools/symfony-cli/default.nix | 29 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 2 files changed, 31 insertions(+)
+ create mode 100644 pkgs/development/tools/symfony-cli/default.nix
+
+diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
+new file mode 100644
+index 000000000000..eb12f9e1dcd7
+--- /dev/null
++++ b/pkgs/development/tools/symfony-cli/default.nix
+@@ -0,0 +1,29 @@
++{ stdenvNoCC, fetchurl, lib }:
++
++stdenvNoCC.mkDerivation rec {
++  pname = "symfony-cli";
++  version = "4.25.2";
++
++  src = fetchurl {
++    url = "https://github.com/symfony/cli/releases/download/v${version}/symfony_linux_amd64.gz";
++    sha256 = "8bfa53c1479883e9b48d2e4e5d3f6f7a511df73d65fe5c7b07a4890ee2c75c7e";
++  };
++
++  dontBuild = true;
++
++  unpackPhase = ''
++    gunzip <$src >symfony
++  '';
++
++  installPhase = ''
++    install -D -t $out/bin symfony
++  '';
++
++  meta = with lib; {
++    description = "Symfony CLI";
++    homepage = "https://symfony.com/download";
++    license = licenses.unfree;
++    maintainers = with maintainers; [ drupol ];
++    platforms = [ "x86_64-linux" ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index cbc0e79a3c04..0bb89378eb64 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14016,6 +14016,8 @@ in
+ 
+   swiftformat = callPackage ../development/tools/swiftformat { };
+ 
++  symfony-cli = callPackage ../development/tools/symfony-cli { };
++
+   swiftshader = callPackage ../development/libraries/swiftshader { };
+ 
+   systemfd = callPackage ../development/tools/systemfd { };
