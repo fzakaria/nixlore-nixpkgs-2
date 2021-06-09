@@ -1,39 +1,25 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Louis Bettens" <louis@bettens.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] generate-exprs-from-tarballs.pl: clearly broadcast auto-generation
-Date: Wed, 09 Jun 2021 13:30:18 +0000
-Message-ID: <126366@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] generate-exprs-from-tarballs.pl: clearly broadcast auto-generation
+Date: Wed, 09 Jun 2021 13:30:19 +0000
+Message-ID: <126366.patch.a0c4e9863bdb@nixpkgs.nixlore.dev>
+In-Reply-To: <126366@nixpkgs.nixlore.dev>
+References: <126366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126366/commits/a0c4e9863bdb907e8487ba22aa70040fb0aa59d7
 X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-3cf12aa9c601514be923a5a1b5f5d1675a585c5d
-f7e691ac7e7cda4ef5b2f46e16b0d50a1ad2a4b8
-9a42b79719fce81c2de0ed7219d4f275df63f773
-
-At least 3 different people (not including reviewers) couldn't tell that the derivations they were editing where auto-generated. This strongly suggest the codebase is confusing in that regard. I believe people and their tooling tend not to look at the first line of the file and jump directly to the derivation they are interested in, and reviewers only see limited context if they look at the diffs.
-
-###### Things done
-Add a comment on each derivation specifying that the file is generated. (using the script ofc)
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126366
-base-commit: e1043b7dda7ec9fd0a36141aadf753edde6c1baa
+ pkgs/servers/x11/xorg/default.nix             | 6475 +++++++++--------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |    1 +
+ 2 files changed, 3570 insertions(+), 2906 deletions(-)
+
+[nixlore: this patch is 265583 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/a0c4e9863bdb907e8487ba22aa70040fb0aa59d7.patch
