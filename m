@@ -1,15 +1,19 @@
-From: "ysndr" <ysndr@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Aliza
-Date: Thu, 10 Jun 2021 15:36:26 +0000
-Message-ID: <126508.c858726876@nixpkgs.nixlore.dev>
-In-Reply-To: <126508@nixpkgs.nixlore.dev>
-References: <126508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oksh: 6.8.1 -> 6.9
+Date: Thu, 10 Jun 2021 15:38:40 +0000
+Message-ID: <126492.c858728635@nixpkgs.nixlore.dev>
+In-Reply-To: <126492@nixpkgs.nixlore.dev>
+References: <126492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126508#issuecomment-858726876
-X-GitHub-Login: ysndr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126492#issuecomment-858728635
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please file this to [nixos/nixpkgs](https://github.com/nixos/nixpkgs). This project is just pulling package information from that repo.
+Result of `nixpkgs-review pr 126492` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- oksh
