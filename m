@@ -1,38 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gitAndTools.gitstatus: 1.4.4 -> 1.5.1
-Date: Thu, 10 Jun 2021 19:38:54 +0000
-Message-ID: <126530.patch.38b5368b7edd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] zsh-powerlevel10k: 1.14.6 -> 1.15.0
+Date: Thu, 10 Jun 2021 19:38:55 +0000
+Message-ID: <126530.patch.1f3c5be76d66@nixpkgs.nixlore.dev>
 In-Reply-To: <126530@nixpkgs.nixlore.dev>
 References: <126530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126530/commits/38b5368b7edd1425064af98fde0b260ca5273117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126530/commits/1f3c5be76d66f987c19b4d4791e7d6fab942e866
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/git-and-tools/gitstatus/default.nix    | 4 ++--
+ pkgs/shells/zsh/zsh-powerlevel10k/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-index f4b74405eba2..3817ce7fa4fa 100644
---- a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-@@ -2,13 +2,13 @@
- 
+diff --git a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
+index c18a863c636e..b3a1c191cd3b 100644
+--- a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
++++ b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
+@@ -19,13 +19,13 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "gitstatus";
--  version = "1.4.4";
-+  version = "1.5.1";
+   pname = "powerlevel10k";
+-  version = "1.14.6";
++  version = "1.15.0";
  
    src = fetchFromGitHub {
      owner = "romkatv";
-     repo = "gitstatus";
+     repo = "powerlevel10k";
      rev = "v${version}";
--    sha256 = "1w5kpca2v6iii912riywp1jscq7cpr5xv93mglr30pjnar1mk8gs";
-+    sha256 = "1ffgh5826985phc8amvzl9iydvsnij5brh4gczfh201vfmw9d4hh";
+-    sha256 = "1z6xipd7bgq7fc03x9j2dmg3yv59xyjf4ic5f1l6l6pw7w3q4sq7";
++    sha256 = "1b3j2riainx3zz4irww72z0pb8l8ymnh1903zpsy5wmjgb0wkcwq";
    };
  
-   buildInputs = [ (callPackage ./romkatv_libgit2.nix {}) ];
+   patches = [
