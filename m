@@ -1,12 +1,12 @@
 From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] x2goclient: unstable-2019-07-24 -> 4.1.2.2, fix #78907
-Date: Thu, 10 Jun 2021 04:54:09 +0000
-Message-ID: <126441.patch.c4100d81bdbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] x2goserver: add missing FileWhich dep (errors with new client)
+Date: Thu, 10 Jun 2021 04:54:10 +0000
+Message-ID: <126441.patch.c7937f0a3de2@nixpkgs.nixlore.dev>
 In-Reply-To: <126441@nixpkgs.nixlore.dev>
 References: <126441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126441/commits/c4100d81bdbfb28f63f326204a4ee19133233a7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126441/commits/c7937f0a3de21705b5a0d5bd2442a02a9edbc7a5
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,46 +14,38 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../networking/remote/x2goclient/default.nix      | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ .../applications/networking/remote/x2goserver/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/remote/x2goclient/default.nix b/pkgs/applications/networking/remote/x2goclient/default.nix
-index 4156c82f91b9..d40d8032c294 100644
---- a/pkgs/applications/networking/remote/x2goclient/default.nix
-+++ b/pkgs/applications/networking/remote/x2goclient/default.nix
-@@ -1,20 +1,20 @@
--{ lib, fetchgit, cups, libssh, libXpm, nx-libs, openldap, openssh
-+{ lib, fetchurl, cups, libssh, libXpm, nx-libs, openldap, openssh
- , mkDerivation, qtbase, qtsvg, qtx11extras, qttools, phonon, pkg-config }:
+diff --git a/pkgs/applications/networking/remote/x2goserver/default.nix b/pkgs/applications/networking/remote/x2goserver/default.nix
+index 0b8e858d2557..6d7923872ec9 100644
+--- a/pkgs/applications/networking/remote/x2goserver/default.nix
++++ b/pkgs/applications/networking/remote/x2goserver/default.nix
+@@ -8,8 +8,8 @@ let
+   version = "4.1.0.3";
  
--mkDerivation {
-+mkDerivation rec {
-   pname = "x2goclient";
--  version = "unstable-2019-07-24";
-+  version = "4.1.2.2";
- 
--  src = fetchgit {
--   url = "git://code.x2go.org/x2goclient.git";
--   rev = "704c4ab92d20070dd160824c9b66a6d1c56dcc49";
--   sha256 = "1pndp3lfzwifyxqq0gps3p1bwakw06clbk6n8viv020l4bsfmq5f";
-+  src = fetchurl {
+   src = fetchurl {
+-    url = "http://code.x2go.org/releases/source/x2goserver/${pname}-${version}.tar.gz";
+-    sha256 = "1l6wd708kbipib4ldprfiihqmj4895nifg0bkws4x97majislxk7";
 +    url = "https://code.x2go.org/releases/source/${pname}/${pname}-${version}.tar.gz";
-+    sha256 = "yZUyZ8QPpnEZrZanO6yx8mYZbaIFnwzc0bjVGZQh0So=";
++    sha256 = "Z3aqo1T1pE40nws8F21JiMiKYYwu30bJijeuicBp3NA=";
    };
  
-   buildInputs = [ cups libssh libXpm nx-libs openldap openssh
-                   qtbase qtsvg qtx11extras qttools phonon pkg-config ];
+   x2go-perl = perlPackages.buildPerlPackage rec {
+@@ -26,7 +26,7 @@ let
+   };
  
-   postPatch = ''
-+     substituteInPlace src/onmainwindow.cpp --replace "/usr/sbin/sshd" "${openssh}/bin/sshd"
-      substituteInPlace Makefile \
-        --replace "SHELL=/bin/bash" "SHELL=$SHELL" \
-        --replace "lrelease-qt4" "${qttools.dev}/bin/lrelease" \
-@@ -33,6 +33,7 @@ mkDerivation {
-   meta = with lib; {
-     description = "Graphical NoMachine NX3 remote desktop client";
+   perlEnv = perl.withPackages (p: with p; [
+-    x2go-perl DBI DBDSQLite FileBaseDir TryTiny CaptureTiny ConfigSimple Switch
++    x2go-perl DBI DBDSQLite FileBaseDir TryTiny CaptureTiny ConfigSimple Switch FileWhich
+   ]);
+ 
+   binaryDeps = [
+@@ -88,6 +88,6 @@ stdenv.mkDerivation rec {
      homepage = "http://x2go.org/";
-+    maintainers = with maintainers; [ mkg20001 ];
+     platforms = lib.platforms.linux;
      license = licenses.gpl2;
-     platforms = platforms.linux;
+-    maintainers = [ maintainers.averelld ];
++    maintainers = with maintainers; [ averelld mkg20001 ];
    };
+ }
