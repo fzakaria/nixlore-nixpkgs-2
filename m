@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Stekke" <Stekke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] retroshare: init at 6.6.0
-Date: Thu, 10 Jun 2021 21:09:40 +0000
-Message-ID: <124177.rc649534321@nixpkgs.nixlore.dev>
-In-Reply-To: <124177.patch.f31f03925c1a@nixpkgs.nixlore.dev>
-References: <124177@nixpkgs.nixlore.dev> <124177.patch.f31f03925c1a@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jun 2021 21:31:22 +0000
+Message-ID: <124177.rc649546088@nixpkgs.nixlore.dev>
+In-Reply-To: <124177.rc649534321@nixpkgs.nixlore.dev>
+References: <124177@nixpkgs.nixlore.dev> <124177.rc649534321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124177#discussion_r649534321
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124177#discussion_r649546088
+X-GitHub-Login: Stekke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    description = "Decentralized peer to peer chat application.";
 > +    homepage = "http://retroshare.sourceforge.net/";
 
-Shouldn't this be https://retroshare.cc/index.html?
+Good catch (they used to be on sourceforge)
