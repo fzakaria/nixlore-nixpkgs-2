@@ -1,28 +1,103 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/corectrl: init module
-Date: Thu, 10 Jun 2021 04:30:43 +0000
-Message-ID: <126439.rc648840864@nixpkgs.nixlore.dev>
-In-Reply-To: <126439.patch.9f396c9584dd@nixpkgs.nixlore.dev>
-References: <126439@nixpkgs.nixlore.dev> <126439.patch.9f396c9584dd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions: Auto-update: 26 new, 70 changed.
+Date: Thu, 10 Jun 2021 04:31:09 +0000
+Message-ID: <126412.c858290670@nixpkgs.nixlore.dev>
+In-Reply-To: <126412@nixpkgs.nixlore.dev>
+References: <126412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126439#discussion_r648840864
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126412#issuecomment-858290670
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/corectrl.nix b/nixos/modules/hardware/corectrl.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +in {
-> +
-> +  options.programs.corectrl = {
-> +    enable = mkEnableOption ''
-> +      A tool to overclock amd graphics cards and processors.
-> +      Add your user to the corectrl group to run corectrl without it asking for your password
-> +    '';
-> +
+Result of `nixpkgs-review pr 126412` at f5cec70c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-```
+  85 packages built successfully:
+
+- gnomeExtensions.add-to-desktop
+- gnomeExtensions.add-userhost-to-panel
+- gnomeExtensions.alphabetical-app-grid
+- gnomeExtensions.animation-tweaks
+- gnomeExtensions.app-grid-tweaks
+- gnomeExtensions.appindicator-support
+- gnomeExtensions.applications-menu
+- gnomeExtensions.auto-activities
+- gnomeExtensions.auto-move-windows
+- gnomeExtensions.babar
+- gnomeExtensions.bing-wallpaper-changer
+- gnomeExtensions.blur-my-shell
+- gnomeExtensions.bottom-panel
+- gnomeExtensions.clean-system-menu
+- gnomeExtensions.coverflow-alt-tab
+- gnomeExtensions.cpufreq
+- gnomeExtensions.custom-hot-corners-extended
+- gnomeExtensions.custom-menu-panel
+- gnomeExtensions.customize-ibus
+- gnomeExtensions.ddterm
+- gnomeExtensions.desktop-icons-neo
+- gnomeExtensions.desktop-icons-ng-ding
+- gnomeExtensions.e-ink-mode
+- gnomeExtensions.eclipse
+- gnomeExtensions.espresso
+- gnomeExtensions.executor
+- gnomeExtensions.floating-dock
+- gnomeExtensions.focusli
+- gnomeExtensions.force-show-osk
+- gnomeExtensions.gamemode
+- gnomeExtensions.gnome-40-ui-improvements
+- gnomeExtensions.gnome-citeurl-search-provider
+- gnomeExtensions.gnome-fuzzy-app-search
+- gnomeExtensions.gtile
+- gnomeExtensions.hibernate-status-button
+- gnomeExtensions.hide-activities-button-nmingori
+- gnomeExtensions.hide-top-bar
+- gnomeExtensions.hide-workspace-thumbnails
+- gnomeExtensions.home-assistant-extension
+- gnomeExtensions.ideapad
+- gnomeExtensions.ideapad-mode
+- gnomeExtensions.kitchen-timer
+- gnomeExtensions.krypto
+- gnomeExtensions.launch-new-instance
+- gnomeExtensions.mumbleping
+- gnomeExtensions.mute-spotify-ads
+- gnomeExtensions.native-window-placement
+- gnomeExtensions.no-title-bar-forked
+- gnomeExtensions.non-blocking-switcher
+- gnomeExtensions.nordvpn-connect
+- gnomeExtensions.notification-centerselenium-h
+- gnomeExtensions.notification-counter
+- gnomeExtensions.obmin
+- gnomeExtensions.panel-world-clock-lite
+- gnomeExtensions.places-status-indicator
+- gnomeExtensions.removable-drive-menu
+- gnomeExtensions.round-robin-tab-order
+- gnomeExtensions.run-or-raise
+- gnomeExtensions.runcat
+- gnomeExtensions.screen-lock
+- gnomeExtensions.screenshot-window-sizer
+- gnomeExtensions.scroll-panel
+- gnomeExtensions.shortcuts-for-apt
+- gnomeExtensions.show-desktop-applet
+- gnomeExtensions.shutdowntimer
+- gnomeExtensions.shutdowntimer-mkrajnak
+- gnomeExtensions.spin-down-hard-disk
+- gnomeExtensions.switch-two-layouts
+- gnomeExtensions.time-awareness
+- gnomeExtensions.timezone
+- gnomeExtensions.top-panel-notification-icons
+- gnomeExtensions.translate-clipboard
+- gnomeExtensions.transparent-top-panel
+- gnomeExtensions.transparent-window-moving
+- gnomeExtensions.ubuntu-appearance-gnome-40
+- gnomeExtensions.umi-coin-rate
+- gnomeExtensions.user-id-in-top-panel
+- gnomeExtensions.user-themes
+- gnomeExtensions.vertical-overview
+- gnomeExtensions.volume-mixer
+- gnomeExtensions.wg-indicator
+- gnomeExtensions.window-list
+- gnomeExtensions.windownavigator
+- gnomeExtensions.workspace-indicator
+- gnomeExtensions.you2ber
