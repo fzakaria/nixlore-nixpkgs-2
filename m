@@ -1,267 +1,42 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asciidoc: 9.0.4 -> 9.1
-Date: Thu, 10 Jun 2021 05:29:51 +0000
-Message-ID: <126421.c858315262@nixpkgs.nixlore.dev>
-In-Reply-To: <126421@nixpkgs.nixlore.dev>
-References: <126421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfprint-2-tod1-vfs0090: init at 0.8.5
+Date: Thu, 10 Jun 2021 05:32:10 +0000
+Message-ID: <126403.c858316410@nixpkgs.nixlore.dev>
+In-Reply-To: <126403@nixpkgs.nixlore.dev>
+References: <126403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126421#issuecomment-858315262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126403#issuecomment-858316410
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126421` at 33f82fc7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 126403` at a75c6664 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  159 packages marked as broken and skipped:
+  1 package built successfully:
 
-- _389-ds-base
-- adobe-reader
-- adoptopenjdk-hotspot-bin-13
-- adoptopenjdk-hotspot-bin-14
-- adoptopenjdk-jre-hotspot-bin-13
-- adoptopenjdk-jre-hotspot-bin-14
-- adoptopenjdk-jre-openj9-bin-13
-- adoptopenjdk-jre-openj9-bin-14
-- adoptopenjdk-openj9-bin-13
-- adoptopenjdk-openj9-bin-14
-- airtame
-- autotrace
-- blastem
-- cassandra_2_1
-- cassandra_2_2
-- clickshare-csc1
-- curaByDagoma
-- cura_stable
-- darwin.CF
-- displaycal
-- dvd-slideshow
-- eagle7
-- electron_3
-- electron_4
-- electron_5
-- epsxe
-- erlang_basho_R16B02
-- eterm
-- evilvte
-- ffmpeg_2
-- ffmpeg_2_8
-- ffmpeg_3
-- ffmpeg_3_4
-- git-dit
-- gitin
-- globalplatform
-- gnash
-- gnuradio3_7
-- gnuradio3_7Packages.ais
-- gnuradio3_7Packages.gnuradio
-- gnuradio3_7Packages.gsm
-- gnuradio3_7Packages.limesdr
-- gnuradio3_7Packages.nacl
-- gnuradio3_7Packages.osmosdr
-- gnuradio3_7Packages.rds
-- go_1_14
-- gogoclient
-- googleearth-pro
-- gppcscconnectionplugin
-- gpshell
-- grass
-- green-pdfviewer
-- gtmess
-- hadoop
-- hadoop_2_7
-- hadoop_2_8
-- hadoop_2_9
-- hplipWithPlugin_3_16_11
-- hplipWithPlugin_3_18_5
-- hplip_3_16_11
-- hplip_3_18_5
-- ima-evm-utils
-- impressive
-- intecture-cli
-- invoice2data
-- jboss
-- jfbpdf
-- jfbview
-- k2pdfopt
-- keyfinder
-- libav
-- libav_0_8
-- libav_11
-- libav_12
-- libgroove
-- libvirt_5_9_0
-- linuxPackages_hardkernel_4_14.akvcam
-- linuxPackages_hardkernel_4_14.amdgpu-pro
-- linuxPackages_hardkernel_4_14.dpdk
-- linuxPackages_hardkernel_4_14.evdi
-- linuxPackages_hardkernel_4_14.nvidia_x11
-- linuxPackages_hardkernel_4_14.nvidia_x11_beta
-- linuxPackages_hardkernel_4_14.nvidia_x11_legacy340
-- linuxPackages_hardkernel_4_14.nvidia_x11_legacy390
-- linuxPackages_hardkernel_4_14.nvidia_x11_vulkan_beta
-- linuxPackages_hardkernel_4_14.openrazer
-- linuxPackages_hardkernel_4_14.prl-tools
-- linuxPackages_hardkernel_4_14.virtualbox
-- linuxPackages_hardkernel_4_14.virtualboxGuestAdditions
-- linuxPackages_hardkernel_4_14.xpadneo
-- linuxPackages_hardkernel_4_14.zfs
-- linuxPackages_hardkernel_4_14.zfsStable
-- linuxPackages_hardkernel_4_14.zfsUnstable
-- linuxPackages_hardkernel_latest.akvcam
-- linuxPackages_hardkernel_latest.amdgpu-pro
-- linuxPackages_hardkernel_latest.dpdk
-- linuxPackages_hardkernel_latest.evdi
-- linuxPackages_hardkernel_latest.nvidia_x11
-- linuxPackages_hardkernel_latest.nvidia_x11_beta
-- linuxPackages_hardkernel_latest.nvidia_x11_legacy340
-- linuxPackages_hardkernel_latest.nvidia_x11_legacy390
-- linuxPackages_hardkernel_latest.nvidia_x11_vulkan_beta
-- linuxPackages_hardkernel_latest.openrazer
-- linuxPackages_hardkernel_latest.prl-tools
-- linuxPackages_hardkernel_latest.virtualbox
-- linuxPackages_hardkernel_latest.virtualboxGuestAdditions
-- linuxPackages_hardkernel_latest.xpadneo
-- linuxPackages_hardkernel_latest.zfs
-- linuxPackages_hardkernel_latest.zfsStable
-- linuxPackages_hardkernel_latest.zfsUnstable
-- loxodo
-- metamorphose2
-- mfcl8690cdwcupswrapper
-- mrxvt
-- mupdf_1_17
-- natron
-- nomad_0_12
-- obinskit
-- ocropus
-- odpdown
-- openrw
-- openssh_gssapi
-- openssh_hpn
-- opentsdb
-- oven-media-engine
-- ovftool
-- pcsxr
-- pdfdiff
-- pdfread
-- pgadmin
-- pig
-- plover.stable
-- riak
-- ring-daemon
-- rxvt
-- scallion
-- scribus
-- scyther
-- shellinabox
-- spark
-- staruml
-- stepmania
-- swift
-- termplay
-- tests.vim.nvim_dontwrap-test
-- torchat
-- tvheadend
-- twinkle
-- unicap
-- vdrPlugins.markad
-- vdrPlugins.vaapidevice
-- vdrPlugins.xineliboutput
-- vp
-- winpdb
-- xorg.libAppleWM
-- xpdf
-- xsw
-- yaxg
-- zgv
+- libfprint-2-tod1-vfs0900
 
-  20128 packages skipped due to time constraints:
+  2 suggestions:
 
-- AusweisApp2
-- CHOWTapeModel
-- DisnixWebService
-- EBTKS
-- EmptyEpsilon
-- Fabric (python38Packages.Fabric)
-- Literate
-- MIDIVisualizer
-- MMA
-- OSCAR
-- ...
+- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
 
-  73 packages built successfully:
+`patchPhase` should not be overridden, use `postPatch` instead.
 
-- asciidoc
-- atk (gnome.atk ,gnome2.atk)
-- cairo (gnome2.cairo)
-- cryptsetup
-- dav1d
-- desktop-file-utils
-- epoxy
-- fontconfig
-- fontforge (fontforge-fonttools ,python38Packages.fontforge)
-- fribidi
-- gd
-- gdk-pixbuf
-- gi-docgen
-- glib (gnome.glib ,gnome2.glib)
-- gobject-introspection (gnome.gobject-introspection)
-- gsettings-desktop-schemas (gnome.gsettings-desktop-schemas)
-- gtk-doc (gnome2.gtkdoc)
-- gnome2.libIDL
-- pango (gnome2.pango)
-- gts
-- harfbuzz
-- json-glib
-- libGL
-- libass
-- libdrm
-- libfido2
-- libglvnd
-- libmicrodns
-- libpsl
-- libsysprof-capture
-- libusb1
-- libvdpau
-- lvm2
-- ninja
-- openssh
-- poppler_data
-- python38Packages.pycairo
-- shared-mime-info
-- systemdMinimal
-- xkeyboard_config (xorg.xkeyboardconfig)
-- xlibsWrapper (xorg.xlibsWrapper)
-- xorg.libICE
-- xorg.libSM
-- xorg.libX11
-- xorg.libXScrnSaver
-- xorg.libXau
-- xorg.libXcomposite
-- xorg.libXcursor
-- xorg.libXdamage
-- xorg.libXdmcp
-- xorg.libXext
-- xorg.libXfixes
-- xorg.libXft
-- xorg.libXi
-- xorg.libXinerama
-- xorg.libXmu
-- xorg.libXpm
-- xorg.libXrandr
-- xorg.libXrender
-- xorg.libXt
-- xorg.libXtst
-- xorg.libXv
-- xorg.libXvMC
-- xorg.libXxf86vm
-- xorg.libxcb
-- xorg.libxshmfence
-- xorg.xcbutil
-- xorg.xcbutilimage
-- xorg.xcbutilkeysyms
-- xorg.xcbutilrenderutil
-- xorg.xcbutilwm
-- xorg.xorgproto
-- zeromq (zeromq4)
+Near pkgs/development/libraries/libfprint-2-tod1-vfs0090/default.nix:16:3:
+```
+   |
+16 |   patchPhase = ''
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/libraries/libfprint-2-tod1-vfs0090/default.nix:27:3:
+```
+   |
+27 |   installPhase = ''
+   |   ^
+```
