@@ -1,33 +1,38 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "Ben Siraphob" <bensiraphob@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trealla: 1.7.65 -> 1.8.74
-Date: Thu, 10 Jun 2021 12:23:57 +0000
-Message-ID: <126474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trealla: 1.7.65 -> 1.8.74
+Date: Thu, 10 Jun 2021 12:23:58 +0000
+Message-ID: <126474.patch.e29b0036219c@nixpkgs.nixlore.dev>
+In-Reply-To: <126474@nixpkgs.nixlore.dev>
+References: <126474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126474/commits/e29b0036219cccfe943304ccc3712dae8d3b7041
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126474
-base-commit: 3f7c764f0eef19e3c850ce2e96a40ef1bbef62af
+ pkgs/development/interpreters/trealla/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/trealla/default.nix b/pkgs/development/interpreters/trealla/default.nix
+index 165251c8c5c3..4321130044cc 100644
+--- a/pkgs/development/interpreters/trealla/default.nix
++++ b/pkgs/development/interpreters/trealla/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "trealla";
+-  version = "1.7.65";
++  version = "1.8.74";
+ 
+   src = fetchFromGitHub {
+     owner = "infradig";
+     repo = "trealla";
+     rev = "v${version}";
+-    sha256 = "sha256-uCDACBwdiCeAwF6IZHz7s5pD83JXTP7jAQDjGld8tt0=";
++    sha256 = "sha256-pg9SfEFUTuyAnhP+Q1vR/QImZuLuRb8NpaOiCEcTFj8=";
+   };
+ 
+   postPatch = ''
