@@ -1,30 +1,67 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libsForQt5.qtstyleplugin-kvantum: mark as broken on qt5 version less than 5.14
-Date: Thu, 10 Jun 2021 13:26:17 +0000
-Message-ID: <126476.patch.fd504b97f39c@nixpkgs.nixlore.dev>
-In-Reply-To: <126476@nixpkgs.nixlore.dev>
-References: <126476@nixpkgs.nixlore.dev>
+Subject: omnisharp-roslyn cannot find Microsoft.Common.props
+Date: Thu, 10 Jun 2021 13:26:34 +0000
+Message-ID: <126477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126476/commits/fd504b97f39c84071a783ce4e47562dc793eddc9
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126477
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qtstyleplugin-kvantum/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+**Describe the bug**
+When running `omnisharp` I get an error that project loading failed due to a missing file:
+```
+{"Event":"log","Body":{"LogLevel":"INFORMATION","Name":"OmniSharp.MSBuild.ProjectManager","Message":"Loading project: /home/felschr/dev/work/project/Api/Api.csproj"},"Seq":147,"Type":"event"}
+{"Event":"log","Body":{"LogLevel":"WARNING","Name":"OmniSharp.MSBuild.ProjectManager","Message":"Failed to load project file '/home/felschr/dev/work/project/Api/Api.csproj'."},"Seq":148,"Type":"event"}
+{"Event":"Error","Body":{"Text":"Microsoft.Build.Exceptions.InvalidProjectFileException: The imported project \"/nix/store/pw1ic8h00a9k2c5j1786ivq7zqrc59cb-omnisharp-roslyn-1.37.8/src/.msbuild/Current/Microsoft.Common.props\" was not found. Confirm that the expression in the Import declaration \"/nix/store/pw1ic8h00a9k2c5j1786ivq7zqrc59cb-omnisharp-roslyn-1.37.8/src/.msbuild/Current/Microsoft.Common.props\" is correct, and that the file exists on disk.  /nix/store/ycw6rph7kyff988mqk56qyf5q7qwidqc-dotnet-core-combined/sdk/5.0.202/Sdks/Microsoft.NET.Sdk/Sdk/Sdk.props\n  at Microsoft.Build.Shared.ProjectErrorUtilities.ThrowInvalidProject (System.String errorSubCategoryResourceName, Microsoft.Build.Shared.IElementLocation elementLocation, System.String resourceName, System.Object[] args) [0x00040] in <9be4d26643704d2e91efa63e9f29e6b0>:0 \n  at Microsoft.Build.Shared.ProjectErrorUtilities.VerifyThrowInvalidProject[T1,T2] (System.Boolean condition, System.String errorSubCategoryResourceName, Microsoft.Build.Shared.IElementLocation elementLocation, System.String resourceName, T1 arg0, T2 arg1) [0x00003] in <9be4d26643704d2e91efa63e9f29e6b0>:0
+```
+The path `/nix/store/pw1ic8h00a9k2c5j1786ivq7zqrc59cb-omnisharp-roslyn-1.37.8/src/.msbuild/Current/Microsoft.Common.props` does not seem to exist on my system.
+There is only one folder in `/nix/store/pw1ic8h00a9k2c5j1786ivq7zqrc59cb-omnisharp-roslyn-1.37.8/src/.msbuild/Current`, which is called `Bin`.
 
-diff --git a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
-index 9cf4bbc3ffdc..80998e6ef19f 100644
---- a/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
-+++ b/pkgs/development/libraries/qtstyleplugin-kvantum/default.nix
-@@ -33,6 +33,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/tsujan/Kvantum";
-     license = licenses.gpl3;
-     platforms = platforms.linux;
-+    broken = lib.versionOlder qtbase.version "5.14";
-     maintainers = [ maintainers.bugworm ];
-   };
- }
+**Expected behavior**
+`omnisharp` should not throw an error and work as expected.
+
+**Additional context**
+`omnisharp.json`:
+```json
+{
+  "MsBuild": {
+    "UseLegacySdkResolver": true,
+    "EnablePackageAutoRestore": true
+  },
+  "FormattingOptions": {
+    "EnableEditorConfigSupport": true
+  },
+  "RoslynExtensionsOptions": {
+    "EnableAnalyzersSupport": true
+  }
+}
+```
+Additionally, I've set the environment variables `DOTNET_ROOT`, `MSBuildSdksPath` & `MSBUILD_EXE_PATH` to the respective paths of my dotnet installation.
+
+**Notify maintainers**
+@tesq0 @ericdallo @corngood
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.12.7, NixOS, 21.11.20210606.fbfb794 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210601_5985b8b`
+ - channels(root): `"nixos-21.11pre291991.ea7d4aa9b82"`
+ - channels(felschr): `"nixpkgs-unstable-21.11pre291991.ea7d4aa9b82"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: omnisharp-roslyn
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/126477
