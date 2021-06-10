@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "timor" <timor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: fix build vs host tool confusion
-Date: Thu, 10 Jun 2021 05:29:25 +0000
-Message-ID: <125668.c858315059@nixpkgs.nixlore.dev>
-In-Reply-To: <125668@nixpkgs.nixlore.dev>
-References: <125668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hunspell-dicts: add Dutch dictionary
+Date: Thu, 10 Jun 2021 06:49:18 +0000
+Message-ID: <125729.r680401775@nixpkgs.nixlore.dev>
+In-Reply-To: <125729@nixpkgs.nixlore.dev>
+References: <125729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125668#issuecomment-858315059
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125729#pullrequestreview-680401775
+X-GitHub-Login: timor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #126442 for `release-21.05`.
+Approved.
+
+Haven't tested it, but looks good to me.
+
+Reviewed-by: timor <timor@users.noreply.github.com>
