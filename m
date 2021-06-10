@@ -1,39 +1,53 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dhcp: Update config.guess in bundled BIND source tree
-Date: Thu, 10 Jun 2021 02:17:24 +0000
-Message-ID: <126434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dhcp: Update config.guess in bundled BIND source tree
+Date: Thu, 10 Jun 2021 02:17:25 +0000
+Message-ID: <126434.patch.a0d2ff602874@nixpkgs.nixlore.dev>
+In-Reply-To: <126434@nixpkgs.nixlore.dev>
+References: <126434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126434/commits/a0d2ff60287492be9e565142a4fc7eb24b57e7cb
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The ISC DHCP source contains a tarball of BIND 9.11.14 which the Makefile will untar and build. The autoconf config files in the tarball (config.guess, config.sub) are outdated, preventing compilation on newer platforms (riscv64).
-
-There is an option to use our own libbind (`--with-libbind`), but the API has changed and the version we are shipping is no longer compatible (I've tried). Resistance is futile - Just accept the ancient tarball of BIND that is also sitting [right in their git repo](https://gitlab.isc.org/isc-projects/dhcp/-/tree/master/bind) :vomiting_face: I never knew this was a thing, and now I can't unsee it.
-
-Tested to build on riscv64 and x86-64.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126434
-base-commit: 31d821c9690b221272800695c8b0ef716cedc0a0
+ pkgs/tools/networking/dhcp/bind-config-files.patch | 13 +++++++++++++
+ pkgs/tools/networking/dhcp/default.nix             |  3 +++
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/tools/networking/dhcp/bind-config-files.patch
+
+diff --git a/pkgs/tools/networking/dhcp/bind-config-files.patch b/pkgs/tools/networking/dhcp/bind-config-files.patch
+new file mode 100644
+index 000000000000..5a69e30fc1b3
+--- /dev/null
++++ b/pkgs/tools/networking/dhcp/bind-config-files.patch
+@@ -0,0 +1,13 @@
++diff --git a/bind/Makefile.in b/bind/Makefile.in
++index 8fe8883f..29d81a94 100644
++--- a/bind/Makefile.in
+++++ b/bind/Makefile.in
++@@ -42,6 +42,8 @@ bind1:
++ 		echo ${bindsrcdir} already unpacked... ;  \
++ 	else                                              \
++ 		gunzip -c bind.tar.gz | tar xf - ;        \
+++		cp ../config.guess bind*/config.guess; \
+++		cp ../config.sub bind*/config.sub; \
++ 	fi
++ 
++ # Configure the libraries
+diff --git a/pkgs/tools/networking/dhcp/default.nix b/pkgs/tools/networking/dhcp/default.nix
+index 5a531bddcaff..a1b43f7bb5fc 100644
+--- a/pkgs/tools/networking/dhcp/default.nix
++++ b/pkgs/tools/networking/dhcp/default.nix
+@@ -32,6 +32,9 @@ stdenv.mkDerivation rec {
+         url = "https://gitlab.isc.org/isc-projects/dhcp/-/commit/46d101b97c5a3b19a3f63f7b60e5f88994a64e22.patch";
+         sha256 = "1y3nsmqjzcg4bhp1xmqp47v7rkl3bpcildkx6mlrg255yvxapmdp";
+       })
++
++      # Update config.guess in bundled BIND
++      ./bind-config-files.patch
+     ];
+ 
+   nativeBuildInputs = [ perl makeWrapper ];
