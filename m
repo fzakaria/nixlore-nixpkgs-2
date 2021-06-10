@@ -1,34 +1,35 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "Leo Maroni" <git@em0lar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Init vikunja package and module
-Date: Thu, 10 Jun 2021 19:48:54 +0000
-Message-ID: <126531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] maintainers: add em0lar
+Date: Thu, 10 Jun 2021 19:48:55 +0000
+Message-ID: <126531.patch.2f3ff0fbe0b4@nixpkgs.nixlore.dev>
+In-Reply-To: <126531@nixpkgs.nixlore.dev>
+References: <126531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531/commits/2f3ff0fbe0b455b3b2a3d7980b9a8c01f99b184b
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add support for the [vikunja to-do list app](https://vikunja.io).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126531
-base-commit: 90ed9067973005ffda05884af4514884cc5ab691
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5cff742efe9d..182bf534df5e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -3093,6 +3093,12 @@
+     githubId = 57923898;
+     name = "Elyhaka";
+   };
++  em0lar = {
++    email = "nix@em0lar.dev";
++    github = "em0lar";
++    githubId = 11006031;
++    name = "Leo Maroni";
++  };
+   emmanuelrosa = {
+     email = "emmanuel_rosa@aol.com";
+     github = "emmanuelrosa";
