@@ -1,36 +1,49 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cvs-fast-export: 1.56 -> 1.57
-Date: Thu, 10 Jun 2021 14:10:15 +0000
-Message-ID: <126484.patch.cf1f499e7e3d@nixpkgs.nixlore.dev>
-In-Reply-To: <126484@nixpkgs.nixlore.dev>
-References: <126484@nixpkgs.nixlore.dev>
+Subject: Whatsapp for linux missing glib-networking
+Date: Thu, 10 Jun 2021 14:12:43 +0000
+Message-ID: <126485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126484/commits/cf1f499e7e3d4da1365ba052c6fc7a7c936ba4a3
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126485
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/cvs-fast-export/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+**Describe the bug**
+Whatsapp for linux shows a blank page stating "TLS/SSL support not available; install glib-networking"
 
-diff --git a/pkgs/applications/version-management/cvs-fast-export/default.nix b/pkgs/applications/version-management/cvs-fast-export/default.nix
-index 3aee0adc6eb6..a14af17c01c5 100644
---- a/pkgs/applications/version-management/cvs-fast-export/default.nix
-+++ b/pkgs/applications/version-management/cvs-fast-export/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "cvs-fast-export";
--  version = "1.56";
-+  version = "1.57";
- 
-   src = fetchurl {
-     url = "http://www.catb.org/~esr/cvs-fast-export/cvs-fast-export-${version}.tar.gz";
--    sha256 = "sha256-TB/m7kd91+PyAkGdFCCgeb9pQh0kacq0QuTZa8f9CxU=";
-+    sha256 = "0y1fzsicga19nsarpmn2ms69sq26b2d3d8a1169qbqz1kzr0jji8";
-   };
- 
-   strictDeps = true;
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install whatsapp for linux
+2. Launch it
+
+**Screenshots**
+![Screenshot from 2021-06-10 10-04-44](https://user-images.githubusercontent.com/53281855/121539037-4baf6380-c9d3-11eb-9ed5-fedf51fa59b5.png)
+
+**Additional context**
+I installed the package using `nox` however, I doubt that has anything to do with the problem
+
+**Notify maintainers**
+@wandersoncferreira 
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.40, NixOS, 21.05.876.60cce7e5e1f (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.12`
+ - channels(root): `"nixos-21.05.876.60cce7e5e1f"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/126485
