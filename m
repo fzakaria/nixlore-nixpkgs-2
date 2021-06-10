@@ -1,2009 +1,931 @@
 From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] alsa-project: a small refactor
-Date: Thu, 10 Jun 2021 04:20:49 +0000
-Message-ID: <126440.patch.7f7f2ef93a60@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] Change all alsaLib references to alsa-lib
+Date: Thu, 10 Jun 2021 04:20:50 +0000
+Message-ID: <126440.patch.e9e5f5f84ded@nixpkgs.nixlore.dev>
 In-Reply-To: <126440@nixpkgs.nixlore.dev>
 References: <126440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126440/commits/7f7f2ef93a601eca84a0958f3b76d2b3f9db3391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126440/commits/e9e5f5f84dedea81605e493ea6cec41275a9a8fd
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now, all ALSA projects reside in a dedicated directory, namely,
-pkgs/os-specific/linux/alsa-project/
 ---
- .../linux/alsa-firmware/cross.patch           | 347 ------------------
- .../linux/alsa-firmware/default.nix           |  36 --
- .../alsa-lib/alsa-plugin-conf-multilib.patch  | 232 ------------
- pkgs/os-specific/linux/alsa-lib/default.nix   |  50 ---
- pkgs/os-specific/linux/alsa-oss/default.nix   |  31 --
- .../linux/alsa-plugins/default.nix            |  27 --
- .../linux/alsa-plugins/wrapper.nix            |   4 -
- .../alsa-project/alsa-firmware/cross.patch    | 347 ++++++++++++++++++
- .../alsa-project/alsa-firmware/default.nix    |  36 ++
- .../alsa-lib/alsa-plugin-conf-multilib.patch  | 232 ++++++++++++
- .../linux/alsa-project/alsa-lib/default.nix   |  50 +++
- .../linux/alsa-project/alsa-oss/default.nix   |  31 ++
- .../alsa-project/alsa-plugins/default.nix     |  27 ++
- .../alsa-project/alsa-plugins/wrapper.nix     |   4 +
- .../linux/alsa-project/alsa-tools/default.nix |  54 +++
- .../alsa-topology-conf/default.nix            |  36 ++
- .../alsa-project/alsa-ucm-conf/default.nix    |  36 ++
- .../linux/alsa-project/alsa-utils/default.nix |  35 ++
- pkgs/os-specific/linux/alsa-tools/default.nix |  54 ---
- .../linux/alsa-topology-conf/default.nix      |  36 --
- .../linux/alsa-ucm-conf/default.nix           |  36 --
- pkgs/os-specific/linux/alsa-utils/default.nix |  35 --
- pkgs/top-level/all-packages.nix               |  26 +-
- 23 files changed, 897 insertions(+), 905 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/alsa-firmware/cross.patch
- delete mode 100644 pkgs/os-specific/linux/alsa-firmware/default.nix
- delete mode 100644 pkgs/os-specific/linux/alsa-lib/alsa-plugin-conf-multilib.patch
- delete mode 100644 pkgs/os-specific/linux/alsa-lib/default.nix
- delete mode 100644 pkgs/os-specific/linux/alsa-oss/default.nix
- delete mode 100644 pkgs/os-specific/linux/alsa-plugins/default.nix
- delete mode 100644 pkgs/os-specific/linux/alsa-plugins/wrapper.nix
- create mode 100644 pkgs/os-specific/linux/alsa-project/alsa-firmware/cross.patch
- create mode 100644 pkgs/os-specific/linux/alsa-project/alsa-firmware/default.nix
- create mode 100644 pkgs/os-specific/linux/alsa-project/alsa-lib/alsa-plugin-conf-multilib.patch
- create mode 100644 pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix
- create mode 100644 pkgs/os-specific/linux/alsa-project/alsa-oss/default.nix
- create mode 100644 pkgs/os-specific/linux/alsa-project/alsa-plugins/default.nix
- create mode 100644 pkgs/os-specific/linux/alsa-project/alsa-plugins/wrapper.nix
- create mode 100644 pkgs/os-specific/linux/alsa-project/alsa-tools/default.nix
- create mode 100644 pkgs/os-specific/linux/alsa-project/alsa-topology-conf/default.nix
- create mode 100644 pkgs/os-specific/linux/alsa-project/alsa-ucm-conf/default.nix
- create mode 100644 pkgs/os-specific/linux/alsa-project/alsa-utils/default.nix
- delete mode 100644 pkgs/os-specific/linux/alsa-tools/default.nix
- delete mode 100644 pkgs/os-specific/linux/alsa-topology-conf/default.nix
- delete mode 100644 pkgs/os-specific/linux/alsa-ucm-conf/default.nix
- delete mode 100644 pkgs/os-specific/linux/alsa-utils/default.nix
+ .../audio/CHOWTapeModel/default.nix           |  4 +-
+ pkgs/applications/audio/a2jmidid/default.nix  |  4 +-
+ pkgs/applications/audio/adlplug/default.nix   |  4 +-
+ pkgs/applications/audio/aeolus/default.nix    |  4 +-
+ .../audio/aj-snapshot/default.nix             |  4 +-
+ pkgs/applications/audio/ams/default.nix       |  4 +-
+ pkgs/applications/audio/ardour/5.nix          |  4 +-
+ pkgs/applications/audio/ardour/default.nix    |  4 +-
+ pkgs/applications/audio/audacious/default.nix |  4 +-
+ pkgs/applications/audio/audacity/default.nix  |  4 +-
+ .../audio/bitwig-studio/bitwig-studio1.nix    |  4 +-
+ .../audio/bitwig-studio/bitwig-studio3.nix    |  4 +-
+ pkgs/applications/audio/bristol/default.nix   |  4 +-
+ .../applications/audio/callaudiod/default.nix |  4 +-
+ pkgs/applications/audio/carla/default.nix     |  4 +-
+ pkgs/applications/audio/cava/default.nix      |  4 +-
+ pkgs/applications/audio/chuck/default.nix     |  4 +-
+ .../applications/audio/clementine/default.nix |  4 +-
+ pkgs/applications/audio/cmus/default.nix      |  4 +-
+ pkgs/applications/audio/csound/default.nix    |  4 +-
+ pkgs/applications/audio/deadbeef/default.nix  |  6 +--
+ pkgs/applications/audio/diopser/default.nix   |  4 +-
+ pkgs/applications/audio/distrho/default.nix   |  4 +-
+ pkgs/applications/audio/drumgizmo/default.nix |  4 +-
+ pkgs/applications/audio/drumkv1/default.nix   |  4 +-
+ pkgs/applications/audio/ecasound/default.nix  |  4 +-
+ pkgs/applications/audio/eflite/default.nix    |  4 +-
+ .../audio/ensemble-chorus/default.nix         |  4 +-
+ pkgs/applications/audio/faust/faust2alqt.nix  |  4 +-
+ pkgs/applications/audio/faust/faust2alsa.nix  |  4 +-
+ pkgs/applications/audio/faust/faust2jack.nix  |  4 +-
+ pkgs/applications/audio/faust/faust2jaqt.nix  |  4 +-
+ pkgs/applications/audio/faust/faustlive.nix   |  4 +-
+ .../applications/audio/fluidsynth/default.nix |  4 +-
+ pkgs/applications/audio/fmit/default.nix      |  6 +--
+ .../audio/freewheeling/default.nix            |  4 +-
+ pkgs/applications/audio/ft2-clone/default.nix |  4 +-
+ pkgs/applications/audio/giada/default.nix     |  4 +-
+ .../default.nix                               |  4 +-
+ .../applications/audio/grandorgue/default.nix |  4 +-
+ pkgs/applications/audio/gwc/default.nix       |  4 +-
+ .../audio/helio-workstation/default.nix       |  4 +-
+ pkgs/applications/audio/helm/default.nix      |  4 +-
+ .../audio/hybridreverb2/default.nix           |  4 +-
+ pkgs/applications/audio/hydrogen/0.nix        |  4 +-
+ pkgs/applications/audio/hydrogen/default.nix  |  4 +-
+ pkgs/applications/audio/iannix/default.nix    |  4 +-
+ .../audio/industrializer/default.nix          |  4 +-
+ pkgs/applications/audio/jaaa/default.nix      |  4 +-
+ pkgs/applications/audio/jack-rack/default.nix |  4 +-
+ pkgs/applications/audio/jackmix/default.nix   |  4 +-
+ pkgs/applications/audio/japa/default.nix      |  4 +-
+ .../applications/audio/kmetronome/default.nix |  4 +-
+ pkgs/applications/audio/lash/default.nix      |  4 +-
+ pkgs/applications/audio/librespot/default.nix |  4 +-
+ pkgs/applications/audio/lingot/default.nix    |  4 +-
+ .../audio/linuxsampler/default.nix            |  4 +-
+ pkgs/applications/audio/lmms/default.nix      |  4 +-
+ pkgs/applications/audio/mamba/default.nix     |  4 +-
+ .../applications/audio/mhwaveedit/default.nix |  4 +-
+ pkgs/applications/audio/mid2key/default.nix   |  4 +-
+ pkgs/applications/audio/midas/generic.nix     |  4 +-
+ .../audio/milkytracker/default.nix            |  4 +-
+ pkgs/applications/audio/mimic/default.nix     |  4 +-
+ .../audio/miniaudicle/default.nix             |  4 +-
+ pkgs/applications/audio/moc/default.nix       |  4 +-
+ pkgs/applications/audio/mpg123/default.nix    |  4 +-
+ pkgs/applications/audio/mpg321/default.nix    |  4 +-
+ pkgs/applications/audio/munt/default.nix      |  4 +-
+ pkgs/applications/audio/muse/default.nix      |  4 +-
+ pkgs/applications/audio/musescore/default.nix |  4 +-
+ pkgs/applications/audio/musikcube/default.nix |  4 +-
+ pkgs/applications/audio/ncspot/default.nix    |  4 +-
+ .../audio/netease-music-tui/default.nix       |  4 +-
+ pkgs/applications/audio/nootka/default.nix    |  4 +-
+ pkgs/applications/audio/nootka/unstable.nix   |  4 +-
+ pkgs/applications/audio/ocenaudio/default.nix |  4 +-
+ pkgs/applications/audio/osmid/default.nix     |  4 +-
+ pkgs/applications/audio/padthv1/default.nix   |  4 +-
+ pkgs/applications/audio/patchage/default.nix  |  4 +-
+ pkgs/applications/audio/petrifoo/default.nix  |  4 +-
+ .../audio/pianobooster/default.nix            |  4 +-
+ pkgs/applications/audio/picoloop/default.nix  |  4 +-
+ pkgs/applications/audio/pmidi/default.nix     |  4 +-
+ pkgs/applications/audio/polyphone/default.nix |  4 +-
+ pkgs/applications/audio/praat/default.nix     |  4 +-
+ pkgs/applications/audio/pt2-clone/default.nix |  4 +-
+ pkgs/applications/audio/puredata/default.nix  |  4 +-
+ pkgs/applications/audio/qjackctl/default.nix  |  4 +-
+ pkgs/applications/audio/qmidiarp/default.nix  |  4 +-
+ pkgs/applications/audio/qmidinet/default.nix  |  4 +-
+ .../applications/audio/qmidiroute/default.nix |  4 +-
+ pkgs/applications/audio/qmmp/default.nix      |  4 +-
+ pkgs/applications/audio/qsynth/default.nix    |  4 +-
+ pkgs/applications/audio/qtractor/default.nix  |  4 +-
+ pkgs/applications/audio/rakarrack/default.nix |  4 +-
+ pkgs/applications/audio/reaper/default.nix    |  4 +-
+ pkgs/applications/audio/renoise/default.nix   |  4 +-
+ .../applications/audio/rosegarden/default.nix |  4 +-
+ pkgs/applications/audio/rymcast/default.nix   |  4 +-
+ pkgs/applications/audio/samplv1/default.nix   |  4 +-
+ .../audio/schismtracker/default.nix           |  4 +-
+ pkgs/applications/audio/scream/default.nix    |  4 +-
+ pkgs/applications/audio/seq24/default.nix     |  4 +-
+ pkgs/applications/audio/seq66/default.nix     |  4 +-
+ pkgs/applications/audio/setbfree/default.nix  |  4 +-
+ pkgs/applications/audio/sidplayfp/default.nix |  4 +-
+ pkgs/applications/audio/snapcast/default.nix  |  4 +-
+ pkgs/applications/audio/snd/default.nix       |  4 +-
+ pkgs/applications/audio/sndpeek/default.nix   |  4 +-
+ pkgs/applications/audio/songrec/default.nix   |  4 +-
+ .../audio/sonic-lineup/default.nix            |  4 +-
+ .../audio/sonic-visualiser/default.nix        |  4 +-
+ .../audio/sooperlooper/default.nix            |  4 +-
+ .../audio/soundtracker/default.nix            |  4 +-
+ pkgs/applications/audio/spot/default.nix      |  4 +-
+ pkgs/applications/audio/spotify/default.nix   |  4 +-
+ pkgs/applications/audio/spotifyd/default.nix  |  4 +-
+ .../audio/squeezelite/default.nix             |  4 +-
+ pkgs/applications/audio/stochas/default.nix   |  4 +-
+ .../applications/audio/strawberry/default.nix |  4 +-
+ pkgs/applications/audio/sunvox/default.nix    |  4 +-
+ pkgs/applications/audio/synthv1/default.nix   |  4 +-
+ pkgs/applications/audio/tony/default.nix      |  4 +-
+ .../applications/audio/transcribe/default.nix |  4 +-
+ pkgs/applications/audio/traverso/default.nix  |  4 +-
+ pkgs/applications/audio/tunefish/default.nix  |  4 +-
+ pkgs/applications/audio/vcv-rack/default.nix  |  4 +-
+ .../audio/virtual-ans/default.nix             |  4 +-
+ pkgs/applications/audio/vkeybd/default.nix    |  4 +-
+ pkgs/applications/audio/xmp/default.nix       |  4 +-
+ .../audio/xsynth-dssi/default.nix             |  4 +-
+ pkgs/applications/audio/yoshimi/default.nix   |  4 +-
+ .../audio/zita-ajbridge/default.nix           |  4 +-
+ .../audio/zynaddsubfx/default.nix             |  4 +-
+ .../blockchains/exodus/default.nix            |  4 +-
+ .../blockchains/parity-ui/env.nix             |  4 +-
+ .../editors/android-studio/common.nix         |  4 +-
+ pkgs/applications/editors/atom/env.nix        |  4 +-
+ .../editors/bonzomatic/default.nix            |  6 +--
+ pkgs/applications/editors/emacs/generic.nix   |  4 +-
+ .../editors/kodestudio/default.nix            |  4 +-
+ .../editors/lighttable/default.nix            |  4 +-
+ .../editors/music/tuxguitar/default.nix       |  4 +-
+ .../applications/graphics/avocode/default.nix |  4 +-
+ pkgs/applications/graphics/drawio/default.nix |  4 +-
+ pkgs/applications/graphics/fluxus/default.nix |  6 +--
+ .../graphics/foxotron/default.nix             |  4 +-
+ .../graphics/kodelife/default.nix             |  4 +-
+ .../graphics/openboard/default.nix            |  4 +-
+ pkgs/applications/graphics/pencil/default.nix |  4 +-
+ pkgs/applications/kde/kmix.nix                |  4 +-
+ pkgs/applications/kde/kwave.nix               |  4 +-
+ .../misc/1password-gui/default.nix            |  4 +-
+ pkgs/applications/misc/airtame/default.nix    |  4 +-
+ pkgs/applications/misc/audio/sox/default.nix  |  4 +-
+ pkgs/applications/misc/authy/default.nix      |  4 +-
+ pkgs/applications/misc/free42/default.nix     |  4 +-
+ pkgs/applications/misc/houdini/runtime.nix    |  4 +-
+ pkgs/applications/misc/lutris/fhsenv.nix      |  2 +-
+ .../misc/moonlight-embedded/default.nix       |  4 +-
+ .../misc/moonlight-qt/default.nix             |  4 +-
+ .../misc/polar-bookshelf/default.nix          |  4 +-
+ pkgs/applications/misc/polybar/default.nix    |  4 +-
+ pkgs/applications/misc/qlcplus/default.nix    |  4 +-
+ pkgs/applications/misc/sampler/default.nix    |  4 +-
+ pkgs/applications/misc/upwork/default.nix     |  4 +-
+ pkgs/applications/misc/yambar/default.nix     |  4 +-
+ .../networking/appgate-sdp/default.nix        |  4 +-
+ .../networking/browsers/brave/default.nix     |  4 +-
+ .../networking/browsers/chromium/common.nix   |  6 +--
+ .../browsers/firefox-bin/default.nix          |  4 +-
+ .../networking/browsers/firefox/common.nix    |  4 +-
+ .../networking/browsers/firefox/wrapper.nix   |  6 +--
+ .../browsers/google-chrome/default.nix        |  4 +-
+ .../networking/browsers/opera/default.nix     |  4 +-
+ .../networking/browsers/palemoon/default.nix  |  4 +-
+ .../networking/browsers/vivaldi/default.nix   |  4 +-
+ .../browsers/webbrowser/default.nix           |  4 +-
+ .../networking/hpmyroom/default.nix           |  4 +-
+ .../instant-messengers/baresip/default.nix    |  4 +-
+ .../instant-messengers/bluejeans/default.nix  |  4 +-
+ .../instant-messengers/discord/base.nix       |  6 +--
+ .../instant-messengers/franz/generic.nix      |  4 +-
+ .../instant-messengers/gitter/default.nix     |  4 +-
+ .../instant-messengers/hipchat/default.nix    |  4 +-
+ .../instant-messengers/jitsi/default.nix      |  4 +-
+ .../mattermost-desktop/default.nix            |  4 +-
+ .../ring-daemon/default.nix                   |  4 +-
+ .../instant-messengers/ripcord/default.nix    |  4 +-
+ .../instant-messengers/seren/default.nix      |  4 +-
+ .../signal-desktop/default.nix                |  4 +-
+ .../skypeforlinux/default.nix                 |  4 +-
+ .../instant-messengers/slack/default.nix      |  4 +-
+ .../instant-messengers/stride/default.nix     |  4 +-
+ .../instant-messengers/teamspeak/client.nix   |  4 +-
+ .../telegram/kotatogram-desktop/default.nix   |  4 +-
+ .../telegram/tdesktop/default.nix             |  4 +-
+ .../telegram/tdesktop/tg_owt.nix              |  4 +-
+ .../instant-messengers/twinkle/default.nix    |  4 +-
+ .../instant-messengers/viber/default.nix      |  4 +-
+ .../vk-messenger/default.nix                  |  4 +-
+ .../instant-messengers/wavebox/default.nix    |  4 +-
+ .../instant-messengers/zoom-us/default.nix    |  4 +-
+ pkgs/applications/networking/insync/v3.nix    |  4 +-
+ .../mailreaders/mailspring/default.nix        |  4 +-
+ .../mailreaders/thunderbird-bin/default.nix   |  4 +-
+ .../mailreaders/thunderbird/default.nix       |  4 +-
+ .../networking/mullvad-vpn/default.nix        |  4 +-
+ .../networking/mumble/default.nix             |  4 +-
+ .../networking/pcloud/default.nix             |  4 +-
+ .../applications/networking/pjsip/default.nix |  4 +-
+ .../remote/citrix-workspace/generic.nix       |  4 +-
+ .../networking/remote/freerdp/default.nix     |  4 +-
+ pkgs/applications/office/jabref/default.nix   |  4 +-
+ pkgs/applications/office/mendeley/default.nix |  4 +-
+ .../office/onlyoffice-bin/default.nix         |  4 +-
+ .../applications/office/wpsoffice/default.nix |  4 +-
+ pkgs/applications/radio/direwolf/default.nix  |  4 +-
+ pkgs/applications/radio/fldigi/default.nix    |  4 +-
+ pkgs/applications/radio/gnuradio/3.7.nix      |  4 +-
+ pkgs/applications/radio/gnuradio/3.8.nix      |  4 +-
+ pkgs/applications/radio/gnuradio/default.nix  |  4 +-
+ pkgs/applications/radio/gqrx/default.nix      |  4 +-
+ pkgs/applications/radio/minimodem/default.nix |  4 +-
+ pkgs/applications/radio/pothos/default.nix    |  4 +-
+ pkgs/applications/radio/qsstv/default.nix     |  4 +-
+ pkgs/applications/radio/quisk/default.nix     |  4 +-
+ .../applications/radio/soapyaudio/default.nix |  4 +-
+ .../applications/radio/soundmodem/default.nix |  4 +-
+ pkgs/applications/radio/svxlink/default.nix   |  4 +-
+ pkgs/applications/radio/unixcw/default.nix    |  4 +-
+ .../electronics/dsview/libsigrok4dsl.nix      |  4 +-
+ .../science/electronics/eagle/eagle.nix       |  6 +--
+ .../science/math/mathematica/10.nix           |  4 +-
+ .../science/math/mathematica/11.nix           |  4 +-
+ .../science/math/mathematica/9.nix            |  4 +-
+ .../science/math/mathematica/default.nix      |  4 +-
+ .../science/robotics/apmplanner2/default.nix  |  4 +-
+ .../terminal-emulators/hyper/default.nix      |  4 +-
+ .../terminal-emulators/terminus/default.nix   |  4 +-
+ .../version-management/gitkraken/default.nix  |  4 +-
+ pkgs/applications/video/aegisub/default.nix   |  6 +--
+ pkgs/applications/video/avidemux/default.nix  |  4 +-
+ pkgs/applications/video/cinelerra/default.nix |  4 +-
+ .../video/clickshare-csc1/default.nix         |  4 +-
+ pkgs/applications/video/droidcam/default.nix  |  4 +-
+ pkgs/applications/video/kodi/unwrapped.nix    |  4 +-
+ .../applications/video/lightworks/default.nix |  4 +-
+ pkgs/applications/video/mplayer/default.nix   |  6 +--
+ pkgs/applications/video/mpv/default.nix       |  6 +--
+ pkgs/applications/video/mythtv/default.nix    |  4 +-
+ .../applications/video/obs-studio/default.nix |  4 +-
+ .../video/openshot-qt/libopenshot-audio.nix   |  4 +-
+ pkgs/applications/video/qmplay2/default.nix   |  4 +-
+ .../video/simplescreenrecorder/default.nix    |  4 +-
+ .../video/streamlink-twitch-gui/bin.nix       |  4 +-
+ pkgs/applications/video/vdr/plugins.nix       |  4 +-
+ pkgs/applications/video/vlc/default.nix       |  4 +-
+ .../applications/video/vokoscreen/default.nix |  4 +-
+ pkgs/applications/video/webcamoid/default.nix |  4 +-
+ .../video/webtorrent_desktop/default.nix      |  4 +-
+ pkgs/applications/video/wxcam/default.nix     |  4 +-
+ pkgs/applications/video/xawtv/default.nix     |  4 +-
+ .../virtualization/qemu/default.nix           |  4 +-
+ .../virtualization/spice-vdagent/default.nix  |  4 +-
+ .../virtualization/virtualbox/default.nix     |  6 +--
+ pkgs/applications/virtualization/xen/4.10.nix |  4 +-
+ .../window-managers/i3/status.nix             |  4 +-
+ .../window-managers/wayfire/wf-shell.nix      |  4 +-
+ .../windowmaker/dockapps/AlsaMixer-app.nix    |  4 +-
+ .../window-managers/yabar/build.nix           |  4 +-
+ pkgs/build-support/appimage/default.nix       |  2 +-
+ pkgs/desktops/enlightenment/efl/default.nix   |  4 +-
+ .../enlightenment/enlightenment/default.nix   |  4 +-
+ .../core/gnome-settings-daemon/default.nix    |  4 +-
+ pkgs/desktops/lxde/core/lxpanel/default.nix   |  4 +-
+ pkgs/desktops/lxqt/lxqt-panel/default.nix     |  4 +-
+ pkgs/desktops/mate/libmatemixer/default.nix   |  4 +-
+ .../elementary-settings-daemon/default.nix    |  4 +-
+ .../adoptopenjdk-bin/jdk-linux-base.nix       |  4 +-
+ .../compilers/cudatoolkit/common.nix          |  4 +-
+ .../development/compilers/flutter/flutter.nix |  4 +-
+ .../compilers/graalvm/community-edition.nix   |  4 +-
+ .../compilers/graalvm/enterprise-edition.nix  |  4 +-
+ pkgs/development/compilers/openjdk/11.nix     |  4 +-
+ pkgs/development/compilers/openjdk/12.nix     |  4 +-
+ pkgs/development/compilers/openjdk/13.nix     |  4 +-
+ pkgs/development/compilers/openjdk/14.nix     |  4 +-
+ pkgs/development/compilers/openjdk/15.nix     |  4 +-
+ pkgs/development/compilers/openjdk/16.nix     |  4 +-
+ pkgs/development/compilers/openjdk/8.nix      |  4 +-
+ .../compilers/openjdk/openjfx/11.nix          |  4 +-
+ .../compilers/openjdk/openjfx/15.nix          |  4 +-
+ .../compilers/oraclejdk/jdk-linux-base.nix    |  4 +-
+ .../compilers/oraclejdk/jdk11-linux.nix       |  4 +-
+ .../compilers/oraclejdk/jdk14-linux.nix       |  4 +-
+ pkgs/development/compilers/zulu/8.nix         |  4 +-
+ pkgs/development/compilers/zulu/default.nix   |  4 +-
+ .../haskell-modules/hackage-packages.nix      | 50 +++++++++----------
+ .../interpreters/python/conda/default.nix     |  2 +-
+ .../interpreters/supercollider/default.nix    |  4 +-
+ pkgs/development/libraries/SDL/default.nix    |  6 +--
+ pkgs/development/libraries/SDL2/default.nix   |  6 +--
+ pkgs/development/libraries/allegro/5.nix      |  4 +-
+ .../development/libraries/allegro/default.nix |  4 +-
+ pkgs/development/libraries/aubio/default.nix  |  4 +-
+ .../libraries/audio/rtaudio/default.nix       |  4 +-
+ .../libraries/audio/rtmidi/default.nix        |  4 +-
+ .../audio/zita-alsa-pcmi/default.nix          |  4 +-
+ .../libraries/audiofile/default.nix           |  4 +-
+ .../development/libraries/clanlib/default.nix |  4 +-
+ .../libraries/drumstick/default.nix           |  4 +-
+ pkgs/development/libraries/dssi/default.nix   |  4 +-
+ .../libraries/ffmpeg-full/default.nix         |  4 +-
+ pkgs/development/libraries/ffmpeg/generic.nix |  4 +-
+ pkgs/development/libraries/flite/default.nix  |  4 +-
+ .../libraries/gstreamer/base/default.nix      |  4 +-
+ pkgs/development/libraries/libao/default.nix  |  4 +-
+ .../libraries/libcanberra/default.nix         |  4 +-
+ pkgs/development/libraries/libcef/default.nix |  4 +-
+ .../libraries/libmikmod/default.nix           |  4 +-
+ .../development/libraries/libqtav/default.nix |  4 +-
+ .../libraries/libsoundio/default.nix          |  4 +-
+ .../libraries/libspotify/default.nix          |  4 +-
+ .../libraries/libtgvoip/default.nix           |  4 +-
+ pkgs/development/libraries/lirc/default.nix   |  4 +-
+ .../libraries/mediastreamer/default.nix       |  4 +-
+ .../libraries/openal-soft/default.nix         |  6 +--
+ .../libraries/pcaudiolib/default.nix          |  4 +-
+ pkgs/development/libraries/pipewire/0.2.nix   |  4 +-
+ .../libraries/pipewire/default.nix            |  4 +-
+ .../libraries/portaudio/default.nix           |  6 +--
+ .../libraries/portmidi/default.nix            |  4 +-
+ .../libraries/qt-4.x/4.8/default.nix          |  2 +-
+ .../libraries/qt-5/modules/qtmultimedia.nix   |  4 +-
+ .../libraries/qt-5/modules/qtwebengine.nix    |  4 +-
+ pkgs/development/libraries/raylib/default.nix |  6 +--
+ pkgs/development/libraries/snack/default.nix  |  2 +-
+ .../libraries/speech-tools/default.nix        |  4 +-
+ .../development/libraries/speechd/default.nix |  4 +-
+ pkgs/development/libraries/spice/default.nix  |  4 +-
+ .../libraries/wildmidi/default.nix            |  4 +-
+ .../libraries/xine-lib/default.nix            |  4 +-
+ .../mobile/androidenv/emulator.nix            |  2 +-
+ .../octave-modules/audio/default.nix          |  6 +--
+ pkgs/development/pharo/vm/build-vm-legacy.nix |  6 +--
+ pkgs/development/pharo/vm/build-vm.nix        |  6 +--
+ pkgs/development/pharo/vm/vms.nix             |  2 +-
+ .../python-modules/py-desmume/default.nix     |  4 +-
+ .../python-modules/python-rtmidi/default.nix  |  4 +-
+ .../python-modules/rtmidi-python/default.nix  |  4 +-
+ .../python-modules/simpleaudio/default.nix    |  4 +-
+ .../python-modules/sipsimple/default.nix      |  2 +-
+ .../tools/analysis/codeql/default.nix         |  4 +-
+ pkgs/development/tools/godot/default.nix      |  4 +-
+ pkgs/development/tools/node-webkit/nw12.nix   |  4 +-
+ pkgs/development/tools/nwjs/default.nix       |  4 +-
+ .../tools/react-native-debugger/default.nix   |  4 +-
+ pkgs/development/tools/thrust/default.nix     |  4 +-
+ pkgs/development/tools/unity3d/default.nix    |  4 +-
+ pkgs/development/tools/unityhub/default.nix   |  2 +-
+ pkgs/development/web/cypress/default.nix      |  4 +-
+ pkgs/development/web/insomnia/default.nix     |  4 +-
+ pkgs/development/web/postman/default.nix      |  4 +-
+ pkgs/games/adom/default.nix                   |  4 +-
+ pkgs/games/amoeba/default.nix                 |  4 +-
+ pkgs/games/clonehero/default.nix              |  4 +-
+ pkgs/games/eduke32/default.nix                |  4 +-
+ pkgs/games/factorio/default.nix               |  4 +-
+ pkgs/games/gambatte/default.nix               |  4 +-
+ pkgs/games/ivan/default.nix                   |  4 +-
+ pkgs/games/methane/default.nix                |  4 +-
+ pkgs/games/mindustry/default.nix              |  4 +-
+ pkgs/games/minecraft/default.nix              |  6 +--
+ pkgs/games/nexuiz/default.nix                 |  4 +-
+ pkgs/games/oh-my-git/default.nix              |  4 +-
+ pkgs/games/opendune/default.nix               |  6 +--
+ pkgs/games/osu-lazer/default.nix              |  4 +-
+ pkgs/games/planetaryannihilation/default.nix  |  4 +-
+ pkgs/games/quake3/quake3e/default.nix         |  6 +--
+ pkgs/games/residualvm/default.nix             |  4 +-
+ pkgs/games/scummvm/default.nix                |  4 +-
+ .../games/shticker-book-unwritten/default.nix |  2 +-
+ pkgs/games/steam/fhsenv.nix                   |  2 +-
+ pkgs/games/steam/runtime-wrapped.nix          |  2 +-
+ pkgs/games/stepmania/default.nix              |  4 +-
+ pkgs/games/teeworlds/default.nix              |  4 +-
+ pkgs/games/vessel/default.nix                 |  4 +-
+ pkgs/games/xonotic/default.nix                |  4 +-
+ pkgs/games/zandronum/fmod.nix                 |  4 +-
+ pkgs/misc/apulse/default.nix                  |  4 +-
+ pkgs/misc/emulators/atari++/default.nix       |  4 +-
+ pkgs/misc/emulators/desmume/default.nix       |  4 +-
+ pkgs/misc/emulators/dolphin-emu/master.nix    |  4 +-
+ .../emulators/emulationstation/default.nix    |  4 +-
+ pkgs/misc/emulators/epsxe/default.nix         |  4 +-
+ pkgs/misc/emulators/higan/default.nix         |  4 +-
+ pkgs/misc/emulators/kega-fusion/default.nix   |  4 +-
+ pkgs/misc/emulators/mame/default.nix          |  4 +-
+ pkgs/misc/emulators/mednafen/default.nix      |  4 +-
+ pkgs/misc/emulators/nestopia/default.nix      |  4 +-
+ pkgs/misc/emulators/openmsx/default.nix       |  4 +-
+ pkgs/misc/emulators/pcem/default.nix          |  4 +-
+ pkgs/misc/emulators/pcsx2/default.nix         |  4 +-
+ pkgs/misc/emulators/punes/default.nix         |  4 +-
+ pkgs/misc/emulators/reicast/default.nix       |  4 +-
+ pkgs/misc/emulators/retroarch/cores.nix       |  8 +--
+ pkgs/misc/emulators/retroarch/default.nix     |  4 +-
+ pkgs/misc/emulators/rpcs3/default.nix         |  4 +-
+ pkgs/misc/emulators/ruffle/default.nix        |  4 +-
+ pkgs/misc/emulators/uae/default.nix           |  4 +-
+ pkgs/misc/emulators/vice/default.nix          |  4 +-
+ pkgs/misc/emulators/wine/base.nix             |  2 +-
+ pkgs/misc/emulators/yuzu/base.nix             |  4 +-
+ pkgs/misc/jackaudio/default.nix               |  4 +-
+ pkgs/misc/jackaudio/jack1.nix                 |  4 +-
+ pkgs/misc/sndio/default.nix                   |  4 +-
+ .../linux/alsa-project/alsa-oss/default.nix   |  4 +-
+ .../alsa-project/alsa-plugins/default.nix     |  4 +-
+ .../linux/alsa-project/alsa-tools/default.nix |  4 +-
+ .../linux/alsa-project/alsa-utils/default.nix |  4 +-
+ pkgs/os-specific/linux/aseq2json/default.nix  |  4 +-
+ pkgs/os-specific/linux/bluez/default.nix      |  4 +-
+ pkgs/os-specific/linux/guvcview/default.nix   |  4 +-
+ .../linux/mwprocapture/default.nix            |  4 +-
+ .../linux/pommed-light/default.nix            |  4 +-
+ pkgs/os-specific/linux/v4l-utils/default.nix  |  4 +-
+ pkgs/servers/gonic/default.nix                |  4 +-
+ pkgs/servers/mpd/default.nix                  |  4 +-
+ pkgs/servers/mumsi/default.nix                |  4 +-
+ pkgs/servers/pulseaudio/default.nix           |  4 +-
+ pkgs/servers/pulseaudio/pali.nix              |  4 +-
+ pkgs/servers/roon-server/default.nix          |  4 +-
+ pkgs/servers/shairport-sync/default.nix       |  4 +-
+ pkgs/tools/audio/alsaequal/default.nix        |  4 +-
+ pkgs/tools/audio/darkice/default.nix          |  4 +-
+ pkgs/tools/audio/gvolicon/default.nix         |  4 +-
+ pkgs/tools/audio/liquidsoap/full.nix          |  4 +-
+ pkgs/tools/audio/mididings/default.nix        |  4 +-
+ pkgs/tools/audio/opl3bankeditor/default.nix   |  4 +-
+ pkgs/tools/audio/pnmixer/default.nix          |  4 +-
+ pkgs/tools/audio/qastools/default.nix         |  4 +-
+ pkgs/tools/audio/trx/default.nix              |  4 +-
+ pkgs/tools/audio/volumeicon/default.nix       |  4 +-
+ pkgs/tools/bluetooth/bluez-alsa/default.nix   |  4 +-
+ pkgs/tools/misc/brltty/default.nix            |  4 +-
+ pkgs/tools/misc/mongodb-compass/default.nix   |  4 +-
+ pkgs/tools/misc/staruml/default.nix           |  4 +-
+ pkgs/tools/misc/sutils/default.nix            |  4 +-
+ pkgs/tools/misc/sweep-visualizer/default.nix  |  4 +-
+ pkgs/tools/misc/timidity/default.nix          |  4 +-
+ pkgs/tools/security/encryptr/default.nix      |  4 +-
+ pkgs/tools/security/keybase/gui.nix           |  4 +-
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 455 files changed, 945 insertions(+), 945 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/alsa-firmware/cross.patch b/pkgs/os-specific/linux/alsa-firmware/cross.patch
-deleted file mode 100644
-index 989ccea2b984..000000000000
---- a/pkgs/os-specific/linux/alsa-firmware/cross.patch
-+++ /dev/null
-@@ -1,347 +0,0 @@
----- a/hdsploader/Makefile.am	2015-02-26 20:36:03.000000000 +0800
--+++ b/hdsploader/Makefile.am	2019-06-28 00:43:41.557803832 +0800
--@@ -32,5 +32,14 @@
-- 	     tobin.c
-- CLEANFILES = $(dsp_hex_files)
-- 
---$(dsp_hex_files): tobin
---	./tobin
--+LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
--+
--+$(tobin_OBJECTS) : CC=$(CC_FOR_BUILD)
--+$(tobin_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
--+$(tobin_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
--+
--+tobin$(BUILD_EXEEXT): $(tobin_OBJECTS)
--+	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
--+
--+$(dsp_hex_files): tobin$(BUILD_EXEEXT)
--+	./$<
----- a/m4/ax_prog_cc_for_build.m4	2019-06-27 15:50:02.274134717 +0800
--+++ b/m4/ax_prog_cc_for_build.m4	2019-06-28 01:32:45.088117432 +0800
--@@ -0,0 +1,125 @@
--+# ===========================================================================
--+#   https://www.gnu.org/software/autoconf-archive/ax_prog_cc_for_build.html
--+# ===========================================================================
--+#
--+# SYNOPSIS
--+#
--+#   AX_PROG_CC_FOR_BUILD
--+#
--+# DESCRIPTION
--+#
--+#   This macro searches for a C compiler that generates native executables,
--+#   that is a C compiler that surely is not a cross-compiler. This can be
--+#   useful if you have to generate source code at compile-time like for
--+#   example GCC does.
--+#
--+#   The macro sets the CC_FOR_BUILD and CPP_FOR_BUILD macros to anything
--+#   needed to compile or link (CC_FOR_BUILD) and preprocess (CPP_FOR_BUILD).
--+#   The value of these variables can be overridden by the user by specifying
--+#   a compiler with an environment variable (like you do for standard CC).
--+#
--+#   It also sets BUILD_EXEEXT and BUILD_OBJEXT to the executable and object
--+#   file extensions for the build platform, and GCC_FOR_BUILD to `yes' if
--+#   the compiler we found is GCC. All these variables but GCC_FOR_BUILD are
--+#   substituted in the Makefile.
--+#
--+# LICENSE
--+#
--+#   Copyright (c) 2008 Paolo Bonzini <bonzini@gnu.org>
--+#
--+#   Copying and distribution of this file, with or without modification, are
--+#   permitted in any medium without royalty provided the copyright notice
--+#   and this notice are preserved. This file is offered as-is, without any
--+#   warranty.
--+
--+#serial 9
--+
--+AU_ALIAS([AC_PROG_CC_FOR_BUILD], [AX_PROG_CC_FOR_BUILD])
--+AC_DEFUN([AX_PROG_CC_FOR_BUILD], [dnl
--+AC_REQUIRE([AC_PROG_CC])dnl
--+AC_REQUIRE([AC_PROG_CPP])dnl
--+AC_REQUIRE([AC_EXEEXT])dnl
--+AC_REQUIRE([AC_CANONICAL_HOST])dnl
--+
--+dnl Use the standard macros, but make them use other variable names
--+dnl
--+pushdef([ac_cv_prog_CPP], ac_cv_build_prog_CPP)dnl
--+pushdef([ac_cv_prog_gcc], ac_cv_build_prog_gcc)dnl
--+pushdef([ac_cv_prog_cc_works], ac_cv_build_prog_cc_works)dnl
--+pushdef([ac_cv_prog_cc_cross], ac_cv_build_prog_cc_cross)dnl
--+pushdef([ac_cv_prog_cc_g], ac_cv_build_prog_cc_g)dnl
--+pushdef([ac_cv_exeext], ac_cv_build_exeext)dnl
--+pushdef([ac_cv_objext], ac_cv_build_objext)dnl
--+pushdef([ac_exeext], ac_build_exeext)dnl
--+pushdef([ac_objext], ac_build_objext)dnl
--+pushdef([CC], CC_FOR_BUILD)dnl
--+pushdef([CPP], CPP_FOR_BUILD)dnl
--+pushdef([CFLAGS], CFLAGS_FOR_BUILD)dnl
--+pushdef([CPPFLAGS], CPPFLAGS_FOR_BUILD)dnl
--+pushdef([LDFLAGS], LDFLAGS_FOR_BUILD)dnl
--+pushdef([host], build)dnl
--+pushdef([host_alias], build_alias)dnl
--+pushdef([host_cpu], build_cpu)dnl
--+pushdef([host_vendor], build_vendor)dnl
--+pushdef([host_os], build_os)dnl
--+pushdef([ac_cv_host], ac_cv_build)dnl
--+pushdef([ac_cv_host_alias], ac_cv_build_alias)dnl
--+pushdef([ac_cv_host_cpu], ac_cv_build_cpu)dnl
--+pushdef([ac_cv_host_vendor], ac_cv_build_vendor)dnl
--+pushdef([ac_cv_host_os], ac_cv_build_os)dnl
--+pushdef([ac_cpp], ac_build_cpp)dnl
--+pushdef([ac_compile], ac_build_compile)dnl
--+pushdef([ac_link], ac_build_link)dnl
--+
--+save_cross_compiling=$cross_compiling
--+save_ac_tool_prefix=$ac_tool_prefix
--+cross_compiling=no
--+ac_tool_prefix=
--+
--+AC_PROG_CC
--+AC_PROG_CPP
--+AC_EXEEXT
--+
--+ac_tool_prefix=$save_ac_tool_prefix
--+cross_compiling=$save_cross_compiling
--+
--+dnl Restore the old definitions
--+dnl
--+popdef([ac_link])dnl
--+popdef([ac_compile])dnl
--+popdef([ac_cpp])dnl
--+popdef([ac_cv_host_os])dnl
--+popdef([ac_cv_host_vendor])dnl
--+popdef([ac_cv_host_cpu])dnl
--+popdef([ac_cv_host_alias])dnl
--+popdef([ac_cv_host])dnl
--+popdef([host_os])dnl
--+popdef([host_vendor])dnl
--+popdef([host_cpu])dnl
--+popdef([host_alias])dnl
--+popdef([host])dnl
--+popdef([LDFLAGS])dnl
--+popdef([CPPFLAGS])dnl
--+popdef([CFLAGS])dnl
--+popdef([CPP])dnl
--+popdef([CC])dnl
--+popdef([ac_objext])dnl
--+popdef([ac_exeext])dnl
--+popdef([ac_cv_objext])dnl
--+popdef([ac_cv_exeext])dnl
--+popdef([ac_cv_prog_cc_g])dnl
--+popdef([ac_cv_prog_cc_cross])dnl
--+popdef([ac_cv_prog_cc_works])dnl
--+popdef([ac_cv_prog_gcc])dnl
--+popdef([ac_cv_prog_CPP])dnl
--+
--+dnl Finally, set Makefile variables
--+dnl
--+BUILD_EXEEXT=$ac_build_exeext
--+BUILD_OBJEXT=$ac_build_objext
--+AC_SUBST(BUILD_EXEEXT)dnl
--+AC_SUBST(BUILD_OBJEXT)dnl
--+AC_SUBST([CFLAGS_FOR_BUILD])dnl
--+AC_SUBST([CPPFLAGS_FOR_BUILD])dnl
--+AC_SUBST([LDFLAGS_FOR_BUILD])dnl
--+])
----- a/configure.ac	2019-06-27 23:58:31.045413144 +0800
--+++ b/configure.ac	2019-06-28 01:45:36.511771656 +0800
--@@ -1,6 +1,8 @@
-- AC_PREREQ(2.59)
-- AC_INIT(alsa-firmware, 1.0.29)
--+AC_CONFIG_MACRO_DIR([m4])
-- AC_PROG_CC
--+AC_PROG_CC_FOR_BUILD
-- AC_PROG_INSTALL
-- AC_PROG_LN_S
-- AC_HEADER_STDC
----- a/vxloader/Makefile.am	2015-02-26 20:36:03.000000000 +0800
--+++ b/vxloader/Makefile.am	2019-06-28 01:55:19.525947146 +0800
--@@ -43,5 +43,14 @@
-- hotplugfw_DATA = 
-- endif
-- 
---%.xlx: %.rbt toxlx
---	./toxlx < $< > $@
--+LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
--+
--+$(toxlx_OBJECTS) : CC=$(CC_FOR_BUILD)
--+$(toxlx_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
--+$(toxlx_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
--+
--+toxlx$(BUILD_EXEEXT): $(toxlx_OBJECTS)
--+	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
--+
--+%.xlx: %.rbt toxlx$(BUILD_EXEEXT)
--+	./toxlx$(BUILD_EXEEXT) < $< > $@
----- a/echoaudio/Makefile.am	2015-02-26 20:36:03.000000000 +0800
--+++ b/echoaudio/Makefile.am	2019-06-28 02:00:00.579426080 +0800
--@@ -74,33 +74,42 @@
-- hotplugfw_DATA = 
-- endif
-- 
---$(firmware_files): fw_writer
---	./fw_writer DSP/LoaderDSP.c loader_dsp.fw
---	./fw_writer DSP/Darla20DSP.c darla20_dsp.fw
---	./fw_writer DSP/Gina20DSP.c gina20_dsp.fw
---	./fw_writer DSP/Layla20DSP.c layla20_dsp.fw
---	./fw_writer ASIC/LaylaASIC.c layla20_asic.fw
---	./fw_writer DSP/Darla24DSP.c darla24_dsp.fw
---	./fw_writer DSP/Gina24DSP.c gina24_301_dsp.fw
---	./fw_writer ASIC/Gina24ASIC.c gina24_301_asic.fw
---	./fw_writer DSP/Gina24_361DSP.c gina24_361_dsp.fw
---	./fw_writer ASIC/Gina24ASIC_361.c gina24_361_asic.fw
---	./fw_writer DSP/Layla24DSP.c layla24_dsp.fw
---	./fw_writer ASIC/Layla24_1ASIC.c layla24_1_asic.fw
---	./fw_writer ASIC/Layla24_2A_ASIC.c layla24_2A_asic.fw
---	./fw_writer ASIC/Layla24_2S_ASIC.c layla24_2S_asic.fw
---	./fw_writer DSP/MonaDSP.c mona_301_dsp.fw
---	./fw_writer ASIC/Mona1ASIC48.c mona_301_1_asic_48.fw
---	./fw_writer ASIC/Mona1ASIC96.c mona_301_1_asic_96.fw
---	./fw_writer DSP/Mona361DSP.c mona_361_dsp.fw
---	./fw_writer ASIC/Mona1ASIC48_361.c mona_361_1_asic_48.fw
---	./fw_writer ASIC/Mona1ASIC96_361.c mona_361_1_asic_96.fw
---	./fw_writer ASIC/Mona2ASIC.c mona_2_asic.fw
---	./fw_writer DSP/MiaDSP.c mia_dsp.fw
---	./fw_writer DSP/Echo3gDSP.c echo3g_dsp.fw
---	./fw_writer ASIC/3G_ASIC.c 3g_asic.fw
---	./fw_writer DSP/IndigoDSP.c indigo_dsp.fw
---	./fw_writer DSP/IndigoIODSP.c indigo_io_dsp.fw
---	./fw_writer DSP/IndigoIOxDSP.c indigo_iox_dsp.fw
---	./fw_writer DSP/IndigoDJDSP.c indigo_dj_dsp.fw
---	./fw_writer DSP/IndigoDJxDSP.c indigo_djx_dsp.fw
--+LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
--+
--+$(fw_writer_OBJECTS) : CC=$(CC_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
--+
--+fw_writer$(BUILD_EXEEXT): $(tobin_OBJECTS)
--+	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
--+
--+$(firmware_files): fw_writer$(BUILD_EXEEXT)
--+	./fw_writer$(BUILD_EXEEXT) DSP/LoaderDSP.c loader_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/Darla20DSP.c darla20_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/Gina20DSP.c gina20_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/Layla20DSP.c layla20_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/LaylaASIC.c layla20_asic.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/Darla24DSP.c darla24_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/Gina24DSP.c gina24_301_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Gina24ASIC.c gina24_301_asic.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/Gina24_361DSP.c gina24_361_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Gina24ASIC_361.c gina24_361_asic.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/Layla24DSP.c layla24_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Layla24_1ASIC.c layla24_1_asic.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Layla24_2A_ASIC.c layla24_2A_asic.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Layla24_2S_ASIC.c layla24_2S_asic.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/MonaDSP.c mona_301_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Mona1ASIC48.c mona_301_1_asic_48.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Mona1ASIC96.c mona_301_1_asic_96.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/Mona361DSP.c mona_361_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Mona1ASIC48_361.c mona_361_1_asic_48.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Mona1ASIC96_361.c mona_361_1_asic_96.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/Mona2ASIC.c mona_2_asic.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/MiaDSP.c mia_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/Echo3gDSP.c echo3g_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) ASIC/3G_ASIC.c 3g_asic.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/IndigoDSP.c indigo_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/IndigoIODSP.c indigo_io_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/IndigoIOxDSP.c indigo_iox_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/IndigoDJDSP.c indigo_dj_dsp.fw
--+	./fw_writer$(BUILD_EXEEXT) DSP/IndigoDJxDSP.c indigo_djx_dsp.fw
----- a/emu/Makefile.am	2015-02-26 20:36:03.000000000 +0800
--+++ b/emu/Makefile.am	2019-06-28 02:01:37.856710042 +0800
--@@ -22,5 +22,14 @@
-- hotplugfw_DATA = 
-- endif
-- 
---$(firmware_files): fw_writer
---	./fw_writer
--+LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
--+
--+$(fw_writer_OBJECTS) : CC=$(CC_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
--+
--+fw_writer$(BUILD_EXEEXT): $(tobin_OBJECTS)
--+	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
--+
--+$(firmware_files): fw_writer$(BUILD_EXEEXT)
--+	./fw_writer$(BUILD_EXEEXT)
----- a/maestro3/Makefile.am	2015-02-26 20:36:03.000000000 +0800
--+++ b/maestro3/Makefile.am	2019-06-28 02:03:13.704828106 +0800
--@@ -17,5 +17,14 @@
-- hotplugfw_DATA =
-- endif
-- 
---$(firmware_files): fw_writer
---	./fw_writer
--+LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
--+
--+$(fw_writer_OBJECTS) : CC=$(CC_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
--+
--+fw_writer$(BUILD_EXEEXT): $(tobin_OBJECTS)
--+	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
--+
--+$(firmware_files): fw_writer$(BUILD_EXEEXT)
--+	./fw_writer$(BUILD_EXEEXT)
----- a/sb16/Makefile.am	2015-02-26 20:36:03.000000000 +0800
--+++ b/sb16/Makefile.am	2019-06-28 02:04:37.121743871 +0800
--@@ -18,5 +18,14 @@
-- hotplugfw_DATA =
-- endif
-- 
---$(firmware_files): fw_writer
---	./fw_writer
--+LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
--+
--+$(fw_writer_OBJECTS) : CC=$(CC_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
--+
--+fw_writer$(BUILD_EXEEXT): $(tobin_OBJECTS)
--+	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
--+
--+$(firmware_files): fw_writer$(BUILD_EXEEXT)
--+	./fw_writer$(BUILD_EXEEXT)
----- a/wavefront/Makefile.am	2019-06-28 02:07:27.003727160 +0800
--+++ b/wavefront/Makefile.am	2019-06-28 02:07:46.477947626 +0800
--@@ -17,5 +17,14 @@
-- hotplugfw_DATA =
-- endif
-- 
---$(firmware_files): fw_writer
---	./fw_writer
--+LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
--+
--+$(fw_writer_OBJECTS) : CC=$(CC_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
--+
--+fw_writer$(BUILD_EXEEXT): $(tobin_OBJECTS)
--+	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
--+
--+$(firmware_files): fw_writer$(BUILD_EXEEXT)
--+	./fw_writer$(BUILD_EXEEXT)
----- a/ymfpci/Makefile.am	2015-02-26 20:36:03.000000000 +0800
--+++ b/ymfpci/Makefile.am	2019-06-28 02:09:02.487797826 +0800
--@@ -17,5 +17,14 @@
-- hotplugfw_DATA =
-- endif
-- 
---$(firmware_files): fw_writer
---	./fw_writer
--+LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
--+
--+$(fw_writer_OBJECTS) : CC=$(CC_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
--+$(fw_writer_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
--+
--+fw_writer$(BUILD_EXEEXT): $(tobin_OBJECTS)
--+	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
--+
--+$(firmware_files): fw_writer$(BUILD_EXEEXT)
--+	./fw_writer$(BUILD_EXEEXT)
-diff --git a/pkgs/os-specific/linux/alsa-firmware/default.nix b/pkgs/os-specific/linux/alsa-firmware/default.nix
-deleted file mode 100644
-index 8f53eefb1fdf..000000000000
---- a/pkgs/os-specific/linux/alsa-firmware/default.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{ lib, stdenv, buildPackages, autoreconfHook, fetchurl }:
--
--stdenv.mkDerivation rec {
--  pname = "alsa-firmware";
--  version = "1.2.4";
--
--  src = fetchurl {
--    url = "mirror://alsa/firmware/${pname}-${version}.tar.bz2";
--    sha256 = "1fymdjrsbndws3gy4ypm7id31261k65bh2pzyrz29z5w11ynsyxn";
--  };
--
--  nativeBuildInputs = [ autoreconfHook buildPackages.stdenv.cc ];
--
--  configureFlags = [
--    "--with-hotplug-dir=$(out)/lib/firmware"
--  ];
--
--  dontStrip = true;
--
--  postInstall = ''
--    # These are lifted from the Arch PKGBUILD
--    # remove files which conflicts with linux-firmware
--    rm -rf $out/lib/firmware/{ct{efx,speq}.bin,ess,korg,sb16,yamaha}
--    # remove broken symlinks (broken upstream)
--    rm -rf $out/lib/firmware/turtlebeach
--    # remove empty dir
--    rm -rf $out/bin
--  '';
--
--  meta = {
--    homepage = "http://www.alsa-project.org/";
--    description = "Soundcard firmwares from the alsa project";
--    license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.linux;
--  };
--}
-diff --git a/pkgs/os-specific/linux/alsa-lib/alsa-plugin-conf-multilib.patch b/pkgs/os-specific/linux/alsa-lib/alsa-plugin-conf-multilib.patch
-deleted file mode 100644
-index b17df9a492e5..000000000000
---- a/pkgs/os-specific/linux/alsa-lib/alsa-plugin-conf-multilib.patch
-+++ /dev/null
-@@ -1,232 +0,0 @@
--diff --git a/src/control/control.c b/src/control/control.c
--index d66ed75..42cecad 100644
----- a/src/control/control.c
--+++ b/src/control/control.c
--@@ -838,6 +838,10 @@ static int snd_ctl_open_conf(snd_ctl_t **ctlp, const char *name,
-- #ifndef PIC
-- 	extern void *snd_control_open_symbols(void);
-- #endif
--+
--+	snd_config_t *libs = NULL;
--+	const char *libs_lib = NULL;
--+
-- 	if (snd_config_get_type(ctl_conf) != SND_CONFIG_TYPE_COMPOUND) {
-- 		if (name)
-- 			SNDERR("Invalid type for CTL %s definition", name);
--@@ -879,6 +883,19 @@ static int snd_ctl_open_conf(snd_ctl_t **ctlp, const char *name,
-- 					SNDERR("Invalid type for %s", id);
-- 					goto _err;
-- 				}
--+
--+				continue;
--+			}
--+			// Handle an array of extra libs.
--+			if (strcmp(id, "libs") == 0) {
--+				if (snd_config_get_type(n) != SND_CONFIG_TYPE_COMPOUND) {
--+					SNDERR("Invalid type for libs definition in CTL %s definition",
--+						str);
--+					goto _err;
--+				}
--+
--+				libs = n;
--+
-- 				continue;
-- 			}
-- 			if (strcmp(id, "open") == 0) {
--@@ -903,7 +920,62 @@ static int snd_ctl_open_conf(snd_ctl_t **ctlp, const char *name,
-- 		open_name = buf;
-- 		sprintf(buf, "_snd_ctl_%s_open", str);
-- 	}
---	if (!lib) {
--+
--+#ifndef PIC
--+	snd_control_open_symbols();
--+#endif
--+
--+	// Normal alsa behaviour when there is no libs array.
--+	if (!libs) {
--+		if (lib) {
--+			open_func = snd_dlobj_cache_get(lib, open_name,
--+				SND_DLSYM_VERSION(SND_CONTROL_DLSYM_VERSION), 1);
--+		}
--+	}
--+	// Handle libs array.
--+	// Suppresses error messages if any function is loaded successfully.
--+	else {
--+		if (lib) {
--+			open_func = snd_dlobj_cache_get(lib, open_name,
--+				SND_DLSYM_VERSION(SND_CONTROL_DLSYM_VERSION), 0);
--+		}
--+
--+		if (!open_func) {
--+			snd_config_for_each(i, next, libs) {
--+				snd_config_t *n = snd_config_iterator_entry(i);
--+
--+				err = snd_config_get_string(n, &libs_lib);
--+				if (err < 0) {
--+					SNDERR("Invalid entry in CTL %s libs definition", str);
--+					goto _err;
--+				}
--+
--+				if (!open_func) {
--+					open_func = snd_dlobj_cache_get(libs_lib, open_name,
--+						SND_DLSYM_VERSION(SND_CONTROL_DLSYM_VERSION), 0);
--+				}
--+			}
--+		}
--+
--+		// Print error messages.
--+		if (!open_func) {
--+			if (lib) {
--+				SNDERR("Either %s cannot be opened or %s was not defined inside",
--+					lib, open_name);
--+			}
--+
--+			snd_config_for_each(i, next, libs) {
--+				snd_config_t *n = snd_config_iterator_entry(i);
--+
--+				snd_config_get_string(n, &libs_lib);
--+				SNDERR("Either %s cannot be opened or %s was not defined inside",
--+					libs_lib, open_name);
--+			}
--+		}
--+	}
--+
--+	// Look in ALSA_PLUGIN_DIR iff we found nowhere else to look.
--+	if (!lib && (!libs || !libs_lib)) {
-- 		const char *const *build_in = build_in_ctls;
-- 		while (*build_in) {
-- 			if (!strcmp(*build_in, str))
--@@ -919,12 +991,11 @@ static int snd_ctl_open_conf(snd_ctl_t **ctlp, const char *name,
-- 			lib = buf1;
-- 			sprintf(buf1, "%s/libasound_module_ctl_%s.so", ALSA_PLUGIN_DIR, str);
-- 		}
---	}
---#ifndef PIC
---	snd_control_open_symbols();
---#endif
---	open_func = snd_dlobj_cache_get(lib, open_name,
--+
--+		open_func = snd_dlobj_cache_get(lib, open_name,
-- 			SND_DLSYM_VERSION(SND_CONTROL_DLSYM_VERSION), 1);
--+	}
--+
-- 	if (open_func) {
-- 		err = open_func(ctlp, name, ctl_root, ctl_conf, mode);
-- 		if (err >= 0) {
--diff --git a/src/pcm/pcm.c b/src/pcm/pcm.c
--index 2e24338..7f489f4 100644
----- a/src/pcm/pcm.c
--+++ b/src/pcm/pcm.c
--@@ -2116,6 +2116,10 @@ static int snd_pcm_open_conf(snd_pcm_t **pcmp, const char *name,
-- #ifndef PIC
-- 	extern void *snd_pcm_open_symbols(void);
-- #endif
--+
--+	snd_config_t *libs = NULL;
--+	const char *libs_lib = NULL;
--+
-- 	if (snd_config_get_type(pcm_conf) != SND_CONFIG_TYPE_COMPOUND) {
-- 		char *val;
-- 		id = NULL;
--@@ -2160,6 +2164,19 @@ static int snd_pcm_open_conf(snd_pcm_t **pcmp, const char *name,
-- 					SNDERR("Invalid type for %s", id);
-- 					goto _err;
-- 				}
--+
--+				continue;
--+			}
--+			// Handle an array of extra libs.
--+			if (strcmp(id, "libs") == 0) {
--+				if (snd_config_get_type(n) != SND_CONFIG_TYPE_COMPOUND) {
--+					SNDERR("Invalid type for libs definition in PCM %s definition",
--+						str);
--+					goto _err;
--+				}
--+
--+				libs = n;
--+
-- 				continue;
-- 			}
-- 			if (strcmp(id, "open") == 0) {
--@@ -2184,7 +2201,62 @@ static int snd_pcm_open_conf(snd_pcm_t **pcmp, const char *name,
-- 		open_name = buf;
-- 		sprintf(buf, "_snd_pcm_%s_open", str);
-- 	}
---	if (!lib) {
--+
--+#ifndef PIC
--+	snd_pcm_open_symbols();	/* this call is for static linking only */
--+#endif
--+
--+	// Normal alsa behaviour when there is no libs array.
--+	if (!libs) {
--+		if (lib) {
--+			open_func = snd_dlobj_cache_get(lib, open_name,
--+				SND_DLSYM_VERSION(SND_PCM_DLSYM_VERSION), 1);
--+		}
--+	}
--+	// Handle libs array.
--+	// Suppresses error messages if any function is loaded successfully.
--+	else {
--+		if (lib) {
--+			open_func = snd_dlobj_cache_get(lib, open_name,
--+				SND_DLSYM_VERSION(SND_PCM_DLSYM_VERSION), 0);
--+		}
--+
--+		if (!open_func) {
--+			snd_config_for_each(i, next, libs) {
--+				snd_config_t *n = snd_config_iterator_entry(i);
--+
--+				err = snd_config_get_string(n, &libs_lib);
--+				if (err < 0) {
--+					SNDERR("Invalid entry in PCM %s libs definition", str);
--+					goto _err;
--+				}
--+
--+				if (!open_func) {
--+					open_func = snd_dlobj_cache_get(libs_lib, open_name,
--+						SND_DLSYM_VERSION(SND_PCM_DLSYM_VERSION), 0);
--+				}
--+			}
--+		}
--+
--+		// Print error messages.
--+		if (!open_func) {
--+			if (lib) {
--+				SNDERR("Either %s cannot be opened or %s was not defined inside",
--+					lib, open_name);
--+			}
--+
--+			snd_config_for_each(i, next, libs) {
--+				snd_config_t *n = snd_config_iterator_entry(i);
--+
--+				snd_config_get_string(n, &libs_lib);
--+				SNDERR("Either %s cannot be opened or %s was not defined inside",
--+					libs_lib, open_name);
--+			}
--+		}
--+	}
--+
--+	// Look in ALSA_PLUGIN_DIR iff we found nowhere else to look.
--+	if (!lib && (!libs || !libs_lib)) {
-- 		const char *const *build_in = build_in_pcms;
-- 		while (*build_in) {
-- 			if (!strcmp(*build_in, str))
--@@ -2200,12 +2272,11 @@ static int snd_pcm_open_conf(snd_pcm_t **pcmp, const char *name,
-- 			lib = buf1;
-- 			sprintf(buf1, "%s/libasound_module_pcm_%s.so", ALSA_PLUGIN_DIR, str);
-- 		}
---	}
---#ifndef PIC
---	snd_pcm_open_symbols();	/* this call is for static linking only */
---#endif
---	open_func = snd_dlobj_cache_get(lib, open_name,
--+
--+		open_func = snd_dlobj_cache_get(lib, open_name,
-- 			SND_DLSYM_VERSION(SND_PCM_DLSYM_VERSION), 1);
--+	}
--+
-- 	if (open_func) {
-- 		err = open_func(pcmp, name, pcm_root, pcm_conf, stream, mode);
-- 		if (err >= 0) {
-diff --git a/pkgs/os-specific/linux/alsa-lib/default.nix b/pkgs/os-specific/linux/alsa-lib/default.nix
-deleted file mode 100644
-index 2511c88f3f1b..000000000000
---- a/pkgs/os-specific/linux/alsa-lib/default.nix
-+++ /dev/null
-@@ -1,50 +0,0 @@
--{ lib, stdenv, fetchurl, fetchpatch, alsa-ucm-conf, alsa-topology-conf }:
--
--stdenv.mkDerivation rec {
--  pname = "alsa-lib";
--  version = "1.2.4";
--
--  src = fetchurl {
--    url = "mirror://alsa/lib/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-91VL4aVs3/RotY/BwpuVtkhkxZADjdMJx6l4xxFpCPc=";
--  };
--
--  patches = [
--    ./alsa-plugin-conf-multilib.patch
--    (fetchpatch {
--      # plucked from upstream master, delete in next release
--      # without this patch alsa 1.2.4 fails to compile against musl-libc
--      # due to an overly conservative ifdef gate in a new feature
--      name = "fix-dlo.patch";
--      url = "https://github.com/alsa-project/alsa-lib/commit/ad8c8e5503980295dd8e5e54a6285d2d7e32eb1e.patch";
--      sha256 = "QQP4C1dSnJP1MNKt2el7Wn3KmtwtYzvyIHWdrHs+Jw4=";
--    })
--  ];
--
--  enableParallelBuilding = true;
--
--  # Fix pcm.h file in order to prevent some compilation bugs
--  postPatch = ''
--    sed -i -e 's|//int snd_pcm_mixer_element(snd_pcm_t \*pcm, snd_mixer_t \*mixer, snd_mixer_elem_t \*\*elem);|/\*int snd_pcm_mixer_element(snd_pcm_t \*pcm, snd_mixer_t \*mixer, snd_mixer_elem_t \*\*elem);\*/|' include/pcm.h
--  '';
--
--  postInstall = ''
--    ln -s ${alsa-ucm-conf}/share/alsa/{ucm,ucm2} $out/share/alsa
--    ln -s ${alsa-topology-conf}/share/alsa/topology $out/share/alsa
--  '';
--
--  outputs = [ "out" "dev" ];
--
--  meta = with lib; {
--    homepage = "http://www.alsa-project.org/";
--    description = "ALSA, the Advanced Linux Sound Architecture libraries";
--
--    longDescription = ''
--      The Advanced Linux Sound Architecture (ALSA) provides audio and
--      MIDI functionality to the Linux-based operating system.
--    '';
--
--    license = licenses.lgpl21Plus;
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/os-specific/linux/alsa-oss/default.nix b/pkgs/os-specific/linux/alsa-oss/default.nix
-deleted file mode 100644
-index 9c87dbe8e8c8..000000000000
---- a/pkgs/os-specific/linux/alsa-oss/default.nix
-+++ /dev/null
-@@ -1,31 +0,0 @@
--{lib, stdenv, fetchurl, alsaLib, gettext, ncurses, libsamplerate}:
--
--stdenv.mkDerivation rec {
--  pname = "alsa-oss";
--  version = "1.1.8";
--
--  src = fetchurl {
--    url = "mirror://alsa/oss-lib/${pname}-${version}.tar.bz2";
--    sha256 = "13nn6n6wpr2sj1hyqx4r9nb9bwxnhnzw8r2f08p8v13yjbswxbb4";
--  };
--
--  buildInputs = [ alsaLib ncurses libsamplerate ];
--  nativeBuildInputs = [ gettext ];
--
--  configureFlags = [ "--disable-xmlto" ];
--
--  installFlags = [ "ASOUND_STATE_DIR=$(TMPDIR)/dummy" ];
--
--  meta = with lib; {
--    homepage = "http://www.alsa-project.org/";
--    description = "ALSA, the Advanced Linux Sound Architecture alsa-oss emulation";
--
--    longDescription = ''
--      The Advanced Linux Sound Architecture (ALSA) provides audio and
--      MIDI functionality to the Linux-based operating system.
--    '';
--
--    license = licenses.gpl2;
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/os-specific/linux/alsa-plugins/default.nix b/pkgs/os-specific/linux/alsa-plugins/default.nix
-deleted file mode 100644
-index 09dbdbc9b6fb..000000000000
---- a/pkgs/os-specific/linux/alsa-plugins/default.nix
-+++ /dev/null
-@@ -1,27 +0,0 @@
--{ stdenv, fetchurl, lib, pkg-config, alsaLib, libogg, libpulseaudio ? null, libjack2 ? null }:
--
--stdenv.mkDerivation rec {
--  pname = "alsa-plugins";
--  version = "1.2.2";
--
--  src = fetchurl {
--    url = "mirror://alsa/plugins/${pname}-${version}.tar.bz2";
--    sha256 = "0z9k3ssbfk2ky2w13avgyf202j1drsz9sv3834bp33cj1i2hc3qw";
--  };
--
--  nativeBuildInputs = [ pkg-config ];
--
--  # ToDo: a52, etc.?
--  buildInputs =
--    [ alsaLib libogg ]
--    ++ lib.optional (libpulseaudio != null) libpulseaudio
--    ++ lib.optional (libjack2 != null) libjack2;
--
--  meta = with lib; {
--    description = "Various plugins for ALSA";
--    homepage = "http://alsa-project.org/";
--    license = licenses.lgpl21;
--    maintainers = [ maintainers.marcweber ];
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/os-specific/linux/alsa-plugins/wrapper.nix b/pkgs/os-specific/linux/alsa-plugins/wrapper.nix
-deleted file mode 100644
-index 8271088a5016..000000000000
---- a/pkgs/os-specific/linux/alsa-plugins/wrapper.nix
-+++ /dev/null
-@@ -1,4 +0,0 @@
--{ writeShellScriptBin, stdenv, alsaPlugins }:
--writeShellScriptBin "ap${if stdenv.hostPlatform.system == "i686-linux" then "32" else "64"}" ''
--  ALSA_PLUGIN_DIRS=${alsaPlugins}/lib/alsa-lib "$@"
--''
-diff --git a/pkgs/os-specific/linux/alsa-project/alsa-firmware/cross.patch b/pkgs/os-specific/linux/alsa-project/alsa-firmware/cross.patch
-new file mode 100644
-index 000000000000..989ccea2b984
---- /dev/null
-+++ b/pkgs/os-specific/linux/alsa-project/alsa-firmware/cross.patch
-@@ -0,0 +1,347 @@
-+--- a/hdsploader/Makefile.am	2015-02-26 20:36:03.000000000 +0800
-++++ b/hdsploader/Makefile.am	2019-06-28 00:43:41.557803832 +0800
-+@@ -32,5 +32,14 @@
-+ 	     tobin.c
-+ CLEANFILES = $(dsp_hex_files)
-+ 
-+-$(dsp_hex_files): tobin
-+-	./tobin
-++LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
-++
-++$(tobin_OBJECTS) : CC=$(CC_FOR_BUILD)
-++$(tobin_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
-++$(tobin_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
-++
-++tobin$(BUILD_EXEEXT): $(tobin_OBJECTS)
-++	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
-++
-++$(dsp_hex_files): tobin$(BUILD_EXEEXT)
-++	./$<
-+--- a/m4/ax_prog_cc_for_build.m4	2019-06-27 15:50:02.274134717 +0800
-++++ b/m4/ax_prog_cc_for_build.m4	2019-06-28 01:32:45.088117432 +0800
-+@@ -0,0 +1,125 @@
-++# ===========================================================================
-++#   https://www.gnu.org/software/autoconf-archive/ax_prog_cc_for_build.html
-++# ===========================================================================
-++#
-++# SYNOPSIS
-++#
-++#   AX_PROG_CC_FOR_BUILD
-++#
-++# DESCRIPTION
-++#
-++#   This macro searches for a C compiler that generates native executables,
-++#   that is a C compiler that surely is not a cross-compiler. This can be
-++#   useful if you have to generate source code at compile-time like for
-++#   example GCC does.
-++#
-++#   The macro sets the CC_FOR_BUILD and CPP_FOR_BUILD macros to anything
-++#   needed to compile or link (CC_FOR_BUILD) and preprocess (CPP_FOR_BUILD).
-++#   The value of these variables can be overridden by the user by specifying
-++#   a compiler with an environment variable (like you do for standard CC).
-++#
-++#   It also sets BUILD_EXEEXT and BUILD_OBJEXT to the executable and object
-++#   file extensions for the build platform, and GCC_FOR_BUILD to `yes' if
-++#   the compiler we found is GCC. All these variables but GCC_FOR_BUILD are
-++#   substituted in the Makefile.
-++#
-++# LICENSE
-++#
-++#   Copyright (c) 2008 Paolo Bonzini <bonzini@gnu.org>
-++#
-++#   Copying and distribution of this file, with or without modification, are
-++#   permitted in any medium without royalty provided the copyright notice
-++#   and this notice are preserved. This file is offered as-is, without any
-++#   warranty.
-++
-++#serial 9
-++
-++AU_ALIAS([AC_PROG_CC_FOR_BUILD], [AX_PROG_CC_FOR_BUILD])
-++AC_DEFUN([AX_PROG_CC_FOR_BUILD], [dnl
-++AC_REQUIRE([AC_PROG_CC])dnl
-++AC_REQUIRE([AC_PROG_CPP])dnl
-++AC_REQUIRE([AC_EXEEXT])dnl
-++AC_REQUIRE([AC_CANONICAL_HOST])dnl
-++
-++dnl Use the standard macros, but make them use other variable names
-++dnl
-++pushdef([ac_cv_prog_CPP], ac_cv_build_prog_CPP)dnl
-++pushdef([ac_cv_prog_gcc], ac_cv_build_prog_gcc)dnl
-++pushdef([ac_cv_prog_cc_works], ac_cv_build_prog_cc_works)dnl
-++pushdef([ac_cv_prog_cc_cross], ac_cv_build_prog_cc_cross)dnl
-++pushdef([ac_cv_prog_cc_g], ac_cv_build_prog_cc_g)dnl
-++pushdef([ac_cv_exeext], ac_cv_build_exeext)dnl
-++pushdef([ac_cv_objext], ac_cv_build_objext)dnl
-++pushdef([ac_exeext], ac_build_exeext)dnl
-++pushdef([ac_objext], ac_build_objext)dnl
-++pushdef([CC], CC_FOR_BUILD)dnl
-++pushdef([CPP], CPP_FOR_BUILD)dnl
-++pushdef([CFLAGS], CFLAGS_FOR_BUILD)dnl
-++pushdef([CPPFLAGS], CPPFLAGS_FOR_BUILD)dnl
-++pushdef([LDFLAGS], LDFLAGS_FOR_BUILD)dnl
-++pushdef([host], build)dnl
-++pushdef([host_alias], build_alias)dnl
-++pushdef([host_cpu], build_cpu)dnl
-++pushdef([host_vendor], build_vendor)dnl
-++pushdef([host_os], build_os)dnl
-++pushdef([ac_cv_host], ac_cv_build)dnl
-++pushdef([ac_cv_host_alias], ac_cv_build_alias)dnl
-++pushdef([ac_cv_host_cpu], ac_cv_build_cpu)dnl
-++pushdef([ac_cv_host_vendor], ac_cv_build_vendor)dnl
-++pushdef([ac_cv_host_os], ac_cv_build_os)dnl
-++pushdef([ac_cpp], ac_build_cpp)dnl
-++pushdef([ac_compile], ac_build_compile)dnl
-++pushdef([ac_link], ac_build_link)dnl
-++
-++save_cross_compiling=$cross_compiling
-++save_ac_tool_prefix=$ac_tool_prefix
-++cross_compiling=no
-++ac_tool_prefix=
-++
-++AC_PROG_CC
-++AC_PROG_CPP
-++AC_EXEEXT
-++
-++ac_tool_prefix=$save_ac_tool_prefix
-++cross_compiling=$save_cross_compiling
-++
-++dnl Restore the old definitions
-++dnl
-++popdef([ac_link])dnl
-++popdef([ac_compile])dnl
-++popdef([ac_cpp])dnl
-++popdef([ac_cv_host_os])dnl
-++popdef([ac_cv_host_vendor])dnl
-++popdef([ac_cv_host_cpu])dnl
-++popdef([ac_cv_host_alias])dnl
-++popdef([ac_cv_host])dnl
-++popdef([host_os])dnl
-++popdef([host_vendor])dnl
-++popdef([host_cpu])dnl
-++popdef([host_alias])dnl
-++popdef([host])dnl
-++popdef([LDFLAGS])dnl
-++popdef([CPPFLAGS])dnl
-++popdef([CFLAGS])dnl
-++popdef([CPP])dnl
-++popdef([CC])dnl
-++popdef([ac_objext])dnl
-++popdef([ac_exeext])dnl
-++popdef([ac_cv_objext])dnl
-++popdef([ac_cv_exeext])dnl
-++popdef([ac_cv_prog_cc_g])dnl
-++popdef([ac_cv_prog_cc_cross])dnl
-++popdef([ac_cv_prog_cc_works])dnl
-++popdef([ac_cv_prog_gcc])dnl
-++popdef([ac_cv_prog_CPP])dnl
-++
-++dnl Finally, set Makefile variables
-++dnl
-++BUILD_EXEEXT=$ac_build_exeext
-++BUILD_OBJEXT=$ac_build_objext
-++AC_SUBST(BUILD_EXEEXT)dnl
-++AC_SUBST(BUILD_OBJEXT)dnl
-++AC_SUBST([CFLAGS_FOR_BUILD])dnl
-++AC_SUBST([CPPFLAGS_FOR_BUILD])dnl
-++AC_SUBST([LDFLAGS_FOR_BUILD])dnl
-++])
-+--- a/configure.ac	2019-06-27 23:58:31.045413144 +0800
-++++ b/configure.ac	2019-06-28 01:45:36.511771656 +0800
-+@@ -1,6 +1,8 @@
-+ AC_PREREQ(2.59)
-+ AC_INIT(alsa-firmware, 1.0.29)
-++AC_CONFIG_MACRO_DIR([m4])
-+ AC_PROG_CC
-++AC_PROG_CC_FOR_BUILD
-+ AC_PROG_INSTALL
-+ AC_PROG_LN_S
-+ AC_HEADER_STDC
-+--- a/vxloader/Makefile.am	2015-02-26 20:36:03.000000000 +0800
-++++ b/vxloader/Makefile.am	2019-06-28 01:55:19.525947146 +0800
-+@@ -43,5 +43,14 @@
-+ hotplugfw_DATA = 
-+ endif
-+ 
-+-%.xlx: %.rbt toxlx
-+-	./toxlx < $< > $@
-++LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
-++
-++$(toxlx_OBJECTS) : CC=$(CC_FOR_BUILD)
-++$(toxlx_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
-++$(toxlx_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
-++
-++toxlx$(BUILD_EXEEXT): $(toxlx_OBJECTS)
-++	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
-++
-++%.xlx: %.rbt toxlx$(BUILD_EXEEXT)
-++	./toxlx$(BUILD_EXEEXT) < $< > $@
-+--- a/echoaudio/Makefile.am	2015-02-26 20:36:03.000000000 +0800
-++++ b/echoaudio/Makefile.am	2019-06-28 02:00:00.579426080 +0800
-+@@ -74,33 +74,42 @@
-+ hotplugfw_DATA = 
-+ endif
-+ 
-+-$(firmware_files): fw_writer
-+-	./fw_writer DSP/LoaderDSP.c loader_dsp.fw
-+-	./fw_writer DSP/Darla20DSP.c darla20_dsp.fw
-+-	./fw_writer DSP/Gina20DSP.c gina20_dsp.fw
-+-	./fw_writer DSP/Layla20DSP.c layla20_dsp.fw
-+-	./fw_writer ASIC/LaylaASIC.c layla20_asic.fw
-+-	./fw_writer DSP/Darla24DSP.c darla24_dsp.fw
-+-	./fw_writer DSP/Gina24DSP.c gina24_301_dsp.fw
-+-	./fw_writer ASIC/Gina24ASIC.c gina24_301_asic.fw
-+-	./fw_writer DSP/Gina24_361DSP.c gina24_361_dsp.fw
-+-	./fw_writer ASIC/Gina24ASIC_361.c gina24_361_asic.fw
-+-	./fw_writer DSP/Layla24DSP.c layla24_dsp.fw
-+-	./fw_writer ASIC/Layla24_1ASIC.c layla24_1_asic.fw
-+-	./fw_writer ASIC/Layla24_2A_ASIC.c layla24_2A_asic.fw
-+-	./fw_writer ASIC/Layla24_2S_ASIC.c layla24_2S_asic.fw
-+-	./fw_writer DSP/MonaDSP.c mona_301_dsp.fw
-+-	./fw_writer ASIC/Mona1ASIC48.c mona_301_1_asic_48.fw
-+-	./fw_writer ASIC/Mona1ASIC96.c mona_301_1_asic_96.fw
-+-	./fw_writer DSP/Mona361DSP.c mona_361_dsp.fw
-+-	./fw_writer ASIC/Mona1ASIC48_361.c mona_361_1_asic_48.fw
-+-	./fw_writer ASIC/Mona1ASIC96_361.c mona_361_1_asic_96.fw
-+-	./fw_writer ASIC/Mona2ASIC.c mona_2_asic.fw
-+-	./fw_writer DSP/MiaDSP.c mia_dsp.fw
-+-	./fw_writer DSP/Echo3gDSP.c echo3g_dsp.fw
-+-	./fw_writer ASIC/3G_ASIC.c 3g_asic.fw
-+-	./fw_writer DSP/IndigoDSP.c indigo_dsp.fw
-+-	./fw_writer DSP/IndigoIODSP.c indigo_io_dsp.fw
-+-	./fw_writer DSP/IndigoIOxDSP.c indigo_iox_dsp.fw
-+-	./fw_writer DSP/IndigoDJDSP.c indigo_dj_dsp.fw
-+-	./fw_writer DSP/IndigoDJxDSP.c indigo_djx_dsp.fw
-++LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
-++
-++$(fw_writer_OBJECTS) : CC=$(CC_FOR_BUILD)
-++$(fw_writer_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
-++$(fw_writer_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
-++
-++fw_writer$(BUILD_EXEEXT): $(tobin_OBJECTS)
-++	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
-++
-++$(firmware_files): fw_writer$(BUILD_EXEEXT)
-++	./fw_writer$(BUILD_EXEEXT) DSP/LoaderDSP.c loader_dsp.fw
-++	./fw_writer$(BUILD_EXEEXT) DSP/Darla20DSP.c darla20_dsp.fw
-++	./fw_writer$(BUILD_EXEEXT) DSP/Gina20DSP.c gina20_dsp.fw
-++	./fw_writer$(BUILD_EXEEXT) DSP/Layla20DSP.c layla20_dsp.fw
-++	./fw_writer$(BUILD_EXEEXT) ASIC/LaylaASIC.c layla20_asic.fw
-++	./fw_writer$(BUILD_EXEEXT) DSP/Darla24DSP.c darla24_dsp.fw
-++	./fw_writer$(BUILD_EXEEXT) DSP/Gina24DSP.c gina24_301_dsp.fw
-++	./fw_writer$(BUILD_EXEEXT) ASIC/Gina24ASIC.c gina24_301_asic.fw
-++	./fw_writer$(BUILD_EXEEXT) DSP/Gina24_361DSP.c gina24_361_dsp.fw
-++	./fw_writer$(BUILD_EXEEXT) ASIC/Gina24ASIC_361.c gina24_361_asic.fw
-++	./fw_writer$(BUILD_EXEEXT) DSP/Layla24DSP.c layla24_dsp.fw
-++	./fw_writer$(BUILD_EXEEXT) ASIC/Layla24_1ASIC.c layla24_1_asic.fw
-++	./fw_writer$(BUILD_EXEEXT) ASIC/Layla24_2A_ASIC.c layla24_2A_asic.fw
-++	./fw_writer$(BUILD_EXEEXT) ASIC/Layla24_2S_ASIC.c layla24_2S_asic.fw
-++	./fw_writer$(BUILD_EXEEXT) DSP/MonaDSP.c mona_301_dsp.fw
-++	./fw_writer$(BUILD_EXEEXT) ASIC/Mona1ASIC48.c mona_301_1_asic_48.fw
-++	./fw_writer$(BUILD_EXEEXT) ASIC/Mona1ASIC96.c mona_301_1_asic_96.fw
-++	./fw_writer$(BUILD_EXEEXT) DSP/Mona361DSP.c mona_361_dsp.fw
-++	./fw_writer$(BUILD_EXEEXT) ASIC/Mona1ASIC48_361.c mona_361_1_asic_48.fw
-++	./fw_writer$(BUILD_EXEEXT) ASIC/Mona1ASIC96_361.c mona_361_1_asic_96.fw
-++	./fw_writer$(BUILD_EXEEXT) ASIC/Mona2ASIC.c mona_2_asic.fw
-++	./fw_writer$(BUILD_EXEEXT) DSP/MiaDSP.c mia_dsp.fw
-++	./fw_writer$(BUILD_EXEEXT) DSP/Echo3gDSP.c echo3g_dsp.fw
-++	./fw_writer$(BUILD_EXEEXT) ASIC/3G_ASIC.c 3g_asic.fw
-++	./fw_writer$(BUILD_EXEEXT) DSP/IndigoDSP.c indigo_dsp.fw
-++	./fw_writer$(BUILD_EXEEXT) DSP/IndigoIODSP.c indigo_io_dsp.fw
-++	./fw_writer$(BUILD_EXEEXT) DSP/IndigoIOxDSP.c indigo_iox_dsp.fw
-++	./fw_writer$(BUILD_EXEEXT) DSP/IndigoDJDSP.c indigo_dj_dsp.fw
-++	./fw_writer$(BUILD_EXEEXT) DSP/IndigoDJxDSP.c indigo_djx_dsp.fw
-+--- a/emu/Makefile.am	2015-02-26 20:36:03.000000000 +0800
-++++ b/emu/Makefile.am	2019-06-28 02:01:37.856710042 +0800
-+@@ -22,5 +22,14 @@
-+ hotplugfw_DATA = 
-+ endif
-+ 
-+-$(firmware_files): fw_writer
-+-	./fw_writer
-++LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
-++
-++$(fw_writer_OBJECTS) : CC=$(CC_FOR_BUILD)
-++$(fw_writer_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
-++$(fw_writer_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
-++
-++fw_writer$(BUILD_EXEEXT): $(tobin_OBJECTS)
-++	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
-++
-++$(firmware_files): fw_writer$(BUILD_EXEEXT)
-++	./fw_writer$(BUILD_EXEEXT)
-+--- a/maestro3/Makefile.am	2015-02-26 20:36:03.000000000 +0800
-++++ b/maestro3/Makefile.am	2019-06-28 02:03:13.704828106 +0800
-+@@ -17,5 +17,14 @@
-+ hotplugfw_DATA =
-+ endif
-+ 
-+-$(firmware_files): fw_writer
-+-	./fw_writer
-++LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
-++
-++$(fw_writer_OBJECTS) : CC=$(CC_FOR_BUILD)
-++$(fw_writer_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
-++$(fw_writer_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
-++
-++fw_writer$(BUILD_EXEEXT): $(tobin_OBJECTS)
-++	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
-++
-++$(firmware_files): fw_writer$(BUILD_EXEEXT)
-++	./fw_writer$(BUILD_EXEEXT)
-+--- a/sb16/Makefile.am	2015-02-26 20:36:03.000000000 +0800
-++++ b/sb16/Makefile.am	2019-06-28 02:04:37.121743871 +0800
-+@@ -18,5 +18,14 @@
-+ hotplugfw_DATA =
-+ endif
-+ 
-+-$(firmware_files): fw_writer
-+-	./fw_writer
-++LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
-++
-++$(fw_writer_OBJECTS) : CC=$(CC_FOR_BUILD)
-++$(fw_writer_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
-++$(fw_writer_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
-++
-++fw_writer$(BUILD_EXEEXT): $(tobin_OBJECTS)
-++	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
-++
-++$(firmware_files): fw_writer$(BUILD_EXEEXT)
-++	./fw_writer$(BUILD_EXEEXT)
-+--- a/wavefront/Makefile.am	2019-06-28 02:07:27.003727160 +0800
-++++ b/wavefront/Makefile.am	2019-06-28 02:07:46.477947626 +0800
-+@@ -17,5 +17,14 @@
-+ hotplugfw_DATA =
-+ endif
-+ 
-+-$(firmware_files): fw_writer
-+-	./fw_writer
-++LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
-++
-++$(fw_writer_OBJECTS) : CC=$(CC_FOR_BUILD)
-++$(fw_writer_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
-++$(fw_writer_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
-++
-++fw_writer$(BUILD_EXEEXT): $(tobin_OBJECTS)
-++	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
-++
-++$(firmware_files): fw_writer$(BUILD_EXEEXT)
-++	./fw_writer$(BUILD_EXEEXT)
-+--- a/ymfpci/Makefile.am	2015-02-26 20:36:03.000000000 +0800
-++++ b/ymfpci/Makefile.am	2019-06-28 02:09:02.487797826 +0800
-+@@ -17,5 +17,14 @@
-+ hotplugfw_DATA =
-+ endif
-+ 
-+-$(firmware_files): fw_writer
-+-	./fw_writer
-++LINK_FOR_BUILD.c = $(CC_FOR_BUILD) $(CFLAGS_FOR_BUILD) $(CPPFLAGS_FOR_BUILD) $(LDFLAGS_FOR_BUILD) $(TARGET_ARCH_FOR_BUILD)
-++
-++$(fw_writer_OBJECTS) : CC=$(CC_FOR_BUILD)
-++$(fw_writer_OBJECTS) : CFLAGS=$(CFLAGS_FOR_BUILD)
-++$(fw_writer_OBJECTS) : CPPFLAGS=$(CPPFLAGS_FOR_BUILD)
-++
-++fw_writer$(BUILD_EXEEXT): $(tobin_OBJECTS)
-++	$(LINK_FOR_BUILD.c) $^ $(LOADLIBES_FOR_BUILD) $(LDLIBS_FOR_BUILD) -o $@
-++
-++$(firmware_files): fw_writer$(BUILD_EXEEXT)
-++	./fw_writer$(BUILD_EXEEXT)
-diff --git a/pkgs/os-specific/linux/alsa-project/alsa-firmware/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-firmware/default.nix
-new file mode 100644
-index 000000000000..8f53eefb1fdf
---- /dev/null
-+++ b/pkgs/os-specific/linux/alsa-project/alsa-firmware/default.nix
-@@ -0,0 +1,36 @@
-+{ lib, stdenv, buildPackages, autoreconfHook, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "alsa-firmware";
-+  version = "1.2.4";
-+
-+  src = fetchurl {
-+    url = "mirror://alsa/firmware/${pname}-${version}.tar.bz2";
-+    sha256 = "1fymdjrsbndws3gy4ypm7id31261k65bh2pzyrz29z5w11ynsyxn";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook buildPackages.stdenv.cc ];
-+
-+  configureFlags = [
-+    "--with-hotplug-dir=$(out)/lib/firmware"
-+  ];
-+
-+  dontStrip = true;
-+
-+  postInstall = ''
-+    # These are lifted from the Arch PKGBUILD
-+    # remove files which conflicts with linux-firmware
-+    rm -rf $out/lib/firmware/{ct{efx,speq}.bin,ess,korg,sb16,yamaha}
-+    # remove broken symlinks (broken upstream)
-+    rm -rf $out/lib/firmware/turtlebeach
-+    # remove empty dir
-+    rm -rf $out/bin
-+  '';
-+
-+  meta = {
-+    homepage = "http://www.alsa-project.org/";
-+    description = "Soundcard firmwares from the alsa project";
-+    license = lib.licenses.gpl2Plus;
-+    platforms = lib.platforms.linux;
-+  };
-+}
-diff --git a/pkgs/os-specific/linux/alsa-project/alsa-lib/alsa-plugin-conf-multilib.patch b/pkgs/os-specific/linux/alsa-project/alsa-lib/alsa-plugin-conf-multilib.patch
-new file mode 100644
-index 000000000000..b17df9a492e5
---- /dev/null
-+++ b/pkgs/os-specific/linux/alsa-project/alsa-lib/alsa-plugin-conf-multilib.patch
-@@ -0,0 +1,232 @@
-+diff --git a/src/control/control.c b/src/control/control.c
-+index d66ed75..42cecad 100644
-+--- a/src/control/control.c
-++++ b/src/control/control.c
-+@@ -838,6 +838,10 @@ static int snd_ctl_open_conf(snd_ctl_t **ctlp, const char *name,
-+ #ifndef PIC
-+ 	extern void *snd_control_open_symbols(void);
-+ #endif
-++
-++	snd_config_t *libs = NULL;
-++	const char *libs_lib = NULL;
-++
-+ 	if (snd_config_get_type(ctl_conf) != SND_CONFIG_TYPE_COMPOUND) {
-+ 		if (name)
-+ 			SNDERR("Invalid type for CTL %s definition", name);
-+@@ -879,6 +883,19 @@ static int snd_ctl_open_conf(snd_ctl_t **ctlp, const char *name,
-+ 					SNDERR("Invalid type for %s", id);
-+ 					goto _err;
-+ 				}
-++
-++				continue;
-++			}
-++			// Handle an array of extra libs.
-++			if (strcmp(id, "libs") == 0) {
-++				if (snd_config_get_type(n) != SND_CONFIG_TYPE_COMPOUND) {
-++					SNDERR("Invalid type for libs definition in CTL %s definition",
-++						str);
-++					goto _err;
-++				}
-++
-++				libs = n;
-++
-+ 				continue;
-+ 			}
-+ 			if (strcmp(id, "open") == 0) {
-+@@ -903,7 +920,62 @@ static int snd_ctl_open_conf(snd_ctl_t **ctlp, const char *name,
-+ 		open_name = buf;
-+ 		sprintf(buf, "_snd_ctl_%s_open", str);
-+ 	}
-+-	if (!lib) {
-++
-++#ifndef PIC
-++	snd_control_open_symbols();
-++#endif
-++
-++	// Normal alsa behaviour when there is no libs array.
-++	if (!libs) {
-++		if (lib) {
-++			open_func = snd_dlobj_cache_get(lib, open_name,
-++				SND_DLSYM_VERSION(SND_CONTROL_DLSYM_VERSION), 1);
-++		}
-++	}
-++	// Handle libs array.
-++	// Suppresses error messages if any function is loaded successfully.
-++	else {
-++		if (lib) {
-++			open_func = snd_dlobj_cache_get(lib, open_name,
-++				SND_DLSYM_VERSION(SND_CONTROL_DLSYM_VERSION), 0);
-++		}
-++
-++		if (!open_func) {
-++			snd_config_for_each(i, next, libs) {
-++				snd_config_t *n = snd_config_iterator_entry(i);
-++
-++				err = snd_config_get_string(n, &libs_lib);
-++				if (err < 0) {
-++					SNDERR("Invalid entry in CTL %s libs definition", str);
-++					goto _err;
-++				}
-++
-++				if (!open_func) {
-++					open_func = snd_dlobj_cache_get(libs_lib, open_name,
-++						SND_DLSYM_VERSION(SND_CONTROL_DLSYM_VERSION), 0);
-++				}
-++			}
-++		}
-++
-++		// Print error messages.
-++		if (!open_func) {
-++			if (lib) {
-++				SNDERR("Either %s cannot be opened or %s was not defined inside",
-++					lib, open_name);
-++			}
-++
-++			snd_config_for_each(i, next, libs) {
-++				snd_config_t *n = snd_config_iterator_entry(i);
-++
-++				snd_config_get_string(n, &libs_lib);
-++				SNDERR("Either %s cannot be opened or %s was not defined inside",
-++					libs_lib, open_name);
-++			}
-++		}
-++	}
-++
-++	// Look in ALSA_PLUGIN_DIR iff we found nowhere else to look.
-++	if (!lib && (!libs || !libs_lib)) {
-+ 		const char *const *build_in = build_in_ctls;
-+ 		while (*build_in) {
-+ 			if (!strcmp(*build_in, str))
-+@@ -919,12 +991,11 @@ static int snd_ctl_open_conf(snd_ctl_t **ctlp, const char *name,
-+ 			lib = buf1;
-+ 			sprintf(buf1, "%s/libasound_module_ctl_%s.so", ALSA_PLUGIN_DIR, str);
-+ 		}
-+-	}
-+-#ifndef PIC
-+-	snd_control_open_symbols();
-+-#endif
-+-	open_func = snd_dlobj_cache_get(lib, open_name,
-++
-++		open_func = snd_dlobj_cache_get(lib, open_name,
-+ 			SND_DLSYM_VERSION(SND_CONTROL_DLSYM_VERSION), 1);
-++	}
-++
-+ 	if (open_func) {
-+ 		err = open_func(ctlp, name, ctl_root, ctl_conf, mode);
-+ 		if (err >= 0) {
-+diff --git a/src/pcm/pcm.c b/src/pcm/pcm.c
-+index 2e24338..7f489f4 100644
-+--- a/src/pcm/pcm.c
-++++ b/src/pcm/pcm.c
-+@@ -2116,6 +2116,10 @@ static int snd_pcm_open_conf(snd_pcm_t **pcmp, const char *name,
-+ #ifndef PIC
-+ 	extern void *snd_pcm_open_symbols(void);
-+ #endif
-++
-++	snd_config_t *libs = NULL;
-++	const char *libs_lib = NULL;
-++
-+ 	if (snd_config_get_type(pcm_conf) != SND_CONFIG_TYPE_COMPOUND) {
-+ 		char *val;
-+ 		id = NULL;
-+@@ -2160,6 +2164,19 @@ static int snd_pcm_open_conf(snd_pcm_t **pcmp, const char *name,
-+ 					SNDERR("Invalid type for %s", id);
-+ 					goto _err;
-+ 				}
-++
-++				continue;
-++			}
-++			// Handle an array of extra libs.
-++			if (strcmp(id, "libs") == 0) {
-++				if (snd_config_get_type(n) != SND_CONFIG_TYPE_COMPOUND) {
-++					SNDERR("Invalid type for libs definition in PCM %s definition",
-++						str);
-++					goto _err;
-++				}
-++
-++				libs = n;
-++
-+ 				continue;
-+ 			}
-+ 			if (strcmp(id, "open") == 0) {
-+@@ -2184,7 +2201,62 @@ static int snd_pcm_open_conf(snd_pcm_t **pcmp, const char *name,
-+ 		open_name = buf;
-+ 		sprintf(buf, "_snd_pcm_%s_open", str);
-+ 	}
-+-	if (!lib) {
-++
-++#ifndef PIC
-++	snd_pcm_open_symbols();	/* this call is for static linking only */
-++#endif
-++
-++	// Normal alsa behaviour when there is no libs array.
-++	if (!libs) {
-++		if (lib) {
-++			open_func = snd_dlobj_cache_get(lib, open_name,
-++				SND_DLSYM_VERSION(SND_PCM_DLSYM_VERSION), 1);
-++		}
-++	}
-++	// Handle libs array.
-++	// Suppresses error messages if any function is loaded successfully.
-++	else {
-++		if (lib) {
-++			open_func = snd_dlobj_cache_get(lib, open_name,
-++				SND_DLSYM_VERSION(SND_PCM_DLSYM_VERSION), 0);
-++		}
-++
-++		if (!open_func) {
-++			snd_config_for_each(i, next, libs) {
-++				snd_config_t *n = snd_config_iterator_entry(i);
-++
-++				err = snd_config_get_string(n, &libs_lib);
-++				if (err < 0) {
-++					SNDERR("Invalid entry in PCM %s libs definition", str);
-++					goto _err;
-++				}
-++
-++				if (!open_func) {
-++					open_func = snd_dlobj_cache_get(libs_lib, open_name,
-++						SND_DLSYM_VERSION(SND_PCM_DLSYM_VERSION), 0);
-++				}
-++			}
-++		}
-++
-++		// Print error messages.
-++		if (!open_func) {
-++			if (lib) {
-++				SNDERR("Either %s cannot be opened or %s was not defined inside",
-++					lib, open_name);
-++			}
-++
-++			snd_config_for_each(i, next, libs) {
-++				snd_config_t *n = snd_config_iterator_entry(i);
-++
-++				snd_config_get_string(n, &libs_lib);
-++				SNDERR("Either %s cannot be opened or %s was not defined inside",
-++					libs_lib, open_name);
-++			}
-++		}
-++	}
-++
-++	// Look in ALSA_PLUGIN_DIR iff we found nowhere else to look.
-++	if (!lib && (!libs || !libs_lib)) {
-+ 		const char *const *build_in = build_in_pcms;
-+ 		while (*build_in) {
-+ 			if (!strcmp(*build_in, str))
-+@@ -2200,12 +2272,11 @@ static int snd_pcm_open_conf(snd_pcm_t **pcmp, const char *name,
-+ 			lib = buf1;
-+ 			sprintf(buf1, "%s/libasound_module_pcm_%s.so", ALSA_PLUGIN_DIR, str);
-+ 		}
-+-	}
-+-#ifndef PIC
-+-	snd_pcm_open_symbols();	/* this call is for static linking only */
-+-#endif
-+-	open_func = snd_dlobj_cache_get(lib, open_name,
-++
-++		open_func = snd_dlobj_cache_get(lib, open_name,
-+ 			SND_DLSYM_VERSION(SND_PCM_DLSYM_VERSION), 1);
-++	}
-++
-+ 	if (open_func) {
-+ 		err = open_func(pcmp, name, pcm_root, pcm_conf, stream, mode);
-+ 		if (err >= 0) {
-diff --git a/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix
-new file mode 100644
-index 000000000000..2511c88f3f1b
---- /dev/null
-+++ b/pkgs/os-specific/linux/alsa-project/alsa-lib/default.nix
-@@ -0,0 +1,50 @@
-+{ lib, stdenv, fetchurl, fetchpatch, alsa-ucm-conf, alsa-topology-conf }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "alsa-lib";
-+  version = "1.2.4";
-+
-+  src = fetchurl {
-+    url = "mirror://alsa/lib/${pname}-${version}.tar.bz2";
-+    sha256 = "sha256-91VL4aVs3/RotY/BwpuVtkhkxZADjdMJx6l4xxFpCPc=";
-+  };
-+
-+  patches = [
-+    ./alsa-plugin-conf-multilib.patch
-+    (fetchpatch {
-+      # plucked from upstream master, delete in next release
-+      # without this patch alsa 1.2.4 fails to compile against musl-libc
-+      # due to an overly conservative ifdef gate in a new feature
-+      name = "fix-dlo.patch";
-+      url = "https://github.com/alsa-project/alsa-lib/commit/ad8c8e5503980295dd8e5e54a6285d2d7e32eb1e.patch";
-+      sha256 = "QQP4C1dSnJP1MNKt2el7Wn3KmtwtYzvyIHWdrHs+Jw4=";
-+    })
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-+  # Fix pcm.h file in order to prevent some compilation bugs
-+  postPatch = ''
-+    sed -i -e 's|//int snd_pcm_mixer_element(snd_pcm_t \*pcm, snd_mixer_t \*mixer, snd_mixer_elem_t \*\*elem);|/\*int snd_pcm_mixer_element(snd_pcm_t \*pcm, snd_mixer_t \*mixer, snd_mixer_elem_t \*\*elem);\*/|' include/pcm.h
-+  '';
-+
-+  postInstall = ''
-+    ln -s ${alsa-ucm-conf}/share/alsa/{ucm,ucm2} $out/share/alsa
-+    ln -s ${alsa-topology-conf}/share/alsa/topology $out/share/alsa
-+  '';
-+
-+  outputs = [ "out" "dev" ];
-+
-+  meta = with lib; {
-+    homepage = "http://www.alsa-project.org/";
-+    description = "ALSA, the Advanced Linux Sound Architecture libraries";
-+
-+    longDescription = ''
-+      The Advanced Linux Sound Architecture (ALSA) provides audio and
-+      MIDI functionality to the Linux-based operating system.
-+    '';
-+
-+    license = licenses.lgpl21Plus;
-+    platforms = platforms.linux;
-+  };
-+}
+[nixlore: this patch is 389541 bytes, so its hunks are left out. The file headers below are complete.]
+
+diff --git a/pkgs/applications/audio/CHOWTapeModel/default.nix b/pkgs/applications/audio/CHOWTapeModel/default.nix
+diff --git a/pkgs/applications/audio/a2jmidid/default.nix b/pkgs/applications/audio/a2jmidid/default.nix
+diff --git a/pkgs/applications/audio/adlplug/default.nix b/pkgs/applications/audio/adlplug/default.nix
+diff --git a/pkgs/applications/audio/aeolus/default.nix b/pkgs/applications/audio/aeolus/default.nix
+diff --git a/pkgs/applications/audio/aj-snapshot/default.nix b/pkgs/applications/audio/aj-snapshot/default.nix
+diff --git a/pkgs/applications/audio/ams/default.nix b/pkgs/applications/audio/ams/default.nix
+diff --git a/pkgs/applications/audio/ardour/5.nix b/pkgs/applications/audio/ardour/5.nix
+diff --git a/pkgs/applications/audio/ardour/default.nix b/pkgs/applications/audio/ardour/default.nix
+diff --git a/pkgs/applications/audio/audacious/default.nix b/pkgs/applications/audio/audacious/default.nix
+diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
+diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio1.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio1.nix
+diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio3.nix
+diff --git a/pkgs/applications/audio/bristol/default.nix b/pkgs/applications/audio/bristol/default.nix
+diff --git a/pkgs/applications/audio/callaudiod/default.nix b/pkgs/applications/audio/callaudiod/default.nix
+diff --git a/pkgs/applications/audio/carla/default.nix b/pkgs/applications/audio/carla/default.nix
+diff --git a/pkgs/applications/audio/cava/default.nix b/pkgs/applications/audio/cava/default.nix
+diff --git a/pkgs/applications/audio/chuck/default.nix b/pkgs/applications/audio/chuck/default.nix
+diff --git a/pkgs/applications/audio/clementine/default.nix b/pkgs/applications/audio/clementine/default.nix
+diff --git a/pkgs/applications/audio/cmus/default.nix b/pkgs/applications/audio/cmus/default.nix
+diff --git a/pkgs/applications/audio/csound/default.nix b/pkgs/applications/audio/csound/default.nix
+diff --git a/pkgs/applications/audio/deadbeef/default.nix b/pkgs/applications/audio/deadbeef/default.nix
+diff --git a/pkgs/applications/audio/diopser/default.nix b/pkgs/applications/audio/diopser/default.nix
+diff --git a/pkgs/applications/audio/distrho/default.nix b/pkgs/applications/audio/distrho/default.nix
+diff --git a/pkgs/applications/audio/drumgizmo/default.nix b/pkgs/applications/audio/drumgizmo/default.nix
+diff --git a/pkgs/applications/audio/drumkv1/default.nix b/pkgs/applications/audio/drumkv1/default.nix
+diff --git a/pkgs/applications/audio/ecasound/default.nix b/pkgs/applications/audio/ecasound/default.nix
+diff --git a/pkgs/applications/audio/eflite/default.nix b/pkgs/applications/audio/eflite/default.nix
+diff --git a/pkgs/applications/audio/ensemble-chorus/default.nix b/pkgs/applications/audio/ensemble-chorus/default.nix
+diff --git a/pkgs/applications/audio/faust/faust2alqt.nix b/pkgs/applications/audio/faust/faust2alqt.nix
+diff --git a/pkgs/applications/audio/faust/faust2alsa.nix b/pkgs/applications/audio/faust/faust2alsa.nix
+diff --git a/pkgs/applications/audio/faust/faust2jack.nix b/pkgs/applications/audio/faust/faust2jack.nix
+diff --git a/pkgs/applications/audio/faust/faust2jaqt.nix b/pkgs/applications/audio/faust/faust2jaqt.nix
+diff --git a/pkgs/applications/audio/faust/faustlive.nix b/pkgs/applications/audio/faust/faustlive.nix
+diff --git a/pkgs/applications/audio/fluidsynth/default.nix b/pkgs/applications/audio/fluidsynth/default.nix
+diff --git a/pkgs/applications/audio/fmit/default.nix b/pkgs/applications/audio/fmit/default.nix
+diff --git a/pkgs/applications/audio/freewheeling/default.nix b/pkgs/applications/audio/freewheeling/default.nix
+diff --git a/pkgs/applications/audio/ft2-clone/default.nix b/pkgs/applications/audio/ft2-clone/default.nix
+diff --git a/pkgs/applications/audio/giada/default.nix b/pkgs/applications/audio/giada/default.nix
+diff --git a/pkgs/applications/audio/google-play-music-desktop-player/default.nix b/pkgs/applications/audio/google-play-music-desktop-player/default.nix
+diff --git a/pkgs/applications/audio/grandorgue/default.nix b/pkgs/applications/audio/grandorgue/default.nix
+diff --git a/pkgs/applications/audio/gwc/default.nix b/pkgs/applications/audio/gwc/default.nix
+diff --git a/pkgs/applications/audio/helio-workstation/default.nix b/pkgs/applications/audio/helio-workstation/default.nix
+diff --git a/pkgs/applications/audio/helm/default.nix b/pkgs/applications/audio/helm/default.nix
+diff --git a/pkgs/applications/audio/hybridreverb2/default.nix b/pkgs/applications/audio/hybridreverb2/default.nix
+diff --git a/pkgs/applications/audio/hydrogen/0.nix b/pkgs/applications/audio/hydrogen/0.nix
+diff --git a/pkgs/applications/audio/hydrogen/default.nix b/pkgs/applications/audio/hydrogen/default.nix
+diff --git a/pkgs/applications/audio/iannix/default.nix b/pkgs/applications/audio/iannix/default.nix
+diff --git a/pkgs/applications/audio/industrializer/default.nix b/pkgs/applications/audio/industrializer/default.nix
+diff --git a/pkgs/applications/audio/jaaa/default.nix b/pkgs/applications/audio/jaaa/default.nix
+diff --git a/pkgs/applications/audio/jack-rack/default.nix b/pkgs/applications/audio/jack-rack/default.nix
+diff --git a/pkgs/applications/audio/jackmix/default.nix b/pkgs/applications/audio/jackmix/default.nix
+diff --git a/pkgs/applications/audio/japa/default.nix b/pkgs/applications/audio/japa/default.nix
+diff --git a/pkgs/applications/audio/kmetronome/default.nix b/pkgs/applications/audio/kmetronome/default.nix
+diff --git a/pkgs/applications/audio/lash/default.nix b/pkgs/applications/audio/lash/default.nix
+diff --git a/pkgs/applications/audio/librespot/default.nix b/pkgs/applications/audio/librespot/default.nix
+diff --git a/pkgs/applications/audio/lingot/default.nix b/pkgs/applications/audio/lingot/default.nix
+diff --git a/pkgs/applications/audio/linuxsampler/default.nix b/pkgs/applications/audio/linuxsampler/default.nix
+diff --git a/pkgs/applications/audio/lmms/default.nix b/pkgs/applications/audio/lmms/default.nix
+diff --git a/pkgs/applications/audio/mamba/default.nix b/pkgs/applications/audio/mamba/default.nix
+diff --git a/pkgs/applications/audio/mhwaveedit/default.nix b/pkgs/applications/audio/mhwaveedit/default.nix
+diff --git a/pkgs/applications/audio/mid2key/default.nix b/pkgs/applications/audio/mid2key/default.nix
+diff --git a/pkgs/applications/audio/midas/generic.nix b/pkgs/applications/audio/midas/generic.nix
+diff --git a/pkgs/applications/audio/milkytracker/default.nix b/pkgs/applications/audio/milkytracker/default.nix
+diff --git a/pkgs/applications/audio/mimic/default.nix b/pkgs/applications/audio/mimic/default.nix
+diff --git a/pkgs/applications/audio/miniaudicle/default.nix b/pkgs/applications/audio/miniaudicle/default.nix
+diff --git a/pkgs/applications/audio/moc/default.nix b/pkgs/applications/audio/moc/default.nix
+diff --git a/pkgs/applications/audio/mpg123/default.nix b/pkgs/applications/audio/mpg123/default.nix
+diff --git a/pkgs/applications/audio/mpg321/default.nix b/pkgs/applications/audio/mpg321/default.nix
+diff --git a/pkgs/applications/audio/munt/default.nix b/pkgs/applications/audio/munt/default.nix
+diff --git a/pkgs/applications/audio/muse/default.nix b/pkgs/applications/audio/muse/default.nix
+diff --git a/pkgs/applications/audio/musescore/default.nix b/pkgs/applications/audio/musescore/default.nix
+diff --git a/pkgs/applications/audio/musikcube/default.nix b/pkgs/applications/audio/musikcube/default.nix
+diff --git a/pkgs/applications/audio/ncspot/default.nix b/pkgs/applications/audio/ncspot/default.nix
+diff --git a/pkgs/applications/audio/netease-music-tui/default.nix b/pkgs/applications/audio/netease-music-tui/default.nix
+diff --git a/pkgs/applications/audio/nootka/default.nix b/pkgs/applications/audio/nootka/default.nix
+diff --git a/pkgs/applications/audio/nootka/unstable.nix b/pkgs/applications/audio/nootka/unstable.nix
+diff --git a/pkgs/applications/audio/ocenaudio/default.nix b/pkgs/applications/audio/ocenaudio/default.nix
+diff --git a/pkgs/applications/audio/osmid/default.nix b/pkgs/applications/audio/osmid/default.nix
+diff --git a/pkgs/applications/audio/padthv1/default.nix b/pkgs/applications/audio/padthv1/default.nix
+diff --git a/pkgs/applications/audio/patchage/default.nix b/pkgs/applications/audio/patchage/default.nix
+diff --git a/pkgs/applications/audio/petrifoo/default.nix b/pkgs/applications/audio/petrifoo/default.nix
+diff --git a/pkgs/applications/audio/pianobooster/default.nix b/pkgs/applications/audio/pianobooster/default.nix
+diff --git a/pkgs/applications/audio/picoloop/default.nix b/pkgs/applications/audio/picoloop/default.nix
+diff --git a/pkgs/applications/audio/pmidi/default.nix b/pkgs/applications/audio/pmidi/default.nix
+diff --git a/pkgs/applications/audio/polyphone/default.nix b/pkgs/applications/audio/polyphone/default.nix
+diff --git a/pkgs/applications/audio/praat/default.nix b/pkgs/applications/audio/praat/default.nix
+diff --git a/pkgs/applications/audio/pt2-clone/default.nix b/pkgs/applications/audio/pt2-clone/default.nix
+diff --git a/pkgs/applications/audio/puredata/default.nix b/pkgs/applications/audio/puredata/default.nix
+diff --git a/pkgs/applications/audio/qjackctl/default.nix b/pkgs/applications/audio/qjackctl/default.nix
+diff --git a/pkgs/applications/audio/qmidiarp/default.nix b/pkgs/applications/audio/qmidiarp/default.nix
+diff --git a/pkgs/applications/audio/qmidinet/default.nix b/pkgs/applications/audio/qmidinet/default.nix
+diff --git a/pkgs/applications/audio/qmidiroute/default.nix b/pkgs/applications/audio/qmidiroute/default.nix
+diff --git a/pkgs/applications/audio/qmmp/default.nix b/pkgs/applications/audio/qmmp/default.nix
+diff --git a/pkgs/applications/audio/qsynth/default.nix b/pkgs/applications/audio/qsynth/default.nix
+diff --git a/pkgs/applications/audio/qtractor/default.nix b/pkgs/applications/audio/qtractor/default.nix
+diff --git a/pkgs/applications/audio/rakarrack/default.nix b/pkgs/applications/audio/rakarrack/default.nix
+diff --git a/pkgs/applications/audio/reaper/default.nix b/pkgs/applications/audio/reaper/default.nix
+diff --git a/pkgs/applications/audio/renoise/default.nix b/pkgs/applications/audio/renoise/default.nix
+diff --git a/pkgs/applications/audio/rosegarden/default.nix b/pkgs/applications/audio/rosegarden/default.nix
+diff --git a/pkgs/applications/audio/rymcast/default.nix b/pkgs/applications/audio/rymcast/default.nix
+diff --git a/pkgs/applications/audio/samplv1/default.nix b/pkgs/applications/audio/samplv1/default.nix
+diff --git a/pkgs/applications/audio/schismtracker/default.nix b/pkgs/applications/audio/schismtracker/default.nix
+diff --git a/pkgs/applications/audio/scream/default.nix b/pkgs/applications/audio/scream/default.nix
+diff --git a/pkgs/applications/audio/seq24/default.nix b/pkgs/applications/audio/seq24/default.nix
+diff --git a/pkgs/applications/audio/seq66/default.nix b/pkgs/applications/audio/seq66/default.nix
+diff --git a/pkgs/applications/audio/setbfree/default.nix b/pkgs/applications/audio/setbfree/default.nix
+diff --git a/pkgs/applications/audio/sidplayfp/default.nix b/pkgs/applications/audio/sidplayfp/default.nix
+diff --git a/pkgs/applications/audio/snapcast/default.nix b/pkgs/applications/audio/snapcast/default.nix
+diff --git a/pkgs/applications/audio/snd/default.nix b/pkgs/applications/audio/snd/default.nix
+diff --git a/pkgs/applications/audio/sndpeek/default.nix b/pkgs/applications/audio/sndpeek/default.nix
+diff --git a/pkgs/applications/audio/songrec/default.nix b/pkgs/applications/audio/songrec/default.nix
+diff --git a/pkgs/applications/audio/sonic-lineup/default.nix b/pkgs/applications/audio/sonic-lineup/default.nix
+diff --git a/pkgs/applications/audio/sonic-visualiser/default.nix b/pkgs/applications/audio/sonic-visualiser/default.nix
+diff --git a/pkgs/applications/audio/sooperlooper/default.nix b/pkgs/applications/audio/sooperlooper/default.nix
+diff --git a/pkgs/applications/audio/soundtracker/default.nix b/pkgs/applications/audio/soundtracker/default.nix
+diff --git a/pkgs/applications/audio/spot/default.nix b/pkgs/applications/audio/spot/default.nix
+diff --git a/pkgs/applications/audio/spotify/default.nix b/pkgs/applications/audio/spotify/default.nix
+diff --git a/pkgs/applications/audio/spotifyd/default.nix b/pkgs/applications/audio/spotifyd/default.nix
+diff --git a/pkgs/applications/audio/squeezelite/default.nix b/pkgs/applications/audio/squeezelite/default.nix
+diff --git a/pkgs/applications/audio/stochas/default.nix b/pkgs/applications/audio/stochas/default.nix
+diff --git a/pkgs/applications/audio/strawberry/default.nix b/pkgs/applications/audio/strawberry/default.nix
+diff --git a/pkgs/applications/audio/sunvox/default.nix b/pkgs/applications/audio/sunvox/default.nix
+diff --git a/pkgs/applications/audio/synthv1/default.nix b/pkgs/applications/audio/synthv1/default.nix
+diff --git a/pkgs/applications/audio/tony/default.nix b/pkgs/applications/audio/tony/default.nix
+diff --git a/pkgs/applications/audio/transcribe/default.nix b/pkgs/applications/audio/transcribe/default.nix
+diff --git a/pkgs/applications/audio/traverso/default.nix b/pkgs/applications/audio/traverso/default.nix
+diff --git a/pkgs/applications/audio/tunefish/default.nix b/pkgs/applications/audio/tunefish/default.nix
+diff --git a/pkgs/applications/audio/vcv-rack/default.nix b/pkgs/applications/audio/vcv-rack/default.nix
+diff --git a/pkgs/applications/audio/virtual-ans/default.nix b/pkgs/applications/audio/virtual-ans/default.nix
+diff --git a/pkgs/applications/audio/vkeybd/default.nix b/pkgs/applications/audio/vkeybd/default.nix
+diff --git a/pkgs/applications/audio/xmp/default.nix b/pkgs/applications/audio/xmp/default.nix
+diff --git a/pkgs/applications/audio/xsynth-dssi/default.nix b/pkgs/applications/audio/xsynth-dssi/default.nix
+diff --git a/pkgs/applications/audio/yoshimi/default.nix b/pkgs/applications/audio/yoshimi/default.nix
+diff --git a/pkgs/applications/audio/zita-ajbridge/default.nix b/pkgs/applications/audio/zita-ajbridge/default.nix
+diff --git a/pkgs/applications/audio/zynaddsubfx/default.nix b/pkgs/applications/audio/zynaddsubfx/default.nix
+diff --git a/pkgs/applications/blockchains/exodus/default.nix b/pkgs/applications/blockchains/exodus/default.nix
+diff --git a/pkgs/applications/blockchains/parity-ui/env.nix b/pkgs/applications/blockchains/parity-ui/env.nix
+diff --git a/pkgs/applications/editors/android-studio/common.nix b/pkgs/applications/editors/android-studio/common.nix
+diff --git a/pkgs/applications/editors/atom/env.nix b/pkgs/applications/editors/atom/env.nix
+diff --git a/pkgs/applications/editors/bonzomatic/default.nix b/pkgs/applications/editors/bonzomatic/default.nix
+diff --git a/pkgs/applications/editors/emacs/generic.nix b/pkgs/applications/editors/emacs/generic.nix
+diff --git a/pkgs/applications/editors/kodestudio/default.nix b/pkgs/applications/editors/kodestudio/default.nix
+diff --git a/pkgs/applications/editors/lighttable/default.nix b/pkgs/applications/editors/lighttable/default.nix
+diff --git a/pkgs/applications/editors/music/tuxguitar/default.nix b/pkgs/applications/editors/music/tuxguitar/default.nix
+diff --git a/pkgs/applications/graphics/avocode/default.nix b/pkgs/applications/graphics/avocode/default.nix
+diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
+diff --git a/pkgs/applications/graphics/fluxus/default.nix b/pkgs/applications/graphics/fluxus/default.nix
+diff --git a/pkgs/applications/graphics/foxotron/default.nix b/pkgs/applications/graphics/foxotron/default.nix
+diff --git a/pkgs/applications/graphics/kodelife/default.nix b/pkgs/applications/graphics/kodelife/default.nix
+diff --git a/pkgs/applications/graphics/openboard/default.nix b/pkgs/applications/graphics/openboard/default.nix
+diff --git a/pkgs/applications/graphics/pencil/default.nix b/pkgs/applications/graphics/pencil/default.nix
+diff --git a/pkgs/applications/kde/kmix.nix b/pkgs/applications/kde/kmix.nix
+diff --git a/pkgs/applications/kde/kwave.nix b/pkgs/applications/kde/kwave.nix
+diff --git a/pkgs/applications/misc/1password-gui/default.nix b/pkgs/applications/misc/1password-gui/default.nix
+diff --git a/pkgs/applications/misc/airtame/default.nix b/pkgs/applications/misc/airtame/default.nix
+diff --git a/pkgs/applications/misc/audio/sox/default.nix b/pkgs/applications/misc/audio/sox/default.nix
+diff --git a/pkgs/applications/misc/authy/default.nix b/pkgs/applications/misc/authy/default.nix
+diff --git a/pkgs/applications/misc/free42/default.nix b/pkgs/applications/misc/free42/default.nix
+diff --git a/pkgs/applications/misc/houdini/runtime.nix b/pkgs/applications/misc/houdini/runtime.nix
+diff --git a/pkgs/applications/misc/lutris/fhsenv.nix b/pkgs/applications/misc/lutris/fhsenv.nix
+diff --git a/pkgs/applications/misc/moonlight-embedded/default.nix b/pkgs/applications/misc/moonlight-embedded/default.nix
+diff --git a/pkgs/applications/misc/moonlight-qt/default.nix b/pkgs/applications/misc/moonlight-qt/default.nix
+diff --git a/pkgs/applications/misc/polar-bookshelf/default.nix b/pkgs/applications/misc/polar-bookshelf/default.nix
+diff --git a/pkgs/applications/misc/polybar/default.nix b/pkgs/applications/misc/polybar/default.nix
+diff --git a/pkgs/applications/misc/qlcplus/default.nix b/pkgs/applications/misc/qlcplus/default.nix
+diff --git a/pkgs/applications/misc/sampler/default.nix b/pkgs/applications/misc/sampler/default.nix
+diff --git a/pkgs/applications/misc/upwork/default.nix b/pkgs/applications/misc/upwork/default.nix
+diff --git a/pkgs/applications/misc/yambar/default.nix b/pkgs/applications/misc/yambar/default.nix
+diff --git a/pkgs/applications/networking/appgate-sdp/default.nix b/pkgs/applications/networking/appgate-sdp/default.nix
+diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+diff --git a/pkgs/applications/networking/browsers/firefox/wrapper.nix b/pkgs/applications/networking/browsers/firefox/wrapper.nix
+diff --git a/pkgs/applications/networking/browsers/google-chrome/default.nix b/pkgs/applications/networking/browsers/google-chrome/default.nix
+diff --git a/pkgs/applications/networking/browsers/opera/default.nix b/pkgs/applications/networking/browsers/opera/default.nix
+diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
+diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
+diff --git a/pkgs/applications/networking/browsers/webbrowser/default.nix b/pkgs/applications/networking/browsers/webbrowser/default.nix
+diff --git a/pkgs/applications/networking/hpmyroom/default.nix b/pkgs/applications/networking/hpmyroom/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/baresip/default.nix b/pkgs/applications/networking/instant-messengers/baresip/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/bluejeans/default.nix b/pkgs/applications/networking/instant-messengers/bluejeans/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/discord/base.nix b/pkgs/applications/networking/instant-messengers/discord/base.nix
+diff --git a/pkgs/applications/networking/instant-messengers/franz/generic.nix b/pkgs/applications/networking/instant-messengers/franz/generic.nix
+diff --git a/pkgs/applications/networking/instant-messengers/gitter/default.nix b/pkgs/applications/networking/instant-messengers/gitter/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/hipchat/default.nix b/pkgs/applications/networking/instant-messengers/hipchat/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/jitsi/default.nix b/pkgs/applications/networking/instant-messengers/jitsi/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix b/pkgs/applications/networking/instant-messengers/mattermost-desktop/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix b/pkgs/applications/networking/instant-messengers/ring-daemon/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/ripcord/default.nix b/pkgs/applications/networking/instant-messengers/ripcord/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/seren/default.nix b/pkgs/applications/networking/instant-messengers/seren/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix b/pkgs/applications/networking/instant-messengers/skypeforlinux/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/slack/default.nix b/pkgs/applications/networking/instant-messengers/slack/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/stride/default.nix b/pkgs/applications/networking/instant-messengers/stride/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/teamspeak/client.nix b/pkgs/applications/networking/instant-messengers/teamspeak/client.nix
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/kotatogram-desktop/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/tg_owt.nix
+diff --git a/pkgs/applications/networking/instant-messengers/twinkle/default.nix b/pkgs/applications/networking/instant-messengers/twinkle/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/viber/default.nix b/pkgs/applications/networking/instant-messengers/viber/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix b/pkgs/applications/networking/instant-messengers/vk-messenger/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/wavebox/default.nix b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
+diff --git a/pkgs/applications/networking/instant-messengers/zoom-us/default.nix b/pkgs/applications/networking/instant-messengers/zoom-us/default.nix
+diff --git a/pkgs/applications/networking/insync/v3.nix b/pkgs/applications/networking/insync/v3.nix
+diff --git a/pkgs/applications/networking/mailreaders/mailspring/default.nix b/pkgs/applications/networking/mailreaders/mailspring/default.nix
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix b/pkgs/applications/networking/mailreaders/thunderbird-bin/default.nix
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+diff --git a/pkgs/applications/networking/mullvad-vpn/default.nix b/pkgs/applications/networking/mullvad-vpn/default.nix
+diff --git a/pkgs/applications/networking/mumble/default.nix b/pkgs/applications/networking/mumble/default.nix
+diff --git a/pkgs/applications/networking/pcloud/default.nix b/pkgs/applications/networking/pcloud/default.nix
+diff --git a/pkgs/applications/networking/pjsip/default.nix b/pkgs/applications/networking/pjsip/default.nix
+diff --git a/pkgs/applications/networking/remote/citrix-workspace/generic.nix b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+diff --git a/pkgs/applications/networking/remote/freerdp/default.nix b/pkgs/applications/networking/remote/freerdp/default.nix
+diff --git a/pkgs/applications/office/jabref/default.nix b/pkgs/applications/office/jabref/default.nix
+diff --git a/pkgs/applications/office/mendeley/default.nix b/pkgs/applications/office/mendeley/default.nix
+diff --git a/pkgs/applications/office/onlyoffice-bin/default.nix b/pkgs/applications/office/onlyoffice-bin/default.nix
+diff --git a/pkgs/applications/office/wpsoffice/default.nix b/pkgs/applications/office/wpsoffice/default.nix
+diff --git a/pkgs/applications/radio/direwolf/default.nix b/pkgs/applications/radio/direwolf/default.nix
+diff --git a/pkgs/applications/radio/fldigi/default.nix b/pkgs/applications/radio/fldigi/default.nix
+diff --git a/pkgs/applications/radio/gnuradio/3.7.nix b/pkgs/applications/radio/gnuradio/3.7.nix
+diff --git a/pkgs/applications/radio/gnuradio/3.8.nix b/pkgs/applications/radio/gnuradio/3.8.nix
+diff --git a/pkgs/applications/radio/gnuradio/default.nix b/pkgs/applications/radio/gnuradio/default.nix
+diff --git a/pkgs/applications/radio/gqrx/default.nix b/pkgs/applications/radio/gqrx/default.nix
+diff --git a/pkgs/applications/radio/minimodem/default.nix b/pkgs/applications/radio/minimodem/default.nix
+diff --git a/pkgs/applications/radio/pothos/default.nix b/pkgs/applications/radio/pothos/default.nix
+diff --git a/pkgs/applications/radio/qsstv/default.nix b/pkgs/applications/radio/qsstv/default.nix
+diff --git a/pkgs/applications/radio/quisk/default.nix b/pkgs/applications/radio/quisk/default.nix
+diff --git a/pkgs/applications/radio/soapyaudio/default.nix b/pkgs/applications/radio/soapyaudio/default.nix
+diff --git a/pkgs/applications/radio/soundmodem/default.nix b/pkgs/applications/radio/soundmodem/default.nix
+diff --git a/pkgs/applications/radio/svxlink/default.nix b/pkgs/applications/radio/svxlink/default.nix
+diff --git a/pkgs/applications/radio/unixcw/default.nix b/pkgs/applications/radio/unixcw/default.nix
+diff --git a/pkgs/applications/science/electronics/dsview/libsigrok4dsl.nix b/pkgs/applications/science/electronics/dsview/libsigrok4dsl.nix
+diff --git a/pkgs/applications/science/electronics/eagle/eagle.nix b/pkgs/applications/science/electronics/eagle/eagle.nix
+diff --git a/pkgs/applications/science/math/mathematica/10.nix b/pkgs/applications/science/math/mathematica/10.nix
+diff --git a/pkgs/applications/science/math/mathematica/11.nix b/pkgs/applications/science/math/mathematica/11.nix
+diff --git a/pkgs/applications/science/math/mathematica/9.nix b/pkgs/applications/science/math/mathematica/9.nix
+diff --git a/pkgs/applications/science/math/mathematica/default.nix b/pkgs/applications/science/math/mathematica/default.nix
+diff --git a/pkgs/applications/science/robotics/apmplanner2/default.nix b/pkgs/applications/science/robotics/apmplanner2/default.nix
+diff --git a/pkgs/applications/terminal-emulators/hyper/default.nix b/pkgs/applications/terminal-emulators/hyper/default.nix
+diff --git a/pkgs/applications/terminal-emulators/terminus/default.nix b/pkgs/applications/terminal-emulators/terminus/default.nix
+diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
+diff --git a/pkgs/applications/video/aegisub/default.nix b/pkgs/applications/video/aegisub/default.nix
+diff --git a/pkgs/applications/video/avidemux/default.nix b/pkgs/applications/video/avidemux/default.nix
+diff --git a/pkgs/applications/video/cinelerra/default.nix b/pkgs/applications/video/cinelerra/default.nix
+diff --git a/pkgs/applications/video/clickshare-csc1/default.nix b/pkgs/applications/video/clickshare-csc1/default.nix
+diff --git a/pkgs/applications/video/droidcam/default.nix b/pkgs/applications/video/droidcam/default.nix
+diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
+diff --git a/pkgs/applications/video/lightworks/default.nix b/pkgs/applications/video/lightworks/default.nix
+diff --git a/pkgs/applications/video/mplayer/default.nix b/pkgs/applications/video/mplayer/default.nix
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+diff --git a/pkgs/applications/video/mythtv/default.nix b/pkgs/applications/video/mythtv/default.nix
+diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
+diff --git a/pkgs/applications/video/openshot-qt/libopenshot-audio.nix b/pkgs/applications/video/openshot-qt/libopenshot-audio.nix
+diff --git a/pkgs/applications/video/qmplay2/default.nix b/pkgs/applications/video/qmplay2/default.nix
+diff --git a/pkgs/applications/video/simplescreenrecorder/default.nix b/pkgs/applications/video/simplescreenrecorder/default.nix
+diff --git a/pkgs/applications/video/streamlink-twitch-gui/bin.nix b/pkgs/applications/video/streamlink-twitch-gui/bin.nix
+diff --git a/pkgs/applications/video/vdr/plugins.nix b/pkgs/applications/video/vdr/plugins.nix
+diff --git a/pkgs/applications/video/vlc/default.nix b/pkgs/applications/video/vlc/default.nix
+diff --git a/pkgs/applications/video/vokoscreen/default.nix b/pkgs/applications/video/vokoscreen/default.nix
+diff --git a/pkgs/applications/video/webcamoid/default.nix b/pkgs/applications/video/webcamoid/default.nix
+diff --git a/pkgs/applications/video/webtorrent_desktop/default.nix b/pkgs/applications/video/webtorrent_desktop/default.nix
+diff --git a/pkgs/applications/video/wxcam/default.nix b/pkgs/applications/video/wxcam/default.nix
+diff --git a/pkgs/applications/video/xawtv/default.nix b/pkgs/applications/video/xawtv/default.nix
+diff --git a/pkgs/applications/virtualization/qemu/default.nix b/pkgs/applications/virtualization/qemu/default.nix
+diff --git a/pkgs/applications/virtualization/spice-vdagent/default.nix b/pkgs/applications/virtualization/spice-vdagent/default.nix
+diff --git a/pkgs/applications/virtualization/virtualbox/default.nix b/pkgs/applications/virtualization/virtualbox/default.nix
+diff --git a/pkgs/applications/virtualization/xen/4.10.nix b/pkgs/applications/virtualization/xen/4.10.nix
+diff --git a/pkgs/applications/window-managers/i3/status.nix b/pkgs/applications/window-managers/i3/status.nix
+diff --git a/pkgs/applications/window-managers/wayfire/wf-shell.nix b/pkgs/applications/window-managers/wayfire/wf-shell.nix
+diff --git a/pkgs/applications/window-managers/windowmaker/dockapps/AlsaMixer-app.nix b/pkgs/applications/window-managers/windowmaker/dockapps/AlsaMixer-app.nix
+diff --git a/pkgs/applications/window-managers/yabar/build.nix b/pkgs/applications/window-managers/yabar/build.nix
+diff --git a/pkgs/build-support/appimage/default.nix b/pkgs/build-support/appimage/default.nix
+diff --git a/pkgs/desktops/enlightenment/efl/default.nix b/pkgs/desktops/enlightenment/efl/default.nix
+diff --git a/pkgs/desktops/enlightenment/enlightenment/default.nix b/pkgs/desktops/enlightenment/enlightenment/default.nix
+diff --git a/pkgs/desktops/gnome/core/gnome-settings-daemon/default.nix b/pkgs/desktops/gnome/core/gnome-settings-daemon/default.nix
+diff --git a/pkgs/desktops/lxde/core/lxpanel/default.nix b/pkgs/desktops/lxde/core/lxpanel/default.nix
+diff --git a/pkgs/desktops/lxqt/lxqt-panel/default.nix b/pkgs/desktops/lxqt/lxqt-panel/default.nix
+diff --git a/pkgs/desktops/mate/libmatemixer/default.nix b/pkgs/desktops/mate/libmatemixer/default.nix
+diff --git a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
+diff --git a/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix b/pkgs/development/compilers/adoptopenjdk-bin/jdk-linux-base.nix
+diff --git a/pkgs/development/compilers/cudatoolkit/common.nix b/pkgs/development/compilers/cudatoolkit/common.nix
+diff --git a/pkgs/development/compilers/flutter/flutter.nix b/pkgs/development/compilers/flutter/flutter.nix
+diff --git a/pkgs/development/compilers/graalvm/community-edition.nix b/pkgs/development/compilers/graalvm/community-edition.nix
+diff --git a/pkgs/development/compilers/graalvm/enterprise-edition.nix b/pkgs/development/compilers/graalvm/enterprise-edition.nix
+diff --git a/pkgs/development/compilers/openjdk/11.nix b/pkgs/development/compilers/openjdk/11.nix
+diff --git a/pkgs/development/compilers/openjdk/12.nix b/pkgs/development/compilers/openjdk/12.nix
+diff --git a/pkgs/development/compilers/openjdk/13.nix b/pkgs/development/compilers/openjdk/13.nix
+diff --git a/pkgs/development/compilers/openjdk/14.nix b/pkgs/development/compilers/openjdk/14.nix
+diff --git a/pkgs/development/compilers/openjdk/15.nix b/pkgs/development/compilers/openjdk/15.nix
+diff --git a/pkgs/development/compilers/openjdk/16.nix b/pkgs/development/compilers/openjdk/16.nix
+diff --git a/pkgs/development/compilers/openjdk/8.nix b/pkgs/development/compilers/openjdk/8.nix
+diff --git a/pkgs/development/compilers/openjdk/openjfx/11.nix b/pkgs/development/compilers/openjdk/openjfx/11.nix
+diff --git a/pkgs/development/compilers/openjdk/openjfx/15.nix b/pkgs/development/compilers/openjdk/openjfx/15.nix
+diff --git a/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix b/pkgs/development/compilers/oraclejdk/jdk-linux-base.nix
+diff --git a/pkgs/development/compilers/oraclejdk/jdk11-linux.nix b/pkgs/development/compilers/oraclejdk/jdk11-linux.nix
+diff --git a/pkgs/development/compilers/oraclejdk/jdk14-linux.nix b/pkgs/development/compilers/oraclejdk/jdk14-linux.nix
+diff --git a/pkgs/development/compilers/zulu/8.nix b/pkgs/development/compilers/zulu/8.nix
+diff --git a/pkgs/development/compilers/zulu/default.nix b/pkgs/development/compilers/zulu/default.nix
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+diff --git a/pkgs/development/interpreters/python/conda/default.nix b/pkgs/development/interpreters/python/conda/default.nix
+diff --git a/pkgs/development/interpreters/supercollider/default.nix b/pkgs/development/interpreters/supercollider/default.nix
+diff --git a/pkgs/development/libraries/SDL/default.nix b/pkgs/development/libraries/SDL/default.nix
+diff --git a/pkgs/development/libraries/SDL2/default.nix b/pkgs/development/libraries/SDL2/default.nix
+diff --git a/pkgs/development/libraries/allegro/5.nix b/pkgs/development/libraries/allegro/5.nix
+diff --git a/pkgs/development/libraries/allegro/default.nix b/pkgs/development/libraries/allegro/default.nix
+diff --git a/pkgs/development/libraries/aubio/default.nix b/pkgs/development/libraries/aubio/default.nix
+diff --git a/pkgs/development/libraries/audio/rtaudio/default.nix b/pkgs/development/libraries/audio/rtaudio/default.nix
+diff --git a/pkgs/development/libraries/audio/rtmidi/default.nix b/pkgs/development/libraries/audio/rtmidi/default.nix
+diff --git a/pkgs/development/libraries/audio/zita-alsa-pcmi/default.nix b/pkgs/development/libraries/audio/zita-alsa-pcmi/default.nix
+diff --git a/pkgs/development/libraries/audiofile/default.nix b/pkgs/development/libraries/audiofile/default.nix
+diff --git a/pkgs/development/libraries/clanlib/default.nix b/pkgs/development/libraries/clanlib/default.nix
+diff --git a/pkgs/development/libraries/drumstick/default.nix b/pkgs/development/libraries/drumstick/default.nix
+diff --git a/pkgs/development/libraries/dssi/default.nix b/pkgs/development/libraries/dssi/default.nix
+diff --git a/pkgs/development/libraries/ffmpeg-full/default.nix b/pkgs/development/libraries/ffmpeg-full/default.nix
+diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
+diff --git a/pkgs/development/libraries/flite/default.nix b/pkgs/development/libraries/flite/default.nix
+diff --git a/pkgs/development/libraries/gstreamer/base/default.nix b/pkgs/development/libraries/gstreamer/base/default.nix
+diff --git a/pkgs/development/libraries/libao/default.nix b/pkgs/development/libraries/libao/default.nix
+diff --git a/pkgs/development/libraries/libcanberra/default.nix b/pkgs/development/libraries/libcanberra/default.nix
+diff --git a/pkgs/development/libraries/libcef/default.nix b/pkgs/development/libraries/libcef/default.nix
+diff --git a/pkgs/development/libraries/libmikmod/default.nix b/pkgs/development/libraries/libmikmod/default.nix
+diff --git a/pkgs/development/libraries/libqtav/default.nix b/pkgs/development/libraries/libqtav/default.nix
+diff --git a/pkgs/development/libraries/libsoundio/default.nix b/pkgs/development/libraries/libsoundio/default.nix
+diff --git a/pkgs/development/libraries/libspotify/default.nix b/pkgs/development/libraries/libspotify/default.nix
+diff --git a/pkgs/development/libraries/libtgvoip/default.nix b/pkgs/development/libraries/libtgvoip/default.nix
+diff --git a/pkgs/development/libraries/lirc/default.nix b/pkgs/development/libraries/lirc/default.nix
+diff --git a/pkgs/development/libraries/mediastreamer/default.nix b/pkgs/development/libraries/mediastreamer/default.nix
+diff --git a/pkgs/development/libraries/openal-soft/default.nix b/pkgs/development/libraries/openal-soft/default.nix
+diff --git a/pkgs/development/libraries/pcaudiolib/default.nix b/pkgs/development/libraries/pcaudiolib/default.nix
+diff --git a/pkgs/development/libraries/pipewire/0.2.nix b/pkgs/development/libraries/pipewire/0.2.nix
+diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
+diff --git a/pkgs/development/libraries/portaudio/default.nix b/pkgs/development/libraries/portaudio/default.nix
+diff --git a/pkgs/development/libraries/portmidi/default.nix b/pkgs/development/libraries/portmidi/default.nix
+diff --git a/pkgs/development/libraries/qt-4.x/4.8/default.nix b/pkgs/development/libraries/qt-4.x/4.8/default.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix b/pkgs/development/libraries/qt-5/modules/qtmultimedia.nix
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+diff --git a/pkgs/development/libraries/raylib/default.nix b/pkgs/development/libraries/raylib/default.nix
+diff --git a/pkgs/development/libraries/snack/default.nix b/pkgs/development/libraries/snack/default.nix
+diff --git a/pkgs/development/libraries/speech-tools/default.nix b/pkgs/development/libraries/speech-tools/default.nix
+diff --git a/pkgs/development/libraries/speechd/default.nix b/pkgs/development/libraries/speechd/default.nix
+diff --git a/pkgs/development/libraries/spice/default.nix b/pkgs/development/libraries/spice/default.nix
+diff --git a/pkgs/development/libraries/wildmidi/default.nix b/pkgs/development/libraries/wildmidi/default.nix
+diff --git a/pkgs/development/libraries/xine-lib/default.nix b/pkgs/development/libraries/xine-lib/default.nix
+diff --git a/pkgs/development/mobile/androidenv/emulator.nix b/pkgs/development/mobile/androidenv/emulator.nix
+diff --git a/pkgs/development/octave-modules/audio/default.nix b/pkgs/development/octave-modules/audio/default.nix
+diff --git a/pkgs/development/pharo/vm/build-vm-legacy.nix b/pkgs/development/pharo/vm/build-vm-legacy.nix
+diff --git a/pkgs/development/pharo/vm/build-vm.nix b/pkgs/development/pharo/vm/build-vm.nix
+diff --git a/pkgs/development/pharo/vm/vms.nix b/pkgs/development/pharo/vm/vms.nix
+diff --git a/pkgs/development/python-modules/py-desmume/default.nix b/pkgs/development/python-modules/py-desmume/default.nix
+diff --git a/pkgs/development/python-modules/python-rtmidi/default.nix b/pkgs/development/python-modules/python-rtmidi/default.nix
+diff --git a/pkgs/development/python-modules/rtmidi-python/default.nix b/pkgs/development/python-modules/rtmidi-python/default.nix
+diff --git a/pkgs/development/python-modules/simpleaudio/default.nix b/pkgs/development/python-modules/simpleaudio/default.nix
+diff --git a/pkgs/development/python-modules/sipsimple/default.nix b/pkgs/development/python-modules/sipsimple/default.nix
+diff --git a/pkgs/development/tools/analysis/codeql/default.nix b/pkgs/development/tools/analysis/codeql/default.nix
+diff --git a/pkgs/development/tools/godot/default.nix b/pkgs/development/tools/godot/default.nix
+diff --git a/pkgs/development/tools/node-webkit/nw12.nix b/pkgs/development/tools/node-webkit/nw12.nix
+diff --git a/pkgs/development/tools/nwjs/default.nix b/pkgs/development/tools/nwjs/default.nix
+diff --git a/pkgs/development/tools/react-native-debugger/default.nix b/pkgs/development/tools/react-native-debugger/default.nix
+diff --git a/pkgs/development/tools/thrust/default.nix b/pkgs/development/tools/thrust/default.nix
+diff --git a/pkgs/development/tools/unity3d/default.nix b/pkgs/development/tools/unity3d/default.nix
+diff --git a/pkgs/development/tools/unityhub/default.nix b/pkgs/development/tools/unityhub/default.nix
+diff --git a/pkgs/development/web/cypress/default.nix b/pkgs/development/web/cypress/default.nix
+diff --git a/pkgs/development/web/insomnia/default.nix b/pkgs/development/web/insomnia/default.nix
+diff --git a/pkgs/development/web/postman/default.nix b/pkgs/development/web/postman/default.nix
+diff --git a/pkgs/games/adom/default.nix b/pkgs/games/adom/default.nix
+diff --git a/pkgs/games/amoeba/default.nix b/pkgs/games/amoeba/default.nix
+diff --git a/pkgs/games/clonehero/default.nix b/pkgs/games/clonehero/default.nix
+diff --git a/pkgs/games/eduke32/default.nix b/pkgs/games/eduke32/default.nix
+diff --git a/pkgs/games/factorio/default.nix b/pkgs/games/factorio/default.nix
+diff --git a/pkgs/games/gambatte/default.nix b/pkgs/games/gambatte/default.nix
+diff --git a/pkgs/games/ivan/default.nix b/pkgs/games/ivan/default.nix
+diff --git a/pkgs/games/methane/default.nix b/pkgs/games/methane/default.nix
+diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
+diff --git a/pkgs/games/minecraft/default.nix b/pkgs/games/minecraft/default.nix
+diff --git a/pkgs/games/nexuiz/default.nix b/pkgs/games/nexuiz/default.nix
+diff --git a/pkgs/games/oh-my-git/default.nix b/pkgs/games/oh-my-git/default.nix
+diff --git a/pkgs/games/opendune/default.nix b/pkgs/games/opendune/default.nix
+diff --git a/pkgs/games/osu-lazer/default.nix b/pkgs/games/osu-lazer/default.nix
+diff --git a/pkgs/games/planetaryannihilation/default.nix b/pkgs/games/planetaryannihilation/default.nix
+diff --git a/pkgs/games/quake3/quake3e/default.nix b/pkgs/games/quake3/quake3e/default.nix
+diff --git a/pkgs/games/residualvm/default.nix b/pkgs/games/residualvm/default.nix
+diff --git a/pkgs/games/scummvm/default.nix b/pkgs/games/scummvm/default.nix
+diff --git a/pkgs/games/shticker-book-unwritten/default.nix b/pkgs/games/shticker-book-unwritten/default.nix
+diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+diff --git a/pkgs/games/steam/runtime-wrapped.nix b/pkgs/games/steam/runtime-wrapped.nix
+diff --git a/pkgs/games/stepmania/default.nix b/pkgs/games/stepmania/default.nix
+diff --git a/pkgs/games/teeworlds/default.nix b/pkgs/games/teeworlds/default.nix
+diff --git a/pkgs/games/vessel/default.nix b/pkgs/games/vessel/default.nix
+diff --git a/pkgs/games/xonotic/default.nix b/pkgs/games/xonotic/default.nix
+diff --git a/pkgs/games/zandronum/fmod.nix b/pkgs/games/zandronum/fmod.nix
+diff --git a/pkgs/misc/apulse/default.nix b/pkgs/misc/apulse/default.nix
+diff --git a/pkgs/misc/emulators/atari++/default.nix b/pkgs/misc/emulators/atari++/default.nix
+diff --git a/pkgs/misc/emulators/desmume/default.nix b/pkgs/misc/emulators/desmume/default.nix
+diff --git a/pkgs/misc/emulators/dolphin-emu/master.nix b/pkgs/misc/emulators/dolphin-emu/master.nix
+diff --git a/pkgs/misc/emulators/emulationstation/default.nix b/pkgs/misc/emulators/emulationstation/default.nix
+diff --git a/pkgs/misc/emulators/epsxe/default.nix b/pkgs/misc/emulators/epsxe/default.nix
+diff --git a/pkgs/misc/emulators/higan/default.nix b/pkgs/misc/emulators/higan/default.nix
+diff --git a/pkgs/misc/emulators/kega-fusion/default.nix b/pkgs/misc/emulators/kega-fusion/default.nix
+diff --git a/pkgs/misc/emulators/mame/default.nix b/pkgs/misc/emulators/mame/default.nix
+diff --git a/pkgs/misc/emulators/mednafen/default.nix b/pkgs/misc/emulators/mednafen/default.nix
+diff --git a/pkgs/misc/emulators/nestopia/default.nix b/pkgs/misc/emulators/nestopia/default.nix
+diff --git a/pkgs/misc/emulators/openmsx/default.nix b/pkgs/misc/emulators/openmsx/default.nix
+diff --git a/pkgs/misc/emulators/pcem/default.nix b/pkgs/misc/emulators/pcem/default.nix
+diff --git a/pkgs/misc/emulators/pcsx2/default.nix b/pkgs/misc/emulators/pcsx2/default.nix
+diff --git a/pkgs/misc/emulators/punes/default.nix b/pkgs/misc/emulators/punes/default.nix
+diff --git a/pkgs/misc/emulators/reicast/default.nix b/pkgs/misc/emulators/reicast/default.nix
+diff --git a/pkgs/misc/emulators/retroarch/cores.nix b/pkgs/misc/emulators/retroarch/cores.nix
+diff --git a/pkgs/misc/emulators/retroarch/default.nix b/pkgs/misc/emulators/retroarch/default.nix
+diff --git a/pkgs/misc/emulators/rpcs3/default.nix b/pkgs/misc/emulators/rpcs3/default.nix
+diff --git a/pkgs/misc/emulators/ruffle/default.nix b/pkgs/misc/emulators/ruffle/default.nix
+diff --git a/pkgs/misc/emulators/uae/default.nix b/pkgs/misc/emulators/uae/default.nix
+diff --git a/pkgs/misc/emulators/vice/default.nix b/pkgs/misc/emulators/vice/default.nix
+diff --git a/pkgs/misc/emulators/wine/base.nix b/pkgs/misc/emulators/wine/base.nix
+diff --git a/pkgs/misc/emulators/yuzu/base.nix b/pkgs/misc/emulators/yuzu/base.nix
+diff --git a/pkgs/misc/jackaudio/default.nix b/pkgs/misc/jackaudio/default.nix
+diff --git a/pkgs/misc/jackaudio/jack1.nix b/pkgs/misc/jackaudio/jack1.nix
+diff --git a/pkgs/misc/sndio/default.nix b/pkgs/misc/sndio/default.nix
 diff --git a/pkgs/os-specific/linux/alsa-project/alsa-oss/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-oss/default.nix
-new file mode 100644
-index 000000000000..9c87dbe8e8c8
---- /dev/null
-+++ b/pkgs/os-specific/linux/alsa-project/alsa-oss/default.nix
-@@ -0,0 +1,31 @@
-+{lib, stdenv, fetchurl, alsaLib, gettext, ncurses, libsamplerate}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "alsa-oss";
-+  version = "1.1.8";
-+
-+  src = fetchurl {
-+    url = "mirror://alsa/oss-lib/${pname}-${version}.tar.bz2";
-+    sha256 = "13nn6n6wpr2sj1hyqx4r9nb9bwxnhnzw8r2f08p8v13yjbswxbb4";
-+  };
-+
-+  buildInputs = [ alsaLib ncurses libsamplerate ];
-+  nativeBuildInputs = [ gettext ];
-+
-+  configureFlags = [ "--disable-xmlto" ];
-+
-+  installFlags = [ "ASOUND_STATE_DIR=$(TMPDIR)/dummy" ];
-+
-+  meta = with lib; {
-+    homepage = "http://www.alsa-project.org/";
-+    description = "ALSA, the Advanced Linux Sound Architecture alsa-oss emulation";
-+
-+    longDescription = ''
-+      The Advanced Linux Sound Architecture (ALSA) provides audio and
-+      MIDI functionality to the Linux-based operating system.
-+    '';
-+
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+  };
-+}
 diff --git a/pkgs/os-specific/linux/alsa-project/alsa-plugins/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-plugins/default.nix
-new file mode 100644
-index 000000000000..09dbdbc9b6fb
---- /dev/null
-+++ b/pkgs/os-specific/linux/alsa-project/alsa-plugins/default.nix
-@@ -0,0 +1,27 @@
-+{ stdenv, fetchurl, lib, pkg-config, alsaLib, libogg, libpulseaudio ? null, libjack2 ? null }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "alsa-plugins";
-+  version = "1.2.2";
-+
-+  src = fetchurl {
-+    url = "mirror://alsa/plugins/${pname}-${version}.tar.bz2";
-+    sha256 = "0z9k3ssbfk2ky2w13avgyf202j1drsz9sv3834bp33cj1i2hc3qw";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  # ToDo: a52, etc.?
-+  buildInputs =
-+    [ alsaLib libogg ]
-+    ++ lib.optional (libpulseaudio != null) libpulseaudio
-+    ++ lib.optional (libjack2 != null) libjack2;
-+
-+  meta = with lib; {
-+    description = "Various plugins for ALSA";
-+    homepage = "http://alsa-project.org/";
-+    license = licenses.lgpl21;
-+    maintainers = [ maintainers.marcweber ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/os-specific/linux/alsa-project/alsa-plugins/wrapper.nix b/pkgs/os-specific/linux/alsa-project/alsa-plugins/wrapper.nix
-new file mode 100644
-index 000000000000..8271088a5016
---- /dev/null
-+++ b/pkgs/os-specific/linux/alsa-project/alsa-plugins/wrapper.nix
-@@ -0,0 +1,4 @@
-+{ writeShellScriptBin, stdenv, alsaPlugins }:
-+writeShellScriptBin "ap${if stdenv.hostPlatform.system == "i686-linux" then "32" else "64"}" ''
-+  ALSA_PLUGIN_DIRS=${alsaPlugins}/lib/alsa-lib "$@"
-+''
 diff --git a/pkgs/os-specific/linux/alsa-project/alsa-tools/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-tools/default.nix
-new file mode 100644
-index 000000000000..897d8dd6c02b
---- /dev/null
-+++ b/pkgs/os-specific/linux/alsa-project/alsa-tools/default.nix
-@@ -0,0 +1,54 @@
-+{ lib, stdenv, fetchurl, alsaLib, pkg-config, gtk2, gtk3, fltk13 }:
-+# Comes from upstream as as bundle of several tools,
-+# some use gtk2, some gtk3 (and some even fltk13).
-+
-+stdenv.mkDerivation rec {
-+  pname = "alsa-tools";
-+  version = "1.2.5";
-+
-+  src = fetchurl {
-+    url = "mirror://alsa/tools/${pname}-${version}.tar.bz2";
-+    sha256 = "sha256-NacQJ6AfTX3kci4iNSDpQN5os8VwtsZxaRVnrij5iT4=";
-+  };
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [ alsaLib gtk2 gtk3 fltk13 ];
-+
-+  patchPhase = ''
-+    export tools="as10k1 hda-verb hdspmixer echomixer hdajackretask hdspconf hwmixvolume mixartloader rmedigicontrol sscape_ctl vxloader envy24control hdajacksensetest hdsploader ld10k1 pcxhrloader sb16_csp us428control"
-+    # export tools="as10k1 hda-verb hdspmixer qlo10k1 seq usx2yloader echomixer hdajackretask hdspconf hwmixvolume mixartloader rmedigicontrol sscape_ctl vxloader envy24control hdajacksensetest hdsploader ld10k1 pcxhrloader sb16_csp us428control"
-+  '';
-+
-+  configurePhase = ''
-+    for tool in $tools; do
-+      echo "Tool: $tool:"
-+      cd "$tool"; ./configure --prefix="$out"; cd -
-+    done
-+  '';
-+
-+  buildPhase = ''
-+    for tool in $tools; do
-+      cd "$tool"; make; cd -
-+    done
-+  '';
-+
-+  installPhase = ''
-+    for tool in $tools; do
-+      cd "$tool"; make install; cd -
-+    done
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "http://www.alsa-project.org/";
-+    description = "ALSA, the Advanced Linux Sound Architecture tools";
-+
-+    longDescription = ''
-+      The Advanced Linux Sound Architecture (ALSA) provides audio and
-+      MIDI functionality to the Linux-based operating system.
-+    '';
-+
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.fps ];
-+  };
-+}
-diff --git a/pkgs/os-specific/linux/alsa-project/alsa-topology-conf/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-topology-conf/default.nix
-new file mode 100644
-index 000000000000..2328fea91fd7
---- /dev/null
-+++ b/pkgs/os-specific/linux/alsa-project/alsa-topology-conf/default.nix
-@@ -0,0 +1,36 @@
-+{ lib, stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  name = "alsa-topology-conf-${version}";
-+  version = "1.2.4";
-+
-+  src = fetchurl {
-+    url = "mirror://alsa/lib/${name}.tar.bz2";
-+    sha256 = "01zdg6q4s6d01k39z96wi4vbhrfw1i2g4yi5dijwfk6a5vjfdq2m";
-+  };
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/alsa
-+    cp -r topology $out/share/alsa
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://www.alsa-project.org/";
-+    description = "ALSA topology configuration files";
-+
-+    longDescription = ''
-+      The Advanced Linux Sound Architecture (ALSA) provides audio and
-+      MIDI functionality to the Linux-based operating system.
-+    '';
-+
-+    license = licenses.bsd3;
-+    maintainers = [ maintainers.roastiek ];
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/os-specific/linux/alsa-project/alsa-ucm-conf/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-ucm-conf/default.nix
-new file mode 100644
-index 000000000000..d667cd3d51bb
---- /dev/null
-+++ b/pkgs/os-specific/linux/alsa-project/alsa-ucm-conf/default.nix
-@@ -0,0 +1,36 @@
-+{ lib, stdenv, fetchurl }:
-+
-+stdenv.mkDerivation rec {
-+  name = "alsa-ucm-conf-${version}";
-+  version = "1.2.4";
-+
-+  src = fetchurl {
-+    url = "mirror://alsa/lib/${name}.tar.bz2";
-+    sha256 = "0h6kzi1cfdqyxp4pwpqh5wb89c8s9wrgix315bvamffwfxf56frc";
-+  };
-+
-+  dontBuild = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/alsa
-+    cp -r ucm ucm2 $out/share/alsa
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://www.alsa-project.org/";
-+    description = "ALSA Use Case Manager configuration";
-+
-+    longDescription = ''
-+      The Advanced Linux Sound Architecture (ALSA) provides audio and
-+      MIDI functionality to the Linux-based operating system.
-+    '';
-+
-+    license = licenses.bsd3;
-+    maintainers = [ maintainers.roastiek ];
-+    platforms = platforms.linux;
-+  };
-+}
 diff --git a/pkgs/os-specific/linux/alsa-project/alsa-utils/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-utils/default.nix
-new file mode 100644
-index 000000000000..dd747bbbf6fc
---- /dev/null
-+++ b/pkgs/os-specific/linux/alsa-project/alsa-utils/default.nix
-@@ -0,0 +1,35 @@
-+{lib, stdenv, fetchurl, alsaLib, gettext, makeWrapper, ncurses, libsamplerate, pciutils, which, fftw}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "alsa-utils";
-+  version = "1.2.4";
-+
-+  src = fetchurl {
-+    url = "mirror://alsa/utils/${pname}-${version}.tar.bz2";
-+    sha256 = "09m4dnn4kplawprd2bl15nwa0b4r1brab3x44ga7f1fyk7aw5zwq";
-+  };
-+
-+  nativeBuildInputs = [ gettext makeWrapper ];
-+  buildInputs = [ alsaLib ncurses libsamplerate fftw ];
-+
-+  configureFlags = [ "--disable-xmlto" "--with-udev-rules-dir=$(out)/lib/udev/rules.d" ];
-+
-+  installFlags = [ "ASOUND_STATE_DIR=$(TMPDIR)/dummy" ];
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/alsa-info.sh --prefix PATH : "${lib.makeBinPath [ which pciutils ]}"
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "http://www.alsa-project.org/";
-+    description = "ALSA, the Advanced Linux Sound Architecture utils";
-+    longDescription = ''
-+      The Advanced Linux Sound Architecture (ALSA) provides audio and
-+      MIDI functionality to the Linux-based operating system.
-+    '';
-+
-+    license = licenses.gpl2;
-+    platforms = platforms.linux;
-+    maintainers = [ maintainers.AndersonTorres ];
-+  };
-+}
-diff --git a/pkgs/os-specific/linux/alsa-tools/default.nix b/pkgs/os-specific/linux/alsa-tools/default.nix
-deleted file mode 100644
-index 897d8dd6c02b..000000000000
---- a/pkgs/os-specific/linux/alsa-tools/default.nix
-+++ /dev/null
-@@ -1,54 +0,0 @@
--{ lib, stdenv, fetchurl, alsaLib, pkg-config, gtk2, gtk3, fltk13 }:
--# Comes from upstream as as bundle of several tools,
--# some use gtk2, some gtk3 (and some even fltk13).
--
--stdenv.mkDerivation rec {
--  pname = "alsa-tools";
--  version = "1.2.5";
--
--  src = fetchurl {
--    url = "mirror://alsa/tools/${pname}-${version}.tar.bz2";
--    sha256 = "sha256-NacQJ6AfTX3kci4iNSDpQN5os8VwtsZxaRVnrij5iT4=";
--  };
--
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs = [ alsaLib gtk2 gtk3 fltk13 ];
--
--  patchPhase = ''
--    export tools="as10k1 hda-verb hdspmixer echomixer hdajackretask hdspconf hwmixvolume mixartloader rmedigicontrol sscape_ctl vxloader envy24control hdajacksensetest hdsploader ld10k1 pcxhrloader sb16_csp us428control"
--    # export tools="as10k1 hda-verb hdspmixer qlo10k1 seq usx2yloader echomixer hdajackretask hdspconf hwmixvolume mixartloader rmedigicontrol sscape_ctl vxloader envy24control hdajacksensetest hdsploader ld10k1 pcxhrloader sb16_csp us428control"
--  '';
--
--  configurePhase = ''
--    for tool in $tools; do
--      echo "Tool: $tool:"
--      cd "$tool"; ./configure --prefix="$out"; cd -
--    done
--  '';
--
--  buildPhase = ''
--    for tool in $tools; do
--      cd "$tool"; make; cd -
--    done
--  '';
--
--  installPhase = ''
--    for tool in $tools; do
--      cd "$tool"; make install; cd -
--    done
--  '';
--
--  meta = with lib; {
--    homepage = "http://www.alsa-project.org/";
--    description = "ALSA, the Advanced Linux Sound Architecture tools";
--
--    longDescription = ''
--      The Advanced Linux Sound Architecture (ALSA) provides audio and
--      MIDI functionality to the Linux-based operating system.
--    '';
--
--    license = licenses.gpl2;
--    platforms = platforms.linux;
--    maintainers = [ maintainers.fps ];
--  };
--}
-diff --git a/pkgs/os-specific/linux/alsa-topology-conf/default.nix b/pkgs/os-specific/linux/alsa-topology-conf/default.nix
-deleted file mode 100644
-index 2328fea91fd7..000000000000
---- a/pkgs/os-specific/linux/alsa-topology-conf/default.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{ lib, stdenv, fetchurl }:
--
--stdenv.mkDerivation rec {
--  name = "alsa-topology-conf-${version}";
--  version = "1.2.4";
--
--  src = fetchurl {
--    url = "mirror://alsa/lib/${name}.tar.bz2";
--    sha256 = "01zdg6q4s6d01k39z96wi4vbhrfw1i2g4yi5dijwfk6a5vjfdq2m";
--  };
--
--  dontBuild = true;
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/share/alsa
--    cp -r topology $out/share/alsa
--
--    runHook postInstall
--  '';
--
--  meta = with lib; {
--    homepage = "https://www.alsa-project.org/";
--    description = "ALSA topology configuration files";
--
--    longDescription = ''
--      The Advanced Linux Sound Architecture (ALSA) provides audio and
--      MIDI functionality to the Linux-based operating system.
--    '';
--
--    license = licenses.bsd3;
--    maintainers = [ maintainers.roastiek ];
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/os-specific/linux/alsa-ucm-conf/default.nix b/pkgs/os-specific/linux/alsa-ucm-conf/default.nix
-deleted file mode 100644
-index d667cd3d51bb..000000000000
---- a/pkgs/os-specific/linux/alsa-ucm-conf/default.nix
-+++ /dev/null
-@@ -1,36 +0,0 @@
--{ lib, stdenv, fetchurl }:
--
--stdenv.mkDerivation rec {
--  name = "alsa-ucm-conf-${version}";
--  version = "1.2.4";
--
--  src = fetchurl {
--    url = "mirror://alsa/lib/${name}.tar.bz2";
--    sha256 = "0h6kzi1cfdqyxp4pwpqh5wb89c8s9wrgix315bvamffwfxf56frc";
--  };
--
--  dontBuild = true;
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/share/alsa
--    cp -r ucm ucm2 $out/share/alsa
--
--    runHook postInstall
--  '';
--
--  meta = with lib; {
--    homepage = "https://www.alsa-project.org/";
--    description = "ALSA Use Case Manager configuration";
--
--    longDescription = ''
--      The Advanced Linux Sound Architecture (ALSA) provides audio and
--      MIDI functionality to the Linux-based operating system.
--    '';
--
--    license = licenses.bsd3;
--    maintainers = [ maintainers.roastiek ];
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/os-specific/linux/alsa-utils/default.nix b/pkgs/os-specific/linux/alsa-utils/default.nix
-deleted file mode 100644
-index dd747bbbf6fc..000000000000
---- a/pkgs/os-specific/linux/alsa-utils/default.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{lib, stdenv, fetchurl, alsaLib, gettext, makeWrapper, ncurses, libsamplerate, pciutils, which, fftw}:
--
--stdenv.mkDerivation rec {
--  pname = "alsa-utils";
--  version = "1.2.4";
--
--  src = fetchurl {
--    url = "mirror://alsa/utils/${pname}-${version}.tar.bz2";
--    sha256 = "09m4dnn4kplawprd2bl15nwa0b4r1brab3x44ga7f1fyk7aw5zwq";
--  };
--
--  nativeBuildInputs = [ gettext makeWrapper ];
--  buildInputs = [ alsaLib ncurses libsamplerate fftw ];
--
--  configureFlags = [ "--disable-xmlto" "--with-udev-rules-dir=$(out)/lib/udev/rules.d" ];
--
--  installFlags = [ "ASOUND_STATE_DIR=$(TMPDIR)/dummy" ];
--
--  postFixup = ''
--    wrapProgram $out/bin/alsa-info.sh --prefix PATH : "${lib.makeBinPath [ which pciutils ]}"
--  '';
--
--  meta = with lib; {
--    homepage = "http://www.alsa-project.org/";
--    description = "ALSA, the Advanced Linux Sound Architecture utils";
--    longDescription = ''
--      The Advanced Linux Sound Architecture (ALSA) provides audio and
--      MIDI functionality to the Linux-based operating system.
--    '';
--
--    license = licenses.gpl2;
--    platforms = platforms.linux;
--    maintainers = [ maintainers.AndersonTorres ];
--  };
--}
+diff --git a/pkgs/os-specific/linux/aseq2json/default.nix b/pkgs/os-specific/linux/aseq2json/default.nix
+diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
+diff --git a/pkgs/os-specific/linux/guvcview/default.nix b/pkgs/os-specific/linux/guvcview/default.nix
+diff --git a/pkgs/os-specific/linux/mwprocapture/default.nix b/pkgs/os-specific/linux/mwprocapture/default.nix
+diff --git a/pkgs/os-specific/linux/pommed-light/default.nix b/pkgs/os-specific/linux/pommed-light/default.nix
+diff --git a/pkgs/os-specific/linux/v4l-utils/default.nix b/pkgs/os-specific/linux/v4l-utils/default.nix
+diff --git a/pkgs/servers/gonic/default.nix b/pkgs/servers/gonic/default.nix
+diff --git a/pkgs/servers/mpd/default.nix b/pkgs/servers/mpd/default.nix
+diff --git a/pkgs/servers/mumsi/default.nix b/pkgs/servers/mumsi/default.nix
+diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
+diff --git a/pkgs/servers/pulseaudio/pali.nix b/pkgs/servers/pulseaudio/pali.nix
+diff --git a/pkgs/servers/roon-server/default.nix b/pkgs/servers/roon-server/default.nix
+diff --git a/pkgs/servers/shairport-sync/default.nix b/pkgs/servers/shairport-sync/default.nix
+diff --git a/pkgs/tools/audio/alsaequal/default.nix b/pkgs/tools/audio/alsaequal/default.nix
+diff --git a/pkgs/tools/audio/darkice/default.nix b/pkgs/tools/audio/darkice/default.nix
+diff --git a/pkgs/tools/audio/gvolicon/default.nix b/pkgs/tools/audio/gvolicon/default.nix
+diff --git a/pkgs/tools/audio/liquidsoap/full.nix b/pkgs/tools/audio/liquidsoap/full.nix
+diff --git a/pkgs/tools/audio/mididings/default.nix b/pkgs/tools/audio/mididings/default.nix
+diff --git a/pkgs/tools/audio/opl3bankeditor/default.nix b/pkgs/tools/audio/opl3bankeditor/default.nix
+diff --git a/pkgs/tools/audio/pnmixer/default.nix b/pkgs/tools/audio/pnmixer/default.nix
+diff --git a/pkgs/tools/audio/qastools/default.nix b/pkgs/tools/audio/qastools/default.nix
+diff --git a/pkgs/tools/audio/trx/default.nix b/pkgs/tools/audio/trx/default.nix
+diff --git a/pkgs/tools/audio/volumeicon/default.nix b/pkgs/tools/audio/volumeicon/default.nix
+diff --git a/pkgs/tools/bluetooth/bluez-alsa/default.nix b/pkgs/tools/bluetooth/bluez-alsa/default.nix
+diff --git a/pkgs/tools/misc/brltty/default.nix b/pkgs/tools/misc/brltty/default.nix
+diff --git a/pkgs/tools/misc/mongodb-compass/default.nix b/pkgs/tools/misc/mongodb-compass/default.nix
+diff --git a/pkgs/tools/misc/staruml/default.nix b/pkgs/tools/misc/staruml/default.nix
+diff --git a/pkgs/tools/misc/sutils/default.nix b/pkgs/tools/misc/sutils/default.nix
+diff --git a/pkgs/tools/misc/sweep-visualizer/default.nix b/pkgs/tools/misc/sweep-visualizer/default.nix
+diff --git a/pkgs/tools/misc/timidity/default.nix b/pkgs/tools/misc/timidity/default.nix
+diff --git a/pkgs/tools/security/encryptr/default.nix b/pkgs/tools/security/encryptr/default.nix
+diff --git a/pkgs/tools/security/keybase/gui.nix b/pkgs/tools/security/keybase/gui.nix
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 89e316fbcd04..90cd0eeb052b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -20102,23 +20102,15 @@ in
- 
-   alertmanager-irc-relay = callPackage ../servers/monitoring/alertmanager-irc-relay { };
- 
--  alsa-firmware = callPackage ../os-specific/linux/alsa-firmware { };
--
--  alsaLib = callPackage ../os-specific/linux/alsa-lib { };
--
--  alsaPlugins = callPackage ../os-specific/linux/alsa-plugins { };
--
--  alsaPluginWrapper = callPackage ../os-specific/linux/alsa-plugins/wrapper.nix { };
--
--  alsaUtils = callPackage ../os-specific/linux/alsa-utils {
--    fftw = fftwFloat;
--  };
--  alsaOss = callPackage ../os-specific/linux/alsa-oss { };
--  alsaTools = callPackage ../os-specific/linux/alsa-tools { };
--
--  alsa-ucm-conf = callPackage ../os-specific/linux/alsa-ucm-conf { };
--
--  alsa-topology-conf = callPackage ../os-specific/linux/alsa-topology-conf { };
-+  alsa-firmware = callPackage ../os-specific/linux/alsa-project/alsa-firmware { };
-+  alsaLib = callPackage ../os-specific/linux/alsa-project/alsa-lib { };
-+  alsaPlugins = callPackage ../os-specific/linux/alsa-project/alsa-plugins { };
-+  alsaPluginWrapper = callPackage ../os-specific/linux/alsa-project/alsa-plugins/wrapper.nix { };
-+  alsaUtils = callPackage ../os-specific/linux/alsa-project/alsa-utils { fftw = fftwFloat; };
-+  alsaOss = callPackage ../os-specific/linux/alsa-project/alsa-oss { };
-+  alsaTools = callPackage ../os-specific/linux/alsa-project/alsa-tools { };
-+  alsa-ucm-conf = callPackage ../os-specific/linux/alsa-project/alsa-ucm-conf { };
-+  alsa-topology-conf = callPackage ../os-specific/linux/alsa-project/alsa-topology-conf { };
- 
-   inherit (callPackage ../misc/arm-trusted-firmware {})
-     buildArmTrustedFirmware
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/e9e5f5f84dedea81605e493ea6cec41275a9a8fd.patch
