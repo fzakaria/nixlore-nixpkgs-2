@@ -1,26 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.angrcli: init at 1.1.1
-Date: Thu, 10 Jun 2021 18:37:20 +0000
-Message-ID: <126515.rc649431452@nixpkgs.nixlore.dev>
-In-Reply-To: <126515.patch.069d3c8abd62@nixpkgs.nixlore.dev>
-References: <126515@nixpkgs.nixlore.dev> <126515.patch.069d3c8abd62@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Move CompCert into coqPackages.
+Date: Thu, 10 Jun 2021 18:37:51 +0000
+Message-ID: <126214.c858888250@nixpkgs.nixlore.dev>
+In-Reply-To: <126214@nixpkgs.nixlore.dev>
+References: <126214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126515#discussion_r649431452
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126214#issuecomment-858888250
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/angrcli/default.nix b/pkgs/development/python-modules/angrcli/default.nix
-> @@ -0,0 +1,51 @@
-> +{ lib
-> +, angr
-> +, buildPythonPackage
-> +, cmd2
-> +, fetchFromGitHub
-> +, pkgs
-
-```suggestion
-, coreutils
-```
+An alternative is just to remove the currently broken versions (CompCert 3.7 and VST 2.6). This is what the last commit in this PR does. This means that VST is no longer available for Coq < 8.12. Currently testing at https://github.com/coq-community/coq-nix-toolbox/pull/35.
