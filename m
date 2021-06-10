@@ -1,33 +1,36 @@
-From: "happysalada" <raphael@megzari.com>
+From: "thomasdesr" <thomasdesr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extension.kahole.magit: 0.6.13 -> 0.6.15
-Date: Thu, 10 Jun 2021 03:23:27 +0000
-Message-ID: <126437.patch.f0298602b088@nixpkgs.nixlore.dev>
-In-Reply-To: <126437@nixpkgs.nixlore.dev>
-References: <126437@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yubikey-manager: 4.0.1 -> 4.0.3
+Date: Thu, 10 Jun 2021 03:37:35 +0000
+Message-ID: <126438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126437/commits/f0298602b088c1a3c72526868da615e360d96c53
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126438
+X-GitHub-Login: thomasdesr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 1d6ba18200d6..717dbf1c123d 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -708,8 +708,8 @@ let
-         mktplcRef = {
-           name = "magit";
-           publisher = "kahole";
--          version = "0.6.13";
--          sha256 = "sha256-/SeGQV0UEqBk69cAmUXFc/OfPxNssvzZqa7NmAMQD1k=";
-+          version = "0.6.15";
-+          sha256 = "sha256-fRXm70FXnHduoywI4YC9ya6/J7wyd6EBzbnrcijBIbA=";
-         };
-         meta = {
-           license = lib.licenses.mit;
+Bumping from 4.0.1 to 4.0.3 to add support for configuring the new "YubiHSM Auth" behavior.
+
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126438
+base-commit: e73852975221721690e182ef6a6d4a0369301a05
