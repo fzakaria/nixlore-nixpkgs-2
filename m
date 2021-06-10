@@ -1,30 +1,38 @@
-From: "chkno" <chkno@users.noreply.github.com>
+From: "Scott Worley" <scottworley@scottworley.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.jsonstreams: 0.5.0 -> 0.6.0
-Date: Thu, 10 Jun 2021 06:38:09 +0000
-Message-ID: <126450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.jsonstreams: 0.5.0 -> 0.6.0
+Date: Thu, 10 Jun 2021 06:38:10 +0000
+Message-ID: <126450.patch.bcacc9b854df@nixpkgs.nixlore.dev>
+In-Reply-To: <126450@nixpkgs.nixlore.dev>
+References: <126450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126450/commits/bcacc9b854dfa308f3eea8e3953605444502f201
 X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-A new version is available.  [Changelog](https://github.com/dcbaker/jsonstreams/blob/main/docs/source/changes.rst).
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126450
-base-commit: b4fd0a9118f91a0b8523dc48c22b18c82409ae68
+ pkgs/development/python-modules/jsonstreams/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jsonstreams/default.nix b/pkgs/development/python-modules/jsonstreams/default.nix
+index 9042498664a8..82152a8d112c 100644
+--- a/pkgs/development/python-modules/jsonstreams/default.nix
++++ b/pkgs/development/python-modules/jsonstreams/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "jsonstreams";
+-  version = "0.5.0";
++  version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dcbaker";
+     repo = pname;
+     rev = version;
+-    sha256 = "0c85fdqkj5k4b0v0ngx2d9qbmzdsvglh4j9k9h7508bvn7l8fa4b";
++    sha256 = "0qw74wz9ngz9wiv89vmilbifsbvgs457yn1bxnzhrh7g4vs2wcav";
+   };
+ 
+   propagatedBuildInputs = [ six ];
