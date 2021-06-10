@@ -1,39 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/13] python3Packages.mypy-boto3-builder: 4.12.0 -> 4.14.1
-Date: Thu, 10 Jun 2021 15:12:38 +0000
-Message-ID: <126491.patch.81ee3e43953d@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/13] python3Packages.botocore: 1.20.52 -> 1.20.88
+Date: Thu, 10 Jun 2021 15:12:39 +0000
+Message-ID: <126491.patch.43fff88de9a0@nixpkgs.nixlore.dev>
 In-Reply-To: <126491@nixpkgs.nixlore.dev>
 References: <126491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126491/commits/81ee3e43953dd7679504714abae7d7e2a37fd1d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126491/commits/43fff88de9a0253fdbb12b2fb67ae08edcdbe412
 X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/mypy-boto3-builder/default.nix | 4 ++--
+ pkgs/development/python-modules/botocore/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3-builder/default.nix b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
-index 860646af9c65..0c871c90a3a5 100644
---- a/pkgs/development/python-modules/mypy-boto3-builder/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3-builder/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/development/python-modules/botocore/default.nix b/pkgs/development/python-modules/botocore/default.nix
+index f34cc34334dc..a3c77e1fab71 100644
+--- a/pkgs/development/python-modules/botocore/default.nix
++++ b/pkgs/development/python-modules/botocore/default.nix
+@@ -13,11 +13,11 @@
  
  buildPythonPackage rec {
-   pname = "mypy-boto3-builder";
--  version = "4.12.0";
-+  version = "4.14.1";
-   disabled = pythonOlder "3.6";
+   pname = "botocore";
+-  version = "1.20.52"; # N.B: if you change this, change boto3 and awscli to a matching version
++  version = "1.20.88"; # N.B: if you change this, change boto3 and awscli to a matching version
  
-   src = fetchFromGitHub {
-     owner = "vemel";
-     repo = "mypy_boto3_builder";
-     rev = version;
--    sha256 = "09kbmrpnph5kbxlqqavpxg3l85dmk3vzmwawa4s09y9gknxxkcv9";
-+    sha256 = "sha256-y55bPi70ldd528Olr2atXHm5JHiLNBZ396D9qwbBmkc=";
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-3V9YCOxIqZm5Y0s4etarehojuh+XEqh1Bm0jSAj4qmI=";
++    sha256 = "sha256-vJie2rUtR4iq3Y0a/5JfXGp8vGiQC/2443mWWurBcxc=";
    };
  
    propagatedBuildInputs = [
