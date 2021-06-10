@@ -1,15 +1,18 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OBS v27 segfaults on start
-Date: Thu, 10 Jun 2021 09:10:04 +0000
-Message-ID: <126410.c858453258@nixpkgs.nixlore.dev>
-In-Reply-To: <126410@nixpkgs.nixlore.dev>
-References: <126410@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] palemoon: 29.2.0 -> 29.2.1
+Date: Thu, 10 Jun 2021 09:16:39 +0000
+Message-ID: <126460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126410#issuecomment-858453258
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126460
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is probably due to our CEF version being out of date. Currently building with a newer copy…
+# Description
+Backport of #126341 to `release-21.05`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126460
+base-commit: cedcf2565c6b982d703d67455199b09a3d905d86
