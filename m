@@ -1,12 +1,12 @@
 From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.reason-native: init 2020-07-18-a33f152
-Date: Thu, 10 Jun 2021 19:40:04 +0000
-Message-ID: <125427.rc649476056@nixpkgs.nixlore.dev>
-In-Reply-To: <125427.patch.a3194b32c5a8@nixpkgs.nixlore.dev>
-References: <125427@nixpkgs.nixlore.dev> <125427.patch.a3194b32c5a8@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jun 2021 19:41:23 +0000
+Message-ID: <125427.rc649476906@nixpkgs.nixlore.dev>
+In-Reply-To: <125427.rc649476056@nixpkgs.nixlore.dev>
+References: <125427@nixpkgs.nixlore.dev> <125427.rc649476056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125427#discussion_r649476056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125427#discussion_r649476906
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +            maintainers = with maintainers; [ superherointj ];
 > +          } // mkIf prepkg.meta prepkg.meta;
 
-This line is weird.
+Suggestion: `// (prepkg.meta or {})`
