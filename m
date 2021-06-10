@@ -1,23 +1,32 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] palemoon: 29.2.0 -> 29.2.1
-Date: Thu, 10 Jun 2021 04:39:51 +0000
-Message-ID: <126341.rc648843595@nixpkgs.nixlore.dev>
-In-Reply-To: <126341.rc648515249@nixpkgs.nixlore.dev>
-References: <126341@nixpkgs.nixlore.dev> <126341.rc648515249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qcachegrind: fix fatal Could not find the Qt platform plugin "xcb" in ""
+Date: Thu, 10 Jun 2021 04:45:40 +0000
+Message-ID: <126392.c858295543@nixpkgs.nixlore.dev>
+In-Reply-To: <126392@nixpkgs.nixlore.dev>
+References: <126392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126341#discussion_r648843595
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126392#issuecomment-858295543
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/palemoon/default.nix b/pkgs/applications/networking/browsers/palemoon/default.nix
-> @@ -202,7 +201,6 @@ stdenv.mkDerivation rec {
->      done
->  
->      # Remove unneeded SDK data from installation
-> -    # TODO: move to a separate output?
->      rm -rf $out/{include,share/idl,lib/palemoon-devel-${version}}
+Result of `nixpkgs-review pr 126392` at 5e221e25 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@OPNA2608 what do you think to add this info as a small comment?
+  1 package built successfully:
+
+- qcachegrind
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/development/tools/analysis/qcachegrind/default.nix:42:5:
+```
+   |
+42 |     license = licenses.gpl2;
+   |     ^
+```
