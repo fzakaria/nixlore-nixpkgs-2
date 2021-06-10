@@ -1,17 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: needs networkmanager to avoid crash for some users
-Date: Thu, 10 Jun 2021 22:46:53 +0000
-Message-ID: <126381.c859133231@nixpkgs.nixlore.dev>
-In-Reply-To: <126381@nixpkgs.nixlore.dev>
-References: <126381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.yangson: 1.4.8 -> 1.4.9
+Date: Thu, 10 Jun 2021 22:48:03 +0000
+Message-ID: <126542.r681319755@nixpkgs.nixlore.dev>
+In-Reply-To: <126542@nixpkgs.nixlore.dev>
+References: <126542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126381#issuecomment-859133231
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126542#pullrequestreview-681319755
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Steam's runtime is being updated to fix the problem upstream.
+Approved.
 
-fun :), and thanks  for following up
+`nixpkgs-review` produces no new failures, macos 10.15 & nixos x86_64
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
