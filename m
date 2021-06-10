@@ -1,34 +1,52 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "misuzu" <bakalolka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/sourcehut: automatically build and import qemu image for docker
-Date: Thu, 10 Jun 2021 20:30:31 +0000
-Message-ID: <126537@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/sourcehut: automatically build and import qemu image for docker
+Date: Thu, 10 Jun 2021 20:30:32 +0000
+Message-ID: <126537.patch.e2cd9eb5f0ee@nixpkgs.nixlore.dev>
+In-Reply-To: <126537@nixpkgs.nixlore.dev>
+References: <126537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126537/commits/e2cd9eb5f0ee208cdc4142460d65cc4fd68fca7d
 X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/issues/126111#issuecomment-858830531
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126537
-base-commit: 2f44647294030a62e2d671094fc2eac404a7def8
+ nixos/modules/services/misc/sourcehut/builds.nix | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/misc/sourcehut/builds.nix b/nixos/modules/services/misc/sourcehut/builds.nix
+index e228665784e0..a17a1010dbf7 100644
+--- a/nixos/modules/services/misc/sourcehut/builds.nix
++++ b/nixos/modules/services/misc/sourcehut/builds.nix
+@@ -48,7 +48,6 @@ in
+       default = false;
+       description = ''
+         Run workers for builds.sr.ht.
+-        Perform manually on machine: `cd ${scfg.statePath}/images; docker build -t qemu -f qemu/Dockerfile .`
+       '';
+     };
+ 
+@@ -161,6 +160,21 @@ in
+           partOf = [ "buildsrht.service" ];
+           description = "builds.sr.ht worker service";
+           path = [ pkgs.openssh pkgs.docker ];
++          preStart = let qemuPackage = pkgs.qemu_kvm;
++          in ''
++            if [[ "$(docker images -q qemu:latest 2> /dev/null)" == "" || "$(cat ${statePath}/docker-image-qemu 2> /dev/null || true)" != "${qemuPackage.version}" ]]; then
++              # Create and import qemu:latest image for docker
++              ${
++                pkgs.dockerTools.streamLayeredImage {
++                  name = "qemu";
++                  tag = "latest";
++                  contents = [ qemuPackage ];
++                }
++              } | docker load
++              # Mark down current package version
++              printf "%s" "${qemuPackage.version}" > ${statePath}/docker-image-qemu
++            fi
++          '';
+           serviceConfig = {
+             Type = "simple";
+             User = user;
