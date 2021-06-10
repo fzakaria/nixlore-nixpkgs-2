@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] php.extensions: Updates to multiple extensions
-Date: Thu, 10 Jun 2021 08:49:59 +0000
-Message-ID: <126351.c858439096@nixpkgs.nixlore.dev>
-In-Reply-To: <126351@nixpkgs.nixlore.dev>
-References: <126351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.bitarray: 2.0.1 -> 2.1.0
+Date: Thu, 10 Jun 2021 08:53:08 +0000
+Message-ID: <126453.merged.1623315188@nixpkgs.nixlore.dev>
+In-Reply-To: <126453@nixpkgs.nixlore.dev>
+References: <126453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126351#issuecomment-858439096
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126453
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have you checked if some of these need to be backported? Both for security updates and bugfixes
+Merged into master as 301a1bd82d83e481c4a3548dce7792be8d01238d.
