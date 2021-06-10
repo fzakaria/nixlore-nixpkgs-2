@@ -1,71 +1,32 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] gnutls: remove unused patch
-Date: Thu, 10 Jun 2021 17:56:56 +0000
-Message-ID: <126514.patch.99ab89a4f58a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] gnutls: construct url from version
+Date: Thu, 10 Jun 2021 17:56:57 +0000
+Message-ID: <126514.patch.ace52589b039@nixpkgs.nixlore.dev>
 In-Reply-To: <126514@nixpkgs.nixlore.dev>
 References: <126514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126514/commits/99ab89a4f58a207e6990717a1a27ea91e5f39383
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126514/commits/ace52589b039be51c89a33897a7e1efdf584c413
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was forgotten in commit 8a91c70ec14.
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../gnutls/fix-gnulib-tests-arm.patch         | 45 -------------------
- 1 file changed, 45 deletions(-)
- delete mode 100644 pkgs/development/libraries/gnutls/fix-gnulib-tests-arm.patch
+ pkgs/development/libraries/gnutls/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/gnutls/fix-gnulib-tests-arm.patch b/pkgs/development/libraries/gnutls/fix-gnulib-tests-arm.patch
-deleted file mode 100644
-index 5a222a9cb887..000000000000
---- a/pkgs/development/libraries/gnutls/fix-gnulib-tests-arm.patch
-+++ /dev/null
-@@ -1,45 +0,0 @@
-->From 175e0bc72808d564074c4adcc72aeadb74adfcc6 Mon Sep 17 00:00:00 2001
--From: Paul Eggert <eggert@cs.ucla.edu>
--Date: Thu, 27 Aug 2020 17:52:58 -0700
--Subject: [PATCH] perror, strerror_r: remove unportable tests
--
--Problem reported by Florian Weimer in:
--https://lists.gnu.org/r/bug-gnulib/2020-08/msg00220.html
--* tests/test-perror2.c (main):
--* tests/test-strerror_r.c (main): Omit unportable tests.
-----
-- tests/test-perror2.c    | 3 ---
-- tests/test-strerror_r.c | 3 ---
-- 2 files changed, 6 deletions(-)
--
--diff --git a/gl/tests/test-perror2.c b/gl/tests/test-perror2.c
--index 1d14eda7b..c6214dd25 100644
----- a/gl/tests/test-perror2.c
--+++ b/gl/tests/test-perror2.c
--@@ -79,9 +79,6 @@ main (void)
--     errno = -5;
--     perror ("");
--     ASSERT (!ferror (stderr));
---    ASSERT (msg1 == msg2 || msg1 == msg4 || STREQ (msg1, str1));
---    ASSERT (msg2 == msg4 || STREQ (msg2, str2));
---    ASSERT (msg3 == msg4 || STREQ (msg3, str3));
--     ASSERT (STREQ (msg4, str4));
-- 
--     free (str1);
--diff --git a/gl/tests/test-strerror_r.c b/gl/tests/test-strerror_r.c
--index b11d6fd9f..c1dbcf837 100644
----- a/gl/tests/test-strerror_r.c
--+++ b/gl/tests/test-strerror_r.c
--@@ -165,9 +165,6 @@ main (void)
-- 
--     strerror_r (EACCES, buf, sizeof buf);
--     strerror_r (-5, buf, sizeof buf);
---    ASSERT (msg1 == msg2 || msg1 == msg4 || STREQ (msg1, str1));
---    ASSERT (msg2 == msg4 || STREQ (msg2, str2));
---    ASSERT (msg3 == msg4 || STREQ (msg3, str3));
--     ASSERT (STREQ (msg4, str4));
-- 
--     free (str1);
---- 
--2.17.1
--
+diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
+index caca028782d8..4d0633e411fe 100644
+--- a/pkgs/development/libraries/gnutls/default.nix
++++ b/pkgs/development/libraries/gnutls/default.nix
+@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
+   version = "3.7.2";
+ 
+   src = fetchurl {
+-    url = "mirror://gnupg/gnutls/v3.7/gnutls-${version}.tar.xz";
++    url = "mirror://gnupg/gnutls/v${lib.versions.majorMinor version}/gnutls-${version}.tar.xz";
+     sha256 = "646e6c5a9a185faa4cea796d378a1ba8e1148dbb197ca6605f95986a25af2752";
+   };
+ 
