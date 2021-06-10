@@ -1,23 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kernel rfkill interface changes in 5.11 requiring userspace fixes
-Date: Thu, 10 Jun 2021 14:13:44 +0000
-Message-ID: <126486@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build omnisharp-roslyn from source
+Date: Thu, 10 Jun 2021 14:16:05 +0000
+Message-ID: <126487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126486
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126487
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As reported on https://mail.gnome.org/archives/distributor-list/2021-June/msg00000.html we need some patches:
+###### Motivation for this change
 
-In particular:
+###### Things done
 
- * gnome-settings-daemon needs https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/merge_requests/232
- * bluetoothd needs https://patchwork.kernel.org/project/bluetooth/patch/20210503131210.90066-1-benjamin@sipsolutions.net/
-
-cc @NixOS/gnome
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/126486
+GitHub: https://github.com/NixOS/nixpkgs/pull/126487
+base-commit: 77319590f6f529379a3a2242c9b9b1fd27a38f18
