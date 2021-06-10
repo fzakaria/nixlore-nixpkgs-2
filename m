@@ -1,29 +1,23 @@
-From: "Omoroca13" <Omoroca13@users.noreply.github.com>
+From: "dukc" <dukc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: can't launch discord from rofi
-Date: Thu, 10 Jun 2021 08:12:52 +0000
-Message-ID: <124965.c858412192@nixpkgs.nixlore.dev>
-In-Reply-To: <124965@nixpkgs.nixlore.dev>
-References: <124965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dmd 2.095.1 -> 2.096.1
+Date: Thu, 10 Jun 2021 11:48:15 +0000
+Message-ID: <124758.c858552915@nixpkgs.nixlore.dev>
+In-Reply-To: <124758@nixpkgs.nixlore.dev>
+References: <124758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124965#issuecomment-858412192
-X-GitHub-Login: Omoroca13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124758#issuecomment-858552915
+X-GitHub-Login: dukc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the reason for this is #110805
-I have something similar with steam were the tray icon shows only the unknown icon instead of the steam icon.
+Sorry, I have to change that `Foundation` thing back. I'm getting an error: `error: anonymous function at pkgs/development/compilers/dmd/default.nix:1:1 called with unexpected argument 'Foundation', at /nix/store/cw66211ys33h76zixb0p76hb0vladllc-unstable-21.11pre294109.fbfb79400a0/unstable/lib/customisation.nix:69:16`.
 
-![shot-1623312324](https://user-images.githubusercontent.com/54456290/121488764-aea0fa80-c9d3-11eb-8020-f53b3ca76c79.png)
+This error persist even if I try to specify the Foundation argument when building:
+```
+nix-build -E "let pkgs = import <unstable> {}; in pkgs.callPackage ./default.nix {version = \"2.097.0\"; Foundation = pkgs.darwin.apple_sdk.frameworks.Foundation;}"
+```
+I do not have enough experience about Nix to figure this one out.
 
-if I try with
-nix-shell -p rofi -I  nixpkgs=channel:nixos-20.09
-
-![shot-1623312545](https://user-images.githubusercontent.com/54456290/121489005-eb6cf180-c9d3-11eb-90bb-7b265b8db58c.png)
-
-it works
-
-so its probably something with wrapping rofi with gdk-pixbuff
-
-no clue how to fix this though
+EDIT: realised it's because the arguments are not passed to `sourcebuild.nix` without explicit inheriting in `default.nix`. I need to redesign this thing. Closing for now.
