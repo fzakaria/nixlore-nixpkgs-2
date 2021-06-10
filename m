@@ -1,15 +1,17 @@
-From: "zhulik" <zhulik@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiotractive: init at 0.5.1
-Date: Thu, 10 Jun 2021 18:24:59 +0000
-Message-ID: <126328.c858872392@nixpkgs.nixlore.dev>
-In-Reply-To: <126328@nixpkgs.nixlore.dev>
-References: <126328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-lsp: 2021.04.13-12.47.33 -> 2021.06.01-16.19.44
+Date: Thu, 10 Jun 2021 18:25:11 +0000
+Message-ID: <126517.r681117223@nixpkgs.nixlore.dev>
+In-Reply-To: <126517@nixpkgs.nixlore.dev>
+References: <126517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126328#issuecomment-858872392
-X-GitHub-Login: zhulik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126517#pullrequestreview-681117223
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey there, the author of the module and the integration here. I don't think you need to create a package for it because it's an optional dependency for hass and is not required for installing it. Hass will automatically install the module in the deps subdirectory only when the user adds the corresponding integration
+Approved.
+
+Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>
