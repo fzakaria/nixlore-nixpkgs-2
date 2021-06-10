@@ -1,21 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron-mail: init at 4.12.2
-Date: Thu, 10 Jun 2021 18:39:55 +0000
-Message-ID: <126523.r681132173@nixpkgs.nixlore.dev>
-In-Reply-To: <126523@nixpkgs.nixlore.dev>
-References: <126523@nixpkgs.nixlore.dev>
+Subject: NixOS-rebuild now copies entire build closure when targeting remote hosts
+Date: Thu, 10 Jun 2021 18:40:27 +0000
+Message-ID: <126525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126523#pullrequestreview-681132173
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126525
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Even if the target host gets the toplevel closure, later steps in the nixos-rebuild will always `nix-copy-closure` the `.drv` build closure over to the targetHost (which can thousands of packages larger) and is potentially unnecessary.
 
-Please remove the merge commit from the PR.
+PR which introduced `nix-copy-closure` of the .drv: https://github.com/NixOS/nixpkgs/pull/119540
 
-The init commit should be named ``electron-mail: init at 4.12.2``.
+Additional Context:
 
-and it would be nice if you have some other contact than GitHub.
+For our scenario, we would `nix-copy-closure` to the machine, as the machines are usually underpowered compared our dev boxes, and our dev boxes would likely have the configurations in the store as we were iterating on the configurations. Thus it was odd that we copied the closure over and still have to copy an additional 2200 - 4000 paths, when the runtime closure already existed.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/126525
