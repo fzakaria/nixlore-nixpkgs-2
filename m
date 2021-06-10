@@ -1,29 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redfang: init at 2.5
-Date: Thu, 10 Jun 2021 06:37:50 +0000
-Message-ID: <126371.rc648890286@nixpkgs.nixlore.dev>
-In-Reply-To: <126371.patch.9c885c9091e7@nixpkgs.nixlore.dev>
-References: <126371@nixpkgs.nixlore.dev> <126371.patch.9c885c9091e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.jsonstreams: 0.5.0 -> 0.6.0
+Date: Thu, 10 Jun 2021 06:38:09 +0000
+Message-ID: <126450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126371#discussion_r648890286
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126450
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/redfang/default.nix b/pkgs/tools/networking/redfang/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    group = "kalilinux";
-> +    owner = "packages";
-> +    repo = pname;
-> +    rev = "upstream/${version}";
-> +    sha256 = "sha256-dF9QmBckyHAZ+JbLr0jTmp0eMu947unJqjrTMsJAfIE=";
-> +  };
-> +
-> +  patches = [ ./makefile-install.diff ];
+###### Motivation for this change
+A new version is available.  [Changelog](https://github.com/dcbaker/jsonstreams/blob/main/docs/source/changes.rst).
 
-Can you try to push that upstream?
+###### Things done
 
-I doubt that there will be a new release but other distributions may need the patch as well.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126450
+base-commit: b4fd0a9118f91a0b8523dc48c22b18c82409ae68
