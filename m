@@ -1,60 +1,33 @@
-From: "maratbn" <maratbn@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Getting `error: The option 'programs.neovim' defined in '/etc/nixos/configuration.nix' does not exist.`
-Date: Thu, 10 Jun 2021 05:48:10 +0000
-Message-ID: <126443@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] roon-server: 1.8-790 -> 1.8-795
+Date: Thu, 10 Jun 2021 06:05:32 +0000
+Message-ID: <126444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126443
-X-GitHub-Login: maratbn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126444
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I tried to install neovim by inserting `programs.neovim.enable = true;` into my `/etc/nixos/configuration.nix` as described at [https://nixos.wiki/wiki/Neovim](https://nixos.wiki/wiki/Neovim) but getting this error from `nixos-rebuild switch`.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Become `root` user.
-2. Open `/etc/nixos/configuration.nix`
-2. Scroll down to the end of file.
-3. Scroll up just above the last `}` and just below the line `system.stateVersion = ...` or insert a new line between these lines.
-4. Insert: `programs.neovim.enable = true;`
-5. Save the modified `/etc/nixos/configuration.nix` and exit.
-6. Execute `nixos-rebuild switch`.  Observe the following output with errors:
+###### Things done
 
-        error: The option `programs.neovim' defined in `/etc/nixos/configuration.nix' does not exist.
-        (use '--show-trace' to show detailed location information)
-        building Nix...
-        error: The option `programs.neovim' defined in `/etc/nixos/configuration.nix' does not exist.
-        (use '--show-trace' to show detailed location information)
-        building the system configuration...
-        error: The option `programs.neovim' defined in `/etc/nixos/configuration.nix' does not exist.
-        (use '--show-trace' to show detailed location information)
-
-
-**Expected behavior**
-According to  [https://nixos.wiki/wiki/Neovim](https://nixos.wiki/wiki/Neovim) (right where it currently says _Alternatively you can use the neovim module (merged in september 2020)._) unless I'm misunderstanding the instructions this should install Neovim and configure aliases to start it with `vi` and `vim`.
-
-**Notify maintainers**
-@teto 
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.114, NixOS, 20.09.4064.1b688ca59ba (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-20.09.4064.1b688ca59ba"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixos modules affected by the problem
-module:
-  programs/neovim.nix
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/126443
+GitHub: https://github.com/NixOS/nixpkgs/pull/126444
+base-commit: b4fd0a9118f91a0b8523dc48c22b18c82409ae68
