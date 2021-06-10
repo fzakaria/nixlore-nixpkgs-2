@@ -1,33 +1,51 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] roon-server: 1.8-790 -> 1.8-795
-Date: Thu, 10 Jun 2021 06:05:32 +0000
-Message-ID: <126444@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roon-server: 1.8-790 -> 1.8-795
+Date: Thu, 10 Jun 2021 06:05:33 +0000
+Message-ID: <126444.patch.983bcc84a9bb@nixpkgs.nixlore.dev>
+In-Reply-To: <126444@nixpkgs.nixlore.dev>
+References: <126444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126444/commits/983bcc84a9bb701d0f7b1dbd62299cd4718ead13
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126444
-base-commit: b4fd0a9118f91a0b8523dc48c22b18c82409ae68
+ pkgs/servers/roon-server/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/roon-server/default.nix b/pkgs/servers/roon-server/default.nix
+index c26ae1e6416c..a6592ee235c9 100644
+--- a/pkgs/servers/roon-server/default.nix
++++ b/pkgs/servers/roon-server/default.nix
+@@ -10,16 +10,16 @@
+ , stdenv
+ , zlib
+ }: stdenv.mkDerivation rec {
+-  name = "roon-server";
+-  version = "100800790";
++  pname = "roon-server";
++  version = "1.8-795";
+ 
+   # N.B. The URL is unstable. I've asked for them to provide a stable URL but
+   # they have ignored me. If this package fails to build for you, you may need
+   # to update the version and sha256.
+   # c.f. https://community.roonlabs.com/t/latest-roon-server-is-not-available-for-download-on-nixos/118129
+   src = fetchurl {
+-    url = "https://web.archive.org/web/20210428204513/https://download.roonlabs.com/builds/RoonServer_linuxx64.tar.bz2";
+-    sha256 = "1jhj52fmkdgr9qfang1i9qrl1z56h56x07k31n3kllknkv02lc8p";
++    url = "https://web.archive.org/web/20210610060249/http://download.roonlabs.com/builds/RoonServer_linuxx64.tar.bz2";
++    sha256 = "sha256-gC+UquDMyDpgCEYKPp2RRIkHD/4itJssl0hcSEQO5Rc=";
+   };
+ 
+   buildInputs = [
+@@ -64,6 +64,7 @@
+ 
+   meta = with lib; {
+     description = "The music player for music lovers";
++    changelog = "https://community.roonlabs.com/c/roon/software-release-notes/18";
+     homepage = "https://roonlabs.com";
+     license = licenses.unfree;
+     maintainers = with maintainers; [ lovesegfault steell ];
