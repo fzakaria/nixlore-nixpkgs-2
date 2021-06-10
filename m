@@ -1,24 +1,34 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "haskie-lambda" <haskie-lambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Raspberry Pi device tree overlays do not apply on 21.05
-Date: Thu, 10 Jun 2021 08:17:22 +0000
-Message-ID: <125354.c858415595@nixpkgs.nixlore.dev>
-In-Reply-To: <125354@nixpkgs.nixlore.dev>
-References: <125354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/24] Adding TypeDB
+Date: Thu, 10 Jun 2021 12:42:01 +0000
+Message-ID: <125350.rc649144462@nixpkgs.nixlore.dev>
+In-Reply-To: <125350.rc644908412@nixpkgs.nixlore.dev>
+References: <125350@nixpkgs.nixlore.dev> <125350.rc644908412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125354#issuecomment-858415595
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125350#discussion_r649144462
+X-GitHub-Login: haskie-lambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > It's also trivial to grab a DTS file, adjust compatible string and use the NixOS mechanism.
-> 
-> It would appear that it is not trivial (or maybe I'm an idiot) since this only worked on RPI 4 when I tried it.
+> diff --git a/pkgs/servers/typedb/default.nix b/pkgs/servers/typedb/default.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +    22c22
+> +    < server.logs=server/logs/
+> +    ---
+> +    > server.logs=${server-logs}
+> +    24c24
+> +    < server.port=1729
+> +    ---
+> +    > server.port=${server-port}
 
-It depends on which kernel you try to apply it.
+according to the typedb team not;
+only at startup as a cli option or in the config file;
 
-> 
-> The older code is simpler and works with RPI 3 and 4. What was the motivation for the change?
+I decided to add a wrapper script again that makes it possible to change the three configuration options via environment variables.
+at least until I am able to change the implementation of the property file reader in the typedb.
 
-It was a bit RPi specific since it only allowed applying binary overlays to *all* DTBs (edit: which was only applicable to `pkgs.device-tree_rpi` and `linuxPackages_rpiX`, not mainline Linux).
+I am still debugging it, but at least it builds and the tests run fine now;
+there are still some issues though...
