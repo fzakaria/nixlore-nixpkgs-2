@@ -1,52 +1,53 @@
 From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] hqplayerd: init at 4.24.0-61
-Date: Thu, 10 Jun 2021 06:42:21 +0000
-Message-ID: <126451.patch.23023dffe24e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] hqplayer-desktop: init at 4.12.0-34
+Date: Thu, 10 Jun 2021 06:42:22 +0000
+Message-ID: <126451.patch.0bab4db5e2f1@nixpkgs.nixlore.dev>
 In-Reply-To: <126451@nixpkgs.nixlore.dev>
 References: <126451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126451/commits/23023dffe24e9acd7db1845cc56c138cdf444ae7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126451/commits/0bab4db5e2f166054b2144f856496390a4af8c95
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/hqplayerd/default.nix | 89 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 +
- 2 files changed, 91 insertions(+)
- create mode 100644 pkgs/servers/hqplayerd/default.nix
+ .../audio/hqplayer-desktop/default.nix        | 88 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 90 insertions(+)
+ create mode 100644 pkgs/applications/audio/hqplayer-desktop/default.nix
 
-diff --git a/pkgs/servers/hqplayerd/default.nix b/pkgs/servers/hqplayerd/default.nix
+diff --git a/pkgs/applications/audio/hqplayer-desktop/default.nix b/pkgs/applications/audio/hqplayer-desktop/default.nix
 new file mode 100644
-index 000000000000..10524c71612b
+index 000000000000..af1818fe7188
 --- /dev/null
-+++ b/pkgs/servers/hqplayerd/default.nix
-@@ -0,0 +1,89 @@
-+{ stdenv
++++ b/pkgs/applications/audio/hqplayer-desktop/default.nix
+@@ -0,0 +1,88 @@
++{ mkDerivation
 +, alsa-lib
 +, autoPatchelfHook
-+, cairo
 +, fetchurl
 +, flac
-+, gnome
-+, gssdp
-+, gupnp
 +, lib
-+, libgmpris
++, libmicrohttpd
 +, llvmPackages_10
++, qtcharts
++, qtdeclarative
++, qtquickcontrols2
++, qtwebengine
++, qtwebview
 +, rpmextract
 +, wavpack
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "hqplayerd";
-+  version = "4.24.0-61";
++mkDerivation rec {
++  pname = "hqplayer-desktop";
++  version = "4.12.0-34";
 +
 +  src = fetchurl {
-+    url = "https://www.signalyst.eu/bins/${pname}/fc33/${pname}-${version}.fc33.x86_64.rpm";
-+    sha256 = "sha256-VouqkWRu9lcbCQNmXJayrsZZnhvM5xEZlUyBEkURBOQ=";
++    url = "https://www.signalyst.eu/bins/hqplayer/fc33/hqplayer4desktop-${version}.fc33.x86_64.rpm";
++    sha256 = "sha256-9kLKmi5lNtnRm9b4HnO01cO/C+Sg0DcKD64N5WBbYOE=";
 +  };
 +
 +  unpackPhase = ''
@@ -57,13 +58,14 @@ index 000000000000..10524c71612b
 +
 +  buildInputs = [
 +    alsa-lib
-+    cairo
 +    flac
-+    gnome.rygel
-+    gssdp
-+    gupnp
-+    libgmpris
++    libmicrohttpd
 +    llvmPackages_10.openmp
++    qtquickcontrols2
++    qtcharts
++    qtdeclarative
++    qtwebengine
++    qtwebview
 +    wavpack
 +  ];
 +
@@ -73,56 +75,53 @@ index 000000000000..10524c71612b
 +  installPhase = ''
 +    # main executable
 +    mkdir -p $out/bin
-+    cp ./usr/bin/hqplayerd $out/bin
++    cp ./usr/bin/* $out/bin
 +
-+    # udev rules
-+    mkdir -p $out/etc/udev/rules.d
-+    cp ./etc/udev/rules.d/50-taudio2.rules $out/etc/udev/rules.d
-+
-+    # kernel module cfgs
-+    mkdir -p $out/etc/modules-load.d
-+    cp ./etc/modules-load.d/taudio2.conf $out/etc/modules-load.d
-+
-+    # systemd service file
-+    mkdir -p $out/lib/systemd/system
-+    cp ./usr/lib/systemd/system/hqplayerd.service $out/lib/systemd/system
++    # desktop files
++    mkdir -p $out/share/applications
++    cp ./usr/share/applications/* $out/share/applications
 +
 +    # documentation
 +    mkdir -p $out/share/doc/${pname}
-+    cp ./usr/share/doc/${pname}/* $out/share/doc/${pname}
++    cp ./usr/share/doc/hqplayer4desktop/* $out/share/doc/${pname}
 +
-+    # misc service support files
-+    mkdir -p $out/var/lib/${pname}
-+    cp -r ./var/hqplayer/web $out/var/lib/${pname}
++    # pixmaps
++    mkdir -p $out/share/pixmaps
++    cp ./usr/share/pixmaps/* $out/share/pixmaps
 +  '';
 +
 +  postInstall = ''
-+    substituteInPlace $out/lib/systemd/system/hqplayerd.service \
-+      --replace /usr/bin/hqplayerd $out/bin/hqplayerd
++    for desktopFile in $out/share/applications/*; do
++      substituteInPlace "$desktopFile" \
++        --replace '/usr/bin/' '$out/bin/' \
++        --replace '/usr/share/doc/' '$out/share/doc/'
++    done
++
++    gunzip $out/share/doc/${pname}/*.gz
 +  '';
 +
 +  postFixup = ''
-+    patchelf --replace-needed libomp.so.5 libomp.so $out/bin/hqplayerd
++    patchelf --replace-needed libomp.so.5 libomp.so $out/bin/.hqplayer4desktop-wrapped
 +  '';
 +
 +  meta = with lib; {
 +    homepage = "https://www.signalyst.com/custom.html";
-+    description = "High-end upsampling multichannel software embedded HD-audio player";
-+    changelog = "https://www.signalyst.eu/bins/${pname}/fc33/${pname}-${version}.fc33.x86_64.changes";
++    description = "High-end upsampling multichannel software HD-audio player";
++    changelog = "https://www.signalyst.eu/bins/${pname}/fc33/hqplayer4desktop-${version}fc33.x86_64.changes";
 +    license = licenses.unfree;
 +    maintainers = with maintainers; [ lovesegfault ];
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e00c761321a8..13fcfc6711a9 100644
+index 13fcfc6711a9..61cce2d6b35b 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -19249,6 +19249,8 @@ in
+@@ -5703,6 +5703,8 @@ in
  
-   home-assistant-cli = callPackage ../servers/home-assistant/cli.nix { };
+   hping = callPackage ../tools/networking/hping { };
  
-+  hqplayerd = callPackage ../servers/hqplayerd { };
++  hqplayer-desktop = libsForQt5.callPackage ../applications/audio/hqplayer-desktop { };
 +
-   https-dns-proxy = callPackage ../servers/dns/https-dns-proxy { };
+   html-proofer = callPackage ../tools/misc/html-proofer { };
  
-   hydron = callPackage ../servers/hydron { };
+   htpdate = callPackage ../tools/networking/htpdate { };
