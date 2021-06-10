@@ -1,35 +1,42 @@
-From: "kamadorueda" <kamadorueda@users.noreply.github.com>
+From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vscode-extensions: add many extensions
-Date: Thu, 10 Jun 2021 06:06:15 +0000
-Message-ID: <126445@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vscode-extensions._4ops.terraform: init at 0.2.1
+Date: Thu, 10 Jun 2021 06:06:16 +0000
+Message-ID: <126445.patch.3865ca8e2e9c@nixpkgs.nixlore.dev>
+In-Reply-To: <126445@nixpkgs.nixlore.dev>
+References: <126445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126445/commits/3865ca8e2e9c3da9ff6e4fb044da99ab0a5211a1
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- Many people I know (including me) use these extensions on a daily basis
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126445
-base-commit: b4fd0a9118f91a0b8523dc48c22b18c82409ae68
+ pkgs/misc/vscode-extensions/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 1d6ba18200d6..06fa1e264e7f 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -12,6 +12,19 @@ let
+   #
+   baseExtensions = self: lib.mapAttrs (_n: lib.recurseIntoAttrs)
+     {
++      _4ops.terraform = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          publisher = "4ops";
++          name = "terraform";
++          version = "0.2.1";
++          sha256 = "196026a89pizj8p0hqdgkyllj2spx2qwpynsaqjq17s8v15vk5dg";
++        };
++        meta = {
++          license = lib.licenses.mit;
++          maintainers = with lib.maintainers; [ kamadorueda ];
++        };
++      };
++
+       a5huynh.vscode-ron = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "vscode-ron";
