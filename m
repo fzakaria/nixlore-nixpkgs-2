@@ -1,29 +1,44 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.cudf: init 0.9
-Date: Thu, 10 Jun 2021 20:34:13 +0000
-Message-ID: <126483.rc649512423@nixpkgs.nixlore.dev>
-In-Reply-To: <126483.rc649481275@nixpkgs.nixlore.dev>
-References: <126483@nixpkgs.nixlore.dev> <126483.rc649481275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Init vikunja package and module
+Date: Thu, 10 Jun 2021 20:36:31 +0000
+Message-ID: <126531.c859041165@nixpkgs.nixlore.dev>
+In-Reply-To: <126531@nixpkgs.nixlore.dev>
+References: <126531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126483#discussion_r649512423
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531#issuecomment-859041165
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/cudf/default.nix b/pkgs/development/ocaml-modules/cudf/default.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    "all"
-> +    "opt"
-> +  ];
-> +  buildInputs = [
-> +    findlib
-> +    glib
-> +    ocaml
-> +    ocaml_extlib
+Result of `nixpkgs-review pr 126531` at c95e38f8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-My struggle to know what should be propagated or not is because I don't have a test application for all these dependencies I'm porting, once my target (Esy) builds, I can make all the optimizations and add tests and make a new PR handling it. I understand this is not ideal. But I think it is close. If I had not broken down the dependencies into different PRs, it would be a huge PR and I dread that.
+  3 packages built successfully:
 
-Thanks for all the patience you are having with me. It is noted and appreciated.
+- nixos-install-tools
+- vikunja-api
+- vikunja-frontend
+
+--------
+
+Result of `nixpkgs-review pr 126531` at c95e38f8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- nixos-install-tools
+- vikunja-api
+- vikunja-frontend
+
+  1 suggestion:
+
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+unzip is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/servers/web-apps/vikunja/frontend.nix:12:3:
+```
+   |
+12 |   buildInputs = [ unzip ];
+   |   ^
+```
