@@ -1,36 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aiosyncthing: 0.5.1 -> 0.6.3
-Date: Thu, 10 Jun 2021 09:33:13 +0000
-Message-ID: <126461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aiosyncthing: 0.5.1 -> 0.6.3
+Date: Thu, 10 Jun 2021 09:33:14 +0000
+Message-ID: <126461.patch.4cfb2eb32140@nixpkgs.nixlore.dev>
+In-Reply-To: <126461@nixpkgs.nixlore.dev>
+References: <126461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126461/commits/4cfb2eb32140946222b67bd456271e42bd816f14
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.6.3
-
-Change log: https://github.com/zhulik/aiosyncthing/releases/tag/v0.6.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126461
-base-commit: 301a1bd82d83e481c4a3548dce7792be8d01238d
+ pkgs/development/python-modules/aiosyncthing/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiosyncthing/default.nix b/pkgs/development/python-modules/aiosyncthing/default.nix
+index 553876a48cfd..7bbf740c78e8 100644
+--- a/pkgs/development/python-modules/aiosyncthing/default.nix
++++ b/pkgs/development/python-modules/aiosyncthing/default.nix
+@@ -12,13 +12,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiosyncthing";
+-  version = "0.5.1";
++  version = "0.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "zhulik";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0704qbg3jy80vaw3bcvhy988s1qs3fahpfwkja71fy70bh0vc860";
++    sha256 = "sha256-vn8S2/kRW5C2Hbes9oLM4LGm1jWWK0zeLdujR14y6EI=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -34,6 +34,11 @@ buildPythonPackage rec {
+     pytest-mock
+   ];
+ 
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace " --cov=aiosyncthing --cov-report=html" ""
++  '';
++
+   pythonImportsCheck = [ "aiosyncthing" ];
+ 
+   meta = with lib; {
