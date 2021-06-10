@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "JamieMagee" <JamieMagee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libtasn1: 4.16.0 -> 4.17.0
-Date: Thu, 10 Jun 2021 17:46:17 +0000
-Message-ID: <123296.merged.1623347177@nixpkgs.nixlore.dev>
-In-Reply-To: <123296@nixpkgs.nixlore.dev>
-References: <123296@nixpkgs.nixlore.dev>
+Subject: Re: plex-media-player is unable to initialize OpenGL
+Date: Thu, 10 Jun 2021 19:30:09 +0000
+Message-ID: <123173.c858958050@nixpkgs.nixlore.dev>
+In-Reply-To: <123173@nixpkgs.nixlore.dev>
+References: <123173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123296
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123173#issuecomment-858958050
+X-GitHub-Login: JamieMagee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1aba0c4365289d0036a6451af30065342d42b413.
+Upstream have tagged a release https://github.com/plexinc/plex-media-player/releases/tag/v2.58.1-ae73e074
