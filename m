@@ -1,22 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages: set mainProgram to pname by default
-Date: Thu, 10 Jun 2021 18:48:49 +0000
-Message-ID: <126407.rc649438969@nixpkgs.nixlore.dev>
-In-Reply-To: <126407.rc649436790@nixpkgs.nixlore.dev>
-References: <126407@nixpkgs.nixlore.dev> <126407.rc649436790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minia: use `boost` instead of `boost159`
+Date: Thu, 10 Jun 2021 18:50:40 +0000
+Message-ID: <126390.merged.1623351040@nixpkgs.nixlore.dev>
+In-Reply-To: <126390@nixpkgs.nixlore.dev>
+References: <126390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126407#discussion_r649438969
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126390
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-> @@ -176,6 +176,8 @@ let
->        # default to python's platforms
->        platforms = python.meta.platforms;
->        isBuildPythonPackage = python.meta.platforms;
-> +    } // lib.optionalAttrs (attrs?pname) {
-
-I prefered to keep it consistent with the rest.
+Merged into master as 63c7f718c489af2f8be13a8d006090f7605cc54d.
