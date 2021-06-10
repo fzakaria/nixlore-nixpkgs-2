@@ -1,41 +1,31 @@
-From: "Kevin Amado" <kamadorueda@gmail.com>
+From: "chkno" <chkno@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] vscode-extensions.shardulm94.trailing-spaces: init at 0.3.1
-Date: Thu, 10 Jun 2021 06:06:19 +0000
-Message-ID: <126445.patch.395cb272c30e@nixpkgs.nixlore.dev>
-In-Reply-To: <126445@nixpkgs.nixlore.dev>
-References: <126445@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jbofihe: Init at 0.43
+Date: Thu, 10 Jun 2021 06:24:16 +0000
+Message-ID: <126446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126445/commits/395cb272c30e2c772d0a2176d486af4c51cc35ac
-X-GitHub-Login: kamadorueda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126446
+X-GitHub-Login: chkno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+###### Motivation for this change
+Make `jbofihe` available.
 
-diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 969f2bc59cb3..98a3a35edfb0 100644
---- a/pkgs/misc/vscode-extensions/default.nix
-+++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -1021,6 +1021,18 @@ let
-         };
-       };
- 
-+      shardulm94.trailing-spaces = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          publisher = "shardulm94";
-+          name = "trailing-spaces";
-+          version = "0.3.1";
-+          sha256 = "0h30zmg5rq7cv7kjdr5yzqkkc1bs20d72yz9rjqag32gwf46s8b8";
-+        };
-+        meta = {
-+          license = lib.licenses.mit;
-+          maintainers = with lib.maintainers; [ kamadorueda ];
-+        };
-+      };
- 
-       shyykoserhiy.vscode-spotify = buildVscodeMarketplaceExtension {
-         mktplcRef = {
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126446
+base-commit: 576c0f0cf2b44b5f83ec3c2031a37d86da7d3233
