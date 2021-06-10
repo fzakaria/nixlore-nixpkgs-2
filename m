@@ -1,16 +1,19 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Whatsapp for linux missing glib-networking
-Date: Thu, 10 Jun 2021 23:20:18 +0000
-Message-ID: <126485.c859149168@nixpkgs.nixlore.dev>
-In-Reply-To: <126485@nixpkgs.nixlore.dev>
-References: <126485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support.ocaml.dune: check for minimalOCamlVersion typo
+Date: Thu, 10 Jun 2021 23:21:37 +0000
+Message-ID: <126488.c859149640@nixpkgs.nixlore.dev>
+In-Reply-To: <126488@nixpkgs.nixlore.dev>
+References: <126488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126485#issuecomment-859149168
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126488#issuecomment-859149640
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i could try doing more testing but i cant even get anything to show up...
-![image](https://user-images.githubusercontent.com/56614642/121608957-8b219280-ca5b-11eb-90fb-1de77bcbafaa.png)
+> Good! The `minimalOCamlVersion` attribute makes no sense to `stdenv.mkDerivation`. Can you please remove it from the `args` set before it is passed to `mkDerivation`? (There is a primitive `removeAttrs` that can be used for this purpose.)
+
+Removed only `minimalOCamlVersion`.
+
+Realize I have only changed `pkgs/build-support/ocaml/dune.nix`, default.nix and oasis.nix are unchanged. Should I extend the check+filter to default/oasis?
