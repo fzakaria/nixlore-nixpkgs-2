@@ -1,15 +1,15 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Kernels 2021-06-10
-Date: Thu, 10 Jun 2021 21:02:25 +0000
-Message-ID: <126540.c859064652@nixpkgs.nixlore.dev>
-In-Reply-To: <126540@nixpkgs.nixlore.dev>
-References: <126540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svtplay-dl: 3.7 -> 3.9.1
+Date: Thu, 10 Jun 2021 21:02:41 +0000
+Message-ID: <126538.merged.1623358961@nixpkgs.nixlore.dev>
+In-Reply-To: <126538@nixpkgs.nixlore.dev>
+References: <126538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126540#issuecomment-859064652
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126538
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test kernel-latest kernel-lts latestKernel.login latestKernel.hardened
+Merged into master as f6984fbe37d8a1dfc540aa05a3a95425bfc063f6.
