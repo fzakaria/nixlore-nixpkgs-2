@@ -1,36 +1,36 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/13] awscli: 1.19.52 -> 1.19.88
-Date: Thu, 10 Jun 2021 15:12:41 +0000
-Message-ID: <126491.patch.460d8167f96c@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/13] python3Packages.s3transfer: 0.3.6 -> 0.4.2
+Date: Thu, 10 Jun 2021 15:12:42 +0000
+Message-ID: <126491.patch.037e45833bc9@nixpkgs.nixlore.dev>
 In-Reply-To: <126491@nixpkgs.nixlore.dev>
 References: <126491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126491/commits/460d8167f96c715f3acbbaa91fcd3fa5b5afa8a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126491/commits/037e45833bc9b870e922c37577be49e95fbf02c4
 X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/admin/awscli/default.nix | 4 ++--
+ pkgs/development/python-modules/s3transfer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-index c5b426e463b7..885aaaa1214c 100644
---- a/pkgs/tools/admin/awscli/default.nix
-+++ b/pkgs/tools/admin/awscli/default.nix
-@@ -21,11 +21,11 @@ let
- in
- with py.pkgs; buildPythonApplication rec {
-   pname = "awscli";
--  version = "1.19.52"; # N.B: if you change this, change botocore and boto3 to a matching version too
-+  version = "1.19.88"; # N.B: if you change this, change botocore and boto3 to a matching version too
+diff --git a/pkgs/development/python-modules/s3transfer/default.nix b/pkgs/development/python-modules/s3transfer/default.nix
+index 0ef7378fbf67..e41e4165b9cb 100644
+--- a/pkgs/development/python-modules/s3transfer/default.nix
++++ b/pkgs/development/python-modules/s3transfer/default.nix
+@@ -14,11 +14,11 @@
+ 
+ buildPythonPackage rec {
+   pname = "s3transfer";
+-  version = "0.3.6";
++  version = "0.4.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "sha256-keKyuNeDC/90pn89KjoDTO8AGsmI8nqfDNSeGyM6iHQ=";
-+    sha256 = "sha256-LfWSE3dDTJ0BHcaaY49Nd9RAZgj5b++NFeYhkIfwQX0=";
+-    sha256 = "c5dadf598762899d8cfaecf68eba649cd25b0ce93b6c954b156aaa3eed160547";
++    sha256 = "sha256-ywIvSxZVHt67sxo3fT8JYA262nNj2MXbeXbn9Hcy4bI=";
    };
  
-   # https://github.com/aws/aws-cli/issues/4837
+   propagatedBuildInputs =
