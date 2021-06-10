@@ -1,38 +1,26 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zsh-powerlevel10k: 1.14.6 -> 1.15.0
-Date: Thu, 10 Jun 2021 19:38:55 +0000
-Message-ID: <126530.patch.1f3c5be76d66@nixpkgs.nixlore.dev>
-In-Reply-To: <126530@nixpkgs.nixlore.dev>
-References: <126530@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.cudf: init 0.9
+Date: Thu, 10 Jun 2021 19:42:53 +0000
+Message-ID: <126483.rc649477818@nixpkgs.nixlore.dev>
+In-Reply-To: <126483.patch.0faacd0fcf54@nixpkgs.nixlore.dev>
+References: <126483@nixpkgs.nixlore.dev> <126483.patch.0faacd0fcf54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126530/commits/1f3c5be76d66f987c19b4d4791e7d6fab942e866
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126483#discussion_r649477818
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/shells/zsh/zsh-powerlevel10k/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/cudf/default.nix b/pkgs/development/ocaml-modules/cudf/default.nix
+> @@ -0,0 +1,52 @@
+> +{ lib, fetchurl, stdenv, ocaml, ocamlbuild, findlib, ocaml_extlib, glib, perl, pkg-config, stdlib-shims, ounit }:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "ocaml-${ocaml.version}-cudf";
 
-diff --git a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
-index c18a863c636e..b3a1c191cd3b 100644
---- a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
-+++ b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
-@@ -19,13 +19,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "powerlevel10k";
--  version = "1.14.6";
-+  version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "romkatv";
-     repo = "powerlevel10k";
-     rev = "v${version}";
--    sha256 = "1z6xipd7bgq7fc03x9j2dmg3yv59xyjf4ic5f1l6l6pw7w3q4sq7";
-+    sha256 = "1b3j2riainx3zz4irww72z0pb8l8ymnh1903zpsy5wmjgb0wkcwq";
-   };
- 
-   patches = [
+```suggestion
+  pname = "ocaml${ocaml.version}-cudf";
+```
+
+Otherwise the package will be named « ocaml » and its version will be `${ocaml.version}-cudf-0.9`.
