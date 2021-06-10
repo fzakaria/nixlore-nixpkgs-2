@@ -1,115 +1,35 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/security/wrappers: make well-typed
-Date: Thu, 10 Jun 2021 00:26:56 +0000
-Message-ID: <126289.c858189675@nixpkgs.nixlore.dev>
-In-Reply-To: <126289@nixpkgs.nixlore.dev>
-References: <126289@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] atom: 1.54.0 -> 1.57.0
+Date: Thu, 10 Jun 2021 00:29:03 +0000
+Message-ID: <126425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126289#issuecomment-858189675
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126425
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I figured a trick to simplify the testing: instead of checking the permissions
-of the actual binaries, which requires downloading the packages and building a
-VM, I compiled a list of all modules using `security.wrappers`, enabled all of
-them and and diffed the resulting activation script of the system.
+Also updated beta sources, but it is still broken.
 
-Here's the list:
-```nix
-{ ... }:
+###### Motivation for this change
 
-{
-  nixpkgs.config.allowBroken = true; 
+###### Things done
 
-  security.duosec.ssh.enable = true;
-  security.duosec.secretKeyFile = "/dev/null";
-  security.duosec.integrationKey = "";
-  security.duosec.host = "";
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  security.doas.enable = true;
-  security.sudo.enable = true;
-  security.pam.usb.enable = true;
-  security.polkit.enable = true;
-  security.chromiumSuidSandbox.enable = true;
-
-  programs.atop.enable = true;
-  programs.noisetorch.enable = true;
-  programs.ccache.enable = true;
-  programs.wshowkeys.enable = true;
-  programs.slock.enable = true;
-  programs.wireshark.enable = true;
-  programs.iftop.enable = true;
-  programs.udevil.enable = true;
-  programs.iotop.enable = true;
-  programs.mtr.enable = true;
-  programs.mosh.enable = true;
-  programs.kbdlight.enable = true;
-  programs.liboping.enable = true;
-  programs.bandwhich.enable = true;
-  programs.traceroute.enable = true;
-  programs.x2goserver.enable = true;
-  programs.wavemon.enable = true;
-  programs.singularity.enable = true;
-  programs.firejail.enable = true;
-  programs.gamemode.enable = true;
-
-  programs.captive-browser.enable = true;
-  programs.captive-browser.interface = "";
-
-  services.locate.enable = true;
-  services.physlock.enable = true;
-  services.fcron.enable = true;
-  services.atd.enable = true;
-  services.cron.enable = true;
-  services.weechat.enable = true;
-  services.mame.enable = true;
-  services.mame.user = "mame";
-  services.mame.emuAddr = "0.0.0.0";
-  services.mame.hostAddr = "0.0.0.0";
-  services.xserver.enable = true;
-  services.xserver.desktopManager.cde.enable = true;
-  services.xserver.desktopManager.enlightenment.enable = true;
-
-  # mutually exclusive!
-  #services.xserver.desktopManager.plasma5.enable = true;
-  services.xserver.desktopManager.gnome.enable = true;
-
-  # mutually exclusive!
-  #services.opensmtpd.enable = true;
-  #services.opensmtpd.serverConfiguration = "";
-  #services.postfix.enable = true;
-  #services.ssmtp.enable = true;
-  #services.ssmtp.hostName = "";
-  #services.nullmailer.enable = true;
-  programs.msmtp.enable = true;
-
-  services.gnome.gnome-keyring.enable = true;
-  services.exim.enable = true;
-  services.kbfs.enable = true;
-  services.dbus.enable = true;
-  services.smokeping.enable = true;
-  services.netdata.enable = true;
-  services.incron.enable = true;
-
-  services.zabbixProxy.enable = true;
-  services.zabbixProxy.server = "0.0.0.0";
-  services.zabbixServer.enable = true;
-
-  virtualisation.spiceUSBRedirection.enable = true;
-  virtualisation.libvirtd.enable = true;
-  virtualisation.virtualbox.host.enable = true;
-
-  boot.supportedFilesystems = [ "ecryptfs" ];
-
-  fileSystems."/".device = "/dev/sda";
-  boot.loader.grub.device = "/dev/sda";
-  networking.hostName = "a";
-  networking.domain = "b";
-}
-```
-and the script can be found by running `nix repl nixos/ -I nixos-config=test.nix`.
-
-Now I'm sure the wrappers settings of all the modules in Nixpkgs are preserved.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126425
+base-commit: 19411a458ce8d6cefd20ce27b856f15dba2edced
