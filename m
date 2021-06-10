@@ -1,32 +1,38 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] gnutls: construct url from version
-Date: Thu, 10 Jun 2021 17:56:57 +0000
-Message-ID: <126514.patch.ace52589b039@nixpkgs.nixlore.dev>
-In-Reply-To: <126514@nixpkgs.nixlore.dev>
-References: <126514@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.angrcli: init at 1.1.1
+Date: Thu, 10 Jun 2021 17:57:28 +0000
+Message-ID: <126515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126514/commits/ace52589b039be51c89a33897a7e1efdf584c413
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126515
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/libraries/gnutls/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Python modules to allow easier interactive use of angr
 
-diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
-index caca028782d8..4d0633e411fe 100644
---- a/pkgs/development/libraries/gnutls/default.nix
-+++ b/pkgs/development/libraries/gnutls/default.nix
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
-   version = "3.7.2";
- 
-   src = fetchurl {
--    url = "mirror://gnupg/gnutls/v3.7/gnutls-${version}.tar.xz";
-+    url = "mirror://gnupg/gnutls/v${lib.versions.majorMinor version}/gnutls-${version}.tar.xz";
-     sha256 = "646e6c5a9a185faa4cea796d378a1ba8e1148dbb197ca6605f95986a25af2752";
-   };
- 
+https://github.com/fmagin/angr-cli
+
+Related to #81418
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126515
+base-commit: 597eb07e00d7173ec8f7287e54080715e608df4f
