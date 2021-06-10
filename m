@@ -1,49 +1,23 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Whatsapp for linux missing glib-networking
-Date: Thu, 10 Jun 2021 14:12:43 +0000
-Message-ID: <126485@nixpkgs.nixlore.dev>
+Subject: Kernel rfkill interface changes in 5.11 requiring userspace fixes
+Date: Thu, 10 Jun 2021 14:13:44 +0000
+Message-ID: <126486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126485
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126486
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Whatsapp for linux shows a blank page stating "TLS/SSL support not available; install glib-networking"
+As reported on https://mail.gnome.org/archives/distributor-list/2021-June/msg00000.html we need some patches:
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install whatsapp for linux
-2. Launch it
+In particular:
 
-**Screenshots**
-![Screenshot from 2021-06-10 10-04-44](https://user-images.githubusercontent.com/53281855/121539037-4baf6380-c9d3-11eb-9ed5-fedf51fa59b5.png)
+ * gnome-settings-daemon needs https://gitlab.gnome.org/GNOME/gnome-settings-daemon/-/merge_requests/232
+ * bluetoothd needs https://patchwork.kernel.org/project/bluetooth/patch/20210503131210.90066-1-benjamin@sipsolutions.net/
 
-**Additional context**
-I installed the package using `nox` however, I doubt that has anything to do with the problem
-
-**Notify maintainers**
-@wandersoncferreira 
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.40, NixOS, 21.05.876.60cce7e5e1f (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(root): `"nixos-21.05.876.60cce7e5e1f"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+cc @NixOS/gnome
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/126485
+GitHub: https://github.com/NixOS/nixpkgs/issues/126486
