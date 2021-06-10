@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Steam startup fails on missing `libpipewire-0.3.so.0` library
-Date: Thu, 10 Jun 2021 00:05:26 +0000
-Message-ID: <124308.c858180614@nixpkgs.nixlore.dev>
-In-Reply-To: <124308@nixpkgs.nixlore.dev>
-References: <124308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "nixos/nix-daemon: fix sandbox-paths option"
+Date: Thu, 10 Jun 2021 08:12:42 +0000
+Message-ID: <124237.c858412070@nixpkgs.nixlore.dev>
+In-Reply-To: <124237@nixpkgs.nixlore.dev>
+References: <124237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124308#issuecomment-858180614
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124237#issuecomment-858412070
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... Ironically, all channels have updated with fixes except unstable...
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/stdenv-linux-setup-configure-bin-sh-bad-interpreter-no-such-file-or-directory/13549/2
