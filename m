@@ -1,54 +1,267 @@
-From: "Andrew Childs" <lorne@cons.org.nz>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glibc: fix build vs host tool confusion
-Date: Thu, 10 Jun 2021 05:29:24 +0000
-Message-ID: <126442.patch.d5f98e834539@nixpkgs.nixlore.dev>
-In-Reply-To: <126442@nixpkgs.nixlore.dev>
-References: <126442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] asciidoc: 9.0.4 -> 9.1
+Date: Thu, 10 Jun 2021 05:29:51 +0000
+Message-ID: <126421.c858315262@nixpkgs.nixlore.dev>
+In-Reply-To: <126421@nixpkgs.nixlore.dev>
+References: <126421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126442/commits/d5f98e83453939b77d3c93ae98344e7f2addfb75
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126421#issuecomment-858315262
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes cross compilation from aarch64-linux -> armv7l-linux
+Result of `nixpkgs-review pr 126421` at 33f82fc7 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit e57b58bd0e292c866f790475dd035ac3e2543dd1)
----
- pkgs/development/libraries/glibc/common.nix | 22 +++++++++++++++++++++
- 1 file changed, 22 insertions(+)
+  159 packages marked as broken and skipped:
 
-diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
-index 3597dd70f2c9..888548d79f03 100644
---- a/pkgs/development/libraries/glibc/common.nix
-+++ b/pkgs/development/libraries/glibc/common.nix
-@@ -226,6 +226,28 @@ stdenv.mkDerivation ({
-     libc_cv_c_cleanup=yes
-     libc_cv_gnu89_inline=yes
-     EOF
-+
-+    # ./configure has logic like
-+    #
-+    #     AR=`$CC -print-prog-name=ar`
-+    #
-+    # This searches various directories in the gcc and its wrapper. In nixpkgs,
-+    # this returns the bare string "ar", which is build ar. This can result as
-+    # a build failure with the following message:
-+    #
-+    #     libc_pic.a: error adding symbols: archive has no index; run ranlib to add one
-+    #
-+    # (Observed cross compiling from aarch64-linux -> armv7l-linux).
-+    #
-+    # Nixpkgs passes a correct value for AR and friends, so to use the correct
-+    # set of tools, we only need to delete this special handling.
-+    sed -i \
-+      -e '/^AR=/d' \
-+      -e '/^AS=/d' \
-+      -e '/^LD=/d' \
-+      -e '/^OBJCOPY=/d' \
-+      -e '/^OBJDUMP=/d' \
-+      $configureScript
-   '';
- 
-   preBuild = lib.optionalString withGd "unset NIX_DONT_SET_RPATH";
+- _389-ds-base
+- adobe-reader
+- adoptopenjdk-hotspot-bin-13
+- adoptopenjdk-hotspot-bin-14
+- adoptopenjdk-jre-hotspot-bin-13
+- adoptopenjdk-jre-hotspot-bin-14
+- adoptopenjdk-jre-openj9-bin-13
+- adoptopenjdk-jre-openj9-bin-14
+- adoptopenjdk-openj9-bin-13
+- adoptopenjdk-openj9-bin-14
+- airtame
+- autotrace
+- blastem
+- cassandra_2_1
+- cassandra_2_2
+- clickshare-csc1
+- curaByDagoma
+- cura_stable
+- darwin.CF
+- displaycal
+- dvd-slideshow
+- eagle7
+- electron_3
+- electron_4
+- electron_5
+- epsxe
+- erlang_basho_R16B02
+- eterm
+- evilvte
+- ffmpeg_2
+- ffmpeg_2_8
+- ffmpeg_3
+- ffmpeg_3_4
+- git-dit
+- gitin
+- globalplatform
+- gnash
+- gnuradio3_7
+- gnuradio3_7Packages.ais
+- gnuradio3_7Packages.gnuradio
+- gnuradio3_7Packages.gsm
+- gnuradio3_7Packages.limesdr
+- gnuradio3_7Packages.nacl
+- gnuradio3_7Packages.osmosdr
+- gnuradio3_7Packages.rds
+- go_1_14
+- gogoclient
+- googleearth-pro
+- gppcscconnectionplugin
+- gpshell
+- grass
+- green-pdfviewer
+- gtmess
+- hadoop
+- hadoop_2_7
+- hadoop_2_8
+- hadoop_2_9
+- hplipWithPlugin_3_16_11
+- hplipWithPlugin_3_18_5
+- hplip_3_16_11
+- hplip_3_18_5
+- ima-evm-utils
+- impressive
+- intecture-cli
+- invoice2data
+- jboss
+- jfbpdf
+- jfbview
+- k2pdfopt
+- keyfinder
+- libav
+- libav_0_8
+- libav_11
+- libav_12
+- libgroove
+- libvirt_5_9_0
+- linuxPackages_hardkernel_4_14.akvcam
+- linuxPackages_hardkernel_4_14.amdgpu-pro
+- linuxPackages_hardkernel_4_14.dpdk
+- linuxPackages_hardkernel_4_14.evdi
+- linuxPackages_hardkernel_4_14.nvidia_x11
+- linuxPackages_hardkernel_4_14.nvidia_x11_beta
+- linuxPackages_hardkernel_4_14.nvidia_x11_legacy340
+- linuxPackages_hardkernel_4_14.nvidia_x11_legacy390
+- linuxPackages_hardkernel_4_14.nvidia_x11_vulkan_beta
+- linuxPackages_hardkernel_4_14.openrazer
+- linuxPackages_hardkernel_4_14.prl-tools
+- linuxPackages_hardkernel_4_14.virtualbox
+- linuxPackages_hardkernel_4_14.virtualboxGuestAdditions
+- linuxPackages_hardkernel_4_14.xpadneo
+- linuxPackages_hardkernel_4_14.zfs
+- linuxPackages_hardkernel_4_14.zfsStable
+- linuxPackages_hardkernel_4_14.zfsUnstable
+- linuxPackages_hardkernel_latest.akvcam
+- linuxPackages_hardkernel_latest.amdgpu-pro
+- linuxPackages_hardkernel_latest.dpdk
+- linuxPackages_hardkernel_latest.evdi
+- linuxPackages_hardkernel_latest.nvidia_x11
+- linuxPackages_hardkernel_latest.nvidia_x11_beta
+- linuxPackages_hardkernel_latest.nvidia_x11_legacy340
+- linuxPackages_hardkernel_latest.nvidia_x11_legacy390
+- linuxPackages_hardkernel_latest.nvidia_x11_vulkan_beta
+- linuxPackages_hardkernel_latest.openrazer
+- linuxPackages_hardkernel_latest.prl-tools
+- linuxPackages_hardkernel_latest.virtualbox
+- linuxPackages_hardkernel_latest.virtualboxGuestAdditions
+- linuxPackages_hardkernel_latest.xpadneo
+- linuxPackages_hardkernel_latest.zfs
+- linuxPackages_hardkernel_latest.zfsStable
+- linuxPackages_hardkernel_latest.zfsUnstable
+- loxodo
+- metamorphose2
+- mfcl8690cdwcupswrapper
+- mrxvt
+- mupdf_1_17
+- natron
+- nomad_0_12
+- obinskit
+- ocropus
+- odpdown
+- openrw
+- openssh_gssapi
+- openssh_hpn
+- opentsdb
+- oven-media-engine
+- ovftool
+- pcsxr
+- pdfdiff
+- pdfread
+- pgadmin
+- pig
+- plover.stable
+- riak
+- ring-daemon
+- rxvt
+- scallion
+- scribus
+- scyther
+- shellinabox
+- spark
+- staruml
+- stepmania
+- swift
+- termplay
+- tests.vim.nvim_dontwrap-test
+- torchat
+- tvheadend
+- twinkle
+- unicap
+- vdrPlugins.markad
+- vdrPlugins.vaapidevice
+- vdrPlugins.xineliboutput
+- vp
+- winpdb
+- xorg.libAppleWM
+- xpdf
+- xsw
+- yaxg
+- zgv
+
+  20128 packages skipped due to time constraints:
+
+- AusweisApp2
+- CHOWTapeModel
+- DisnixWebService
+- EBTKS
+- EmptyEpsilon
+- Fabric (python38Packages.Fabric)
+- Literate
+- MIDIVisualizer
+- MMA
+- OSCAR
+- ...
+
+  73 packages built successfully:
+
+- asciidoc
+- atk (gnome.atk ,gnome2.atk)
+- cairo (gnome2.cairo)
+- cryptsetup
+- dav1d
+- desktop-file-utils
+- epoxy
+- fontconfig
+- fontforge (fontforge-fonttools ,python38Packages.fontforge)
+- fribidi
+- gd
+- gdk-pixbuf
+- gi-docgen
+- glib (gnome.glib ,gnome2.glib)
+- gobject-introspection (gnome.gobject-introspection)
+- gsettings-desktop-schemas (gnome.gsettings-desktop-schemas)
+- gtk-doc (gnome2.gtkdoc)
+- gnome2.libIDL
+- pango (gnome2.pango)
+- gts
+- harfbuzz
+- json-glib
+- libGL
+- libass
+- libdrm
+- libfido2
+- libglvnd
+- libmicrodns
+- libpsl
+- libsysprof-capture
+- libusb1
+- libvdpau
+- lvm2
+- ninja
+- openssh
+- poppler_data
+- python38Packages.pycairo
+- shared-mime-info
+- systemdMinimal
+- xkeyboard_config (xorg.xkeyboardconfig)
+- xlibsWrapper (xorg.xlibsWrapper)
+- xorg.libICE
+- xorg.libSM
+- xorg.libX11
+- xorg.libXScrnSaver
+- xorg.libXau
+- xorg.libXcomposite
+- xorg.libXcursor
+- xorg.libXdamage
+- xorg.libXdmcp
+- xorg.libXext
+- xorg.libXfixes
+- xorg.libXft
+- xorg.libXi
+- xorg.libXinerama
+- xorg.libXmu
+- xorg.libXpm
+- xorg.libXrandr
+- xorg.libXrender
+- xorg.libXt
+- xorg.libXtst
+- xorg.libXv
+- xorg.libXvMC
+- xorg.libXxf86vm
+- xorg.libxcb
+- xorg.libxshmfence
+- xorg.xcbutil
+- xorg.xcbutilimage
+- xorg.xcbutilkeysyms
+- xorg.xcbutilrenderutil
+- xorg.xcbutilwm
+- xorg.xorgproto
+- zeromq (zeromq4)
