@@ -1,45 +1,37 @@
 From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] chromium: 91.0.4472.77 -> 91.0.4472.101
-Date: Thu, 10 Jun 2021 17:28:28 +0000
-Message-ID: <126506.patch.ede696c79d4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] chromium: get-commit-message.py: Support a new 0-day sentence
+Date: Thu, 10 Jun 2021 17:28:29 +0000
+Message-ID: <126506.patch.06924553df21@nixpkgs.nixlore.dev>
 In-Reply-To: <126506@nixpkgs.nixlore.dev>
 References: <126506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126506/commits/ede696c79d4b08469c4b8382aaf3cf66f43a9e9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126506/commits/06924553df21db17af0dfcf92e4d3f48fccd2802
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2021/06/stable-channel-update-for-desktop.html
+The current stable release announcement [0] uses a slightly different
+message/structure.
 
-This update includes 14 security fixes. Google is aware that an exploit
-for CVE-2021-30551 exists in the wild.
+[0]: https://chromereleases.googleblog.com/2021/06/stable-channel-update-for-desktop.html
 
-CVEs:
-CVE-2021-30544 CVE-2021-30545 CVE-2021-30546 CVE-2021-30547
-CVE-2021-30548 CVE-2021-30549 CVE-2021-30550 CVE-2021-30551
-CVE-2021-30552 CVE-2021-30553
-
-(cherry picked from commit 053f1dc49028f8f438506b187739d80d83984c16)
+(cherry picked from commit c02ac479ba55d802d6232cdb743f5228984e2ff9)
 ---
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/browsers/chromium/get-commit-message.py          | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index be7a84576b3e..5d888fc06495 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "91.0.4472.77",
--    "sha256": "0c8vj3gq3nmb7ssiwj6875g0a8hcprss1a4gqw9h7llqywza9ma5",
--    "sha256bin64": "0caf47xam5igdnbhipal1iyicnxxvadhi61k199rwysrvyv5sdad",
-+    "version": "91.0.4472.101",
-+    "sha256": "1d3y621iclkq6nvxrapk5aihv50x13hjha0c2gcp2xxfma96253q",
-+    "sha256bin64": "12j5q5b9v0jpiznjnh89831w8lv399vd1z4ljhbsnsidbsygrbr1",
-     "deps": {
-       "gn": {
-         "version": "2021-04-06",
+diff --git a/pkgs/applications/networking/browsers/chromium/get-commit-message.py b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
+index e14e36426439..2768e31bd032 100755
+--- a/pkgs/applications/networking/browsers/chromium/get-commit-message.py
++++ b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
+@@ -27,7 +27,7 @@ for entry in feed.entries:
+     print('\n' + url)
+     if fixes := re.search(r'This update includes .+ security fixes\.', content):
+         fixes = html_tags.sub('', fixes.group(0))
+-        zero_days = re.search(r'Google is aware of reports that .+ in the wild\.', content)
++        zero_days = re.search(r'Google is aware( of reports)? that .+ in the wild\.', content)
+         if zero_days:
+             fixes += " " + zero_days.group(0)
+         print('\n' + '\n'.join(textwrap.wrap(fixes, width=72)))
