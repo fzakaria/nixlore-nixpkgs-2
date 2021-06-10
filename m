@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "tcmal" <tcmal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkCoqDerivation: fix useDune2
-Date: Thu, 10 Jun 2021 19:52:04 +0000
-Message-ID: <126361.merged.1623354724@nixpkgs.nixlore.dev>
-In-Reply-To: <126361@nixpkgs.nixlore.dev>
-References: <126361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lldb: fix python lldb library
+Date: Thu, 10 Jun 2021 20:01:36 +0000
+Message-ID: <126091.c858999916@nixpkgs.nixlore.dev>
+In-Reply-To: <126091@nixpkgs.nixlore.dev>
+References: <126091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126361
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126091#issuecomment-858999916
+X-GitHub-Login: tcmal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 489959099fc23a11540830c7d0978b5a122d4e09.
+Just checked, they all build and work for me.
