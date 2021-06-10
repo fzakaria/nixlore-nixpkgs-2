@@ -1,54 +1,79 @@
 From: "Leo Maroni" <git@em0lar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] vikunja-frontend: init at 0.17.0
-Date: Thu, 10 Jun 2021 19:48:56 +0000
-Message-ID: <126531.patch.fe7a9d4bd750@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] vikunja-api: init at 0.17.1
+Date: Thu, 10 Jun 2021 19:48:57 +0000
+Message-ID: <126531.patch.5651c2b75eec@nixpkgs.nixlore.dev>
 In-Reply-To: <126531@nixpkgs.nixlore.dev>
 References: <126531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531/commits/fe7a9d4bd750d38887909452920ddf8a0a5f3ba4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531/commits/5651c2b75eec9f0c2e78d9f02a6b247a19d2d09e
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+vikunja-api: use mage in build (thanks to @jtojnar)
 ---
- pkgs/servers/web-apps/vikunja/frontend.nix | 31 ++++++++++++++++++++++
- pkgs/top-level/all-packages.nix            |  2 ++
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/servers/web-apps/vikunja/frontend.nix
+ pkgs/servers/web-apps/vikunja/api.nix | 55 +++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix       |  1 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/servers/web-apps/vikunja/api.nix
 
-diff --git a/pkgs/servers/web-apps/vikunja/frontend.nix b/pkgs/servers/web-apps/vikunja/frontend.nix
+diff --git a/pkgs/servers/web-apps/vikunja/api.nix b/pkgs/servers/web-apps/vikunja/api.nix
 new file mode 100644
-index 000000000000..0f90dba91575
+index 000000000000..4cc9d634b3c2
 --- /dev/null
-+++ b/pkgs/servers/web-apps/vikunja/frontend.nix
-@@ -0,0 +1,31 @@
-+{ stdenv, lib, fetchurl, unzip, ... }:
++++ b/pkgs/servers/web-apps/vikunja/api.nix
+@@ -0,0 +1,55 @@
++{ lib, buildGoModule, fetchFromGitea, mage, writeShellScriptBin }:
 +
-+stdenv.mkDerivation rec {
-+  pname = "vikunja-frontend";
-+  version = "0.17.0";
-+  src = fetchurl {
-+    url = "https://dl.vikunja.io/frontend/${pname}-${version}.zip";
-+    sha256 = "sha256-LUYBCdEwDMwhFuIIRmnrtQN9ChaEZyFbItMxh27H5XY=";
++buildGoModule rec {
++  pname = "vikunja-api";
++  version = "0.17.1";
++
++  src = fetchFromGitea {
++    domain = "kolaente.dev";
++    owner = "vikunja";
++    repo = "api";
++    rev = "v${version}";
++    sha256 = "sha256-xqC7MaPe5cClMUTSRE3HLTEH3LH1J1bJSdH+1ZOfGo4=";
 +  };
 +
-+  nativeBuildInputs = [ unzip ];
++  nativeBuildInputs =
++      let
++        fakeGit = writeShellScriptBin "git" ''
++          if [[ $@ = "describe --tags --always --abbrev=10" ]]; then
++              echo "${version}"
++          else
++              >&2 echo "Unknown command: $@"
++              exit 1
++          fi
++        '';
++      in [ fakeGit mage ];
 +
-+  sourceRoot = ".";
++  vendorSha256 = "sha256-/vXyZznGxj5hxwqi4sttBBkEoS25DJqwoBtADCRO9Qc=";
++
++  # checks need to be disabled because of needed internet for some checks
++  doCheck = false;
++
++  buildPhase = ''
++    runHook preBuild
++
++    # Fixes "mkdir /homeless-shelter: permission denied" - "Error: error compiling magefiles" during build
++    export HOME=$(mktemp -d)
++    mage build:build
++
++    runHook postBuild
++  '';
 +
 +  installPhase = ''
 +    runHook preInstall
-+
-+    mkdir -p $out/
-+    cp -r * $out/
-+
++    install -Dt $out/bin vikunja
 +    runHook postInstall
 +  '';
 +
 +  meta = {
-+    description = "Frontend of the Vikunja to-do list app";
++    description = "API of the Vikunja to-do list app";
 +    homepage = "https://vikunja.io/";
 +    license = lib.licenses.agpl3Plus;
 +    maintainers = with lib.maintainers; [ em0lar ];
@@ -56,15 +81,14 @@ index 000000000000..0f90dba91575
 +  };
 +}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b6961be94b87..71edfd7ffc29 100644
+index 71edfd7ffc29..b771f1fd3f2c 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -31595,6 +31595,8 @@ in
+@@ -31595,6 +31595,7 @@ in
    vimb-unwrapped = callPackage ../applications/networking/browsers/vimb { };
    vimb = wrapFirefox vimb-unwrapped { };
  
-+  vikunja-frontend = callPackage ../servers/web-apps/vikunja/frontend.nix { };
-+
++  vikunja-api = callPackage ../servers/web-apps/vikunja/api.nix { };
+   vikunja-frontend = callPackage ../servers/web-apps/vikunja/frontend.nix { };
+ 
    vips = callPackage ../tools/graphics/vips {
-     inherit (darwin.apple_sdk.frameworks) ApplicationServices Foundation;
-   };
