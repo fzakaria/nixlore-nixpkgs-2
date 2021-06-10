@@ -1,35 +1,29 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixosTests.printing failure blocking nixos-unstable
-Date: Thu, 10 Jun 2021 06:37:18 +0000
-Message-ID: <126449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redfang: init at 2.5
+Date: Thu, 10 Jun 2021 06:37:50 +0000
+Message-ID: <126371.rc648890286@nixpkgs.nixlore.dev>
+In-Reply-To: <126371.patch.9c885c9091e7@nixpkgs.nixlore.dev>
+References: <126371@nixpkgs.nixlore.dev> <126371.patch.9c885c9091e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126449
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126371#discussion_r648890286
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+> diff --git a/pkgs/tools/networking/redfang/default.nix b/pkgs/tools/networking/redfang/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    group = "kalilinux";
+> +    owner = "packages";
+> +    repo = pname;
+> +    rev = "upstream/${version}";
+> +    sha256 = "sha256-dF9QmBckyHAZ+JbLr0jTmp0eMu947unJqjrTMsJAfIE=";
+> +  };
+> +
+> +  patches = [ ./makefile-install.diff ];
 
-Hydra encountered a problem [here](https://hydra.nixos.org/build/145123871#tabs-summary) blocking the channel.
+Can you try to push that upstream?
 
-I've attached the log, because hydra will replace it by a succesful log if the test turns out to be unreliable instead of broken.
-[m0xnk96mr6yly0ybva44m9rx4pcgaaln-vm-test-run-printing.drv.txt](https://github.com/NixOS/nixpkgs/files/6628936/m0xnk96mr6yly0ybva44m9rx4pcgaaln-vm-test-run-printing.drv.txt)
-
-**Notify maintainers**
-
-@matthewbauer (cups)
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
- - cups
- - nixosTests.printing
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/126449
+I doubt that there will be a new release but other distributions may need the patch as well.
