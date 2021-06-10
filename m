@@ -1,100 +1,175 @@
-From: "Matthieu Coudron" <mcoudron@hotmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mininet: 2.3.0d6 -> 2.3.0
-Date: Thu, 10 Jun 2021 11:30:54 +0000
-Message-ID: <126470.patch.bceed2b6944f@nixpkgs.nixlore.dev>
-In-Reply-To: <126470@nixpkgs.nixlore.dev>
-References: <126470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python3Packages.mypy-boto3-builder: 4.12.0 -> 4.14.1
+Date: Thu, 10 Jun 2021 11:39:40 +0000
+Message-ID: <126162.c858548089@nixpkgs.nixlore.dev>
+In-Reply-To: <126162@nixpkgs.nixlore.dev>
+References: <126162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126470/commits/bceed2b6944fea775027d3c726d230815d0eca26
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126162#issuecomment-858548089
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/mininet/default.nix | 16 +++++++++-------
- pkgs/top-level/all-packages.nix               |  4 +---
- pkgs/top-level/python-packages.nix            |  2 +-
- 3 files changed, 11 insertions(+), 11 deletions(-)
+Result of `nixpkgs-review pr 126162` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/virtualization/mininet/default.nix b/pkgs/tools/virtualization/mininet/default.nix
-index 78ddc8e6dfd5..ccc79d36c8f6 100644
---- a/pkgs/tools/virtualization/mininet/default.nix
-+++ b/pkgs/tools/virtualization/mininet/default.nix
-@@ -1,15 +1,15 @@
- { stdenv, lib, fetchFromGitHub
- , which
--, python
-+, python3
- , help2man
- }:
- 
- let
--  pyEnv = python.withPackages(ps: [ ps.setuptools ]);
-+  pyEnv = python3.withPackages(ps: [ ps.setuptools ]);
- in
- stdenv.mkDerivation rec {
-   pname = "mininet";
--  version = "2.3.0d6";
-+  version = "2.3.0";
- 
-   outputs = [ "out" "py" ];
- 
-@@ -17,14 +17,16 @@ stdenv.mkDerivation rec {
-     owner = "mininet";
-     repo = "mininet";
-     rev = version;
--    sha256 = "0wc6gni9dxj9jjnw66a28jdvcfm8bxv1i776m5dh002bn5wjcl6x";
-+    sha256 = "sha256-bCppmeB+zQMKTptnzhsXtl72XJXU3USo7cQgP1Z6SrY=";
-   };
- 
-   buildFlags = [ "mnexec" ];
-   makeFlags = [ "PREFIX=$(out)" ];
- 
--  pythonPath = [ python.pkgs.setuptools ];
--  buildInputs = [ python which help2man ];
-+  pythonPath = [ python3.pkgs.setuptools ];
-+  nativeBuildInputs = [ help2man ];
-+
-+  propagatedBuildInputs = [ python3 which ];
- 
-   installTargets = [ "install-mnexec" "install-manpages" ];
- 
-@@ -40,7 +42,7 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "Emulator for rapid prototyping of Software Defined Networks";
-     license = {
--      fullName = "Mininet 2.3.0d6 License";
-+      fullName = "Mininet 2.3.0 License";
-     };
-     platforms = platforms.linux;
-     homepage = "https://github.com/mininet/mininet";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 18c5484a9b18..a5cf8472d9d4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31330,9 +31330,7 @@ with pkgs;
- 
-   scotch = callPackage ../applications/science/math/scotch { };
- 
--  mininet = callPackage ../tools/virtualization/mininet {
--    python = python3;
--  };
-+  mininet = callPackage ../tools/virtualization/mininet { };
- 
-   msieve = callPackage ../applications/science/math/msieve { };
- 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8488698b855c..5c4e75ee06b1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -4654,7 +4654,7 @@ in {
-   minimock = callPackage ../development/python-modules/minimock { };
- 
-   mininet-python = (toPythonModule (pkgs.mininet.override {
--    inherit python;
-+    python3 = python;
-   })).py;
- 
-   minio = callPackage ../development/python-modules/minio { };
+  8 packages marked as broken and skipped:
+
+- awsebcli
+- mlflow-server
+- python38Packages.flower
+- python38Packages.geopandas
+- python38Packages.osmnx
+- python39Packages.flower
+- python39Packages.geopandas
+- python39Packages.osmnx
+
+  146 packages built:
+
+- aws-adfs (python38Packages.aws-adfs)
+- aws-google-auth
+- aws-mfa
+- aws-sam-cli
+- awscli
+- awslogs
+- barman
+- bash-my-aws
+- buildbot (python38Packages.buildbot)
+- buildbot-full (python38Packages.buildbot-full)
+- buildbot-ui (python38Packages.buildbot-ui)
+- certbot-full
+- checkov
+- cloud-custodian
+- credstash (python38Packages.credstash)
+- deja-dup
+- duplicity
+- duply
+- dvc-with-remotes
+- elasticsearch-curator
+- git-remote-codecommit
+- home-assistant
+- iceshelf
+- lexicon
+- luigi
+- mapproxy
+- nimbo
+- nixops
+- python38Packages.aiobotocore
+- python38Packages.aws-sam-translator
+- python38Packages.aws-xray-sdk
+- python38Packages.boto3
+- python38Packages.botocore
+- python38Packages.cartopy
+- python38Packages.celery
+- python38Packages.certbot-dns-route53
+- python38Packages.cfn-lint
+- python38Packages.chalice
+- python38Packages.dependency-injector
+- python38Packages.django-anymail
+- python38Packages.django-raster
+- python38Packages.djmail
+- python38Packages.ec2instanceconnectcli
+- python38Packages.fiona
+- python38Packages.flowlogs_reader
+- python38Packages.fs-s3fs
+- python38Packages.gensim
+- python38Packages.gradient
+- python38Packages.hass-nabucasa
+- python38Packages.itemloaders
+- python38Packages.kombu
+- python38Packages.mapbox
+- python38Packages.moto
+- python38Packages.mypy-boto3-builder
+- python38Packages.mypy-boto3-s3
+- python38Packages.parsel
+- python38Packages.pathy
+- python38Packages.pycognito
+- python38Packages.pynamodb
+- python38Packages.rasterio
+- python38Packages.s3fs
+- python38Packages.s3transfer
+- python38Packages.sagemaker
+- python38Packages.sapi-python-client
+- python38Packages.scrapy
+- python38Packages.scrapy-deltafetch
+- python38Packages.scrapy-fake-useragent
+- python38Packages.scrapy-splash
+- python38Packages.serverlessrepo
+- python38Packages.slack-sdk
+- python38Packages.slicedimage
+- python38Packages.smart-open
+- python38Packages.snowflake-connector-python
+- python38Packages.snowflake-sqlalchemy
+- python38Packages.spacy
+- python38Packages.spacy-transformers
+- python38Packages.tensorboardx
+- python38Packages.textacy
+- python38Packages.warrant
+- python39Packages.aiobotocore
+- python39Packages.aws-adfs
+- python39Packages.aws-sam-translator
+- python39Packages.aws-xray-sdk
+- python39Packages.boto3
+- python39Packages.botocore
+- python39Packages.buildbot
+- python39Packages.buildbot-full
+- python39Packages.buildbot-ui
+- python39Packages.cartopy
+- python39Packages.celery
+- python39Packages.certbot-dns-route53
+- python39Packages.cfn-lint
+- python39Packages.chalice
+- python39Packages.credstash
+- python39Packages.dependency-injector
+- python39Packages.django-anymail
+- python39Packages.django-raster
+- python39Packages.djmail
+- python39Packages.ec2instanceconnectcli
+- python39Packages.fiona
+- python39Packages.flowlogs_reader
+- python39Packages.fs-s3fs
+- python39Packages.gradient
+- python39Packages.hass-nabucasa
+- python39Packages.itemloaders
+- python39Packages.kombu
+- python39Packages.mapbox
+- python39Packages.moto
+- python39Packages.mypy-boto3-builder
+- python39Packages.mypy-boto3-s3
+- python39Packages.parsel
+- python39Packages.pycognito
+- python39Packages.pynamodb
+- python39Packages.rasterio
+- python39Packages.s3fs
+- python39Packages.s3transfer
+- python39Packages.sagemaker
+- python39Packages.sapi-python-client
+- python39Packages.scrapy
+- python39Packages.scrapy-deltafetch
+- python39Packages.scrapy-fake-useragent
+- python39Packages.scrapy-splash
+- python39Packages.serverlessrepo
+- python39Packages.slack-sdk
+- python39Packages.slicedimage
+- python39Packages.snowflake-connector-python
+- python39Packages.snowflake-sqlalchemy
+- python39Packages.tensorboardx
+- python39Packages.warrant
+- s3bro
+- s4cmd
+- snakemake
+- sourcehut.buildsrht
+- sourcehut.coresrht
+- sourcehut.dispatchsrht
+- sourcehut.gitsrht
+- sourcehut.hgsrht
+- sourcehut.hubsrht
+- sourcehut.listssrht
+- sourcehut.mansrht
+- sourcehut.metasrht
+- sourcehut.pastesrht
+- sourcehut.todosrht
+- ssm-session-manager-plugin
+- streamlit
+- tts
