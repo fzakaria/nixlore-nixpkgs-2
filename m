@@ -1,36 +1,27 @@
-From: "Badi Abdul-Wahid" <abdulwahidc@gmail.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vivaldi: 3.8.2259.37-1 -> 4.0.2312.24-1
-Date: Thu, 10 Jun 2021 14:35:18 +0000
-Message-ID: <126489.patch.1c52961b0cb5@nixpkgs.nixlore.dev>
-In-Reply-To: <126489@nixpkgs.nixlore.dev>
-References: <126489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.cudf: init 0.9
+Date: Thu, 10 Jun 2021 14:41:51 +0000
+Message-ID: <126483.rc649250405@nixpkgs.nixlore.dev>
+In-Reply-To: <126483.patch.0faacd0fcf54@nixpkgs.nixlore.dev>
+References: <126483@nixpkgs.nixlore.dev> <126483.patch.0faacd0fcf54@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126489/commits/1c52961b0cb51ba415623b7af8c2f36ff8a1db30
-X-GitHub-Login: badmutex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126483#discussion_r649250405
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/vivaldi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/cudf/default.nix b/pkgs/development/ocaml-modules/cudf/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  '';
+> +
+> +  checkInputs = [
+> +    ounit
+> +  ];
+> +  checkPhase = ''
+> +    runHook preCheckPhase
+> +    make all test
 
-diff --git a/pkgs/applications/networking/browsers/vivaldi/default.nix b/pkgs/applications/networking/browsers/vivaldi/default.nix
-index 4f8d813f0557..dba21d2f21ca 100644
---- a/pkgs/applications/networking/browsers/vivaldi/default.nix
-+++ b/pkgs/applications/networking/browsers/vivaldi/default.nix
-@@ -18,11 +18,11 @@ let
-   vivaldiName = if isSnapshot then "vivaldi-snapshot" else "vivaldi";
- in stdenv.mkDerivation rec {
-   pname = "vivaldi";
--  version = "3.8.2259.37-1";
-+  version = "4.0.2312.24-1";
- 
-   src = fetchurl {
-     url = "https://downloads.vivaldi.com/${branch}/vivaldi-${branch}_${version}_amd64.deb";
--    sha256 = "1lpia3jm6l2yvbhrw5khws28n653w22bszzd44y6zv6zwbw7y127";
-+    sha256 = "0cyvnabjhcn1bm5py4nhfb1yhpz5nm9qm39vb4y1fwhjd0jv38hi";
-   };
- 
-   unpackPhase = ''
+What about setting `checkTarget`?
