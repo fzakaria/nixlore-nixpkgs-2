@@ -1,39 +1,27 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crun: 0.20 -> 0.20.1
-Date: Thu, 10 Jun 2021 01:06:31 +0000
-Message-ID: <126429.patch.416dd41bad3d@nixpkgs.nixlore.dev>
-In-Reply-To: <126429@nixpkgs.nixlore.dev>
-References: <126429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc/haskell: begin bringing back haskell documentation to the nixpkgs manual
+Date: Thu, 10 Jun 2021 01:06:39 +0000
+Message-ID: <126382.c858202786@nixpkgs.nixlore.dev>
+In-Reply-To: <126382@nixpkgs.nixlore.dev>
+References: <126382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126429/commits/416dd41bad3de9e430d24bb3eff75c17100f7823
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126382#issuecomment-858202786
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/containers/crun/releases/tag/0.20.1
----
- pkgs/applications/virtualization/crun/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> For stack, however, I am a bit sceptical: They develop their nix integration completely independently from us which doesn't always lead to too happy outcomes, so I'm not sure if we really should endorse its use as part of the documentation of our infrastructure.
 
-diff --git a/pkgs/applications/virtualization/crun/default.nix b/pkgs/applications/virtualization/crun/default.nix
-index 2e7700d855c9..e172248c8dd9 100644
---- a/pkgs/applications/virtualization/crun/default.nix
-+++ b/pkgs/applications/virtualization/crun/default.nix
-@@ -38,13 +38,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "crun";
--  version = "0.20";
-+  version = "0.20.1";
- 
-   src = fetchFromGitHub {
-     owner = "containers";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-NlpgdRizQFt5T3CRxt0DVXTVPUbge9uPc9B7LuR3o1k=";
-+    sha256 = "sha256-Fo8UCUwZ5RiJTXs1jWn1Mwq2qvK8p++ETxW9Tseokjw=";
-     fetchSubmodules = true;
-   };
- 
+I haven't closely read through what you have so far, but just to comment on this point: I think linking to their documentation should be sufficient: https://docs.haskellstack.org/en/stable/nix_integration/
+
+------------------------------------------
+
+It is sort of off topic, but it might also be nice to add a short section that explicitly says that Cabal "nix-style builds" don't involve Nix in any way: https://cabal.readthedocs.io/en/latest/nix-local-build-overview.html.  I've seen this question come up a few times.  It'd be nice to have a canonical place to point to when people ask about this.  Although now that I think about it, this would probably go better in the Cabal manual...
+
+Somewhat confusingly, Cabal also has Nix integration: https://cabal.readthedocs.io/en/latest/nix-integration.html
+
+----------------------------
+
+Also, just so we have links to issues, this PR is for https://github.com/NixOS/nixpkgs/issues/121403.
