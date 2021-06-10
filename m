@@ -1,35 +1,38 @@
-From: "ruuda" <ruuda@users.noreply.github.com>
+From: "Ruud van Asseldonk" <dev@veniogames.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] butane: 0.11.0 -> 0.12.0
-Date: Thu, 10 Jun 2021 07:04:26 +0000
-Message-ID: <126454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] butane: 0.11.0 -> 0.12.0
+Date: Thu, 10 Jun 2021 07:04:27 +0000
+Message-ID: <126454.patch.db5fdb71074b@nixpkgs.nixlore.dev>
+In-Reply-To: <126454@nixpkgs.nixlore.dev>
+References: <126454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126454/commits/db5fdb71074b0cb21b176a5d288bde9c204022f4
 X-GitHub-Login: ruuda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-[Version 0.12.0 was released upstream](https://github.com/coreos/butane/releases/tag/v0.12.0).
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126454
-base-commit: 799fbc3e3c6c1fe946a290e9231f9fc2e6873b76
+ pkgs/development/tools/butane/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/butane/default.nix b/pkgs/development/tools/butane/default.nix
+index fc42f311af87..f8b2a27dfc40 100644
+--- a/pkgs/development/tools/butane/default.nix
++++ b/pkgs/development/tools/butane/default.nix
+@@ -4,13 +4,13 @@ with lib;
+ 
+ buildGoModule rec {
+   pname = "butane";
+-  version = "0.11.0";
++  version = "0.12.0";
+ 
+   src = fetchFromGitHub {
+     owner = "coreos";
+     repo = "butane";
+     rev = "v${version}";
+-    sha256 = "1s4rkq7mj1lyi8h47jyfy3qygfxhrmpihdy8rcnn55gcy04lm0qc";
++    sha256 = "0wjnzxjv71pmn88f6fm20xhsmdib6jwn9839n1xw9px9w95qg0yy";
+   };
+ 
+   vendorSha256 = null;
