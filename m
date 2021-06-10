@@ -1,120 +1,22 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cherrytree: 0.39.4 -> 0.99.37
-Date: Thu, 10 Jun 2021 14:59:45 +0000
-Message-ID: <126490.patch.dad76cf9da17@nixpkgs.nixlore.dev>
-In-Reply-To: <126490@nixpkgs.nixlore.dev>
-References: <126490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.cudf: init 0.9
+Date: Thu, 10 Jun 2021 15:07:01 +0000
+Message-ID: <126483.rc649273305@nixpkgs.nixlore.dev>
+In-Reply-To: <126483.rc649238119@nixpkgs.nixlore.dev>
+References: <126483@nixpkgs.nixlore.dev> <126483.rc649238119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126490/commits/dad76cf9da17ba4e53ab41385a7d330a5204bf0e
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126483#discussion_r649273305
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/cherrytree/default.nix | 55 ++++++++++++++-----
- .../misc/cherrytree/subprocess.patch          | 14 -----
- 2 files changed, 42 insertions(+), 27 deletions(-)
- delete mode 100644 pkgs/applications/misc/cherrytree/subprocess.patch
+> diff --git a/pkgs/development/ocaml-modules/cudf/default.nix b/pkgs/development/ocaml-modules/cudf/default.nix
+> @@ -0,0 +1,54 @@
+> +{ lib, fetchzip, stdenv, ocaml, ocamlbuild, findlib, ocaml_extlib, glib, perl, pkg-config, stdlib-shims, ounit }:
+> +
+> +stdenv.mkDerivation {
+> +  pname = "cudf";
 
-diff --git a/pkgs/applications/misc/cherrytree/default.nix b/pkgs/applications/misc/cherrytree/default.nix
-index 0ce89afa6cea..585f62178611 100644
---- a/pkgs/applications/misc/cherrytree/default.nix
-+++ b/pkgs/applications/misc/cherrytree/default.nix
-@@ -1,24 +1,52 @@
--{ lib, fetchFromGitHub, python2Packages, gettext }:
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, cmake
-+, pkg-config
-+, python3
-+, wrapGAppsHook
-+, gtkmm3
-+, gtksourceview
-+, gtksourceviewmm
-+, gspell
-+, libxmlxx
-+, sqlite
-+, curl
-+, libuchardet
-+, fmt
-+, spdlog
-+}:
- 
--python2Packages.buildPythonApplication rec {
-+stdenv.mkDerivation rec {
-   pname = "cherrytree";
--  version = "0.39.4";
-+  version = "0.99.37";
- 
-   src = fetchFromGitHub {
-     owner = "giuspen";
-     repo = "cherrytree";
-     rev = version;
--    sha256 = "1wycgn1f3b858qb6kn2bsaabak8n52qkpd24w54xz6fjizlnw7x0";
--
-+    sha256 = "1a2scwjrjijxwyfpqih23zzay3yqhyzpxnp66388fcir1cmp8zih";
-   };
- 
--  nativeBuildInputs = [ gettext ];
--
--  propagatedBuildInputs = with python2Packages; [ pygtk dbus-python pygtksourceview ];
--
--  patches = [ ./subprocess.patch ];
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    python3
-+    wrapGAppsHook
-+  ];
- 
--  doCheck = false;
-+  buildInputs = [
-+    gtkmm3
-+    gtksourceview
-+    gtksourceviewmm
-+    gspell
-+    libxmlxx
-+    sqlite
-+    curl
-+    libuchardet
-+    fmt
-+    spdlog
-+  ];
- 
-   meta = with lib; {
-     description = "An hierarchical note taking application";
-@@ -31,8 +59,9 @@ python2Packages.buildPythonApplication rec {
-       you have scattered around your hard drive can be conveniently placed into
-       a Cherrytree document where you can easily find it.
-     '';
--    homepage = "http://www.giuspen.com/cherrytree";
--    license = licenses.gpl3;
-+    homepage = "https://www.giuspen.com/cherrytree";
-+    changelog = "https://raw.githubusercontent.com/giuspen/cherrytree/${version}/changelog.txt";
-+    license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ ];
-   };
- }
-diff --git a/pkgs/applications/misc/cherrytree/subprocess.patch b/pkgs/applications/misc/cherrytree/subprocess.patch
-deleted file mode 100644
-index 1f80cde03b75..000000000000
---- a/pkgs/applications/misc/cherrytree/subprocess.patch
-+++ /dev/null
-@@ -1,14 +0,0 @@
--diff -Naur cherrytree-0.37.1-orig/setup.py cherrytree-0.37.1/setup.py
----- cherrytree-0.37.1-orig/setup.py	2016-01-08 20:50:50.000000000 +0100
--+++ cherrytree-0.37.1/setup.py	2016-07-05 20:30:27.768178682 +0200
--@@ -205,4 +205,9 @@
--           },
--        distclass=CherryTreeDist
--     )
---    subprocess.call("update-desktop-database")
--+    try:
--+        subprocess.check_call(['update-desktop-database'])
--+    except subprocess.CalledProcessError:
--+        pass # handle errors in the called executable
--+    except OSError:
--+        pass # executable not found
+Done
