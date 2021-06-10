@@ -1,38 +1,27 @@
-From: "Ruud van Asseldonk" <dev@veniogames.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] butane: 0.11.0 -> 0.12.0
-Date: Thu, 10 Jun 2021 07:04:27 +0000
-Message-ID: <126454.patch.db5fdb71074b@nixpkgs.nixlore.dev>
-In-Reply-To: <126454@nixpkgs.nixlore.dev>
-References: <126454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] redfang: init at 2.5
+Date: Thu, 10 Jun 2021 07:06:24 +0000
+Message-ID: <126371.rc648906963@nixpkgs.nixlore.dev>
+In-Reply-To: <126371.rc648890286@nixpkgs.nixlore.dev>
+References: <126371@nixpkgs.nixlore.dev> <126371.rc648890286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126454/commits/db5fdb71074b0cb21b176a5d288bde9c204022f4
-X-GitHub-Login: ruuda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126371#discussion_r648906963
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/butane/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/networking/redfang/default.nix b/pkgs/tools/networking/redfang/default.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    group = "kalilinux";
+> +    owner = "packages";
+> +    repo = pname;
+> +    rev = "upstream/${version}";
+> +    sha256 = "sha256-dF9QmBckyHAZ+JbLr0jTmp0eMu947unJqjrTMsJAfIE=";
+> +  };
+> +
+> +  patches = [ ./makefile-install.diff ];
 
-diff --git a/pkgs/development/tools/butane/default.nix b/pkgs/development/tools/butane/default.nix
-index fc42f311af87..f8b2a27dfc40 100644
---- a/pkgs/development/tools/butane/default.nix
-+++ b/pkgs/development/tools/butane/default.nix
-@@ -4,13 +4,13 @@ with lib;
- 
- buildGoModule rec {
-   pname = "butane";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "coreos";
-     repo = "butane";
-     rev = "v${version}";
--    sha256 = "1s4rkq7mj1lyi8h47jyfy3qygfxhrmpihdy8rcnn55gcy04lm0qc";
-+    sha256 = "0wjnzxjv71pmn88f6fm20xhsmdib6jwn9839n1xw9px9w95qg0yy";
-   };
- 
-   vendorSha256 = null;
+Submitted a merge request here: https://gitlab.com/kalilinux/packages/redfang/-/merge_requests/1
