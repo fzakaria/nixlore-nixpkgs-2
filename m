@@ -1,15 +1,27 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svtplay-dl: 3.7 -> 3.9.1
-Date: Thu, 10 Jun 2021 21:02:41 +0000
-Message-ID: <126538.merged.1623358961@nixpkgs.nixlore.dev>
-In-Reply-To: <126538@nixpkgs.nixlore.dev>
-References: <126538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.cudf: init 0.9
+Date: Thu, 10 Jun 2021 21:05:29 +0000
+Message-ID: <126483.rc649531913@nixpkgs.nixlore.dev>
+In-Reply-To: <126483.rc649481275@nixpkgs.nixlore.dev>
+References: <126483@nixpkgs.nixlore.dev> <126483.rc649481275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126538
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126483#discussion_r649531913
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6984fbe37d8a1dfc540aa05a3a95425bfc063f6.
+> diff --git a/pkgs/development/ocaml-modules/cudf/default.nix b/pkgs/development/ocaml-modules/cudf/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    "all"
+> +    "opt"
+> +  ];
+> +  buildInputs = [
+> +    findlib
+> +    glib
+> +    ocaml
+> +    ocaml_extlib
+
+You can read the META file (it has a “requires” field); or you can use findlib to query your package (e.g., `ocamlfind query -r cudf`).
