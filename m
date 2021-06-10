@@ -1,34 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zsh-powerlevel10k: 1.14.6 -> 1.15.0
-Date: Thu, 10 Jun 2021 19:38:53 +0000
-Message-ID: <126530@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitAndTools.gitstatus: 1.4.4 -> 1.5.1
+Date: Thu, 10 Jun 2021 19:38:54 +0000
+Message-ID: <126530.patch.38b5368b7edd@nixpkgs.nixlore.dev>
+In-Reply-To: <126530@nixpkgs.nixlore.dev>
+References: <126530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126530/commits/38b5368b7edd1425064af98fde0b260ca5273117
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://github.com/romkatv/powerlevel10k/releases/tag/v1.15.0
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126530
-base-commit: c58707d2b36a022e62accafb87fb9e2c65a72b1b
+ .../version-management/git-and-tools/gitstatus/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
+index f4b74405eba2..3817ce7fa4fa 100644
+--- a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gitstatus";
+-  version = "1.4.4";
++  version = "1.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "romkatv";
+     repo = "gitstatus";
+     rev = "v${version}";
+-    sha256 = "1w5kpca2v6iii912riywp1jscq7cpr5xv93mglr30pjnar1mk8gs";
++    sha256 = "1ffgh5826985phc8amvzl9iydvsnij5brh4gczfh201vfmw9d4hh";
+   };
+ 
+   buildInputs = [ (callPackage ./romkatv_libgit2.nix {}) ];
