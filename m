@@ -1,15 +1,41 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreboot-utils: 4.13 -> 4.14
-Date: Thu, 10 Jun 2021 19:13:45 +0000
-Message-ID: <126524.merged.1623352425@nixpkgs.nixlore.dev>
-In-Reply-To: <126524@nixpkgs.nixlore.dev>
-References: <126524@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] desktop-file-utils: hardcode path to update-desktop-database
+Date: Thu, 10 Jun 2021 19:14:11 +0000
+Message-ID: <126527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126524
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126527
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7fe12b3c8b1cd65cedd44ece8bbf4e7c7b39fbc1.
+This is required for `desktop-file-install` to work correctly when used
+directly from the Nix store (i.e. when not in `$PATH`).
+
+###### Motivation for this change
+
+One of the changes I made in #115277 uses `desktop-file-install`
+inline. Without this patch, VS Code is unable to install the
+desktop file that provides handling for its `vsls://` scheme unless
+`desktop-file-utils` is already in the user's `$PATH`.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126527
+base-commit: 68487c1b04b9cede0382bc62bbf8eb10b3e5057e
