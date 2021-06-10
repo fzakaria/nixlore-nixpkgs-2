@@ -1,19 +1,25 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build-support.ocaml.dune: check for minimalOCamlVersion typo
-Date: Thu, 10 Jun 2021 23:21:37 +0000
-Message-ID: <126488.c859149640@nixpkgs.nixlore.dev>
-In-Reply-To: <126488@nixpkgs.nixlore.dev>
-References: <126488@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glibc: 2.32-46 -> 2.32-48
+Date: Thu, 10 Jun 2021 23:30:12 +0000
+Message-ID: <126551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126488#issuecomment-859149640
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126551
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Good! The `minimalOCamlVersion` attribute makes no sense to `stdenv.mkDerivation`. Can you please remove it from the `args` set before it is passed to `mkDerivation`? (There is a primitive `removeAttrs` that can be used for this purpose.)
+###### Motivation for this change
+https://sourceware.org/bugzilla/show_bug.cgi?id=27896
+https://nvd.nist.gov/vuln/detail/CVE-2021-33574
 
-Removed only `minimalOCamlVersion`.
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Realize I have only changed `pkgs/build-support/ocaml/dune.nix`, default.nix and oasis.nix are unchanged. Should I extend the check+filter to default/oasis?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126551
+base-commit: f023076314c6ffa2ebd8017c31ce7b1f18e44a79
