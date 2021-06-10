@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lldb: fix python lldb library
-Date: Thu, 10 Jun 2021 20:07:14 +0000
-Message-ID: <126091.c859006302@nixpkgs.nixlore.dev>
-In-Reply-To: <126091@nixpkgs.nixlore.dev>
-References: <126091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] php.extensions: Updates to multiple extensions
+Date: Thu, 10 Jun 2021 20:10:00 +0000
+Message-ID: <126351.c859009190@nixpkgs.nixlore.dev>
+In-Reply-To: <126351@nixpkgs.nixlore.dev>
+References: <126351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126091#issuecomment-859006302
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126351#issuecomment-859009190
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+@dasJ I'm thinking all minor and patch updates should be fine, so it's mostly... couchbase that should be ignored.
