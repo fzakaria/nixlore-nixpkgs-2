@@ -1,15 +1,15 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cinnamon bulky
-Date: Thu, 10 Jun 2021 08:51:45 +0000
-Message-ID: <125619.merged.1623315105@nixpkgs.nixlore.dev>
-In-Reply-To: <125619@nixpkgs.nixlore.dev>
-References: <125619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbus-broker: 28 -> 29
+Date: Thu, 10 Jun 2021 09:21:08 +0000
+Message-ID: <125686.c858460884@nixpkgs.nixlore.dev>
+In-Reply-To: <125686@nixpkgs.nixlore.dev>
+References: <125686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125619
-X-GitHub-Login: mkg20001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125686#issuecomment-858460884
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0c34eb75783e1d7b035015d207e5b3d742d26b3.
+This looks perfectly fine - I don't have time to try it out though.
