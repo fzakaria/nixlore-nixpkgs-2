@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dockle: 0.3.14 -> 0.3.15
-Date: Thu, 10 Jun 2021 18:33:11 +0000
-Message-ID: <126499.c858882391@nixpkgs.nixlore.dev>
-In-Reply-To: <126499@nixpkgs.nixlore.dev>
-References: <126499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbofihe: Init at 0.43
+Date: Thu, 10 Jun 2021 18:33:17 +0000
+Message-ID: <126446.merged.1623349997@nixpkgs.nixlore.dev>
+In-Reply-To: <126446@nixpkgs.nixlore.dev>
+References: <126446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126499#issuecomment-858882391
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126446
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126499` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- dockle
+Merged into master as a40170282435d28654ab1a9b14c75e61b049e08b.
