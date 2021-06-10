@@ -1,20 +1,24 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "andrew222651" <andrew222651@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nomad_1_0: 1.0.6 -> 1.0.7, nomad_1_1: 1.1.0 -> 1.1.1
-Date: Thu, 10 Jun 2021 23:34:50 +0000
-Message-ID: <126549.c859154404@nixpkgs.nixlore.dev>
-In-Reply-To: <126549@nixpkgs.nixlore.dev>
-References: <126549@nixpkgs.nixlore.dev>
+Subject: Request: Robotization Mono (font)
+Date: Thu, 10 Jun 2021 23:42:12 +0000
+Message-ID: <126552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126549#issuecomment-859154404
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126552
+X-GitHub-Login: andrew222651
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126549` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
+Italic in Roboto Mono has different width so the Robotization Mono fork is simply a renamed monospacified version of Roboto Mono.
 
-  2 packages built:
+**Metadata**
 
-- nomad (nomad_1_0)
-- nomad_1_1
+* homepage URL: https://github.com/kiwi0fruit/open-fonts/blob/master/README.md#roboto-mono
+* source URL: https://github.com/kiwi0fruit/open-fonts/tree/master/open-fonts
+* license: mit
+* platforms: multi-platform
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/126552
