@@ -1,33 +1,86 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.notify-py: hardcode paths to aplay and notify-send
-Date: Thu, 10 Jun 2021 13:29:30 +0000
-Message-ID: <126478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.jeepney: run integration tests
+Date: Thu, 10 Jun 2021 13:29:31 +0000
+Message-ID: <126478.patch.b633a6d1f72a@nixpkgs.nixlore.dev>
+In-Reply-To: <126478@nixpkgs.nixlore.dev>
+References: <126478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126478/commits/b633a6d1f72ad91c60a2a6d31f9479a3b167d86d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126478
-base-commit: dab87a5bac0459886d1ab68fa52f71bcc42c396a
+ .../python-modules/jeepney/default.nix        | 30 ++++++++++++++-----
+ 1 file changed, 23 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/jeepney/default.nix b/pkgs/development/python-modules/jeepney/default.nix
+index 84096c6db4f9..cea428a9ffd0 100644
+--- a/pkgs/development/python-modules/jeepney/default.nix
++++ b/pkgs/development/python-modules/jeepney/default.nix
+@@ -2,9 +2,11 @@
+ , buildPythonPackage
+ , fetchPypi
+ , pythonOlder
++, dbus
+ , pytest
++, pytest-trio
++, pytest-asyncio
+ , testpath
+-, tornado
+ , trio
+ }:
+ 
+@@ -12,30 +14,44 @@ buildPythonPackage rec {
+   pname = "jeepney";
+   version = "0.6.0";
+ 
+-  disabled = pythonOlder "3.5";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "7d59b6622675ca9e993a6bd38de845051d315f8b0c72cca3aef733a20b648657";
+   };
+ 
+-  propagatedBuildInputs = [
+-    tornado
+-  ];
+-
+   checkInputs = [
++    dbus
+     pytest
++    pytest-trio
++    pytest-asyncio
+     testpath
+     trio
+   ];
+ 
+   checkPhase = ''
+-    pytest
++    runHook preCheck
++
++    dbus-run-session --config-file=${dbus}/share/dbus-1/session.conf -- pytest
++
++    runHook postCheck
+   '';
+ 
++  pythonImportsCheck = [
++    "jeepney"
++    "jeepney.auth"
++    "jeepney.io"
++    "jeepney.io.asyncio"
++    "jeepney.io.blocking"
++    "jeepney.io.threading"
++    "jeepney.io.trio"
++  ];
++
+   meta = with lib; {
+     homepage = "https://gitlab.com/takluyver/jeepney";
+     description = "Pure Python DBus interface";
+     license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
+   };
+ }
