@@ -1,35 +1,37 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.yangson: 1.4.8 -> 1.4.9
-Date: Thu, 10 Jun 2021 21:16:59 +0000
-Message-ID: <126542@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.yangson: 1.4.8 -> 1.4.9
+Date: Thu, 10 Jun 2021 21:17:00 +0000
+Message-ID: <126542.patch.93e321b96b4d@nixpkgs.nixlore.dev>
+In-Reply-To: <126542@nixpkgs.nixlore.dev>
+References: <126542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126542/commits/93e321b96b4d3afb6c255f7c4b0378831788357e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release, no changelog. Just optimizations.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126542
-base-commit: f6984fbe37d8a1dfc540aa05a3a95425bfc063f6
+ pkgs/development/python-modules/yangson/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/yangson/default.nix b/pkgs/development/python-modules/yangson/default.nix
+index 44ac6cf9fe1e..1b63a94cb273 100644
+--- a/pkgs/development/python-modules/yangson/default.nix
++++ b/pkgs/development/python-modules/yangson/default.nix
+@@ -8,12 +8,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "yangson";
+-  version = "1.4.8";
++  version = "1.4.9";
+   format = "setuptools";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "11w4aq0w2rnkz1axgmw003z2snd4kc49dil6kp1ajlqnfh1pcx8m";
++    sha256 = "1qb8zssyj504yrj1jnkrzv65xlfv5bl14knan76pjzbpl0xpaq6z";
+   };
+ 
+   nativeBuildInputs = [
