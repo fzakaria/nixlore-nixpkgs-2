@@ -1,15 +1,22 @@
 From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos: Booting form LVM/LUKS fails with "failed to alloc_cipher" and "crypt: unknown target type" after upgrade
-Date: Thu, 10 Jun 2021 21:48:13 +0000
-Message-ID: <124902.c859099619@nixpkgs.nixlore.dev>
-In-Reply-To: <124902@nixpkgs.nixlore.dev>
-References: <124902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.selectors34: drop
+Date: Thu, 10 Jun 2021 22:05:52 +0000
+Message-ID: <124897.rc649563170@nixpkgs.nixlore.dev>
+In-Reply-To: <124897.rc642867605@nixpkgs.nixlore.dev>
+References: <124897@nixpkgs.nixlore.dev> <124897.rc642867605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124902#issuecomment-859099619
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124897#discussion_r649563170
 X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For completeness: Kernel 5.10.37 (linuxPackages_5_10) works fine with NixOS 20.09 (LVM on LUKS, GRUB 2, no EFI).
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -7535,8 +7535,6 @@ in {
+>  
+>    selectors2 = callPackage ../development/python-modules/selectors2 { };
+>  
+> -  selectors34 = callPackage ../development/python-modules/selectors34 { };
+
+all throws seems to live in python-packages.nix, so I put mine there, too.
