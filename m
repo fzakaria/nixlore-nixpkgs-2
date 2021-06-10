@@ -1,19 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-fast-syntax-highlighting: 1.54 -> 1.55
-Date: Thu, 10 Jun 2021 18:25:28 +0000
-Message-ID: <126376.r681117472@nixpkgs.nixlore.dev>
-In-Reply-To: <126376@nixpkgs.nixlore.dev>
-References: <126376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-rss-plugin-tumblr-gdpr: 2.1 -> 2.2
+Date: Thu, 10 Jun 2021 18:26:56 +0000
+Message-ID: <126396.rc649424939@nixpkgs.nixlore.dev>
+In-Reply-To: <126396.patch.9d92027751b0@nixpkgs.nixlore.dev>
+References: <126396@nixpkgs.nixlore.dev> <126396.patch.9d92027751b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126376#pullrequestreview-681117472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126396#discussion_r649424939
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/tt-rss/plugin-tumblr-gdpr/default.nix b/pkgs/servers/tt-rss/plugin-tumblr-gdpr/default.nix
+> @@ -2,19 +2,22 @@
+> [...]
+>    };
+>  
+>    installPhase = ''
+> -    mkdir -p $out/tumblr_gdpr
+> +    runHook preInstall
+>  
+> +    mkdir -p $out/tumblr_gdpr
+>      cp init.php $out/tumblr_gdpr
 
-diff LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Shouldn't this go into $out/share or something similar?
