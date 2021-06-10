@@ -1,12 +1,12 @@
 From: "hlolli" <hlolli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs: fix for darwin's aarch64 codesigning issue
-Date: Wed, 09 Jun 2021 22:33:34 +0000
-Message-ID: <124888.rc648727894@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jun 2021 07:55:06 +0000
+Message-ID: <124888.rc648940833@nixpkgs.nixlore.dev>
 In-Reply-To: <124888.rc642303517@nixpkgs.nixlore.dev>
 References: <124888@nixpkgs.nixlore.dev> <124888.rc642303517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124888#discussion_r648727894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124888#discussion_r648940833
 X-GitHub-Login: hlolli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # aarch64-apple-darwin. Force enable DO_CODESIGN.
 > +  preConfigure = lib.optionalString (stdenv.isDarwin && stdenv.isAarch64) ''
 
-Thanks for reminding me! I misunderstood as well. This part I copy pasted from the @thefloweringash's previous wip PR. Anyway, late for me here, tomorrow!
+ok I pushed a fetchpatch call to the svannah commit. Which should error when the patch doesn't apply anymore!
