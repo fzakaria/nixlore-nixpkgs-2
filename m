@@ -1,38 +1,38 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/12] linux: 4.4.271 -> 4.4.272
-Date: Thu, 10 Jun 2021 20:57:59 +0000
-Message-ID: <126540.patch.a31fb792707b@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/12] linux: 4.9.271 -> 4.9.272
+Date: Thu, 10 Jun 2021 20:58:00 +0000
+Message-ID: <126540.patch.2961093d9b23@nixpkgs.nixlore.dev>
 In-Reply-To: <126540@nixpkgs.nixlore.dev>
 References: <126540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126540/commits/a31fb792707b189b3ec4c87e9cf7afdb410db72e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126540/commits/2961093d9b231fb085d74696d09334b7a1bedbc6
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/linux-4.4.nix | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-4.9.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/linux-4.4.nix b/pkgs/os-specific/linux/kernel/linux-4.4.nix
-index 9bc01eeff490..4fc2985b586e 100644
---- a/pkgs/os-specific/linux/kernel/linux-4.4.nix
-+++ b/pkgs/os-specific/linux/kernel/linux-4.4.nix
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.9.nix b/pkgs/os-specific/linux/kernel/linux-4.9.nix
+index 4be4b6fb222a..d0cb868f1722 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.9.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.9.nix
 @@ -1,13 +1,13 @@
  { buildPackages, fetchurl, perl, buildLinux, nixosTests, stdenv, ... } @ args:
  
  buildLinux (args // rec {
--  version = "4.4.271";
-+  version = "4.4.272";
-   extraMeta.branch = "4.4";
+-  version = "4.9.271";
++  version = "4.9.272";
+   extraMeta.branch = "4.9";
    extraMeta.broken = stdenv.isAarch64;
  
    src = fetchurl {
      url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
--    sha256 = "0n5h2lv1p542a45pas3pi0vkhgrk096vwrps79a7v3a6c1q2dxx6";
-+    sha256 = "1ar468ymk96v2pq9x209z2z4wbypppb91jpw8g22aa30pr9aagyi";
+-    sha256 = "1480miixphkf0b8w00m753ar7yp1rnl3zyr9wp4inngi2f90553r";
++    sha256 = "0n0hrszaijdpnbdvd8bvz15m7g268is0zw84w4vaf37418whrgzq";
    };
  
-   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_4_4 ];
+   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_4_9 ];
