@@ -1,22 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS-rebuild now copies entire build closure when targeting remote hosts
-Date: Thu, 10 Jun 2021 18:40:27 +0000
-Message-ID: <126525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] whitesur-icon-theme: init at 2021-05-20
+Date: Thu, 10 Jun 2021 18:40:51 +0000
+Message-ID: <126491.rc649434134@nixpkgs.nixlore.dev>
+In-Reply-To: <126491.patch.f976ba7bd08b@nixpkgs.nixlore.dev>
+References: <126491@nixpkgs.nixlore.dev> <126491.patch.f976ba7bd08b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126525
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126491#discussion_r649434134
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even if the target host gets the toplevel closure, later steps in the nixos-rebuild will always `nix-copy-closure` the `.drv` build closure over to the targetHost (which can thousands of packages larger) and is potentially unnecessary.
+> diff --git a/pkgs/data/icons/whitesur-icon-theme/default.nix b/pkgs/data/icons/whitesur-icon-theme/default.nix
+> @@ -0,0 +1,73 @@
+> +{ lib
+> +  , stdenvNoCC
+> +  , fetchFromGitHub
+> +  , gtk3
+> +  , gnome
+> +  , gnome-icon-theme
+> +  , hicolor-icon-theme
+> +}:
 
-PR which introduced `nix-copy-closure` of the .drv: https://github.com/NixOS/nixpkgs/pull/119540
-
-Additional Context:
-
-For our scenario, we would `nix-copy-closure` to the machine, as the machines are usually underpowered compared our dev boxes, and our dev boxes would likely have the configurations in the store as we were iterating on the configurations. Thus it was odd that we copied the closure over and still have to copy an additional 2200 - 4000 paths, when the runtime closure already existed.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/126525
+```suggestion
+{ lib
+, stdenvNoCC
+, fetchFromGitHub
+, gtk3
+, gnome
+, gnome-icon-theme
+, hicolor-icon-theme
+}:
+```
