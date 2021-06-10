@@ -1,19 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "cicildihar" <cicildihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nncp: 6.4.0 -> 6.5.0
-Date: Thu, 10 Jun 2021 23:45:42 +0000
-Message-ID: <126529.c859158231@nixpkgs.nixlore.dev>
-In-Reply-To: <126529@nixpkgs.nixlore.dev>
-References: <126529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cherrytree: 0.39.4 -> 0.99.37
+Date: Thu, 10 Jun 2021 23:47:43 +0000
+Message-ID: <126490.c859158918@nixpkgs.nixlore.dev>
+In-Reply-To: <126490@nixpkgs.nixlore.dev>
+References: <126490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126529#issuecomment-859158231
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126490#issuecomment-859158918
+X-GitHub-Login: cicildihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126529` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> could you test this PR @cicildihar?
 
-  1 package built:
-
-- nncp
+yes would be happy to do that. it's just that I don't know how to. I've tried it with nixpkgs-review pr 126490 and nix-shell -p but all that it says that i need to be in nixpkgs directory. So, should I clone nixpkgs first then?
