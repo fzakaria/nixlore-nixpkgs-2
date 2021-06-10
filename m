@@ -1,15 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] rcs: 5.9.4 -> 5.10.0
-Date: Thu, 10 Jun 2021 11:08:44 +0000
-Message-ID: <112014.r680646857@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jun 2021 11:19:22 +0000
+Message-ID: <112014.c858536396@nixpkgs.nixlore.dev>
 In-Reply-To: <112014@nixpkgs.nixlore.dev>
 References: <112014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112014#pullrequestreview-680646857
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112014#issuecomment-858536396
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+disable-t180.patch is now unreferenced and can be dropped.
