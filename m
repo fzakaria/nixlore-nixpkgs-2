@@ -1,37 +1,21 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apacheHttpd: 2.4.47 -> 2.4.48
-Date: Wed, 09 Jun 2021 23:56:08 +0000
-Message-ID: <126422.patch.8da3370dbd62@nixpkgs.nixlore.dev>
-In-Reply-To: <126422@nixpkgs.nixlore.dev>
-References: <126422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pysonos: 0.0.50 -> 0.0.51
+Date: Thu, 10 Jun 2021 00:00:12 +0000
+Message-ID: <126406.c858177975@nixpkgs.nixlore.dev>
+In-Reply-To: <126406@nixpkgs.nixlore.dev>
+References: <126406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126422/commits/8da3370dbd62379bbc14fc57ba04a10f7456690f
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126406#issuecomment-858177975
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 126406` at 5ff8c739 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
-index 3fff2ac9fceb..a8caf1da17ba 100644
---- a/pkgs/servers/http/apache-httpd/2.4.nix
-+++ b/pkgs/servers/http/apache-httpd/2.4.nix
-@@ -17,12 +17,12 @@ assert ldapSupport -> aprutil.ldapSupport && openldap != null;
- assert http2Support -> nghttp2 != null;
- 
- stdenv.mkDerivation rec {
--  version = "2.4.47";
-+  version = "2.4.48";
-   pname = "apache-httpd";
- 
-   src = fetchurl {
-     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
--    sha256 = "sha256-I9AG28jleBFqETj6RX7qgkBIRY6JyECHIZ8DcogMA8o=";
-+    sha256 = "0v4npxnvih5mlxx6dywwhhfs8xvgcckc0hxzwk3hi0g8nbkjdj0v";
-   };
- 
-   # FIXME: -dev depends on -doc
+  3 packages built successfully:
+
+- home-assistant
+- python38Packages.pysonos
+- python39Packages.pysonos
