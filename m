@@ -1,49 +1,34 @@
 From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] qcachegrind: fix fatal Could not find the Qt platform plugin "xcb" in ""
-Date: Thu, 10 Jun 2021 17:35:11 +0000
-Message-ID: <126509.patch.351ff661e382@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] qcachegrind: license gpl2 -> gpl2Plus
+Date: Thu, 10 Jun 2021 17:35:12 +0000
+Message-ID: <126509.patch.837414e211cc@nixpkgs.nixlore.dev>
 In-Reply-To: <126509@nixpkgs.nixlore.dev>
 References: <126509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126509/commits/351ff661e382230ef9d263ee9aa92c1f7cb25eef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126509/commits/837414e211ccef8cd73ecf96831c5cb0774f9da2
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 16cbc80a9370b13db95a75b74d20e1d2beb578b3)
+According to https://apps.kde.org/kcachegrind/.
+
+(cherry picked from commit 1b1f196fe6f46e6f713946e5c423bbbc90771328)
 ---
- pkgs/development/tools/analysis/qcachegrind/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/tools/analysis/qcachegrind/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/analysis/qcachegrind/default.nix b/pkgs/development/tools/analysis/qcachegrind/default.nix
-index 75729d1eea47..195596d3c195 100644
+index 195596d3c195..1f7c6641b1cc 100644
 --- a/pkgs/development/tools/analysis/qcachegrind/default.nix
 +++ b/pkgs/development/tools/analysis/qcachegrind/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, qmake, qtbase, perl, python, php, kcachegrind }:
-+{ lib, stdenv, qmake, qtbase, perl, python, php, kcachegrind, wrapQtAppsHook }:
+@@ -39,7 +39,7 @@ in stdenv.mkDerivation {
  
- let
-   name = lib.replaceStrings ["kcachegrind"] ["qcachegrind"] kcachegrind.name;
-@@ -10,7 +10,7 @@ in stdenv.mkDerivation {
- 
-   buildInputs = [ qtbase perl python php ];
- 
--  nativeBuildInputs = [ qmake ];
-+  nativeBuildInputs = [ qmake wrapQtAppsHook ];
- 
-   dontWrapQtApps = true;
- 
-@@ -33,6 +33,10 @@ in stdenv.mkDerivation {
-     install -Dm644 kcachegrind/48-apps-kcachegrind.png "$out/share/icons/hicolor/48x48/apps/kcachegrind.png"
-   '');
- 
-+  preFixup = ''
-+    wrapQtApp "$out/bin/qcachegrind"
-+  '';
-+
    meta = with lib; {
      description = "A Qt GUI to visualize profiling data";
-     license = licenses.gpl2;
+-    license = licenses.gpl2;
++    license = licenses.gpl2Plus;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ periklis ];
+   };
