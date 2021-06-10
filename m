@@ -1,20 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "critbase" <critbase@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/54] Darwin stdenv bump LLVM to 11
-Date: Thu, 10 Jun 2021 02:58:06 +0000
-Message-ID: <126411.c858241333@nixpkgs.nixlore.dev>
-In-Reply-To: <126411@nixpkgs.nixlore.dev>
-References: <126411@nixpkgs.nixlore.dev>
+Subject: Re: Steam incorrectly inherits VK_ICD_FILENAMES
+Date: Thu, 10 Jun 2021 02:58:18 +0000
+Message-ID: <126428.c858241399@nixpkgs.nixlore.dev>
+In-Reply-To: <126428@nixpkgs.nixlore.dev>
+References: <126428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126411#issuecomment-858241333
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126428#issuecomment-858241399
+X-GitHub-Login: critbase
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not specifically related but the two lines begining with the following in darwin stdenv
-```
-# Workaround for https://openradar.appspot.com/22671534 on 10.11.
-```
-are not required anymore. It was like the comment says a workaround for 10.11. I've tried on local and they can be safely removed.
-If you would rather leave that to another PR, no worries.
+i've made a pr (https://github.com/NixOS/nixpkgs/pull/126435) that does two things: 1) naively reorder VK_ICD_FILENAMES, and  2) makes it so whatever the user defined as config.hardware.nvidia.package is used for vulkan. (1) should solve this issue, and (2) is tangentially related.
