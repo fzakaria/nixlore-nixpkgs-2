@@ -1,33 +1,35 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chromiumDev: Install crashpad_handler
-Date: Thu, 10 Jun 2021 10:12:42 +0000
-Message-ID: <126465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chromium: get-commit-message.py: Support a new 0-day sentence
+Date: Thu, 10 Jun 2021 10:12:43 +0000
+Message-ID: <126465.patch.c02ac479ba55@nixpkgs.nixlore.dev>
+In-Reply-To: <126465@nixpkgs.nixlore.dev>
+References: <126465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126465/commits/c02ac479ba55d802d6232cdb743f5228984e2ff9
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+The current stable release announcement [0] uses a slightly different
+message/structure.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+[0]: https://chromereleases.googleblog.com/2021/06/stable-channel-update-for-desktop.html
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126465
-base-commit: 6de7be454aae2605e15a26b4e4c010d625f997b8
+ .../networking/browsers/chromium/get-commit-message.py          | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/get-commit-message.py b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
+index e14e36426439..2768e31bd032 100755
+--- a/pkgs/applications/networking/browsers/chromium/get-commit-message.py
++++ b/pkgs/applications/networking/browsers/chromium/get-commit-message.py
+@@ -27,7 +27,7 @@ for entry in feed.entries:
+     print('\n' + url)
+     if fixes := re.search(r'This update includes .+ security fixes\.', content):
+         fixes = html_tags.sub('', fixes.group(0))
+-        zero_days = re.search(r'Google is aware of reports that .+ in the wild\.', content)
++        zero_days = re.search(r'Google is aware( of reports)? that .+ in the wild\.', content)
+         if zero_days:
+             fixes += " " + zero_days.group(0)
+         print('\n' + '\n'.join(textwrap.wrap(fixes, width=72)))
