@@ -1,27 +1,33 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc/haskell: begin bringing back haskell documentation to the nixpkgs manual
-Date: Thu, 10 Jun 2021 01:06:39 +0000
-Message-ID: <126382.c858202786@nixpkgs.nixlore.dev>
-In-Reply-To: <126382@nixpkgs.nixlore.dev>
-References: <126382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] argtable: 3.1.5. -> 3.2.1
+Date: Thu, 10 Jun 2021 01:07:43 +0000
+Message-ID: <126430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126382#issuecomment-858202786
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126430
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> For stack, however, I am a bit sceptical: They develop their nix integration completely independently from us which doesn't always lead to too happy outcomes, so I'm not sure if we really should endorse its use as part of the documentation of our infrastructure.
+###### Motivation for this change
 
-I haven't closely read through what you have so far, but just to comment on this point: I think linking to their documentation should be sufficient: https://docs.haskellstack.org/en/stable/nix_integration/
+###### Things done
 
-------------------------------------------
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-It is sort of off topic, but it might also be nice to add a short section that explicitly says that Cabal "nix-style builds" don't involve Nix in any way: https://cabal.readthedocs.io/en/latest/nix-local-build-overview.html.  I've seen this question come up a few times.  It'd be nice to have a canonical place to point to when people ask about this.  Although now that I think about it, this would probably go better in the Cabal manual...
-
-Somewhat confusingly, Cabal also has Nix integration: https://cabal.readthedocs.io/en/latest/nix-integration.html
-
-----------------------------
-
-Also, just so we have links to issues, this PR is for https://github.com/NixOS/nixpkgs/issues/121403.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126430
+base-commit: f81bfe459f85d594609e597119fd59381a367237
