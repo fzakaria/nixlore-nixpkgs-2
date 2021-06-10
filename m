@@ -1,33 +1,57 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] argtable: 3.1.5. -> 3.2.1
-Date: Thu, 10 Jun 2021 01:07:43 +0000
-Message-ID: <126430@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] argtable: 3.1.5. -> 3.2.1
+Date: Thu, 10 Jun 2021 01:07:44 +0000
+Message-ID: <126430.patch.27b87573f078@nixpkgs.nixlore.dev>
+In-Reply-To: <126430@nixpkgs.nixlore.dev>
+References: <126430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126430/commits/27b87573f07861d2a4efcdac2e838cc1030342c1
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126430
-base-commit: f81bfe459f85d594609e597119fd59381a367237
+ pkgs/development/libraries/argtable/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/argtable/default.nix b/pkgs/development/libraries/argtable/default.nix
+index a16885ab2549..38001de3f901 100644
+--- a/pkgs/development/libraries/argtable/default.nix
++++ b/pkgs/development/libraries/argtable/default.nix
+@@ -1,21 +1,24 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchFromGitHub
+ , cmake
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "argtable";
+-  version = "3.1.5";
+-  srcVersion = "v${version}.1c1bb23";
++  version = "3.2.1";
++  srcVersion = "v${version}.52f24e5";
+ 
+   src = fetchFromGitHub {
+     owner = "argtable";
+     repo = "argtable3";
+     rev = srcVersion;
+-    sha256 = "sha256-sL6mnxsuL1K0DY26jLF/2Czo0RxHYJ3xU3VyavISiMM=";
++    sha256 = "sha256-HFsk91uJXQ0wpvAQxP4/yZwRQx9kLH7KgB3Y/+zcZC0=";
+   };
+ 
+-  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [
++    cmake
++  ];
+ 
+   postPatch = ''
+     patchShebangs tools/build
+@@ -37,4 +40,3 @@ stdenv.mkDerivation rec {
+     platforms = with platforms; all;
+   };
+ }
+-# TODO [ AndersonTorres ]: a NixOS test suite
