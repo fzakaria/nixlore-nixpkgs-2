@@ -1,35 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytube: 10.8.3 -> 10.8.4
-Date: Thu, 10 Jun 2021 15:40:30 +0000
-Message-ID: <126493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytube: 10.8.3 -> 10.8.4
+Date: Thu, 10 Jun 2021 15:40:31 +0000
+Message-ID: <126493.patch.c2a3bd904e10@nixpkgs.nixlore.dev>
+In-Reply-To: <126493@nixpkgs.nixlore.dev>
+References: <126493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126493/commits/c2a3bd904e10d18107584f650c9abf8e27b652ea
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/pytube/pytube/releases/tag/v10.8.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126493
-base-commit: 3bdf7170096e7e682de6e57fe37a207607fe351b
+ pkgs/development/python-modules/pytube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytube/default.nix b/pkgs/development/python-modules/pytube/default.nix
+index 086c3a8671b1..6d7435d12cf6 100644
+--- a/pkgs/development/python-modules/pytube/default.nix
++++ b/pkgs/development/python-modules/pytube/default.nix
+@@ -7,7 +7,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytube";
+-  version = "10.8.3";
++  version = "10.8.4";
+ 
+   disabled = pythonOlder "3.6";
+ 
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+     owner = "pytube";
+     repo = "pytube";
+     rev = "v${version}";
+-    sha256 = "sha256-U/TXA/0y5tsuj0q3kxacHk76wjYG6k8mPX5F3MpADmk=";
++    sha256 = "sha256-07roF/rHBvGv50XL5KBOsk2WFITAWDput+KNgfTtXlI=";
+   };
+ 
+   checkInputs = [
