@@ -1,29 +1,18 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.reason-native: init 2020-07-18-a33f152
-Date: Thu, 10 Jun 2021 17:45:06 +0000
-Message-ID: <125427.c858832746@nixpkgs.nixlore.dev>
-In-Reply-To: <125427@nixpkgs.nixlore.dev>
-References: <125427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Add Plasma Mobile Gear 21.05
+Date: Thu, 10 Jun 2021 18:21:53 +0000
+Message-ID: <125156.c858868906@nixpkgs.nixlore.dev>
+In-Reply-To: <125156@nixpkgs.nixlore.dev>
+References: <125156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125427#issuecomment-858832746
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125156#issuecomment-858868906
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The good fix for `minimalOCamlVersion` would be to accept it in `buildDunePackage`.
+:x: **This should use an update script similar to the KDE gear**
 
-Understood. Will fix.
-
-> Some of my previous comments are still relevant:
-
-> Since this is part of `ocamlPackages`, you should take each OCaml dependency as a separate argument (instead of the whole `ocamlPackages` set).
-
-Removed ocamlPackages.
-
-> Either add each package independently or gather them within a “scope” (defined using newScope).
-
-Used newScope.
-
-Sorry for misunderstanding / overlooking what you meant. Things are not very obvious to me.
+ - https://www.plasma-mobile.org/info/plasma-mobile-gear-21-05/
+ - https://github.com/NixOS/nixpkgs/pull/120514
