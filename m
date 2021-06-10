@@ -1,36 +1,38 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dhcp: 4.4.2 -> 4.4.2-P1
-Date: Thu, 10 Jun 2021 18:15:04 +0000
-Message-ID: <126521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dhcp: 4.4.2 -> 4.4.2-P1
+Date: Thu, 10 Jun 2021 18:15:05 +0000
+Message-ID: <126521.patch.efc86b71a454@nixpkgs.nixlore.dev>
+In-Reply-To: <126521@nixpkgs.nixlore.dev>
+References: <126521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126521/commits/efc86b71a4541e5901be42159a53aeaf34d66f26
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Fixes CVE-2021-25217.
 https://kb.isc.org/docs/cve-2021-25217
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126521
-base-commit: f023076314c6ffa2ebd8017c31ce7b1f18e44a79
+ pkgs/tools/networking/dhcp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/dhcp/default.nix b/pkgs/tools/networking/dhcp/default.nix
+index 08b3543c5c04..5d71f9641fd9 100644
+--- a/pkgs/tools/networking/dhcp/default.nix
++++ b/pkgs/tools/networking/dhcp/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "dhcp";
+-  version = "4.4.2";
++  version = "4.4.2-P1";
+ 
+   src = fetchurl {
+     url = "https://ftp.isc.org/isc/dhcp/${version}/${pname}-${version}.tar.gz";
+-    sha256 = "08a5003zdxgl41b29zjkxa92h2i40zyjgxg0npvnhpkfl5jcsz0s";
++    sha256 = "06jsr0cg5rsmyibshrpcb9za0qgwvqccashdma7mlm1rflrh8pmh";
+   };
+ 
+   patches =
