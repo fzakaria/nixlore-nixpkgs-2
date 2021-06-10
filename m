@@ -1,42 +1,41 @@
 From: "Kevin Amado" <kamadorueda@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] vscode-extensions.mads-hartmann.bash-ide-vscode: init at 1.11.0
-Date: Thu, 10 Jun 2021 06:06:18 +0000
-Message-ID: <126445.patch.b101d10073c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vscode-extensions.shardulm94.trailing-spaces: init at 0.3.1
+Date: Thu, 10 Jun 2021 06:06:19 +0000
+Message-ID: <126445.patch.395cb272c30e@nixpkgs.nixlore.dev>
 In-Reply-To: <126445@nixpkgs.nixlore.dev>
 References: <126445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126445/commits/b101d10073c60a12bd29964d016f371f59745c73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126445/commits/395cb272c30e2c772d0a2176d486af4c51cc35ac
 X-GitHub-Login: kamadorueda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/vscode-extensions/default.nix | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/misc/vscode-extensions/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
 diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
-index 17a5e03f13be..969f2bc59cb3 100644
+index 969f2bc59cb3..98a3a35edfb0 100644
 --- a/pkgs/misc/vscode-extensions/default.nix
 +++ b/pkgs/misc/vscode-extensions/default.nix
-@@ -742,6 +742,19 @@ let
+@@ -1021,6 +1021,18 @@ let
          };
        };
  
-+      mads-hartmann.bash-ide-vscode = buildVscodeMarketplaceExtension {
++      shardulm94.trailing-spaces = buildVscodeMarketplaceExtension {
 +        mktplcRef = {
-+          publisher = "mads-hartmann";
-+          name = "bash-ide-vscode";
-+          version = "1.11.0";
-+          sha256 = "1hq41fy2v1grjrw77mbs9k6ps6gncwlydm03ipawjnsinxc9rdkp";
++          publisher = "shardulm94";
++          name = "trailing-spaces";
++          version = "0.3.1";
++          sha256 = "0h30zmg5rq7cv7kjdr5yzqkkc1bs20d72yz9rjqag32gwf46s8b8";
 +        };
 +        meta = {
 +          license = lib.licenses.mit;
 +          maintainers = with lib.maintainers; [ kamadorueda ];
 +        };
 +      };
-+
-       mikestead.dotenv = buildVscodeMarketplaceExtension {
+ 
+       shyykoserhiy.vscode-spotify = buildVscodeMarketplaceExtension {
          mktplcRef = {
-           name = "dotenv";
