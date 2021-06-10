@@ -1,22 +1,35 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Steam incorrectly inherits VK_ICD_FILENAMES
-Date: Thu, 10 Jun 2021 01:03:57 +0000
-Message-ID: <126428@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crun: 0.20 -> 0.20.1
+Date: Thu, 10 Jun 2021 01:06:30 +0000
+Message-ID: <126429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126428
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126429
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default VK_ICD_FILENAMES ordering is mesa drivers, then nvidia, then amd.
+https://github.com/containers/crun/releases/tag/0.20.1
 
-The issue is that this causes issues for some users who have dedicated GPUs, and the wrong icd will be picked up. This can cause terrible performance, as it's likely that the wrong graphics device 
+###### Motivation for this change
 
-NixOS modules should have enough information to order the VK_ICD_FILENAMES in an order which makes sense for users. 
+###### Things done
 
-topic split from #108598
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/126428
+GitHub: https://github.com/NixOS/nixpkgs/pull/126429
+base-commit: f81bfe459f85d594609e597119fd59381a367237
