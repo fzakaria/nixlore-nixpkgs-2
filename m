@@ -1,217 +1,143 @@
 From: "Leo Maroni" <git@em0lar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] nixos/vikunja: init
-Date: Thu, 10 Jun 2021 19:48:58 +0000
-Message-ID: <126531.patch.08ea63831aba@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] nixos/vikunja: add nixos test
+Date: Thu, 10 Jun 2021 19:48:59 +0000
+Message-ID: <126531.patch.87619729b918@nixpkgs.nixlore.dev>
 In-Reply-To: <126531@nixpkgs.nixlore.dev>
 References: <126531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531/commits/08ea63831aba99b3f06e1d9ad3be2c1a5a844d1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531/commits/87619729b918c0ec7ac47882a43c4320fad59e85
 X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos/vikunka: Use RFC 0042 settings proposal (thanks to @aanderse)
 ---
- .../from_md/release-notes/rl-2111.section.xml |   7 +
- .../manual/release-notes/rl-2111.section.md   |   2 +
- nixos/modules/module-list.nix                 |   1 +
- nixos/modules/services/web-apps/vikunja.nix   | 145 ++++++++++++++++++
- 4 files changed, 155 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/vikunja.nix
+ nixos/tests/all-tests.nix                  |  1 +
+ nixos/tests/vikunja.nix                    | 65 ++++++++++++++++++++++
+ pkgs/servers/web-apps/vikunja/api.nix      |  4 +-
+ pkgs/servers/web-apps/vikunja/frontend.nix |  4 +-
+ 4 files changed, 72 insertions(+), 2 deletions(-)
+ create mode 100644 nixos/tests/vikunja.nix
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index abd10a6f9a73..af08fa9c21eb 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -56,6 +56,13 @@
-           be able to access programmers supported by flashrom.
-         </para>
-       </listitem>
-+      <listitem>
-+        <para>
-+          <link xlink:href="https://vikunja.io">vikunja</link>, a to-do
-+          list app. Available as
-+          <link linkend="opt-services.vikunja.enable">services.vikunja</link>.
-+        </para>
-+      </listitem>
-     </itemizedlist>
-   </section>
-   <section xml:id="sec-release-21.11-incompatibilities">
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index 1b7250a18156..2f2f782b1492 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -18,6 +18,8 @@ In addition to numerous new and upgraded packages, this release has the followin
- 
- - Users of flashrom should migrate to [programs.flashrom.enable](options.html#opt-programs.flashrom.enable) and add themselves to the `flashrom` group to be able to access programmers supported by flashrom.
- 
-+- [vikunja](https://vikunja.io), a to-do list app. Available as [services.vikunja](#opt-services.vikunja.enable).
-+
- ## Backward Incompatibilities {#sec-release-21.11-incompatibilities}
- 
- - The `staticjinja` package has been upgraded from 1.0.4 to 2.0.0
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 2d0f5d37f9e8..0963c15c5473 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -967,6 +967,7 @@
-   ./services/web-apps/trilium.nix
-   ./services/web-apps/selfoss.nix
-   ./services/web-apps/shiori.nix
-+  ./services/web-apps/vikunja.nix
-   ./services/web-apps/virtlyst.nix
-   ./services/web-apps/wiki-js.nix
-   ./services/web-apps/whitebophir.nix
-diff --git a/nixos/modules/services/web-apps/vikunja.nix b/nixos/modules/services/web-apps/vikunja.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index b5126be8af7a..be641ef21f1f 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -448,6 +448,7 @@ in
+   vault-postgresql = handleTest ./vault-postgresql.nix {};
+   vector = handleTest ./vector.nix {};
+   victoriametrics = handleTest ./victoriametrics.nix {};
++  vikunja = handleTest ./vikunja.nix {};
+   virtualbox = handleTestOn ["x86_64-linux"] ./virtualbox.nix {};
+   vscodium = handleTest ./vscodium.nix {};
+   wasabibackend = handleTest ./wasabibackend.nix {};
+diff --git a/nixos/tests/vikunja.nix b/nixos/tests/vikunja.nix
 new file mode 100644
-index 000000000000..b0b6eb6df17e
+index 000000000000..bd884b37f4f9
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/vikunja.nix
-@@ -0,0 +1,145 @@
-+{ pkgs, lib, config, ... }:
++++ b/nixos/tests/vikunja.nix
+@@ -0,0 +1,65 @@
++import ./make-test-python.nix ({ pkgs, lib, ... }: {
++  name = "vikunja";
 +
-+with lib;
++  meta = with lib.maintainers; {
++    maintainers = [ em0lar ];
++  };
 +
-+let
-+  cfg = config.services.vikunja;
-+  format = pkgs.formats.yaml {};
-+  configFile = format.generate "config.yaml" cfg.settings;
-+  useMysql = cfg.database.type == "mysql";
-+  usePostgresql = cfg.database.type == "postgres";
-+in {
-+  options.services.vikunja = with lib; {
-+    enable = mkEnableOption "vikunja service";
-+    package-api = mkOption {
-+      default = pkgs.vikunja-api;
-+      type = types.package;
-+      defaultText = "pkgs.vikunja-api";
-+      description = "vikunja-api derivation to use.";
-+    };
-+    package-frontend = mkOption {
-+      default = pkgs.vikunja-frontend;
-+      type = types.package;
-+      defaultText = "pkgs.vikunja-frontend";
-+      description = "vikunja-frontend derivation to use.";
-+    };
-+    environmentFiles = mkOption {
-+      type = types.listOf types.path;
-+      default = [ ];
-+      description = ''
-+        List of environment files set in the vikunja systemd service.
-+        For example passwords should be set in one of these files.
-+      '';
-+    };
-+    setupNginx = mkOption {
-+      type = types.bool;
-+      default = config.services.nginx.enable;
-+      defaultText = "config.services.nginx.enable";
-+      description = ''
-+        Whether to setup NGINX.
-+        Further nginx configuration can be done by changing
-+        <option>services.nginx.virtualHosts.&lt;frontendHostname&gt;</option>.
-+        This does not enable TLS or ACME by default. To enable this, set the
-+        <option>services.nginx.virtualHosts.&lt;frontendHostname&gt;.enableACME</option> to
-+        <literal>true</literal> and if appropriate do the same for
-+        <option>services.nginx.virtualHosts.&lt;frontendHostname&gt;.forceSSL</option>.
-+      '';
-+    };
-+    frontendScheme = mkOption {
-+      type = types.enum [ "http" "https" ];
-+      description = ''
-+        Whether the site is available via http or https.
-+        This does not configure https or ACME in nginx!
-+      '';
-+    };
-+    frontendHostname = mkOption {
-+      type = types.str;
-+      description = "The Hostname under which the frontend is running.";
-+    };
-+
-+    settings = mkOption {
-+      type = format.type;
-+      default = {};
-+      description = ''
-+        Vikunja configuration. Refer to
-+        <link xlink:href="https://vikunja.io/docs/config-options/"/>
-+        for details on supported values.
-+        '';
-+    };
-+    database = {
-+      type = mkOption {
-+        type = types.enum [ "sqlite" "mysql" "postgres" ];
-+        example = "postgres";
-+        default = "sqlite";
-+        description = "Database engine to use.";
++  nodes = {
++    vikunjaSqlite = { ... }: {
++      services.vikunja = {
++        enable = true;
++        database = {
++          type = "sqlite";
++        };
++        frontendScheme = "http";
++        frontendHostname = "localhost";
 +      };
-+      host = mkOption {
-+        type = types.str;
-+        default = "localhost";
-+        description = "Database host address. Can also be a socket.";
++      services.nginx.enable = true;
++    };
++    vikunjaPostgresql = { pkgs, ... }: {
++      services.vikunja = {
++        enable = true;
++        database = {
++          type = "postgres";
++          user = "vikunja-api";
++          database = "vikunja-api";
++          host = "/run/postgresql";
++        };
++        frontendScheme = "http";
++        frontendHostname = "localhost";
 +      };
-+      user = mkOption {
-+        type = types.str;
-+        default = "vikunja";
-+        description = "Database user.";
++      services.postgresql = {
++        enable = true;
++        ensureDatabases = [ "vikunja-api" ];
++        ensureUsers = [
++          { name = "vikunja-api";
++            ensurePermissions = { "DATABASE \"vikunja-api\"" = "ALL PRIVILEGES"; };
++          }
++        ];
 +      };
-+      database = mkOption {
-+        type = types.str;
-+        default = "vikunja";
-+        description = "Database name.";
-+      };
-+      path = mkOption {
-+        type = types.str;
-+        default = "/var/lib/vikunja/vikunja.db";
-+        description = "Path to the sqlite3 database file.";
-+      };
++      services.nginx.enable = true;
 +    };
 +  };
-+  config = lib.mkIf cfg.enable {
-+    services.vikunja.settings = {
-+      database = {
-+        inherit (cfg.database) type host user database path;
-+      };
-+      service = {
-+        frontendurl = "${cfg.frontendScheme}://${cfg.frontendHostname}/";
-+      };
-+      files = {
-+        basepath = "/var/lib/vikunja/files";
-+      };
-+    };
 +
-+    systemd.services.vikunja-api = {
-+      description = "vikunja-api";
-+      after = [ "network.target" ] ++ lib.optional usePostgresql "postgresql.service" ++ lib.optional useMysql "mysql.service";
-+      wantedBy = [ "multi-user.target" ];
-+      path = [ cfg.package-api ];
-+      restartTriggers = [ configFile ];
++  testScript =
++    ''
++      vikunjaSqlite.wait_for_unit("vikunja-api.service")
++      vikunjaSqlite.wait_for_open_port(3456)
++      vikunjaSqlite.succeed("curl --fail http://localhost:3456/api/v1/info")
 +
-+      serviceConfig = {
-+        Type = "simple";
-+        DynamicUser = true;
-+        StateDirectory = "vikunja";
-+        ExecStart = "${cfg.package-api}/bin/vikunja";
-+        Restart = "always";
-+        EnvironmentFile = cfg.environmentFiles;
-+      };
-+    };
++      vikunjaSqlite.wait_for_unit("nginx.service")
++      vikunjaSqlite.wait_for_open_port(80)
++      vikunjaSqlite.succeed("curl --fail http://localhost/api/v1/info")
++      vikunjaSqlite.succeed("curl --fail http://localhost")
 +
-+    services.nginx.virtualHosts."${cfg.frontendHostname}" = mkIf cfg.setupNginx {
-+      locations = {
-+        "/" = {
-+          root = cfg.package-frontend;
-+          tryFiles = "try_files $uri $uri/ /";
-+        };
-+        "~* ^/(api|dav|\\.well-known)/" = {
-+          proxyPass = "http://localhost:3456";
-+          extraConfig = ''
-+            client_max_body_size 20M;
-+          '';
-+        };
-+      };
-+    };
++      vikunjaPostgresql.wait_for_unit("vikunja-api.service")
++      vikunjaPostgresql.wait_for_open_port(3456)
++      vikunjaPostgresql.succeed("curl --fail http://localhost:3456/api/v1/info")
 +
-+    environment.etc."vikunja/config.yaml".source = configFile;
-+  };
-+}
++      vikunjaPostgresql.wait_for_unit("nginx.service")
++      vikunjaPostgresql.wait_for_open_port(80)
++      vikunjaPostgresql.succeed("curl --fail http://localhost/api/v1/info")
++      vikunjaPostgresql.succeed("curl --fail http://localhost")
++    '';
++})
+diff --git a/pkgs/servers/web-apps/vikunja/api.nix b/pkgs/servers/web-apps/vikunja/api.nix
+index 4cc9d634b3c2..285352da36e6 100644
+--- a/pkgs/servers/web-apps/vikunja/api.nix
++++ b/pkgs/servers/web-apps/vikunja/api.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitea, mage, writeShellScriptBin }:
++{ lib, buildGoModule, fetchFromGitea, mage, writeShellScriptBin, nixosTests }:
+ 
+ buildGoModule rec {
+   pname = "vikunja-api";
+@@ -45,6 +45,8 @@ buildGoModule rec {
+     runHook postInstall
+   '';
+ 
++  passthru.tests.vikunja = nixosTests.vikunja;
++
+   meta = {
+     description = "API of the Vikunja to-do list app";
+     homepage = "https://vikunja.io/";
+diff --git a/pkgs/servers/web-apps/vikunja/frontend.nix b/pkgs/servers/web-apps/vikunja/frontend.nix
+index 0f90dba91575..e3b8a8785dec 100644
+--- a/pkgs/servers/web-apps/vikunja/frontend.nix
++++ b/pkgs/servers/web-apps/vikunja/frontend.nix
+@@ -1,4 +1,4 @@
+-{ stdenv, lib, fetchurl, unzip, ... }:
++{ stdenv, lib, fetchurl, unzip, nixosTests, ... }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "vikunja-frontend";
+@@ -21,6 +21,8 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
++  passthru.tests.vikunja = nixosTests.vikunja;
++
+   meta = {
+     description = "Frontend of the Vikunja to-do list app";
+     homepage = "https://vikunja.io/";
