@@ -1,41 +1,36 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "V" <v@anomalous.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] desktop-file-utils: hardcode path to update-desktop-database
-Date: Thu, 10 Jun 2021 19:14:11 +0000
-Message-ID: <126527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] desktop-file-utils: hardcode path to update-desktop-database
+Date: Thu, 10 Jun 2021 19:14:12 +0000
+Message-ID: <126527.patch.d290b2d733e7@nixpkgs.nixlore.dev>
+In-Reply-To: <126527@nixpkgs.nixlore.dev>
+References: <126527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126527/commits/d290b2d733e77673331dda72330dbf91bfbdd6da
 X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is required for `desktop-file-install` to work correctly when used
-directly from the Nix store (i.e. when not in `$PATH`).
-
-###### Motivation for this change
-
-One of the changes I made in #115277 uses `desktop-file-install`
-inline. Without this patch, VS Code is unable to install the
-desktop file that provides handling for its `vsls://` scheme unless
-`desktop-file-utils` is already in the user's `$PATH`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This is required for desktop-file-install to work correctly when used
+directly from the Nix store (i.e. when not in $PATH).
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126527
-base-commit: 68487c1b04b9cede0382bc62bbf8eb10b3e5057e
+ pkgs/tools/misc/desktop-file-utils/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/pkgs/tools/misc/desktop-file-utils/default.nix b/pkgs/tools/misc/desktop-file-utils/default.nix
+index 09c0e0d25c60..da87d048b709 100644
+--- a/pkgs/tools/misc/desktop-file-utils/default.nix
++++ b/pkgs/tools/misc/desktop-file-utils/default.nix
+@@ -14,6 +14,11 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs = [ glib libintl ];
+ 
++  postPatch = ''
++    substituteInPlace src/install.c \
++      --replace \"update-desktop-database\" \"$out/bin/update-desktop-database\"
++  '';
++
+   setupHook = ./setup-hook.sh;
+ 
+   meta = {
