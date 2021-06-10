@@ -1,12 +1,12 @@
 From: "haskie-lambda" <haskie-lambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/24] Adding TypeDB
-Date: Thu, 10 Jun 2021 13:17:25 +0000
-Message-ID: <125350.rc649173360@nixpkgs.nixlore.dev>
+Date: Thu, 10 Jun 2021 13:31:03 +0000
+Message-ID: <125350.rc649185308@nixpkgs.nixlore.dev>
 In-Reply-To: <125350.rc649153725@nixpkgs.nixlore.dev>
 References: <125350@nixpkgs.nixlore.dev> <125350.rc649153725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125350#discussion_r649173360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125350#discussion_r649185308
 X-GitHub-Login: haskie-lambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir "$out/server_data"
 > +    mkdir "$out/server_log"
 
-alright; thanks for the appropriate docs
+moved all `installCheckPhase` tests to the `passthru` test-suite
