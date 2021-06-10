@@ -1,38 +1,78 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] bemenu: 0.6.1 -> 0.6.2
-Date: Thu, 10 Jun 2021 15:12:46 +0000
-Message-ID: <126491.patch.8a2e96763f3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] ocamlPackages.bz2: init at 0.7.0
+Date: Thu, 10 Jun 2021 15:12:47 +0000
+Message-ID: <126491.patch.f9c986202ce3@nixpkgs.nixlore.dev>
 In-Reply-To: <126491@nixpkgs.nixlore.dev>
 References: <126491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126491/commits/8a2e96763f3e3a8c856bcdaddd9d49d2dce2f446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126491/commits/f9c986202ce3a26ce91030fc167dd270976244c6
 X-GitHub-Login: Icy-Thought
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Closes #126469
 ---
- pkgs/applications/misc/bemenu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/ocaml-modules/bz2/default.nix | 38 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 +
+ 2 files changed, 40 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/bz2/default.nix
 
-diff --git a/pkgs/applications/misc/bemenu/default.nix b/pkgs/applications/misc/bemenu/default.nix
-index eaad132de927..371bb3a3ef92 100644
---- a/pkgs/applications/misc/bemenu/default.nix
-+++ b/pkgs/applications/misc/bemenu/default.nix
-@@ -11,13 +11,13 @@ assert x11Support -> xorg != null;
+diff --git a/pkgs/development/ocaml-modules/bz2/default.nix b/pkgs/development/ocaml-modules/bz2/default.nix
+new file mode 100644
+index 000000000000..7de24c134629
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/bz2/default.nix
+@@ -0,0 +1,38 @@
++{ lib, stdenv, fetchFromGitLab, ocaml, findlib, bzip2, autoreconfHook }:
++
++if !lib.versionAtLeast ocaml.version "4.02"
++then throw "bz2 is not available for OCaml ${ocaml.version}"
++else
++
++stdenv.mkDerivation rec {
++  pname = "ocaml${ocaml.version}-bz2";
++  version = "0.7.0";
++
++  src = fetchFromGitLab {
++    owner = "irill";
++    repo = "camlbz2";
++    rev = version;
++    sha256 = "sha256-jBFEkLN2fbC3LxTu7C0iuhvNg64duuckBHWZoBxrV/U=";
++  };
++
++  autoreconfFlags = "-I .";
++
++  nativeBuildInputs = [
++    autoreconfHook
++  ];
++
++  buildInputs = [
++    ocaml
++    findlib
++    bzip2
++  ];
++
++  preInstall = "mkdir -p $OCAMLFIND_DESTDIR/stublibs";
++
++  meta = with lib; {
++    description = "OCaml bindings for the libbz2 (AKA, bzip2) (de)compression library";
++    downloadPage = "https://gitlab.com/irill/camlbz2";
++    license = licenses.lgpl21;
++    maintainers = with maintainers; [ superherointj ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 92894bf7a3bb..4feaf9f6f74e 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -80,6 +80,8 @@ let
  
- stdenv.mkDerivation rec {
-   pname = "bemenu";
--  version = "0.6.1";
-+  version = "0.6.2";
+     bos = callPackage ../development/ocaml-modules/bos { };
  
-   src = fetchFromGitHub {
-     owner = "Cloudef";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-UdsfIXlKfXmsrFwrerX1wfne4mdtd69WXnXu3EmxCBY=";
-+    sha256 = "sha256-2xmi/Mh5iU50yc2R1x1yzP8Xaz+mUgLnH73tAeLwxI8=";
-   };
++    bz2 = callPackage ../development/ocaml-modules/bz2 { };
++
+     ca-certs = callPackage ../development/ocaml-modules/ca-certs { };
  
-   nativeBuildInputs = [ pkg-config pcre ];
+     ca-certs-nss = callPackage ../development/ocaml-modules/ca-certs-nss { };
