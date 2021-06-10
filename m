@@ -1,37 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.mocket: 3.9.41 -> 3.9.42
-Date: Thu, 10 Jun 2021 21:19:42 +0000
-Message-ID: <126543.patch.0dd2289d3227@nixpkgs.nixlore.dev>
-In-Reply-To: <126543@nixpkgs.nixlore.dev>
-References: <126543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.cudf: init 0.9
+Date: Thu, 10 Jun 2021 21:21:55 +0000
+Message-ID: <126483.rc649541221@nixpkgs.nixlore.dev>
+In-Reply-To: <126483.rc649534683@nixpkgs.nixlore.dev>
+References: <126483@nixpkgs.nixlore.dev> <126483.rc649534683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126543/commits/0dd2289d32272fc5e5daaf6eae4a1b2e72d4671f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126483#discussion_r649541221
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mocket/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/ocaml-modules/cudf/default.nix b/pkgs/development/ocaml-modules/cudf/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +
+> +  installPhase = ''
+> +    runHook preInstallPhase
+> +    mkdir -p $out/{bin/,lib/ocaml/${ocaml.version}/site-lib/cudf}
+> +    make install BINDIR=$out
+> +    mv $out/{cudf-check,cudf-parse-822} $out/bin/
+> +    runHook postInstallPhase
+> +  '';
 
-diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
-index b05260930f10..73a3b07a64c3 100644
---- a/pkgs/development/python-modules/mocket/default.nix
-+++ b/pkgs/development/python-modules/mocket/default.nix
-@@ -19,12 +19,12 @@
- 
- buildPythonPackage rec {
-   pname = "mocket";
--  version = "3.9.41";
-+  version = "3.9.42";
-   disabled = !isPy3k;
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "19zxqh0xk08gj0jf6im9vh53z22yf17ywzykk0fjs9g7m29x8i5j";
-+    sha256 = "1vvlbnbypd4z1pjlvhwhd89fn0mis5acfx4v25f1mfl04k63ffah";
-   };
- 
-   propagatedBuildInputs = [
+Amazing.
