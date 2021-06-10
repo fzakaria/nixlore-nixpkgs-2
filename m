@@ -1,27 +1,18 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redfang: init at 2.5
-Date: Thu, 10 Jun 2021 07:06:24 +0000
-Message-ID: <126371.rc648906963@nixpkgs.nixlore.dev>
-In-Reply-To: <126371.rc648890286@nixpkgs.nixlore.dev>
-References: <126371@nixpkgs.nixlore.dev> <126371.rc648890286@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] phpPackages.composer: 2.1.2 -> 2.1.3
+Date: Thu, 10 Jun 2021 07:09:06 +0000
+Message-ID: <126455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126371#discussion_r648906963
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126455
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/redfang/default.nix b/pkgs/tools/networking/redfang/default.nix
-> @@ -0,0 +1,29 @@
-> [...]
-> +    group = "kalilinux";
-> +    owner = "packages";
-> +    repo = pname;
-> +    rev = "upstream/${version}";
-> +    sha256 = "sha256-dF9QmBckyHAZ+JbLr0jTmp0eMu947unJqjrTMsJAfIE=";
-> +  };
-> +
-> +  patches = [ ./makefile-install.diff ];
+# Description
+Backport of #126447 to `release-21.05`.
 
-Submitted a merge request here: https://gitlab.com/kalilinux/packages/redfang/-/merge_requests/1
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126455
+base-commit: 86d8a4876235f9600439401efad8b957ea3a5c26
