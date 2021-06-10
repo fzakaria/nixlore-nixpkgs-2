@@ -1,27 +1,24 @@
-From: "haskie-lambda" <haskie-lambda@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/24] Adding TypeDB
-Date: Thu, 10 Jun 2021 13:31:03 +0000
-Message-ID: <125350.rc649185308@nixpkgs.nixlore.dev>
-In-Reply-To: <125350.rc649153725@nixpkgs.nixlore.dev>
-References: <125350@nixpkgs.nixlore.dev> <125350.rc649153725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vgmstream: init at r1050-3738-g7cfa1f29
+Date: Thu, 10 Jun 2021 15:44:16 +0000
+Message-ID: <125492.rc649306056@nixpkgs.nixlore.dev>
+In-Reply-To: <125492.rc644847897@nixpkgs.nixlore.dev>
+References: <125492@nixpkgs.nixlore.dev> <125492.rc644847897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125350#discussion_r649185308
-X-GitHub-Login: haskie-lambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125492#discussion_r649306056
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/typedb/default.nix b/pkgs/servers/typedb/default.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +    rm typedb_java.patch
-> +    rm typedb_wrapper.patch
-> +  '';
-> +
-> +  doInstallCheck = true;
-> +  installCheckPhase = ''
-> +    mkdir "$out/server_data"
-> +    mkdir "$out/server_log"
+> diff --git a/pkgs/applications/audio/vgmstream/default.nix b/pkgs/applications/audio/vgmstream/default.nix
+> @@ -0,0 +1,36 @@
+> +{ stdenv, lib, fetchFromGitHub, cmake, pkg-config
+> +, mpg123, ffmpeg, libvorbis, libao, jansson
+> +}:
+> +stdenv.mkDerivation rec {
+> +  pname   = "vgmstream";
+> +  version = "r1050-3738-g7cfa1f29";
 
-moved all `installCheckPhase` tests to the `passthru` test-suite
+i've just set it to the latest tag. Releases seemed to be tagged intermittently, so I suggest we just follow those.
