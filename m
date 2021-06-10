@@ -1,20 +1,24 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nomad_1_0: 1.0.6 -> 1.0.7, nomad_1_1: 1.1.0 -> 1.1.1
-Date: Thu, 10 Jun 2021 22:44:58 +0000
-Message-ID: <126549.c859132352@nixpkgs.nixlore.dev>
-In-Reply-To: <126549@nixpkgs.nixlore.dev>
-References: <126549@nixpkgs.nixlore.dev>
+Subject: Re: Whatsapp for linux missing glib-networking
+Date: Thu, 10 Jun 2021 22:45:54 +0000
+Message-ID: <126485.c859132802@nixpkgs.nixlore.dev>
+In-Reply-To: <126485@nixpkgs.nixlore.dev>
+References: <126485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126549#issuecomment-859132352
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126485#issuecomment-859132802
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126549` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- nomad
-- nomad_1_1
+Update: upon starting the application, it produces two errors
+```
+Settings: Key file does not have key “allow_permissions” in group “Network”
+Settings: Key file does not have key “header_bar” in group “General”
+```
+And upon scanning the qr code,
+```
+Settings: Key file does not have key “allow_permissions” in group “Network”
+```
+get produced (again) and the interface freezes.
