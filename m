@@ -1,40 +1,59 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] update x2go client & server
-Date: Thu, 10 Jun 2021 04:54:08 +0000
-Message-ID: <126441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] x2goclient: unstable-2019-07-24 -> 4.1.2.2, fix #78907
+Date: Thu, 10 Jun 2021 04:54:09 +0000
+Message-ID: <126441.patch.c4100d81bdbf@nixpkgs.nixlore.dev>
+In-Reply-To: <126441@nixpkgs.nixlore.dev>
+References: <126441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126441/commits/c4100d81bdbfb28f63f326204a4ee19133233a7b
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR:
-- updates x2goclient to the latest version
-- fixes some bugs in x2goserver, among other compatibility with newer client
-- makes launched sessions use the xsession-wrapper, fixing a lot of stuff
-- moves x2goserver into services/networking, just like xrdp
-- add an openFirewall option to xrdp
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126441
-base-commit: 0b37436b8d608ef3cac5e989290a771063b2d403
+ .../networking/remote/x2goclient/default.nix      | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/x2goclient/default.nix b/pkgs/applications/networking/remote/x2goclient/default.nix
+index 4156c82f91b9..d40d8032c294 100644
+--- a/pkgs/applications/networking/remote/x2goclient/default.nix
++++ b/pkgs/applications/networking/remote/x2goclient/default.nix
+@@ -1,20 +1,20 @@
+-{ lib, fetchgit, cups, libssh, libXpm, nx-libs, openldap, openssh
++{ lib, fetchurl, cups, libssh, libXpm, nx-libs, openldap, openssh
+ , mkDerivation, qtbase, qtsvg, qtx11extras, qttools, phonon, pkg-config }:
+ 
+-mkDerivation {
++mkDerivation rec {
+   pname = "x2goclient";
+-  version = "unstable-2019-07-24";
++  version = "4.1.2.2";
+ 
+-  src = fetchgit {
+-   url = "git://code.x2go.org/x2goclient.git";
+-   rev = "704c4ab92d20070dd160824c9b66a6d1c56dcc49";
+-   sha256 = "1pndp3lfzwifyxqq0gps3p1bwakw06clbk6n8viv020l4bsfmq5f";
++  src = fetchurl {
++    url = "https://code.x2go.org/releases/source/${pname}/${pname}-${version}.tar.gz";
++    sha256 = "yZUyZ8QPpnEZrZanO6yx8mYZbaIFnwzc0bjVGZQh0So=";
+   };
+ 
+   buildInputs = [ cups libssh libXpm nx-libs openldap openssh
+                   qtbase qtsvg qtx11extras qttools phonon pkg-config ];
+ 
+   postPatch = ''
++     substituteInPlace src/onmainwindow.cpp --replace "/usr/sbin/sshd" "${openssh}/bin/sshd"
+      substituteInPlace Makefile \
+        --replace "SHELL=/bin/bash" "SHELL=$SHELL" \
+        --replace "lrelease-qt4" "${qttools.dev}/bin/lrelease" \
+@@ -33,6 +33,7 @@ mkDerivation {
+   meta = with lib; {
+     description = "Graphical NoMachine NX3 remote desktop client";
+     homepage = "http://x2go.org/";
++    maintainers = with maintainers; [ mkg20001 ];
+     license = licenses.gpl2;
+     platforms = platforms.linux;
+   };
