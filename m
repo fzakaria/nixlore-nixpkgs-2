@@ -1,75 +1,118 @@
-From: "Zane van Iperen" <zane@zanevaniperen.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vgmstream: init at r1050-3738-g7cfa1f29 (#125492)
-Date: Fri, 11 Jun 2021 11:03:01 +0000
-Message-ID: <126586.patch.a45b498a3a57@nixpkgs.nixlore.dev>
-In-Reply-To: <126586@nixpkgs.nixlore.dev>
-References: <126586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] oraclejdk*: use latest ffmpeg
+Date: Fri, 11 Jun 2021 11:04:58 +0000
+Message-ID: <126582.c859502842@nixpkgs.nixlore.dev>
+In-Reply-To: <126582@nixpkgs.nixlore.dev>
+References: <126582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126586/commits/a45b498a3a57edc0abc03ef546d8ce755f5553c2
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126582#issuecomment-859502842
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 19ff8bd9435336715fc5f046119106fd404861c5)
+Result of `nixpkgs-review pr 126582` at de241208 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/applications/audio/vgmstream/default.nix | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/applications/audio/vgmstream/default.nix
+  1 package marked as broken and skipped:
 
-diff --git a/pkgs/applications/audio/vgmstream/default.nix b/pkgs/applications/audio/vgmstream/default.nix
-new file mode 100644
-index 000000000000..a3518f23984b
---- /dev/null
-+++ b/pkgs/applications/audio/vgmstream/default.nix
-@@ -0,0 +1,33 @@
-+{ stdenv, lib, fetchFromGitHub, cmake, pkg-config
-+, mpg123, ffmpeg, libvorbis, libao, jansson
-+}:
-+stdenv.mkDerivation rec {
-+  pname   = "vgmstream";
-+  version = "r1050-3448-g77cc431b";
-+
-+  src = fetchFromGitHub {
-+    owner  = "vgmstream";
-+    repo   = "vgmstream";
-+    rev    = version;
-+    sha256 = "030q02c9li14by7vm00gn6v3m4dxxmfwiy9iyz3xsgzq1i7pqc1d";
-+  };
-+
-+  nativeBuildInputs = [ cmake pkg-config ];
-+
-+  buildInputs = [ mpg123 ffmpeg libvorbis libao jansson ];
-+
-+  # There's no nice way to build the audacious plugin without a circular dependency
-+  cmakeFlags = [ "-DBUILD_AUDACIOUS=OFF" ];
-+
-+  preConfigure = ''
-+    echo "#define VERSION \"${version}\"" > cli/version.h
-+  '';
-+
-+  meta = with lib; {
-+    description = "A library for playback of various streamed audio formats used in video games";
-+    homepage    = "https://vgmstream.org";
-+    maintainers = with maintainers; [ zane ];
-+    license     = with licenses; isc;
-+    platforms   = with platforms; unix;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2ce87c6e10cc..739af3f07c27 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -31045,6 +31045,8 @@ in
- 
-   vbam = callPackage ../misc/emulators/vbam { };
- 
-+  vgmstream = callPackage ../applications/audio/vgmstream { };
-+
-   vice = callPackage ../misc/emulators/vice { };
- 
-   ViennaRNA = callPackage ../applications/science/molecular-dynamics/viennarna { };
+- processing
+
+  3 packages failed to build:
+
+- docear <https://gist.github.com/50f8524d5412cb16a918ea8c89e89bed>
+- jrePlugin <https://gist.github.com/99a55aec70ad4f42d2c9ea97924483c3> (jre8Plugin)
+- oraclejre <https://gist.github.com/7195c3799f5398d4b9163c5785ace8d9> (oraclejre8)
+
+  3 packages skipped due to time constraints:
+
+- ib-controller
+- ib-tws
+- oraclejdk (oraclejdk8)
+
+  3 suggestions:
+
+- warning: unused-argument
+
+Unused argument: `config`.
+Near pkgs/development/compilers/oraclejdk/jdk-linux-base.nix:18:3:
+```
+   |
+18 | , config
+   |   ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/compilers/oraclejdk/jdk-linux-base.nix:184:3:
+```
+    |
+184 |   meta = with lib; {
+    |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/compilers/oraclejdk/jdk-linux-base.nix:92:3:
+```
+   |
+92 |   installPhase = ''
+   |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 126582` at de241208 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- docear <https://gist.github.com/6b8080798742541a10566a97b63f0309>
+- javacard-devkit <https://gist.github.com/501bb088b5af5b949f4c748e03655f95>
+- jrePlugin <https://gist.github.com/ab9a30fede4f25774106f5abffe905db> (jre8Plugin)
+- oraclejre <https://gist.github.com/8020750f9abd2ee60bb5f7f1625086e1> (oraclejre8)
+
+  5 packages skipped due to time constraints:
+
+- ib-controller
+- ib-tws
+- oraclejdk (oraclejdk8)
+- processing
+- sqldeveloper
+
+  3 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/compilers/oraclejdk/jdk-linux-base.nix:184:3:
+```
+    |
+184 |   meta = with lib; {
+    |   ^
+```
+- warning: unused-argument
+
+Unused argument: `config`.
+Near pkgs/development/compilers/oraclejdk/jdk-linux-base.nix:18:3:
+```
+   |
+18 | , config
+   |   ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/compilers/oraclejdk/jdk-linux-base.nix:92:3:
+```
+   |
+92 |   installPhase = ''
+   |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
