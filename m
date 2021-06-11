@@ -1,91 +1,31 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "petrosagg" <petrosagg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tini: don't explicitly depend on glibc
-Date: Fri, 11 Jun 2021 09:14:26 +0000
-Message-ID: <126568.c859419268@nixpkgs.nixlore.dev>
-In-Reply-To: <126568@nixpkgs.nixlore.dev>
-References: <126568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] materialize: 0.7.1 -> 0.8.0
+Date: Fri, 11 Jun 2021 09:14:43 +0000
+Message-ID: <126574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126568#issuecomment-859419268
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126574
+X-GitHub-Login: petrosagg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126568` at 9c40b6f3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-  10 packages built successfully:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- charliecloud
-- docker (docker-edge ,docker_20_10)
-- docker-gc
-- fn-cli
-- grype
-- out-of-tree
-- pipework
-- python38Packages.jupyter-repo2docker
-- python39Packages.jupyter-repo2docker
-- tini
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/virtualization/tini/default.nix:20:3:
-```
-   |
-20 |   meta = with lib; {
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 126568` at 9c40b6f3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  11 packages built successfully:
-
-- charliecloud
-- docker (docker-edge ,docker_20_10)
-- docker-gc
-- fn-cli
-- grype
-- nvidia-docker
-- out-of-tree
-- pipework
-- python38Packages.jupyter-repo2docker
-- python39Packages.jupyter-repo2docker
-- tini
-
-  3 suggestions:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/applications/virtualization/tini/default.nix:20:3:
-```
-   |
-20 |   meta = with lib; {
-   |   ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild`.
-
-Near pkgs/development/go-packages/generic/default.nix:141:5:
-```
-    |
-141 |     buildPhase = args.buildPhase or ''
-    |     ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/development/go-packages/generic/default.nix:219:5:
-```
-    |
-219 |     installPhase = args.installPhase or ''
-    |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126574
+base-commit: 15807923f9a9f4dd29f29f37b454a07220bdc922
