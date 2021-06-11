@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Whatsapp for linux missing glib-networking
-Date: Fri, 11 Jun 2021 13:14:12 +0000
-Message-ID: <126485.c859573568@nixpkgs.nixlore.dev>
-In-Reply-To: <126485@nixpkgs.nixlore.dev>
-References: <126485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] popt: use upstream source; add homepage; adopt
+Date: Fri, 11 Jun 2021 13:29:41 +0000
+Message-ID: <126539.c859582997@nixpkgs.nixlore.dev>
+In-Reply-To: <126539@nixpkgs.nixlore.dev>
+References: <126539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126485#issuecomment-859573568
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126539#issuecomment-859582997
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is just documentation PR.
+Ah, it's a rebuild because the name of the tarball changes.
