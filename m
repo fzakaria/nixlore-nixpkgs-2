@@ -1,34 +1,44 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "legendofa" <legendofa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.xknx: 0.18.4 -> 0.18.5
-Date: Fri, 11 Jun 2021 22:19:05 +0000
-Message-ID: <126624.c859936798@nixpkgs.nixlore.dev>
-In-Reply-To: <126624@nixpkgs.nixlore.dev>
-References: <126624@nixpkgs.nixlore.dev>
+Subject: Anki does not pick up gtk theme
+Date: Fri, 11 Jun 2021 22:21:33 +0000
+Message-ID: <126630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126624#issuecomment-859936798
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126630
+X-GitHub-Login: legendofa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126624` at c44b89c0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Describe the bug**
+A system-wide gtk theme is installed in `enviroment.systemPackages` and visible in other applications.
+Anki does not pick up this theme. Tried https://faqs.ankiweb.net/anki-not-picking-up-gtk-theme-on-gnome.html with no success (for Gnome not other WMs anyway).
 
-  3 packages built successfully:
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install Anki
+2. Install system-wide gtk theme
 
-- home-assistant
-- python38Packages.xknx
-- python39Packages.xknx
+**Expected behavior**
+Theme is applied.
 
---------
+**Notify maintainers**
 
-Result of `nixpkgs-review pr 126624` at c44b89c0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+@Profpatsch
+@oxij
 
-  1 package skipped due to time constraints:
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.11.22, NixOS, 20.09.4316.85ed11208f8 (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.11`
+ - channels(julian): `""`
+ - channels(root): `"nixos-20.09.4316.85ed11208f8"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 
-- home-assistant
-
-  2 packages built successfully:
-
-- python38Packages.xknx
-- python39Packages.xknx
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/126630
