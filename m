@@ -1,15 +1,17 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: regression in gnome shell ssh agent between 20.09 and unstable
-Date: Wed, 09 Jun 2021 14:21:47 +0000
-Message-ID: <111457.closed.1623248507@nixpkgs.nixlore.dev>
-In-Reply-To: <111457@nixpkgs.nixlore.dev>
-References: <111457@nixpkgs.nixlore.dev>
+Subject: Re: Mattermost service fails to build in pure evaluation mode (e.g. with flakes)
+Date: Fri, 11 Jun 2021 00:00:43 +0000
+Message-ID: <111076.c859163293@nixpkgs.nixlore.dev>
+In-Reply-To: <111076@nixpkgs.nixlore.dev>
+References: <111076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111457
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111076#issuecomment-859163293
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/543
