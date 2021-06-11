@@ -1,19 +1,15 @@
-From: "hqurve" <hqurve@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Whatsapp for linux missing glib-networking
-Date: Fri, 11 Jun 2021 12:55:34 +0000
-Message-ID: <126485.c859561750@nixpkgs.nixlore.dev>
-In-Reply-To: <126485@nixpkgs.nixlore.dev>
-References: <126485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] desktop-file-utils: hardcode path to update-desktop-database
+Date: Fri, 11 Jun 2021 12:58:43 +0000
+Message-ID: <126527.c859563633@nixpkgs.nixlore.dev>
+In-Reply-To: <126527@nixpkgs.nixlore.dev>
+References: <126527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126485#issuecomment-859561750
-X-GitHub-Login: hqurve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126527#issuecomment-859563633
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> see also #126591.
-
-Does the application work under with this PR?
-
-Also, the application works when recompiled with a different URL, however, when navigating to web.whatsapp.com, the same issue persists.
+Narrator: it did trigger a lot of rebuilds
