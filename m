@@ -1,35 +1,33 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumBeta: 92.0.4515.40 -> 92.0.4515.51
-Date: Fri, 11 Jun 2021 09:45:37 +0000
-Message-ID: <126579.patch.558cb984de74@nixpkgs.nixlore.dev>
-In-Reply-To: <126579@nixpkgs.nixlore.dev>
-References: <126579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] act: 0.2.22 -> 0.2.23
+Date: Fri, 11 Jun 2021 09:46:04 +0000
+Message-ID: <126572.r681650653@nixpkgs.nixlore.dev>
+In-Reply-To: <126572@nixpkgs.nixlore.dev>
+References: <126572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126579/commits/558cb984de748cdf86f08c8bf5d410390d2503ec
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126572#pullrequestreview-681650653
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json         | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 5d888fc06495..a0d7024dde8e 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -18,9 +18,9 @@
-     }
-   },
-   "beta": {
--    "version": "92.0.4515.40",
--    "sha256": "1v0vmnzdqq7d2rqp1sam8nk7z20xg5l9lnlpqjxj30y8k37gzh8p",
--    "sha256bin64": "0i3plysx51n2gsm5vbf9666rz73pqbbns7v09wznbbncvw9zngrf",
-+    "version": "92.0.4515.51",
-+    "sha256": "0x9c5fy95wnri9z0s8pbwyq1lw684n7d70l1s2rp5yxh0snannxg",
-+    "sha256bin64": "036km5dp7asq5n86qx7c9119mdch7sl89lhq1ffss0f4mzcq42yd",
-     "deps": {
-       "gn": {
-         "version": "2021-05-07",
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/126572#issuecomment-859454252)
+- [x] all depending packages build
+- [ ] tested on x86_64
+
+```bash
+...ew/pr-126572]$ ./results/act/bin/act -h
+Run GitHub actions locally by specifying the event name (e.g. `push`) or an action name directly.
+
+Usage:
+  act [event name to run]
+If no event name passed, will default to "on: push" [flags]
+[...]
+```
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
