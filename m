@@ -1,33 +1,74 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] llvm_9: avoid aarch64 rebuilds introduced by b20716b4db3
-Date: Fri, 11 Jun 2021 00:58:57 +0000
-Message-ID: <126555.patch.0b89dfd360a8@nixpkgs.nixlore.dev>
-In-Reply-To: <126555@nixpkgs.nixlore.dev>
-References: <126555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] olm: 3.2.2 -> 3.2.4
+Date: Fri, 11 Jun 2021 01:05:42 +0000
+Message-ID: <126532.c859186389@nixpkgs.nixlore.dev>
+In-Reply-To: <126532@nixpkgs.nixlore.dev>
+References: <126532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126555/commits/0b89dfd360a80ad24f6ae4d8f08ab1f2476ccd29
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126532#issuecomment-859186389
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Due to a builder outage the aarch64-linux queue got long after all.
-x86_64-darwin build had failed before the change, so I just left it.
----
- pkgs/development/compilers/llvm/9/llvm.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 126532` at 660be4bf run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/compilers/llvm/9/llvm.nix b/pkgs/development/compilers/llvm/9/llvm.nix
-index afca35822a47..ce53d5f9b5bd 100644
---- a/pkgs/development/compilers/llvm/9/llvm.nix
-+++ b/pkgs/development/compilers/llvm/9/llvm.nix
-@@ -55,7 +55,7 @@ in stdenv.mkDerivation (rec {
- 
-   propagatedBuildInputs = [ ncurses zlib ];
- 
--  patches = [
-+  patches = stdenv.lib.optionals stdenv.isx86_64 [ # minimize rebuilds, for now at least
-     # Force a test to evaluate the saved benchmark for a CPU for which LLVM has
-     # an execution model. See NixOS/nixpkgs#119673.
-     ../exegesis-force-bdver2.patch
+  1 package failed to build:
+
+- mirage-im <https://gist.github.com/31bf9fcf7277c5129b0d2096f7fd45a5>
+
+  17 packages built successfully:
+
+- gomuks
+- matrix-commander
+- matrixcli
+- mautrix-signal
+- mautrix-whatsapp
+- mtxclient
+- neochat
+- nheko
+- opsdroid
+- pantalaimon
+- purple-matrix
+- python38Packages.matrix-nio
+- python38Packages.python-olm
+- python39Packages.matrix-nio
+- python39Packages.python-olm
+- weechatScripts.weechat-matrix
+- weechatScripts.weechat-matrix-bridge
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 126532` at 660be4bf run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- mirage-im <https://gist.github.com/de8d8a894a08e35522cb1d71c58f1858>
+
+  18 packages built successfully:
+
+- gomuks
+- matrix-commander
+- matrixcli
+- mautrix-signal
+- mautrix-whatsapp
+- mtxclient
+- neochat
+- nheko
+- olm
+- opsdroid
+- pantalaimon
+- purple-matrix
+- python38Packages.matrix-nio
+- python38Packages.python-olm
+- python39Packages.matrix-nio
+- python39Packages.python-olm
+- weechatScripts.weechat-matrix
+- weechatScripts.weechat-matrix-bridge
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
