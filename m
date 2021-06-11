@@ -1,28 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mudrii" <mudrii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vector: 0.13.1 -> 0.14.0
-Date: Fri, 11 Jun 2021 08:30:18 +0000
-Message-ID: <125655.rc649793417@nixpkgs.nixlore.dev>
-In-Reply-To: <125655.patch.60fd40902adf@nixpkgs.nixlore.dev>
-References: <125655@nixpkgs.nixlore.dev> <125655.patch.60fd40902adf@nixpkgs.nixlore.dev>
+Subject: Re: GCE image Segmentation fault during build for 21.05
+Date: Fri, 11 Jun 2021 09:17:32 +0000
+Message-ID: <125982.c859423385@nixpkgs.nixlore.dev>
+In-Reply-To: <125982@nixpkgs.nixlore.dev>
+References: <125982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125655#discussion_r649793417
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125982#issuecomment-859423385
+X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/vector/default.nix b/pkgs/tools/misc/vector/default.nix
-> @@ -2,42 +2,56 @@
-> [...]
-> -, rdkafka
-> -, tzdata
->  , coreutils
->  , CoreServices
-> -, features ? ([ "jemallocator" "rdkafka" "rdkafka/dynamic_linking" ]
-> -    ++ (lib.optional stdenv.targetPlatform.isUnix "unix")
-> -    ++ [ "sinks" "sources" "transforms" ])
-> +  # checkPhase requirement
+I try to build from diff branches with the same error
 
-```suggestion
+try to replicate as well step by step the script with the same error all info below.
 ```
+BUCKET_NAME=mudrii-nixos nixos/maintainers/scripts/gce/create-gce.sh 
+nixos/maintainers/scripts/gce/create-gce.sh: line 15: 116060 Segmentation fault      (core dumped) nix-build '<nixpkgs/nixos/lib/eval-config.nix>' -A config.system.build.googleComputeImage --arg modules "[ <nixpkgs/nixos/modules/virtualisation/google-compute-image.nix> ]" --argstr system x86_64-linux -o gce -j 10
+```
+```
+export BUCKET_NAME=mudrii-nixos
+export TIMESTAMP="$(date +%Y%m%d%H%M)"
+
+nix-build '<nixpkgs/nixos/lib/ev
+>    -A config.system.build.googleComputeImage \
+>    --arg modules "[ <nixpkgs/nixos/modules/virtualisation/google-compute-image.nix> ]" \
+>    --argstr system x86_64-linux \
+>    -o gce \
+>    -j 10
+Segmentation fault (core dumped)
+```
+Any help?
