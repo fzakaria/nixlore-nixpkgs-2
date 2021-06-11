@@ -1,18 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: builds.sr.ht doesn't work
-Date: Fri, 11 Jun 2021 19:00:07 +0000
-Message-ID: <126111.c859779961@nixpkgs.nixlore.dev>
-In-Reply-To: <126111@nixpkgs.nixlore.dev>
-References: <126111@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Firefox_shows_public_certificate_authorities_as_=E2=80=9Cno?= =?utf-8?q?t_recognized_by_Mozilla=E2=80=9D?=
+Date: Fri, 11 Jun 2021 19:03:41 +0000
+Message-ID: <126065.c859782153@nixpkgs.nixlore.dev>
+In-Reply-To: <126065@nixpkgs.nixlore.dev>
+References: <126065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126111#issuecomment-859779961
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126065#issuecomment-859782153
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@misuzu i got something building/working in a flake context...... it's ugly at the moment, but something does work under pure flake evaluation.
-https://github.com/tomberek/nixpkgs/tree/sourcehut-builds-qemu-image
-
-This is based off your qemu image branch.
+The issue with Firefox is solved by simply turning off p11-kit integration, it 100% undoes the change in https://github.com/NixOS/nixpkgs/pull/96763. So, yeah le'ts close this.
