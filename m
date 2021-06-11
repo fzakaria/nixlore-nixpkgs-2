@@ -1,15 +1,17 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] glibc: 2.32-35 -> 2.33-42
-Date: Fri, 11 Jun 2021 13:01:13 +0000
-Message-ID: <111616.c859565127@nixpkgs.nixlore.dev>
-In-Reply-To: <111616@nixpkgs.nixlore.dev>
-References: <111616@nixpkgs.nixlore.dev>
+Subject: Re: k3s doesn't work with unified cgroups and the docker runtime
+Date: Fri, 11 Jun 2021 15:29:16 +0000
+Message-ID: <111835.c859661420@nixpkgs.nixlore.dev>
+In-Reply-To: <111835@nixpkgs.nixlore.dev>
+References: <111835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111616#issuecomment-859565127
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/111835#issuecomment-859661420
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This needs to be updated for CVE-2021-33574.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-setup-kubernetes-k3d-on-nixos/13574/1
