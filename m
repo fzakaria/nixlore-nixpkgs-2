@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] popt: use upstream source; add homepage; adopt
-Date: Fri, 11 Jun 2021 02:00:38 +0000
-Message-ID: <126539.c859205654@nixpkgs.nixlore.dev>
-In-Reply-To: <126539@nixpkgs.nixlore.dev>
-References: <126539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron-mail: init at 4.12.2
+Date: Fri, 11 Jun 2021 02:09:34 +0000
+Message-ID: <126523.r681390717@nixpkgs.nixlore.dev>
+In-Reply-To: <126523@nixpkgs.nixlore.dev>
+References: <126523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126539#issuecomment-859205654
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126523#pullrequestreview-681390717
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-_sigh_, I guess the automatic merge failed.
+LGTM
