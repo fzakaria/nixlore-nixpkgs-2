@@ -1,43 +1,39 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] efont-unicode: init at 0.4.2
-Date: Fri, 11 Jun 2021 12:41:41 +0000
-Message-ID: <126593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add ncfavier
+Date: Fri, 11 Jun 2021 12:41:42 +0000
+Message-ID: <126593.patch.40f58ac5ab14@nixpkgs.nixlore.dev>
+In-Reply-To: <126593@nixpkgs.nixlore.dev>
+References: <126593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126593/commits/40f58ac5ab142be87cee54a761c96e38fae92a99
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Adds the [/efont/ Unicode](http://openlab.ring.gr.jp/efont/unicode/) bitmap font, with `.pcf.gz` and `.otb` files in the `out` output and `.bdf` files in the `bdf` output.
-
-Other bitmap font packages I looked at (`siji`, `tewi-font`, `dina-font`) seem to be called with
-```nix
-{ inherit (buildPackages.xorg) mkfontscale fonttosfnt; }
-```
-in `all-packages.nix`, what is that for? Should I do that as well? Why isn't `bdftopcf` included there?
-
-cc @rnhmjoj
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126593
-base-commit: d51b663e07bd64b586009b72946823fd4b449282
+ maintainers/maintainer-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 3dbc1902b71c..722841dc0aca 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7207,6 +7207,16 @@
+     githubId = 1386642;
+     name = "Noah Brenowitz";
+   };
++  ncfavier = {
++    email = "n@monade.li";
++    github = "ncfavier";
++    githubId = 4323933;
++    name = "Naïm Favier";
++    keys = [{
++      longkeyid = "rsa2048/0x49B07322580B7EE2";
++      fingerprint = "51A0 705E 7DD2 3CBC 5EAA  B43E 49B0 7322 580B 7EE2";
++    }];
++  };
+   nckx = {
+     email = "github@tobias.gr";
+     github = "nckx";
