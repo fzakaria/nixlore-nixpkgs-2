@@ -1,23 +1,19 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix obs-browser
-Date: Fri, 11 Jun 2021 15:21:35 +0000
-Message-ID: <126505.rc650065211@nixpkgs.nixlore.dev>
-In-Reply-To: <126505.rc650059798@nixpkgs.nixlore.dev>
-References: <126505@nixpkgs.nixlore.dev> <126505.rc650059798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sourcehut: automatically build and import qemu image for docker
+Date: Fri, 11 Jun 2021 15:48:30 +0000
+Message-ID: <126537.r681976621@nixpkgs.nixlore.dev>
+In-Reply-To: <126537@nixpkgs.nixlore.dev>
+References: <126537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126505#discussion_r650065211
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126537#pullrequestreview-681976621
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/default.nix b/pkgs/applications/video/obs-studio/default.nix
-> @@ -53,6 +53,14 @@ in mkDerivation rec {
->      fetchSubmodules = true;
->    };
->  
-> +  patches = [
-> +    # Lets obs-browser build against CEF 90.1.0+
+Approved.
 
-(marking as resolved as I don't expect any luck convincing them otherwise)
+Works as expected.
+
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>
