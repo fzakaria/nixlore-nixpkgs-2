@@ -1,28 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] github-to-sqlite: init at 2.8.2
-Date: Fri, 11 Jun 2021 08:33:42 +0000
-Message-ID: <126563.rc649795794@nixpkgs.nixlore.dev>
-In-Reply-To: <126563.patch.10994f48f403@nixpkgs.nixlore.dev>
-References: <126563@nixpkgs.nixlore.dev> <126563.patch.10994f48f403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rainloop: 1.14.0 -> 1.16.0
+Date: Fri, 11 Jun 2021 08:43:44 +0000
+Message-ID: <126571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126563#discussion_r649795794
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126571
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -2797,8 +2797,10 @@ in {
->  
->    github3_py = callPackage ../development/python-modules/github3_py { };
->  
-> -  github-webhook = callPackage ../development/python-modules/github-webhook { };
-> +  github-to-sqlite = callPackage ../development/python-modules/github-to-sqlite { };
->  
-> +  github-webhook = callPackage ../development/python-modules/github-webhook { };
-> +
+###### Motivation for this change
 
-```suggestion
+The current version broke with the last php update.
 
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126571
+base-commit: 2f44647294030a62e2d671094fc2eac404a7def8
