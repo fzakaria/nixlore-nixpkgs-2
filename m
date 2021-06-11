@@ -1,15 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] llvmPackages_12.compiler-rt: fix build on darwin
-Date: Fri, 11 Jun 2021 18:01:38 +0000
-Message-ID: <126613.c859749700@nixpkgs.nixlore.dev>
-In-Reply-To: <126613@nixpkgs.nixlore.dev>
-References: <126613@nixpkgs.nixlore.dev>
+Subject: Darwin xz is broken in unstable
+Date: Fri, 11 Jun 2021 18:10:14 +0000
+Message-ID: <126617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126613#issuecomment-859749700
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126617
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-/rebase staging-21.05
+`xz.x86_64-darwin` is now failing, and blocking the unstable channel
+
+https://hydra.nixos.org/build/145208114/nixlog/46
+
+cc @NixOS/darwin-maintainers @thefloweringash
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/126617
