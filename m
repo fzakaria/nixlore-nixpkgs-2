@@ -1,22 +1,35 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] webrtc-audio-processing: Enable RISC-V
-Date: Fri, 11 Jun 2021 19:13:36 +0000
-Message-ID: <126566.rc650212493@nixpkgs.nixlore.dev>
-In-Reply-To: <126566.rc649789018@nixpkgs.nixlore.dev>
-References: <126566@nixpkgs.nixlore.dev> <126566.rc649789018@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rhash: fix static build
+Date: Fri, 11 Jun 2021 19:24:43 +0000
+Message-ID: <126621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126566#discussion_r650212493
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126621
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/webrtc-audio-processing/default.nix b/pkgs/development/libraries/webrtc-audio-processing/default.nix
-> @@ -8,6 +8,8 @@ stdenv.mkDerivation rec {
->      sha256 = "1gsx7k77blfy171b6g3m0k0s0072v6jcawhmx1kjs9w5zlwdkzd0";
->    };
->  
-> +  patches = lib.optional stdenv.hostPlatform.isRiscV ./enable-riscv.patch;
+###### Motivation for this change
 
-Sure, let me apply it unconditionally. We cannot fetchpatch as we are shipping an ancient version of the package that cannot be updated yet (#112293). The proposed upstream patch does not apply as the file has been moved.
+This is an alternative implementation of #121483, which is able to be much simpler since it incorporates #126620.
+
+Draft until #126620 is merged.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126621
+base-commit: 8f3ead7190b97ce1f0458766105832d5a6e02dcf
