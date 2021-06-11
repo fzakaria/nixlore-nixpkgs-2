@@ -1,15 +1,17 @@
-From: "JamieMagee" <JamieMagee@users.noreply.github.com>
+From: "clefru" <clefru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plex-media-player is unable to initialize OpenGL
-Date: Thu, 10 Jun 2021 19:30:09 +0000
-Message-ID: <123173.c858958050@nixpkgs.nixlore.dev>
-In-Reply-To: <123173@nixpkgs.nixlore.dev>
-References: <123173@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oraclejdk*: use latest ffmpeg
+Date: Fri, 11 Jun 2021 07:19:57 +0000
+Message-ID: <123513.c859343581@nixpkgs.nixlore.dev>
+In-Reply-To: <123513@nixpkgs.nixlore.dev>
+References: <123513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123173#issuecomment-858958050
-X-GitHub-Login: JamieMagee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123513#issuecomment-859343581
+X-GitHub-Login: clefru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream have tagged a release https://github.com/plexinc/plex-media-player/releases/tag/v2.58.1-ae73e074
+Can we backport this to release-21.05? Adding the appropriate ["backport release-21.05"](https://github.com/NixOS/nixpkgs/labels/backport%20release-21.05) label should be enough now, thanks to the backport github action :).
+
+Thank you!
