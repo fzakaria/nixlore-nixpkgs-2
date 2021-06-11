@@ -1,80 +1,33 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] llvm_{11,12}: patch to fix a test on older CPUs
-Date: Fri, 11 Jun 2021 00:58:56 +0000
-Message-ID: <126555.patch.a2270a1307d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] llvm_9: avoid aarch64 rebuilds introduced by b20716b4db3
+Date: Fri, 11 Jun 2021 00:58:57 +0000
+Message-ID: <126555.patch.0b89dfd360a8@nixpkgs.nixlore.dev>
 In-Reply-To: <126555@nixpkgs.nixlore.dev>
 References: <126555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126555/commits/a2270a1307d255f591c2b48d8433b0ee3ba42437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126555/commits/0b89dfd360a80ad24f6ae4d8f08ab1f2476ccd29
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Taken from nixpkgs master commit ea306f6dfc.
-
-Right now they didn't build on x86_64-linux, blocking chromium:
-https://hydra.nixos.org/build/145472130#tabs-buildsteps
-We haven't encountered the issue on other platforms and 20.09
-isn't planned to live long, so let's not burden Hydra with more rebuilds
-than necessary.
+Due to a builder outage the aarch64-linux queue got long after all.
+x86_64-darwin build had failed before the change, so I just left it.
 ---
- pkgs/development/compilers/llvm/11/llvm.nix | 10 ++++++++++
- pkgs/development/compilers/llvm/12/llvm.nix | 10 ++++++++++
- 2 files changed, 20 insertions(+)
+ pkgs/development/compilers/llvm/9/llvm.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/11/llvm.nix b/pkgs/development/compilers/llvm/11/llvm.nix
-index 3f37cac078f9..2fa383fe4afd 100644
---- a/pkgs/development/compilers/llvm/11/llvm.nix
-+++ b/pkgs/development/compilers/llvm/11/llvm.nix
-@@ -1,5 +1,6 @@
- { stdenv
- , fetch
-+, fetchpatch
- , cmake
- , python3
- , libffi
-@@ -55,6 +56,15 @@ in stdenv.mkDerivation (rec {
+diff --git a/pkgs/development/compilers/llvm/9/llvm.nix b/pkgs/development/compilers/llvm/9/llvm.nix
+index afca35822a47..ce53d5f9b5bd 100644
+--- a/pkgs/development/compilers/llvm/9/llvm.nix
++++ b/pkgs/development/compilers/llvm/9/llvm.nix
+@@ -55,7 +55,7 @@ in stdenv.mkDerivation (rec {
  
    propagatedBuildInputs = [ ncurses zlib ];
  
-+  patches = with stdenv; lib.optional (isLinux && isx86_64) # minimize rebuilds, for now at least
-+    # On older CPUs (e.g. Hydra/wendy) we'd be getting an error in this test.
-+    (fetchpatch {
-+      name = "uops-CMOV16rm-noreg.diff";
-+      url = "https://github.com/llvm/llvm-project/commit/9e9f991ac033.diff";
-+      sha256 = "sha256:12s8vr6ibri8b48h2z38f3afhwam10arfiqfy4yg37bmc054p5hi";
-+      stripLen = 1;
-+    });
-+
-   postPatch = optionalString stdenv.isDarwin ''
-     substituteInPlace cmake/modules/AddLLVM.cmake \
-       --replace 'set(_install_name_dir INSTALL_NAME_DIR "@rpath")' "set(_install_name_dir)" \
-diff --git a/pkgs/development/compilers/llvm/12/llvm.nix b/pkgs/development/compilers/llvm/12/llvm.nix
-index 351b5b879404..c5d46dc24efc 100644
---- a/pkgs/development/compilers/llvm/12/llvm.nix
-+++ b/pkgs/development/compilers/llvm/12/llvm.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv
- , fetch
-+, fetchpatch
- , cmake
- , python3
- , libffi
-@@ -55,6 +56,15 @@ in stdenv.mkDerivation (rec {
- 
-   propagatedBuildInputs = [ ncurses zlib ];
- 
-+  patches = with stdenv; lib.optional (isLinux && isx86_64) # minimize rebuilds, for now at least
-+    # On older CPUs (e.g. Hydra/wendy) we'd be getting an error in this test.
-+    (fetchpatch {
-+      name = "uops-CMOV16rm-noreg.diff";
-+      url = "https://github.com/llvm/llvm-project/commit/9e9f991ac033.diff";
-+      sha256 = "sha256:12s8vr6ibri8b48h2z38f3afhwam10arfiqfy4yg37bmc054p5hi";
-+      stripLen = 1;
-+    });
-+
-   postPatch = optionalString stdenv.isDarwin ''
-     substituteInPlace cmake/modules/AddLLVM.cmake \
-       --replace 'set(_install_name_dir INSTALL_NAME_DIR "@rpath")' "set(_install_name_dir)" \
+-  patches = [
++  patches = stdenv.lib.optionals stdenv.isx86_64 [ # minimize rebuilds, for now at least
+     # Force a test to evaluate the saved benchmark for a CPU for which LLVM has
+     # an execution model. See NixOS/nixpkgs#119673.
+     ../exegesis-force-bdver2.patch
