@@ -1,15 +1,22 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "musfay" <musfay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] efont-unicode: init at 0.4.2
-Date: Fri, 11 Jun 2021 19:42:11 +0000
-Message-ID: <126593.c859800614@nixpkgs.nixlore.dev>
-In-Reply-To: <126593@nixpkgs.nixlore.dev>
-References: <126593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.thunar: depends on pcre
+Date: Fri, 11 Jun 2021 19:51:50 +0000
+Message-ID: <126622.c859812966@nixpkgs.nixlore.dev>
+In-Reply-To: <126622@nixpkgs.nixlore.dev>
+References: <126622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126593#issuecomment-859800614
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126622#issuecomment-859812966
+X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right, well, it looks a bit arbitrary (and confusing) to pull in xorg to me. I'd prefer the explicit passing of the xorg attribute (even if it requires the `buildPackages`), but it's ok.
+Result of `nixpkgs-review pr 126622` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- xfce.thunar (xfce.thunar-bare ,xfce.thunar-build ,xfce.thunarx-2-dev)
+- xfce.thunar-archive-plugin
+- xfce.thunar-dropbox-plugin
+- xfce.xfdesktop
