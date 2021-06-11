@@ -1,39 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib: etc
-Date: Fri, 11 Jun 2021 12:49:42 +0000
-Message-ID: <113661.c859558335@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jun 2021 13:05:23 +0000
+Message-ID: <113661.c859567880@nixpkgs.nixlore.dev>
 In-Reply-To: <113661@nixpkgs.nixlore.dev>
 References: <113661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113661#issuecomment-859558335
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113661#issuecomment-859567880
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ```
->   defaultVersion = with versions; switch [ coq.coq-version ssreflect.version ] [
->       { cases = [ "8.13" preds.true  ]; out = "1.5.0"; }
->       { cases = [ "8.12" preds.true  ]; out = "1.4.0"; }
-> ```
-
-For comparison, the full snippet with `if` would be:
-
-```nix
-{
-  defaultVersion = with versions;
-     /**/ if coq.coq-version == "8.13" then "1.5.0"
-     else if coq.coq-version == "8.12" then "1.4.0"
-     else if coq.coq-version == "8.11" then "1.3.2"
-     else if coq.coq-version == "8.10" then "1.2.1"
-     else if coq.coq-version == "8.9" then "1.1.0"
-     else if coq.coq-version == "8.8" then "20190311"
-     else if coq.coq-version == "8.7" && isLe "1.8" ssreflect.version then "1.0.0"
-     else if coq.coq-version == "8.6" then "20171102"
-     else if coq.coq-version == "8.5" then "20170512"
-     else null;
-}
-```
-
-I think arguing over which of those is better won't really lead to any outcome. I do think that the editability of `coqPackages` would suffer without `switch`.
+I do not intend to remove the use of `switch` from the code in `coqPackages`. As one of the people editing/reviewing `coqPackages` probably the most these days, I could not live without it anymore, I find it way easier to write, read and maintain, so that I can see potential problems in a single look. I think the question here is more about making it available more broadly or not. I sincerley hoped this would be the case, since for me it was akin to making fixpoints by hand vs using combinators, but I can also understand the potential drawbacks in endorsing it. Could I suggest opening some sort of staging area for functions like this which still need some more insight wrt their general adoption?
