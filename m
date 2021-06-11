@@ -1,117 +1,21 @@
-From: "neumantm" <neumantm@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: firefox on nixos-21-05: Tabs immediatly crash
-Date: Fri, 11 Jun 2021 14:27:53 +0000
-Message-ID: <126602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/manual: update documentation on Qt themes
+Date: Fri, 11 Jun 2021 14:28:09 +0000
+Message-ID: <126603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126602
-X-GitHub-Login: neumantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126603
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-After upgrading to nixos-21-05 I have the following problem:
-When I start firefox it starts but each tab I open immediately crashes.
-I tried with a completely fresh profile, so no plugins or custom settings interfere: Same problem
-The only thing I found to work is the Troubleshoot Mode of firefox.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Update to current nixos-21-05
-2. Install firefox:
-```
-environment.systemPackages = with pkgs; [
-    # Browsers
-    chromium
-    firefox
-    ...
-]
- ```
-3. Start firefox
-4. Open a tab with any URL/searchterm/even an empty tab
+The `qt5.qtbase.gtk` output was removed [a long time ago](https://github.com/qt/qtbase/commit/899a815414e95da8d9429a4a4f4d7094e49cfc55). Hint at the `qt5` options instead.
 
-**Expected behavior**
-The tab should not crash
-
-**Screenshots**
-![image](https://user-images.githubusercontent.com/27770422/121701373-1e48df80-cad1-11eb-83fb-3f7d5f3c95e6.png)
-
-**Additional context**
-Output when starting firefox from terminal:
-```
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-IPDL protocol error: Error deserializing 'SharedMemoryHandle[]'
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-IPDL protocol error: Error deserializing 'SharedMemoryHandle[]'
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-IPDL protocol error: Error deserializing 'SharedMemoryHandle[]'
-JavaScript warning: resource://gre/modules/Troubleshoot.jsm, line 692: WebGL context was lost.
-JavaScript warning: resource://gre/modules/Troubleshoot.jsm, line 692: WebGL context was lost.
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-[Parent 5897, Main Thread] WARNING: Too many file descriptors for one message!: file /build/firefox-89.0/ipc/chromium/src/chrome/common/ipc_message_utils.h:414
-IPDL protocol error: Error deserializing 'SharedMemoryHandle[]'
-...
-```
-
-**Notify maintainers**
-@lovesegfault 
-@mweinelt 
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.42, NixOS, 21.05.906.cedcf2565c6 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(root): `"nixos-21.05.906.cedcf2565c6, nixos-unstable-21.11pre294109.fbfb79400a0"`
- - channels(tim): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+cc @worldofpeace
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/126602
+GitHub: https://github.com/NixOS/nixpkgs/pull/126603
+base-commit: 5a409e8d4a12214a5b9c3466d01f49c46adbc2e6
