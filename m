@@ -1,70 +1,35 @@
-From: "Zane van Iperen" <zane@zanevaniperen.com>
+From: "polygon" <polygon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tini: don't explicitly depend on glibc
-Date: Fri, 11 Jun 2021 08:14:23 +0000
-Message-ID: <126568.patch.9c40b6f375f0@nixpkgs.nixlore.dev>
-In-Reply-To: <126568@nixpkgs.nixlore.dev>
-References: <126568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Flowblade
+Date: Fri, 11 Jun 2021 08:17:43 +0000
+Message-ID: <126569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126568/commits/9c40b6f375f0ab2220b4c3717671fa5ebc023044
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126569
+X-GitHub-Login: polygon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Fixes pkgsStatic.tini build.
-* Use postPatch instead of patchPhase
-* Moves glibc dependency into docker.docker-tini
----
- pkgs/applications/virtualization/docker/default.nix | 6 ++++--
- pkgs/applications/virtualization/tini/default.nix   | 5 ++---
- 2 files changed, 6 insertions(+), 5 deletions(-)
+Multitrack Non-Linear Video Editor
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index bec51af81aca..ee7c4d6bcfad 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -11,7 +11,7 @@ rec {
-       , tiniRev, tiniSha256, buildxSupport ? false
-       # package dependencies
-       , stdenv, fetchFromGitHub, buildGoPackage
--      , makeWrapper, installShellFiles, pkg-config
-+      , makeWrapper, installShellFiles, pkg-config, glibc
-       , go-md2man, go, containerd, runc, docker-proxy, tini, libtool
-       , sqlite, iproute2, lvm2, systemd, docker-buildx
-       , btrfs-progs, iptables, e2fsprogs, xz, util-linux, xfsprogs, git
-@@ -56,7 +56,9 @@ rec {
-       };
- 
-       # Do not remove static from make files as we want a static binary
--      patchPhase = "";
-+      postPatch = "";
-+
-+      buildInputs = [ glibc glibc.static ];
- 
-       NIX_CFLAGS_COMPILE = "-DMINIMAL=ON";
-     });
-diff --git a/pkgs/applications/virtualization/tini/default.nix b/pkgs/applications/virtualization/tini/default.nix
-index dd7bcb19978c..76668301c6bb 100644
---- a/pkgs/applications/virtualization/tini/default.nix
-+++ b/pkgs/applications/virtualization/tini/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, glibc }:
-+{ lib, stdenv, fetchFromGitHub, cmake }:
- 
- stdenv.mkDerivation rec {
-   version = "0.19.0";
-@@ -11,12 +11,11 @@ stdenv.mkDerivation rec {
-     sha256 ="1hnnvjydg7gi5gx6nibjjdnfipblh84qcpajc08nvr44rkzswck4";
-   };
- 
--  patchPhase = "sed -i /tini-static/d CMakeLists.txt";
-+  postPatch = "sed -i /tini-static/d CMakeLists.txt";
- 
-   NIX_CFLAGS_COMPILE = "-DPR_SET_CHILD_SUBREAPER=36 -DPR_GET_CHILD_SUBREAPER=37";
- 
-   nativeBuildInputs = [ cmake ];
--  buildInputs = [ glibc glibc.static ];
- 
-   meta = with lib; {
-     description = "A tiny but valid init for containers";
+Seems to run well. I created a simple project with some clips, done some editing, and rendered it out. All of that worked flawlessly.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126569
+base-commit: 58fbce466b0172a03f519dccda6e3acbe0f61aa6
