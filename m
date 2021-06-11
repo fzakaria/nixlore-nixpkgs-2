@@ -1,39 +1,54 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.xknx: 0.18.4 -> 0.18.5
-Date: Fri, 11 Jun 2021 20:31:58 +0000
-Message-ID: <126624.patch.c44b89c0818c@nixpkgs.nixlore.dev>
-In-Reply-To: <126624@nixpkgs.nixlore.dev>
-References: <126624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.thunar: depends on pcre
+Date: Fri, 11 Jun 2021 20:34:27 +0000
+Message-ID: <126622.c859897181@nixpkgs.nixlore.dev>
+In-Reply-To: <126622@nixpkgs.nixlore.dev>
+References: <126622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126624/commits/c44b89c0818c7de39a1b6f43b7e77e73719c5e90
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126622#issuecomment-859897181
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/xknx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 126622` at 81e6e2fd run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
-index a7f5b1115c13..b5c5f437d282 100644
---- a/pkgs/development/python-modules/xknx/default.nix
-+++ b/pkgs/development/python-modules/xknx/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage rec {
-   pname = "xknx";
--  version = "0.18.4";
-+  version = "0.18.5";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "XKNX";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-gKt3VDPsHjd3QNqD63MY0Pe+eLR3YmKidoAE5lbqCZQ=";
-+    sha256 = "sha256-hvLfcrN1NFKM2YezvMLSTNZtwpThEnT7eRUnVzbrK0Q=";
-   };
- 
-   propagatedBuildInputs = [
+  4 packages built successfully:
+
+- xfce.thunar (xfce.thunar-bare ,xfce.thunar-build ,xfce.thunarx-2-dev)
+- xfce.thunar-archive-plugin
+- xfce.thunar-dropbox-plugin
+- xfce.xfdesktop
+
+  2 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near lib/attrsets.nix:366:7:
+```
+    |
+366 |       value = f name (catAttrs name sets);
+    |       ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/desktops/xfce/core/thunar/default.nix:48:5:
+```
+   |
+48 |     ./thunarx_plugins_directory.patch
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 126622` at 81e6e2fd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- xfce.thunar (xfce.thunar-bare ,xfce.thunar-build ,xfce.thunarx-2-dev)
+- xfce.thunar-archive-plugin
+- xfce.thunar-dropbox-plugin
+- xfce.xfdesktop
