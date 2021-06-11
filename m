@@ -1,13 +1,13 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] sd-image-riscv64-qemu: init
-Date: Fri, 11 Jun 2021 23:33:12 +0000
-Message-ID: <125451.rc650310037@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jun 2021 23:43:01 +0000
+Message-ID: <125451.rc650312021@nixpkgs.nixlore.dev>
 In-Reply-To: <125451.rc650186668@nixpkgs.nixlore.dev>
 References: <125451@nixpkgs.nixlore.dev> <125451.rc650186668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125451#discussion_r650310037
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125451#discussion_r650312021
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        '';
 > +      };
 
-Sounds good.
+Ok, reworded a little bit and pushed the new commits.
