@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "timbertson" <timbertson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Kernels 2021-06-10
-Date: Fri, 11 Jun 2021 11:50:19 +0000
-Message-ID: <126540.merged.1623412219@nixpkgs.nixlore.dev>
-In-Reply-To: <126540@nixpkgs.nixlore.dev>
-References: <126540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gup: 0.7.0 -> 0.8.0
+Date: Fri, 11 Jun 2021 11:50:24 +0000
+Message-ID: <126059.rc649915276@nixpkgs.nixlore.dev>
+In-Reply-To: <126059.rc647550279@nixpkgs.nixlore.dev>
+References: <126059@nixpkgs.nixlore.dev> <126059.rc647550279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126540
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126059#discussion_r649915276
+X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fd7f210a1f750fe1cdda18c05553d0f76e64b47.
+> diff --git a/pkgs/development/tools/build-managers/gup/default.nix b/pkgs/development/tools/build-managers/gup/default.nix
+> @@ -18,20 +18,23 @@ stdenv.mkDerivation rec {
+> [...]
+> +        --replace-attr version \
+> +        --set owner timbertson \
+> +        --set repo gup \
+> +        --set type fetchFromGitHub \
+> +        --set rev 'version-{version}' \
+> +        --modify-nix default.nix
+> +    ''
+> +  ];
+
+That sounds good, this update script is creaking at the seams. But that will need more work I'm afraid
