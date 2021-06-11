@@ -1,30 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] github-to-sqlite: init at 2.8.2
-Date: Fri, 11 Jun 2021 08:26:42 +0000
-Message-ID: <126563.rc649790935@nixpkgs.nixlore.dev>
-In-Reply-To: <126563.patch.175a9228c615@nixpkgs.nixlore.dev>
-References: <126563@nixpkgs.nixlore.dev> <126563.patch.175a9228c615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radare2: 5.3.0 -> 5.3.1
+Date: Fri, 11 Jun 2021 08:30:43 +0000
+Message-ID: <126562.merged.1623400243@nixpkgs.nixlore.dev>
+In-Reply-To: <126562@nixpkgs.nixlore.dev>
+References: <126562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126563#discussion_r649790935
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126562
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/github-to-sqlite/default.nix b/pkgs/development/python-modules/github-to-sqlite/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "Save data from GitHub to a SQLite database";
-> +    homepage = "https://github.com/dogsheep/github-to-sqlite";
-> +    license = licenses.asl20;
-> +    maintainers = with maintainers; [ sarcasticadmin ];
-> +  };
-> +
-> +}
-
-```suggestion
-  };
-}
-```
+Merged into master as 29d5b177af78dccbe1d8ff8cf6212973aeef2f23.
