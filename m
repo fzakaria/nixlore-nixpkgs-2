@@ -1,35 +1,33 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tqdm: Disable pandas on RISC-V
-Date: Fri, 11 Jun 2021 05:22:12 +0000
-Message-ID: <126561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tqdm: Disable pandas on RISC-V
+Date: Fri, 11 Jun 2021 05:22:13 +0000
+Message-ID: <126561.patch.beb3446a1b30@nixpkgs.nixlore.dev>
+In-Reply-To: <126561@nixpkgs.nixlore.dev>
+References: <126561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126561/commits/beb3446a1b30319b1c3afe28087f86a97b0b4da4
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Trivial patch to disable the pandas check input on RISC-V.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126561
-base-commit: 0b37436b8d608ef3cac5e989290a771063b2d403
+ pkgs/development/python-modules/tqdm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/tqdm/default.nix b/pkgs/development/python-modules/tqdm/default.nix
+index b941727189ea..fe16fb6ddecc 100644
+--- a/pkgs/development/python-modules/tqdm/default.nix
++++ b/pkgs/development/python-modules/tqdm/default.nix
+@@ -34,8 +34,8 @@ buildPythonPackage rec {
+     rich
+     tkinter
+   ] ++
+-    # pandas is not supported on i686
+-    lib.optional (!stdenv.isi686) pandas;
++    # pandas is not supported on i686 or risc-v
++    lib.optional (!stdenv.isi686 && !stdenv.hostPlatform.isRiscV) pandas;
+ 
+   # Remove performance testing.
+   # Too sensitive for on Hydra.
