@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "srid" <srid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libubox, ubus, uci, netifd: update
-Date: Thu, 10 Jun 2021 07:32:51 +0000
-Message-ID: <121543.merged.1623310371@nixpkgs.nixlore.dev>
-In-Reply-To: <121543@nixpkgs.nixlore.dev>
-References: <121543@nixpkgs.nixlore.dev>
+Subject: Re: WindiCSS
+Date: Fri, 11 Jun 2021 22:50:11 +0000
+Message-ID: <121193.c859945659@nixpkgs.nixlore.dev>
+In-Reply-To: <121193@nixpkgs.nixlore.dev>
+References: <121193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121543
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/121193#issuecomment-859945659
+X-GitHub-Login: srid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f16549ccfcc896af2c7041e474c8fb55b1218bf.
+Related: https://github.com/tw-in-js/twind-cli
