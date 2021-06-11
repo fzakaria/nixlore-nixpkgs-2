@@ -1,25 +1,18 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apacheHttpd: 2.4.47 -> 2.4.48
-Date: Fri, 11 Jun 2021 00:21:58 +0000
-Message-ID: <126422.c859172172@nixpkgs.nixlore.dev>
-In-Reply-To: <126422@nixpkgs.nixlore.dev>
-References: <126422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] apacheHttpd: 2.4.47 -> 2.4.48
+Date: Fri, 11 Jun 2021 00:22:06 +0000
+Message-ID: <126553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126422#issuecomment-859172172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126553
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-20.09`, because it was unable to cherry-pick the commit(s).
+# Description
+Backport of #126422 to `release-21.05`.
 
-Please cherry-pick the changes locally:
-```bash
-git fetch origin release-20.09
-git worktree add -d .worktree/backport-126422-to-release-20.09 origin/release-20.09
-cd .worktree/backport-126422-to-release-20.09
-git checkout -b backport-126422-to-release-20.09
-ancref=$(git merge-base 0d977fbddb0cdef97b4e97e9c8f04820363c9ff3 8da3370dbd62379bbc14fc57ba04a10f7456690f)
-git cherry-pick -x $ancref..8da3370dbd62379bbc14fc57ba04a10f7456690f
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126553
+base-commit: 231132170902a5d36c8b2f7447528496ee616e6e
