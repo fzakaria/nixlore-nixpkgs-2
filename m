@@ -1,52 +1,61 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "andyrichardson" <andyrichardson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 8.0.0 -> 8.0.1
-Date: Fri, 11 Jun 2021 10:03:21 +0000
-Message-ID: <126577.c859466014@nixpkgs.nixlore.dev>
-In-Reply-To: <126577@nixpkgs.nixlore.dev>
-References: <126577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Add parsec gaming (desktop streaming)
+Date: Fri, 11 Jun 2021 10:05:35 +0000
+Message-ID: <126581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126577#issuecomment-859466014
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126581
+X-GitHub-Login: andyrichardson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126577` at df6d55ce run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+# About
 
-  1 package built successfully:
+**Not currently working**. Could use some help here!
 
-- grafana
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`agpl3` is a deprecated license, please check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/servers/monitoring/grafana/default.nix:55:5:
+I found some dependent libraries from unpacking the deb file (control file)
 ```
-   |
-55 |     license = licenses.agpl3;
-   |     ^
+Source: no
+Package: parsec
+Maintainer: Parsec <founders@parsec.tv>
+Section: misc
+Priority: optional
+Standards-Version: 3.9.8
+Architecture: amd64
+Description: Simple, low-latency game streaming.
+Homepage: http://parsecgaming.com/
+Depends: libc6 (>= 2.17),
+  libgcc1 (>= 1:3.0),
+  libgl1-mesa-glx | libgl1,
+  libsm6,
+  libstdc++6 (>= 5.2),
+  libx11-6,
+  libxxf86vm1
+Version: 150-28
 ```
---------
+Parsec also [document the libraries required](https://support.parsec.app/hc/en-us/articles/115003477771-Using-Parsec-With-other-Linux-Distros) for use on other distributions.
 
-Result of `nixpkgs-review pr 126577` at df6d55ce run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I've tried using `patchelf` to get this to work. Doing so fixed any "file not found" errors but I'm immediately getting an exit code `2` when running
 
-  1 package built successfully:
+###### Motivation for this change
 
-- grafana
+###### Things done
 
-  1 suggestion:
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`agpl3` is a deprecated license, please check if project uses `agpl3Plus` or `agpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/servers/monitoring/grafana/default.nix:55:5:
-```
-   |
-55 |     license = licenses.agpl3;
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126581
+base-commit: 33968c426b1c91e8a330540c8b430c04df9cd818
