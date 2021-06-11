@@ -1,35 +1,43 @@
-From: "jeffa5" <jeffa5@users.noreply.github.com>
+From: "Andrew Jeffery" <dev@jeffas.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tectonic: 0.4.1 -> 0.5.2
-Date: Fri, 11 Jun 2021 12:27:49 +0000
-Message-ID: <126592@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tectonic: 0.4.1 -> 0.5.2
+Date: Fri, 11 Jun 2021 12:27:50 +0000
+Message-ID: <126592.patch.c5a63ebf394e@nixpkgs.nixlore.dev>
+In-Reply-To: <126592@nixpkgs.nixlore.dev>
+References: <126592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126592
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126592/commits/c5a63ebf394ecc7c81c0c7e1a88508721958355a
 X-GitHub-Login: jeffa5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-New release of tectonic https://github.com/tectonic-typesetting/tectonic/releases/tag/tectonic%400.5.2
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126592
-base-commit: 8abb6b4488e75203a9b20fbe286e53ee2582c026
+ pkgs/tools/typesetting/tectonic/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/typesetting/tectonic/default.nix b/pkgs/tools/typesetting/tectonic/default.nix
+index ba722837026d..dd92477d1739 100644
+--- a/pkgs/tools/typesetting/tectonic/default.nix
++++ b/pkgs/tools/typesetting/tectonic/default.nix
+@@ -3,16 +3,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "tectonic";
+-  version = "0.4.1";
++  version = "0.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "tectonic-typesetting";
+     repo = "tectonic";
+     rev = "tectonic@${version}";
+-    sha256 = "sha256-XQ3KRM12X80JPFMnQs//8ZJEv+AV1sr3BH0Nw/PH0HQ=";
++    fetchSubmodules = true;
++    sha256 = "sha256-JQ78N+cfk1D6xZixoUvYiLP6ZwovBn/ro1CZoutBwp8=";
+   };
+ 
+-  cargoSha256 = "sha256-930tFAKMCmTFS9faIWLSVtWN/gAA9UAUMuRo61XISYA=";
++  cargoSha256 = "sha256-disJme0UM6U+yWjGsPya0xDvW6iQsipqMkEALeJ99xU=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
