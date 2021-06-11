@@ -1,33 +1,31 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] x2goserver: fix rename whole module
-Date: Fri, 11 Jun 2021 07:08:08 +0000
-Message-ID: <126564@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x2goserver: fix rename whole module
+Date: Fri, 11 Jun 2021 07:08:09 +0000
+Message-ID: <126564.patch.3f062397a599@nixpkgs.nixlore.dev>
+In-Reply-To: <126564@nixpkgs.nixlore.dev>
+References: <126564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126564/commits/3f062397a5998a838fe61347b394bc199dffe96a
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126564
-base-commit: 86a80807d8d7051c63ab2b9d7f630abe066468b1
+ nixos/modules/services/networking/x2goserver.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/networking/x2goserver.nix b/nixos/modules/services/networking/x2goserver.nix
+index 6d6151f0f4be..48020fc1ceca 100644
+--- a/nixos/modules/services/networking/x2goserver.nix
++++ b/nixos/modules/services/networking/x2goserver.nix
+@@ -18,7 +18,7 @@ let
+ 
+ in {
+   imports = [
+-    (mkAliasOptionModule [ "programs" "x2goserver" "enable" ] [ "services" "x2goserver" "enable" ])
++    (mkRenamedOptionModule [ "programs" "x2goserver" ] [ "services" "x2goserver" ])
+   ];
+ 
+   options.services.x2goserver = {
