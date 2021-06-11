@@ -1,19 +1,24 @@
-From: "guserav" <guserav@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] horizon-eda: 1.4.0 -> 2.0.0
-Date: Fri, 11 Jun 2021 22:09:29 +0000
-Message-ID: <125391.r682244404@nixpkgs.nixlore.dev>
-In-Reply-To: <125391@nixpkgs.nixlore.dev>
-References: <125391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyflic: init at 2.0.3
+Date: Fri, 11 Jun 2021 22:09:45 +0000
+Message-ID: <125516.r682244488@nixpkgs.nixlore.dev>
+In-Reply-To: <125516@nixpkgs.nixlore.dev>
+References: <125516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125391#pullrequestreview-682244404
-X-GitHub-Login: guserav
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125516#pullrequestreview-682244488
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks!
+LGTM
 
-Reviewed-by: guserav <guserav@users.noreply.github.com>
+Result of nixpkgs-review pr 125516 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+
+- python38Packages.pyflic
+- python39Packages.pyflic
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
