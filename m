@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "gares" <gares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/gnome: document GIO modules
-Date: Fri, 11 Jun 2021 12:09:54 +0000
-Message-ID: <126591.c859536244@nixpkgs.nixlore.dev>
-In-Reply-To: <126591@nixpkgs.nixlore.dev>
-References: <126591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coq-elpi: 1.10.1 -> 1.10.2
+Date: Fri, 11 Jun 2021 12:22:49 +0000
+Message-ID: <126587.c859543443@nixpkgs.nixlore.dev>
+In-Reply-To: <126587@nixpkgs.nixlore.dev>
+References: <126587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126591#issuecomment-859536244
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126587#issuecomment-859543443
+X-GitHub-Login: gares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![rendered](https://user-images.githubusercontent.com/705123/121684206-ad98c780-cabe-11eb-9320-5a1d941966ab.png)
+@GrahamcOfBorg build coqPackages_8_13.coq-elpi coqPackages_8_13.hierarchy-builder
