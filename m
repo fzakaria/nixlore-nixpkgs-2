@@ -1,22 +1,19 @@
-From: "wamserma" <wamserma@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.selectors34: drop
-Date: Thu, 10 Jun 2021 22:05:52 +0000
-Message-ID: <124897.rc649563170@nixpkgs.nixlore.dev>
-In-Reply-To: <124897.rc642867605@nixpkgs.nixlore.dev>
-References: <124897@nixpkgs.nixlore.dev> <124897.rc642867605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] .github/workflows/dispatch.yml: add slash-command-dispatch
+Date: Fri, 11 Jun 2021 07:12:27 +0000
+Message-ID: <124560.c859338593@nixpkgs.nixlore.dev>
+In-Reply-To: <124560@nixpkgs.nixlore.dev>
+References: <124560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124897#discussion_r649563170
-X-GitHub-Login: wamserma
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124560#issuecomment-859338593
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -7535,8 +7535,6 @@ in {
->  
->    selectors2 = callPackage ../development/python-modules/selectors2 { };
->  
-> -  selectors34 = callPackage ../development/python-modules/selectors34 { };
+> > I plan to review this
+> 
+> I didn't ask for a review (at this stage), I just wanted a response about the token.
 
-all throws seems to live in python-packages.nix, so I put mine there, too.
+Did you close the PR because you did not got feedback timely?
