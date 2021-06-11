@@ -1,67 +1,35 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libproxy: Make JavaScript optional
-Date: Fri, 11 Jun 2021 03:25:46 +0000
-Message-ID: <126558.patch.0f236088eefc@nixpkgs.nixlore.dev>
-In-Reply-To: <126558@nixpkgs.nixlore.dev>
-References: <126558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackage: Use LLVM 11 for RISC-V
+Date: Fri, 11 Jun 2021 03:40:51 +0000
+Message-ID: <126559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126558/commits/0f236088eefcfa7c9a968c8d2c02db50c42ed89f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126559
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libproxy/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libproxy/default.nix b/pkgs/development/libraries/libproxy/default.nix
-index afe5b8dde132..c5d6bc4612f3 100644
---- a/pkgs/development/libraries/libproxy/default.nix
-+++ b/pkgs/development/libraries/libproxy/default.nix
-@@ -5,6 +5,7 @@
- , zlib
- , dbus
- , networkmanager
-+, enableJavaScript ? stdenv.isDarwin || lib.meta.availableOn stdenv.hostPlatform spidermonkey_68
- , spidermonkey_68
- , pcre
- , gsettings-desktop-schemas
-@@ -16,7 +17,9 @@
- , JavaScriptCore
- }:
- 
--stdenv.mkDerivation rec {
-+let
-+  jsRuntime = if stdenv.hostPlatform.isDarwin then JavaScriptCore else spidermonkey_68;
-+in stdenv.mkDerivation rec {
-   pname = "libproxy";
-   version = "0.4.17";
- 
-@@ -39,22 +42,21 @@ stdenv.mkDerivation rec {
-     pcre
-     python3
-     zlib
-+  ] ++ lib.optionals enableJavaScript [
-+    jsRuntime
-   ] ++ (if stdenv.hostPlatform.isDarwin then [
-     SystemConfiguration
-     CoreFoundation
--    JavaScriptCore
-   ] else [
-     glib
--    spidermonkey_68
-     dbus
-     networkmanager
-   ]);
- 
-   cmakeFlags = [
--    "-DWITH_MOZJS=ON"
-     "-DWITH_PYTHON2=OFF"
-     "-DPYTHON3_SITEPKG_DIR=${placeholder "py3"}/${python3.sitePackages}"
--  ];
-+  ] ++ lib.optional (enableJavaScript && !stdenv.hostPlatform.isDarwin) "-DWITH_MOZJS=ON";
- 
-   postFixup = lib.optionalString stdenv.isLinux ''
-     # config_gnome3 uses the helper to find GNOME proxy settings
+A follow-up to #125132. It appears that LLVM 9 has several issues on RISC-V (e.g., [this](https://reviews.llvm.org/D69003)) which are only fixed in later releases. Let's use 11 to match `llvmPackages_latest` at the moment.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126559
+base-commit: e14843556cb4ed2286c6752a32abf85beec0e19c
