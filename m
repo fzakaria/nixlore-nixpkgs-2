@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] sd-image-riscv64-qemu: init
-Date: Fri, 11 Jun 2021 07:02:33 +0000
-Message-ID: <125451.rc649739042@nixpkgs.nixlore.dev>
-In-Reply-To: <125451.patch.d7cdd09ad26b@nixpkgs.nixlore.dev>
-References: <125451@nixpkgs.nixlore.dev> <125451.patch.d7cdd09ad26b@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jun 2021 07:17:01 +0000
+Message-ID: <125451.rc649747306@nixpkgs.nixlore.dev>
+In-Reply-To: <125451.rc649739042@nixpkgs.nixlore.dev>
+References: <125451@nixpkgs.nixlore.dev> <125451.rc649739042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125451#discussion_r649739042
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125451#discussion_r649747306
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    ++ lib.optionals (!platform.isAarch64 && !platform.isAarch32) [ # not sure where else they're missing
 > +    ++ lib.optionals (!platform.isAarch64 && !platform.isAarch32 && !platform.isRiscV) [ # not sure where else they're missing
 
-Could be even inverted to be only included on x86/x86_64?
+Good call. Updated the commit.
