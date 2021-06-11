@@ -1,15 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glibc: 2.32-46 -> 2.32-48
-Date: Fri, 11 Jun 2021 12:42:34 +0000
-Message-ID: <126551.c859554438@nixpkgs.nixlore.dev>
-In-Reply-To: <126551@nixpkgs.nixlore.dev>
-References: <126551@nixpkgs.nixlore.dev>
+Subject: Re: Whatsapp for linux missing glib-networking
+Date: Fri, 11 Jun 2021 12:55:34 +0000
+Message-ID: <126485.c859561750@nixpkgs.nixlore.dev>
+In-Reply-To: <126485@nixpkgs.nixlore.dev>
+References: <126485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126551#issuecomment-859554438
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126485#issuecomment-859561750
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #126594 for `staging-21.05`.
+> see also #126591.
+
+Does the application work under with this PR?
+
+Also, the application works when recompiled with a different URL, however, when navigating to web.whatsapp.com, the same issue persists.
