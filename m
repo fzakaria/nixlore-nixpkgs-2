@@ -1,27 +1,21 @@
-From: "ashkitten" <ashkitten@users.noreply.github.com>
+From: "axelf4" <axelf4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] helix: init at 0.3.0
-Date: Fri, 11 Jun 2021 19:33:31 +0000
-Message-ID: <126208.rc650221926@nixpkgs.nixlore.dev>
-In-Reply-To: <126208.rc648745616@nixpkgs.nixlore.dev>
-References: <126208@nixpkgs.nixlore.dev> <126208.rc648745616@nixpkgs.nixlore.dev>
+Subject: Re: Can't run Civ6 on Steam
+Date: Fri, 11 Jun 2021 19:42:18 +0000
+Message-ID: <126389.c859800669@nixpkgs.nixlore.dev>
+In-Reply-To: <126389@nixpkgs.nixlore.dev>
+References: <126389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126208#discussion_r650221926
-X-GitHub-Login: ashkitten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126389#issuecomment-859800669
+X-GitHub-Login: axelf4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/helix/default.nix b/pkgs/applications/editors/helix/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    fetchSubmodules = true;
-> +    sha256 = "sha256-XyXlzm+fJyW+wg7XRealIvse+eO5AZw/6qprkq9ORV0=";
-> +  };
-> +
-> +  cargoSha256 = "sha256-Gm5ZEFATsHyzL/yVrXZb/neGcTdrSq55rfma4pxM2XA=";
-> +
+I learnt that while the Civilisation VI launcher does not start on Linux, it can be bypassed by opening the `Civ6` file and changing
 
-we should figure out why these tests fail instead of disabling them
+    ./GameGuide/Civ6
+
+to
+
+    ./Civ6Sub
