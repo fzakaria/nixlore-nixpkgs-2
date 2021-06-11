@@ -1,35 +1,38 @@
-From: "michaeladler" <michaeladler@users.noreply.github.com>
+From: "Michael Adler" <therisen06@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zsh-autosuggestions: 0.6.4 -> 0.7.0
-Date: Fri, 11 Jun 2021 13:42:48 +0000
-Message-ID: <126597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zsh-autosuggestions: 0.6.4 -> 0.7.0
+Date: Fri, 11 Jun 2021 13:42:49 +0000
+Message-ID: <126597.patch.d55558528182@nixpkgs.nixlore.dev>
+In-Reply-To: <126597@nixpkgs.nixlore.dev>
+References: <126597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126597/commits/d555585281829ba4eb007d0b83bae6cb721c5886
 X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Latest is greatest.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126597
-base-commit: 5a409e8d4a12214a5b9c3466d01f49c46adbc2e6
+ pkgs/shells/zsh/zsh-autosuggestions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/shells/zsh/zsh-autosuggestions/default.nix b/pkgs/shells/zsh/zsh-autosuggestions/default.nix
+index f9502152277f..e261cdedc74b 100644
+--- a/pkgs/shells/zsh/zsh-autosuggestions/default.nix
++++ b/pkgs/shells/zsh/zsh-autosuggestions/default.nix
+@@ -4,13 +4,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zsh-autosuggestions";
+-  version = "0.6.4";
++  version = "0.7.0";
+ 
+   src = fetchFromGitHub {
+     owner = "zsh-users";
+     repo = "zsh-autosuggestions";
+     rev = "v${version}";
+-    sha256 = "0h52p2waggzfshvy1wvhj4hf06fmzd44bv6j18k3l9rcx6aixzn6";
++    sha256 = "1g3pij5qn2j7v7jjac2a63lxd97mcsgw6xq6k5p7835q9fjiid98";
+   };
+ 
+   buildInputs = [ zsh ];
