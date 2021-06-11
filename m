@@ -1,51 +1,35 @@
-From: "TredwellGit" <tredwell@tutanota.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trezor-suite: 21.5.1 -> 21.6.1
-Date: Fri, 11 Jun 2021 07:20:22 +0000
-Message-ID: <126565.patch.3737a26a1812@nixpkgs.nixlore.dev>
-In-Reply-To: <126565@nixpkgs.nixlore.dev>
-References: <126565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] webrtc-audio-processing: Enable RISC-V
+Date: Fri, 11 Jun 2021 07:21:54 +0000
+Message-ID: <126566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126565/commits/3737a26a1812f215d6ba05d6728e31f34184dda3
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126566
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/trezor/trezor-suite/releases/tag/v21.6.1
----
- pkgs/applications/blockchains/trezor-suite/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/blockchains/trezor-suite/default.nix b/pkgs/applications/blockchains/trezor-suite/default.nix
-index 585f01290bba..bd9e26ae73ab 100644
---- a/pkgs/applications/blockchains/trezor-suite/default.nix
-+++ b/pkgs/applications/blockchains/trezor-suite/default.nix
-@@ -8,7 +8,7 @@
- 
- let
-   pname = "trezor-suite";
--  version = "21.5.1";
-+  version = "21.6.1";
-   name = "${pname}-${version}";
- 
-   suffix = {
-@@ -20,8 +20,8 @@ let
-     url = "https://github.com/trezor/${pname}/releases/download/v${version}/Trezor-Suite-${version}-${suffix}.AppImage";
-     # sha512 hashes are obtained from latest-linux-arm64.yml and latest-linux.yml
-     sha512 = {
--      aarch64-linux = "sha512-nqwfonWySc+wBSJjC8BW9vm+v5zHbKqbbrTTRmoZdEYBJg2SthMtTULNLVpXaX9NHxr6guZnOWdBlzVk2dQkfQ==";
--      x86_64-linux  = "sha512-tfvdNXsjMe8YXJwTuujz4tKTdfsCuR/9VECF8EkcRP95YM7vuDV8dumru1jKtdiv0gaS1GT3SPEeAfmczY5jGg==";
-+      aarch64-linux = "sha512-IxWiOJEk2PHdKf4QPHH9Y5rdyhKF3aQCHJe1crS4sYrE+4BLj3rFwRPIIGhJLqzqPyW24Hw/A4lnRnDd/UpsNA==";
-+      x86_64-linux  = "sha512-pSJ+4y9v1ltXun3F4UyQoSTJdaFSelIHx49DBbd180MSbpETecVa7OFadKjlSUKD1sknNXG9MDb2hv7SRNdDYw==";
-     }.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   };
- 
-@@ -57,6 +57,7 @@ appimageTools.wrapType2 rec {
-   meta = with lib; {
-     description = "Trezor Suite - Desktop App for managing crypto";
-     homepage = "https://suite.trezor.io";
-+    changelog = "https://github.com/trezor/trezor-suite/releases/tag/v${version}";
-     license = licenses.unfree;
-     maintainers = with maintainers; [ prusnak ];
-     platforms = [ "aarch64-linux" "x86_64-linux" ];
+Adds definitions necessary to build the package on RISC-V. A patch is also submitted upstream [here](https://gitlab.freedesktop.org/pulseaudio/webrtc-audio-processing/-/merge_requests/19).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126566
+base-commit: 9309a23dd39a700d22f4acdb108b884555e010a2
