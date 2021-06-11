@@ -1,40 +1,35 @@
-From: "nova-nowiz" <nova-nowiz@users.noreply.github.com>
+From: "michaeladler" <michaeladler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Sweet theme doesn't provide murrine gtk engine
-Date: Fri, 11 Jun 2021 13:42:00 +0000
-Message-ID: <126596@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zsh-autosuggestions: 0.6.4 -> 0.7.0
+Date: Fri, 11 Jun 2021 13:42:48 +0000
+Message-ID: <126597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126596
-X-GitHub-Login: nova-nowiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126597
+X-GitHub-Login: michaeladler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Sweet theme doesn't provide murrine gtk engine compared to other themes:
-https://github.com/NixOS/nixpkgs/blob/nixos-21.05/pkgs/data/themes/sweet/default.nix
-https://github.com/NixOS/nixpkgs/blob/nixos-21.05/pkgs/data/themes/materia-theme/default.nix
+###### Motivation for this change
 
-Apps thus don't detect the murrine engine because it is not installed.
-There might also be other problems with the package as I think pixbuf and librsvg are mendatory for themes, I am not sure about that but it could be.
+Latest is greatest.
 
-**Expected behavior**
-The sweet package should install all necessary dependencies.
+###### Things done
 
-**Screenshots**
-![image](https://user-images.githubusercontent.com/31109099/121695480-5f3df580-cacb-11eb-83e8-5f86229844c6.png)
-
-**Notify maintainers**
-
-@Fuzen-py
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: sweet
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/126596
+GitHub: https://github.com/NixOS/nixpkgs/pull/126597
+base-commit: 5a409e8d4a12214a5b9c3466d01f49c46adbc2e6
