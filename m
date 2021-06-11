@@ -1,27 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "polygon" <polygon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/functions/generators: convert to CommonMark
-Date: Fri, 11 Jun 2021 13:08:21 +0000
-Message-ID: <126004.rc649963569@nixpkgs.nixlore.dev>
-In-Reply-To: <126004.rc648188998@nixpkgs.nixlore.dev>
-References: <126004@nixpkgs.nixlore.dev> <126004.rc648188998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kaidan: init at 0.8.0
+Date: Fri, 11 Jun 2021 14:49:14 +0000
+Message-ID: <125884.rc650040169@nixpkgs.nixlore.dev>
+In-Reply-To: <125884.patch.afb3f23075f6@nixpkgs.nixlore.dev>
+References: <125884@nixpkgs.nixlore.dev> <125884.patch.afb3f23075f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126004#discussion_r649963569
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125884#discussion_r650040169
+X-GitHub-Login: polygon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/functions/generators.section.md b/doc/functions/generators.section.md
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/development/libraries/qxmpp/default.nix b/pkgs/development/libraries/qxmpp/default.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +    merge = "diff3";
-> +  };
-> +}
-> +```
-> +
-> +This will produce the following INI file as nix string:
-> +
-> +```
+> +    pkg-config
+> +    gstreamer
+> +    gst-plugins-bad
+> +    gst-plugins-base
+> +    gst-plugins-good
+> +  ]);
+> +  cmakeFlags = [
+> +    "-DWITH_GSTREAMER=ON"
 
-Thanks, fixed!
+This option should only be added when `withGstreamer` is `true`
