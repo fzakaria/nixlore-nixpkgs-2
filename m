@@ -1,19 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rcs: 5.9.4 -> 5.10.0
-Date: Fri, 11 Jun 2021 11:22:50 +0000
-Message-ID: <112014.r681724880@nixpkgs.nixlore.dev>
-In-Reply-To: <112014@nixpkgs.nixlore.dev>
-References: <112014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] glibc: 2.32-35 -> 2.33-42
+Date: Fri, 11 Jun 2021 13:01:13 +0000
+Message-ID: <111616.c859565127@nixpkgs.nixlore.dev>
+In-Reply-To: <111616@nixpkgs.nixlore.dev>
+References: <111616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/112014#pullrequestreview-681724880
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111616#issuecomment-859565127
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM.
-
-Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>
+This needs to be updated for CVE-2021-33574.
