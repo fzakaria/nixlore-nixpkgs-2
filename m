@@ -1,25 +1,35 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "avnik" <avnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: A headless librsvg so servers/clis don't depend on NixOS environment.noXlibs
-Date: Fri, 11 Jun 2021 16:21:46 +0000
-Message-ID: <126611@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wineUnstable: 6.9 -> 6.10
+Date: Fri, 11 Jun 2021 16:24:28 +0000
+Message-ID: <126612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126611
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126612
+X-GitHub-Login: avnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+###### Motivation for this change
 
-Provide a headless variation of `librsvg`, to decrease the build closure size of `pythonPackages.sphinx` and `ghc`, making the `ghc` package invariant under changing `environment.noXlibs`.
+Regular update for new unstable
 
-**Metadata**
+###### Things done
 
-* homepage URL: same
-* source URL: same
-* license: same
-* platforms: more?
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/126611
+GitHub: https://github.com/NixOS/nixpkgs/pull/126612
+base-commit: 1fe827462c840649f77cf1e2d722c60a640d7787
