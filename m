@@ -1,76 +1,34 @@
-From: "codygman" <codygman@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Microsoft teams in latest unstable reports libffmpeg.so: cannot open shared object file
-Date: Fri, 11 Jun 2021 13:53:09 +0000
-Message-ID: <126598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Adopt some chiptune (gnidorah's) packages
+Date: Fri, 11 Jun 2021 14:00:33 +0000
+Message-ID: <126599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126598
-X-GitHub-Login: codygman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126599
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**NOTE**: This issue is fixed in nixpkgs/master
+###### Motivation for this change
+Adopt, bump, refactor & add/fix Darwin support of some packages left behind after #121119. Needs squashing & more Darwin testing on my part, might adopt some more.
 
-**Describe the bug**
+###### Things done
 
-```
-devos2  big-mass-of-changes 「↪ 𝚫 📁 」  ⎔ on  (us-east-1) 
-❯ realpath $(which teams)
-/nix/store/576181p30qf5all4sca3aga51adqrdbc-teams-1.4.00.7556/bin/teams
-
-devos2  big-mass-of-changes 「↪ 𝚫 📁 」  ⎔ on  (us-east-1) 
-❯ teams
-/run/current-system/sw/bin/teams: error while loading shared libraries: libffmpeg.so: cannot open shared object file: No such file or directory
-```
-
-Here's the relevant part of my flake lock file:
-
-```
-    "nixos": {
-      "locked": {
-        "lastModified": 1622966049,
-        "narHash": "sha256-6g+28v94ISkVk9TBSsITVOnB2slK8plieWPIF2jo/l0=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "fbfb79400a08bf754e32b4d4fc3f7d8f8055cf94",
-        "type": "github"
-      },
-      "original": {
-        "id": "nixpkgs",
-        "ref": "nixos-unstable",
-        "type": "indirect"
-      }
-    },
-```
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```
-devos2  big-mass-of-changes 「↪ 𝚫 📁 」  ⎔ on  (us-east-1) 
-✖130 ❯ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.05 MiB download, 0.28 MiB unpacked):
-  /nix/store/4cbfz95883qj70siyfj0jnal71hdrpsy-bash-interactive-4.4-p23-dev
-copying path '/nix/store/4cbfz95883qj70siyfj0jnal71hdrpsy-bash-interactive-4.4-p23-dev' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.40, NixOS, 21.11.20210606.fbfb794 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210601_5985b8b`
- - channels(root): `"nixos-21.03pre257780.e9158eca70a"`
- - channels(cody): `""`
- - nixpkgs: `/nix/store/wfn9j2a5499gmfrms3l366r839918g2h-source`
-
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/126598
+GitHub: https://github.com/NixOS/nixpkgs/pull/126599
+base-commit: 185b114d7d9d8f2b526467b838c3013fe782017e
