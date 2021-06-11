@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/corectrl: init module
-Date: Fri, 11 Jun 2021 04:19:38 +0000
-Message-ID: <126439.merged.1623385178@nixpkgs.nixlore.dev>
-In-Reply-To: <126439@nixpkgs.nixlore.dev>
-References: <126439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] Kernels 2021-06-10
+Date: Fri, 11 Jun 2021 04:44:35 +0000
+Message-ID: <126540.r681444888@nixpkgs.nixlore.dev>
+In-Reply-To: <126540@nixpkgs.nixlore.dev>
+References: <126540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126439
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126540#pullrequestreview-681444888
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b37436b8d608ef3cac5e989290a771063b2d403.
+Approved.
+
+Reviewed-by: ymatsiuk <ymatsiuk@users.noreply.github.com>
