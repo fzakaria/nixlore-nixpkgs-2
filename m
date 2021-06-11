@@ -1,15 +1,25 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib: etc
-Date: Fri, 11 Jun 2021 09:39:34 +0000
-Message-ID: <113661.c859451211@nixpkgs.nixlore.dev>
-In-Reply-To: <113661@nixpkgs.nixlore.dev>
-References: <113661@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jun 2021 10:13:57 +0000
+Message-ID: <113661.rc649861517@nixpkgs.nixlore.dev>
+In-Reply-To: <113661.patch.5a01a2019d00@nixpkgs.nixlore.dev>
+References: <113661@nixpkgs.nixlore.dev> <113661.patch.5a01a2019d00@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113661#issuecomment-859451211
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113661#discussion_r649861517
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`preds` seem redundant to me since they just give a name to already existing operators. It's more idiomatic to use the operators (e.g. `p x && q y`, not `(union p q) x`).
+> diff --git a/lib/lists.nix b/lib/lists.nix
+> @@ -200,6 +200,46 @@ rec {
+>      let found = filter pred list;
+>      in if found == [] then default else head found;
+>  
+> +  /* Takes a predicate and a list as input and
+> +     returns a list of lists, separated by elements that match the predicate.
+> +
+> +     This is analoguous to `builtins.split separator string`,
+
+Wonder if we should use a stronger name like `splitIf` or `splitListIf` to disambiguate from `builtins.split`?
