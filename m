@@ -1,256 +1,101 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libproxy: Make JavaScript optional
-Date: Fri, 11 Jun 2021 04:52:39 +0000
-Message-ID: <126558.c859262995@nixpkgs.nixlore.dev>
-In-Reply-To: <126558@nixpkgs.nixlore.dev>
-References: <126558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tini: don't depend on glibc
+Date: Fri, 11 Jun 2021 04:54:10 +0000
+Message-ID: <126560.c859263524@nixpkgs.nixlore.dev>
+In-Reply-To: <126560@nixpkgs.nixlore.dev>
+References: <126560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126558#issuecomment-859262995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126560#issuecomment-859263524
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126558` at 141d04c2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 126560` at a20f3c1d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  9 packages failed to build:
 
-- spring
-- springLobby
+- charliecloud <https://gist.github.com/1e0174b99bb53736acc9e57f60f9e497>
+- docker <https://gist.github.com/5dbf7223cbd754e6868dce38691330a3> (docker-edge ,docker_20_10)
+- docker-gc <https://gist.github.com/6e5ffc08534064173496577e339db599>
+- fn-cli <https://gist.github.com/76f4c4485838b9b8ba7da914f8470f5c>
+- grype <https://gist.github.com/7827422f98c095d13bb7d69c3eeca4d6>
+- out-of-tree <https://gist.github.com/4f2c7aeef2b6339c9de1709ce4772675>
+- pipework <https://gist.github.com/d52bf74a5d5435bf1208c17f107f974d>
+- python38Packages.jupyter-repo2docker <https://gist.github.com/65f4407f21743eaa25394c26eae86ccf>
+- python39Packages.jupyter-repo2docker <https://gist.github.com/fa9db4f6530149d7b9c4a25b9132d816>
 
-  2 packages failed to build:
+  1 package built successfully:
 
-- guitarix <https://gist.github.com/bb0ec2a14c3c07ff07ce5847f89aeeb2>
-- libsForQt514.discover <https://gist.github.com/9e2af723662258671b6d36eb24164009>
+- tini
 
-  199 packages skipped due to time constraints:
+  2 suggestions:
 
-- adapta-gtk-theme
-- almanah
-- apostrophe
-- arc-theme
-- arx-libertatis
-- asciidoc-full
-- asciidoc-full-with-plugins
-- astroid
-- balsa
-- bibata-cursors
-- ...
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
-  77 packages built successfully:
+Package does not have a maintainer. Consider adding yourself?
 
-- clight
-- dino
-- flatpak
-- flatpak-builder
-- fondo
-- gajim
-- gammastep
-- geoclue2
-- glib-networking (gnome.glib-networking ,gnome.glib_networking)
-- gnome.gnome-clocks
-- gnome.gnome-disk-utility
-- gnome.gnome-settings-daemon (gnome.gnome_settings_daemon)
-- gnome.gnome-weather
-- gnome.gpaste
-- gnome.mutter
-- gnome.mutter334 (pantheon.mutter)
-- networkmanagerapplet (gnome.networkmanagerapplet)
-- gsignond
-- gsignondPlugins.lastfm
-- gsignondPlugins.mail
-- gsignondPlugins.oauth
-- gsignondPlugins.sasl
-- haskellPackages.gi-ostree
-- hexchat
-- libproxy
-- libquvi
-- libsForQt5.discover (libsForQt515.discover ,plasma5Packages.discover)
-- lollypop
-- malcontent-ui
-- megatools
-- minishift
-- monitor
-- mopidy-iris
-- mopidy-local
-- mopidy-mopify
-- mopidy-mpd
-- mopidy-mpris
-- mopidy-musicbox-webclient
-- mopidy-podcast
-- mopidy-scrobbler
-- mopidy-somafm
-- mopidy-soundcloud
-- mopidy-subidy
-- mopidy-tunein
-- mopidy-youtube
-- ostree
-- pantheon.appcenter
-- pantheon.contractor
-- pantheon.elementary-dpms-helper
-- pantheon.elementary-files
-- pantheon.elementary-settings-daemon
-- pantheon.gala
-- pantheon.pantheon-agent-geoclue2
-- pantheon.sideload
-- pantheon.switchboard-plug-mouse-touchpad
-- pantheon.switchboard-plug-network
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.wingpanel
-- pantheon.wingpanel-indicator-bluetooth
-- pantheon.wingpanel-indicator-keyboard
-- pantheon.wingpanel-indicator-network
-- pantheon.wingpanel-indicator-nightlight
-- pantheon.wingpanel-indicator-notifications
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-indicator-session
-- pantheon.wingpanel-indicator-sound
-- phoc
-- qutebrowser
-- quvi
-- redshift
-- redshift-plasma-applet
-- redshift-wlr
-- viking
-- xdg-desktop-portal
-- xdg-desktop-portal-gtk
-- xfce.xfce4-screenshooter
+Near pkgs/applications/virtualization/tini/default.nix:20:3:
+```
+   |
+20 |   meta = with lib; {
+   |   ^
+```
+- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
 
+`patchPhase` should not be overridden, use `postPatch` instead.
+
+Near pkgs/applications/virtualization/tini/default.nix:14:3:
+```
+   |
+14 |   patchPhase = "sed -i /tini-static/d CMakeLists.txt";
+   |   ^
+```
 Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
 Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
 
 --------
 
-Result of `nixpkgs-review pr 126558` at 141d04c2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 126560` at a20f3c1d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package marked as broken and skipped:
+  10 packages failed to build:
 
-- googleearth-pro
+- charliecloud <https://gist.github.com/3252c99b62812d1b45d477851de72dad>
+- docker <https://gist.github.com/7f441aa1a9ea317a89f6df6e6f61db32> (docker-edge ,docker_20_10)
+- docker-gc <https://gist.github.com/201ecf9e545ce487136f60cb8043b858>
+- fn-cli <https://gist.github.com/bb2ccbbf0439e9098a8b488370728501>
+- grype <https://gist.github.com/be55f06517602d327860ae8545a8dfbc>
+- nvidia-docker <https://gist.github.com/f2405b1ebb08f79cbfc98832693ad8ed>
+- out-of-tree <https://gist.github.com/ab39203f38fb41e7a57869c4df413e0c>
+- pipework <https://gist.github.com/8d7757b6a695b6eab9f0f6022e7510de>
+- python38Packages.jupyter-repo2docker <https://gist.github.com/e06beda9f46583d328993aff07fe2545>
+- python39Packages.jupyter-repo2docker <https://gist.github.com/aa61c9009c7379cc56eea207de72499a>
 
-  1 package failed to build:
+  1 package built successfully:
 
-- glimpsePlugins.texturize <https://gist.github.com/4ae27b55c7bce088efd96df5f5a9ee21>
-
-  270 packages skipped due to time constraints:
-
-- adapta-gtk-theme
-- almanah
-- apostrophe
-- arc-theme
-- areca
-- arx-libertatis
-- asciidoc-full
-- asciidoc-full-with-plugins
-- astroid
-- aws-workspaces
-- ...
-
-  81 packages built successfully:
-
-- clight
-- flatpak
-- fondo
-- gajim
-- gammastep
-- geoclue2
-- glib-networking (gnome.glib-networking ,gnome.glib_networking)
-- glimpse (glimpsePlugins.gimp)
-- glimpsePlugins.exposureBlend
-- glimpsePlugins.farbfeld
-- glimpsePlugins.fourier
-- glimpsePlugins.gap
-- glimpsePlugins.gimplensfun
-- glimpsePlugins.lightning
-- glimpsePlugins.lqrPlugin
-- glimpsePlugins.resynthesizer
-- glimpsePlugins.waveletSharpen
-- gnome.gnome-clocks
-- gnome.gnome-settings-daemon (gnome.gnome_settings_daemon)
-- gnome.gnome-weather
-- gnome.mutter
-- gnome.mutter334 (pantheon.mutter)
-- networkmanagerapplet (gnome.networkmanagerapplet)
-- gnomeExtensions.system-monitor
-- googleearth
-- gsignond
-- gsignondPlugins.lastfm
-- gsignondPlugins.mail
-- gsignondPlugins.oauth
-- gsignondPlugins.sasl
-- haskellPackages.gi-ostree
-- hexchat
-- libproxy
-- libquvi
-- lollypop
-- malcontent-ui
-- megatools
-- mopidy-iris
-- mopidy-local
-- mopidy-mopify
-- mopidy-mpd
-- mopidy-mpris
-- mopidy-musicbox-webclient
-- mopidy-podcast
-- mopidy-scrobbler
-- mopidy-somafm
-- mopidy-soundcloud
-- mopidy-spotify-tunigo
-- mopidy-subidy
-- mopidy-tunein
-- mopidy-youtube
-- olifant
-- ostree
-- pantheon.appcenter
-- pantheon.contractor
-- pantheon.elementary-dpms-helper
-- pantheon.elementary-settings-daemon
-- pantheon.gala
-- pantheon.pantheon-agent-geoclue2
-- pantheon.sideload
-- pantheon.switchboard-plug-mouse-touchpad
-- pantheon.switchboard-plug-network
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.wingpanel
-- pantheon.wingpanel-indicator-bluetooth
-- pantheon.wingpanel-indicator-keyboard
-- pantheon.wingpanel-indicator-network
-- pantheon.wingpanel-indicator-nightlight
-- pantheon.wingpanel-indicator-notifications
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-indicator-session
-- pantheon.wingpanel-indicator-sound
-- phoc
-- qutebrowser
-- quvi
-- redshift
-- redshift-wlr
-- tootle
-- xdg-desktop-portal
-- xfce.xfce4-screenshooter
+- tini
 
   2 suggestions:
 
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+- warning: patch-phase <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md>
 
-`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
+`patchPhase` should not be overridden, use `postPatch` instead.
 
-Near pkgs/development/libraries/libproxy/default.nix:70:5:
+Near pkgs/applications/virtualization/tini/default.nix:14:3:
 ```
    |
-70 |     license = licenses.lgpl21;
-   |     ^
+14 |   patchPhase = "sed -i /tini-static/d CMakeLists.txt";
+   |   ^
 ```
 - warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
 
 Package does not have a maintainer. Consider adding yourself?
 
-Near pkgs/development/libraries/libproxy/default.nix:68:3:
+Near pkgs/applications/virtualization/tini/default.nix:20:3:
 ```
    |
-68 |   meta = with lib; {
+20 |   meta = with lib; {
    |   ^
 ```
 Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
