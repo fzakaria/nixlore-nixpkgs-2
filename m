@@ -1,13 +1,13 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ubootQemuRiscv64Smode: init
-Date: Fri, 11 Jun 2021 19:08:32 +0000
-Message-ID: <125448.rc650210115@nixpkgs.nixlore.dev>
+Date: Fri, 11 Jun 2021 20:08:06 +0000
+Message-ID: <125448.rc650238282@nixpkgs.nixlore.dev>
 In-Reply-To: <125448.rc650183091@nixpkgs.nixlore.dev>
 References: <125448@nixpkgs.nixlore.dev> <125448.rc650183091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125448#discussion_r650210115
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125448#discussion_r650238282
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +        sha256 = "0vf9v8zd6k1hlglfk29mzcsz9dxsfp112llhwx627wzbsy6hrcgm";
 > +      })
 
-There is an extra hunk that cannot be applied. Perhaps we can move the patch in-tree as I'm not sure if it's a good idea to hotlink to Debian's semi-internal developer infra.
+Right, I see there's one less hunk.
+
+This is permalink'd to the current commit:
+
+ - https://salsa.debian.org/debian/u-boot/-/raw/1e3ecdc4e42a566671ba24e9b56ecf465be7bd40/debian/patches/riscv64/qemu-riscv64_smode-sifive-fu540-fix-extlinux-define-.patch
+
+Fetching from their infra is fine. I prefer the original source, but right here the original source needs changes anyway.
