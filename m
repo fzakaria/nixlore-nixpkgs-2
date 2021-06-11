@@ -1,38 +1,38 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-node-exporter: fix version info
-Date: Fri, 11 Jun 2021 09:52:17 +0000
-Message-ID: <126580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-node-exporter: fix version info
+Date: Fri, 11 Jun 2021 09:52:18 +0000
+Message-ID: <126580.patch.ad5830098f6a@nixpkgs.nixlore.dev>
+In-Reply-To: <126580@nixpkgs.nixlore.dev>
+References: <126580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126580/commits/ad5830098f6add9a4fae2b0fe01afcd374292eaa
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
 Closes #126359
-
-cc @Dehumanizer77
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126580
-base-commit: 38a0226d57cfbbedbcf813ef9c29049f525c78aa
+ pkgs/servers/monitoring/prometheus/node-exporter.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/monitoring/prometheus/node-exporter.nix b/pkgs/servers/monitoring/prometheus/node-exporter.nix
+index ea351db83f48..f97485f9478b 100644
+--- a/pkgs/servers/monitoring/prometheus/node-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/node-exporter.nix
+@@ -23,8 +23,12 @@ buildGoModule rec {
+     goPackagePath = "github.com/prometheus/node_exporter";
+   in ''
+     -ldflags=
+-        -X ${goPackagePath}/vendor/github.com/prometheus/common/version.Version=${version}
+-        -X ${goPackagePath}/vendor/github.com/prometheus/common/version.Revision=${rev}
++        -s -w
++        -X github.com/prometheus/common/version.Version=${version}
++        -X github.com/prometheus/common/version.Revision=${rev}
++        -X github.com/prometheus/common/version.Branch=unknown
++        -X github.com/prometheus/common/version.BuildUser=nix@nixpkgs
++        -X github.com/prometheus/common/version.BuildDate=unknown
+   '';
+ 
+   passthru.tests = { inherit (nixosTests.prometheus-exporters) node; };
