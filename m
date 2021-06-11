@@ -1,33 +1,51 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ctop: 0.7.5 -> 0.7.6
-Date: Fri, 11 Jun 2021 08:58:50 +0000
-Message-ID: <126573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ctop: 0.7.5 -> 0.7.6
+Date: Fri, 11 Jun 2021 08:58:51 +0000
+Message-ID: <126573.patch.fc5b141004c1@nixpkgs.nixlore.dev>
+In-Reply-To: <126573@nixpkgs.nixlore.dev>
+References: <126573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126573/commits/fc5b141004c16c3e8089d7f59cb2aab8a8b31399
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126573
-base-commit: 2f44647294030a62e2d671094fc2eac404a7def8
+ pkgs/tools/system/ctop/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/system/ctop/default.nix b/pkgs/tools/system/ctop/default.nix
+index 2b538d66322f..45cbca172fa7 100644
+--- a/pkgs/tools/system/ctop/default.nix
++++ b/pkgs/tools/system/ctop/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "ctop";
+-  version = "0.7.5";
++  version = "0.7.6";
+ 
+   src = fetchFromGitHub {
+     owner = "bcicen";
+     repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0mm1gapnz67mwc346jr530xwpiajq1b2f295s8gz5nrb2a23mqln";
++    rev = version;
++    sha256 = "sha256-ceRyYrqmgdTnV8m9LkLlR6iTrC5F81X/V3fWI2CiKBw=";
+   };
+ 
+-  vendorSha256 = "0a5rwnf251jbp7jz2ln8z9hqp0112c6kx0y09nncvlcki35qq9sh";
++  vendorSha256 = "sha256-UCeMy4iT0c2sTcCDPg0TIYCLYfrIUvHluUuGIpzluSg=";
+ 
+   doCheck = false;
+ 
+@@ -21,6 +21,6 @@ buildGoModule rec {
+     description = "Top-like interface for container metrics";
+     homepage = "https://ctop.sh/";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ apeyroux marsam ];
++    maintainers = with maintainers; [ apeyroux marsam SuperSandro2000 ];
+   };
+ }
