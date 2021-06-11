@@ -1,35 +1,30 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libproxy: Make JavaScript optional
-Date: Fri, 11 Jun 2021 03:25:44 +0000
-Message-ID: <126558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] spidermonkey68: Disable on RISC-V
+Date: Fri, 11 Jun 2021 03:25:45 +0000
+Message-ID: <126558.patch.16f69cc5255e@nixpkgs.nixlore.dev>
+In-Reply-To: <126558@nixpkgs.nixlore.dev>
+References: <126558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126558/commits/16f69cc5255ef7ff0ccd48d903f9a650876394d0
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR makes the JavaScript support (required for PAC files) optional dependent on the availability of Spidermonkey 68 on the platform.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126558
-base-commit: 088c406cd762b9d4428ab09110b3963ca837d7c9
+ pkgs/development/interpreters/spidermonkey/68.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/development/interpreters/spidermonkey/68.nix b/pkgs/development/interpreters/spidermonkey/68.nix
+index f867e606140f..8019cae1b331 100644
+--- a/pkgs/development/interpreters/spidermonkey/68.nix
++++ b/pkgs/development/interpreters/spidermonkey/68.nix
+@@ -90,6 +90,7 @@ in stdenv.mkDerivation rec {
+     homepage = "https://developer.mozilla.org/en/SpiderMonkey";
+     license = licenses.gpl2; # TODO: MPL/GPL/LGPL tri-license.
+     maintainers = [ maintainers.abbradar ];
++    badPlatforms = [ "riscv32-linux" "riscv64-linux" ];
+     platforms = platforms.linux;
+   };
+ }
