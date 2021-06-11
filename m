@@ -1,33 +1,33 @@
-From: "mkg20001" <mkg20001@users.noreply.github.com>
+From: =?utf-8?q?Maciej_Kr=C3=BCger?= <mkg20001@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginxQuic: 12f18e0bca09 -> 1fec68e322d0
-Date: Fri, 11 Jun 2021 14:17:04 +0000
-Message-ID: <126600@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginxQuic: 12f18e0bca09 -> 1fec68e322d0
+Date: Fri, 11 Jun 2021 14:17:05 +0000
+Message-ID: <126600.patch.07864c64aa10@nixpkgs.nixlore.dev>
+In-Reply-To: <126600@nixpkgs.nixlore.dev>
+References: <126600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126600
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126600/commits/07864c64aa106b6f9223973e1e6187828c684ebb
 X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126600
-base-commit: 5a409e8d4a12214a5b9c3466d01f49c46adbc2e6
+ pkgs/servers/http/nginx/quic.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/nginx/quic.nix b/pkgs/servers/http/nginx/quic.nix
+index 38a4bd9cdf44..a8864864721e 100644
+--- a/pkgs/servers/http/nginx/quic.nix
++++ b/pkgs/servers/http/nginx/quic.nix
+@@ -6,8 +6,8 @@
+ callPackage ./generic.nix args {
+   src = fetchhg {
+     url = "https://hg.nginx.org/nginx-quic";
+-    rev = "12f18e0bca09"; # branch=quic
+-    sha256 = "1lr6zlny26kamczgk8ddscmy5fp5mzxqcppwhjhvq1a029a0r4b7";
++    rev = "1fec68e322d0"; # branch=quic
++    sha256 = "0nr1mjic215yc6liyv1kfwhfdija3q2sw3qdwibds5vkg330vmw8";
+   };
+ 
+   preConfigure = ''
