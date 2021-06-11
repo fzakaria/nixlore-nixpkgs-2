@@ -1,30 +1,33 @@
-From: =?utf-8?q?Mustafa_=C3=87al=C4=B1=C5=9Fkan?= <musfay@protonmail.com>
+From: "iAmMrinal0" <iAmMrinal0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pcre: enable utf-8
-Date: Fri, 11 Jun 2021 20:50:54 +0000
-Message-ID: <126627.patch.ed4769d3f461@nixpkgs.nixlore.dev>
-In-Reply-To: <126627@nixpkgs.nixlore.dev>
-References: <126627@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] google-cloud-sdk: 343.0.0 -> 344.0.0
+Date: Fri, 11 Jun 2021 20:53:02 +0000
+Message-ID: <126628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126627/commits/ed4769d3f461d5eea470f3c9c6d824e4cec24602
-X-GitHub-Login: musfay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126628
+X-GitHub-Login: iAmMrinal0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pcre/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/pcre/default.nix b/pkgs/development/libraries/pcre/default.nix
-index c91d4e2bd0c2..4a29034cd191 100644
---- a/pkgs/development/libraries/pcre/default.nix
-+++ b/pkgs/development/libraries/pcre/default.nix
-@@ -27,6 +27,7 @@ in stdenv.mkDerivation {
-   configureFlags = optional (!stdenv.hostPlatform.isRiscV && !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)) "--enable-jit" ++ [
-     "--enable-unicode-properties"
-     "--disable-cpp"
-+    "--enable-utf8"
-   ]
-     ++ optional (variant != null) "--enable-${variant}";
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126628
+base-commit: b73c304dce1593a279a683094d7ccfc07c4fa3b8
