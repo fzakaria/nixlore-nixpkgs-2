@@ -1,15 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "wagnerf42" <wagnerf42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] darwin bootstrap-tools bump LLVM to 11
-Date: Wed, 09 Jun 2021 22:29:52 +0000
-Message-ID: <121055.c858143610@nixpkgs.nixlore.dev>
-In-Reply-To: <121055@nixpkgs.nixlore.dev>
-References: <121055@nixpkgs.nixlore.dev>
+Subject: Re: nvidiaLegacy340 not working: using the wrong libGL.so file
+Date: Fri, 11 Jun 2021 09:11:22 +0000
+Message-ID: <120602.c859413856@nixpkgs.nixlore.dev>
+In-Reply-To: <120602@nixpkgs.nixlore.dev>
+References: <120602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121055#issuecomment-858143610
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120602#issuecomment-859413856
+X-GitHub-Login: wagnerf42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann, continuing in #126411.
+so i did a try with the links and it does not work.
+what we need to make it work is to replace libglvnd's libGL.so.1 by the one from NVidiaLegacy340.
+not sure how to do that but i'll give it more thoughts
