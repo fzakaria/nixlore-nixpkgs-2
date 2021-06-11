@@ -1,33 +1,52 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] act: 0.2.22 -> 0.2.23
-Date: Fri, 11 Jun 2021 09:46:04 +0000
-Message-ID: <126572.r681650653@nixpkgs.nixlore.dev>
-In-Reply-To: <126572@nixpkgs.nixlore.dev>
-References: <126572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cups-kyocera-ecosys-m552x-p502x: init at 8.1602
+Date: Fri, 11 Jun 2021 09:46:59 +0000
+Message-ID: <126575.c859456323@nixpkgs.nixlore.dev>
+In-Reply-To: <126575@nixpkgs.nixlore.dev>
+References: <126575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126572#pullrequestreview-681650653
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126575#issuecomment-859456323
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 126575` at 838ff97b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/126572#issuecomment-859454252)
-- [x] all depending packages build
-- [ ] tested on x86_64
+  1 package built successfully:
 
-```bash
-...ew/pr-126572]$ ./results/act/bin/act -h
-Run GitHub actions locally by specifying the event name (e.g. `push`) or an action name directly.
+- cups-kyocera-ecosys-m552x-p502x
 
-Usage:
-  act [event name to run]
-If no event name passed, will default to "on: push" [flags]
-[...]
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/misc/cups/drivers/kyocera-ecosys-m552x-p502x/default.nix:17:3:
 ```
+   |
+17 |   installPhase = ''
+   |   ^
+```
+--------
 
-Change looks good to me.
+Result of `nixpkgs-review pr 126575` at 838ff97b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+  1 package built successfully:
+
+- cups-kyocera-ecosys-m552x-p502x
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/misc/cups/drivers/kyocera-ecosys-m552x-p502x/default.nix:17:3:
+```
+   |
+17 |   installPhase = ''
+   |   ^
+```
