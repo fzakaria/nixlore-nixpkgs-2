@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "karthikiyengar" <karthikiyengar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/mattermost: add preferNixConfig option, plugin support, and tests
-Date: Fri, 11 Jun 2021 00:00:42 +0000
-Message-ID: <119200.c859163285@nixpkgs.nixlore.dev>
-In-Reply-To: <119200@nixpkgs.nixlore.dev>
-References: <119200@nixpkgs.nixlore.dev>
+Subject: Re: .xprofile is being sourced twice
+Date: Fri, 11 Jun 2021 13:01:33 +0000
+Message-ID: <119513.c859565354@nixpkgs.nixlore.dev>
+In-Reply-To: <119513@nixpkgs.nixlore.dev>
+References: <119513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119200#issuecomment-859163285
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119513#issuecomment-859565354
+X-GitHub-Login: karthikiyengar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/543
+I just upgraded to 21.05 again and it looks like the problem still exists. As a temporary workaround, I have discontinued using `.xprofile` and I call my startup script from Xmonad.
