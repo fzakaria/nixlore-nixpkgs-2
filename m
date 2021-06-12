@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "frenck" <frenck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove `python3Packages.wled` package
-Date: Sat, 12 Jun 2021 15:44:19 +0000
-Message-ID: <126679.c860070650@nixpkgs.nixlore.dev>
-In-Reply-To: <126679@nixpkgs.nixlore.dev>
-References: <126679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.ambee: don't re-distribute package
+Date: Sat, 12 Jun 2021 15:45:00 +0000
+Message-ID: <126678.c860070744@nixpkgs.nixlore.dev>
+In-Reply-To: <126678@nixpkgs.nixlore.dev>
+References: <126678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126679#issuecomment-860070650
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126678#issuecomment-860070744
+X-GitHub-Login: frenck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry. This is not an acceptable reason. We need the package to run home-assistant.
+> I disagree, you requested nixpkgs not to re-distribute the package.
+
+That was before you just ignored future communication and merged (even worse: an incompatible version).
+
+Please remove it as requested. I don't want anything of myself to be associated with this project as of now.
