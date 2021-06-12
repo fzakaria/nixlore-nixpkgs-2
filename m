@@ -1,40 +1,99 @@
 From: "Mark Vainomaa" <mikroskeem@mikroskeem.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] maintainers: add mikroskeem
-Date: Sat, 12 Jun 2021 10:16:52 +0000
-Message-ID: <126655.patch.73f566b2add5@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] dnsname-cni: init at 1.1.1
+Date: Sat, 12 Jun 2021 10:16:53 +0000
+Message-ID: <126655.patch.d33aa3d0d349@nixpkgs.nixlore.dev>
 In-Reply-To: <126655@nixpkgs.nixlore.dev>
 References: <126655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/73f566b2add5839924107c92715d886e59df833d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/d33aa3d0d34953152123c05d70dcfdab79617c10
 X-GitHub-Login: htower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f830b000fc8aafd14bf3151178919378584e87c9)
+(cherry picked from commit 5826e9020636c8ba3bc311294ce78b6466fd2b24)
 ---
- maintainers/maintainer-list.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ .../cluster/dnsname-cni/default.nix           | 32 +++++++++++++++++++
+ .../dnsname-cni/hardcode-dnsmasq-path.patch   | 19 +++++++++++
+ pkgs/top-level/all-packages.nix               |  2 ++
+ 3 files changed, 53 insertions(+)
+ create mode 100644 pkgs/applications/networking/cluster/dnsname-cni/default.nix
+ create mode 100644 pkgs/applications/networking/cluster/dnsname-cni/hardcode-dnsmasq-path.patch
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 202e166443a8..e979e9efcf59 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6587,6 +6587,16 @@
-     githubId = 1387206;
-     name = "Mike Sperber";
-   };
-+  mikroskeem = {
-+    email = "mikroskeem@mikroskeem.eu";
-+    github = "mikroskeem";
-+    githubId = 3490861;
-+    name = "Mark Vainomaa";
-+    keys = [{
-+      longkeyid = "rsa4096/0xDA015B05B5A11B22";
-+      fingerprint = "DB43 2895 CF68 F0CE D4B7  EF60 DA01 5B05 B5A1 1B22";
-+    }];
+diff --git a/pkgs/applications/networking/cluster/dnsname-cni/default.nix b/pkgs/applications/networking/cluster/dnsname-cni/default.nix
+new file mode 100644
+index 000000000000..91ef8b68fb63
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/dnsname-cni/default.nix
+@@ -0,0 +1,32 @@
++{ buildGoModule, fetchFromGitHub, lib, dnsmasq }:
++
++buildGoModule rec {
++  pname = "cni-plugin-dnsname";
++  version = "1.1.1";
++
++  src = fetchFromGitHub {
++    owner = "containers";
++    repo = "dnsname";
++    rev = "v${version}";
++    sha256 = "090kpq2ppan9ayajdk5vwbvww30nphylgajn2p3441d4jg2nvsm3";
 +  };
-   milesbreslin = {
-     email = "milesbreslin@gmail.com";
-     github = "milesbreslin";
++
++  patches = [ ./hardcode-dnsmasq-path.patch ];
++
++  postPatch = ''
++    substituteInPlace plugins/meta/dnsname/service.go --replace '@DNSMASQ@' '${dnsmasq}/bin/dnsmasq'
++  '';
++
++  vendorSha256 = null;
++  subPackages = [ "plugins/meta/dnsname" ];
++
++  doCheck = false; # NOTE: requires root privileges
++
++  meta = with lib; {
++    description = "DNS name resolution for containers";
++    homepage = "https://github.com/containers/dnsname";
++    license = licenses.asl20;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ mikroskeem ];
++  };
++}
+diff --git a/pkgs/applications/networking/cluster/dnsname-cni/hardcode-dnsmasq-path.patch b/pkgs/applications/networking/cluster/dnsname-cni/hardcode-dnsmasq-path.patch
+new file mode 100644
+index 000000000000..24ef5eb85d13
+--- /dev/null
++++ b/pkgs/applications/networking/cluster/dnsname-cni/hardcode-dnsmasq-path.patch
+@@ -0,0 +1,19 @@
++diff --git a/plugins/meta/dnsname/service.go b/plugins/meta/dnsname/service.go
++index fc05f75..f6b4caf 100644
++--- a/plugins/meta/dnsname/service.go
+++++ b/plugins/meta/dnsname/service.go
++@@ -16,10 +16,14 @@ import (
++ 
++ // newDNSMasqFile creates a new instance of a dnsNameFile
++ func newDNSMasqFile(domainName, networkInterface, networkName string) (dnsNameFile, error) {
+++	/*
++ 	dnsMasqBinary, err := exec.LookPath("dnsmasq")
++ 	if err != nil {
++ 		return dnsNameFile{}, errors.Errorf("the dnsmasq cni plugin requires the dnsmasq binary be in PATH")
++ 	}
+++	*/
+++	_ = errors.Errorf // XXX(mikroskeem): reduce diff
+++	dnsMasqBinary := "@DNSMASQ@"
++ 	masqConf := dnsNameFile{
++ 		ConfigFile:       makePath(networkName, confFileName),
++ 		Domain:           domainName,
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6b690c6ccaba..abc4aee9dab3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22851,6 +22851,8 @@ in
+   cni = callPackage ../applications/networking/cluster/cni {};
+   cni-plugins = callPackage ../applications/networking/cluster/cni/plugins.nix {};
+ 
++  dnsname-cni = callPackage ../applications/networking/cluster/dnsname-cni {};
++
+   cntr = callPackage ../applications/virtualization/cntr { };
+ 
+   communi = libsForQt5.callPackage ../applications/networking/irc/communi { };
