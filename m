@@ -1,64 +1,37 @@
-From: "buehlefs" <buehlefs@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Vivaldi: Enable wayland support
-Date: Sat, 12 Jun 2021 09:20:17 +0000
-Message-ID: <126652@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] skytemple: add webkitgtk to buildInputs
+Date: Sat, 12 Jun 2021 09:26:55 +0000
+Message-ID: <126653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126652
-X-GitHub-Login: buehlefs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126653
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Vivaldi under wayland does not support screen sharing (and runs as x11 window).
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. start vivaldi in a wayland session with pipewire and correctly configured desktop portals
-2. enable pipewire support in the flags (<vivaldi://flags/#enable-webrtc-pipewire-capturer>)
-3. try screen sharing here <https://mozilla.github.io/webrtc-landing/gum_test.html>
-4. Optionally test screen sharing with firefox-wayland package to make sure wayland screensharing is configured correctly (see also #91218)
+WebKit is used for rendering interactive statistics graph, see https://github.com/SkyTemple/skytemple/blob/6413bd9028b658afe20d31a248cf9ea4cb8562e3/skytemple/module/monster/controller/level_up.py#L455. This feature is rather minor, and optional, but may as well put into dependencies if that dependency is actually used. This increases closure size quite a bit (140MB or so), however the impact is pretty much none when using GNOME as `webkitgtk` is used by GNOME, and the package is admittedly quite niche, so 99.99% of NixOS/Nixpkgs users wouldn't be affected.
 
-**Expected behavior**
-Screen sharing should work if pipewire and the correct desktop portals are configured correctly.
+I tested that this change actually works and enables interactivity in the graph.
 
-**Additional context**
-Tracking issue for chrome screen sharing support under wayland: #91218
+###### Things done
 
-A possible fix tested in a local nix shell is to add `pipewire` to the build inputs for screen sharing support. Additionally adding `libglvnd` allowed starting vivaldi with the flags `--enable-features=UseOzonePlatform,UseSkiaRenderer,Vulkan --ozone-platform=wayland` to run as a native wayland window.
-
-Suggested changes to the package:
-```
-# line 11
-, enablePipewire ? false , pipewire ? null
-, waylandSupport ? false, libglvnd ? null 
-
-# line 42
-  ] ++ lib.optional proprietaryCodecs vivaldi-ffmpeg-codecs ++ lib.optional waylandSupport libglvnd ++ lib.optional enablePipewire pipewire;
-```
-**Notify maintainers**
-
-@badmutex
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.40, NixOS, 21.05.876.60cce7e5e1f (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(root): `"nixos-21.05.906.cedcf2565c6, nixos-unstable-21.11pre294801.432fc2d9a67"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: vivaldi
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/126652
+GitHub: https://github.com/NixOS/nixpkgs/pull/126653
+base-commit: b94e1977e0c89060d3ba63bbfa6372e0f0d231b3
