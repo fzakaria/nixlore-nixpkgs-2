@@ -1,21 +1,15 @@
-From: "frenck" <frenck@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ambee: init at 0.2.1
-Date: Sat, 12 Jun 2021 12:32:58 +0000
-Message-ID: <126326.c860047453@nixpkgs.nixlore.dev>
-In-Reply-To: <126326@nixpkgs.nixlore.dev>
-References: <126326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wled: 0.4.4 -> 0.5.0
+Date: Sat, 12 Jun 2021 12:38:15 +0000
+Message-ID: <126319.c860047991@nixpkgs.nixlore.dev>
+In-Reply-To: <126319@nixpkgs.nixlore.dev>
+References: <126319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126326#issuecomment-860047453
-X-GitHub-Login: frenck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126319#issuecomment-860047991
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In that case you are shipping an broken Home Assistant version.
-
-Which I definitely don't want to be part of.
-
-Please remove this package, including all my other packages.
-
-Thank for respecting my wishes as the author of the source.
+https://github.com/frenck/python-wled/blob/main/LICENSE.md
