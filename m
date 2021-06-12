@@ -1,75 +1,84 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.anyio: 2.2.0 -> 3.1.0
-Date: Sat, 12 Jun 2021 11:10:20 +0000
-Message-ID: <126661.patch.7b963c122f3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.httpcore: 0.13.0 -> 0.13.4
+Date: Sat, 12 Jun 2021 11:10:21 +0000
+Message-ID: <126661.patch.5466601bdd72@nixpkgs.nixlore.dev>
 In-Reply-To: <126661@nixpkgs.nixlore.dev>
 References: <126661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126661/commits/7b963c122f3e6fbe1f82099ebf75d9c73b1ef46a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126661/commits/5466601bdd72525c59a081b222d438469bb996b4
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/anyio/default.nix            | 17 +++++++++++------
- 1 file changed, 11 insertions(+), 6 deletions(-)
+ .../python-modules/httpcore/default.nix         | 17 +++++++++++++----
+ 1 file changed, 13 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
-index e6cc3182487a..86fa3bafa2a8 100644
---- a/pkgs/development/python-modules/anyio/default.nix
-+++ b/pkgs/development/python-modules/anyio/default.nix
-@@ -8,6 +8,8 @@
- , typing-extensions
- , curio
- , hypothesis
-+, mock
-+, pytest-mock
+diff --git a/pkgs/development/python-modules/httpcore/default.nix b/pkgs/development/python-modules/httpcore/default.nix
+index 079b5e71a10f..64e2b1144527 100644
+--- a/pkgs/development/python-modules/httpcore/default.nix
++++ b/pkgs/development/python-modules/httpcore/default.nix
+@@ -2,31 +2,33 @@
+ , buildPythonPackage
+ , pythonOlder
+ , fetchFromGitHub
++, anyio
+ , h11
+ , h2
+ , pproxy
+ , pytest-asyncio
+-, pytest-trio
  , pytestCheckHook
- , trio
+ , pytestcov
+ , sniffio
++, trio
  , trustme
-@@ -16,7 +18,7 @@
+ , uvicorn
+ }:
  
  buildPythonPackage rec {
-   pname = "anyio";
--  version = "2.2.0";
-+  version = "3.1.0";
-   format = "pyproject";
-   disabled = pythonOlder "3.7";
+   pname = "httpcore";
+-  version = "0.13.0";
++  version = "0.13.4";
+   disabled = pythonOlder "3.6";
  
-@@ -24,7 +26,7 @@ buildPythonPackage rec {
-     owner = "agronholm";
+   src = fetchFromGitHub {
+     owner = "encode";
      repo = pname;
      rev = version;
--    sha256 = "0ram1niv2lg9qj53zssph104a4kxl8f94ilfn6mibn034m3ikcc8";
-+    sha256 = "sha256-zQiSAQN7cp1s+8hDTvYaMkHUXV1ccNwIsl2IOztH7J8=";
+-    sha256 = "sha256-KvqBVQUaF3p2oJz0tt3Bkn2JiKEHqrZ3b6I9f0JK5h8=";
++    sha256 = "0vfdkd3bq14mnjd2gfg3ajsgygmd796md7pv96nicpx20prw3a2p";
    };
  
    propagatedBuildInputs = [
-@@ -37,18 +39,21 @@ buildPythonPackage rec {
++    anyio
+     h11
+     h2
+     sniffio
+@@ -35,16 +37,23 @@ buildPythonPackage rec {
    checkInputs = [
-     curio
-     hypothesis
-+    pytest-mock
+     pproxy
+     pytest-asyncio
+-    pytest-trio
      pytestCheckHook
-     trio
+     pytestcov
++    trio
      trustme
-     uvloop
-+  ] ++ lib.optionals (pythonOlder "3.8") [
-+    mock
+     uvicorn
    ];
  
--  pytestFlagsArray = [
--    # lots of DNS lookups
--    "--ignore=tests/test_sockets.py"
-+  disabledTestPaths = [
-+     # lots of DNS lookups
-+    "tests/test_sockets.py"
-   ] ++ lib.optionals stdenv.isDarwin [
-     # darwin sandboxing limitations
--    "--ignore=tests/streams/test_tls.py"
-+    "tests/streams/test_tls.py"
++  postPatch = ''
++    # The anyio 3.1.0 release is not picked-up proberly
++    substituteInPlace setup.py --replace "anyio==3.*" "anyio"
++  '';
++
++
+   disabledTestPaths = [
+     # these tests fail during dns lookups: httpcore.ConnectError: [Errno -2] Name or service not known
+     "tests/test_threadsafety.py"
++    "tests/async_tests/"
+     "tests/sync_tests/test_interfaces.py"
+     "tests/sync_tests/test_retries.py"
    ];
- 
-   pythonImportsCheck = [ "anyio" ];
