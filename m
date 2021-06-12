@@ -1,27 +1,35 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-slicer: 2.2.54.2 -> 2.3.56.5
-Date: Sat, 12 Jun 2021 20:14:27 +0000
-Message-ID: <126671.rc650432174@nixpkgs.nixlore.dev>
-In-Reply-To: <126671.rc650412555@nixpkgs.nixlore.dev>
-References: <126671@nixpkgs.nixlore.dev> <126671.rc650412555@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tt-rss-plugin-tumblr-gdpr: remove
+Date: Sat, 12 Jun 2021 20:14:30 +0000
+Message-ID: <126702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126671#discussion_r650432174
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126702
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
-> @@ -10,20 +10,19 @@ let
-> [...]
-> +      sha256 = "sha256-Q0gE0+A9WvwCCRt67W/MuF4lvFFlRNoyPwO4s+nr478=";
->        rev = version;
-> +      fetchSubmodules = true;
->      };
->  
-> +    # We don't need PS overrides anymore, and gcode-viewer is embedded in the binary.
-> +    postInstall = "";
-> +
+the plugin is not useful anymore. #126396
 
-Sure)
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126702
+base-commit: fb82ddc3d5795f7b536618816f22e287e067f114
