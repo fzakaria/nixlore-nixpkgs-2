@@ -1,31 +1,15 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "khumba" <khumba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/applications/editors/mg/default.nix
-Date: Sat, 12 Jun 2021 17:58:27 +0000
-Message-ID: <126694.patch.45943327d1a8@nixpkgs.nixlore.dev>
-In-Reply-To: <126694@nixpkgs.nixlore.dev>
-References: <126694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] system76-power: init at 1.1.16
+Date: Sat, 12 Jun 2021 18:00:11 +0000
+Message-ID: <126656.r682341991@nixpkgs.nixlore.dev>
+In-Reply-To: <126656@nixpkgs.nixlore.dev>
+References: <126656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126694/commits/45943327d1a85233f27627677a714d1857cb1518
-X-GitHub-Login: jrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126656#pullrequestreview-682341991
+X-GitHub-Login: khumba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/mg/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/editors/mg/default.nix b/pkgs/applications/editors/mg/default.nix
-index 4cb1c1e553d7..bd7774b50510 100644
---- a/pkgs/applications/editors/mg/default.nix
-+++ b/pkgs/applications/editors/mg/default.nix
-@@ -7,7 +7,7 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "ibara";
-     repo = "mg";
--    rev = "mg-6.9";
-+    rev = "mg-${version}";
-     sha256 = "1w49yb9v1657rv1w5w7rc9ih1d2vzv6ym3mzhf2wgmh04pdm6hid";
-   };
- 
+Hi @jwoudenberg, thanks for adding this service!  The code looks good, I've just got a few comments.  I've built the package but haven't tested a system with this enabled yet.
