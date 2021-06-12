@@ -1,38 +1,15 @@
-From: "Konrad Borowski" <konrad@borowski.pw>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.skytemple-dtef: 1.1.3 -> 1.1.4
-Date: Sat, 12 Jun 2021 09:01:29 +0000
-Message-ID: <126649.patch.5510bbdff09f@nixpkgs.nixlore.dev>
-In-Reply-To: <126649@nixpkgs.nixlore.dev>
-References: <126649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] efont-unicode: init at 0.4.2
+Date: Sat, 12 Jun 2021 09:05:48 +0000
+Message-ID: <126593.c860025183@nixpkgs.nixlore.dev>
+In-Reply-To: <126593@nixpkgs.nixlore.dev>
+References: <126593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126649/commits/5510bbdff09f45defc43d95e090f508990080739
-X-GitHub-Login: sugar700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126593#issuecomment-860025183
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/skytemple-dtef/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/skytemple-dtef/default.nix b/pkgs/development/python-modules/skytemple-dtef/default.nix
-index c1a950dc2ae6..24812deb1f9e 100644
---- a/pkgs/development/python-modules/skytemple-dtef/default.nix
-+++ b/pkgs/development/python-modules/skytemple-dtef/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "skytemple-dtef";
--  version = "1.1.3";
-+  version = "1.1.4";
- 
-   src = fetchFromGitHub {
-     owner = "SkyTemple";
-     repo = pname;
-     rev = version;
--    sha256 = "0hisg7gq6ph0as9vvx2p1h104bn6x2kx8y477p9zcqc71f3yrx82";
-+    sha256 = "0l2b66z5ngyas3ijbzwz2wizw46kz47f8jr729pzbg4wbqbqjihr";
-   };
- 
-   propagatedBuildInputs = [ skytemple-files ];
+Done.
