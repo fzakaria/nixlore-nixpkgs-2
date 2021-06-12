@@ -1,21 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.nettigo-air-monitor: init at 0.2.6
-Date: Sat, 12 Jun 2021 15:13:14 +0000
-Message-ID: <125497.c860066718@nixpkgs.nixlore.dev>
-In-Reply-To: <125497@nixpkgs.nixlore.dev>
-References: <125497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spidermonkey_78: 78.8.0 -> 78.11.0
+Date: Sat, 12 Jun 2021 15:27:41 +0000
+Message-ID: <125302.r682333319@nixpkgs.nixlore.dev>
+In-Reply-To: <125302@nixpkgs.nixlore.dev>
+References: <125302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125497#issuecomment-860066718
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125302#pullrequestreview-682333319
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 125497` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
-
-- home-assistant
-- python38Packages.nettigo-air-monitor
-- python39Packages.nettigo-air-monitor
+Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
