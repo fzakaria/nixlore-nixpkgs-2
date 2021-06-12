@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.index: 1.3.0 -> 1.3.1
-Date: Sat, 12 Jun 2021 15:10:25 +0000
-Message-ID: <125853.merged.1623510625@nixpkgs.nixlore.dev>
-In-Reply-To: <125853@nixpkgs.nixlore.dev>
-References: <125853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] haskellPackages: update stackage and hackage
+Date: Sat, 12 Jun 2021 15:14:07 +0000
+Message-ID: <125977.c860066840@nixpkgs.nixlore.dev>
+In-Reply-To: <125977@nixpkgs.nixlore.dev>
+References: <125977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125853
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125977#issuecomment-860066840
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 061b83317da2dcbb937fe9fb76076731b4bc1563.
+Handing over to @maralorn now, the queued builds didn't finish in time sadly. Our CI aggregate jobs all succeed on `x86_64-linux` (or at least should according to my local testing), so it is just a case of waiting for the queue, checking for extra regressions and marking the remaining failures as broken.
