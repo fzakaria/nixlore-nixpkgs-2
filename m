@@ -1,40 +1,90 @@
-From: "htower" <htower@users.noreply.github.com>
+From: "Jonas Carpay" <jonascarpay@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] redis: 6.2.3 -> 6.2.4 (#125444)
-Date: Sat, 12 Jun 2021 10:17:32 +0000
-Message-ID: <126655.patch.6feba09c5361@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] blender: 2.92.0 -> 2.93.0
+Date: Sat, 12 Jun 2021 10:17:33 +0000
+Message-ID: <126655.patch.eab4608a67a0@nixpkgs.nixlore.dev>
 In-Reply-To: <126655@nixpkgs.nixlore.dev>
 References: <126655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/6feba09c5361b20a968e506aacbc013e98024017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/eab4608a67a09c63ff7b74d515dcfa8cffd9faf8
 X-GitHub-Login: htower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/redis/redis/releases/tag/6.2.4
-(cherry picked from commit 8d34fb204ce256c124b35968f6bf3ee940bb36fc)
-
-Co-authored-by: Mario Rodas <marsam@users.noreply.github.com>
+(cherry picked from commit ff60dfcc7f700a9f60c5ff3ebbcf61781c17671e)
 ---
- pkgs/servers/nosql/redis/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/blender/default.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/servers/nosql/redis/default.nix b/pkgs/servers/nosql/redis/default.nix
-index 5856d0d17b53..a1b2b0570c39 100644
---- a/pkgs/servers/nosql/redis/default.nix
-+++ b/pkgs/servers/nosql/redis/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
+index 8d345cdefe0e..055abab0b8bc 100644
+--- a/pkgs/applications/misc/blender/default.nix
++++ b/pkgs/applications/misc/blender/default.nix
+@@ -1,7 +1,7 @@
+ { config, stdenv, lib, fetchurl, fetchzip, boost, cmake, ffmpeg, gettext, glew
+ , ilmbase, libXi, libX11, libXext, libXrender
+ , libjpeg, libpng, libsamplerate, libsndfile
+-, libtiff, libGLU, libGL, openal, opencolorio, openexr, openimagedenoise, openimageio2, openjpeg, python3Packages
++, libtiff, libGLU, libGL, openal, opencolorio, openexr, openimagedenoise, openimageio2, openjpeg, python39Packages
+ , openvdb, libXxf86vm, tbb, alembic
+ , zlib, fftw, opensubdiv, freetype, jemalloc, ocl-icd, addOpenGLRunpath
+ , jackaudioSupport ? false, libjack2
+@@ -17,7 +17,7 @@
  
+ with lib;
+ let
+-  python = python3Packages.python;
++  python = python39Packages.python;
+   optix = fetchzip {
+     url = "https://developer.download.nvidia.com/redist/optix/v7.0/OptiX-7.0.0-include.zip";
+     sha256 = "1b3ccd3197anya2bj3psxdrvrpfgiwva5zfv2xmyrl73nb2dvfr7";
+@@ -26,16 +26,16 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "redis";
--  version = "6.2.3";
-+  version = "6.2.4";
+   pname = "blender";
+-  version = "2.92.0";
++  version = "2.93.0";
  
    src = fetchurl {
-     url = "https://download.redis.io/releases/${pname}-${version}.tar.gz";
--    sha256 = "sha256-mO19UytelnH13wglu3Hw83SDoWVGNkBJOExj24dkUSs=";
-+    sha256 = "0vp1d9mlfsppry3nsj9f7bmh9wjgsy3jggp24sac1hhgl43c8cms";
+     url = "https://download.blender.org/source/${pname}-${version}.tar.xz";
+-    sha256 = "15a5vffn18a920286x0avbc2rap56k6y531wgibq68r90g2cz4g7";
++    sha256 = "0f2rpqa39sir6g90khd2d2fs4kss0zhk7vya1nscf5yp8r566fxs";
    };
  
-   # Cross-compiling fixes
+   patches = lib.optional stdenv.isDarwin ./darwin.patch;
+ 
+-  nativeBuildInputs = [ cmake makeWrapper python3Packages.wrapPython llvmPackages.llvm.dev ]
++  nativeBuildInputs = [ cmake makeWrapper python39Packages.wrapPython llvmPackages.llvm.dev ]
+     ++ optionals cudaSupport [ addOpenGLRunpath ];
+   buildInputs =
+     [ boost ffmpeg gettext glew ilmbase
+@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
+     ++ optional cudaSupport cudatoolkit
+     ++ optional colladaSupport opencollada
+     ++ optional spaceNavSupport libspnav;
+-  pythonPath = with python3Packages; [ numpy requests ];
++  pythonPath = with python39Packages; [ numpy requests ];
+ 
+   postPatch = ''
+     # allow usage of dynamically linked embree
+@@ -87,7 +87,7 @@ stdenv.mkDerivation rec {
+         --replace '${"$"}{LIBDIR}/opencollada' \
+                   '${opencollada}' \
+         --replace '${"$"}{PYTHON_LIBPATH}/site-packages/numpy' \
+-                  '${python3Packages.numpy}/${python.sitePackages}/numpy'
++                  '${python39Packages.numpy}/${python.sitePackages}/numpy'
+     '' else ''
+       substituteInPlace extern/clew/src/clew.c --replace '"libOpenCL.so"' '"${ocl-icd}/lib/libOpenCL.so"'
+     '');
+@@ -109,8 +109,8 @@ stdenv.mkDerivation rec {
+       "-DPYTHON_VERSION=${python.pythonVersion}"
+       "-DWITH_PYTHON_INSTALL=OFF"
+       "-DWITH_PYTHON_INSTALL_NUMPY=OFF"
+-      "-DPYTHON_NUMPY_PATH=${python3Packages.numpy}/${python.sitePackages}"
+-      "-DPYTHON_NUMPY_INCLUDE_DIRS=${python3Packages.numpy}/${python.sitePackages}/numpy/core/include"
++      "-DPYTHON_NUMPY_PATH=${python39Packages.numpy}/${python.sitePackages}"
++      "-DPYTHON_NUMPY_INCLUDE_DIRS=${python39Packages.numpy}/${python.sitePackages}/numpy/core/include"
+       "-DWITH_PYTHON_INSTALL_REQUESTS=OFF"
+       "-DWITH_OPENVDB=ON"
+       "-DWITH_TBB=ON"
