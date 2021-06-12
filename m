@@ -1,88 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.configargparse: 1.4 -> 1.4.1
-Date: Sat, 12 Jun 2021 22:58:57 +0000
-Message-ID: <126711.c860123370@nixpkgs.nixlore.dev>
-In-Reply-To: <126711@nixpkgs.nixlore.dev>
-References: <126711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] efont-unicode: init at 0.4.2
+Date: Sat, 12 Jun 2021 22:59:06 +0000
+Message-ID: <126593.rc650444874@nixpkgs.nixlore.dev>
+In-Reply-To: <126593.patch.40f58ac5ab14@nixpkgs.nixlore.dev>
+References: <126593@nixpkgs.nixlore.dev> <126593.patch.40f58ac5ab14@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126711#issuecomment-860123370
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126593#discussion_r650444874
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126711` at d710320b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+> @@ -7207,6 +7207,16 @@
+> [...]
+> +  ncfavier = {
+> +    email = "n@monade.li";
+> +    github = "ncfavier";
+> +    githubId = 4323933;
+> +    name = "Naïm Favier";
+> +    keys = [{
+> +      longkeyid = "rsa2048/0x49B07322580B7EE2";
+> +      fingerprint = "51A0 705E 7DD2 3CBC 5EAA  B43E 49B0 7322 580B 7EE2";
 
-  31 packages built successfully:
-
-- acpilight
-- bashup-events32
-- bashup-events44
-- certbot (python38Packages.certbot)
-- coursera-dl
-- dgoss
-- gixy
-- keepkey_agent (python38Packages.keepkey_agent)
-- ledger_agent (python38Packages.ledger_agent)
-- linkchecker
-- python38Packages.ConfigArgParse (python38Packages.configargparse)
-- python38Packages.certbot-dns-cloudflare
-- python38Packages.certbot-dns-rfc2136
-- python38Packages.certbot-dns-route53
-- python38Packages.libagent
-- trezor_agent (python38Packages.trezor_agent)
-- xml2rfc (python38Packages.xml2rfc)
-- python39Packages.ConfigArgParse (python39Packages.configargparse)
-- python39Packages.certbot
-- python39Packages.certbot-dns-cloudflare
-- python39Packages.certbot-dns-rfc2136
-- python39Packages.certbot-dns-route53
-- python39Packages.keepkey_agent
-- python39Packages.ledger_agent
-- python39Packages.libagent
-- python39Packages.trezor_agent
-- resholve
-- rofimoji
-- snakemake
-- styx
-- yle-dl
-
---------
-
-Result of `nixpkgs-review pr 126711` at d710320b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  32 packages built successfully:
-
-- acpilight
-- bashup-events32
-- bashup-events44
-- certbot (python38Packages.certbot)
-- certbot-full
-- coursera-dl
-- dgoss
-- gixy
-- keepkey_agent (python38Packages.keepkey_agent)
-- ledger_agent (python38Packages.ledger_agent)
-- linkchecker
-- python38Packages.ConfigArgParse (python38Packages.configargparse)
-- python38Packages.certbot-dns-cloudflare
-- python38Packages.certbot-dns-rfc2136
-- python38Packages.certbot-dns-route53
-- python38Packages.libagent
-- trezor_agent (python38Packages.trezor_agent)
-- xml2rfc (python38Packages.xml2rfc)
-- python39Packages.ConfigArgParse (python39Packages.configargparse)
-- python39Packages.certbot
-- python39Packages.certbot-dns-cloudflare
-- python39Packages.certbot-dns-rfc2136
-- python39Packages.certbot-dns-route53
-- python39Packages.keepkey_agent
-- python39Packages.ledger_agent
-- python39Packages.libagent
-- python39Packages.trezor_agent
-- resholve
-- rofimoji
-- snakemake
-- styx
-- yle-dl
+Note: email and github id checks out, also verified the PGP key is the same used to sign the commit.
