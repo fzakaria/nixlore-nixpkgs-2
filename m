@@ -1,17 +1,21 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xorg.xorgproto: 2021.3 -> 2021.4 & xorg.libXfixes: 5.0.3 -> 6.0.0
-Date: Fri, 11 Jun 2021 19:04:59 +0000
-Message-ID: <122792.r682141897@nixpkgs.nixlore.dev>
-In-Reply-To: <122792@nixpkgs.nixlore.dev>
-References: <122792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: prioritize safer auth methods over fingerprints
+Date: Sat, 12 Jun 2021 11:55:07 +0000
+Message-ID: <122674.c860043189@nixpkgs.nixlore.dev>
+In-Reply-To: <122674@nixpkgs.nixlore.dev>
+References: <122674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122792#pullrequestreview-682141897
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122674#issuecomment-860043189
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Reminder: Please review!**
 
-Reviewed-by: bbjubjub2494 <bbjubjub2494@users.noreply.github.com>
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
