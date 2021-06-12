@@ -1,15 +1,17 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] secp256k1: (unstable-)2020-08-16 -> unstable-2021-06-06
-Date: Sat, 12 Jun 2021 16:24:14 +0000
-Message-ID: <121707.merged.1623515054@nixpkgs.nixlore.dev>
-In-Reply-To: <121707@nixpkgs.nixlore.dev>
-References: <121707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [WIP] vscode-extensions: support multiple extension registries
+Date: Sat, 12 Jun 2021 19:11:47 +0000
+Message-ID: <121583.c860096583@nixpkgs.nixlore.dev>
+In-Reply-To: <121583@nixpkgs.nixlore.dev>
+References: <121583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121583#issuecomment-860096583
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b07cf14fcb97eb495f49c0f4c8b0cf5f70bb6796.
+> @SuperSandro2000 Any preferences on paths and naming here?
+
+Not really right now. I am a vscode user but I don't use it on NixOS (yet).
