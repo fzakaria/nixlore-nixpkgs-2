@@ -1,39 +1,15 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] framac: fix for ocamlgraph 2.0.0
-Date: Sat, 12 Jun 2021 21:11:58 +0000
-Message-ID: <126703.patch.a084fbc3ac9a@nixpkgs.nixlore.dev>
-In-Reply-To: <126703@nixpkgs.nixlore.dev>
-References: <126703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wasmer: fix Darwin build
+Date: Sat, 12 Jun 2021 21:15:31 +0000
+Message-ID: <126665.c860109681@nixpkgs.nixlore.dev>
+In-Reply-To: <126665@nixpkgs.nixlore.dev>
+References: <126665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126703/commits/a084fbc3ac9a3b3ee629e5b85588604fe66f4d4a
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126665#issuecomment-860109681
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/analysis/frama-c/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/tools/analysis/frama-c/default.nix b/pkgs/development/tools/analysis/frama-c/default.nix
-index a10d015e9ff1..1079974ae623 100644
---- a/pkgs/development/tools/analysis/frama-c/default.nix
-+++ b/pkgs/development/tools/analysis/frama-c/default.nix
-@@ -15,6 +15,7 @@ let
-     mlgmpidl
-     num
-     ocamlgraph
-+    stdlib-shims
-     why3
-     yojson
-     zarith
-@@ -37,7 +38,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ autoconf wrapGAppsHook ];
- 
-   buildInputs = with ocamlPackages; [
--    ncurses ocaml findlib ltl2ba ocamlgraph yojson menhirLib camlzip
-+    ncurses ocaml findlib ltl2ba ocamlgraph ocamlgraph_gtk yojson menhirLib camlzip
-     lablgtk coq graphviz zarith apron why3 mlgmpidl doxygen
-     gdk-pixbuf
-   ];
+Can confirm `python38Packages.wasmer` and `python39Packages.wasmer` now build, macos 10.15. But performing a full `nixpkgs-rebuild` requires building `sanic` right now, which pretty much just hangs my darwin machine. Not your fault.
