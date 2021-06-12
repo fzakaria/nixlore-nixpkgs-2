@@ -1,93 +1,40 @@
-From: "Jacek Galowicz" <jacek.galowicz@cyberus-technology.de>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] Re-RAII-ify the NixOS integration test driver's VLAN class.
-Date: Sat, 12 Jun 2021 22:48:39 +0000
-Message-ID: <126713.patch.5c666cdf6261@nixpkgs.nixlore.dev>
-In-Reply-To: <126713@nixpkgs.nixlore.dev>
-References: <126713@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] texlive: 2021.20210408 -> 2021.20210612 [WIP]
+Date: Sat, 12 Jun 2021 22:51:26 +0000
+Message-ID: <126714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126713/commits/5c666cdf62615442cab413121384588c6ecebef5
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126714
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We have no usecase for manually/selectively starting or stopping VLANs
-in integration tests.
-By starting and stopping the VLANs with the constructor and destructor
-of VLAN objects, we remove the obligation and complexity to maintain
-network lifetime separately.
----
- nixos/lib/test-driver/test-driver.py | 24 +++++++-----------------
- 1 file changed, 7 insertions(+), 17 deletions(-)
+###### Motivation for this change
+Generic TeX Live update with some new packages.
 
-diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-index 7cea1d9ce691..56c510c4e692 100755
---- a/nixos/lib/test-driver/test-driver.py
-+++ b/nixos/lib/test-driver/test-driver.py
-@@ -1027,16 +1027,16 @@ class Machine:
- 
- 
- class VLan:
--    """A handle to the vlan with this number, that also knows how to manage
--    it's lifecycle.
-+    """This class handles a VLAN that the run-vm scripts identify via its
-+    number handles. The network's lifetime equals the object's lifetime.
-     """
- 
-     nr: int
-     socket_dir: pathlib.Path
- 
--    process: Optional[subprocess.Popen]
--    pid: Optional[int]
--    fd: Optional[io.TextIOBase]
-+    process: subprocess.Popen
-+    pid: int
-+    fd: io.TextIOBase
- 
-     def __repr__(self) -> str:
-         return f"<Vlan Nr. {self.nr}>"
-@@ -1048,8 +1048,6 @@ class VLan:
-         # TODO: don't side-effect environment here
-         os.environ[f"QEMU_VDE_SOCKET_{self.nr}"] = str(self.socket_dir)
- 
--    def start(self) -> None:
--
-         rootlog.info("start vlan")
-         pty_master, pty_slave = pty.openpty()
- 
-@@ -1073,12 +1071,8 @@ class VLan:
- 
-         rootlog.info(f"running vlan (pid {self.pid})")
- 
--    def release(self) -> None:
--        if self.pid is None:
--            return
-+    def __del__(self) -> None:
-         rootlog.info(f"kill vlan (pid {self.pid})")
--        assert self.fd
--        assert self.process
-         self.fd.close()
-         self.process.terminate()
- 
-@@ -1103,10 +1097,8 @@ class Driver:
-         tmp_dir = pathlib.Path(os.environ.get("TMPDIR", tempfile.gettempdir()))
-         tmp_dir.mkdir(mode=0o700, exist_ok=True)
- 
--        self.vlans = [VLan(nr, tmp_dir) for nr in vlans]
-         with rootlog.nested("start all VLans"):
--            for vlan in self.vlans:
--                vlan.start()
-+            self.vlans = [VLan(nr, tmp_dir) for nr in vlans]
- 
-         def cmd(scripts: List[str]) -> Iterator[NixStartScript]:
-             for s in scripts:
-@@ -1127,8 +1119,6 @@ class Driver:
-             with rootlog.nested("clean up"):
-                 for machine in self.machines:
-                     machine.release()
--                for vlan in self.vlans:
--                    vlan.release()
- 
-     def subtest(self, name: str) -> Iterator[None]:
-         """Group logs under a given test name"""
+The true reason: I am testing a fast way to generate `fixedHashes.nix` (less than 10 minutes!) and I figured I might as well send the updates.
+
+Marking as WIP as I'd like to ask if we can add a CTAN mirror before launching a rebuild. It's safe to do now that the tarballs have revision numbers (at worst we get 404).
+
+Also, is it ok to update TeX Live somewhat frequently, like every month or two?
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [X] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126714
+base-commit: d51b663e07bd64b586009b72946823fd4b449282
