@@ -1,34 +1,67 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] open-fonts: init at 0.7.0
-Date: Sat, 12 Jun 2021 10:27:17 +0000
-Message-ID: <126657@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] open-fonts: init at 0.7.0
+Date: Sat, 12 Jun 2021 10:27:18 +0000
+Message-ID: <126657.patch.80565f5b5ed0@nixpkgs.nixlore.dev>
+In-Reply-To: <126657@nixpkgs.nixlore.dev>
+References: <126657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126657
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126657/commits/80565f5b5ed0523116233a09a6cef401cc008167
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Closes: #126552
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126657
-base-commit: b1da480910cfd8870cdc0896b3a422c513be05c1
+ pkgs/data/fonts/open-fonts/default.nix | 28 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/data/fonts/open-fonts/default.nix
+
+diff --git a/pkgs/data/fonts/open-fonts/default.nix b/pkgs/data/fonts/open-fonts/default.nix
+new file mode 100644
+index 000000000000..e503b1143033
+--- /dev/null
++++ b/pkgs/data/fonts/open-fonts/default.nix
+@@ -0,0 +1,28 @@
++{ lib, fetchurl }:
++
++let
++  pname = "open-fonts";
++  version = "0.7.0";
++in
++fetchurl {
++  name = "${pname}-${version}";
++
++  url = "https://github.com/kiwi0fruit/open-fonts/releases/download/${version}/open-fonts.tar.xz";
++  downloadToTemp = true;
++  recursiveHash = true;
++  sha256 = "sha256-bSP9Flotoo3E5vRU3eKOUAPD2fmkWseWYWG4y0S07+4=";
++
++  postFetch = ''
++    tar xf $downloadedFile
++    mkdir -p $out/share/fonts/truetype
++    install open-fonts/*.ttf $out/share/fonts/truetype
++  '';
++
++  meta = with lib; {
++    description = "A collection of beautiful free and open source fonts";
++    homepage = "https://github.com/kiwi0fruit/open-fonts";
++    license = licenses.mit;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ fortuneteller2k ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 34e5d3ab0ba3..0765cc59d1d9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22383,6 +22383,8 @@ in
+ 
+   inter = callPackage ../data/fonts/inter { };
+ 
++  open-fonts = callPackage ../data/fonts/open-fonts { };
++
+   scientifica = callPackage ../data/fonts/scientifica { };
+ 
+   siji = callPackage ../data/fonts/siji
