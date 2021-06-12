@@ -1,27 +1,15 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] sd-image-riscv64-qemu: init
-Date: Fri, 11 Jun 2021 23:43:01 +0000
-Message-ID: <125451.rc650312021@nixpkgs.nixlore.dev>
-In-Reply-To: <125451.rc650186668@nixpkgs.nixlore.dev>
-References: <125451@nixpkgs.nixlore.dev> <125451.rc650186668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] horizon-eda: 1.4.0 -> 2.0.0
+Date: Sat, 12 Jun 2021 00:34:07 +0000
+Message-ID: <125391.merged.1623458047@nixpkgs.nixlore.dev>
+In-Reply-To: <125391@nixpkgs.nixlore.dev>
+References: <125391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125451#discussion_r650312021
-X-GitHub-Login: zhaofengli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125391
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix b/nixos/modules/system/boot/loader/generic-extlinux-compatible/default.nix
-> @@ -30,6 +30,15 @@ in
-> [...]
-> +      useDeviceTree = mkOption {
-> +        default = true;
-> +        type = types.bool;
-> +        description = ''
-> +          Whether to generate Device Tree-related directives in the
-> +          extlinux configuration.
-> +        '';
-> +      };
-
-Ok, reworded a little bit and pushed the new commits.
+Merged into master as 26a88ecce82665ab0431eac28629c0cf6858ad60.
