@@ -1,27 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] variety: fixed GLib-GIO-ERROR error
-Date: Sat, 12 Jun 2021 15:33:30 +0000
-Message-ID: <125660.rc650404687@nixpkgs.nixlore.dev>
-In-Reply-To: <125660.rc645644923@nixpkgs.nixlore.dev>
-References: <125660@nixpkgs.nixlore.dev> <125660.rc645644923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.magic-mime: 1.0.0 -> 1.1.3
+Date: Sat, 12 Jun 2021 15:55:43 +0000
+Message-ID: <125858.rc650406866@nixpkgs.nixlore.dev>
+In-Reply-To: <125858.rc650403633@nixpkgs.nixlore.dev>
+References: <125858@nixpkgs.nixlore.dev> <125858.rc650403633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125660#discussion_r650404687
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125858#discussion_r650406866
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/variety/default.nix b/pkgs/applications/misc/variety/default.nix
-> @@ -27,10 +28,12 @@ buildPythonApplication rec {
+> diff --git a/pkgs/development/ocaml-modules/magic-mime/default.nix b/pkgs/development/ocaml-modules/magic-mime/default.nix
+> @@ -1,27 +1,23 @@
 > [...]
->    nativeBuildInputs = [ intltool wrapGAppsHook ];
->  
-> -  buildInputs = [ distutils_extra ];
-> +  buildInputs = [ makeWrapper distutils_extra ];
->  
->    doCheck = false;
->  
-> +  postInstall = "wrapProgram $out/bin/variety --suffix XDG_DATA_DIRS : ${gtk3}/share/gsettings-schemas/${gtk3.name}/";
+> -stdenv.mkDerivation {
+> -  pname = "ocaml-magic-mime";
+> -  inherit version;
+> -
+> -  src = fetchzip {
+> -    url = "https://github.com/mirage/ocaml-magic-mime/archive/v${version}.tar.gz";
+> -    sha256 = "058d83hmxd5mjccxdm3ydchmhk2lca5jdg82jg0klsigmf4ida6v";
+> +  src = fetchFromGitHub {
 
-@p3psi-boo ping :)
+Done. I am correcting this in every PR but you were faster than my queue. :-)
