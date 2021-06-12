@@ -1,34 +1,36 @@
-From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] dr14_tmeter: use ffmpeg 4
-Date: Sat, 12 Jun 2021 10:17:20 +0000
-Message-ID: <126655.patch.aedd9a2dc686@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] pdns-recursor: disable on i686-linux
+Date: Sat, 12 Jun 2021 10:17:21 +0000
+Message-ID: <126655.patch.98f321b5bb43@nixpkgs.nixlore.dev>
 In-Reply-To: <126655@nixpkgs.nixlore.dev>
 References: <126655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/aedd9a2dc68694c7b863406aa89f00362fb92332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/98f321b5bb43afd520b2df94ae027466439f599d
 X-GitHub-Login: htower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-migrate away from ffmpeg_3 (https://github.com/NixOS/nixpkgs/issues/120705)
+Support for 32-bit platforms with no 64-bit time_t has ended.
+See https://mailman.powerdns.com/pipermail/pdns-users/2021-May/027220.html
 
-(cherry picked from commit 0b32978596d24542e6561a31b5f134ddcc6b811c)
+(cherry picked from commit cbfd8831a1082f6bea819f92c8bfd6ec688c9fc4)
 ---
- pkgs/applications/audio/dr14_tmeter/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/dns/pdns-recursor/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/audio/dr14_tmeter/default.nix b/pkgs/applications/audio/dr14_tmeter/default.nix
-index 80b2cff3ce03..649c0f39097f 100644
---- a/pkgs/applications/audio/dr14_tmeter/default.nix
-+++ b/pkgs/applications/audio/dr14_tmeter/default.nix
-@@ -14,7 +14,7 @@ python3Packages.buildPythonApplication rec {
+diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
+index fa8723ea9658..ee3d8aafa1c6 100644
+--- a/pkgs/servers/dns/pdns-recursor/default.nix
++++ b/pkgs/servers/dns/pdns-recursor/default.nix
+@@ -33,6 +33,9 @@ stdenv.mkDerivation rec {
+     description = "A recursive DNS server";
+     homepage = "https://www.powerdns.com/";
+     platforms = platforms.linux;
++    badPlatforms = [
++      "i686-linux"  # a 64-bit time_t is needed
++    ];
+     license = licenses.gpl2;
+     maintainers = with maintainers; [ rnhmjoj ];
    };
- 
-   propagatedBuildInputs = with pkgs; [
--    python3Packages.numpy flac vorbis-tools ffmpeg_3 faad2 lame
-+    python3Packages.numpy flac vorbis-tools ffmpeg faad2 lame
-   ];
- 
-   # There are no tests
