@@ -1,20 +1,17 @@
-From: "Tommy Bidne" <tbidne@protonmail.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/33] haskellPackages.xmonad-wallpaper: jailbreak
-Date: Sat, 12 Jun 2021 17:49:56 +0000
-Message-ID: <126693.patch.faa7f48140fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/33] haskellPackages.table-layout: unbreak
+Date: Sat, 12 Jun 2021 17:49:57 +0000
+Message-ID: <126693.patch.ca264edb1b50@nixpkgs.nixlore.dev>
 In-Reply-To: <126693@nixpkgs.nixlore.dev>
 References: <126693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126693/commits/faa7f48140fe47a287b04bad53f0a8ec4c58ac6f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126693/commits/ca264edb1b50b725ce7375e8abca576a6dcde604
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Compiles with random 1.2.0, but bound is too strict at <1.2.
-
-Co-authored-by: sterni <sternenseemann@systemli.org>
 ---
  pkgs/development/haskell-modules/configuration-common.nix     | 4 ++++
  .../haskell-modules/configuration-hackage2nix/broken.yaml     | 1 -
@@ -22,42 +19,40 @@ Co-authored-by: sterni <sternenseemann@systemli.org>
  3 files changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 8b2ea63d5e61..cf4cbdeef13d 100644
+index cf4cbdeef13d..87f8265256bf 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -698,6 +698,10 @@ self: super: {
-   uuid-types = doJailbreak super.uuid-types;
-   uuid = doJailbreak super.uuid;
+@@ -1952,4 +1952,8 @@ EOT
  
-+  # Bypass version check for random < 1.2 (1.2 works fine).
-+  # https://github.com/yeyan/xmonad-wallpaper/issues/2
-+  xmonad-wallpaper = doJailbreak super.xmonad-wallpaper;
+   hackage-db_2_1_0 = doDistribute super.hackage-db_2_1_0;
+ 
++  # Too strict bounds on QuickCheck
++  # https://github.com/muesli4/table-layout/issues/16
++  table-layout = doJailbreak super.table-layout;
 +
-   # The tests spuriously fail
-   libmpd = dontCheck super.libmpd;
- 
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 8cacd8a99a4d..dd4b94d30914 100644
+index dd4b94d30914..7e3509282574 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -5203,7 +5203,6 @@ broken-packages:
-   - xmonad-dbus
-   - xmonad-eval
-   - xmonad-vanessa
--  - xmonad-wallpaper
-   - xmonad-windownames
-   - xor
-   - Xorshift128Plus
+@@ -4573,7 +4573,6 @@ broken-packages:
+   - t3-server
+   - table
+   - tableaux
+-  - table-layout
+   - tables
+   - Tables
+   - tablestorage
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 0ea3af07eaa0..f1c9df6a41c6 100644
+index f1c9df6a41c6..55856c64070f 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -285097,8 +285097,6 @@ self: {
-        libraryHaskellDepends = [ base magic mtl random unix xmonad ];
-        description = "xmonad wallpaper extension";
-        license = lib.licenses.lgpl3Only;
+@@ -254038,8 +254038,6 @@ self: {
+        ];
+        description = "Format tabular data as grid or table";
+        license = lib.licenses.bsd3;
 -       hydraPlatforms = lib.platforms.none;
 -       broken = true;
       }) {};
  
-   "xmonad-windownames" = callPackage
+   "table-tennis" = callPackage
