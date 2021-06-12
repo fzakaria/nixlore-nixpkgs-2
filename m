@@ -1,27 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass: 1.7.3 -> 1.7.4
-Date: Sat, 12 Jun 2021 16:14:30 +0000
-Message-ID: <126616.rc650408616@nixpkgs.nixlore.dev>
-In-Reply-To: <126616.patch.9b794eb21af8@nixpkgs.nixlore.dev>
-References: <126616@nixpkgs.nixlore.dev> <126616.patch.9b794eb21af8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pcre: enable utf-8
+Date: Sat, 12 Jun 2021 16:15:09 +0000
+Message-ID: <126627.rc650408708@nixpkgs.nixlore.dev>
+In-Reply-To: <126627.patch.ed4769d3f461@nixpkgs.nixlore.dev>
+References: <126627@nixpkgs.nixlore.dev> <126627.patch.ed4769d3f461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126616#discussion_r650408616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126627#discussion_r650408708
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/pass/default.nix b/pkgs/tools/security/pass/default.nix
-> @@ -13,12 +14,14 @@
-> [...]
-> -assert dmenuSupport -> dmenu != null
-> -                       && xdotool != null
-> -                       && x11Support;
-> +assert dmenuSupport -> x11Support || waylandSupport;
-> +assert dmenuSupport && x11Support
-> +  -> dmenu != null && xdotool != null;
-> +assert dmenuSupport && waylandSupport
-> +  -> dmenu-wayland != null && ydotool != null;
+> diff --git a/pkgs/development/libraries/pcre/default.nix b/pkgs/development/libraries/pcre/default.nix
+> @@ -27,6 +27,7 @@ in stdenv.mkDerivation {
+>    configureFlags = optional (!stdenv.hostPlatform.isRiscV && !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isAarch64)) "--enable-jit" ++ [
+>      "--enable-unicode-properties"
+>      "--disable-cpp"
+> +    "--enable-utf8"
 
-Can we stop adding new asserts and ``? null`` like this? If you remove the ``? null from inputs we don't need the assert because nixpkgs actually checks if a package is null. In this usecase it is just extra syntactic sugar which breaks some overwrites.
+Does this just work on all arches or do we need some special handling?
