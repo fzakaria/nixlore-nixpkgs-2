@@ -1,96 +1,51 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.black: 21.5b1 -> 21.6b0
-Date: Sat, 12 Jun 2021 05:01:57 +0000
-Message-ID: <126642.c859999354@nixpkgs.nixlore.dev>
-In-Reply-To: <126642@nixpkgs.nixlore.dev>
-References: <126642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] guile-git and scheme-bytestructures
+Date: Sat, 12 Jun 2021 05:03:13 +0000
+Message-ID: <126644.c859999589@nixpkgs.nixlore.dev>
+In-Reply-To: <126644@nixpkgs.nixlore.dev>
+References: <126644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126642#issuecomment-859999354
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126644#issuecomment-859999589
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126642` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 126644` at 171ed09d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages marked as broken and skipped:
+  2 packages built successfully:
 
-- pepper
-- python38Packages.spacy-transformers
-- python39Packages.hypothesmith
+- guile-git
+- scheme-bytestructures
 
-  3 packages failed to build:
+  2 suggestions:
 
-- flexget
-- mnemosyne
-- python38Packages.stumpy
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-  66 packages built:
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
 
-- black (python38Packages.black)
-- black-macchiato (python38Packages.black-macchiato)
-- fava
-- github-to-sqlite (python38Packages.github-to-sqlite)
-- heisenbridge
-- noto-fonts-emoji
-- python38Packages.WSME
-- python38Packages.authcaptureproxy
-- python38Packages.backports_functools_lru_cache
-- python38Packages.cheroot
-- python38Packages.cherrypy
-- python38Packages.diagrams
-- python38Packages.graphql-server-core
-- python38Packages.hypothesmith
-- python38Packages.irc
-- python38Packages.jaraco_collections
-- python38Packages.jaraco_functools
-- python38Packages.jaraco_logging
-- python38Packages.jaraco_text
-- python38Packages.mypy-boto3-builder
-- python38Packages.nototools
-- python38Packages.papermill
-- python38Packages.pathy
-- python38Packages.portend
-- python38Packages.ptpython
-- python38Packages.pyalgotrade
-- python38Packages.pyls-black
-- python38Packages.pylxd
-- python38Packages.pytest-black
-- python38Packages.spacy
-- sqlite-utils (python38Packages.sqlite-utils)
-- python38Packages.tempora
-- python38Packages.teslajsonpy
-- python38Packages.textacy
-- python38Packages.typer
-- python38Packages.web
-- python38Packages.ws4py
-- python39Packages.authcaptureproxy
-- python39Packages.backports_functools_lru_cache
-- python39Packages.black
-- python39Packages.black-macchiato
-- python39Packages.cheroot
-- python39Packages.cherrypy
-- python39Packages.diagrams
-- python39Packages.github-to-sqlite
-- python39Packages.graphql-server-core
-- python39Packages.irc
-- python39Packages.jaraco_collections
-- python39Packages.jaraco_functools
-- python39Packages.jaraco_logging
-- python39Packages.jaraco_text
-- python39Packages.mypy-boto3-builder
-- python39Packages.nototools
-- python39Packages.papermill
-- python39Packages.portend
-- python39Packages.ptpython
-- python39Packages.pyalgotrade
-- python39Packages.pylxd
-- python39Packages.pytest-black
-- python39Packages.sqlite-utils
-- python39Packages.tempora
-- python39Packages.teslajsonpy
-- python39Packages.typer
-- python39Packages.web
-- python39Packages.ws4py
-- twitter-color-emoji
+Near pkgs/development/scheme-modules/scheme-bytestructures/default.nix:35:5:
+```
+   |
+35 |     license = licenses.gpl3;
+   |     ^
+```
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/development/guile-modules/guile-git/default.nix:43:5:
+```
+   |
+43 |     license = licenses.gpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 126644` at 4f6518d8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- guile-git
+- scheme-bytestructures
