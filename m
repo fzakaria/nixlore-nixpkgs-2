@@ -1,38 +1,30 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pgvector: 0.1.5 -> 0.1.6
-Date: Sat, 12 Jun 2021 00:37:34 +0000
-Message-ID: <126637.patch.5f706ec7aeee@nixpkgs.nixlore.dev>
-In-Reply-To: <126637@nixpkgs.nixlore.dev>
-References: <126637@nixpkgs.nixlore.dev>
+Subject: Re: Darwin xz is broken in unstable
+Date: Sat, 12 Jun 2021 00:58:13 +0000
+Message-ID: <126617.c859973314@nixpkgs.nixlore.dev>
+In-Reply-To: <126617@nixpkgs.nixlore.dev>
+References: <126617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126637/commits/5f706ec7aeee069eef125b8dc3cc4adfd921d63e
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126617#issuecomment-859973314
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pgvector.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Minimal reproducer:
+`nix-build pkgs/stdenv/darwin/make-bootstrap-tools.nix -A test-pkgs.stdenv.__bootPackages.stdenv.__bootPackages.stdenv.__bootPackages.xz`
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pgvector.nix b/pkgs/servers/sql/postgresql/ext/pgvector.nix
-index 88f1b1ebad0a..a3be7d50a01e 100644
---- a/pkgs/servers/sql/postgresql/ext/pgvector.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pgvector.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pgvector";
--  version = "0.1.5";
-+  version = "0.1.6";
- 
-   src = fetchFromGitHub {
-     owner = "ankane";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0zrb9r9yh05nip2gwg96fhfk766hwqwa8plcvj2b4x4hhjk6q1ps";
-+    sha256 = "108qf5pvqhz4vh31sijikajf4hrrk7rknrqzwj999psr33acag4z";
-   };
- 
-   buildInputs = [ postgresql ];
+Bisected to https://github.com/NixOS/nixpkgs/commit/4a2698221baa64754258e8a24706b4c1aeadf59a
+
+Relevant snippet of config.log:
+```
+ 165   │ configure:5938: checking for clang option to accept ISO C99
+ 166   │ configure:6087: clang  -c -g -O2  conftest.c >&5
+ 167   │ conftest.c:42:10: fatal error: 'stdbool.h' file not found
+ 168   │ #include <stdbool.h>
+ 169   │          ^~~~~~~~~~~
+ 170   │ 1 error generated.
+ 171   │ configure:6087: $? = 1
+```
+cc @toonn
