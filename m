@@ -1,27 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] efont-unicode: init at 0.4.2
-Date: Sat, 12 Jun 2021 22:59:06 +0000
-Message-ID: <126593.rc650444874@nixpkgs.nixlore.dev>
-In-Reply-To: <126593.patch.40f58ac5ab14@nixpkgs.nixlore.dev>
-References: <126593@nixpkgs.nixlore.dev> <126593.patch.40f58ac5ab14@nixpkgs.nixlore.dev>
+Subject: Re: gnome-todo evolution data server backend does not seem to work
+Date: Sat, 12 Jun 2021 23:00:31 +0000
+Message-ID: <126701.c860123501@nixpkgs.nixlore.dev>
+In-Reply-To: <126701@nixpkgs.nixlore.dev>
+References: <126701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126593#discussion_r650444874
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126701#issuecomment-860123501
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -7207,6 +7207,16 @@
-> [...]
-> +  ncfavier = {
-> +    email = "n@monade.li";
-> +    github = "ncfavier";
-> +    githubId = 4323933;
-> +    name = "Naïm Favier";
-> +    keys = [{
-> +      longkeyid = "rsa2048/0x49B07322580B7EE2";
-> +      fingerprint = "51A0 705E 7DD2 3CBC 5EAA  B43E 49B0 7322 580B 7EE2";
-
-Note: email and github id checks out, also verified the PGP key is the same used to sign the commit.
+Looks like only Google and local are currently supported: https://gitlab.gnome.org/GNOME/gnome-todo/-/issues/45
