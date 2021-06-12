@@ -1,17 +1,35 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove `python3Packages.ambee` package
-Date: Sat, 12 Jun 2021 20:01:36 +0000
-Message-ID: <126677.c860101945@nixpkgs.nixlore.dev>
-In-Reply-To: <126677@nixpkgs.nixlore.dev>
-References: <126677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iotop-c: add new package
+Date: Sat, 12 Jun 2021 20:02:01 +0000
+Message-ID: <126697.rc650430758@nixpkgs.nixlore.dev>
+In-Reply-To: <126697.patch.34ee46760f1c@nixpkgs.nixlore.dev>
+References: <126697@nixpkgs.nixlore.dev> <126697.patch.34ee46760f1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126677#issuecomment-860101945
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126697#discussion_r650430758
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to honor the author's request but as long as the `ambee` integration is shipped by Home Assistant and has [`ambee` ](https://github.com/frenck/python-ambee) as [dependency](https://github.com/home-assistant/core/blob/dev/homeassistant/components/ambee/manifest.json#L6) this is not possible. 
+> diff --git a/pkgs/os-specific/linux/iotop-c/default.nix b/pkgs/os-specific/linux/iotop-c/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +  buildInputs = [ ncurses pkg-config ];
+> +  buildPhase = "make DESTDIR=$out";
+> +  installPhase = ''
+> +    make install DESTDIR=$out
+> +    ln -s $out/usr/sbin $out/bin
+> +    mv $out/usr/sbin/iotop $out/usr/sbin/${pname}
+> +  '';
 
-This package can be removed from Nix if the `ambee` dependency is removed from Home Assistant or the whole `ambee` integration is shipped as "custom component".
+```suggestion
+  installFlags = [ "DESTDIR=$out" ];
+
+  postInstall = ''
+    mv $out/usr/sbin/iotop $out/bin/iotop-c
+  '';
+```
+
+nixpkgs usually do not use sbin or usr directories.
