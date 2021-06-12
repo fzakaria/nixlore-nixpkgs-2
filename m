@@ -1,36 +1,75 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.httpcore: 0.13.0 -> 0.13.4
-Date: Sat, 12 Jun 2021 11:10:19 +0000
-Message-ID: <126661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.anyio: 2.2.0 -> 3.1.0
+Date: Sat, 12 Jun 2021 11:10:20 +0000
+Message-ID: <126661.patch.7b963c122f3e@nixpkgs.nixlore.dev>
+In-Reply-To: <126661@nixpkgs.nixlore.dev>
+References: <126661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126661/commits/7b963c122f3e6fbe1f82099ebf75d9c73b1ef46a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.13.4
-
-Change log: https://github.com/encode/httpcore/releases/tag/0.13.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126661
-base-commit: e3848b9312c2d22ffeada7f2ae22cbcc0a5796c4
+ .../python-modules/anyio/default.nix            | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
+index e6cc3182487a..86fa3bafa2a8 100644
+--- a/pkgs/development/python-modules/anyio/default.nix
++++ b/pkgs/development/python-modules/anyio/default.nix
+@@ -8,6 +8,8 @@
+ , typing-extensions
+ , curio
+ , hypothesis
++, mock
++, pytest-mock
+ , pytestCheckHook
+ , trio
+ , trustme
+@@ -16,7 +18,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "anyio";
+-  version = "2.2.0";
++  version = "3.1.0";
+   format = "pyproject";
+   disabled = pythonOlder "3.7";
+ 
+@@ -24,7 +26,7 @@ buildPythonPackage rec {
+     owner = "agronholm";
+     repo = pname;
+     rev = version;
+-    sha256 = "0ram1niv2lg9qj53zssph104a4kxl8f94ilfn6mibn034m3ikcc8";
++    sha256 = "sha256-zQiSAQN7cp1s+8hDTvYaMkHUXV1ccNwIsl2IOztH7J8=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -37,18 +39,21 @@ buildPythonPackage rec {
+   checkInputs = [
+     curio
+     hypothesis
++    pytest-mock
+     pytestCheckHook
+     trio
+     trustme
+     uvloop
++  ] ++ lib.optionals (pythonOlder "3.8") [
++    mock
+   ];
+ 
+-  pytestFlagsArray = [
+-    # lots of DNS lookups
+-    "--ignore=tests/test_sockets.py"
++  disabledTestPaths = [
++     # lots of DNS lookups
++    "tests/test_sockets.py"
+   ] ++ lib.optionals stdenv.isDarwin [
+     # darwin sandboxing limitations
+-    "--ignore=tests/streams/test_tls.py"
++    "tests/streams/test_tls.py"
+   ];
+ 
+   pythonImportsCheck = [ "anyio" ];
