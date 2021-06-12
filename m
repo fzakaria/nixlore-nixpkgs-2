@@ -1,27 +1,36 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/haskell: begin bringing back haskell documentation to the nixpkgs manual
-Date: Sat, 12 Jun 2021 23:03:22 +0000
-Message-ID: <126674.rc650445198@nixpkgs.nixlore.dev>
-In-Reply-To: <126674.rc650436461@nixpkgs.nixlore.dev>
-References: <126674@nixpkgs.nixlore.dev> <126674.rc650436461@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.discordpy: 1.7.2 -> 1.7.3
+Date: Sat, 12 Jun 2021 23:05:25 +0000
+Message-ID: <126715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126674#discussion_r650445198
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126715
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
-> @@ -1,7 +1,397 @@
-> [...]
-> +environment including prebuilt Haskell libraries. However, in this
-> +area sacrifices have been made due to self-imposed restrictions in
-> +nixpkgs, to lessen the maintenance effort and improve performance.
-> +Therefore it may be advantageous to use an alternative to the
-> +Haskell infrastructure in nixpkgs for development environments in
-> +many cases. The main limitations are that we only provide first-class
-> +support for the default compiler (currently GHC 8.10.4) and usually
-> +only provide a default and (if different) the latest version of
+###### Motivation for this change
+Update to latest upstream release 1.7.3
 
-Yeah, I want to explain this in more detail in the section “Package Set Generation”. Basically we use the latest version of every package from hackage by default unless it is part of stackage or there has been a pin manually set up. In those cases we use the manual version constraint or the one from stackage to get the version of the standard attribute and additionally generate an attribute `package-name_A_B_C_D` which points to the latest version from hackage.
+Change log: https://github.com/Rapptz/discord.py/blob/master/docs/whats_new.rst#v173
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126715
+base-commit: d51b663e07bd64b586009b72946823fd4b449282
