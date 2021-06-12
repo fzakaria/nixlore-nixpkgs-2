@@ -1,38 +1,41 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jwoudenberg" <jwoudenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iosevka: 5.0.2 -> 7.0.4, iosevka-bin: 5.0.5 -> 7.0.4
-Date: Sat, 12 Jun 2021 18:44:50 +0000
-Message-ID: <126664.c860093283@nixpkgs.nixlore.dev>
-In-Reply-To: <126664@nixpkgs.nixlore.dev>
-References: <126664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] system76-power: init at 1.1.16
+Date: Sat, 12 Jun 2021 18:58:43 +0000
+Message-ID: <126656.rc650423642@nixpkgs.nixlore.dev>
+In-Reply-To: <126656.rc650417287@nixpkgs.nixlore.dev>
+References: <126656@nixpkgs.nixlore.dev> <126656.rc650417287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126664#issuecomment-860093283
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126656#discussion_r650423642
+X-GitHub-Login: jwoudenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126664` at 410b187b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/system76-power/default.nix b/pkgs/os-specific/linux/system76-power/default.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ dbus libusb1 ];
+> +
+> +  cargoSha256 = "sha256-YqGr6Qou73gBDgz+S4oNhPQfrv7rkys+xZkgMCQca1M=";
+> +
+> +  postInstall = ''
+> +    install -D -m -0644 data/system76-power.conf $out/etc/dbus-1/system.d/system76-power.conf
 
-  1 package failed to build:
+Oh, good catch. Gotta admit I borrowed this bit from elsewhere and didn't look as closely as I should have.
+I can't find any documentation supporting a minus in that position, so I think it's a mistake too.
 
-- vscode-extensions.vadimcn.vscode-lldb <https://gist.github.com/31f88c5e54737f591888c418aa859c1b>
+Based on a quick experiment it doesn't look like it's setting `000` permissions though:
 
-  3 packages skipped due to time constraints:
+```
+$ touch foo
+$ install -D -m -0644 foo bar
+$ ls -l | grep bar
+-rwsrwsrwt    1 root     root             0 Jun 12 18:53 bar
+```
 
-- iosevka
-- iosevka-bin
-- lumo
+Too lax permissions rather than too strict would explain why I'm able to run this module on my local system without problem!
 
-  7 packages built successfully:
-
-- bat-extras.prettybat
-- discourse
-- nixos-install-tools
-- parity-ui
-- teleprompter
-- vscode-extensions.matklad.rust-analyzer
-- zerobin
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Will push a fix!
