@@ -1,33 +1,40 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] staticjinja: 1.0.1 -> 2.1.0, add version test
-Date: Sat, 12 Jun 2021 16:30:36 +0000
-Message-ID: <126690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] staticjinja: 1.0.1 -> 2.1.0
+Date: Sat, 12 Jun 2021 16:30:37 +0000
+Message-ID: <126690.patch.4711b3fa89b7@nixpkgs.nixlore.dev>
+In-Reply-To: <126690@nixpkgs.nixlore.dev>
+References: <126690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126690/commits/4711b3fa89b72224d46fb5b348b921386f1b27a5
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126690
-base-commit: 01654ddda18411725934d2ffb00b00677da24149
+ pkgs/development/python-modules/staticjinja/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/staticjinja/default.nix b/pkgs/development/python-modules/staticjinja/default.nix
+index 90ba99fe0ac8..7bf28eee8329 100644
+--- a/pkgs/development/python-modules/staticjinja/default.nix
++++ b/pkgs/development/python-modules/staticjinja/default.nix
+@@ -12,7 +12,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "staticjinja";
+-  version = "2.0.1";
++  version = "2.1.0";
+   format = "pyproject";
+ 
+   # No tests in pypi
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "staticjinja";
+     repo = pname;
+     rev = version;
+-    sha256 = "sha256-sGon3+So4EuVRTUqcP9omfJ91wBzJSm7CSkuefX3S+8=";
++    sha256 = "sha256-VKsDvWEurBdckWbPG5hQLK3dzdM7XVbrp23fR5wp1xk=";
+   };
+ 
+   nativeBuildInputs = [
