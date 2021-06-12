@@ -1,15 +1,17 @@
-From: "neumantm" <neumantm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox on nixos-21-05: Tabs immediatly crash
-Date: Sat, 12 Jun 2021 16:34:55 +0000
-Message-ID: <126602.c860077238@nixpkgs.nixlore.dev>
-In-Reply-To: <126602@nixpkgs.nixlore.dev>
-References: <126602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.typed-ast: 1.4.1 -> 1.4.3
+Date: Sat, 12 Jun 2021 16:42:13 +0000
+Message-ID: <126636.c860078128@nixpkgs.nixlore.dev>
+In-Reply-To: <126636@nixpkgs.nixlore.dev>
+References: <126636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126602#issuecomment-860077238
-X-GitHub-Login: neumantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126636#issuecomment-860078128
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With `firefox-esr` it works. So seems to have something todo with the new version of ff
+> but pytestCheckHook doesn't work for this for
+
+Doing `rm -r typed_ast` in `preCheck` should do the trick.
