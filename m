@@ -1,26 +1,15 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos-rebuild: fix creating ./result symlink for flakes
-Date: Fri, 11 Jun 2021 05:29:26 +0000
-Message-ID: <123720.rc649699914@nixpkgs.nixlore.dev>
-In-Reply-To: <123720.rc638225591@nixpkgs.nixlore.dev>
-References: <123720@nixpkgs.nixlore.dev> <123720.rc638225591@nixpkgs.nixlore.dev>
+Date: Sat, 12 Jun 2021 03:12:28 +0000
+Message-ID: <123720.c859989121@nixpkgs.nixlore.dev>
+In-Reply-To: <123720@nixpkgs.nixlore.dev>
+References: <123720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123720#discussion_r649699914
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123720#issuecomment-859989121
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-> @@ -215,7 +215,12 @@ nixBuild() {
->  }
->  
->  nixFlakeBuild() {
-> -    if [ -z "$buildHost" ]; then
-> +    if [[ -z "$buildHost" && -z "$targetHost" ]] &&
-> +       ! [ "$action" = switch -o "$action" = boot ]
-> +    then
-> +        nix build "$@" &&\
-
-@jonringer That's right. Fixed!
+does https://github.com/NixOS/nixpkgs/pull/126614 also solve this?
