@@ -1,13 +1,13 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "frenck" <frenck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.wled: 0.4.4 -> 0.5.0
-Date: Sat, 12 Jun 2021 13:33:51 +0000
-Message-ID: <126319.rc650393401@nixpkgs.nixlore.dev>
+Date: Sat, 12 Jun 2021 13:36:03 +0000
+Message-ID: <126319.rc650393630@nixpkgs.nixlore.dev>
 In-Reply-To: <126319.rc648232992@nixpkgs.nixlore.dev>
 References: <126319@nixpkgs.nixlore.dev> <126319.rc648232992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126319#discussion_r650393401
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126319#discussion_r650393630
+X-GitHub-Login: frenck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      --replace "--cov" ""
 > +  '';
 
-Respectfully, I want to help clear up a potential misunderstanding. There is no copying involved with this repo, see: https://github.com/NixOS/nixpkgs/tree/master/pkgs%2Fdevelopment%2Fpython-modules%2Fwled
+Please remove my packages from the repository. Fairly easy request that I hope you guys can respect.
 
-Those are only build instructions, so the copying happens on the user machine (or shared build infrastructure).
-
-If that wasn't an actual concern, please ignore me.
+Thanks for respecting the wishes of the author of the packaged source here.
