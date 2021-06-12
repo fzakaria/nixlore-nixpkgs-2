@@ -1,51 +1,83 @@
-From: "legendofmiracles" <legendofmiracles@protonmail.com>
+From: "cwyc" <16950437+cwyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] matterbridge: 1.12.1 -> 1.12.2
-Date: Sat, 12 Jun 2021 10:16:50 +0000
-Message-ID: <126655.patch.2d5507fcd128@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] antimony: add desktop item
+Date: Sat, 12 Jun 2021 10:16:51 +0000
+Message-ID: <126655.patch.508f877ab95f@nixpkgs.nixlore.dev>
 In-Reply-To: <126655@nixpkgs.nixlore.dev>
 References: <126655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/2d5507fcd128374d528337e00369b6b7943a0e8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/508f877ab95fbec451e49a105407f7610bdd7279
 X-GitHub-Login: htower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a08f23039cf98d5b8648e2c3d6b872b348bac9d9)
+(cherry picked from commit b80463f8d574bb4efff0392c94d63021c63916b9)
 ---
- pkgs/servers/matterbridge/default.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ .../graphics/antimony/default.nix             | 26 ++++++++++++++++++-
+ .../graphics/antimony/mimetype.xml            |  7 +++++
+ 2 files changed, 32 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/applications/graphics/antimony/mimetype.xml
 
-diff --git a/pkgs/servers/matterbridge/default.nix b/pkgs/servers/matterbridge/default.nix
-index d6865df66cdb..a3e898e048ab 100644
---- a/pkgs/servers/matterbridge/default.nix
-+++ b/pkgs/servers/matterbridge/default.nix
-@@ -1,18 +1,18 @@
--{ lib, buildGoModule, fetchurl }:
-+{ lib, buildGoModule, fetchFromGitHub }:
+diff --git a/pkgs/applications/graphics/antimony/default.nix b/pkgs/applications/graphics/antimony/default.nix
+index d92ad9998f2c..8b482626c91a 100644
+--- a/pkgs/applications/graphics/antimony/default.nix
++++ b/pkgs/applications/graphics/antimony/default.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv, fetchFromGitHub, libpng, python3
+ , libGLU, libGL, qtbase, wrapQtAppsHook, ncurses
+ , cmake, flex, lemon
++, makeDesktopItem, copyDesktopItems
+ }:
  
- buildGoModule rec {
-   pname = "matterbridge";
--  version = "1.22.1";
-+  version = "1.22.2";
+ let
+@@ -27,12 +28,35 @@ in
+        sed -i "s,python3,${python3.executable}," CMakeLists.txt
+     '';
  
--  vendorSha256 = null;
--
--  doCheck = false;
--
--  src = fetchurl {
--    url = "https://github.com/42wim/matterbridge/archive/v${version}.tar.gz";
--    sha256 = "sha256-yV805OWFNOxKIGd6t2kRcUzdB8xYWYHFK+W2u/QPTXg=";
-+  src = fetchFromGitHub {
-+    owner = "42wim";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-H6Cy6yvX57QLNfZPeansZv6IJ4uQVqr0h24QsAlrLx8=";
-   };
- 
-+  vendorSha256 = null;
++    postInstall = lib.optionalString stdenv.isLinux ''
++      install -Dm644 $src/deploy/icon.svg $out/share/icons/hicolor/scalable/apps/antimony.svg
++      install -Dm644 ${./mimetype.xml} $out/share/mime/packages/antimony.xml
++    '';
 +
-   meta = with lib; {
-     description = "Simple bridge between Mattermost, IRC, XMPP, Gitter, Slack, Discord, Telegram, Rocket.Chat, Hipchat(via xmpp), Matrix and Steam";
-     homepage = "https://github.com/42wim/matterbridge";
+     buildInputs = [
+       libpng python3 python3.pkgs.boost
+       libGLU libGL qtbase ncurses
+     ];
+ 
+-    nativeBuildInputs = [ cmake flex lemon wrapQtAppsHook ];
++    nativeBuildInputs = [ cmake flex lemon wrapQtAppsHook copyDesktopItems ];
++
++    desktopItems = [
++      (makeDesktopItem {
++        name = "antimony";
++        desktopName = "Antimony";
++        comment="Tree-based Modeler";
++        genericName = "CAD Application";
++        exec = "antimony %f";
++        icon = "antimony";
++        terminal = "false";
++        categories = "Graphics;Science;Engineering";
++        mimeType = "application/x-extension-sb;application/x-antimony;";
++        extraEntries = ''
++          StartupWMClass=antimony
++          Version=1.0
++        '';
++      })
++    ];
+ 
+     cmakeFlags= [
+       "-DGITREV=${gitRev}"
+diff --git a/pkgs/applications/graphics/antimony/mimetype.xml b/pkgs/applications/graphics/antimony/mimetype.xml
+new file mode 100644
+index 000000000000..c6960fba9abc
+--- /dev/null
++++ b/pkgs/applications/graphics/antimony/mimetype.xml
+@@ -0,0 +1,7 @@
++<?xml version="1.0" encoding="UTF-8"?>
++<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
++  <mime-type type="application/x-antimony">
++    <comment xml:lang="en">Antimony model</comment>
++    <glob pattern="*.sb"/>
++  </mime-type>
++</mime-info>
