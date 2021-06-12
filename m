@@ -1,33 +1,19 @@
-From: "frenck" <frenck@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ambee: init at 0.2.1
-Date: Sat, 12 Jun 2021 13:08:17 +0000
-Message-ID: <126326.c860051291@nixpkgs.nixlore.dev>
-In-Reply-To: <126326@nixpkgs.nixlore.dev>
-References: <126326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wled: 0.4.4 -> 0.5.0
+Date: Sat, 12 Jun 2021 13:10:25 +0000
+Message-ID: <126319.c860051538@nixpkgs.nixlore.dev>
+In-Reply-To: <126319@nixpkgs.nixlore.dev>
+References: <126319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126326#issuecomment-860051291
-X-GitHub-Login: frenck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126319#issuecomment-860051538
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @lukegb nevertheless thanks for your extended questions. 👍 
+I think I should emphasize the degree to which we take seriously and the efforts we make in nixpkgs to ensure a package's correct operation, _especially_ when we make tweaks to it. In most cases, we attempt to enable a package's tests in the build procedure, and any updates made to a package will trigger all depending packages to _themselves_ be rebuilt and run _their_ tests, which generally reveals true incompatibilities pretty quickly.
 
-Edit: All alright back at PC.
+In fact, most users of Nix use it because they find things like pypi/pip to be too unreliable and Nix gives them guarantees about the correctness of the installed state of the package they requested that they don't otherwise get from other tools (e.g. pip does not run tests on the target system that might result in weirdness). More often than not, we're usually the ones reporting to upstream authors that they have subtle version incompatibilities that they didn't know about.
 
-> Would you be happier if we were using the release tarballs/wheels from your published PyPi releases instead?
-
-My request wasn't related to how it got the source, I don't see how that question is relevant.
-
-> Have you had support load from users of NixOS as a result of this that we haven't seen? That would certainly be unfortunate and is not our intent, but it would be good to know about now.
-
-This package is newly added. I don't see how that question is relevant at this point yet?
-
-> Would you be happier if we forked your upstream source to provide our own, or provided a similar Python package with an identical API that we can use as a drop-in replacement?
-
-This was already answered. Please don't repack my source in this repository was my request. I don't see how your suggestion is changing that.
-
-> Are you aware of similar efforts to package Home Assistant in a manner suitable for other Linux distros, such as Gentoo, that also include your packages (by necessity)? Do you have similar concerns there?
-
-Yes, Gentoo isn't one of them at this point. I just did notice Fedora redistributing some of my packages because of your question, so will file a similar request with them.
+This is not cowboy stuff we're doing, though it might look like it sometimes.
