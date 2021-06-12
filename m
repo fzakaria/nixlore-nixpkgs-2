@@ -1,49 +1,122 @@
-From: "htower" <htower@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] X2goserver: fix shared folders mounting
-Date: Sat, 12 Jun 2021 10:16:47 +0000
-Message-ID: <126655@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] dockerTools: Allow omitting all store paths
+Date: Sat, 12 Jun 2021 10:16:48 +0000
+Message-ID: <126655.patch.fb8409427c20@nixpkgs.nixlore.dev>
+In-Reply-To: <126655@nixpkgs.nixlore.dev>
+References: <126655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/fb8409427c202e0686fe885251e6871a8a5f8ca8
 X-GitHub-Login: htower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+Adds includeStorePaths, allowing the omission of the store paths.
+You generally want to leave it on, but tooling may disable this
+to insert the store paths more efficiently via other means, such
+as bind mounting the host store.
 
-The current version does not mount shared directories, and the client displays a message that the perl module `File::Which` was not found (I added hyphenation for ease of reading):
-
-```
-Can't locate File/Which.pm in @INC (you may need to install the File::Which module) (@INC contains: 
-/nix/store/vvdq0csc47bh6i2hnmsas9ccjk1ap3gn-perl-5.32.1-env/lib/perl5/site_perl/5.32.1/x86_64-linux-thread-multi
-/nix/store/vvdq0csc47bh6i2hnmsas9ccjk1ap3gn-perl-5.32.1-env/lib/perl5/site_perl/5.32.1 /nix/store/vvdq0csc47bh6i2hnmsas9ccjk1ap3gn-perl-5.32.1-env/lib/perl5/site_perl
-/nix/store/07j6d0lr6p1gjxi2qhf6wn88nl81x5jj-perl-5.32.1/lib/perl5/site_perl/5.32.1/x86_64-linux-thread-multi
-/nix/store/07j6d0lr6p1gjxi2qhf6wn88nl81x5jj-perl-5.32.1/lib/perl5/site_perl/5.32.1
-/nix/store/07j6d0lr6p1gjxi2qhf6wn88nl81x5jj-perl-5.32.1/lib/perl5/5.32.1/x86_64-linux-thread-multi
-/nix/store/07j6d0lr6p1gjxi2qhf6wn88nl81x5jj-perl-5.32.1/lib/perl5/5.32.1) 
-at /nix/store/fpdbjgbp4c85p38rbsidphsy9dhng8v5-x2goserver-4.1.0.3/bin/.x2gomountdirs-wrapped line 25.
-BEGIN failed--compilation aborted at /nix/store/fpdbjgbp4c85p38rbsidphsy9dhng8v5-x2goserver-4.1.0.3/bin/.x2gomountdirs-wrapped line 25.
-```
-
-This message corresponds to what `x2gomountdirs` (`/usr/local/bin/x2gomountdirs`) outputs on a nixos system with `x2goserver` installed.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 5259d66b7487b94233821e28aafb0683ae3f1df6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126655
-base-commit: 2d641a29abeee4ab098e404b25b359b6f00aada6
+ nixos/tests/docker-tools.nix           | 14 ++++++++++++++
+ pkgs/build-support/docker/default.nix  | 12 +++++++++++-
+ pkgs/build-support/docker/examples.nix | 25 +++++++++++++++++++++++++
+ 3 files changed, 50 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
+index 39b97b4cb997..831ef2fb77ad 100644
+--- a/nixos/tests/docker-tools.nix
++++ b/nixos/tests/docker-tools.nix
+@@ -20,6 +20,20 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+ 
+     docker.wait_for_unit("sockets.target")
+ 
++    with subtest("includeStorePath"):
++        with subtest("assumption"):
++            docker.succeed("${examples.helloOnRoot} | docker load")
++            docker.succeed("set -euo pipefail; docker run --rm hello | grep -i hello")
++            docker.succeed("docker image rm hello:latest")
++        with subtest("includeStorePath = false; breaks example"):
++            docker.succeed("${examples.helloOnRootNoStore} | docker load")
++            docker.fail("set -euo pipefail; docker run --rm hello | grep -i hello")
++            docker.succeed("docker image rm hello:latest")
++        with subtest("includeStorePath = false; works with mounted store"):
++            docker.succeed("${examples.helloOnRootNoStore} | docker load")
++            docker.succeed("set -euo pipefail; docker run --rm --volume ${builtins.storeDir}:${builtins.storeDir}:ro hello | grep -i hello")
++            docker.succeed("docker image rm hello:latest")
++
+     with subtest("Ensure Docker images use a stable date by default"):
+         docker.succeed(
+             "docker load --input='${examples.bash}'"
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 5e66c81e4ff9..5bbf1b63f2b0 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -37,6 +37,10 @@
+ 
+ let
+ 
++  inherit (lib)
++    optionals
++    ;
++
+   mkDbExtraCommand = contents: let
+     contentsList = if builtins.isList contents then contents else [ contents ];
+   in ''
+@@ -787,6 +791,10 @@ rec {
+     # We pick 100 to ensure there is plenty of room for extension. I
+     # believe the actual maximum is 128.
+     maxLayers ? 100,
++    # Whether to include store paths in the image. You generally want to leave
++    # this on, but tooling may disable this to insert the store paths more
++    # efficiently via other means, such as bind mounting the host store.
++    includeStorePaths ? true,
+   }:
+     assert
+       (lib.assertMsg (maxLayers > 1)
+@@ -834,7 +842,9 @@ rec {
+         '';
+       };
+ 
+-      closureRoots = [ baseJson ] ++ contentsList;
++      closureRoots = optionals includeStorePaths /* normally true */ (
++        [ baseJson ] ++ contentsList
++      );
+       overallClosure = writeText "closure" (lib.concatStringsSep " " closureRoots);
+ 
+       # These derivations are only created as implementation details of docker-tools,
+diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
+index 7dbee38feeb4..de90eab3ea1d 100644
+--- a/pkgs/build-support/docker/examples.nix
++++ b/pkgs/build-support/docker/examples.nix
+@@ -516,4 +516,29 @@ rec {
+     bash
+     layeredImageWithFakeRootCommands
+   ];
++
++  helloOnRoot = pkgs.dockerTools.streamLayeredImage {
++    name = "hello";
++    tag = "latest";
++    contents = [
++      (pkgs.buildEnv {
++        name = "hello-root";
++        paths = [ pkgs.hello ];
++      })
++    ];
++    config.Cmd = [ "hello" ];
++  };
++
++  helloOnRootNoStore = pkgs.dockerTools.streamLayeredImage {
++    name = "hello";
++    tag = "latest";
++    contents = [
++      (pkgs.buildEnv {
++        name = "hello-root";
++        paths = [ pkgs.hello ];
++      })
++    ];
++    config.Cmd = [ "hello" ];
++    includeStorePaths = false;
++  };
+ }
