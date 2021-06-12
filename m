@@ -1,119 +1,117 @@
-From: "(cdep)illabout" <cdep.illabout@gmail.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/33] spago: set earlier dhall dependency
-Date: Sat, 12 Jun 2021 17:49:44 +0000
-Message-ID: <126693.patch.ff9db852f076@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/33] haskellPackages.hnix-store-{core,remote}: downgrade to < 0.5
+Date: Sat, 12 Jun 2021 17:49:45 +0000
+Message-ID: <126693.patch.d49e15e746e8@nixpkgs.nixlore.dev>
 In-Reply-To: <126693@nixpkgs.nixlore.dev>
 References: <126693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126693/commits/ff9db852f0761e05093abf090d4ecb399fea4324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126693/commits/d49e15e746e87ccddedca0ca110f57f0c40420b6
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+hnix 0.13.* doesn't support hnix-store-* >= 0.5 yet, pending some
+refactors to get GHC 9.0.x support working. Until that happens,
+we downgrade hnix-store-* since nothing needs the new version yet.
+
+https://github.com/haskell-nix/hnix/issues/952
 ---
- .../configuration-hackage2nix/main.yaml       |  1 +
- .../haskell-modules/configuration-nix.nix     |  7 ++-
- .../haskell-modules/hackage-packages.nix      | 58 +++++++++++++++++++
- 3 files changed, 65 insertions(+), 1 deletion(-)
+ .../configuration-hackage2nix/main.yaml       |  3 ++
+ .../haskell-modules/hackage-packages.nix      | 51 +++++++++++++++++++
+ 2 files changed, 54 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-index 6b07b67256bb..c07e2c61dc75 100644
+index c07e2c61dc75..7c8ca8be75bf 100644
 --- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
 +++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
-@@ -105,6 +105,7 @@ extra-packages:
-   - dependent-map == 0.2.4.0            # required by Hasura 1.3.1, 2020-08-20
-   - dependent-sum == 0.4                # required by Hasura 1.3.1, 2020-08-20
-   - dhall == 1.29.0                     # required for ats-pkg
-+  - dhall == 1.38.1                     # required for spago
-   - Diff < 0.4                          # required by liquidhaskell-0.8.10.2: https://github.com/ucsd-progsys/liquidhaskell/issues/1729
-   - ghc-tcplugins-extra ==0.3.2         # required for polysemy-plugin 0.2.5.0
-   - haddock == 2.23.*                   # required on GHC < 8.10.x
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index b5868586f665..a9467dd0fc3f 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -577,7 +577,12 @@ self: super: builtins.intersectAttrs super {
-         sha256 = "1hjdprm990vyxz86fgq14ajn0lkams7i00h8k2i2g1a0hjdwppq6";
-       };
+@@ -96,6 +96,9 @@ default-package-overrides:
+   # 2021-06-07: stackage still has dhall < 1.39
+   - dhall-nix < 1.1.21
+   - dhall-openapi < 1.0.1
++  # 2021-06-14: hnix still needs old versions https://github.com/haskell-nix/hnix/issues/952
++  - hnix-store-core < 0.5
++  - hnix-store-remote < 0.5
  
--      spagoDocs = overrideCabal super.spago (drv: {
-+      spagoWithOverrides = super.spago.override {
-+        # spago has not yet been updated for the latest dhall.
-+        dhall = self.dhall_1_38_1;
-+      };
-+
-+      spagoDocs = overrideCabal spagoWithOverrides (drv: {
-         postUnpack = (drv.postUnpack or "") + ''
-           # Spago includes the following two files directly into the binary
-           # with Template Haskell.  They are fetched at build-time from the
+ extra-packages:
+   - base16-bytestring < 1               # required for cabal-install etc.
 diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index c315d5fce464..9cd720d1139e 100644
+index 9cd720d1139e..724077d620fe 100644
 --- a/pkgs/development/haskell-modules/hackage-packages.nix
 +++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -73601,6 +73601,64 @@ self: {
-        maintainers = with lib.maintainers; [ Gabriel439 ];
+@@ -131629,6 +131629,38 @@ self: {
       }) {};
  
-+  "dhall_1_38_1" = callPackage
-+    ({ mkDerivation, aeson, aeson-pretty, ansi-terminal, atomic-write
-+     , base, bytestring, case-insensitive, cborg, cborg-json, containers
-+     , contravariant, cryptonite, data-fix, deepseq, Diff, directory
-+     , doctest, dotgen, either, exceptions, filepath, foldl, gauge
-+     , generic-random, half, hashable, haskeline, http-client
-+     , http-client-tls, http-types, lens-family-core, megaparsec, memory
-+     , mmorph, mockery, mtl, network-uri, optparse-applicative
-+     , parser-combinators, parsers, pretty-simple, prettyprinter
-+     , prettyprinter-ansi-terminal, profunctors, QuickCheck
-+     , quickcheck-instances, repline, scientific, serialise
-+     , special-values, spoon, tasty, tasty-expected-failure, tasty-hunit
-+     , tasty-quickcheck, tasty-silver, template-haskell, text
-+     , text-manipulate, th-lift-instances, transformers
-+     , transformers-compat, turtle, unordered-containers, uri-encode
-+     , vector
+   "hnix-store-core" = callPackage
++    ({ mkDerivation, algebraic-graphs, attoparsec, base
++     , base16-bytestring, base64-bytestring, binary, bytestring, cereal
++     , containers, cryptohash-md5, cryptohash-sha1, cryptohash-sha256
++     , cryptohash-sha512, directory, filepath, hashable, hspec
++     , lifted-base, monad-control, mtl, nix-derivation, process, saltine
++     , tasty, tasty-discover, tasty-golden, tasty-hspec, tasty-hunit
++     , tasty-quickcheck, temporary, text, time, unix
++     , unordered-containers, vector
 +     }:
 +     mkDerivation {
-+       pname = "dhall";
-+       version = "1.38.1";
-+       sha256 = "0g70x2crdrkwf41gvwr718am25dmbn9bg4cml9f9va7i1vx5rsgk";
-+       revision = "2";
-+       editedCabalFile = "02z0jmzzp20yj46iz6i384xwc6k2anxb33smvc4yhpmhqjs0aq8a";
-+       isLibrary = true;
-+       isExecutable = true;
-+       enableSeparateDataOutput = true;
++       pname = "hnix-store-core";
++       version = "0.4.3.0";
++       sha256 = "17l7198s3dzjx416nplinyghbqgignvpvxkww241gjv4p23izf77";
 +       libraryHaskellDepends = [
-+         aeson aeson-pretty ansi-terminal atomic-write base bytestring
-+         case-insensitive cborg cborg-json containers contravariant
-+         cryptonite data-fix deepseq Diff directory dotgen either exceptions
-+         filepath half hashable haskeline http-client http-client-tls
-+         http-types lens-family-core megaparsec memory mmorph mtl
-+         network-uri optparse-applicative parser-combinators parsers
-+         pretty-simple prettyprinter prettyprinter-ansi-terminal profunctors
-+         repline scientific serialise template-haskell text text-manipulate
-+         th-lift-instances transformers transformers-compat
-+         unordered-containers uri-encode vector
++         algebraic-graphs attoparsec base base16-bytestring
++         base64-bytestring bytestring cereal containers cryptohash-md5
++         cryptohash-sha1 cryptohash-sha256 cryptohash-sha512 directory
++         filepath hashable lifted-base monad-control mtl nix-derivation
++         saltine text time unix unordered-containers vector
 +       ];
-+       executableHaskellDepends = [ base ];
 +       testHaskellDepends = [
-+         base bytestring cborg containers data-fix deepseq directory doctest
-+         either filepath foldl generic-random http-client http-client-tls
-+         lens-family-core megaparsec mockery prettyprinter QuickCheck
-+         quickcheck-instances scientific serialise special-values spoon
-+         tasty tasty-expected-failure tasty-hunit tasty-quickcheck
-+         tasty-silver template-haskell text transformers turtle
-+         unordered-containers vector
++         attoparsec base base16-bytestring base64-bytestring binary
++         bytestring containers directory filepath hspec process tasty
++         tasty-golden tasty-hspec tasty-hunit tasty-quickcheck temporary
++         text unix
 +       ];
-+       benchmarkHaskellDepends = [
-+         base bytestring containers directory gauge text
-+       ];
-+       doCheck = false;
-+       description = "A configuration language guaranteed to terminate";
-+       license = lib.licenses.bsd3;
-+       hydraPlatforms = lib.platforms.none;
-+       maintainers = with lib.maintainers; [ Gabriel439 ];
++       testToolDepends = [ tasty-discover ];
++       description = "Core effects for interacting with the Nix store";
++       license = lib.licenses.asl20;
 +     }) {};
 +
-   "dhall" = callPackage
-     ({ mkDerivation, aeson, aeson-pretty, ansi-terminal, atomic-write
-      , base, bytestring, case-insensitive, cborg, cborg-json, containers
++  "hnix-store-core_0_5_0_0" = callPackage
+     ({ mkDerivation, algebraic-graphs, attoparsec, base
+      , base16-bytestring, base64-bytestring, binary, bytestring, cereal
+      , containers, cryptonite, directory, filepath, hashable, hspec
+@@ -131658,9 +131690,27 @@ self: {
+        testToolDepends = [ tasty-discover ];
+        description = "Core effects for interacting with the Nix store";
+        license = lib.licenses.asl20;
++       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "hnix-store-remote" = callPackage
++    ({ mkDerivation, attoparsec, base, binary, bytestring, containers
++     , hnix-store-core, mtl, network, nix-derivation, text, time
++     , unordered-containers
++     }:
++     mkDerivation {
++       pname = "hnix-store-remote";
++       version = "0.4.3.1";
++       sha256 = "1wp6z5f13fkgh3mdzr1zcqdvsx1j90l5isf671gsg43brsv4c2vl";
++       libraryHaskellDepends = [
++         attoparsec base binary bytestring containers hnix-store-core mtl
++         network nix-derivation text time unordered-containers
++       ];
++       description = "Remote hnix store";
++       license = lib.licenses.asl20;
++     }) {};
++
++  "hnix-store-remote_0_5_0_0" = callPackage
+     ({ mkDerivation, attoparsec, base, binary, bytestring, containers
+      , cryptonite, hnix-store-core, mtl, network, nix-derivation, text
+      , time, unordered-containers
+@@ -131676,6 +131726,7 @@ self: {
+        ];
+        description = "Remote hnix store";
+        license = lib.licenses.asl20;
++       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "hnn" = callPackage
