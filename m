@@ -1,37 +1,33 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] matrix-synapse: 1.35.0 -> 1.35.1
-Date: Sat, 12 Jun 2021 10:18:09 +0000
-Message-ID: <126655.patch.b5cec505c110@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] nixos/release-notes: Fix link to GNOME 40 release notes
+Date: Sat, 12 Jun 2021 10:18:10 +0000
+Message-ID: <126655.patch.19f959fccb13@nixpkgs.nixlore.dev>
 In-Reply-To: <126655@nixpkgs.nixlore.dev>
 References: <126655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/b5cec505c110fdc4a100a31b9485e77758c8be6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/19f959fccb132f790e3741795eb8a0524c8c3560
 X-GitHub-Login: htower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 10cbea574d4882a8b58b74fd594ae55c64540797)
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
+(cherry picked from commit a681951902631d20e439fc60f53100967ba1cc72)
 ---
- pkgs/servers/matrix-synapse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/doc/manual/release-notes/rl-2105.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 0141d6eb7a27..0fce99819671 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -12,11 +12,11 @@ let
- in
- buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.35.0";
-+  version = "1.35.1";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "sha256-McgLJoOS8h8C7mcbLaF0hiMkfthpDRUKyB5Effzk2ds=";
-+    sha256 = "sha256-MJ3RG60rWbcfQxhj34k99AFg8TsPd3ECEw/x2+xU1js=";
-   };
- 
-   patches = [
+diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
+index 78338f51a0a1..124ede127268 100644
+--- a/nixos/doc/manual/release-notes/rl-2105.xml
++++ b/nixos/doc/manual/release-notes/rl-2105.xml
+@@ -56,7 +56,7 @@
+     <itemizedlist>
+      <listitem>
+       <para>
+-        Gnome: 3.36 -> 3.40, see its <link xlink:href="https://help.gnome.org/misc/release-notes/3.40/">release notes</link>
++        GNOME: 3.36 -> 40, see its <link xlink:href="https://help.gnome.org/misc/release-notes/40.0/">release notes</link>
+       </para>
+      </listitem>
+      <listitem>
