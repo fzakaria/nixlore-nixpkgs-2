@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wineUnstable: 6.9 -> 6.10
-Date: Sat, 12 Jun 2021 17:01:16 +0000
-Message-ID: <126612.merged.1623517276@nixpkgs.nixlore.dev>
-In-Reply-To: <126612@nixpkgs.nixlore.dev>
-References: <126612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.httpcore: 0.13.0 -> 0.13.4
+Date: Sat, 12 Jun 2021 17:03:40 +0000
+Message-ID: <126661.c860080713@nixpkgs.nixlore.dev>
+In-Reply-To: <126661@nixpkgs.nixlore.dev>
+References: <126661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126612
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126661#issuecomment-860080713
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 969f85154973c8cb70a137a4371f9c74a69214ef.
+And on nixos x86_64:
+
+```
+10 packages failed to build:
+dyndnsc home-assistant python38Packages.entrance python38Packages.entrance-with-router-features python38Packages.json-logging python38Packages.sanic python38Packages.sanic-auth python38Packages.sanic-testing python39Packages.authcaptureproxy python39Packages.teslajsonpy
+```
+
+:frowning_face:
