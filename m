@@ -1,27 +1,24 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaultwarden: update to 1.21.0, rename from bitwarden_rs
-Date: Sat, 12 Jun 2021 08:17:54 +0000
-Message-ID: <126187.rc650364293@nixpkgs.nixlore.dev>
-In-Reply-To: <126187.rc650324632@nixpkgs.nixlore.dev>
-References: <126187@nixpkgs.nixlore.dev> <126187.rc650324632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive: allow substitutes for texlive packages
+Date: Sat, 12 Jun 2021 08:23:12 +0000
+Message-ID: <126458.rc650364743@nixpkgs.nixlore.dev>
+In-Reply-To: <126458.rc650337355@nixpkgs.nixlore.dev>
+References: <126458@nixpkgs.nixlore.dev> <126458.rc650337355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126187#discussion_r650364293
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126458#discussion_r650364743
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-> @@ -75,7 +75,13 @@
-> [...]
->    <section xml:id="other-notable-changes">
->      <title>Other Notable Changes</title>
-> -    <para>
-> -    </para>
-> +    <itemizedlist spacing="compact">
-> +      <listitem>
-> +        <para>
-> +          The <literal>bitwarden_rs</literal> packages and modules were
+> diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+> @@ -121,36 +121,31 @@ let
+>        src = fetchurl { inherit urls sha512; };
+>  
+>        passthru = {
+> -        inherit pname tlType version;
+> -      } // lib.optionalAttrs (sha512 != "") { inherit src; };
+> +        inherit pname src tlType version;
 
-I've added a more detailed release note, but I think it might be _too_ detailed now.
+Will removing `src` have side effects with `find-tarballs`? I.e. the original tarballs won't be mirrored? Just to know if this should be a separate commit.
