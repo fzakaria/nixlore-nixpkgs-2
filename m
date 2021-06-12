@@ -1,29 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-fonts: init at 0.7.0
-Date: Sat, 12 Jun 2021 15:45:03 +0000
-Message-ID: <126657.rc650405790@nixpkgs.nixlore.dev>
-In-Reply-To: <126657.patch.80565f5b5ed0@nixpkgs.nixlore.dev>
-References: <126657@nixpkgs.nixlore.dev> <126657.patch.80565f5b5ed0@nixpkgs.nixlore.dev>
+Subject: Re: Remove `python3Packages.ambee` package
+Date: Sat, 12 Jun 2021 15:49:19 +0000
+Message-ID: <126677.c860071285@nixpkgs.nixlore.dev>
+In-Reply-To: <126677@nixpkgs.nixlore.dev>
+References: <126677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126657#discussion_r650405790
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126677#issuecomment-860071285
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/fonts/open-fonts/default.nix b/pkgs/data/fonts/open-fonts/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  recursiveHash = true;
-> +
-> +  sha256 = "sha256-bSP9Flotoo3E5vRU3eKOUAPD2fmkWseWYWG4y0S07+4=";
-> +
-> +  postFetch = ''
-> +    tar xf $downloadedFile
-> +    mkdir -p $out/share/fonts/truetype
-> +    install open-fonts/*.ttf $out/share/fonts/truetype
-
-```suggestion
-    install -D open-fonts/*.ttf $out/share/fonts/truetype
-```
+I don't have the emotional energy to deal with this at the moment. I'm going to leave this (and any other related issues/PRs) on a cooldown period for a bit, so we can tackle this again when it's less emotionally charged.
