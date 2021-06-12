@@ -1,15 +1,15 @@
-From: "samuelgrf" <samuelgrf@users.noreply.github.com>
+From: "alsoijw" <alsoijw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: fix creating ./result symlink for flakes
-Date: Sat, 12 Jun 2021 04:16:30 +0000
-Message-ID: <123720.c859995020@nixpkgs.nixlore.dev>
-In-Reply-To: <123720@nixpkgs.nixlore.dev>
-References: <123720@nixpkgs.nixlore.dev>
+Subject: Re: Memory leaks after suspend
+Date: Sat, 12 Jun 2021 09:19:52 +0000
+Message-ID: <124040.c860026757@nixpkgs.nixlore.dev>
+In-Reply-To: <124040@nixpkgs.nixlore.dev>
+References: <124040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123720#issuecomment-859995020
-X-GitHub-Login: samuelgrf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124040#issuecomment-860026757
+X-GitHub-Login: alsoijw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer no it doesn't unfortunately
+I updated to NixOS 21.05 (Okapi) and the problem disappeared.
