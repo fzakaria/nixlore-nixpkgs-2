@@ -1,34 +1,44 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/33] haskell.packages.ghc901.profunctors: fix eval error
-Date: Sat, 12 Jun 2021 17:49:39 +0000
-Message-ID: <126693.patch.cea929ddd010@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/33] haskellPackages.ptr-poker: no longer mark as broken
+Date: Sat, 12 Jun 2021 17:49:40 +0000
+Message-ID: <126693.patch.c9a1f7dc0208@nixpkgs.nixlore.dev>
 In-Reply-To: <126693@nixpkgs.nixlore.dev>
 References: <126693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126693/commits/cea929ddd01064a387bead6c9ebcfb8dfbe047c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126693/commits/c9a1f7dc02089762b7fa6bb766cdfb69caaefe37
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stackage has updated profunctors to 5.6.2, so the override is
-unnecessary.
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
+ 2 files changed, 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index 640cdec1cea3..cfef0f14ea81 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -95,9 +95,6 @@ self: super: {
-   # The test suite seems pretty broken.
-   base64-bytestring = dontCheck super.base64-bytestring;
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index b7561d38392a..133336f5e290 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -3731,7 +3731,6 @@ broken-packages:
+   - proxy-mapping
+   - pseudo-trie
+   - PTQ
+-  - ptr-poker
+   - publicsuffixlistcreate
+   - publish
+   - pubnub
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 78753421dfcb..ba5c8dedc204 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -211571,8 +211571,6 @@ self: {
+        benchmarkHaskellDepends = [ gauge rerebase ];
+        description = "Pointer poking action construction and composition toolkit";
+        license = lib.licenses.mit;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
  
--  # 5.6 introduced support for GHC 9.0.x, but hasn't landed in stackage yet
--  profunctors = super.profunctors_5_6_2;
--
-   # 5 introduced support for GHC 9.0.x, but hasn't landed in stackage yet
-   lens = super.lens_5_0_1;
- 
+   "ptrdiff" = callPackage
