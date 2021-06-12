@@ -1,15 +1,15 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.black: 21.5b1 -> 21.6b0
-Date: Sat, 12 Jun 2021 05:06:34 +0000
-Message-ID: <126642.c860000076@nixpkgs.nixlore.dev>
-In-Reply-To: <126642@nixpkgs.nixlore.dev>
-References: <126642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-resolver: skip tests on aarch64-darwin (for now)
+Date: Sat, 12 Jun 2021 05:11:29 +0000
+Message-ID: <126619.merged.1623474689@nixpkgs.nixlore.dev>
+In-Reply-To: <126619@nixpkgs.nixlore.dev>
+References: <126619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126642#issuecomment-860000076
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126619
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, I'm surprised so many packages depend on Black for building.
+Merged into master as 9affc60b0cd7575c075a7be13d500928b0909fd1.
