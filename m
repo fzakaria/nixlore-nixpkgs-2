@@ -1,44 +1,36 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/33] haskellPackages.ptr-poker: no longer mark as broken
-Date: Sat, 12 Jun 2021 17:49:40 +0000
-Message-ID: <126693.patch.c9a1f7dc0208@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/33] Revert "haskellPackages.gtk2hs-buildtools: attempt to fix build on aarch64"
+Date: Sat, 12 Jun 2021 17:49:41 +0000
+Message-ID: <126693.patch.d5f067260d90@nixpkgs.nixlore.dev>
 In-Reply-To: <126693@nixpkgs.nixlore.dev>
 References: <126693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126693/commits/c9a1f7dc02089762b7fa6bb766cdfb69caaefe37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126693/commits/d5f067260d90a73cb4e96d392c5337b6ba8e70b2
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
+This reverts commit 38c4256a9635d37ed297e43ade8e6f5ef42893d1.
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index b7561d38392a..133336f5e290 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -3731,7 +3731,6 @@ broken-packages:
-   - proxy-mapping
-   - pseudo-trie
-   - PTQ
--  - ptr-poker
-   - publicsuffixlistcreate
-   - publish
-   - pubnub
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 78753421dfcb..ba5c8dedc204 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -211571,8 +211571,6 @@ self: {
-        benchmarkHaskellDepends = [ gauge rerebase ];
-        description = "Pointer poking action construction and composition toolkit";
-        license = lib.licenses.mit;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {};
+The attempt failed, gtk2hs-buildtools still fails with the same linker error.
+---
+ pkgs/development/haskell-modules/configuration-arm.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-arm.nix b/pkgs/development/haskell-modules/configuration-arm.nix
+index a8054c5861e0..b9f868b04ca5 100644
+--- a/pkgs/development/haskell-modules/configuration-arm.nix
++++ b/pkgs/development/haskell-modules/configuration-arm.nix
+@@ -37,10 +37,6 @@ self: super: {
+   # Similar to https://ghc.haskell.org/trac/ghc/ticket/13062
+   happy = dontCheck super.happy;
  
-   "ptrdiff" = callPackage
+-  # Disable GClosure based signals implementation on aarch64 as it causes linker issues
+-  # https://github.com/gtk2hs/gtk2hs/issues/305
+-  gtk2hs-buildtools = appendConfigureFlag super.gtk2hs-buildtools "-f-ClosureSignals";
+-
+ } // lib.optionalAttrs pkgs.stdenv.hostPlatform.isAarch64 {
+   # AARCH64-SPECIFIC OVERRIDES
+ 
