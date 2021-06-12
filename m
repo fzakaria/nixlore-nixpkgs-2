@@ -1,15 +1,27 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-node-exporter: fix version info
-Date: Sat, 12 Jun 2021 20:59:57 +0000
-Message-ID: <126580.c860107855@nixpkgs.nixlore.dev>
-In-Reply-To: <126580@nixpkgs.nixlore.dev>
-References: <126580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/haskell: begin bringing back haskell documentation to the nixpkgs manual
+Date: Sat, 12 Jun 2021 21:07:20 +0000
+Message-ID: <126674.rc650436461@nixpkgs.nixlore.dev>
+In-Reply-To: <126674.patch.590f40b174f8@nixpkgs.nixlore.dev>
+References: <126674@nixpkgs.nixlore.dev> <126674.patch.590f40b174f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126580#issuecomment-860107855
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126674#discussion_r650436461
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 fixed :)
+> diff --git a/doc/languages-frameworks/haskell.section.md b/doc/languages-frameworks/haskell.section.md
+> @@ -1,7 +1,397 @@
+> [...]
+> +environment including prebuilt Haskell libraries. However, in this
+> +area sacrifices have been made due to self-imposed restrictions in
+> +nixpkgs, to lessen the maintenance effort and improve performance.
+> +Therefore it may be advantageous to use an alternative to the
+> +Haskell infrastructure in nixpkgs for development environments in
+> +many cases. The main limitations are that we only provide first-class
+> +support for the default compiler (currently GHC 8.10.4) and usually
+> +only provide a default and (if different) the latest version of
+
+latest being hackage (!= hackage) ?
