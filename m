@@ -1,55 +1,31 @@
 From: "Patrick Hilhorst" <git@hilhorst.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] nixos/tests/test-driver: document shell_interact
-Date: Sat, 12 Jun 2021 10:17:36 +0000
-Message-ID: <126655.patch.90469965436d@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] nixos/tests/test-driver: mention drawback
+Date: Sat, 12 Jun 2021 10:17:37 +0000
+Message-ID: <126655.patch.5ed752dd354b@nixpkgs.nixlore.dev>
 In-Reply-To: <126655@nixpkgs.nixlore.dev>
 References: <126655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/90469965436d93465080d551e2e251ff291cec1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/5ed752dd354b38d7c99e827fc24058158c246798
 X-GitHub-Login: htower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9469433e341f7337308468bb4b9ccfff84b2951b)
+(cherry picked from commit 287144273162acd869f514f7770a3daae4649d37)
 ---
- nixos/doc/manual/development/writing-nixos-tests.xml | 11 +++++++++++
- nixos/lib/test-driver/test-driver.py                 |  2 +-
- 2 files changed, 12 insertions(+), 1 deletion(-)
+ nixos/doc/manual/development/writing-nixos-tests.xml | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/nixos/doc/manual/development/writing-nixos-tests.xml b/nixos/doc/manual/development/writing-nixos-tests.xml
-index 5a95436915fa..c29f2b01064c 100644
+index c29f2b01064c..32321deeddf9 100644
 --- a/nixos/doc/manual/development/writing-nixos-tests.xml
 +++ b/nixos/doc/manual/development/writing-nixos-tests.xml
-@@ -436,6 +436,17 @@ machine.systemctl("list-jobs --no-pager", "any-user") # spawns a shell for `any-
+@@ -444,6 +444,7 @@ machine.systemctl("list-jobs --no-pager", "any-user") # spawns a shell for `any-
+      <para>
+       Allows you to directly interact with the guest shell.
+       This should only be used during test development, not in production tests.
++      Killing the interactive session with <literal>Ctrl-d</literal> or <literal>Ctrl-c</literal> also ends the guest session.
       </para>
      </listitem>
     </varlistentry>
-+   <varlistentry>
-+    <term>
-+     <methodname>shell_interact</methodname>
-+    </term>
-+    <listitem>
-+     <para>
-+      Allows you to directly interact with the guest shell.
-+      This should only be used during test development, not in production tests.
-+     </para>
-+    </listitem>
-+   </varlistentry>
-   </variablelist>
-  </para>
- 
-diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-index 90ae2e558ef5..6669c914f76e 100644
---- a/nixos/lib/test-driver/test-driver.py
-+++ b/nixos/lib/test-driver/test-driver.py
-@@ -459,7 +459,7 @@ class Machine:
-     def shell_interact(self) -> None:
-         """Allows you to interact with the guest shell
- 
--        Should only be used during testing, not in the production test."""
-+        Should only be used during test development, not in the production test."""
-         self.connect()
-         telnet = telnetlib.Telnet()
-         telnet.sock = self.shell  # type: ignore
