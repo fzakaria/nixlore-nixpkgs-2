@@ -1,55 +1,29 @@
-From: "zeratax" <zeratax@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mpv crashes when started in fullscreen with vulkan
-Date: Sat, 12 Jun 2021 01:26:18 +0000
-Message-ID: <126638@nixpkgs.nixlore.dev>
+Subject: Re: Darwin xz is broken in unstable
+Date: Sat, 12 Jun 2021 01:37:29 +0000
+Message-ID: <126617.c859978559@nixpkgs.nixlore.dev>
+In-Reply-To: <126617@nixpkgs.nixlore.dev>
+References: <126617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126638
-X-GitHub-Login: zeratax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126617#issuecomment-859978559
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-when starting mpv in fullscreen mode using the vulkan api it crashes immediately.
-starting mpv with the vulkan api in windowed mode and then going fullscreen is fine though. 
+Oh I see, the stdenv setup logic is wrong when stdenv's cc version doesn't match the bootstrap tools because it tries to use a nonexistent include dir. The following patch should fix it but rebuilds the world, is there a clever way we can avoid rebuilds?
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. `nix-shell -p mpv`
-2. `mpv video.mkv --fs --gpu-api=vulkan`
-
-**Expected behavior**
-Using the `--fs/--fullscreen` flag should be fine
-
-**Additional context**
-crash log:
+```diff
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -100,7 +100,7 @@ in rec {
+       mkExtraBuildCommands = cc: ''
+         rsrc="$out/resource-root"
+         mkdir "$rsrc"
+-        ln -s "${cc.lib or cc}/lib/clang/${cc.version}/include" "$rsrc"
++        ln -s ${cc.lib or cc}/lib/clang/*/include "$rsrc"
+         ln -s "${last.pkgs."${finalLlvmPackages}".compiler-rt.out}/lib" "$rsrc/lib"
+         echo "-resource-dir=$rsrc" >> $out/nix-support/cc-cflags
+       '';
 ```
-[vo/gpu/vulkan/libplacebo] vk->CreateSwapchainKHR(vk->dev, &sinfo, PL_VK_ALLOC, &p->swapchain): VK_ERROR_INITIALIZATION_FAILED (../src/vulkan/swapchain.c:540)
-[vo/gpu/vulkan/libplacebo] Failed (re)creating swapchain!
-Error opening/initializing the VO window.
-Exiting... (Fatal error)
-```
-
-**Notify maintainers**
-@AndersonTorres @fpletz @globin @ma27 @tadeokondrak
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.42, NixOS, 21.05.906.cedcf2565c6 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(root): `"nixos-21.05.906.cedcf2565c6, nixos-hardware, nixos-unstable-21.11pre294109.fbfb79400a0"`
- - channels(kaine): `"home-manager-21.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-attribute:
-  - mpv
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/126638
