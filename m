@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "adaszko" <adaszko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Allowing NixOS VM's to be run on macOS
-Date: Thu, 03 Jun 2021 10:39:21 +0000
-Message-ID: <108984.c853771906@nixpkgs.nixlore.dev>
-In-Reply-To: <108984@nixpkgs.nixlore.dev>
-References: <108984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.isgx: init at 2.11
+Date: Sat, 12 Jun 2021 08:52:51 +0000
+Message-ID: <109013.c860023432@nixpkgs.nixlore.dev>
+In-Reply-To: <109013@nixpkgs.nixlore.dev>
+References: <109013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108984#issuecomment-853771906
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/109013#issuecomment-860023432
+X-GitHub-Login: adaszko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This kernel module loads up fine for me with `insmod`: `/root/.nix-profile/lib/modules/5.10.40/kernel/drivers/intel/sgx/isgx.ko` but doesn't autoload on boot, even though I have `boot.kernelModules = [ "isgx" ];` in `/etc/nixos/configuration.nix`.  It errors during boot:
 
-https://discourse.nixos.org/t/nix-macos-monthly/12330/4
+```
+% journalctl -b | grep sgx
+Jun 12 10:48:09 pierun systemd-modules-load[1647]: Failed to find module 'isgx'
+```
