@@ -1,17 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages: move all throws to python-aliases.nix
-Date: Sat, 12 Jun 2021 17:12:01 +0000
-Message-ID: <126692.r682339832@nixpkgs.nixlore.dev>
-In-Reply-To: <126692@nixpkgs.nixlore.dev>
-References: <126692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-igraph: 0.9.4 -> 0.9.6
+Date: Sat, 12 Jun 2021 17:12:10 +0000
+Message-ID: <126588.c860081887@nixpkgs.nixlore.dev>
+In-Reply-To: <126588@nixpkgs.nixlore.dev>
+References: <126588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126692#pullrequestreview-682339832
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126588#issuecomment-860081887
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FRidh <FRidh@users.noreply.github.com>
+Damnit making me rebuild tensorflow again...
