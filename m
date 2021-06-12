@@ -1,38 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytenable: 1.2.8 -> 1.3.0
-Date: Sat, 12 Jun 2021 22:21:56 +0000
-Message-ID: <126707.patch.6650cbfd5fe8@nixpkgs.nixlore.dev>
-In-Reply-To: <126707@nixpkgs.nixlore.dev>
-References: <126707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] efont-unicode: init at 0.4.2
+Date: Sat, 12 Jun 2021 22:22:36 +0000
+Message-ID: <126593.rc650442199@nixpkgs.nixlore.dev>
+In-Reply-To: <126593.patch.c64e4d25f76d@nixpkgs.nixlore.dev>
+References: <126593@nixpkgs.nixlore.dev> <126593.patch.c64e4d25f76d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126707/commits/6650cbfd5fe80ed02b388c3396ec1ab1cca84bf9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126593#discussion_r650442199
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytenable/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/data/fonts/efont-unicode/default.nix b/pkgs/data/fonts/efont-unicode/default.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +    for f in *.bdf; do
+> +        faketime -f "1970-01-01 00:00:01" \
+> +        fonttosfnt -v -m 2 -o "''${f%.bdf}.otb" "$f"
+> +    done
+> +  '';
+> +
+> +  installPhase = ''
+> +    dir=share/fonts/misc
 
-diff --git a/pkgs/development/python-modules/pytenable/default.nix b/pkgs/development/python-modules/pytenable/default.nix
-index 39d1116f0bb3..2482e4230961 100644
---- a/pkgs/development/python-modules/pytenable/default.nix
-+++ b/pkgs/development/python-modules/pytenable/default.nix
-@@ -17,13 +17,13 @@
- 
- buildPythonPackage rec {
-   pname = "pytenable";
--  version = "1.2.8";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "tenable";
-     repo = "pyTenable";
-     rev = version;
--    sha256 = "12x0w1c4blm73ixv07w90jkydl7d8dx5l27ih9vc1yv9v2zzb53k";
-+    sha256 = "sha256-APwBC1fL5JtYL5E/pabQpwGD1OtFMNPeWi/b9+hbhBE=";
-   };
- 
-   propagatedBuildInputs = [
+As suggested by the bot, you should add a `runHook runHook preInstall` and `runHook postInstall`. This is a best practice to allows end-users to easily extend the package phases. Similarly for buildPhase.
