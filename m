@@ -1,36 +1,60 @@
-From: "pingiun" <pingiun@users.noreply.github.com>
+From: "Jelle Besseling" <jelle@pingiun.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.python-telegram-bot: 13.5 -> 13.6
-Date: Sat, 12 Jun 2021 14:40:04 +0000
-Message-ID: <126672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.python-telegram-bot: 13.5 -> 13.6
+Date: Sat, 12 Jun 2021 14:40:05 +0000
+Message-ID: <126672.patch.d8ea983988db@nixpkgs.nixlore.dev>
+In-Reply-To: <126672@nixpkgs.nixlore.dev>
+References: <126672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126672/commits/d8ea983988db849641996d526790321ef9343c68
 X-GitHub-Login: pingiun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-python-telegram-bot has released a new version
-
-###### Things done
-
-I've run my own telegram bot with this version
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126672
-base-commit: bbfe4e6a5ef92be765cd6dc4d6aabc54af935704
+ .../python-modules/python-telegram-bot/default.nix       | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-telegram-bot/default.nix b/pkgs/development/python-modules/python-telegram-bot/default.nix
+index 7fc92a2236b1..d2c659a5787a 100644
+--- a/pkgs/development/python-modules/python-telegram-bot/default.nix
++++ b/pkgs/development/python-modules/python-telegram-bot/default.nix
+@@ -8,16 +8,17 @@
+ , isPy3k
+ , tornado
+ , urllib3
++, cachetools
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-telegram-bot";
+-  version = "13.5";
++  version = "13.6";
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-g9v0zUYyf9gYu2ZV8lCAJKCt5o69s1RNo1xGmtwjvds=";
++    hash = "sha256-N8/o+roW+2iotatBoQ54fDhfYpYgDIQlbMVNfBYzRkM=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -27,6 +28,7 @@ buildPythonPackage rec {
+     future
+     tornado
+     urllib3
++    cachetools
+   ];
+ 
+   # --with-upstream-urllib3 is not working properly
+@@ -34,7 +36,8 @@ buildPythonPackage rec {
+     rm -r telegram/vendor
+ 
+     substituteInPlace requirements.txt \
+-      --replace 'APScheduler==3.6.3' 'APScheduler'
++      --replace 'APScheduler==3.6.3' 'APScheduler' \
++      --replace 'cachetools==4.2.2' 'cachetools'
+   '';
+ 
+   setupPyGlobalFlags = "--with-upstream-urllib3";
