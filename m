@@ -1,23 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dpdk-kmods: init at 2021-04-21
-Date: Sat, 12 Jun 2021 18:26:07 +0000
-Message-ID: <126060.rc650420460@nixpkgs.nixlore.dev>
-In-Reply-To: <126060.rc647548621@nixpkgs.nixlore.dev>
-References: <126060@nixpkgs.nixlore.dev> <126060.rc647548621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tt-rss-plugin-tumblr-gdpr: 2.1 -> 2.2
+Date: Sat, 12 Jun 2021 20:16:37 +0000
+Message-ID: <126396.c860103722@nixpkgs.nixlore.dev>
+In-Reply-To: <126396@nixpkgs.nixlore.dev>
+References: <126396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126060#discussion_r650420460
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126396#issuecomment-860103722
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20675,7 +20675,7 @@ in
->  
->      digimend = callPackage ../os-specific/linux/digimend { };
->  
-> -    dpdk = callPackage ../os-specific/linux/dpdk { };
-> +    dpdk-kmods = callPackage ../os-specific/linux/dpdk-kmods { };
-
-Ok. Added. How do we now it is not breaking anything?
+remove the plugin on unstable: #126702 
+update the plugin on 21.05: #126700
