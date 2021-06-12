@@ -1,23 +1,17 @@
-From: "khaledhosny" <khaledhosny@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] harfbuzz: Remove redundant cairo dependency
-Date: Sat, 12 Jun 2021 14:51:23 +0000
-Message-ID: <126659.rc650400734@nixpkgs.nixlore.dev>
-In-Reply-To: <126659.patch.b60636c8c078@nixpkgs.nixlore.dev>
-References: <126659@nixpkgs.nixlore.dev> <126659.patch.b60636c8c078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iosevka: 5.0.2 -> 7.0.4, iosevka-bin: 5.0.5 -> 7.0.4
+Date: Sat, 12 Jun 2021 14:58:28 +0000
+Message-ID: <126664.r682331493@nixpkgs.nixlore.dev>
+In-Reply-To: <126664@nixpkgs.nixlore.dev>
+References: <126664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126659#discussion_r650400734
-X-GitHub-Login: khaledhosny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126664#pullrequestreview-682331493
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/harfbuzz/default.nix b/pkgs/development/libraries/harfbuzz/default.nix
-> @@ -4,7 +4,7 @@
->  , pkg-config
->  , glib
->  , freetype
-> -, cairo
-> +, fontconfig
+Approved.
 
-HarfBuzz does not have a direct dependency on FontConfig (the configure script used to check for it optionally, but it was actually unused).
+Reviewed-by: moni-dz <moni-dz@users.noreply.github.com>
