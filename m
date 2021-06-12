@@ -1,19 +1,16 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "zeratax" <zeratax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] materialize: 0.7.1 -> 0.8.0
-Date: Sat, 12 Jun 2021 06:07:21 +0000
-Message-ID: <126574.c860006078@nixpkgs.nixlore.dev>
-In-Reply-To: <126574@nixpkgs.nixlore.dev>
-References: <126574@nixpkgs.nixlore.dev>
+Subject: Re: mpv crashes when started in fullscreen with vulkan
+Date: Sat, 12 Jun 2021 06:11:06 +0000
+Message-ID: <126638.c860006434@nixpkgs.nixlore.dev>
+In-Reply-To: <126638@nixpkgs.nixlore.dev>
+References: <126638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126574#issuecomment-860006078
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126638#issuecomment-860006434
+X-GitHub-Login: zeratax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126574` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- materialize
+no it works perfectly fine. I'll open an issue upstream.
+https://github.com/mpv-player/mpv/issues/8912
