@@ -1,27 +1,35 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] {box2d,liblangtag}: enable on darwin
-Date: Sat, 12 Jun 2021 15:31:48 +0000
-Message-ID: <126643.rc650404503@nixpkgs.nixlore.dev>
-In-Reply-To: <126643.rc650388885@nixpkgs.nixlore.dev>
-References: <126643@nixpkgs.nixlore.dev> <126643.rc650388885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.ambee: don't re-distribute package
+Date: Sat, 12 Jun 2021 15:32:31 +0000
+Message-ID: <126678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126643#discussion_r650404503
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126678
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/liblangtag/default.nix b/pkgs/development/libraries/liblangtag/default.nix
-> @@ -1,16 +1,15 @@
-> [...]
-> -  src = fetchFromBitbucket {
-> -    owner = "tagoh";
-> -    repo = pname;
-> -    rev = version;
-> -    sha256 = "10rycs8xrxzf9frzalv3qx8cs1jcildhrr4imzxdmr9f4l585z96";
-> +  # Artifact tarball contains lt-localealias.h needed for darwin
-> +  src = fetchurl {
-> +    url = "https://bitbucket.org/tagoh/liblangtag/downloads/liblangtag-0.6.3.tar.bz2";
+Closes https://github.com/NixOS/nixpkgs/issues/126677
 
-Absolutely, yes
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126678
+base-commit: 0c6186fc7839a155e04da8fab13dbd5ca0da1bf5
