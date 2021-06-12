@@ -1,15 +1,15 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tt-rss-plugin-tumblr-gdpr: remove
-Date: Sat, 12 Jun 2021 20:50:19 +0000
-Message-ID: <126702.merged.1623531019@nixpkgs.nixlore.dev>
-In-Reply-To: <126702@nixpkgs.nixlore.dev>
-References: <126702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-node-exporter: fix version info
+Date: Sat, 12 Jun 2021 20:59:57 +0000
+Message-ID: <126580.c860107855@nixpkgs.nixlore.dev>
+In-Reply-To: <126580@nixpkgs.nixlore.dev>
+References: <126580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126702
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126580#issuecomment-860107855
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38a0226d57cfbbedbcf813ef9c29049f525c78aa.
+@SuperSandro2000 fixed :)
