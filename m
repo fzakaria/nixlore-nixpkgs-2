@@ -1,89 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "figgyc" <figgyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.httpcore: 0.13.0 -> 0.13.4
-Date: Sat, 12 Jun 2021 12:32:48 +0000
-Message-ID: <126661.c860047437@nixpkgs.nixlore.dev>
-In-Reply-To: <126661@nixpkgs.nixlore.dev>
-References: <126661@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] iosevka: 5.0.2 -> 7.0.4, iosevka-bin: 5.0.5 -> 7.0.4
+Date: Sat, 12 Jun 2021 12:35:35 +0000
+Message-ID: <126664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126661#issuecomment-860047437
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126664
+X-GitHub-Login: figgyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126661` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+There has been a few new glyphs added to Iosevka since this package was last updated, I noticed as I was trying to compile a custom version and it didn't work with the current package.
 
-  71 packages built:
+###### Things done
 
-- datasette (python38Packages.datasette)
-- dyndnsc
-- home-assistant
-- lexicon
-- python38Packages.PyRMVtransport
-- python38Packages.anyio
-- python38Packages.authcaptureproxy
-- python38Packages.axis
-- python38Packages.denonavr
-- python38Packages.dependency-injector
-- python38Packages.elmax
-- python38Packages.entrance
-- python38Packages.entrance-with-router-features
-- python38Packages.envoy-reader
-- python38Packages.fastapi
-- python38Packages.ha-philipsjs
-- python38Packages.httpcore
-- python38Packages.httpx
-- python38Packages.ipfshttpclient
-- python38Packages.ircrobots
-- python38Packages.ismartgate
-- python38Packages.json-logging
-- python38Packages.jupyter_server
-- python38Packages.jupyterlab
-- python38Packages.jupyterlab_server
-- python38Packages.jupytext
-- python38Packages.nbclassic
-- python38Packages.pylitterbot
-- python38Packages.pytest-httpx
-- python38Packages.pytest-sanic
-- python38Packages.respx
-- python38Packages.sanic
-- python38Packages.sanic-auth
-- python38Packages.sanic-testing
-- python38Packages.sunpy
-- python38Packages.teslajsonpy
-- python38Packages.zeep
-- python39Packages.PyRMVtransport
-- python39Packages.anyio
-- python39Packages.authcaptureproxy
-- python39Packages.axis
-- python39Packages.datasette
-- python39Packages.denonavr
-- python39Packages.dependency-injector
-- python39Packages.elmax
-- python39Packages.entrance
-- python39Packages.entrance-with-router-features
-- python39Packages.envoy-reader
-- python39Packages.fastapi
-- python39Packages.ha-philipsjs
-- python39Packages.httpcore
-- python39Packages.httpx
-- python39Packages.ipfshttpclient
-- python39Packages.ircrobots
-- python39Packages.ismartgate
-- python39Packages.json-logging
-- python39Packages.jupyter_server
-- python39Packages.jupyterlab
-- python39Packages.jupyterlab_server
-- python39Packages.jupytext
-- python39Packages.nbclassic
-- python39Packages.pylitterbot
-- python39Packages.pytest-httpx
-- python39Packages.pytest-sanic
-- python39Packages.respx
-- python39Packages.sanic
-- python39Packages.sanic-auth
-- python39Packages.sanic-testing
-- python39Packages.sunpy
-- python39Packages.teslajsonpy
-- python39Packages.zeep
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+/marvin opt-in
+/status needs_reviewer
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126664
+base-commit: d51b663e07bd64b586009b72946823fd4b449282
