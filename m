@@ -1,50 +1,42 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] tdesktop: add optional dependencies
-Date: Sat, 12 Jun 2021 10:17:59 +0000
-Message-ID: <126655.patch.d0db00124436@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] linuxPackages.ati_drivers_x11: move to alias set
+Date: Sat, 12 Jun 2021 10:18:00 +0000
+Message-ID: <126655.patch.4c2e84394c0f@nixpkgs.nixlore.dev>
 In-Reply-To: <126655@nixpkgs.nixlore.dev>
 References: <126655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/d0db00124436d8791a03b6c399687f82d17c3642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/4c2e84394c0f372c019e941e95d6fbe21835719b
 X-GitHub-Login: htower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fa3517c57a831f56fdb5c60f573ac1c70d5f16eb)
+(cherry picked from commit 095e6fdd126c91f3196bf19cbbc5caf8d6c292a9)
 ---
- .../instant-messengers/telegram/tdesktop/default.nix      | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/top-level/all-packages.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-index ae2da30fd00a..27af9698788e 100644
---- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
-@@ -2,11 +2,11 @@
- , pkg-config, cmake, ninja, python3, wrapGAppsHook, wrapQtAppsHook, removeReferencesTo
- , qtbase, qtimageformats, gtk3, libsForQt5, enchant2, lz4, xxHash
- , dee, ffmpeg, openalSoft, minizip, libopus, alsaLib, libpulseaudio, range-v3
--, tl-expected, hunspell, glibmm, webkitgtk
-+, tl-expected, hunspell, glibmm, webkitgtk, libtgvoip
- # Transitive dependencies:
- , pcre, xorg, util-linux, libselinux, libsepol, epoxy
- , at-spi2-core, libXtst, libthai, libdatrie
--, xdg-utils
-+, xdg-utils, libsysprof-capture, libpsl, brotli
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0fbbc9b56339..4d9fbbfbed68 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20502,8 +20502,6 @@ in
  
- with lib;
-@@ -59,10 +59,10 @@ in mkDerivation rec {
-     qtbase qtimageformats gtk3 libsForQt5.kwayland libsForQt5.libdbusmenu enchant2 lz4 xxHash
-     dee ffmpeg openalSoft minizip libopus alsaLib libpulseaudio range-v3
-     tl-expected hunspell glibmm webkitgtk
--    tg_owt
-+    tg_owt libtgvoip
-     # Transitive dependencies:
-     pcre xorg.libpthreadstubs xorg.libXdmcp util-linux libselinux libsepol epoxy
--    at-spi2-core libXtst libthai libdatrie
-+    at-spi2-core libXtst libthai libdatrie libsysprof-capture libpsl brotli
-   ];
+     bbswitch = callPackage ../os-specific/linux/bbswitch {};
  
-   cmakeFlags = [
+-    ati_drivers_x11 = throw "ati drivers are no longer supported by any kernel >=4.1"; # added 2021-05-18
+-
+     chipsec = callPackage ../tools/security/chipsec {
+       inherit kernel;
+       withDriver = true;
+@@ -20675,6 +20673,9 @@ in
+     zfs = zfsStable;
+ 
+     can-isotp = callPackage ../os-specific/linux/can-isotp { };
++  } // lib.optionalAttrs (config.allowAliases or false) {
++    # aliases or removed packages
++    ati_drivers_x11 = throw "ati drivers are no longer supported by any kernel >=4.1"; # added 2021-05-18
+   });
+ 
+   # The current default kernel / kernel modules.
