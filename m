@@ -1,42 +1,59 @@
-From: "figsoda" <figsoda@pm.me>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ripgrep: 12.1.1 -> 13.0.0
-Date: Sat, 12 Jun 2021 18:02:44 +0000
-Message-ID: <126696.patch.682649cbc051@nixpkgs.nixlore.dev>
-In-Reply-To: <126696@nixpkgs.nixlore.dev>
-References: <126696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exif: add patches for CVE-2021-27815
+Date: Sat, 12 Jun 2021 18:03:28 +0000
+Message-ID: <126687.c860088383@nixpkgs.nixlore.dev>
+In-Reply-To: <126687@nixpkgs.nixlore.dev>
+References: <126687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126696/commits/682649cbc05124b8c7a6a3da5364da59ad778258
-X-GitHub-Login: figsoda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126687#issuecomment-860088383
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/ripgrep/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 126687` at 764a102f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/text/ripgrep/default.nix b/pkgs/tools/text/ripgrep/default.nix
-index ca337deec937..3fa202135f51 100644
---- a/pkgs/tools/text/ripgrep/default.nix
-+++ b/pkgs/tools/text/ripgrep/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "ripgrep";
--  version = "12.1.1";
-+  version = "13.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "BurntSushi";
-     repo = pname;
-     rev = version;
--    sha256 = "1hqps7l5qrjh9f914r5i6kmcz6f1yb951nv4lby0cjnp5l253kps";
-+    sha256 = "0pdcjzfi0fclbzmmf701fdizb95iw427vy3m1svy6gdn2zwj3ldr";
-   };
- 
--  cargoSha256 = "1nyfxma2vwfq6r614ng8qq8vanb540a5z0ibs85wz5sjm3hp1l4f";
-+  cargoSha256 = "1kfdgh8dra4jxgcdb0lln5wwrimz0dpp33bq3h7jgs8ngaq2a9wp";
- 
-   cargoBuildFlags = lib.optional withPCRE2 "--features pcre2";
- 
+  2 packages built successfully:
+
+- exif
+- recoverjpeg
+
+  3 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/tools/graphics/exif/default.nix:39:3:
+```
+   |
+39 |   meta = with lib; {
+   |   ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/tools/graphics/exif/default.nix:29:5:
+```
+   |
+29 |     (fetchpatch {
+   |     ^
+```
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/tools/graphics/exif/default.nix:24:5:
+```
+   |
+24 |     (fetchpatch {
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 126687` at 764a102f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- exif
+- recoverjpeg
