@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-igraph: 0.9.4 -> 0.9.6
-Date: Sat, 12 Jun 2021 17:12:10 +0000
-Message-ID: <126588.c860081887@nixpkgs.nixlore.dev>
-In-Reply-To: <126588@nixpkgs.nixlore.dev>
-References: <126588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Remove empty go vendor deps
+Date: Sat, 12 Jun 2021 17:19:44 +0000
+Message-ID: <126682.c860082987@nixpkgs.nixlore.dev>
+In-Reply-To: <126682@nixpkgs.nixlore.dev>
+References: <126682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126588#issuecomment-860081887
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126682#issuecomment-860082987
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Damnit making me rebuild tensorflow again...
+Should we blacklist that hash and throw an error if it is used?
