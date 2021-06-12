@@ -1,19 +1,21 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaultwarden: update to 1.21.0, rename from bitwarden_rs
-Date: Sat, 12 Jun 2021 01:02:57 +0000
-Message-ID: <126187.r682282238@nixpkgs.nixlore.dev>
-In-Reply-To: <126187@nixpkgs.nixlore.dev>
-References: <126187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] apacheHttpd: 2.4.47 -> 2.4.48
+Date: Sat, 12 Jun 2021 01:12:42 +0000
+Message-ID: <126553.r682283243@nixpkgs.nixlore.dev>
+In-Reply-To: <126553@nixpkgs.nixlore.dev>
+References: <126553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126187#pullrequestreview-682282238
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126553#pullrequestreview-682283243
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-I think the change looks good. Thanks for your work on this.
+`nixpkgs-review` happy (no new failures), macos 10.15 & nixos x86_64.
 
-Could you please just add a little more detail to the release notes and I think we're good to go.
+`nixosTests.acme` `nixosTests.php.httpd` `nixosTests.php.pcre` `nixosTests.wordpress` successful, x86_64.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
