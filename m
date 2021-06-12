@@ -1,30 +1,27 @@
-From: "frenck" <frenck@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Remove `python3Packages.ambee` package
-Date: Sat, 12 Jun 2021 15:30:49 +0000
-Message-ID: <126677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {box2d,liblangtag}: enable on darwin
+Date: Sat, 12 Jun 2021 15:31:48 +0000
+Message-ID: <126643.rc650404503@nixpkgs.nixlore.dev>
+In-Reply-To: <126643.rc650388885@nixpkgs.nixlore.dev>
+References: <126643@nixpkgs.nixlore.dev> <126643.rc650388885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126677
-X-GitHub-Login: frenck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126643#discussion_r650404503
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/development/libraries/liblangtag/default.nix b/pkgs/development/libraries/liblangtag/default.nix
+> @@ -1,16 +1,15 @@
+> [...]
+> -  src = fetchFromBitbucket {
+> -    owner = "tagoh";
+> -    repo = pname;
+> -    rev = version;
+> -    sha256 = "10rycs8xrxzf9frzalv3qx8cs1jcildhrr4imzxdmr9f4l585z96";
+> +  # Artifact tarball contains lt-localealias.h needed for darwin
+> +  src = fetchurl {
+> +    url = "https://bitbucket.org/tagoh/liblangtag/downloads/liblangtag-0.6.3.tar.bz2";
 
-The Ambee Python package, for which I'm the author, was merged in #126326 (which contains more context) (and was even merged with an incompatible version to make a statement?).
-
-Please revert this decision and remove this package from this project.
-
-Me, as the author of that source, does not want to be distributed in this project in the way it is distributed. Especially considering the way it was handled.
-
-I ask nicely and hopefully can be respectfully honored by this project.
-
-Thank you for your time and consideration.
-
-With kind regards,
-
-Franck Nijhof
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/126677
+Absolutely, yes
