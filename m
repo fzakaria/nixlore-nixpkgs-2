@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Vulnerability roundup 102: exiv2-0.27.3: 8 advisories [7.8]
-Date: Sat, 12 Jun 2021 14:24:27 +0000
-Message-ID: <124622.c860060524@nixpkgs.nixlore.dev>
-In-Reply-To: <124622@nixpkgs.nixlore.dev>
-References: <124622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: fix for darwin's aarch64 codesigning issue
+Date: Sat, 12 Jun 2021 16:19:11 +0000
+Message-ID: <124888.r682336629@nixpkgs.nixlore.dev>
+In-Reply-To: <124888@nixpkgs.nixlore.dev>
+References: <124888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124622#issuecomment-860060524
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124888#pullrequestreview-682336629
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also #122511
+Approved.
+
+Reviewed-by: matthewbauer <matthewbauer@users.noreply.github.com>
