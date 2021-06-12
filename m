@@ -1,27 +1,31 @@
-From: "Stekke" <Stekke@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retroshare: init at 6.6.0
-Date: Thu, 10 Jun 2021 21:31:22 +0000
-Message-ID: <124177.rc649546088@nixpkgs.nixlore.dev>
-In-Reply-To: <124177.rc649534321@nixpkgs.nixlore.dev>
-References: <124177@nixpkgs.nixlore.dev> <124177.rc649534321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.rtl8188eus-aircrack: init at unstable-2021-05-04
+Date: Sat, 12 Jun 2021 03:07:06 +0000
+Message-ID: <124135.rc650336766@nixpkgs.nixlore.dev>
+In-Reply-To: <124135.patch.b72a4f44aee3@nixpkgs.nixlore.dev>
+References: <124135@nixpkgs.nixlore.dev> <124135.patch.b72a4f44aee3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124177#discussion_r649546088
-X-GitHub-Login: Stekke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124135#discussion_r650336766
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/p2p/retroshare/default.nix b/pkgs/applications/networking/p2p/retroshare/default.nix
-> @@ -0,0 +1,53 @@
+> diff --git a/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix b/pkgs/os-specific/linux/rtl8188eus-aircrack/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +  postInstall = ''
-> +    # BT DHT bootstrap
-> +    cp libbitdht/src/bitdht/bdboot.txt $out/share/retroshare
+> +    mkdir -p "$out/lib/modules/${kernel.modDirVersion}/kernel/net/wireless/"
 > +  '';
 > +
 > +  meta = with lib; {
-> +    description = "Decentralized peer to peer chat application.";
-> +    homepage = "http://retroshare.sourceforge.net/";
+> +    description = "RealTek RTL8188eus WiFi driver with monitor mode & frame injection support";
+> +    homepage = "https://github.com/aircrack-ng/rtl8188eus";
+> +    license = licenses.gpl2Only;
+> +    maintainers = with maintainers; [ fortuneteller2k ];
 
-Good catch (they used to be on sourceforge)
+to narrow down failures
+```suggestion
+    maintainers = with maintainers; [ fortuneteller2k ];
+    broken = kernel.isHarderned;
+```
