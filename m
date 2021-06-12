@@ -1,92 +1,40 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.httpcore: 0.13.0 -> 0.13.4
-Date: Sat, 12 Jun 2021 11:56:44 +0000
-Message-ID: <126661.c860043361@nixpkgs.nixlore.dev>
-In-Reply-To: <126661@nixpkgs.nixlore.dev>
-References: <126661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] system76-power: init at 1.1.16
+Date: Sat, 12 Jun 2021 12:02:03 +0000
+Message-ID: <126656.c860043921@nixpkgs.nixlore.dev>
+In-Reply-To: <126656@nixpkgs.nixlore.dev>
+References: <126656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126661#issuecomment-860043361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126656#issuecomment-860043921
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126661` at 7ab6fb68 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 126656` at 0bda5136 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages skipped due to time constraints:
+  2 packages built successfully:
 
-- home-assistant
-- python39Packages.teslajsonpy
+- linuxPackages.system76-power (linuxPackages-libre.system76-power ,linuxPackages_4_14.system76-power ,linuxPackages_4_19.system76-power ,linuxPackages_4_4.system76-power ,linuxPackages_4_9.system76-power ,linuxPackages_5_10.system76-power ,linuxPackages_5_12.system76-power ,linuxPackages_5_4.system76-power ,linuxPackages_hardened.system76-power ,linuxPackages_hardkernel_4_14.system76-power ,linuxPackages_hardkernel_latest.system76-power ,linuxPackages_latest-libre.system76-power ,linuxPackages_latest.system76-power ,linuxPackages_latest_hardened.system76-power ,linuxPackages_lqx.system76-power ,linuxPackages_testing_bcachefs.system76-power ,linuxPackages_xanmod.system76-power ,linuxPackages_zen.system76-power)
+- nixos-install-tools
 
-  69 packages built successfully:
+  1 suggestion:
 
-- datasette (python38Packages.datasette)
-- dyndnsc
-- lexicon
-- python38Packages.PyRMVtransport
-- python38Packages.anyio
-- python38Packages.authcaptureproxy
-- python38Packages.axis
-- python38Packages.denonavr
-- python38Packages.dependency-injector
-- python38Packages.elmax
-- python38Packages.entrance
-- python38Packages.entrance-with-router-features
-- python38Packages.envoy-reader
-- python38Packages.fastapi
-- python38Packages.ha-philipsjs
-- python38Packages.httpcore
-- python38Packages.httpx
-- python38Packages.ipfshttpclient
-- python38Packages.ircrobots
-- python38Packages.ismartgate
-- python38Packages.json-logging
-- python38Packages.jupyter_server
-- python38Packages.jupyterlab
-- python38Packages.jupyterlab_server
-- python38Packages.jupytext
-- python38Packages.nbclassic
-- python38Packages.pylitterbot
-- python38Packages.pytest-httpx
-- python38Packages.pytest-sanic
-- python38Packages.respx
-- python38Packages.sanic
-- python38Packages.sanic-auth
-- python38Packages.sanic-testing
-- python38Packages.sunpy
-- python38Packages.teslajsonpy
-- python38Packages.zeep
-- python39Packages.PyRMVtransport
-- python39Packages.anyio
-- python39Packages.authcaptureproxy
-- python39Packages.axis
-- python39Packages.datasette
-- python39Packages.denonavr
-- python39Packages.dependency-injector
-- python39Packages.elmax
-- python39Packages.entrance
-- python39Packages.entrance-with-router-features
-- python39Packages.envoy-reader
-- python39Packages.fastapi
-- python39Packages.ha-philipsjs
-- python39Packages.httpcore
-- python39Packages.httpx
-- python39Packages.ipfshttpclient
-- python39Packages.ircrobots
-- python39Packages.ismartgate
-- python39Packages.json-logging
-- python39Packages.jupyter_server
-- python39Packages.jupyterlab
-- python39Packages.jupyterlab_server
-- python39Packages.jupytext
-- python39Packages.nbclassic
-- python39Packages.pylitterbot
-- python39Packages.pytest-httpx
-- python39Packages.pytest-sanic
-- python39Packages.respx
-- python39Packages.sanic
-- python39Packages.sanic-auth
-- python39Packages.sanic-testing
-- python39Packages.sunpy
-- python39Packages.zeep
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/os-specific/linux/system76-power/default.nix:29:5:
+```
+   |
+29 |     license = licenses.gpl3;
+   |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 126656` at 69ee8461 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- nixos-install-tools
