@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iotop-c: add new package
-Date: Sat, 12 Jun 2021 20:02:39 +0000
-Message-ID: <126697.r682350826@nixpkgs.nixlore.dev>
-In-Reply-To: <126697@nixpkgs.nixlore.dev>
-References: <126697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-slicer: 2.2.54.2 -> 2.3.56.5
+Date: Sat, 12 Jun 2021 20:14:27 +0000
+Message-ID: <126671.rc650432174@nixpkgs.nixlore.dev>
+In-Reply-To: <126671.rc650412555@nixpkgs.nixlore.dev>
+References: <126671@nixpkgs.nixlore.dev> <126671.rc650412555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126697#pullrequestreview-682350826
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126671#discussion_r650432174
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
+> @@ -10,20 +10,19 @@ let
+> [...]
+> +      sha256 = "sha256-Q0gE0+A9WvwCCRt67W/MuF4lvFFlRNoyPwO4s+nr478=";
+>        rev = version;
+> +      fetchSubmodules = true;
+>      };
+>  
+> +    # We don't need PS overrides anymore, and gcode-viewer is embedded in the binary.
+> +    postInstall = "";
+> +
+
+Sure)
