@@ -1,21 +1,29 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.skytemple-dtef: 1.1.3 -> 1.1.4
-Date: Sat, 12 Jun 2021 18:40:56 +0000
-Message-ID: <126649.c860092866@nixpkgs.nixlore.dev>
-In-Reply-To: <126649@nixpkgs.nixlore.dev>
-References: <126649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.xknx: 0.18.5 -> 0.18.7
+Date: Sat, 12 Jun 2021 18:42:55 +0000
+Message-ID: <126666.c860093092@nixpkgs.nixlore.dev>
+In-Reply-To: <126666@nixpkgs.nixlore.dev>
+References: <126666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126649#issuecomment-860092866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126666#issuecomment-860093092
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW `skytemple-rust` could probably be fixed for macos by simply adding 
+On nixos x86_64:
 
 ```
-  ++ lib.optionals stdenv.isDarwin [ libiconv ]
-```
+builder for '/nix/store/pfkzxsvwz7qk2bvszvjm6chxgpm6y014-homeassistant-2021.6.3.drv' failed with exit code 1; last 10 log lines:
+  tests/components/shell_command/test_init.py::test_do_no_run_forever[pyloop]
+    /nix/store/66fbv9mmx1j4hrn9y06kcp73c3yb196r-python3-3.8.9/lib/python3.8/asyncio/unix_events.py:917: RuntimeWarning: A loop is being detached from a child watcher with pending handlers
+      warnings.warn(
 
-to the `buildInputs`.
+  -- Docs: https://docs.pytest.org/en/stable/warnings.html
+  =========================== short test summary info ============================
+  FAILED tests/components/hue/test_sensor_base.py::test_hue_events[pyloop] - as...
+  = 1 failed, 12062 passed, 8 skipped, 2 xfailed, 1927 warnings, 1 rerun in 2122.96s (0:35:22) =
+  DEBUG:pysonos.data_structures_entry:pysonos.data_structures_entry imported
+  DEBUG:pyvera:DEBUG logging is ON
+```
