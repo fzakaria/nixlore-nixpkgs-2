@@ -1,10 +1,10 @@
 From: "frenck" <frenck@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Remove `python3Packages.toonapi` package
-Date: Sat, 12 Jun 2021 15:54:55 +0000
-Message-ID: <126683@nixpkgs.nixlore.dev>
+Subject: Remove `python3Packages.twentemilieu` package
+Date: Sat, 12 Jun 2021 15:55:52 +0000
+Message-ID: <126684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126684
 X-GitHub-Login: frenck
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,7 +16,7 @@ I'm the author of the source of the package, considering the way other requests 
 
 Therefore requesting removal of packages associated with me, and upstream written by me.
 
-Please remove: `python3Packages.toonapi`
+Please remove: `python3Packages.twentemilieu`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/126683
+GitHub: https://github.com/NixOS/nixpkgs/issues/126684
