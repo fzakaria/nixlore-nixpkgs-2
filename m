@@ -1,122 +1,43 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "Greizgh" <greizgh@ephax.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] dockerTools: Allow omitting all store paths
-Date: Sat, 12 Jun 2021 10:16:48 +0000
-Message-ID: <126655.patch.fb8409427c20@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] sqlx-cli: 0.5.2 -> 0.5.5
+Date: Sat, 12 Jun 2021 10:16:49 +0000
+Message-ID: <126655.patch.2234f2089746@nixpkgs.nixlore.dev>
 In-Reply-To: <126655@nixpkgs.nixlore.dev>
 References: <126655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/fb8409427c202e0686fe885251e6871a8a5f8ca8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/2234f2089746a2abf288fb925e3d4ca330e00d8a
 X-GitHub-Login: htower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds includeStorePaths, allowing the omission of the store paths.
-You generally want to leave it on, but tooling may disable this
-to insert the store paths more efficiently via other means, such
-as bind mounting the host store.
-
-(cherry picked from commit 5259d66b7487b94233821e28aafb0683ae3f1df6)
+(cherry picked from commit d8c7fbe7616d40d1ee68c803660de4c4ae6770d9)
 ---
- nixos/tests/docker-tools.nix           | 14 ++++++++++++++
- pkgs/build-support/docker/default.nix  | 12 +++++++++++-
- pkgs/build-support/docker/examples.nix | 25 +++++++++++++++++++++++++
- 3 files changed, 50 insertions(+), 1 deletion(-)
+ pkgs/development/tools/rust/sqlx-cli/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/tests/docker-tools.nix b/nixos/tests/docker-tools.nix
-index 39b97b4cb997..831ef2fb77ad 100644
---- a/nixos/tests/docker-tools.nix
-+++ b/nixos/tests/docker-tools.nix
-@@ -20,6 +20,20 @@ import ./make-test-python.nix ({ pkgs, ... }: {
+diff --git a/pkgs/development/tools/rust/sqlx-cli/default.nix b/pkgs/development/tools/rust/sqlx-cli/default.nix
+index d13481804c47..c183ddb760fe 100644
+--- a/pkgs/development/tools/rust/sqlx-cli/default.nix
++++ b/pkgs/development/tools/rust/sqlx-cli/default.nix
+@@ -2,16 +2,16 @@
  
-     docker.wait_for_unit("sockets.target")
+ rustPlatform.buildRustPackage rec {
+   pname = "sqlx-cli";
+-  version = "0.5.2";
++  version = "0.5.5";
  
-+    with subtest("includeStorePath"):
-+        with subtest("assumption"):
-+            docker.succeed("${examples.helloOnRoot} | docker load")
-+            docker.succeed("set -euo pipefail; docker run --rm hello | grep -i hello")
-+            docker.succeed("docker image rm hello:latest")
-+        with subtest("includeStorePath = false; breaks example"):
-+            docker.succeed("${examples.helloOnRootNoStore} | docker load")
-+            docker.fail("set -euo pipefail; docker run --rm hello | grep -i hello")
-+            docker.succeed("docker image rm hello:latest")
-+        with subtest("includeStorePath = false; works with mounted store"):
-+            docker.succeed("${examples.helloOnRootNoStore} | docker load")
-+            docker.succeed("set -euo pipefail; docker run --rm --volume ${builtins.storeDir}:${builtins.storeDir}:ro hello | grep -i hello")
-+            docker.succeed("docker image rm hello:latest")
-+
-     with subtest("Ensure Docker images use a stable date by default"):
-         docker.succeed(
-             "docker load --input='${examples.bash}'"
-diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
-index 5e66c81e4ff9..5bbf1b63f2b0 100644
---- a/pkgs/build-support/docker/default.nix
-+++ b/pkgs/build-support/docker/default.nix
-@@ -37,6 +37,10 @@
+   src = fetchFromGitHub {
+     owner = "launchbadge";
+     repo = "sqlx";
+     rev = "v${version}";
+-    sha256 = "0jz0gddw1xp51rnap0dsyq4886x2glmr087r1lf3fxlnv6anaqn9";
++    sha256 = "1051vldajdbkcxvrw2cig201c4nm68cvvnr2yia9f2ysmr68x5rh";
+   };
  
- let
+-  cargoSha256 = "046blw366d6zjpq944g9n4cdhhv2w97qfi1ynljc9bnz03d8v39c";
++  cargoSha256 = "1ry893gjrwb670v80ff61yb00jvf49yp6194gqrjvnyarjc6bbb1";
  
-+  inherit (lib)
-+    optionals
-+    ;
-+
-   mkDbExtraCommand = contents: let
-     contentsList = if builtins.isList contents then contents else [ contents ];
-   in ''
-@@ -787,6 +791,10 @@ rec {
-     # We pick 100 to ensure there is plenty of room for extension. I
-     # believe the actual maximum is 128.
-     maxLayers ? 100,
-+    # Whether to include store paths in the image. You generally want to leave
-+    # this on, but tooling may disable this to insert the store paths more
-+    # efficiently via other means, such as bind mounting the host store.
-+    includeStorePaths ? true,
-   }:
-     assert
-       (lib.assertMsg (maxLayers > 1)
-@@ -834,7 +842,9 @@ rec {
-         '';
-       };
- 
--      closureRoots = [ baseJson ] ++ contentsList;
-+      closureRoots = optionals includeStorePaths /* normally true */ (
-+        [ baseJson ] ++ contentsList
-+      );
-       overallClosure = writeText "closure" (lib.concatStringsSep " " closureRoots);
- 
-       # These derivations are only created as implementation details of docker-tools,
-diff --git a/pkgs/build-support/docker/examples.nix b/pkgs/build-support/docker/examples.nix
-index 7dbee38feeb4..de90eab3ea1d 100644
---- a/pkgs/build-support/docker/examples.nix
-+++ b/pkgs/build-support/docker/examples.nix
-@@ -516,4 +516,29 @@ rec {
-     bash
-     layeredImageWithFakeRootCommands
-   ];
-+
-+  helloOnRoot = pkgs.dockerTools.streamLayeredImage {
-+    name = "hello";
-+    tag = "latest";
-+    contents = [
-+      (pkgs.buildEnv {
-+        name = "hello-root";
-+        paths = [ pkgs.hello ];
-+      })
-+    ];
-+    config.Cmd = [ "hello" ];
-+  };
-+
-+  helloOnRootNoStore = pkgs.dockerTools.streamLayeredImage {
-+    name = "hello";
-+    tag = "latest";
-+    contents = [
-+      (pkgs.buildEnv {
-+        name = "hello-root";
-+        paths = [ pkgs.hello ];
-+      })
-+    ];
-+    config.Cmd = [ "hello" ];
-+    includeStorePaths = false;
-+  };
- }
+   doCheck = false;
+   cargoBuildFlags = [ "-p sqlx-cli" ];
