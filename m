@@ -1,36 +1,32 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Ricardo M. Correia" <rcorreia@wizy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] nix: 2.3.11 -> 2.3.12
-Date: Sat, 12 Jun 2021 10:17:46 +0000
-Message-ID: <126655.patch.592df52aa153@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] libraspberrypi: fix URL
+Date: Sat, 12 Jun 2021 10:17:47 +0000
+Message-ID: <126655.patch.3b96c770a82c@nixpkgs.nixlore.dev>
 In-Reply-To: <126655@nixpkgs.nixlore.dev>
 References: <126655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/592df52aa1537460064b5176b3fe5c01db10fe6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/3b96c770a82c9e8cd4f7435d78d79852b46ba32d
 X-GitHub-Login: htower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ff50095bd4121f35e1ca73b4df68912db1bff2a4)
+(cherry picked from commit 3915d2fd27e2d8a62cff752bd1e4146317c76f31)
 ---
- pkgs/tools/package-management/nix/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/libraspberrypi/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 29a418f3c852..598d43bb8406 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -199,10 +199,10 @@ in rec {
- 
-   nixStable = callPackage common (rec {
-     pname = "nix";
--    version = "2.3.11";
-+    version = "2.3.12";
-     src = fetchurl {
-       url = "https://nixos.org/releases/nix/${pname}-${version}/${pname}-${version}.tar.xz";
--      sha256 = "89a8d7995305a78b1561e6670bbf1879c791fc4904eb094bc4f180775a61c128";
-+      sha256 = "sha256-ITp9ScRhB5syNh5NAI0kjX9o400syTR/Oo/5Ap+a+10=";
-     };
- 
-     inherit storeDir stateDir confDir boehmgc;
+diff --git a/pkgs/development/libraries/libraspberrypi/default.nix b/pkgs/development/libraries/libraspberrypi/default.nix
+index 8ffe8f488b25..8a8f41981aae 100644
+--- a/pkgs/development/libraries/libraspberrypi/default.nix
++++ b/pkgs/development/libraries/libraspberrypi/default.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
+   patches = [
+     (fetchpatch {
+       # https://github.com/raspberrypi/userland/pull/670
+-      url = "https://github.com/raspberrypi/userland/pull/670/commits/37cb44f314ab1209fe2a0a2449ef78893b1e5f62.patch";
++      url = "https://github.com/raspberrypi/userland/commit/37cb44f314ab1209fe2a0a2449ef78893b1e5f62.patch";
+       sha256 = "1fbrbkpc4cc010ji8z4ll63g17n6jl67kdy62m74bhlxn72gg9rw";
+     })
+   ];
