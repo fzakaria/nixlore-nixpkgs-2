@@ -1,36 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.discordpy: 1.7.2 -> 1.7.3
-Date: Sat, 12 Jun 2021 23:05:25 +0000
-Message-ID: <126715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.discordpy: 1.7.2 -> 1.7.3
+Date: Sat, 12 Jun 2021 23:05:26 +0000
+Message-ID: <126715.patch.e3c09bd2f9c3@nixpkgs.nixlore.dev>
+In-Reply-To: <126715@nixpkgs.nixlore.dev>
+References: <126715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126715/commits/e3c09bd2f9c38e1d20eac8a69ee96ae5d3c27236
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.7.3
-
-Change log: https://github.com/Rapptz/discord.py/blob/master/docs/whats_new.rst#v173
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126715
-base-commit: d51b663e07bd64b586009b72946823fd4b449282
+ pkgs/development/python-modules/discordpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/discordpy/default.nix b/pkgs/development/python-modules/discordpy/default.nix
+index 3fb5e7ae55e4..6de2b9f81721 100644
+--- a/pkgs/development/python-modules/discordpy/default.nix
++++ b/pkgs/development/python-modules/discordpy/default.nix
+@@ -10,14 +10,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "discord.py";
+-  version = "1.7.2";
++  version = "1.7.3";
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "Rapptz";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-NY1/RKp8w9gAqGYXnCNhNZqR/inGMvUvxjJ1MMs62B8=";
++    sha256 = "sha256-eKXCzGFSzxpdZed4/4G6uJ96s5yCm6ci8K8XYR1zQlE=";
+   };
+ 
+   propagatedBuildInputs = [
