@@ -1,12 +1,12 @@
 From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] texlive: allow substitutes for texlive packages
-Date: Sat, 12 Jun 2021 11:35:16 +0000
-Message-ID: <126458.rc650382694@nixpkgs.nixlore.dev>
+Date: Sat, 12 Jun 2021 11:53:04 +0000
+Message-ID: <126458.rc650384293@nixpkgs.nixlore.dev>
 In-Reply-To: <126458.rc650337355@nixpkgs.nixlore.dev>
 References: <126458@nixpkgs.nixlore.dev> <126458.rc650337355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126458#discussion_r650382694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126458#discussion_r650384293
 X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,10 @@ Content-Transfer-Encoding: 8bit
 > -      } // lib.optionalAttrs (sha512 != "") { inherit src; };
 > +        inherit pname src tlType version;
 
-Ah, right. Uhm, what if we do `fetchurl { ... } // { inherit src; }`? Will `find-tarballs.nix` catch `src` as "immediate dependency"?
+I have figured out how to run `find-tarballs.nix`. I might be right on this one:
+```bash
+nix-instantiate --json --strict --eval maintainers/scripts/find-tarballs.nix --arg expr '(import ./. {}).texlive.combined.scheme-full' | jq
+```
+shows the original texlive tarballs. But they disappear if I remove `src` from `passthru`.
+
+Do we want the tarballs to be backed up? I suppose the answer is yes?
