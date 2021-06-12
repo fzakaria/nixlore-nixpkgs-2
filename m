@@ -1,15 +1,27 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] llvmPackages_12.compiler-rt: fix build on darwin
-Date: Sat, 12 Jun 2021 17:20:27 +0000
-Message-ID: <126613.c860083071@nixpkgs.nixlore.dev>
-In-Reply-To: <126613@nixpkgs.nixlore.dev>
-References: <126613@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _389-ds-base: 1.3.9.1 -> 2.0.5
+Date: Sat, 12 Jun 2021 17:21:21 +0000
+Message-ID: <126641.rc650414734@nixpkgs.nixlore.dev>
+In-Reply-To: <126641.patch.c97b3d8502b5@nixpkgs.nixlore.dev>
+References: <126641@nixpkgs.nixlore.dev> <126641.patch.c97b3d8502b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126613#issuecomment-860083071
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126641#discussion_r650414734
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generally staging is for 500+ rebuilds per platform
+> diff --git a/pkgs/servers/ldap/389/default.nix b/pkgs/servers/ldap/389/default.nix
+> @@ -1,32 +1,108 @@
+> [...]
+> +
+> +, enableDna ? true
+> +, enableLdapi ? true
+> +, enableAutobind ? false
+> +, enableAutoDnSuffix ? false
+> +, enableBitwise ? true
+> +, enableAcctPolicy ? true
+> +, enablePosixWinsync ? true
+
+Do we really need all those options or could we drop some of them?
