@@ -1,34 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.georss-generic-client: 0.4 -> 0.6
-Date: Sat, 12 Jun 2021 17:09:06 +0000
-Message-ID: <126668.c860081481@nixpkgs.nixlore.dev>
-In-Reply-To: <126668@nixpkgs.nixlore.dev>
-References: <126668@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-slicer: 2.2.54.2 -> 2.3.56.5
+Date: Sat, 12 Jun 2021 17:09:16 +0000
+Message-ID: <126671.rc650413655@nixpkgs.nixlore.dev>
+In-Reply-To: <126671.rc650412555@nixpkgs.nixlore.dev>
+References: <126671@nixpkgs.nixlore.dev> <126671.rc650412555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126668#issuecomment-860081481
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126671#discussion_r650413655
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126668` at 9e2b8f07 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/prusa-slicer/super-slicer.nix b/pkgs/applications/misc/prusa-slicer/super-slicer.nix
+> @@ -10,20 +10,19 @@ let
+> [...]
+> +      sha256 = "sha256-Q0gE0+A9WvwCCRt67W/MuF4lvFFlRNoyPwO4s+nr478=";
+>        rev = version;
+> +      fetchSubmodules = true;
+>      };
+>  
+> +    # We don't need PS overrides anymore, and gcode-viewer is embedded in the binary.
+> +    postInstall = "";
+> +
 
-  16 packages built successfully:
-
-- python38Packages.georss-client
-- python38Packages.georss-generic-client
-- python38Packages.georss-ign-sismologia-client
-- python38Packages.georss-ingv-centro-nazionale-terremoti-client
-- python38Packages.georss-nrcan-earthquakes-client
-- python38Packages.georss-qld-bushfire-alert-client
-- python38Packages.georss-tfs-incidents-client
-- python38Packages.georss-wa-dfes-client
-- python39Packages.georss-client
-- python39Packages.georss-generic-client
-- python39Packages.georss-ign-sismologia-client
-- python39Packages.georss-ingv-centro-nazionale-terremoti-client
-- python39Packages.georss-nrcan-earthquakes-client
-- python39Packages.georss-qld-bushfire-alert-client
-- python39Packages.georss-tfs-incidents-client
-- python39Packages.georss-wa-dfes-client
+Ehm, we need to remove PS postInstall, or it would mess stuff up
