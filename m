@@ -1,29 +1,31 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] lib: etc
-Date: Fri, 11 Jun 2021 23:28:31 +0000
-Message-ID: <113661.rc650308932@nixpkgs.nixlore.dev>
-In-Reply-To: <113661.rc649897875@nixpkgs.nixlore.dev>
-References: <113661@nixpkgs.nixlore.dev> <113661.rc649897875@nixpkgs.nixlore.dev>
+Date: Sat, 12 Jun 2021 10:40:15 +0000
+Message-ID: <113661.c860035256@nixpkgs.nixlore.dev>
+In-Reply-To: <113661@nixpkgs.nixlore.dev>
+References: <113661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113661#discussion_r650308932
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113661#issuecomment-860035256
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/switchs.nix b/lib/switchs.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +           { case  = l: fold add 0 l > 42; out = "sum over 42"; }
-> +           { case  = [ 0 1 ];              out = "zero, one"; }
-> +         ] "weird"; in
-> +       [ (test 1 8) (test 40 3) (test 0 1) (test 42 42) (test 1 0)]
-> +       ```
-> +      => `[ "small, 8" "sum over 42" "zero, one" "weird" "weird" ]`
-> +  */
-> +  switch = var: clauses: default: with preds; let
-
-Yeah, the “magic” is pretty cool, but I'm also a bit cautious in this regard. There is always the danger of for example a function that is partially applied by accident triggering the magic although you didn't want to — resulting in a weird and hard to debug eval error.
-
-Not sure what the best call is here.
+I have seen this idiom for switch several time:
+```
+{
+  defaultVersion = {
+      "8.13" = "1.5.0"   ;
+      "8.12" = "1.4.0"   ;
+      "8.11" = "1.3.2"   ;
+      "8.10" = "1.2.1"   ;
+      "8.9" = "1.1.0"    ;
+      "8.8" = "20190311" ;
+      "8.7" = if isLe "1.8" ssreflect.version then "1.0.0" else null;
+      "8.6" = "20171102" ;
+      "8.5" = "20170512" ;
+     }.${coq.coq-version} or null;
+}
+```
+it is both shorter and way easier to read than `switch`.
