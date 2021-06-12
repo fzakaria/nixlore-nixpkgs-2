@@ -1,48 +1,37 @@
-From: "bnjmnt4n" <bnjmnt4n@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `interception-tools` service no longer working
-Date: Sat, 12 Jun 2021 15:54:05 +0000
-Message-ID: <126681.c860071968@nixpkgs.nixlore.dev>
-In-Reply-To: <126681@nixpkgs.nixlore.dev>
-References: <126681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Remove empty go vendor deps
+Date: Sat, 12 Jun 2021 15:54:33 +0000
+Message-ID: <126682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126681#issuecomment-860071968
-X-GitHub-Login: bnjmnt4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126682
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here's the output of the generated configuration file:
+###### Motivation for this change
 
-```
-$ cat /nix/store/1d442lnl74qs3chdw1x51zybrkad0aby-udevmon.yaml
-- JOB: "intercept -g $DEVNODE | caps2esc | uinput -d $DEVNODE"
-  DEVICE:
-    EVENTS:
-      EV_KEY: [KEY_CAPSLOCK, KEY_ESC]
-```
+A little discovery I've made when introducing the `emptyDirectory` package #126680: these vendor directories are empty.
 
-It seems like the PATH is wrong and the binaries are not being detected from their location in the nix store:
+cc @NixOS/golang in case this is new information that's useful somehow.
 
-```sh
-$ ls /nix/store/r4dw5nhkaqa3bd5x03aj5zlhwxvw4lpr-interception-tools-0.6.6/bin/
-intercept  mux  udevmon  uinput
-```
+###### Things done
 
-~~Additionally, it seems like the `caps2esc` binary is not there?~~ It seems like the `caps2esc` plugin was always in a separate derivation.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-For now I've switched to manually specifying the binaries path like below:
-
-```nix
-# Map CapsLock to Esc on single press and Ctrl on when used with multiple keys.
-services.interception-tools = {
-  enable = true;
-  plugins = [ pkgs.interception-tools-plugins.caps2esc ];
-  udevmonConfig = ''
-    - JOB: "${pkgs.interception-tools}/bin/intercept -g $DEVNODE | ${pkgs.interception-tools-plugins.caps2esc}/bin/caps2esc | ${pkgs.interception-tools}/bin/uinput -d $DEVNODE"
-      DEVICE:
-        EVENTS:
-          EV_KEY: [KEY_CAPSLOCK, KEY_ESC]
-  '';
-};
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126682
+base-commit: 0c6186fc7839a155e04da8fab13dbd5ca0da1bf5
