@@ -1,28 +1,19 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "90-008" <90-008@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Adopt some chiptune (gnidorah's) packages
-Date: Sat, 12 Jun 2021 14:43:11 +0000
-Message-ID: <126599.c860062770@nixpkgs.nixlore.dev>
-In-Reply-To: <126599@nixpkgs.nixlore.dev>
-References: <126599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprspace: init at 0.1.2
+Date: Sat, 12 Jun 2021 14:49:38 +0000
+Message-ID: <126640.rc650400598@nixpkgs.nixlore.dev>
+In-Reply-To: <126640.rc650378558@nixpkgs.nixlore.dev>
+References: <126640@nixpkgs.nixlore.dev> <126640.rc650378558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126599#issuecomment-860062770
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126640#discussion_r650400598
+X-GitHub-Login: 90-008
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126599` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/hyprspace/default.nix b/pkgs/applications/networking/hyprspace/default.nix
+> @@ -0,0 +1,27 @@
+> +{ iproute2mac ? null, lib, stdenv, buildGoModule, fetchFromGitHub }:
 
-  8 packages built:
-
-- adlplug
-- libbencodetools
-- munt
-- openmpt123
-- opl3bankeditor
-- opn2bankeditor
-- opnplug
-- uade123
-
-All the main binaries work. uade123 seems to have a broken script that still needs fixing but aside from that it's ready for a first review.
+It complains that it doesn't exist on linux.
