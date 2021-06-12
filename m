@@ -1,29 +1,38 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.xknx: 0.18.5 -> 0.18.7
-Date: Sat, 12 Jun 2021 18:42:55 +0000
-Message-ID: <126666.c860093092@nixpkgs.nixlore.dev>
-In-Reply-To: <126666@nixpkgs.nixlore.dev>
-References: <126666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] iosevka: 5.0.2 -> 7.0.4, iosevka-bin: 5.0.5 -> 7.0.4
+Date: Sat, 12 Jun 2021 18:44:50 +0000
+Message-ID: <126664.c860093283@nixpkgs.nixlore.dev>
+In-Reply-To: <126664@nixpkgs.nixlore.dev>
+References: <126664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126666#issuecomment-860093092
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126664#issuecomment-860093283
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On nixos x86_64:
+Result of `nixpkgs-review pr 126664` at 410b187b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-builder for '/nix/store/pfkzxsvwz7qk2bvszvjm6chxgpm6y014-homeassistant-2021.6.3.drv' failed with exit code 1; last 10 log lines:
-  tests/components/shell_command/test_init.py::test_do_no_run_forever[pyloop]
-    /nix/store/66fbv9mmx1j4hrn9y06kcp73c3yb196r-python3-3.8.9/lib/python3.8/asyncio/unix_events.py:917: RuntimeWarning: A loop is being detached from a child watcher with pending handlers
-      warnings.warn(
+  1 package failed to build:
 
-  -- Docs: https://docs.pytest.org/en/stable/warnings.html
-  =========================== short test summary info ============================
-  FAILED tests/components/hue/test_sensor_base.py::test_hue_events[pyloop] - as...
-  = 1 failed, 12062 passed, 8 skipped, 2 xfailed, 1927 warnings, 1 rerun in 2122.96s (0:35:22) =
-  DEBUG:pysonos.data_structures_entry:pysonos.data_structures_entry imported
-  DEBUG:pyvera:DEBUG logging is ON
-```
+- vscode-extensions.vadimcn.vscode-lldb <https://gist.github.com/31f88c5e54737f591888c418aa859c1b>
+
+  3 packages skipped due to time constraints:
+
+- iosevka
+- iosevka-bin
+- lumo
+
+  7 packages built successfully:
+
+- bat-extras.prettybat
+- discourse
+- nixos-install-tools
+- parity-ui
+- teleprompter
+- vscode-extensions.matklad.rust-analyzer
+- zerobin
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
