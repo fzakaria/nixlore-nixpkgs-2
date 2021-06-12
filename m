@@ -1,43 +1,51 @@
-From: "Greizgh" <greizgh@ephax.org>
+From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] sqlx-cli: 0.5.2 -> 0.5.5
-Date: Sat, 12 Jun 2021 10:16:49 +0000
-Message-ID: <126655.patch.2234f2089746@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] matterbridge: 1.12.1 -> 1.12.2
+Date: Sat, 12 Jun 2021 10:16:50 +0000
+Message-ID: <126655.patch.2d5507fcd128@nixpkgs.nixlore.dev>
 In-Reply-To: <126655@nixpkgs.nixlore.dev>
 References: <126655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/2234f2089746a2abf288fb925e3d4ca330e00d8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/2d5507fcd128374d528337e00369b6b7943a0e8b
 X-GitHub-Login: htower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d8c7fbe7616d40d1ee68c803660de4c4ae6770d9)
+(cherry picked from commit a08f23039cf98d5b8648e2c3d6b872b348bac9d9)
 ---
- pkgs/development/tools/rust/sqlx-cli/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/matterbridge/default.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/sqlx-cli/default.nix b/pkgs/development/tools/rust/sqlx-cli/default.nix
-index d13481804c47..c183ddb760fe 100644
---- a/pkgs/development/tools/rust/sqlx-cli/default.nix
-+++ b/pkgs/development/tools/rust/sqlx-cli/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/servers/matterbridge/default.nix b/pkgs/servers/matterbridge/default.nix
+index d6865df66cdb..a3e898e048ab 100644
+--- a/pkgs/servers/matterbridge/default.nix
++++ b/pkgs/servers/matterbridge/default.nix
+@@ -1,18 +1,18 @@
+-{ lib, buildGoModule, fetchurl }:
++{ lib, buildGoModule, fetchFromGitHub }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "sqlx-cli";
--  version = "0.5.2";
-+  version = "0.5.5";
+ buildGoModule rec {
+   pname = "matterbridge";
+-  version = "1.22.1";
++  version = "1.22.2";
  
-   src = fetchFromGitHub {
-     owner = "launchbadge";
-     repo = "sqlx";
-     rev = "v${version}";
--    sha256 = "0jz0gddw1xp51rnap0dsyq4886x2glmr087r1lf3fxlnv6anaqn9";
-+    sha256 = "1051vldajdbkcxvrw2cig201c4nm68cvvnr2yia9f2ysmr68x5rh";
+-  vendorSha256 = null;
+-
+-  doCheck = false;
+-
+-  src = fetchurl {
+-    url = "https://github.com/42wim/matterbridge/archive/v${version}.tar.gz";
+-    sha256 = "sha256-yV805OWFNOxKIGd6t2kRcUzdB8xYWYHFK+W2u/QPTXg=";
++  src = fetchFromGitHub {
++    owner = "42wim";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-H6Cy6yvX57QLNfZPeansZv6IJ4uQVqr0h24QsAlrLx8=";
    };
  
--  cargoSha256 = "046blw366d6zjpq944g9n4cdhhv2w97qfi1ynljc9bnz03d8v39c";
-+  cargoSha256 = "1ry893gjrwb670v80ff61yb00jvf49yp6194gqrjvnyarjc6bbb1";
- 
-   doCheck = false;
-   cargoBuildFlags = [ "-p sqlx-cli" ];
++  vendorSha256 = null;
++
+   meta = with lib; {
+     description = "Simple bridge between Mattermost, IRC, XMPP, Gitter, Slack, Discord, Telegram, Rocket.Chat, Hipchat(via xmpp), Matrix and Steam";
+     homepage = "https://github.com/42wim/matterbridge";
