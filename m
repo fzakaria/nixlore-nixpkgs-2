@@ -1,44 +1,36 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] lasso: Fix signature verification in AuthnResponse messages
-Date: Sat, 12 Jun 2021 10:17:16 +0000
-Message-ID: <126655.patch.bdf95a994e4a@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] dockerTools: Fix passthru image tag
+Date: Sat, 12 Jun 2021 10:17:17 +0000
+Message-ID: <126655.patch.fc30ee8ce7dc@nixpkgs.nixlore.dev>
 In-Reply-To: <126655@nixpkgs.nixlore.dev>
 References: <126655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/bdf95a994e4af4237843ed4fe2b791c3387e32ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/fc30ee8ce7dcb00856356438ed427c4d32311c93
 X-GitHub-Login: htower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes: CVE-2021-28091
----
- pkgs/development/libraries/lasso/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+It should match the actual image tag.
+This fixes the problem introduced in 00996b5e03f33bebafc2b17c41a175d3726a9bde
+https://github.com/NixOS/nixpkgs/pull/115491#pullrequestreview-672789901
 
-diff --git a/pkgs/development/libraries/lasso/default.nix b/pkgs/development/libraries/lasso/default.nix
-index 24efa689c581..eaea748c7148 100644
---- a/pkgs/development/libraries/lasso/default.nix
-+++ b/pkgs/development/libraries/lasso/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, autoconf, automake, autoreconfHook, fetchurl, glib, gobject-introspection, gtk-doc, libtool, libxml2, libxslt, openssl, pkg-config, python27Packages, xmlsec, zlib }:
-+{ lib, stdenv, autoconf, automake, autoreconfHook, fetchurl, fetchpatch, glib, gobject-introspection, gtk-doc, libtool, libxml2, libxslt, openssl, pkg-config, python27Packages, xmlsec, zlib }:
- 
- stdenv.mkDerivation rec {
- 
-@@ -11,6 +11,14 @@ stdenv.mkDerivation rec {
- 
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2021-28091.patch";
-+      url = "https://git.entrouvert.org/lasso.git/patch/?id=ea7e5efe9741e1b1787a58af16cb15b40c23be5a";
-+      sha256 = "0070x01pir30hsb21mp69pf9pxingadl3y4w0afw07a5c57drhn4";
-+    })
-+  ];
-+
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
-   buildInputs = [ autoconf automake glib gobject-introspection gtk-doc libtool libxml2 libxslt openssl python27Packages.six xmlsec zlib ];
- 
+(cherry picked from commit ff55c41facaa6812f9cc879a49f6929321881d4f)
+---
+ pkgs/build-support/docker/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/build-support/docker/default.nix b/pkgs/build-support/docker/default.nix
+index 5bbf1b63f2b0..89510cd6330c 100644
+--- a/pkgs/build-support/docker/default.nix
++++ b/pkgs/build-support/docker/default.nix
+@@ -536,7 +536,7 @@ rec {
+         passthru.layer = layer;
+         passthru.imageTag =
+           if tag != null
+-            then lib.toLower tag
++            then tag
+             else
+               lib.head (lib.strings.splitString "-" (baseNameOf result.outPath));
+         # Docker can't be made to run darwin binaries
