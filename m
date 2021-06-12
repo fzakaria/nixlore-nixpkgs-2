@@ -1,90 +1,95 @@
-From: "Jonas Carpay" <jonascarpay@gmail.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] blender: 2.92.0 -> 2.93.0
-Date: Sat, 12 Jun 2021 10:17:33 +0000
-Message-ID: <126655.patch.eab4608a67a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] blender: fix darwin build
+Date: Sat, 12 Jun 2021 10:17:34 +0000
+Message-ID: <126655.patch.2d1b9ef5e79e@nixpkgs.nixlore.dev>
 In-Reply-To: <126655@nixpkgs.nixlore.dev>
 References: <126655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/eab4608a67a09c63ff7b74d515dcfa8cffd9faf8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/2d1b9ef5e79e84fe1f47f4eb09522101d5730d20
 X-GitHub-Login: htower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ff60dfcc7f700a9f60c5ff3ebbcf61781c17671e)
+(cherry picked from commit dca87350f4e00539e52731628b98cbcc15c4319a)
 ---
- pkgs/applications/misc/blender/default.nix | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/applications/misc/blender/darwin.patch | 19 +++++++++----------
+ pkgs/applications/misc/blender/default.nix  |  4 ----
+ 2 files changed, 9 insertions(+), 14 deletions(-)
 
+diff --git a/pkgs/applications/misc/blender/darwin.patch b/pkgs/applications/misc/blender/darwin.patch
+index da2d6fa4a3d7..72db79245941 100644
+--- a/pkgs/applications/misc/blender/darwin.patch
++++ b/pkgs/applications/misc/blender/darwin.patch
+@@ -1,5 +1,4 @@
+ diff --git a/build_files/cmake/platform/platform_apple.cmake b/build_files/cmake/platform/platform_apple.cmake
+-index 31da529..90308aa 100644
+ --- a/build_files/cmake/platform/platform_apple.cmake
+ +++ b/build_files/cmake/platform/platform_apple.cmake
+ @@ -77,7 +77,6 @@ else()
+@@ -10,7 +9,7 @@ index 31da529..90308aa 100644
+  endif()
+  
+  # Prefer lib directory paths
+-@@ -113,10 +112,6 @@ if(WITH_CODEC_SNDFILE)
++@@ -114,10 +113,6 @@ if(WITH_CODEC_SNDFILE)
+    find_library(_sndfile_VORBIS_LIBRARY NAMES vorbis HINTS ${LIBDIR}/ffmpeg/lib)
+    find_library(_sndfile_VORBISENC_LIBRARY NAMES vorbisenc HINTS ${LIBDIR}/ffmpeg/lib)
+    list(APPEND LIBSNDFILE_LIBRARIES
+@@ -21,16 +20,16 @@ index 31da529..90308aa 100644
+    )
+  
+    print_found_status("SndFile libraries" "${LIBSNDFILE_LIBRARIES}")
+-@@ -133,7 +128,7 @@ if(WITH_PYTHON)
++@@ -134,7 +129,7 @@ if(WITH_PYTHON)
+      # normally cached but not since we include them with blender
+-     set(PYTHON_INCLUDE_DIR "${LIBDIR}/python/include/python${PYTHON_VERSION}m")
+-     set(PYTHON_EXECUTABLE "${LIBDIR}/python/bin/python${PYTHON_VERSION}m")
+--    set(PYTHON_LIBRARY ${LIBDIR}/python/lib/libpython${PYTHON_VERSION}m.a)
+-+    set(PYTHON_LIBRARY "${LIBDIR}/python/lib/libpython${PYTHON_VERSION}m.dylib")
++     set(PYTHON_INCLUDE_DIR "${LIBDIR}/python/include/python${PYTHON_VERSION}")
++     set(PYTHON_EXECUTABLE "${LIBDIR}/python/bin/python${PYTHON_VERSION}")
++-    set(PYTHON_LIBRARY ${LIBDIR}/python/lib/libpython${PYTHON_VERSION}.a)
+++    set(PYTHON_LIBRARY ${LIBDIR}/python/lib/libpython${PYTHON_VERSION}.dylib)
+      set(PYTHON_LIBPATH "${LIBDIR}/python/lib/python${PYTHON_VERSION}")
+      # set(PYTHON_LINKFLAGS "-u _PyMac_Error")  # won't  build with this enabled
+    else()
+-@@ -174,9 +169,7 @@ endif()
++@@ -175,9 +170,7 @@ endif()
+  if(WITH_CODEC_FFMPEG)
+    set(FFMPEG_FIND_COMPONENTS
+      avcodec avdevice avformat avutil
+@@ -41,7 +40,7 @@ index 31da529..90308aa 100644
+    find_package(FFmpeg)
+  endif()
+  
+-@@ -267,7 +260,6 @@ if(WITH_BOOST)
++@@ -275,7 +268,6 @@ if(WITH_BOOST)
+  endif()
+  
+  if(WITH_INTERNATIONAL OR WITH_CODEC_FFMPEG)
+@@ -49,7 +48,7 @@ index 31da529..90308aa 100644
+  endif()
+  
+  if(WITH_PUGIXML)
+-@@ -451,7 +443,7 @@ else()
++@@ -476,7 +468,7 @@ else()
+    set(CMAKE_CXX_FLAGS_RELEASE "-O2 -mdynamic-no-pic")
+  endif()
+  
 diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index 8d345cdefe0e..055abab0b8bc 100644
+index 055abab0b8bc..cf5ede1c7feb 100644
 --- a/pkgs/applications/misc/blender/default.nix
 +++ b/pkgs/applications/misc/blender/default.nix
-@@ -1,7 +1,7 @@
- { config, stdenv, lib, fetchurl, fetchzip, boost, cmake, ffmpeg, gettext, glew
- , ilmbase, libXi, libX11, libXext, libXrender
- , libjpeg, libpng, libsamplerate, libsndfile
--, libtiff, libGLU, libGL, openal, opencolorio, openexr, openimagedenoise, openimageio2, openjpeg, python3Packages
-+, libtiff, libGLU, libGL, openal, opencolorio, openexr, openimagedenoise, openimageio2, openjpeg, python39Packages
- , openvdb, libXxf86vm, tbb, alembic
- , zlib, fftw, opensubdiv, freetype, jemalloc, ocl-icd, addOpenGLRunpath
- , jackaudioSupport ? false, libjack2
-@@ -17,7 +17,7 @@
- 
- with lib;
- let
--  python = python3Packages.python;
-+  python = python39Packages.python;
-   optix = fetchzip {
-     url = "https://developer.download.nvidia.com/redist/optix/v7.0/OptiX-7.0.0-include.zip";
-     sha256 = "1b3ccd3197anya2bj3psxdrvrpfgiwva5zfv2xmyrl73nb2dvfr7";
-@@ -26,16 +26,16 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "blender";
--  version = "2.92.0";
-+  version = "2.93.0";
- 
-   src = fetchurl {
-     url = "https://download.blender.org/source/${pname}-${version}.tar.xz";
--    sha256 = "15a5vffn18a920286x0avbc2rap56k6y531wgibq68r90g2cz4g7";
-+    sha256 = "0f2rpqa39sir6g90khd2d2fs4kss0zhk7vya1nscf5yp8r566fxs";
-   };
- 
-   patches = lib.optional stdenv.isDarwin ./darwin.patch;
- 
--  nativeBuildInputs = [ cmake makeWrapper python3Packages.wrapPython llvmPackages.llvm.dev ]
-+  nativeBuildInputs = [ cmake makeWrapper python39Packages.wrapPython llvmPackages.llvm.dev ]
-     ++ optionals cudaSupport [ addOpenGLRunpath ];
-   buildInputs =
-     [ boost ffmpeg gettext glew ilmbase
-@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
-     ++ optional cudaSupport cudatoolkit
-     ++ optional colladaSupport opencollada
-     ++ optional spaceNavSupport libspnav;
--  pythonPath = with python3Packages; [ numpy requests ];
-+  pythonPath = with python39Packages; [ numpy requests ];
- 
-   postPatch = ''
-     # allow usage of dynamically linked embree
-@@ -87,7 +87,7 @@ stdenv.mkDerivation rec {
+@@ -78,10 +78,6 @@ stdenv.mkDerivation rec {
+         --replace '${"$"}{LIBDIR}/openmp' \
+                   '${llvmPackages.openmp}'
+       substituteInPlace build_files/cmake/platform/platform_apple.cmake \
+-        --replace 'set(PYTHON_VERSION 3.7)' \
+-                  'set(PYTHON_VERSION ${python.pythonVersion})' \
+-        --replace '${"$"}{PYTHON_VERSION}m' \
+-                  '${"$"}{PYTHON_VERSION}' \
+         --replace '${"$"}{LIBDIR}/python' \
+                   '${python}' \
          --replace '${"$"}{LIBDIR}/opencollada' \
-                   '${opencollada}' \
-         --replace '${"$"}{PYTHON_LIBPATH}/site-packages/numpy' \
--                  '${python3Packages.numpy}/${python.sitePackages}/numpy'
-+                  '${python39Packages.numpy}/${python.sitePackages}/numpy'
-     '' else ''
-       substituteInPlace extern/clew/src/clew.c --replace '"libOpenCL.so"' '"${ocl-icd}/lib/libOpenCL.so"'
-     '');
-@@ -109,8 +109,8 @@ stdenv.mkDerivation rec {
-       "-DPYTHON_VERSION=${python.pythonVersion}"
-       "-DWITH_PYTHON_INSTALL=OFF"
-       "-DWITH_PYTHON_INSTALL_NUMPY=OFF"
--      "-DPYTHON_NUMPY_PATH=${python3Packages.numpy}/${python.sitePackages}"
--      "-DPYTHON_NUMPY_INCLUDE_DIRS=${python3Packages.numpy}/${python.sitePackages}/numpy/core/include"
-+      "-DPYTHON_NUMPY_PATH=${python39Packages.numpy}/${python.sitePackages}"
-+      "-DPYTHON_NUMPY_INCLUDE_DIRS=${python39Packages.numpy}/${python.sitePackages}/numpy/core/include"
-       "-DWITH_PYTHON_INSTALL_REQUESTS=OFF"
-       "-DWITH_OPENVDB=ON"
-       "-DWITH_TBB=ON"
