@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] iotop-c: add new package
-Date: Sat, 12 Jun 2021 20:01:14 +0000
-Message-ID: <126697.rc650430669@nixpkgs.nixlore.dev>
-In-Reply-To: <126697.patch.34ee46760f1c@nixpkgs.nixlore.dev>
-References: <126697@nixpkgs.nixlore.dev> <126697.patch.34ee46760f1c@nixpkgs.nixlore.dev>
+Subject: Re: Remove `python3Packages.ambee` package
+Date: Sat, 12 Jun 2021 20:01:36 +0000
+Message-ID: <126677.c860101945@nixpkgs.nixlore.dev>
+In-Reply-To: <126677@nixpkgs.nixlore.dev>
+References: <126677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126697#discussion_r650430669
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126677#issuecomment-860101945
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/iotop-c/default.nix b/pkgs/os-specific/linux/iotop-c/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    owner = "Tomas-M";
-> +    repo = "iotop";
-> +    rev = version;
-> +    sha256 = "0hjy30155c3nijx3jgyn5kpj293632p0j6f3lf5acdfax1ynav86";
-> +  };
-> +
-> +  buildInputs = [ ncurses pkg-config ];
-> +  buildPhase = "make DESTDIR=$out";
+I would like to honor the author's request but as long as the `ambee` integration is shipped by Home Assistant and has [`ambee` ](https://github.com/frenck/python-ambee) as [dependency](https://github.com/home-assistant/core/blob/dev/homeassistant/components/ambee/manifest.json#L6) this is not possible. 
 
-```suggestion
-  makeFlags = [ "DESTDIR=$out" ];
-```
+This package can be removed from Nix if the `ambee` dependency is removed from Home Assistant or the whole `ambee` integration is shipped as "custom component".
