@@ -1,10 +1,12 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] tt-rss-plugin-tumblr-gdpr: 2.1 -> 2.2
-Date: Sat, 12 Jun 2021 19:37:28 +0000
-Message-ID: <126700@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tt-rss-plugin-tumblr-gdpr: 2.1 -> 2.2
+Date: Sat, 12 Jun 2021 19:37:29 +0000
+Message-ID: <126700.patch.c5811ce005ab@nixpkgs.nixlore.dev>
+In-Reply-To: <126700@nixpkgs.nixlore.dev>
+References: <126700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126700/commits/c5811ce005abcf2c4cebec0ea43bbd335ae115b0
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,25 +16,46 @@ fixes adding a new feed to ttrss.
 the release only contains the fix, so it's low risk.
 It's not a backport because the plugin has become unnecessary so we are
 simply removing it from unstable.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126700
-base-commit: 81b3481d79a599d90138768a964b7d70d8996f97
+ pkgs/servers/tt-rss/plugin-tumblr-gdpr/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/tt-rss/plugin-tumblr-gdpr/default.nix b/pkgs/servers/tt-rss/plugin-tumblr-gdpr/default.nix
+index 7df8b7175936..d09598a241fa 100644
+--- a/pkgs/servers/tt-rss/plugin-tumblr-gdpr/default.nix
++++ b/pkgs/servers/tt-rss/plugin-tumblr-gdpr/default.nix
+@@ -2,19 +2,22 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "tt-rss-plugin-tumblr-gdpr";
+-  version = "2.1";
++  version = "2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "GregThib";
+     repo = "ttrss-tumblr-gdpr";
+     rev = "v${version}";
+-    sha256 = "09cbghi5b6ww4i5677i39qc9rhpq70xmygp0d7x30239r3i23rpq";
++    sha256 = "sha256-oCdpgfOvXNui2KaS48WeyVy8Of6IlPOxQR6gmPiyH0s=";
+   };
+ 
+   installPhase = ''
+-    mkdir -p $out/tumblr_gdpr
++    runHook preInstall
+ 
++    mkdir -p $out/tumblr_gdpr
+     cp init.php $out/tumblr_gdpr
++
++    runHook postInstall
+   '';
+ 
+   meta = with lib; {
+@@ -24,7 +27,7 @@ stdenv.mkDerivation rec {
+ 
+       The name of the plugin in TT-RSS is 'tumblr_gdpr'.
+     '';
+-    license = licenses.gpl3;
++    license = licenses.gpl3Only;
+     homepage = "https://github.com/GregThib/ttrss-tumblr-gdpr";
+     maintainers = with maintainers; [ das_j ];
+     platforms = platforms.all;
