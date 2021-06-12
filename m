@@ -1,35 +1,39 @@
-From: "jrick" <jrick@users.noreply.github.com>
+From: "Josh Rickmar" <jrick@companyzero.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mg: 6.8.1 -> 6.9
-Date: Sat, 12 Jun 2021 17:58:25 +0000
-Message-ID: <126694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mg: 6.8.1 -> 6.9
+Date: Sat, 12 Jun 2021 17:58:26 +0000
+Message-ID: <126694.patch.9b6bbdb493ac@nixpkgs.nixlore.dev>
+In-Reply-To: <126694@nixpkgs.nixlore.dev>
+References: <126694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126694/commits/9b6bbdb493ac964b57d7bbfaa222182ac1b51252
 X-GitHub-Login: jrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Updates OpenBSD's portable mg to the latest release.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126694
-base-commit: 06cc4174d918255a351aa52063d7a03be289124e
+ pkgs/applications/editors/mg/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/mg/default.nix b/pkgs/applications/editors/mg/default.nix
+index ea5e162fdde7..4cb1c1e553d7 100644
+--- a/pkgs/applications/editors/mg/default.nix
++++ b/pkgs/applications/editors/mg/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mg";
+-  version = "6.8.1";
++  version = "6.9";
+ 
+   src = fetchFromGitHub {
+     owner = "ibara";
+     repo = "mg";
+-    rev = "mg-6.8.1";
+-    sha256 = "0fyqyi5sag13jx8bc22bvkgybddvsr0wdili9ikxnpnqg2w84fx7";
++    rev = "mg-6.9";
++    sha256 = "1w49yb9v1657rv1w5w7rc9ih1d2vzv6ym3mzhf2wgmh04pdm6hid";
+   };
+ 
+   enableParallelBuilding = true;
