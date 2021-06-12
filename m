@@ -1,21 +1,36 @@
-From: "FireyFly" <FireyFly@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `interception-tools` service no longer working
-Date: Sat, 12 Jun 2021 22:02:35 +0000
-Message-ID: <126681.c860118909@nixpkgs.nixlore.dev>
-In-Reply-To: <126681@nixpkgs.nixlore.dev>
-References: <126681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pytenable: 1.2.8 -> 1.3.0
+Date: Sat, 12 Jun 2021 22:21:55 +0000
+Message-ID: <126707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126681#issuecomment-860118909
-X-GitHub-Login: FireyFly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126707
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I came across this as well when updating my system today... to be honest, I think the proper fix here is to require explicit paths in the udevmon config (as in what you're doing for now), so that there's clear references to the dependencies as well. The current config doesn't strike me as very NixOS-y.
+###### Motivation for this change
+Update to latest upstream release 1.3.0
 
-I think moving to explicit full paths to binaries would also let us get rid of the `plugins` config option, since it's only used for putting things in the PATH of udevmon.  However, it would break backwards compatibility somewhat, in particular it'd make it pointless to handle the case of passing a path to a YAML file for the `udevmonConfig` option, and it'd also break the module for people setting `plugins` + relying on referencing binaries by name in the yaml config.
+Change log: https://github.com/tenable/pyTenable/releases/tag/1.3.0
 
-On the upside... I think this is a good opportunity to switch the interception-tools module over to an [RFC 42-style `settings` option][1] with structured configuration that gets serialized to YAML, especially if we somewhat break backwards compatibility either way.  Thoughts?
+###### Things done
 
-[1]: https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126707
+base-commit: d51b663e07bd64b586009b72946823fd4b449282
