@@ -1,15 +1,21 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-generic-builder: allow passing flags to the test suite(s)
-Date: Sat, 12 Jun 2021 20:53:38 +0000
-Message-ID: <126364.merged.1623531218@nixpkgs.nixlore.dev>
-In-Reply-To: <126364@nixpkgs.nixlore.dev>
-References: <126364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.garminconnect-aio: init at 0.1.4
+Date: Sat, 12 Jun 2021 21:02:27 +0000
+Message-ID: <126067.c860108116@nixpkgs.nixlore.dev>
+In-Reply-To: <126067@nixpkgs.nixlore.dev>
+References: <126067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126364
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126067#issuecomment-860108116
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 222b6c80ac00363fb53d2cad40305281b75bd7e5.
+Result of `nixpkgs-review pr 126067` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- home-assistant
+- python38Packages.garminconnect-aio
+- python39Packages.garminconnect-aio
