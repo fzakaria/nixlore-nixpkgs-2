@@ -1,40 +1,65 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] polkit: Fix local privilege escalation vulnerability
-Date: Sat, 12 Jun 2021 10:17:57 +0000
-Message-ID: <126655.patch.715c85757b1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] tdesktop: 2.7.4 -> 2.7.5
+Date: Sat, 12 Jun 2021 10:17:58 +0000
+Message-ID: <126655.patch.1de618903eb5@nixpkgs.nixlore.dev>
 In-Reply-To: <126655@nixpkgs.nixlore.dev>
 References: <126655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/715c85757b1c87a87744f1b514d1051d89b07a2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126655/commits/1de618903eb5fa9aace4aabf58fc25a730584fe1
 X-GitHub-Login: htower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a local privilege escalation using polkit_system_bus_name_get_creds_sync()
-
-Fixes: CVE-2021-3560
-(cherry picked from commit 26ac1d5db953292d78f0585dd8baccd9a36a44a4)
+(cherry picked from commit be72f6a7ce5f2cefbfc7ade175669494e65c3d8a)
 ---
- pkgs/development/libraries/polkit/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../telegram/tdesktop/default.nix             | 22 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/libraries/polkit/default.nix b/pkgs/development/libraries/polkit/default.nix
-index 7f0ad5acdceb..bc7f7e80d9c2 100644
---- a/pkgs/development/libraries/polkit/default.nix
-+++ b/pkgs/development/libraries/polkit/default.nix
-@@ -34,6 +34,13 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.freedesktop.org/polkit/polkit/commit/5dd4e22efd05d55833c4634b56e473812b5acbf2.patch";
-       sha256 = "17lv7xj5ksa27iv4zpm4zwd4iy8zbwjj4ximslfq3sasiz9kxhlp";
-     })
+diff --git a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+index 372c00196a2d..ae2da30fd00a 100644
+--- a/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
++++ b/pkgs/applications/networking/instant-messengers/telegram/tdesktop/default.nix
+@@ -20,27 +20,33 @@ with lib;
+ 
+ let
+   tg_owt = callPackage ./tg_owt.nix {};
+-  webviewPatch = fetchpatch {
+-    url = "https://raw.githubusercontent.com/archlinux/svntogit-community/013eff77a13b6c2629a04e07a4d09dbe60c8ca48/trunk/fix-webview-includes.patch";
+-    sha256 = "0112zaysf3f02dd4bgqc5hwg66h1bfj8r4yjzb06sfi0pl9vl96l";
+-  };
+-
+ in mkDerivation rec {
+   pname = "telegram-desktop";
+-  version = "2.7.4";
++  version = "2.7.5";
+ 
+   # Telegram-Desktop with submodules
+   src = fetchurl {
+     url = "https://github.com/telegramdesktop/tdesktop/releases/download/v${version}/tdesktop-${version}-full.tar.gz";
+-    sha256 = "1cigqvxa8lp79y7sp2w2izmmikxaxzrq9bh5ns3cy16z985nyllp";
++    sha256 = "sha256-9GxBw5ii9Musjq7D3KMf/P5BA4h690EgXRbhynHwO98=";
+   };
+ 
++  patches = [
++    # fixes issue with ffmpeg>=4.4 crashes, hasn't been upstreamed yet
 +    (fetchpatch {
-+      # https://www.openwall.com/lists/oss-security/2021/06/03/1
-+      # https://gitlab.freedesktop.org/polkit/polkit/-/merge_requests/79
-+      name = "CVE-2021-3560.patch";
-+      url = "https://gitlab.freedesktop.org/polkit/polkit/-/commit/a04d13affe0fa53ff618e07aa8f57f4c0e3b9b81.patch";
-+      sha256 = "157ddsizgr290jsb8fpafrc37gc1qw5pdvl351vnn3pzhqs7n6f4";
++      url = "https://raw.githubusercontent.com/gentoo/gentoo/1c91884873968997be4b0c954169d04dc839f1db/net-im/telegram-desktop/files/tdesktop-2.7.4-voice-crash.patch";
++      sha256 = "sha256-inLXcP70yJlkkmdeXlc3HRL7Vt+Sf00LLJG33gwBKdY=";
 +    })
-   ] ++ lib.optionals stdenv.hostPlatform.isMusl [
-     # Make netgroup support optional (musl does not have it)
-     # Upstream MR: https://gitlab.freedesktop.org/polkit/polkit/merge_requests/10
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/gentoo/gentoo/1c91884873968997be4b0c954169d04dc839f1db/net-im/telegram-desktop/files/tdesktop-2.7.4-voice-ffmpeg44.patch";
++      sha256 = "sha256-p57LipNf7BDhVvNKRuicVqx0vU6IBL/Cvr5BAfLF4Hs=";
++    })
++  ];
++
+   postPatch = ''
+     substituteInPlace Telegram/lib_spellcheck/spellcheck/platform/linux/linux_enchant.cpp \
+       --replace '"libenchant-2.so.2"' '"${enchant2}/lib/libenchant-2.so.2"'
+     substituteInPlace Telegram/CMakeLists.txt \
+       --replace '"''${TDESKTOP_LAUNCHER_BASENAME}.appdata.xml"' '"''${TDESKTOP_LAUNCHER_BASENAME}.metainfo.xml"'
+-    patch -d Telegram/lib_webview -p1 < "${webviewPatch}"
+   '';
+ 
+   # We want to run wrapProgram manually (with additional parameters)
