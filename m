@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: update component-packages
-Date: Sat, 12 Jun 2021 11:19:47 +0000
-Message-ID: <126650.merged.1623496787@nixpkgs.nixlore.dev>
-In-Reply-To: <126650@nixpkgs.nixlore.dev>
-References: <126650@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/console: allow console.font to be a path
+Date: Sat, 12 Jun 2021 11:24:52 +0000
+Message-ID: <126658.c860039934@nixpkgs.nixlore.dev>
+In-Reply-To: <126658@nixpkgs.nixlore.dev>
+References: <126658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126650
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126658#issuecomment-860039934
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fe827462c840649f77cf1e2d722c60a640d7787.
+Done.
