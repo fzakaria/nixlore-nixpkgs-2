@@ -1,55 +1,68 @@
 From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.ocamlgraph: 1.8.8 -> 2.0.0
-Date: Sat, 12 Jun 2021 23:55:30 +0000
-Message-ID: <126703.c860127617@nixpkgs.nixlore.dev>
-In-Reply-To: <126703@nixpkgs.nixlore.dev>
-References: <126703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass-import: 3.1 -> 3.2
+Date: Sat, 12 Jun 2021 23:56:16 +0000
+Message-ID: <126717.c860127683@nixpkgs.nixlore.dev>
+In-Reply-To: <126717@nixpkgs.nixlore.dev>
+References: <126717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126703#issuecomment-860127617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126717#issuecomment-860127683
 X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126703` at f937e0e2 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 126717` at 52d50b05 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages failed to build:
+  1 package built successfully:
 
-- dune-release <https://gist.github.com/6a554306d118a1a47baa2038c3e9ea86>
-- framac <https://gist.github.com/b655c90bc460f2e9c3cd58291a169d4a>
-- opa <https://gist.github.com/f513b10590ed9d3deda6ff4ceddc1e50>
-- opam-installer <https://gist.github.com/8cee99174e61dd9ed42b3a044e611f63>
+- passExtensions.pass-import
 
-  5 packages built successfully:
+  2 suggestions:
 
-- coqPackages.dpdgraph
-- libbap
-- python38Packages.bap
-- python39Packages.bap
-- why3
+- warning: unused-argument
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Unused argument: `fetchpatch`.
+Near pkgs/tools/security/pass/extensions/import.nix:3:3:
+```
+  |
+3 | , fetchpatch
+  |   ^
+```
+- warning: unused-argument
 
+Unused argument: `makeWrapper`.
+Near pkgs/tools/security/pass/extensions/import.nix:7:3:
+```
+  |
+7 | , makeWrapper
+  |   ^
+```
 --------
 
-Result of `nixpkgs-review pr 126703` at f937e0e2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 126717` at 52d50b05 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages failed to build:
+  1 package built successfully:
 
-- dune-release <https://gist.github.com/8ce49e18e9aa780f129138039db00325>
-- framac <https://gist.github.com/712c6d5d22619a9cf0b3c78cb948dda1>
-- opam-installer <https://gist.github.com/1db4b9e509e1a94bdf6c975a96350135>
+- passExtensions.pass-import
 
-  6 packages built successfully:
+  2 suggestions:
 
-- coqPackages.dpdgraph
-- libbap
-- opa
-- python38Packages.bap
-- python39Packages.bap
-- why3
+- warning: unused-argument
 
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+Unused argument: `makeWrapper`.
+Near pkgs/tools/security/pass/extensions/import.nix:7:3:
+```
+  |
+7 | , makeWrapper
+  |   ^
+```
+- warning: unused-argument
+
+Unused argument: `fetchpatch`.
+Near pkgs/tools/security/pass/extensions/import.nix:3:3:
+```
+  |
+3 | , fetchpatch
+  |   ^
+```
