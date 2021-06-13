@@ -1,27 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.black: 21.5b1 -> 21.6b0
-Date: Sun, 13 Jun 2021 17:48:40 +0000
-Message-ID: <126642.rc650556767@nixpkgs.nixlore.dev>
-In-Reply-To: <126642.rc650509000@nixpkgs.nixlore.dev>
-References: <126642@nixpkgs.nixlore.dev> <126642.rc650509000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-21.05] nettle: 3.7.2 -> 3.7.3
+Date: Sun, 13 Jun 2021 17:50:45 +0000
+Message-ID: <126770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126642#discussion_r650556767
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126770
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/black/default.nix b/pkgs/development/python-modules/black/default.nix
-> @@ -36,6 +40,11 @@ buildPythonPackage rec {
->    preCheck = ''
->      export PATH="$PATH:$out/bin"
->  
-> +    # Work around https://github.com/psf/black/issues/2105
-> +    if [[ "${lib.boolToString(stdenv.isDarwin)}" == "true" ]]; then
-> +      export TMPDIR="/tmp"
+# Description
+Backport of #126231 to `staging-21.05`.
 
-I see. Then use
-```suggestion
-      export TMPDIR=$(mktemp -d)
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126770
+base-commit: 8e20586f52bec36601946285d3e0c8853c69f20f
