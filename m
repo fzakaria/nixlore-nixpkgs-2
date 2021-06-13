@@ -1,23 +1,23 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bee: make it able to start n instances
-Date: Sun, 13 Jun 2021 03:12:42 +0000
-Message-ID: <113940.c860144054@nixpkgs.nixlore.dev>
+Date: Sun, 13 Jun 2021 08:04:15 +0000
+Message-ID: <113940.c860171084@nixpkgs.nixlore.dev>
 In-Reply-To: <113940@nixpkgs.nixlore.dev>
 References: <113940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113940#issuecomment-860144054
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113940#issuecomment-860171084
+X-GitHub-Login: attila-lendvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @aanderse can you take a look at the service?
+some background info:
 
-@SuperSandro2000 I have looked a few times and I keep thinking we need someone who understands the software being packaged to give a meaningful review. Unfortunately, I think the time required to build that understanding is a bit too high for me to commit to as a casual contributor/reviewer to nixpkgs.
+Swarm is going to go live on june 21st (i.e. it will switch to the Ethereum mainnet for incentives). v1.0.0 will be released on that day, and v1.0.0-rc2 is already tagged in the bee repo.
 
-A few questions/comments I think worth mentioning:
-- With this PR the module becomes so complex it probably would earn the rank of most difficult module to understand in all of NixOS.
-- I wonder if/how other distros are effectively packaging this software when they don't have the power of a scripting language to generate OS configuration.
-- What role, **if any**, might `systemd` template units provide in simplifying this module?
-- If the module needs to be this complex does this module belong actually belong in NUR instead of nixpkgs?
+re other distros:
+
+the main complexity comes from supporting multiple instances, but that's also the main benefit of the nix package. none of the other distros support running multiple instances. users are on their own if they want to run multiple bee nodes on one machine, which is the recommended way to increase the storage provided for the Swarm. they usually solve this by using Docker and virtualization.
+
+let me know if i can clarify or simplify anything!
