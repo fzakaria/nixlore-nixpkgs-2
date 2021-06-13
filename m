@@ -1,49 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] g203-led: init at 20210508-git
-Date: Sun, 13 Jun 2021 18:46:28 +0000
-Message-ID: <126729.rc650562878@nixpkgs.nixlore.dev>
-In-Reply-To: <126729.patch.eacb00cf2ee0@nixpkgs.nixlore.dev>
-References: <126729@nixpkgs.nixlore.dev> <126729.patch.eacb00cf2ee0@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-20.09] imagemagick: 7.0.11-13 -> 7.0.11-14
+Date: Sun, 13 Jun 2021 18:47:55 +0000
+Message-ID: <126773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126729#discussion_r650562878
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126773
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/g203-led/default.nix b/pkgs/tools/misc/g203-led/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  '';
-> +  doBuild = false;
-> +  installPhase = ''
-> +    runHook preInstall
-> +    install -D g203-led.py $out/bin/g203-led
-> +    runHook postInstall
-> +  '';
-> +  meta = with lib; {
+# Description
+Backport of #125119 to `release-20.09`.
 
-```suggestion
-  };
-
-  buildInputs = [
-    (python3.withPackages (ps: with ps; [
-      pyusb
-    ]))
-  ];
-
-  postPatch = ''
-    patchShebangs g203-led.py
-  '';
-
-  doBuild = false;
-
-  installPhase = ''
-    runHook preInstall
-    install -D g203-led.py $out/bin/g203-led
-    runHook postInstall
-  '';
-
-  meta = with lib; {
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126773
+base-commit: 115dbbe82eb4ec8aabf959068286468a68e0b244
