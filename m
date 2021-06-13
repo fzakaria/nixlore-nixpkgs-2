@@ -1,34 +1,48 @@
-From: "musfay" <musfay@users.noreply.github.com>
+From: =?utf-8?q?Mustafa_=C3=87al=C4=B1=C5=9Fkan?= <musfay@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bootiso: add missing dependencies
-Date: Sun, 13 Jun 2021 16:57:12 +0000
-Message-ID: <126767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bootiso: add missing dependencies
+Date: Sun, 13 Jun 2021 16:57:13 +0000
+Message-ID: <126767.patch.fb754bad11af@nixpkgs.nixlore.dev>
+In-Reply-To: <126767@nixpkgs.nixlore.dev>
+References: <126767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126767/commits/fb754bad11af1cf985f68af6070082a7af636f28
 X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Added `util-linux` and `coreutils` to PATH for fixing blockdev issue and improving functionality.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126767
-base-commit: 3209371bbe0b304a4cbb9bca3478c853105f18bd
+ pkgs/tools/cd-dvd/bootiso/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/cd-dvd/bootiso/default.nix b/pkgs/tools/cd-dvd/bootiso/default.nix
+index e6a902488599..5acb901a5494 100644
+--- a/pkgs/tools/cd-dvd/bootiso/default.nix
++++ b/pkgs/tools/cd-dvd/bootiso/default.nix
+@@ -5,6 +5,8 @@
+ , makeWrapper
+ , bc
+ , jq
++, coreutils
++, util-linux
+ , wimlib
+ , file
+ , syslinux
+@@ -26,15 +28,12 @@ stdenvNoCC.mkDerivation rec {
+   strictDeps = true;
+   buildInputs = [ bash ];
+   nativeBuildInputs = [ makeWrapper ];
+-  postPatch = ''
+-    patchShebangs --host bootiso
+-  '';
+ 
+   makeFlags = [ "prefix=${placeholder "out"}" ];
+ 
+   postInstall = ''
+     wrapProgram $out/bin/bootiso \
+-      --prefix PATH : ${lib.makeBinPath [ bc jq wimlib file syslinux gnugrep busybox ]} \
++      --prefix PATH : ${lib.makeBinPath [ bc jq coreutils util-linux wimlib file syslinux gnugrep busybox ]} \
+       --prefix BOOTISO_SYSLINUX_LIB_ROOT : ${syslinux}/share/syslinux
+   '';
+ 
