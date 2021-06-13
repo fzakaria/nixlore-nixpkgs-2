@@ -1,34 +1,15 @@
-From: "Elis Hirwing" <elis@hirwing.se>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] php.extensions.swoole: 4.6.4 -> 4.6.7
-Date: Sun, 13 Jun 2021 10:28:18 +0000
-Message-ID: <126743.patch.7821201018d0@nixpkgs.nixlore.dev>
-In-Reply-To: <126743@nixpkgs.nixlore.dev>
-References: <126743@nixpkgs.nixlore.dev>
+Subject: Re: gnome-todo evolution data server backend does not seem to work
+Date: Sun, 13 Jun 2021 10:33:43 +0000
+Message-ID: <126701.c860188807@nixpkgs.nixlore.dev>
+In-Reply-To: <126701@nixpkgs.nixlore.dev>
+References: <126701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126743/commits/7821201018d0c92be88e5deece5dd04bda2dc047
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126701#issuecomment-860188807
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2fc95948446d0b3ef0284956fc62b9e968dc9376)
----
- pkgs/development/php-packages/swoole/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/php-packages/swoole/default.nix b/pkgs/development/php-packages/swoole/default.nix
-index b3d43acd1b32..55515f081c2b 100644
---- a/pkgs/development/php-packages/swoole/default.nix
-+++ b/pkgs/development/php-packages/swoole/default.nix
-@@ -3,8 +3,8 @@
- buildPecl {
-   pname = "swoole";
- 
--  version = "4.6.4";
--  sha256 = "0hgndnn27q7fbsb0nw6bfdg0kyy5di9vrmf7g53jc6lsnf73ha31";
-+  version = "4.6.7";
-+  sha256 = "107wp403z8skkqrcm240vyyy6wqx5a4v2bqhlshlknyi14r2v165";
- 
-   buildInputs = [ valgrind pcre' ];
-   internalDeps = lib.optionals (lib.versionOlder php.version "7.4") [ php.extensions.hash ];
+Weird. I asked on #gnome-todo:gnome.org and someone told me that it was supposed to work. But of course matrix ate my history, so I can't tell who...
