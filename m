@@ -1,78 +1,100 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.blurhash: init at 1.1.4
-Date: Sun, 13 Jun 2021 22:35:03 +0000
-Message-ID: <126795.patch.a31797152b49@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.mastodon-py: init at 1.5.1
+Date: Sun, 13 Jun 2021 22:35:04 +0000
+Message-ID: <126795.patch.96f044208692@nixpkgs.nixlore.dev>
 In-Reply-To: <126795@nixpkgs.nixlore.dev>
 References: <126795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126795/commits/a31797152b49f053775f66d8e3a11ebbfdd583e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126795/commits/96f0442086925236ec1b4cfd86a506475597a4ae
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/blurhash/default.nix       | 39 +++++++++++++++++++
+ .../python-modules/mastodon-py/default.nix    | 61 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/blurhash/default.nix
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mastodon-py/default.nix
 
-diff --git a/pkgs/development/python-modules/blurhash/default.nix b/pkgs/development/python-modules/blurhash/default.nix
+diff --git a/pkgs/development/python-modules/mastodon-py/default.nix b/pkgs/development/python-modules/mastodon-py/default.nix
 new file mode 100644
-index 000000000000..665f08f7987c
+index 000000000000..c1a7c8985b78
 --- /dev/null
-+++ b/pkgs/development/python-modules/blurhash/default.nix
-@@ -0,0 +1,39 @@
++++ b/pkgs/development/python-modules/mastodon-py/default.nix
+@@ -0,0 +1,61 @@
 +{ lib
 +, buildPythonPackage
 +, fetchFromGitHub
++, blurhash
++, cryptography
++, decorator
++, http-ece
++, python-dateutil
++, python_magic
++, pytz
++, requests
++, six
 +, pytestCheckHook
-+, pillow
-+, numpy
++, pytest-mock
++, pytest-vcr
++, requests-mock
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "blurhash";
-+  version = "1.1.4";
++  pname = "mastodon-py";
++  version = "1.5.1";
 +
 +  src = fetchFromGitHub {
 +    owner = "halcy";
-+    repo = "blurhash-python";
-+    # There are no tags: https://github.com/halcy/blurhash-python/issues/4
-+    rev = "22e081ef1c24da1bb5c5eaa2c1d6649724deaef8";
-+    sha256 = "1qq6mhydlp7q3na4kmaq3871h43wh3pyfyxr4b79bia73wjdylxf";
++    repo = "Mastodon.py";
++    rev = version;
++    sha256 = "044iqydw69a6xpz2hdjv1fc6a9b7bqdpnh3b33xqbks9d2415ddm";
 +  };
 +
 +  postPatch = ''
 +    sed -i '/^addopts/d' setup.cfg
 +  '';
 +
-+  checkInputs = [
-+    pytestCheckHook
-+    pillow
-+    numpy
++  propagatedBuildInputs = [
++    blurhash
++    cryptography
++    decorator
++    http-ece
++    python-dateutil
++    python_magic
++    pytz
++    requests
++    six
 +  ];
 +
-+  pythonImportsCheck = [ "blurhash" ];
++  checkInputs = [
++    pytestCheckHook
++    pytest-mock
++    pytest-vcr
++    requests-mock
++  ];
++
++  pythonImportsCheck = [ "mastodon" ];
 +
 +  meta = with lib; {
-+    description = "Pure-Python implementation of the blurhash algorithm";
-+    homepage = "https://github.com/halcy/blurhash-python";
++    description = "Python wrapper for the Mastodon API";
++    homepage = "https://github.com/halcy/Mastodon.py";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 20e9481450be..a87eafa9c2e8 100644
+index a87eafa9c2e8..15647cf4b842 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1105,6 +1105,8 @@ in {
+@@ -4204,6 +4204,8 @@ in {
  
-   bluepy-devices = callPackage ../development/python-modules/bluepy-devices { };
+   mask-rcnn = callPackage ../development/python-modules/mask-rcnn { };
  
-+  blurhash = callPackage ../development/python-modules/blurhash { };
++  mastodon-py = callPackage ../development/python-modules/mastodon-py { };
 +
-   bme680 = callPackage ../development/python-modules/bme680 { };
+   mat2 = callPackage ../development/python-modules/mat2 { };
  
-   bokeh = callPackage ../development/python-modules/bokeh { };
+   matchpy = callPackage ../development/python-modules/matchpy { };
