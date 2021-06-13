@@ -1,40 +1,19 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "jackmac92" <jackmac92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
-Date: Sun, 13 Jun 2021 22:19:19 +0000
-Message-ID: <108063.rc650584912@nixpkgs.nixlore.dev>
-In-Reply-To: <108063@nixpkgs.nixlore.dev>
-References: <108063@nixpkgs.nixlore.dev>
+Subject: Re: Add an authentication plugin to cyrus sasl for XOAUTH2
+Date: Sun, 13 Jun 2021 23:16:17 +0000
+Message-ID: <108480.c860283975@nixpkgs.nixlore.dev>
+In-Reply-To: <108480@nixpkgs.nixlore.dev>
+References: <108480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#discussion_r650584912
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/108480#issuecomment-860283975
+X-GitHub-Login: jackmac92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/mmdoc/default.nix b/pkgs/tools/text/mmdoc/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +xxd,
-> +fastJson,
-> +libzip,
-> +self,
-> +ninja,
-> +meson,
-> +pkg-config
-> +} :
+~@junyi-hou do you have a link to a full setup? Or do you remember what are you using for~ `oauth2Lib`? 
 
-```suggestion
-{ lib
-, stdenv
-, fetchFromGitHub
+[Link to @junyi-hou's setup](https://github.com/junyi-hou/dotfiles/blob/651399c7f8bf3f42db1d92bae95d3a3da7d1b926/modules/mail.nix/)
 
-, cmark-gfm
-, fastJson
-, libzip
-, ninja
-, meson
-, pkg-config
-, xxd
-}:
-```
+edit: remove question add link
