@@ -1,27 +1,35 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagination: init at 3.6
-Date: Sun, 13 Jun 2021 21:07:55 +0000
-Message-ID: <126728.rc650577614@nixpkgs.nixlore.dev>
-In-Reply-To: <126728.rc650575414@nixpkgs.nixlore.dev>
-References: <126728@nixpkgs.nixlore.dev> <126728.rc650575414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linuxPackages_5_4.wireguard: 1.0.20210424 -> 1.0.20210606
+Date: Sun, 13 Jun 2021 21:09:04 +0000
+Message-ID: <126789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126728#discussion_r650577614
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126789
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/imagination/default.nix b/pkgs/applications/video/imagination/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +       --prefix PATH : "${lib.makeBinPath [ ffmpeg-full sox ]}"
-> +    )
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Lightweight and simple DVD slide show maker";
-> +    homepage = "http://imagination.sourceforge.net";
-> +    license = licenses.gpl3Only;
 
-Huh, the `COPYING` file in the 3.6 download GNU v3. What's the best way to handle that? List both?
+###### Motivation for this change
+ChangeLog: https://lists.zx2c4.com/pipermail/wireguard/2021-June/006781.html
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126789
+base-commit: fa6c491d688582325f79240f0bca1b083f747055
