@@ -1,13 +1,13 @@
-From: "fogti" <fogti@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
-Date: Sun, 13 Jun 2021 17:52:12 +0000
-Message-ID: <108063.rc650557183@nixpkgs.nixlore.dev>
-In-Reply-To: <108063@nixpkgs.nixlore.dev>
-References: <108063@nixpkgs.nixlore.dev>
+Date: Sun, 13 Jun 2021 22:12:13 +0000
+Message-ID: <108063.rc650584268@nixpkgs.nixlore.dev>
+In-Reply-To: <108063.rc650557183@nixpkgs.nixlore.dev>
+References: <108063@nixpkgs.nixlore.dev> <108063.rc650557183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#discussion_r650557183
-X-GitHub-Login: fogti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#discussion_r650584268
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    cp ${import ./doc-support/lib-functions-docs-cm.nix {}}/*.md source/functions/library/
 > +    ${mmdoc}/bin/mmdoc nixpkgs source $out
 
-is `buildInputs = [ mmdoc ];` even necessary when we refer to `mmdoc` by absolute path?
+Thanks; fixed!
