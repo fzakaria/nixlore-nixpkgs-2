@@ -1,15 +1,15 @@
-From: "etu" <etu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] php.extensions: Updates to multiple extensions
-Date: Sun, 13 Jun 2021 09:29:41 +0000
-Message-ID: <126351.merged.1623576581@nixpkgs.nixlore.dev>
-In-Reply-To: <126351@nixpkgs.nixlore.dev>
-References: <126351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpdk-kmods: init at 2021-04-21
+Date: Sun, 13 Jun 2021 09:36:57 +0000
+Message-ID: <126060.c860182031@nixpkgs.nixlore.dev>
+In-Reply-To: <126060@nixpkgs.nixlore.dev>
+References: <126060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126351
-X-GitHub-Login: etu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126060#issuecomment-860182031
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b24426212b0820cba6ad74d15f914fc16d3b7c2.
+I want to backport this package. Right now dpdk is pratically unusable with real hardware without this NixOS package as you cannot access rebind drivers.
