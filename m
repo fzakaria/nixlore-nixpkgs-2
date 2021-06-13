@@ -1,15 +1,15 @@
-From: "kirelagin" <kirelagin@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Systemd service execution environment lacks nix-shell
-Date: Sun, 13 Jun 2021 02:29:20 +0000
-Message-ID: <126723.c860141083@nixpkgs.nixlore.dev>
-In-Reply-To: <126723@nixpkgs.nixlore.dev>
-References: <126723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox-(beta|devedition)-bin: 85.0b6 -> 90.0b6
+Date: Sun, 13 Jun 2021 02:43:40 +0000
+Message-ID: <126709.merged.1623552220@nixpkgs.nixlore.dev>
+In-Reply-To: <126709@nixpkgs.nixlore.dev>
+References: <126709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126723#issuecomment-860141083
-X-GitHub-Login: kirelagin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126709
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just FTR, alternatively, if you were to inline your script, you could just use absolute paths rather than relying on the `$PATH` variable, so, e.g. in your script you would replace `rsync` with `${pkgs.rsync}/bin/rsync}`. I am only mentioning this for completeness, this is just another option, and using `path` is probably a cleaner solution in your case.
+Merged into master as 270277c372153192130251af988772f0b18f3ed7.
