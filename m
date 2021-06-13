@@ -1,31 +1,38 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/data/icons/whitesur-icon-theme/default.nix
+Subject: [PATCH 1/1] kube3d: 4.4.4 -> 4.4.5
 Date: Sun, 13 Jun 2021 20:01:47 +0000
-Message-ID: <126783.patch.9a0b2e118189@nixpkgs.nixlore.dev>
-In-Reply-To: <126783@nixpkgs.nixlore.dev>
-References: <126783@nixpkgs.nixlore.dev>
+Message-ID: <126784.patch.73953ec2ef62@nixpkgs.nixlore.dev>
+In-Reply-To: <126784@nixpkgs.nixlore.dev>
+References: <126784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126783/commits/9a0b2e118189414d993c1fd702af8142740b520b
-X-GitHub-Login: Icy-Thought
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126784/commits/73953ec2ef627686bd1b1d3d8877c94f7d521264
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/data/icons/whitesur-icon-theme/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/networking/cluster/kube3d/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/data/icons/whitesur-icon-theme/default.nix b/pkgs/data/icons/whitesur-icon-theme/default.nix
-index 0554e3cd7563..95f41caca1aa 100644
---- a/pkgs/data/icons/whitesur-icon-theme/default.nix
-+++ b/pkgs/data/icons/whitesur-icon-theme/default.nix
-@@ -20,7 +20,7 @@ stdenvNoCC.mkDerivation rec {
+diff --git a/pkgs/applications/networking/cluster/kube3d/default.nix b/pkgs/applications/networking/cluster/kube3d/default.nix
+index 88ba44b2e242..6070308bec69 100644
+--- a/pkgs/applications/networking/cluster/kube3d/default.nix
++++ b/pkgs/applications/networking/cluster/kube3d/default.nix
+@@ -2,13 +2,13 @@
  
-   nativeBuildInputs = [ gtk3 ];
+ buildGoModule rec {
+   pname = "kube3d";
+-  version = "4.4.4";
++  version = "4.4.5";
  
--  BuildInputs = [
-+  buildInputs = [
-     gnome-icon-theme
-     gnome.adwaita-icon-theme
-     hicolor-icon-theme
+   src = fetchFromGitHub {
+     owner = "rancher";
+     repo = "k3d";
+     rev = "v${version}";
+-    sha256 = "sha256-pfyU25MASKQMwd49IbNyyEiz3gmSOBmLdWtIKhYU2wg=";
++    sha256 = "sha256-nT/17R1Gky9509U077tgwS7iQKRMJUk8rwQiHSHcP+s=";
+   };
+ 
+   vendorSha256 = null;
