@@ -1,67 +1,97 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pythonPackages.vincenty: init at 0.1.4
-Date: Sun, 13 Jun 2021 19:40:35 +0000
-Message-ID: <126781.patch.6e51e12d4a5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.buienradar: init at 1.0.4
+Date: Sun, 13 Jun 2021 19:40:36 +0000
+Message-ID: <126781.patch.71f8d097de3f@nixpkgs.nixlore.dev>
 In-Reply-To: <126781@nixpkgs.nixlore.dev>
 References: <126781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126781/commits/6e51e12d4a5dff9af13882fbbca06af29074fb0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126781/commits/71f8d097de3ffa390625e77c2ea603674561df2b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/vincenty/default.nix       | 28 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/development/python-modules/vincenty/default.nix
+ .../python-modules/buienradar/default.nix     | 58 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/buienradar/default.nix
 
-diff --git a/pkgs/development/python-modules/vincenty/default.nix b/pkgs/development/python-modules/vincenty/default.nix
+diff --git a/pkgs/development/python-modules/buienradar/default.nix b/pkgs/development/python-modules/buienradar/default.nix
 new file mode 100644
-index 000000000000..dbf174bd2a72
+index 000000000000..a366e0cdd3bc
 --- /dev/null
-+++ b/pkgs/development/python-modules/vincenty/default.nix
-@@ -0,0 +1,28 @@
++++ b/pkgs/development/python-modules/buienradar/default.nix
+@@ -0,0 +1,58 @@
 +{ lib
 +, buildPythonPackage
++, pythonOlder
 +, fetchFromGitHub
++, docopt
++, pytz
++, requests
++, setuptools
++, vincenty
++, xmltodict
++, pytestCheckHook
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "vincenty";
-+  version = "0.1.4";
++  pname = "buienradar";
++  version = "1.0.4";
++
++  disabled = pythonOlder "3.4";
 +
 +  src = fetchFromGitHub {
-+    owner = "maurycyp";
-+    repo = "vincenty";
++    owner = "mjj4791";
++    repo = "python-buienradar";
 +    rev = version;
-+    sha256 = "1li8gv0zb1pdbxdybgaykm38lqbkb5dr7rph6zs1k4k3sh15ldw3";
++    sha256 = "1s0m5x7wdvzzsm797lh6531k614ybh7z0cikxjxqw377mivpz4wq";
 +  };
 +
-+  # no tests implemented
-+  doCheck = false;
++  propagatedBuildInputs = [
++    docopt
++    pytz
++    requests
++    setuptools
++    vincenty
++    xmltodict
++  ];
 +
-+  pythonImportsCheck = [ "vincenty" ];
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # require network connection
++    "test_rain_data"
++    "test_json_data"
++    "test_xml_data"
++  ];
++
++  pythonImportsCheck = [
++    "buienradar.buienradar"
++    "buienradar.constants"
++  ];
 +
 +  meta = with lib; {
-+    description = "Calculate the geographical distance between 2 points with extreme accuracy";
-+    homepage = "https://github.com/maurycyp/vincenty";
-+    license = licenses.unlicense;
++    description = "Library and CLI tools for interacting with buienradar";
++    homepage = "https://github.com/mjj4791/python-buienradar";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 20e9481450be..1b50b8ad1b43 100644
+index 1b50b8ad1b43..80aa7dfb28f4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8765,6 +8765,8 @@ in {
+@@ -1186,6 +1186,8 @@ in {
  
-   viewstate = callPackage ../development/python-modules/viewstate { };
+   bugzilla = callPackage ../development/python-modules/bugzilla { };
  
-+  vincenty = callPackage ../development/python-modules/vincenty { };
++  buienradar = callPackage ../development/python-modules/buienradar { };
 +
-   vine = callPackage ../development/python-modules/vine { };
+   buildbot = callPackage ../development/python-modules/buildbot { };
  
-   virtkey = callPackage ../development/python-modules/virtkey { };
+   buildbot-ui = self.buildbot.withPlugins (with self.buildbot-plugins; [ www ]);
