@@ -1,39 +1,45 @@
-From: "ilmari-lauhakangas" <ilmari-lauhakangas@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nativeBuildInputs is the right place
-Date: Sun, 13 Jun 2021 16:39:09 +0000
-Message-ID: <126765.patch.a34db244436e@nixpkgs.nixlore.dev>
-In-Reply-To: <126765@nixpkgs.nixlore.dev>
-References: <126765@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ell: 0.40 -> 0.41, iwd: 1.14 -> 1.15
+Date: Sun, 13 Jun 2021 16:41:47 +0000
+Message-ID: <126766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126765/commits/a34db244436e0cf9c772573b7630fedd31163a26
-X-GitHub-Login: ilmari-lauhakangas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126766
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/ftp/filezilla/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+###### Motivation for this change
+ell, https://git.kernel.org/pub/scm/libs/ell/ell.git/tree/ChangeLog?h=0.41
+```
+ver 0.41:
+	Fix issue with endianness of DHCP packets.
+	Fix issue with lease handling of the DHCP server.
+```
+iwd, https://git.kernel.org/pub/scm/network/wireless/iwd.git/tree/ChangeLog?h=1.15
+```
+ver 1.15:
+	Add support for FT-over-DS procedure with multiple BSS.
+	Add support for estimation of VHT RX data rate.
+	Add support for exporting Daemon information.
+```
+###### Things done
 
-diff --git a/pkgs/applications/networking/ftp/filezilla/default.nix b/pkgs/applications/networking/ftp/filezilla/default.nix
-index 25d1449258aa..5472782758cb 100644
---- a/pkgs/applications/networking/ftp/filezilla/default.nix
-+++ b/pkgs/applications/networking/ftp/filezilla/default.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-     "--disable-autoupdatecheck"
-   ];
- 
--  nativeBuildInputs = [ autoreconfHook pkg-config ];
-+  nativeBuildInputs = [ autoreconfHook pkg-config wrapGAppsHook ];
- 
-   buildInputs = [
-     dbus
-@@ -48,7 +48,6 @@ stdenv.mkDerivation rec {
-     pugixml
-     sqlite
-     tinyxml
--    wrapGAppsHook
-     wxGTK30-gtk3
-     wxGTK30-gtk3.gtk
-     xdg-utils
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126766
+base-commit: 9a3f4867099bc868b77817c272dce9f39f808376
