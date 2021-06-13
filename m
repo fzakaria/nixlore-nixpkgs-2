@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ocamlPackages.sha: 1.13 -> 1.14
-Date: Sun, 13 Jun 2021 13:28:34 +0000
-Message-ID: <125880.rc650526970@nixpkgs.nixlore.dev>
-In-Reply-To: <125880.patch.eb80f176c788@nixpkgs.nixlore.dev>
-References: <125880@nixpkgs.nixlore.dev> <125880.patch.eb80f176c788@nixpkgs.nixlore.dev>
+Date: Sun, 13 Jun 2021 13:31:45 +0000
+Message-ID: <125880.rc650527404@nixpkgs.nixlore.dev>
+In-Reply-To: <125880.rc650526970@nixpkgs.nixlore.dev>
+References: <125880@nixpkgs.nixlore.dev> <125880.rc650526970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125880#discussion_r650526970
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125880#discussion_r650527404
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  buildInputs = [
 
-```suggestion
-  propagatedBuildInputs = [
-```
+Done
