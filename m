@@ -1,32 +1,39 @@
 From: "ilmari-lauhakangas" <ilmari-lauhakangas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] filezilla: add wrapGAppsHook
-Date: Sun, 13 Jun 2021 16:39:07 +0000
-Message-ID: <126765@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] filezilla: add wrapGAppsHook
+Date: Sun, 13 Jun 2021 16:39:08 +0000
+Message-ID: <126765.patch.e56ee06e99f7@nixpkgs.nixlore.dev>
+In-Reply-To: <126765@nixpkgs.nixlore.dev>
+References: <126765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126765/commits/e56ee06e99f7a4ff6089dba30736bca1ba063855
 X-GitHub-Login: ilmari-lauhakangas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Solves crasher #122574
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Solves #122574
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126765
-base-commit: 9a3f4867099bc868b77817c272dce9f39f808376
+ pkgs/applications/networking/ftp/filezilla/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/networking/ftp/filezilla/default.nix b/pkgs/applications/networking/ftp/filezilla/default.nix
+index df993625e6d1..25d1449258aa 100644
+--- a/pkgs/applications/networking/ftp/filezilla/default.nix
++++ b/pkgs/applications/networking/ftp/filezilla/default.nix
+@@ -11,6 +11,7 @@
+ , pugixml
+ , sqlite
+ , tinyxml
++, wrapGAppsHook
+ , wxGTK30-gtk3
+ , xdg-utils
+ }:
+@@ -47,6 +48,7 @@ stdenv.mkDerivation rec {
+     pugixml
+     sqlite
+     tinyxml
++    wrapGAppsHook
+     wxGTK30-gtk3
+     wxGTK30-gtk3.gtk
+     xdg-utils
