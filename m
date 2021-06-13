@@ -1,15 +1,15 @@
-From: "alsoijw" <alsoijw@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AMD random video crash
-Date: Sun, 13 Jun 2021 18:31:12 +0000
-Message-ID: <126771.c860252229@nixpkgs.nixlore.dev>
-In-Reply-To: <126771@nixpkgs.nixlore.dev>
-References: <126771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: 7.0.11-14 -> 7.1.0-0
+Date: Sun, 13 Jun 2021 18:34:30 +0000
+Message-ID: <126768.c860252584@nixpkgs.nixlore.dev>
+In-Reply-To: <126768@nixpkgs.nixlore.dev>
+References: <126768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126771#issuecomment-860252229
-X-GitHub-Login: alsoijw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126768#issuecomment-860252584
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vcunat, look like I have same bug.
+Could you rebase on 9a3f4867099bc868b77817c272dce9f39f808376, which is the current `git merge-base` of staging and master? Makes it easier to build.
