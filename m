@@ -1,17 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xorg: fix Bigelow & Holmes fonts license
-Date: Sun, 13 Jun 2021 17:31:12 +0000
-Message-ID: <126756.c860245258@nixpkgs.nixlore.dev>
-In-Reply-To: <126756@nixpkgs.nixlore.dev>
-References: <126756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagination: init at 3.6
+Date: Sun, 13 Jun 2021 17:34:07 +0000
+Message-ID: <126728.rc650555285@nixpkgs.nixlore.dev>
+In-Reply-To: <126728.rc650478344@nixpkgs.nixlore.dev>
+References: <126728@nixpkgs.nixlore.dev> <126728.rc650478344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126756#issuecomment-860245258
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126728#discussion_r650555285
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As I said, this license[1] covers only the relatively new URW++ and Luxi fonts, not Lucida. There must have been an older agreement (because Lucida is much much older) between B&H and whoever maintained X.org at the time (MIT or the OSF), but it's not included in the current source tarballs.
+> diff --git a/pkgs/applications/video/imagination/default.nix b/pkgs/applications/video/imagination/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +    substituteInPlace src/main-window.c --replace \
+> +      'gtk_icon_theme_load_icon(icon_theme,"sound", 20, 0, NULL)' \
+> +      'gtk_icon_theme_load_icon(icon_theme,"audio-x-generic", 20, 0, NULL)'
+> +  '';
+> +
+> +  preFixup = ''
+> +    gappsWrapperArgs+=(
+> +       --prefix PATH : "${lib.makeBinPath [ ffmpeg-full sox ]}"
 
-[1]:  https://www.x.org/releases/current/doc/xorg-docs/License.html#Bigelow_Holmes_Inc_and_URW_GmbH_Luxi_font_license.
+Moved them there.
