@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "cmm" <cmm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] mesa: Enable riscv64-linux
-Date: Sun, 13 Jun 2021 14:24:16 +0000
-Message-ID: <126727.merged.1623594256@nixpkgs.nixlore.dev>
-In-Reply-To: <126727@nixpkgs.nixlore.dev>
-References: <126727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix clangd
+Date: Sun, 13 Jun 2021 14:41:18 +0000
+Message-ID: <126753.c860221978@nixpkgs.nixlore.dev>
+In-Reply-To: <126753@nixpkgs.nixlore.dev>
+References: <126753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126727
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126753#issuecomment-860221978
+X-GitHub-Login: cmm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3553c3bc7942d3e7d6983f79c26b511e792b9aa7.
+sorry about the label & review-request spam everybody, it's probably because I changed the base branch
