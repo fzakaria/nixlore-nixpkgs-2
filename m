@@ -1,44 +1,58 @@
-From: "Michael Livshin" <repo@cmm.kakpryg.net>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clang-tools: fix clangd
-Date: Sun, 13 Jun 2021 15:01:45 +0000
-Message-ID: <126757.patch.37d81fb867e2@nixpkgs.nixlore.dev>
-In-Reply-To: <126757@nixpkgs.nixlore.dev>
-References: <126757@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trivial-builders: refactor writeTextFile to be overridable, fixes #126344
+Date: Sun, 13 Jun 2021 15:03:18 +0000
+Message-ID: <126758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126757/commits/37d81fb867e2d3bae95b7ca058ac56b1a4c22392
-X-GitHub-Login: cmm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126758
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whatever change has necessitated
-https://github.com/NixOS/nixpkgs/pull/122044, it also broke clangd --
-<clang-wrapper>/resource-root/include is no longer automagically
-searched for includes, which kills pretty much any indexing since that
-directory contains vital stuff like stddef.h etc.
+NOTE: For anyone that looks at this after it's merged, the most up to date and detailed information will be in the commit message.
 
-Fix by appending the directory to CPATH & CPLUS_INCLUDE_PATH in the
-clangd wrapper.
+###### Motivation for this change
+This fixes #126344, specifically with the goal of enabling overriding the
+checkPhase argument.
 
-(cherry picked from commit 8e06a39574aeb6500ad233e3b529e0e43fb80788)
+This allows among other things, enabling bash extension for the checkPhase.
+Previously using such bash extensions was prohibited by the writeShellScript
+code because there was no way to enable the extension in the checker.
+
+Here is an example of what is now possible:
+
+```nix
+(writeShellScript "foo" ''
+  shopt -s extglob
+  echo @(foo|bar)
+  '').override (old: {
+    checkPhase = ''
+      export BASHOPTS
+      shopt -s extglob
+      ${old.checkPhase}
+      #shopt -u extglob\n
+      '';
+    })
+```
+
+###### Things done
+I tested if the example expression above evals.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/clang-tools/wrapper | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/clang-tools/wrapper b/pkgs/development/tools/clang-tools/wrapper
-index eebc152d11b1..1008023fdc0d 100755
---- a/pkgs/development/tools/clang-tools/wrapper
-+++ b/pkgs/development/tools/clang-tools/wrapper
-@@ -19,9 +19,9 @@ buildcpath() {
- }
- 
- export CPATH=${CPATH}${CPATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
--                                               $(<@clang@/nix-support/libc-cflags))
-+                                               $(<@clang@/nix-support/libc-cflags)):@clang@/resource-root/include
- export CPLUS_INCLUDE_PATH=${CPLUS_INCLUDE_PATH}${CPLUS_INCLUDE_PATH:+':'}$(buildcpath ${NIX_CFLAGS_COMPILE} \
-                                                                                       $(<@clang@/nix-support/libcxx-cxxflags) \
--                                                                                      $(<@clang@/nix-support/libc-cflags))
-+                                                                                      $(<@clang@/nix-support/libc-cflags)):@clang@/resource-root/include
- 
- exec -a "$0" @unwrapped@/bin/$(basename $0) "$@"
+GitHub: https://github.com/NixOS/nixpkgs/pull/126758
+base-commit: c9cc001679617321b64641cbfcf969fc749a8295
