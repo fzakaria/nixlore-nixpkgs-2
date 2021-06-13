@@ -1,38 +1,35 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "snoord" <snoord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] sope: 5.0.1 -> 5.1.1
-Date: Sun, 13 Jun 2021 10:16:44 +0000
-Message-ID: <126741.patch.2e10f973b51c@nixpkgs.nixlore.dev>
-In-Reply-To: <126741@nixpkgs.nixlore.dev>
-References: <126741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tanka: 0.15.1 -> 0.16.0
+Date: Sun, 13 Jun 2021 10:18:28 +0000
+Message-ID: <126742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126741/commits/2e10f973b51c970b6b2aa3f59f8f9501abff80e2
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126742
+X-GitHub-Login: snoord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/sope/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/sope/default.nix b/pkgs/development/libraries/sope/default.nix
-index b956967ee88e..25c65d82632d 100644
---- a/pkgs/development/libraries/sope/default.nix
-+++ b/pkgs/development/libraries/sope/default.nix
-@@ -4,13 +4,13 @@ with lib;
- 
- gnustep.stdenv.mkDerivation rec {
-   pname = "sope";
--  version = "5.0.1";
-+  version = "5.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "inverse-inc";
-     repo = pname;
-     rev = "SOPE-${version}";
--    sha256 = "031m8ydr4jhh29332mfbsw0i5d0cjfqfyfs55jm832dlmv4447gb";
-+    sha256 = "0pap7c38kgadyp1a6qkmf9xhk69ybpmhfd4kc2n5nafhdbvks985";
-   };
- 
-   hardeningDisable = [ "format" ];
+Updating Tanka to the latest release.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126742
+base-commit: b1f74dd413772d0155608be02c3b720a3b83f742
