@@ -1,35 +1,38 @@
-From: "kraem" <kraem@users.noreply.github.com>
+From: "kraem" <ebrin.ronnie@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rar2fs: 1.29.4 -> 1.29.5
-Date: Sun, 13 Jun 2021 18:35:29 +0000
-Message-ID: <126772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rar2fs: 1.29.4 -> 1.29.5
+Date: Sun, 13 Jun 2021 18:35:30 +0000
+Message-ID: <126772.patch.34e74f4b9ac0@nixpkgs.nixlore.dev>
+In-Reply-To: <126772@nixpkgs.nixlore.dev>
+References: <126772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126772/commits/34e74f4b9ac0fb5174cd2393ec6924d07a19151f
 X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126772
-base-commit: 338576f9c773e73dfc67db3802468a5bab57317a
+ pkgs/tools/filesystems/rar2fs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/rar2fs/default.nix b/pkgs/tools/filesystems/rar2fs/default.nix
+index ddd37387fae6..19db209cbf91 100644
+--- a/pkgs/tools/filesystems/rar2fs/default.nix
++++ b/pkgs/tools/filesystems/rar2fs/default.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "rar2fs";
+-  version = "1.29.4";
++  version = "1.29.5";
+ 
+   src = fetchFromGitHub {
+     owner = "hasse69";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-O14KuzngzsGazvwz3FCPe0SplO8I6CPJjpCLBPcZq6k=";
++    sha256 = "sha256-x3QBnnwt9pXT0egOJ2rnUcZP99y9eVcw3rNTkdH2LYs=";
+   };
+ 
+   postPatch = ''
