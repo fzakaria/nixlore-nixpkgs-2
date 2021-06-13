@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] expat: 2.2.10 -> 2.4.1 (CVE-2013-0340)
-Date: Sat, 12 Jun 2021 19:17:51 +0000
-Message-ID: <124212.merged.1623525471@nixpkgs.nixlore.dev>
-In-Reply-To: <124212@nixpkgs.nixlore.dev>
-References: <124212@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/services/torrent/transmission.nix:_add_th?= =?utf-8?q?e_web_UI_files_to_appa=E2=80=A6?=
+Date: Sun, 13 Jun 2021 06:06:32 +0000
+Message-ID: <124179.c860159412@nixpkgs.nixlore.dev>
+In-Reply-To: <124179@nixpkgs.nixlore.dev>
+References: <124179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124212
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124179#issuecomment-860159412
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9e74629a337a342a8349973793b466d90664dc78.
+Hello! I run into this issue in NixOS 21-05, should this change be backported?
