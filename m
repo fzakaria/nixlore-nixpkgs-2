@@ -1,21 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "polygon" <polygon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.attrs: 20.3.0 -> 21.2.0
-Date: Sun, 13 Jun 2021 06:45:36 +0000
-Message-ID: <126635.c860162715@nixpkgs.nixlore.dev>
-In-Reply-To: <126635@nixpkgs.nixlore.dev>
-References: <126635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Flowblade
+Date: Sun, 13 Jun 2021 07:11:38 +0000
+Message-ID: <126569.rc650481515@nixpkgs.nixlore.dev>
+In-Reply-To: <126569.rc650440038@nixpkgs.nixlore.dev>
+References: <126569@nixpkgs.nixlore.dev> <126569.rc650440038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126635#issuecomment-860162715
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126569#discussion_r650481515
+X-GitHub-Login: polygon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> cc @jonringer @FRidh because this is a little unconventional in terms of Python packaging and I would appreciate some feedback. I think this is a better state than just leaving it at `doCheck = false;`, but I'm unsure if there's a better way.
+> diff --git a/pkgs/applications/video/flowblade/default.nix b/pkgs/applications/video/flowblade/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +      ''${gappsWrapperArgs[@]}
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Multitrack Non-Linear Video Editor";
+> +    homepage = "https://github.com/jliljebl/flowblade";
 
-I think this is a clever and better way of achieving the goal of testing
-
-> @roberth suggested on IRC maybe overriding pytest's dep on attrs to set doCheck = false;, but I believe that's a bad idea because then there's a strong possibility of attrs ending up on the Python path multiple times - even though it's "harmless" in this case I don't really want to reason about that.
-
-We do this for `hypothesis`, but I think it's just because another paradigm wasn't common.
+Agreed
