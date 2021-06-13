@@ -1,44 +1,120 @@
-From: "fortuneteller2k" <lythe1107@gmail.com>
+From: "davidak" <davidak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] interception-tools-plugins.dual-function-keys: 1.1.0 -> 1.4.0
-Date: Sun, 13 Jun 2021 02:04:11 +0000
-Message-ID: <126724.patch.6cfd6f91af1d@nixpkgs.nixlore.dev>
-In-Reply-To: <126724@nixpkgs.nixlore.dev>
-References: <126724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Flowblade
+Date: Sun, 13 Jun 2021 02:12:57 +0000
+Message-ID: <126569.c860139649@nixpkgs.nixlore.dev>
+In-Reply-To: <126569@nixpkgs.nixlore.dev>
+References: <126569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126724/commits/6cfd6f91af1dcf5e22e24503cbda5d2cb0f17074
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126569#issuecomment-860139649
+X-GitHub-Login: davidak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../interception-tools/dual-function-keys.nix             | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+There are also errors that filters and transitions are not found. Is that expected or can it be fixed?
 
-diff --git a/pkgs/tools/inputmethods/interception-tools/dual-function-keys.nix b/pkgs/tools/inputmethods/interception-tools/dual-function-keys.nix
-index 730135e4a7d9..9824a46d43ee 100644
---- a/pkgs/tools/inputmethods/interception-tools/dual-function-keys.nix
-+++ b/pkgs/tools/inputmethods/interception-tools/dual-function-keys.nix
-@@ -2,16 +2,18 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dual-function-keys";
--  version = "1.1.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitLab {
--    owner = "interception/linux/plugins";
-+    group = "interception";
-+    owner = "linux/plugins";
-     repo = pname;
-     rev = version;
--    sha256 = "07hksca4g7v4zsvhmhc9j725j3n63fzrkx9sb4a0wrd7rwgr25rz";
-+    sha256 = "sha256-xlplbkeptXMBlRnSsc5NgGJfT8aoZxTRgTwTOd7aiWg=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-+
-   buildInputs = [ libevdev libyamlcpp ];
- 
-   prePatch = ''
+  Console output```
+Loading render profiles...
+Loading filters...
+MLT service frei0r.alphagrad not found.
+MLT service frei0r.mask0mate not found.
+MLT service frei0r.alphaspot not found.
+MLT service frei0r.alpha0ps not found.
+MLT service frei0r.select0r not found.
+MLT service frei0r.spillsupress not found.
+MLT service ladspa.1406 not found.
+MLT service ladspa.1433 not found.
+MLT service ladspa.1408 not found.
+MLT service ladspa.1431 not found.
+MLT service ladspa.1901 not found.
+MLT service ladspa.1438 not found.
+MLT service ladspa.1195 not found.
+MLT service ladspa.1402 not found.
+MLT service ladspa.1185 not found.
+MLT service ladspa.1213 not found.
+MLT service ladspa.1904 not found.
+MLT service ladspa.1903 not found.
+MLT service ladspa.1215 not found.
+MLT service ladspa.1216 not found.
+MLT service ladspa.1410 not found.
+MLT service ladspa.1892 not found.
+MLT service ladspa.1194 not found.
+MLT service ladspa.1197 not found.
+MLT service ladspa.1423 not found.
+MLT service ladspa.1910 not found.
+MLT service ladspa.1417 not found.
+MLT service ladspa.1210 not found.
+MLT service ladspa.1198 not found.
+MLT service ladspa.1905 not found.
+MLT service ladspa.1201 not found.
+MLT service frei0r.glow not found.
+MLT service frei0r.scanline0r not found.
+MLT service frei0r.cartoon not found.
+MLT service frei0r.vignette not found.
+MLT service frei0r.emboss not found.
+MLT service frei0r.dither not found.
+MLT service frei0r.colorhalftone not found.
+MLT service frei0r.softglow not found.
+MLT service frei0r.pixeliz0r not found.
+MLT service frei0r.squareblur not found.
+MLT service frei0r.IIRblur not found.
+MLT service frei0r.rgbnoise not found.
+MLT service frei0r.contrast0r not found.
+MLT service frei0r.saturat0r not found.
+MLT service frei0r.hueshift0r not found.
+MLT service frei0r.levels not found.
+MLT service frei0r.coloradj_RGB not found.
+MLT service frei0r.coloradj_RGB not found.
+MLT service frei0r.colgate not found.
+MLT service frei0r.cairogradient not found.
+MLT service frei0r.cluster not found.
+MLT service frei0r.threelay0r not found.
+MLT service frei0r.threshold0r not found.
+MLT service frei0r.primaries not found.
+MLT service frei0r.colordistance not found.
+MLT service frei0r.posterize not found.
+MLT service frei0r.colortap not found.
+MLT service frei0r.sigmoidaltransfer not found.
+MLT service frei0r.tint0r not found.
+MLT service frei0r.colorize not found.
+MLT service frei0r.distort0r not found.
+MLT service frei0r.defish0r not found.
+MLT service frei0r.lenscorrection not found.
+MLT service frei0r.nosync0r not found.
+MLT service frei0r.cairoimagegrid not found.
+MLT service frei0r.edgeglow not found.
+MLT service frei0r.sobel not found.
+MLT service frei0r.hqdn3d not found.
+MLT service frei0r.sharpness not found.
+MLT service frei0r.letterb0xed not found.
+MLT service frei0r.baltan not found.
+MLT service frei0r.vertigo not found.
+MLT service frei0r.nervous not found.
+MLT service frei0r.mask0mate not found.
+Loading transitions...
+MLT transition frei0r.cairoaffineblend not found.
+MLT transition frei0r.cairoblend not found.
+MLT transition frei0r.darken not found.
+MLT transition frei0r.hardlight not found.
+MLT transition frei0r.addition not found.
+MLT transition frei0r.burn not found.
+MLT transition frei0r.difference not found.
+MLT transition frei0r.divide not found.
+MLT transition frei0r.color_only not found.
+MLT transition frei0r.dodge not found.
+MLT transition frei0r.grain_extract not found.
+MLT transition frei0r.grain_merge not found.
+MLT transition frei0r.hue not found.
+MLT transition frei0r.lighten not found.
+MLT transition frei0r.multiply not found.
+MLT transition frei0r.overlay not found.
+MLT transition frei0r.saturation not found.
+MLT transition frei0r.screen not found.
+MLT transition frei0r.softlight not found.
+MLT transition frei0r.subtract not found.
+MLT transition frei0r.value not found.
+MLT transition frei0r.alphaxor not found.
+MLT transition frei0r.alphain not found.
+MLT transition frei0r.alphaout not found.
+  ```
