@@ -1,36 +1,54 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.fastjsonschema: 2.14.5 -> 2.15.1
-Date: Sun, 13 Jun 2021 09:15:23 +0000
-Message-ID: <126735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.fastjsonschema: 2.14.5 -> 2.15.1
+Date: Sun, 13 Jun 2021 09:15:24 +0000
+Message-ID: <126735.patch.3f4b38eb0398@nixpkgs.nixlore.dev>
+In-Reply-To: <126735@nixpkgs.nixlore.dev>
+References: <126735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126735/commits/3f4b38eb0398995f662f0f88692bc1bc47a088f9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.15.1
-
-Change log: https://github.com/horejsek/python-fastjsonschema/blob/master/CHANGELOG.txt
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126735
-base-commit: 693fb7b0c11b8352fd16f2eb654ae41a7946197a
+ pkgs/development/python-modules/fastjsonschema/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/fastjsonschema/default.nix b/pkgs/development/python-modules/fastjsonschema/default.nix
+index 34eb0a158d97..6a6cc6ea8046 100644
+--- a/pkgs/development/python-modules/fastjsonschema/default.nix
++++ b/pkgs/development/python-modules/fastjsonschema/default.nix
+@@ -8,7 +8,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "fastjsonschema";
+-  version = "2.14.5";
++  version = "2.15.1";
+ 
+   disabled = pythonOlder "3.3";
+ 
+@@ -17,19 +17,20 @@ buildPythonPackage rec {
+     repo = "python-fastjsonschema";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    sha256 = "1hgzafswdw5zqrd8qhdxa43crzfy7lrlifdn90133a0h3psr7qs1";
++    sha256 = "sha256-ltxFJ3V5/bckusspQ5o0F4reMoB4KpYWPHF8ZNXGqVQ=";
+   };
+ 
+   checkInputs = [ pytestCheckHook ];
+   dontUseSetuptoolsCheck = true;
+   disabledTests = [
+     "benchmark"
+-
+     # these tests require network access
+     "remote ref"
+     "definitions"
+   ];
+ 
++  pythonImportsCheck = [ "fastjsonschema" ];
++
+   meta = with lib; {
+     description = "Fast JSON schema validator for Python.";
+     homepage = "https://horejsek.github.io/python-fastjsonschema/";
