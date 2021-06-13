@@ -1,19 +1,33 @@
-From: "samueldr" <samueldr@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-compiling SD card image for Rasperry Pi (armv6l) on `nixos-unstable` branch fails
-Date: Sun, 13 Jun 2021 19:47:09 +0000
-Message-ID: <126755.c860261027@nixpkgs.nixlore.dev>
-In-Reply-To: <126755@nixpkgs.nixlore.dev>
-References: <126755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] markdown-anki-decks: init at 1.0.0
+Date: Sun, 13 Jun 2021 19:47:38 +0000
+Message-ID: <126782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126755#issuecomment-860261027
-X-GitHub-Login: samueldr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126782
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unrelated to cross-compiling AFAICT.
+###### Motivation for this change
 
-See https://github.com/NixOS/nixpkgs/pull/78430
+###### Things done
 
-Since this change, the behaviour for kernel modules in initrd changed in a hugely breaking way, without any kind of strategy to work around the issue.
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126782
+base-commit: dab87a5bac0459886d1ab68fa52f71bcc42c396a
