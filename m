@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkit: 0.118 -> 0.119
-Date: Sun, 13 Jun 2021 12:56:49 +0000
-Message-ID: <126688.c860206877@nixpkgs.nixlore.dev>
-In-Reply-To: <126688@nixpkgs.nixlore.dev>
-References: <126688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdns-recursor: 2.5.1 -> 2.5.2
+Date: Sun, 13 Jun 2021 13:00:02 +0000
+Message-ID: <126730.merged.1623589202@nixpkgs.nixlore.dev>
+In-Reply-To: <126730@nixpkgs.nixlore.dev>
+References: <126730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126688#issuecomment-860206877
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126730
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally, we would create a package for mocklibc and then patch the polkit build system to use the package. The alternative is not using meson.
+Merged into master as 6aa2bb6a818d12d4cf296f736263011611cf2610.
