@@ -1,15 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kubebuilder: init at 3.0.1
-Date: Sat, 12 Jun 2021 19:35:34 +0000
-Message-ID: <125242.merged.1623526534@nixpkgs.nixlore.dev>
-In-Reply-To: <125242@nixpkgs.nixlore.dev>
-References: <125242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] jetbrains: add mainPrograms
+Date: Sun, 13 Jun 2021 05:54:27 +0000
+Message-ID: <125498.c860158106@nixpkgs.nixlore.dev>
+In-Reply-To: <125498@nixpkgs.nixlore.dev>
+References: <125498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125242
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125498#issuecomment-860158106
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dea80724381c2d861b32cab7a7eb27aa9cdbefaa.
+/marvin opt-in
+/status needs_reviewer
