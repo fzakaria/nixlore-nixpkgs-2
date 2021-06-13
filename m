@@ -1,21 +1,24 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyialarm: 1.8.1 -> 1.9.0
-Date: Sun, 13 Jun 2021 10:00:30 +0000
-Message-ID: <126731.c860184669@nixpkgs.nixlore.dev>
-In-Reply-To: <126731@nixpkgs.nixlore.dev>
-References: <126731@nixpkgs.nixlore.dev>
+Subject: Re: amdvlk-2021.q2.4 - chrono:995:42: internal compiler error: Segmentation fault
+Date: Sun, 13 Jun 2021 10:07:57 +0000
+Message-ID: <126663.c860185658@nixpkgs.nixlore.dev>
+In-Reply-To: <126663@nixpkgs.nixlore.dev>
+References: <126663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126731#issuecomment-860184669
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126663#issuecomment-860185658
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126731` at f9f95d9e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> fatal: unable to detect ssh version
 
-  3 packages built successfully:
+@bryanasdev000 I saw the same error on [hydra](https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.amdvlk.x86_64-linux) when searching for amdvlk yesterday, but I can’t reproduce it locally, neither with nix, nor with nixUnstable.
+Seems like a repo update may have broken it for a while? https://github.com/NixOS/nixpkgs/pull/125317#issuecomment-852690890
+I’ll create an update to 2021.Q2.5 tomorrow, maybe that fixes hydra.
 
-- home-assistant
-- python38Packages.pyialarm
-- python39Packages.pyialarm
+> I'm not really sure if this is an issue in of itself, but people might pop up in the future with these problems too?
+
+Nice to hear that you got it working.
+I hope amdvlk gets build on hydra, so people don’t need to build it themselves (at least I don’t want to build it on a laptop and wait hours for it to finish!). So, I hope this is not a big problem.
