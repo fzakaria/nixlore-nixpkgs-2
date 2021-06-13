@@ -1,37 +1,29 @@
-From: "zhaofengli" <zhaofengli@users.noreply.github.com>
+From: "Zhaofeng Li" <hello@zhaofeng.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mesa: Enable riscv64-linux
-Date: Sun, 13 Jun 2021 03:58:05 +0000
-Message-ID: <126727@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mesaPlatforms: Welcome riscv64-linux to the family
+Date: Sun, 13 Jun 2021 03:58:06 +0000
+Message-ID: <126727.patch.afe09e41df7e@nixpkgs.nixlore.dev>
+In-Reply-To: <126727@nixpkgs.nixlore.dev>
+References: <126727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126727/commits/afe09e41df7e59619340ccf1dfbab940adc1e3e3
 X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This PR enables mesa to be built on riscv64-linux, along with miscellaneous cleanup of predicates used to enable Valgrind support in various packages.
-
-Tested by running glxgears on a HiFive Unmatched with GT 710 in Sway.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126727
-base-commit: 3501b20658bde79b969bd1208084d0012779f4f5
+ lib/systems/doubles.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+index c6d90ba9850d..61ba7dad7cc7 100644
+--- a/lib/systems/doubles.nix
++++ b/lib/systems/doubles.nix
+@@ -96,5 +96,5 @@ in {
+ 
+   embedded      = filterDoubles predicates.isNone;
+ 
+-  mesaPlatforms = ["i686-linux" "x86_64-linux" "x86_64-darwin" "armv5tel-linux" "armv6l-linux" "armv7l-linux" "armv7a-linux" "aarch64-linux" "powerpc64-linux" "powerpc64le-linux" "aarch64-darwin"];
++  mesaPlatforms = ["i686-linux" "x86_64-linux" "x86_64-darwin" "armv5tel-linux" "armv6l-linux" "armv7l-linux" "armv7a-linux" "aarch64-linux" "powerpc64-linux" "powerpc64le-linux" "aarch64-darwin" "riscv64-linux"];
+ }
