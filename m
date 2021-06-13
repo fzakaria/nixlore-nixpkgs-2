@@ -1,25 +1,36 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sysctl: dynamic inotify watches or higher defaults
-Date: Sun, 13 Jun 2021 18:59:07 +0000
-Message-ID: <126777.rc650564209@nixpkgs.nixlore.dev>
-In-Reply-To: <126777.patch.7336ba3631f3@nixpkgs.nixlore.dev>
-References: <126777@nixpkgs.nixlore.dev> <126777.patch.7336ba3631f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkit: 0.118 -> 0.119
+Date: Sun, 13 Jun 2021 19:05:12 +0000
+Message-ID: <126688.c860256062@nixpkgs.nixlore.dev>
+In-Reply-To: <126688@nixpkgs.nixlore.dev>
+References: <126688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126777#discussion_r650564209
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126688#issuecomment-860256062
+X-GitHub-Login: Binary-Eater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
-> @@ -59,5 +59,19 @@ in
->      # Disable YAMA by default to allow easy debugging.
->      boot.kernel.sysctl."kernel.yama.ptrace_scope" = mkDefault 0;
->  
-> +    # Dynamic since kernel v5.12
-> +    # https://github.com/torvalds/linux/commit/ac7b79fd190b02e7151bc7d2b9da692f537657f3
-> +    boot.kernel.sysctl."fs.inotify.max_user_instances" =
-> +      if lib.versionAtLeast config.boot.kernelPackages.kernel.version "5.12"
+For now, I have done a couple of things.
 
-I think `versionOlder` would be clearer (and below).
+* Reconfigured this PR for merging into `staging` due to the large rebuilds caused from the change
+* Updated the license configuration to `lgpl2Only`
+* Added the `preCheck` and `postCheck` hooks for the `check` phase
+
+For `mocklibc`, I have a couple of concerns related to creating a package for it.
+
+* I believe `polkit` vendors a copy of `mocklibc` due to the fact that the original project seems to be unmaintained since 2011
+    * https://code.google.com/archive/p/mocklibc/source/default/commits
+    * https://code.google.com/archive/p/mocklibc/issues
+        * PolicyKit team submitted a patch in 2015 that never got integrated: https://bugs.freedesktop.org/show_bug.cgi?id=87716
+    * Vendored changed made to `mocklibc` in the `polkit` repository: 
+      https://gitlab.freedesktop.org/polkit/polkit/-/commits/master/test/mocklibc
+* We could provide two versions for a `mocklibc` package, a default and a polkit version
+    * The polkit version would use the `mocklibc` source from the `polkit` release tarballs
+    * The default version would pull from the Google Code Archive
+    * The problem I see is versioning in this model
+        * When pulling from `polkit`, I would expect the versioning to match that of the `polkit` version (e.g. `0.118`, `0.119`, `0.120`, etc)
+        * However when using the default version from Google Code Archive, the versions won't match up (which adds confusion)
+
+I think the proper flow for introducing `meson` build for the `polkit` package would be first to have a separate PR for introducing `mocklibc` as a standalone package _or_  to use the vendored copy of `mocklibc` in the `polkit` releases.
