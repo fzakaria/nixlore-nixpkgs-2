@@ -1,15 +1,35 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "kraem" <kraem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.0.11-14 -> 7.1.0-0
-Date: Sun, 13 Jun 2021 18:34:30 +0000
-Message-ID: <126768.c860252584@nixpkgs.nixlore.dev>
-In-Reply-To: <126768@nixpkgs.nixlore.dev>
-References: <126768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rar2fs: 1.29.4 -> 1.29.5
+Date: Sun, 13 Jun 2021 18:35:29 +0000
+Message-ID: <126772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126768#issuecomment-860252584
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126772
+X-GitHub-Login: kraem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you rebase on 9a3f4867099bc868b77817c272dce9f39f808376, which is the current `git merge-base` of staging and master? Makes it easier to build.
+###### Motivation for this change
+
+Version bump
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126772
+base-commit: 338576f9c773e73dfc67db3802468a5bab57317a
