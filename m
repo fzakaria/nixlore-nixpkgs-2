@@ -1,55 +1,22 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: writeShellScript rejects valid scripts that use extglob
-Date: Sun, 13 Jun 2021 14:19:50 +0000
-Message-ID: <126344.c860218673@nixpkgs.nixlore.dev>
-In-Reply-To: <126344@nixpkgs.nixlore.dev>
-References: <126344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] texlive: allow substitutes for texlive packages
+Date: Sun, 13 Jun 2021 15:20:21 +0000
+Message-ID: <126458.rc650540654@nixpkgs.nixlore.dev>
+In-Reply-To: <126458.patch.54cd3b840d40@nixpkgs.nixlore.dev>
+References: <126458@nixpkgs.nixlore.dev> <126458.patch.54cd3b840d40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126344#issuecomment-860218673
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126458#discussion_r650540654
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I forgot to finish this, this snippet proves override should work, note that I'm not a bash expert, but this seems to do the right thing:
-```nix
-with import <nixpkgs> {};
-let
-  wto = makeOverridable writeTextFile;
-  # copied from trivial-builders.nix except for swapping out writeTextFile for wto
-  writeShellScript = name: text:
-    wto {
-      inherit name;
-      executable = true;
-      text = ''
-        #!${runtimeShell}
-        ${text}
-        '';
-      checkPhase = ''
-        ${stdenv.shell} -n $out
-      '';
-    };
-in
-  (writeShellScript "foo" ''
-    shopt -s extglob
-    echo @(foo|bar)
-    '').override (old: builtins.trace old {
-      checkPhase = ''
-        export BASHOPTS
-        shopt -s extglob
-        ${old.checkPhase}     
-        #shopt -u extglob\n
-        '';
-      })
-```
-Sample output:
-```
-$ nix-build wat.nix 
-trace: { checkPhase = <CODE>; executable = true; name = "foo"; text = <CODE>; }
-these derivations will be built:
-  /nix/store/rmiz6jiagxd0hd46lfylklh0zn9g6aqw-foo.drv
-building '/nix/store/rmiz6jiagxd0hd46lfylklh0zn9g6aqw-foo.drv'...
-/nix/store/7nb7m06k4s3dbpzbvb1402va02gi25mq-foo
-```
-If you PR something like this I think it maybe shouldn't even cause a mass-rebuild?
+> diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+> @@ -131,6 +131,7 @@ let
+>  
+>      in if sha512 == "" then
+>        # hash stripped from pkgs.nix to save space -> fetch&unpack in a single step
+> +      # currently unused as we prefer to keep the sha512 hashes for reproducibility
+
+is this clear enough?
