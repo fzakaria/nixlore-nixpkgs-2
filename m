@@ -1,29 +1,33 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprspace: init at 0.1.2
-Date: Sun, 13 Jun 2021 07:42:17 +0000
-Message-ID: <126640.rc650484772@nixpkgs.nixlore.dev>
-In-Reply-To: <126640.rc650468174@nixpkgs.nixlore.dev>
-References: <126640@nixpkgs.nixlore.dev> <126640.rc650468174@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] g203-led: init at 20210508-git
+Date: Sun, 13 Jun 2021 07:43:07 +0000
+Message-ID: <126729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126640#discussion_r650484772
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126729
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/hyprspace/default.nix b/pkgs/applications/networking/hyprspace/default.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +assert stdenv.isDarwin -> iproute2mac != null;
-> +
-> +buildGoModule rec {
-> +  pname = "hyprspace";
-> +  version = "0.1.2";
-> +
-> +  propagatedBuildInputs = lib.optional stdenv.isDarwin iproute2mac;
+###### Motivation for this change
 
-It depends, if there is an explicit reference, then it will appear.
-I just think it needs to be tested once.
-If it doesn't appear, then propagatedBuildInputs is the right choice.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126729
+base-commit: 874ef4b6c615eba5b22ddbdf0ecb77b73a3f0453
