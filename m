@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "poscat0x04" <poscat0x04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.json-schema-for-humans: 0.27.1 -> 0.31.0
-Date: Sun, 06 Jun 2021 22:23:25 +0000
-Message-ID: <115114.closed.1623018205@nixpkgs.nixlore.dev>
-In-Reply-To: <115114@nixpkgs.nixlore.dev>
-References: <115114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] fcitx5: 5.0.4 -> 5.0.5
+Date: Sun, 13 Jun 2021 03:33:27 +0000
+Message-ID: <115386.closed.1623555207@nixpkgs.nixlore.dev>
+In-Reply-To: <115386@nixpkgs.nixlore.dev>
+References: <115386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115114
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/115386
+X-GitHub-Login: poscat0x04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
