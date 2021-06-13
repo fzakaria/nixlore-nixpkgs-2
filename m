@@ -1,29 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.pypdt: init at 0.8.0
-Date: Sun, 13 Jun 2021 13:50:38 +0000
-Message-ID: <126749.rc650529714@nixpkgs.nixlore.dev>
-In-Reply-To: <126749.patch.1d7de1e87f48@nixpkgs.nixlore.dev>
-References: <126749@nixpkgs.nixlore.dev> <126749.patch.1d7de1e87f48@nixpkgs.nixlore.dev>
+Subject: tiger-/tightvnc depend on unfree font
+Date: Sun, 13 Jun 2021 14:12:11 +0000
+Message-ID: <126754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126749#discussion_r650529714
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126754
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pypdt/default.nix b/pkgs/development/python-modules/pypdt/default.nix
-> @@ -0,0 +1,24 @@
-> +{ lib
-> +, buildPythonPackage
-> +, fetchPypi
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "PyPDT";
+`fontbhlucidatypewriter75dpi` is unfree (though mistakenly not marked as redistributable) and tiger- and tightvnc explicitly depend on it.
 
-```suggestion
-  pname = "pypdt";
-```
+Does it *have* to be that font or can it be substituted with a free alternative @viric? I don't use the server part of those tools, so I can't test their functionality.
 
-The name should follow [PEP 503](https://nixos.org/manual/nixpkgs/stable/#contributing).
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/126754
