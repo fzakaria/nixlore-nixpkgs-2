@@ -1,31 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pdns-recursor: fix ambiguous license
-Date: Sun, 13 Jun 2021 07:57:14 +0000
-Message-ID: <126730.patch.07a8f0c95f0c@nixpkgs.nixlore.dev>
-In-Reply-To: <126730@nixpkgs.nixlore.dev>
-References: <126730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyialarm: 1.8.1 -> 1.9.0
+Date: Sun, 13 Jun 2021 08:10:16 +0000
+Message-ID: <126731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126730/commits/07a8f0c95f0c0b55d23b607b8914a66876ce0ce9
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126731
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/dns/pdns-recursor/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Update to latest upstream release 1.9.0
 
-diff --git a/pkgs/servers/dns/pdns-recursor/default.nix b/pkgs/servers/dns/pdns-recursor/default.nix
-index 2228bc9163fd..70e7e758bb94 100644
---- a/pkgs/servers/dns/pdns-recursor/default.nix
-+++ b/pkgs/servers/dns/pdns-recursor/default.nix
-@@ -36,7 +36,7 @@ stdenv.mkDerivation rec {
-     badPlatforms = [
-       "i686-linux"  # a 64-bit time_t is needed
-     ];
--    license = licenses.gpl2;
-+    license = licenses.gpl2Only;
-     maintainers = with maintainers; [ rnhmjoj ];
-   };
- }
+Change log: https://github.com/RyuzakiKK/pyialarm/releases/tag/v1.9.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126731
+base-commit: 181d764372eb1735cc7daad95445e5e7064c08c4
