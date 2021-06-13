@@ -1,34 +1,35 @@
-From: "musfay" <musfay@users.noreply.github.com>
+From: =?utf-8?q?Mustafa_=C3=87al=C4=B1=C5=9Fkan?= <musfay@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfce4-screenshooter: 1.9.8 -> 1.9.9
-Date: Sun, 13 Jun 2021 20:30:07 +0000
-Message-ID: <126786@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-screenshooter: 1.9.8 -> 1.9.9
+Date: Sun, 13 Jun 2021 20:30:08 +0000
+Message-ID: <126786.patch.ce975a511531@nixpkgs.nixlore.dev>
+In-Reply-To: <126786@nixpkgs.nixlore.dev>
+References: <126786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126786/commits/ce975a5115319bb97b60995060b4e7e0b6f2e454
 X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126786
-base-commit: 1a33abcaaa38cfb1acfb0145d692a131929c949b
+ .../xfce/applications/xfce4-screenshooter/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix b/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
+index 3098b9c756ea..d2d17f5afe84 100644
+--- a/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
++++ b/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
+@@ -3,10 +3,10 @@
+ mkXfceDerivation {
+   category = "apps";
+   pname = "xfce4-screenshooter";
+-  version = "1.9.8";
++  version = "1.9.9";
+   odd-unstable = false;
+ 
+-  sha256 = "0pbzjcaxm8gk0s75s99kvzygmih4yghp7ngf2mxymjiywcxqr40d";
++  sha256 = "1myzm9sk968bcl9yqh6zyaa3ck42rw01hbcqn8z4sipiwsbhkrj0";
+ 
+   buildInputs = [ exo gtk3 libsoup libxfce4ui libxfce4util xfce4-panel glib-networking ];
+ 
