@@ -1,19 +1,15 @@
-From: "jwoudenberg" <jwoudenberg@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] system76-power: init at 1.1.16
-Date: Sun, 13 Jun 2021 20:17:29 +0000
-Message-ID: <126656.c860264776@nixpkgs.nixlore.dev>
-In-Reply-To: <126656@nixpkgs.nixlore.dev>
-References: <126656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] g203-led: init at 20210508-git
+Date: Sun, 13 Jun 2021 20:19:15 +0000
+Message-ID: <126729.c860264962@nixpkgs.nixlore.dev>
+In-Reply-To: <126729@nixpkgs.nixlore.dev>
+References: <126729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126656#issuecomment-860264776
-X-GitHub-Login: jwoudenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126729#issuecomment-860264962
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested this on my system76 machine and all seems to work:
-- `systemctl status system76-power` seems happy
-- `system76-power --help` seems happy
-
-@khumba and @SuperSandro2000, I believe I addressed all your review comments. I'd super appreciate it if you could take another look!
+Changes addressed.
