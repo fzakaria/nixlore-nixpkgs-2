@@ -1,47 +1,21 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 91.0.4472.77 -> 91.0.4472.101
-Date: Sun, 13 Jun 2021 09:59:42 +0000
-Message-ID: <126740.patch.39762d234240@nixpkgs.nixlore.dev>
-In-Reply-To: <126740@nixpkgs.nixlore.dev>
-References: <126740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyialarm: 1.8.1 -> 1.9.0
+Date: Sun, 13 Jun 2021 10:00:30 +0000
+Message-ID: <126731.c860184669@nixpkgs.nixlore.dev>
+In-Reply-To: <126731@nixpkgs.nixlore.dev>
+References: <126731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126740/commits/39762d234240f598c1cdf02bfc5bcde644260f5a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126731#issuecomment-860184669
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3952d191751df8313e0ba0e17ea4818ded20e027)
----
- .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 126731` at f9f95d9e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 5d888fc06495..4ba65e560a9e 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -44,9 +44,9 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "91.0.4472.77",
--    "sha256": "0c8vj3gq3nmb7ssiwj6875g0a8hcprss1a4gqw9h7llqywza9ma5",
--    "sha256bin64": "0caf47xam5igdnbhipal1iyicnxxvadhi61k199rwysrvyv5sdad",
-+    "version": "91.0.4472.101",
-+    "sha256": "1d3y621iclkq6nvxrapk5aihv50x13hjha0c2gcp2xxfma96253q",
-+    "sha256bin64": "12j5q5b9v0jpiznjnh89831w8lv399vd1z4ljhbsnsidbsygrbr1",
-     "deps": {
-       "gn": {
-         "version": "2021-04-06",
-@@ -55,8 +55,8 @@
-         "sha256": "199xkks67qrn0xa5fhp24waq2vk8qb78a96cb3kdd8v1hgacgb8x"
-       },
-       "ungoogled-patches": {
--        "rev": "91.0.4472.77-1",
--        "sha256": "1jfmmkw1y4rcjfgsm7b4v2lrgd3sks5qpajvq0djflbhkpsqxfk0"
-+        "rev": "91.0.4472.101-1",
-+        "sha256": "1ca8gjxz3w730446qns253ibs9lx22iysxq5sphb3pw2w0069q8r"
-       }
-     }
-   }
+  3 packages built successfully:
+
+- home-assistant
+- python38Packages.pyialarm
+- python39Packages.pyialarm
