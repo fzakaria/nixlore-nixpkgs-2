@@ -1,15 +1,17 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can not wrap "luajithbtex" in a TeX project that does not use luatex
-Date: Sat, 12 Jun 2021 15:12:08 +0000
-Message-ID: <107721.c860066592@nixpkgs.nixlore.dev>
-In-Reply-To: <107721@nixpkgs.nixlore.dev>
-References: <107721@nixpkgs.nixlore.dev>
+Subject: Re: nixos-generate-config produces network configuration that times out when interface is removed
+Date: Sun, 13 Jun 2021 10:35:10 +0000
+Message-ID: <107908.c860188946@nixpkgs.nixlore.dev>
+In-Reply-To: <107908@nixpkgs.nixlore.dev>
+References: <107908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107721#issuecomment-860066592
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107908#issuecomment-860188946
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My mistake! I was actually on WSL1. This at least suggests this problem is exclusive to WSL1, as I no longer have the error after switching to WSL2.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/persistent-network-interfaces-nixos-and-usb-wifi-dongles-how-can-i-get-all-three-to-play-nicely/13587/5
