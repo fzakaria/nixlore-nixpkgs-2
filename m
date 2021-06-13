@@ -1,19 +1,34 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "musfay" <musfay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: add extraPackages option
-Date: Sun, 13 Jun 2021 16:47:25 +0000
-Message-ID: <126759.c860239852@nixpkgs.nixlore.dev>
-In-Reply-To: <126759@nixpkgs.nixlore.dev>
-References: <126759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bootiso: add missing dependencies
+Date: Sun, 13 Jun 2021 16:57:12 +0000
+Message-ID: <126767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126759#issuecomment-860239852
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126767
+X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Out of the options listed on that page, most are either part of desktop environments / window managers, or used to enable optional functionality / plugins by amending the `PATH` for executables, not user-provided scripts.
-My analysis is that the only actual precedents appear to be the `firewall` module, the `incron` module, and the `zabbix{Agent,Proxy,Server}` modules.
-The damage I see is that a larger number of configuration options requires more mental effort from people to configure a module - in this case from those not familiar with an extraPackages pattern. A disadvantage of offering multiple ways to achieve the same thing, but only in some cases (which this inevitably does), is that it only defers the hurdle to when the other way isn't available. By your argument, we should probably be adding thousands of options (a guesstimate) all over nixpkgs for extending the `PATH`.
+###### Motivation for this change
+Added `util-linux` and `coreutils` to PATH for fixing blockdev issue and improving functionality.
 
-If there was no cost to adding options I really wouldn't mind this, but I would strongly argue that there is, even beyond just evaluation time.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126767
+base-commit: 3209371bbe0b304a4cbb9bca3478c853105f18bd
