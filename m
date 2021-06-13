@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pass-import: 3.1 -> 3.2
-Date: Sun, 13 Jun 2021 20:41:02 +0000
-Message-ID: <126717.merged.1623616862@nixpkgs.nixlore.dev>
-In-Reply-To: <126717@nixpkgs.nixlore.dev>
-References: <126717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] whitesur-icon-theme: init at 2021-05-20
+Date: Sun, 13 Jun 2021 20:43:15 +0000
+Message-ID: <126783.r682443532@nixpkgs.nixlore.dev>
+In-Reply-To: <126783@nixpkgs.nixlore.dev>
+References: <126783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126717
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126783#pullrequestreview-682443532
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa709acce10602ecdc077eda91c02e9b1aa90a76.
+Approved.
+
+Reviewed-by: fufexan <fufexan@users.noreply.github.com>
