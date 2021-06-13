@@ -1,37 +1,51 @@
-From: "JOOpdenhoevel" <JOOpdenhoevel@users.noreply.github.com>
+From: =?utf-8?b?SmFuLU9saXZlciAnSmFub25hcmQnIE9wZGVuaMO2dmVs?= <jan.opdenhoevel@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/borgbackup: add extraPackages option
-Date: Sun, 13 Jun 2021 15:18:44 +0000
-Message-ID: <126759@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/borgbackup: add extraPackages option
+Date: Sun, 13 Jun 2021 15:18:45 +0000
+Message-ID: <126759.patch.22c0a27d7374@nixpkgs.nixlore.dev>
+In-Reply-To: <126759@nixpkgs.nixlore.dev>
+References: <126759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126759
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126759/commits/22c0a27d73744513918a0ac8d47fe3d8b57f4869
 X-GitHub-Login: JOOpdenhoevel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Needed to (properly) add additional packages for the hooks (e.g. btrfs-progs to create snapshots).
-
-###### Motivation for this change
-
-I am transitioning my backup solution from BTRFS snapshots to borg repositories and therefore, I can use snapshots to provide borg a consistent, read-only version of my data. I've added pre- and post-hooks to create and delete snapshots, but it requires the package `btrfs-progs` to be in `PATH`. My temporary solution is to manually set the path of the service, but it uses the hard-coded, final name of the service and will therefore break if the naming scheme changes. I guess I'm not the only one with this requirement and that an extra option for that would be nice. So, here it is!
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126759
-base-commit: 807820fd1a1a8174fa69cd2aab744985bfba10cd
+ nixos/modules/services/backup/borgbackup.nix | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/services/backup/borgbackup.nix b/nixos/modules/services/backup/borgbackup.nix
+index 18fb29fd72a5..f36bb9adf46e 100644
+--- a/nixos/modules/services/backup/borgbackup.nix
++++ b/nixos/modules/services/backup/borgbackup.nix
+@@ -75,7 +75,7 @@ let
+       description = "BorgBackup job ${name}";
+       path = with pkgs; [
+         borgbackup openssh
+-      ];
++      ] ++ cfg.path;
+       script = mkBackupScript cfg;
+       serviceConfig = {
+         User = cfg.user;
+@@ -555,6 +555,18 @@ in {
+             example = "--save-space";
+           };
+ 
++          path = mkOption {
++            type = with types; listOf package;
++            default = [];
++            defaultText = literalExample "[]";
++            example = literalExample ''
++              with pkgs; [ btrfs-progs ]
++            '';
++            description = ''
++              Packages to be added to the service script path.This might be useful for example to
++              create a BTRFS snapshot of your data in the <literal>$preHook</literal>.
++            '';
++          };
+         };
+       }
+     ));
