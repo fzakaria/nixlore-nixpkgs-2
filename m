@@ -1,112 +1,34 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "0xbe7a" <0xbe7a@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spice: 0.14.2 -> 0.15.0
-Date: Sun, 13 Jun 2021 15:25:43 +0000
-Message-ID: <126745.c860228694@nixpkgs.nixlore.dev>
-In-Reply-To: <126745@nixpkgs.nixlore.dev>
-References: <126745@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pferd: 3.0.1 -> 3.1.0
+Date: Sun, 13 Jun 2021 15:28:28 +0000
+Message-ID: <126761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126745#issuecomment-860228694
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126761
+X-GitHub-Login: 0xbe7a
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126745` at 05c0b157 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Upgrades pferd from 3.0.1 to 3.1.0
 
-  2 packages marked as broken and skipped:
+###### Things done
 
-- linuxPackages_hardkernel_4_14.virtualbox
-- linuxPackages_hardkernel_latest.virtualbox
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  19 packages skipped due to time constraints:
-
-- aqemu
-- cloud-init
-- diffoscope
-- gnome.gnome-boxes
-- linuxPackages-libre.virtualbox
-- linuxPackages_4_19.virtualbox
-- linuxPackages_4_9.virtualbox
-- linuxPackages_latest-libre.virtualbox
-- linuxPackages_testing_bcachefs.virtualbox
-- multibootusb
-- ...
-
-  25 packages built successfully:
-
-- alpine-make-vm-image
-- cloud-utils
-- cot (python38Packages.cot)
-- libguestfs
-- linuxPackages.virtualbox (linuxPackages_5_10.virtualbox)
-- linuxPackages_4_14.virtualbox
-- linuxPackages_4_4.virtualbox
-- linuxPackages_5_12.virtualbox (linuxPackages_latest.virtualbox)
-- linuxPackages_5_4.virtualbox
-- linuxPackages_hardened.virtualbox
-- linuxPackages_latest_hardened.virtualbox
-- linuxPackages_lqx.virtualbox
-- linuxPackages_xanmod.virtualbox
-- linuxPackages_zen.virtualbox
-- open-watcom-bin
-- python38Packages.guestfs
-- python39Packages.cot
-- python39Packages.guestfs
-- qemu
-- qemu-utils
-- solo5
-- spice
-- vagrant
-- virtualboxHardened
-- x11spice
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`lgpl21` is a deprecated license, please check if project uses `lgpl21Plus` or `lgpl21Only` and change `meta.license` accordingly.
-
-Near pkgs/development/libraries/spice/default.nix:93:5:
-```
-   |
-93 |     license = licenses.lgpl21;
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 126745` at 05c0b157 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages marked as broken and skipped:
-
-- qemu_xen
-- qemu_xen-light
-- qemu_xen_4_10
-- qemu_xen_4_10-light
-
-  1 package skipped due to time constraints:
-
-- qemu_full
-
-  20 packages built successfully:
-
-- alpine-make-vm-image
-- aqemu
-- cloud-init
-- cloud-utils
-- cot (python38Packages.cot)
-- gnome.gnome-boxes
-- libguestfs
-- multibootusb
-- out-of-tree
-- python38Packages.guestfs
-- python39Packages.cot
-- python39Packages.guestfs
-- qemu
-- qemu-utils
-- qemu_kvm
-- qtemu
-- solo5
-- spice
-- vagrant
-- x11spice
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126761
+base-commit: 2c2b33c326a3faf5dc86e373dfafe0dcf3eb5136
