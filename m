@@ -1,38 +1,116 @@
-From: "d-xo" <d-xo@users.noreply.github.com>
+From: "David Terry" <me@xwvvvvwx.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Erigon 2021-08-01
-Date: Sun, 13 Jun 2021 12:15:03 +0000
-Message-ID: <126750@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] turbo-geth: rename to erigon
+Date: Sun, 13 Jun 2021 12:15:04 +0000
+Message-ID: <126750.patch.c708f2f92a5b@nixpkgs.nixlore.dev>
+In-Reply-To: <126750@nixpkgs.nixlore.dev>
+References: <126750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126750/commits/c708f2f92a5bd04b14f58c0d8ab9772d2bc41f96
 X-GitHub-Login: d-xo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- `turbo-geth` has been renamed to `erigon` ([ref](https://github.com/ledgerwatch/erigon/pull/2018))
-- updates to the [latest release](https://github.com/ledgerwatch/erigon/releases/tag/v2021.06.03)
-
-I'm not sure what the procedure for handling a name change in a package is? Should I leave a stub package that throws an error message at build time (e.g. "turbo-geth has been renamed to erigon") under `turbo-geth`, or is a changelog entry enough?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126750
-base-commit: 5f0ab7555d23f07e518e7eaf81fea4532149a8b2
+ pkgs/applications/blockchains/erigon.nix      | 30 +++++++++++++++++++
+ .../blockchains/turbo-geth/default.nix        | 30 -------------------
+ pkgs/top-level/all-packages.nix               |  4 +--
+ 3 files changed, 32 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/applications/blockchains/erigon.nix
+ delete mode 100644 pkgs/applications/blockchains/turbo-geth/default.nix
+
+diff --git a/pkgs/applications/blockchains/erigon.nix b/pkgs/applications/blockchains/erigon.nix
+new file mode 100644
+index 000000000000..58c0b45337eb
+--- /dev/null
++++ b/pkgs/applications/blockchains/erigon.nix
+@@ -0,0 +1,30 @@
++{ lib, buildGoModule, fetchFromGitHub }:
++
++buildGoModule rec {
++  pname = "turbo-geth";
++  version = "2021.05.02";
++
++  src = fetchFromGitHub {
++    owner = "ledgerwatch";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-7sTRAAlKZOdwi/LRbIEDKWpBe1ol8pZfEf2KIC4s0xk=";
++  };
++
++  vendorSha256 = "1d0ahdb2b5v8nxq3kdxw151phnyv6habb8kr8qjaq3kyhcnyk6ng";
++  runVend = true;
++
++  subPackages = [
++    "cmd/tg"
++    "cmd/evm"
++    "cmd/rpcdaemon"
++    "cmd/rlpdump"
++  ];
++
++  meta = with lib; {
++    homepage = "https://github.com/ledgerwatch/turbo-geth/";
++    description = "Ethereum node and geth fork focused on scalability and modularity";
++    license = with licenses; [ lgpl3Plus gpl3Plus ];
++    maintainers = with maintainers; [ d-xo ];
++  };
++}
+diff --git a/pkgs/applications/blockchains/turbo-geth/default.nix b/pkgs/applications/blockchains/turbo-geth/default.nix
+deleted file mode 100644
+index 58c0b45337eb..000000000000
+--- a/pkgs/applications/blockchains/turbo-geth/default.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
+-
+-buildGoModule rec {
+-  pname = "turbo-geth";
+-  version = "2021.05.02";
+-
+-  src = fetchFromGitHub {
+-    owner = "ledgerwatch";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "sha256-7sTRAAlKZOdwi/LRbIEDKWpBe1ol8pZfEf2KIC4s0xk=";
+-  };
+-
+-  vendorSha256 = "1d0ahdb2b5v8nxq3kdxw151phnyv6habb8kr8qjaq3kyhcnyk6ng";
+-  runVend = true;
+-
+-  subPackages = [
+-    "cmd/tg"
+-    "cmd/evm"
+-    "cmd/rpcdaemon"
+-    "cmd/rlpdump"
+-  ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/ledgerwatch/turbo-geth/";
+-    description = "Ethereum node and geth fork focused on scalability and modularity";
+-    license = with licenses; [ lgpl3Plus gpl3Plus ];
+-    maintainers = with maintainers; [ d-xo ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5af6ed97f140..fb151723373f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -28840,6 +28840,8 @@ with pkgs;
+ 
+   ergo = callPackage ../applications/blockchains/ergo { };
+ 
++  erigon = callPackage ../applications/blockchains/erigon.nix { };
++
+   exodus = callPackage ../applications/blockchains/exodus { };
+ 
+   faraday = callPackage ../applications/blockchains/faraday { };
+@@ -28911,8 +28913,6 @@ with pkgs;
+ 
+   tessera = callPackage ../applications/blockchains/tessera { };
+ 
+-  turbo-geth = callPackage ../applications/blockchains/turbo-geth { };
+-
+   vertcoin  = libsForQt514.callPackage ../applications/blockchains/vertcoin {
+     boost = boost165;
+     withGui = true;
