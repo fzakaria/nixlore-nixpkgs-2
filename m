@@ -1,41 +1,72 @@
-From: "LnL7" <LnL7@users.noreply.github.com>
+From: "Daiderd Jordan" <daiderd@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] darwin: temporarily disable bootstrap stdenv test
-Date: Sun, 13 Jun 2021 08:52:58 +0000
-Message-ID: <126734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] darwin: expose bootstrapLlvmVersion as argument in the stdenv
+Date: Sun, 13 Jun 2021 08:52:59 +0000
+Message-ID: <126734.patch.40ffedfb388d@nixpkgs.nixlore.dev>
+In-Reply-To: <126734@nixpkgs.nixlore.dev>
+References: <126734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126734/commits/40ffedfb388d6099baf2227ef99c3066e8280d37
 X-GitHub-Login: LnL7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-The update bootstrap tools requires changes from the upcoming llvm
-update in order to work. Just fixing the llvm version issue isn't enough
-to unblock the test.
-
-Fixes #126617
-
-/cc @toonn @thefloweringash
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS (still fails, now on cmake but these sort of issues will be fixed in the llvm update)
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This enables the bootstrap stdenv test to specify the actual llvm
+of the newly generated build instread of assuming it's the same version
+as the current stdenv.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126734
-base-commit: 2c2b33c326a3faf5dc86e373dfafe0dcf3eb5136
+ pkgs/stdenv/darwin/default.nix              | 6 ++----
+ pkgs/stdenv/darwin/make-bootstrap-tools.nix | 4 +++-
+ 2 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
+index 4ff512386e82..d6624a493aaf 100644
+--- a/pkgs/stdenv/darwin/default.nix
++++ b/pkgs/stdenv/darwin/default.nix
+@@ -4,6 +4,7 @@
+ , config
+ , overlays
+ , crossOverlays ? [ ]
++, bootstrapLlvmVersion ? if localSystem.isAarch64 then "11.1.0" else "7.1.0"
+   # Allow passing in bootstrap files directly so we can test the stdenv bootstrap process when changing the bootstrap tools
+ , bootstrapFiles ? if localSystem.isAarch64 then
+     let
+@@ -40,14 +41,11 @@ assert crossSystem == localSystem;
+ let
+   inherit (localSystem) system;
+ 
+-  # Bootstrap version needs to be known to reference headers included in the bootstrap tools
+-  bootstrapLlvmVersion = if localSystem.isAarch64 then "11.1.0" else "7.1.0";
+-
+   useAppleSDKLibs = localSystem.isAarch64;
+   haveKRB5 = localSystem.isx86_64;
+ 
+   # final toolchain is injected into llvmPackages_${finalLlvmVersion}
+-  finalLlvmVersion = if localSystem.isAarch64 then "11" else "7";
++  finalLlvmVersion = lib.versions.major bootstrapLlvmVersion;
+   finalLlvmPackages = "llvmPackages_${finalLlvmVersion}";
+ 
+   commonImpureHostDeps = [
+diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+index 08b4372a0a11..c62e72f6047c 100644
+--- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
++++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
+@@ -254,6 +254,8 @@ in rec {
+     '';
+   };
+ 
++  bootstrapLlvmVersion = llvmPackages.llvm.version;
++
+   bootstrapFiles = {
+     sh      = "${build}/on-server/sh";
+     bzip2   = "${build}/on-server/bzip2";
+@@ -408,7 +410,7 @@ in rec {
+     system = if crossSystem != null then crossSystem else system;
+ 
+     stdenvStages = args: let
+-        args' = args // { inherit bootstrapFiles; };
++        args' = args // { inherit bootstrapLlvmVersion bootstrapFiles; };
+       in (import (test-pkgspath + "/pkgs/stdenv/darwin") args').stagesDarwin;
+   };
+ }
