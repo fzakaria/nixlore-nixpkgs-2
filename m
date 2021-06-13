@@ -1,15 +1,33 @@
-From: "JOOpdenhoevel" <JOOpdenhoevel@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: add extraPackages option
-Date: Sun, 13 Jun 2021 16:01:01 +0000
-Message-ID: <126759.c860233766@nixpkgs.nixlore.dev>
-In-Reply-To: <126759@nixpkgs.nixlore.dev>
-References: <126759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagick6: 6.9.12-14 -> 6.9.12-15
+Date: Sun, 13 Jun 2021 16:01:33 +0000
+Message-ID: <126763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126759#issuecomment-860233766
-X-GitHub-Login: JOOpdenhoevel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126763
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, that works too but it still it's hard to come with such a solution as a newcomer and there are also some precedents among services too [(query for `extraPackage` options)](https://search.nixos.org/options?channel=unstable&from=0&size=50&sort=relevance&query=extraPackages). But lastly: What damage would it make, why shouldn't it be included if it makes life easier?
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126763
+base-commit: 2c2b33c326a3faf5dc86e373dfafe0dcf3eb5136
