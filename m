@@ -1,27 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "fogti" <fogti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixpkgs-manual-mmdoc, nixos-manual-mmdoc: init
-Date: Sun, 13 Jun 2021 22:12:13 +0000
-Message-ID: <108063.rc650584268@nixpkgs.nixlore.dev>
-In-Reply-To: <108063.rc650557183@nixpkgs.nixlore.dev>
-References: <108063@nixpkgs.nixlore.dev> <108063.rc650557183@nixpkgs.nixlore.dev>
+Date: Sun, 13 Jun 2021 22:16:24 +0000
+Message-ID: <108063.rc650584695@nixpkgs.nixlore.dev>
+In-Reply-To: <108063@nixpkgs.nixlore.dev>
+References: <108063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#discussion_r650584268
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108063#discussion_r650584695
+X-GitHub-Login: fogti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/minimal-manual.nix b/doc/minimal-manual.nix
-> @@ -11,5 +11,12 @@ stdenv.mkDerivation rec {
-> [...]
-> -  builder = writeScript "${name}-builder" "${mmdoc}/bin/mmdoc nixpkgs $src $out";
-> +  phases = [ "buildPhase" ];
+> @@ -0,0 +1,20 @@
+> +# Minimal manual prototype
 > +
-> +  buildPhase = ''
-> +    cp -r $src source
-> +    chmod -R u+w source
-> +    cp ${import ./doc-support/lib-functions-docs-cm.nix {}}/*.md source/functions/library/
-> +    ${mmdoc}/bin/mmdoc nixpkgs source $out
+> +{ pkgs ? (import ../. {}), nixpkgs ? { }} :
+> +
+> +with pkgs;
+> +
+> +stdenv.mkDerivation rec {
 
-Thanks; fixed!
+```suggestion
+stdenvNoCC.mkDerivation {
+```
