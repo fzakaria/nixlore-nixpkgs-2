@@ -1,17 +1,37 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "axelf4" <axelf4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin: temporarily disable bootstrap stdenv test
-Date: Sun, 13 Jun 2021 12:25:51 +0000
-Message-ID: <126734.r682404966@nixpkgs.nixlore.dev>
-In-Reply-To: <126734@nixpkgs.nixlore.dev>
-References: <126734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gbsplay: 2016-12-17 -> 0.0.94
+Date: Sun, 13 Jun 2021 12:45:42 +0000
+Message-ID: <126752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126734#pullrequestreview-682404966
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126752
+X-GitHub-Login: axelf4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This LGTM.
+Add the "nas" output plugin. Remove configure flags since those should get detected automatically. Install bash completions. Format through nixpkgs-fmt.
 
-I cherry-picked the commits on a branch of mine and it's throwing the same error as before, in the Apple frameworks, so after stdenv but before making the bootstrap-tools. Not conclusive evidence but at least it hasn't introduced a bug before this point : )
+###### Motivation for this change
+
+Version bump
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126752
+base-commit: fa0326ce5233f7d592271df52c9d0812bec47b84
