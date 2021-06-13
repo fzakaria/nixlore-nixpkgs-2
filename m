@@ -1,33 +1,71 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.aprslib: init at 0.6.47
-Date: Sun, 13 Jun 2021 23:13:55 +0000
-Message-ID: <126800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.aprslib: init at 0.6.47
+Date: Sun, 13 Jun 2021 23:13:56 +0000
+Message-ID: <126800.patch.227726632c71@nixpkgs.nixlore.dev>
+In-Reply-To: <126800@nixpkgs.nixlore.dev>
+References: <126800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126800/commits/227726632c71de44564f6060a4acba41f2be72be
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126800
-base-commit: 909d9dc5fb733310a809fcf294851ab1ef919a54
+ .../python-modules/aprslib/default.nix        | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aprslib/default.nix
+
+diff --git a/pkgs/development/python-modules/aprslib/default.nix b/pkgs/development/python-modules/aprslib/default.nix
+new file mode 100644
+index 000000000000..c5f4fa75a572
+--- /dev/null
++++ b/pkgs/development/python-modules/aprslib/default.nix
+@@ -0,0 +1,32 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, mox3
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "aprslib";
++  version = "0.6.47";
++
++  src = fetchFromGitHub {
++    owner = "rossengeorgiev";
++    repo = "aprs-python";
++    rev = "v${version}";
++    sha256 = "1569v74ym2r8vxx3dnjcs5fr7rdrfb0i9sycny5frw2zgms4ag6b";
++  };
++
++  checkInputs = [
++    mox3
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "aprslib" ];
++
++  meta = with lib; {
++    description = "Module for accessing APRS-IS and parsing APRS packets";
++    homepage = "https://github.com/rossengeorgiev/aprs-python";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 20e9481450be..aa261fb84b63 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -477,6 +477,8 @@ in {
+ 
+   apptools = callPackage ../development/python-modules/apptools { };
+ 
++  aprslib = callPackage ../development/python-modules/aprslib { };
++
+   APScheduler = callPackage ../development/python-modules/APScheduler { };
+ 
+   apsw = callPackage ../development/python-modules/apsw { };
