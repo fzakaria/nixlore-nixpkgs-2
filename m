@@ -1,33 +1,40 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] interception-tools-plugins: update
-Date: Sun, 13 Jun 2021 02:04:09 +0000
-Message-ID: <126724@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] interception-tools-plugins.caps2esc: 0.1.3 -> 0.3.2
+Date: Sun, 13 Jun 2021 02:04:10 +0000
+Message-ID: <126724.patch.2850d06833c3@nixpkgs.nixlore.dev>
+In-Reply-To: <126724@nixpkgs.nixlore.dev>
+References: <126724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126724/commits/2850d06833c3aa66d85e15021562ab0ae9f07dd4
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126724
-base-commit: 905ab4667c91695f3e6b0933c98665662e47e84a
+ pkgs/tools/inputmethods/interception-tools/caps2esc.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/inputmethods/interception-tools/caps2esc.nix b/pkgs/tools/inputmethods/interception-tools/caps2esc.nix
+index ab4242295a0f..933a731828fb 100644
+--- a/pkgs/tools/inputmethods/interception-tools/caps2esc.nix
++++ b/pkgs/tools/inputmethods/interception-tools/caps2esc.nix
+@@ -2,13 +2,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "caps2esc";
+-  version = "0.1.3";
++  version = "0.3.2";
+ 
+   src = fetchFromGitLab {
+-    owner = "interception/linux/plugins";
++    group = "interception";
++    owner = "linux/plugins";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "10xv56vh5h3lxyii3ni166ddv1sz2pylrjmdwxhb4gd2p5zgl1ji";
++    sha256 = "sha256-gPFElAixiDTTwcl2XKM7MbTkpRrg8ToO5K7H8kz3DHk=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];
