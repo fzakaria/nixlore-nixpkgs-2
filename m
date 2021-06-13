@@ -1,13 +1,13 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] ocamlPackages.pprint: 20171003 -> 20200410
-Date: Sun, 13 Jun 2021 14:01:50 +0000
-Message-ID: <125894.rc650531185@nixpkgs.nixlore.dev>
-In-Reply-To: <125894.patch.6fb635a9ee9a@nixpkgs.nixlore.dev>
-References: <125894@nixpkgs.nixlore.dev> <125894.patch.6fb635a9ee9a@nixpkgs.nixlore.dev>
+Date: Sun, 13 Jun 2021 14:05:44 +0000
+Message-ID: <125894.rc650531670@nixpkgs.nixlore.dev>
+In-Reply-To: <125894.rc650531185@nixpkgs.nixlore.dev>
+References: <125894@nixpkgs.nixlore.dev> <125894.rc650531185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125894#discussion_r650531185
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125894#discussion_r650531670
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    inherit (param) sha256;
 > +    url = "https://github.com/fpottier/pprint/archive/refs/tags/${version}.tar.gz";
 
-Please use `fetchzip` (or `fetchFromGitHub`) for this kind of URL.
+Done.
