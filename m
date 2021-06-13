@@ -1,23 +1,35 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libproxy: Make JavaScript optional
-Date: Sun, 13 Jun 2021 21:09:31 +0000
-Message-ID: <126558.r682445215@nixpkgs.nixlore.dev>
-In-Reply-To: <126558@nixpkgs.nixlore.dev>
-References: <126558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cglm: init at 0.8.3
+Date: Sun, 13 Jun 2021 21:13:04 +0000
+Message-ID: <126790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126558#pullrequestreview-682445215
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126790
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-didn't test, but looks reasonable.
+###### Motivation for this change
+Supersedes: #73019
 
-might also be worth noting that upstream seems to [disable mozjs by default](https://github.com/libproxy/libproxy/pull/139) nowadays. so maybe we should just switch to webkit (whichever iteration of it this needs) altogether.
+###### Things done
 
-also, libproxy, couchdb3 and mediatomb are the only 3 things keeping us from dropping spidermonkey_68, which is unsupported upstream.
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Reviewed-by: ajs124 <ajs124@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126790
+base-commit: fa6c491d688582325f79240f0bca1b083f747055
