@@ -1,16 +1,35 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgbackup: add extraPackages option
-Date: Sun, 13 Jun 2021 15:30:41 +0000
-Message-ID: <126759.c860229344@nixpkgs.nixlore.dev>
-In-Reply-To: <126759@nixpkgs.nixlore.dev>
-References: <126759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] imv: install .desktop file
+Date: Sun, 13 Jun 2021 15:36:22 +0000
+Message-ID: <126762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126759#issuecomment-860229344
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126762
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there any particular reason not to use the path of the btrfs-progs directly (a la `preHook = "${pkgs.btrfs-progs}/bin/btrfs [...]";`), but to take it from the `PATH` environment variable instead?
-In the absence of a good motivation I would argue improving the general Nix documentation to teach its capabilities is preferable to the complexity of adding a configuration option for every case where users provide a shell snippet.
+###### Motivation for this change
+
+Install upstream's `imv.desktop` file.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126762
+base-commit: fa6c491d688582325f79240f0bca1b083f747055
