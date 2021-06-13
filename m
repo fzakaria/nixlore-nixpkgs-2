@@ -1,15 +1,27 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_git: 12.0.0 -> 2021-05-17
-Date: Sun, 13 Jun 2021 20:05:07 +0000
-Message-ID: <125698.merged.1623614707@nixpkgs.nixlore.dev>
-In-Reply-To: <125698@nixpkgs.nixlore.dev>
-References: <125698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos test ref/02 normalise test driver nix expressions
+Date: Sun, 13 Jun 2021 20:38:08 +0000
+Message-ID: <125973.rc650574471@nixpkgs.nixlore.dev>
+In-Reply-To: <125973.rc650527567@nixpkgs.nixlore.dev>
+References: <125973@nixpkgs.nixlore.dev> <125973.rc650527567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125698
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125973#discussion_r650574471
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a33abcaaa38cfb1acfb0145d692a131929c949b.
+> diff --git a/nixos/lib/testing-python.nix b/nixos/lib/testing-python.nix
+> @@ -87,10 +90,101 @@ rec {
+> [...]
+> +      }
+> +      ''
+> +        mkdir -p $out/bin
+> +
+> +        echo -n "$testScript" > $out/test-script
+> +        ${lib.optionalString (!skipLint) ''
+> +          PYFLAKES_BUILTINS="$(
+> +            echo -n ${lib.escapeShellArg (lib.concatStringsSep "," dynamicSymbols)},
+
+It might change in subsequent commits, but here that's orthogonal, you're right. I'm reverting.
