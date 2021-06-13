@@ -1,75 +1,46 @@
-From: "cyounkins" <cyounkins@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Systemd service execution environment lacks nix-shell
-Date: Sun, 13 Jun 2021 01:12:59 +0000
-Message-ID: <126723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/haskell: begin bringing back haskell documentation to the nixpkgs manual
+Date: Sun, 13 Jun 2021 01:41:52 +0000
+Message-ID: <126674.c860137017@nixpkgs.nixlore.dev>
+In-Reply-To: <126674@nixpkgs.nixlore.dev>
+References: <126674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126723
-X-GitHub-Login: cyounkins
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126674#issuecomment-860137017
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I'm unable to use nix-shell shebang environments for a script being invoked from a systemd unit.
+> cdepillabout can you post our projected TOC in the comments here?
 
-**To Reproduce**
+We had a video chat about what sections we want in our documentation.
 
-Part of `/etc/nixos/configuration.nix`:
-```
-  systemd.services.test = {
-    enable = true;
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig = {
-      ExecStart = "/test.sh";
-    };
-  };
-```
-`/test.sh`:
-```
-#! /usr/bin/env nix-shell
-#! nix-shell --pure -i bash -p rsync
+So far, these sections have been completed in this PR:
 
-echo "OK!!"
-rsync --version
-```
-Upon rebuild, the unit is started and fails:
-```
-test.sh[28909]: /usr/bin/env: ‘nix-shell’: No such file or directory
-```
-If I modify the configuration to add `path = [ pkgs.nix ];` to the service configuration, `nix-shell` is found but another issue is found:
-```
-test.sh[31435]: error: file 'nixpkgs' was not found in the Nix search path (add it using $NIX_PATH or -I), at (string):1:13
-```
-**Expected behavior**
-I expected the systemd execution environment to have and be able to use `nix-shell`
+- overview and introduction
+- haskellPackages.mkDerivation (documented all arguments)
 
-**Additional context**
+Here are the sections that are left to do, along with who volunteered to write them:
 
-I'm able and would like to contribute a patch, but need confirmation and direction from someone more familiar with this. I think `pkgs.nix` should be included in the default PATH, and `NIX_PATH` provided (but I don't know where to get it).
+- running cabal2nix and packaging your own packages (this is section in old manual as well?), callHackage (@maralorn)
+- section on overriding (@sternenseemann)
+- patch nix-doc to generate documentation from haskell.lib
+- document dev environment stuff shell.nix generation, env passthru, shellFor, developPackage
+- HLS (@maralorn)
+- contributing (@cdepillabout during zurihac?)
+  - fixing a broken package
+  - regenerate hackage2nix, as well as how the package set is generated in general
+  - what do maintainers do
+- FAQs / How-To
+- reference
+  - how does NIX_GHC work? (@maralorn)
+  - IFD helpers (callCabal2nix, callHackage, callHackageDirect, etc)
 
-**Notify maintainers**
+Keep in mind that this is a very rough list, so there is likely to be big changes and reorganization.
 
-@kirelagin  @mdlayher @flokli ?? (I looked for recent editors)
+---------------------------------------------
 
-**Metadata**
+Another important thing is that @maralorn suggested we follow the Divio documentation system: https://documentation.divio.com/
 
-root@pluto ~# nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.40, NixOS, 21.05.804.5de44c15758 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(root): `"nixos-21.05.804.5de44c15758"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information: (I'm uncertain about this)
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/126723
+We should keep these four types of documentation in mind as we are writing this manual.
