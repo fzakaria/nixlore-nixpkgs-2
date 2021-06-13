@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-node-exporter: fix version info
-Date: Sun, 13 Jun 2021 00:36:55 +0000
-Message-ID: <126580.c860131573@nixpkgs.nixlore.dev>
-In-Reply-To: <126580@nixpkgs.nixlore.dev>
-References: <126580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mg: 6.8.1 -> 6.9
+Date: Sun, 13 Jun 2021 00:54:33 +0000
+Message-ID: <126694.merged.1623545673@nixpkgs.nixlore.dev>
+In-Reply-To: <126694@nixpkgs.nixlore.dev>
+References: <126694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126580#issuecomment-860131573
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126694
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #126722 for `release-21.05`.
+Merged into master as 72fd6f9ca7bbe087566fea304e54ec9455169ed1.
