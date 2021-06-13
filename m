@@ -1,33 +1,52 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hilbish: 0.4.0 -> 0.5.0
-Date: Sun, 13 Jun 2021 00:17:22 +0000
-Message-ID: <126720@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hilbish: 0.4.0 -> 0.5.0
+Date: Sun, 13 Jun 2021 00:17:23 +0000
+Message-ID: <126720.patch.0ca1aa534804@nixpkgs.nixlore.dev>
+In-Reply-To: <126720@nixpkgs.nixlore.dev>
+References: <126720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126720/commits/0ca1aa53480496812bb49ab6e1cdc2ab76865a8d
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126720
-base-commit: 2d29f4f2e79342c2dd1ee95cdd47683059652e27
+ pkgs/shells/hilbish/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/shells/hilbish/default.nix b/pkgs/shells/hilbish/default.nix
+index e0449ce24c22..2ffd10e3a6ad 100644
+--- a/pkgs/shells/hilbish/default.nix
++++ b/pkgs/shells/hilbish/default.nix
+@@ -2,23 +2,23 @@
+ 
+ buildGoModule rec {
+   pname = "hilbish";
+-  version = "0.4.0";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+-    owner = "Hilbis";
++    owner = "Rosettea";
+     repo = "Hilbish";
+     rev = "v${version}";
+-    sha256 = "sha256-7YJkjkA6lGyO4PwJcdeUzqQvFsslDfIqAH6vlBtyYz8=";
++    sha256 = "sha256-cYpGTk0adT3X/elrJW2Wjv4SbPvgeyYmsOHTrft8678=";
+   };
+ 
+-  vendorSha256 = "sha256-9FftzTn5nxjfsHStcnrn9a+sECmcHRBUEtFjsMp8/ks=";
++  vendorSha256 = "sha256-8l+Kb1ADMLwv0Hf/ikok8eUcEEST07rhk8BjHxJI0lc=";
+ 
+   buildInputs = [ readline ];
+ 
+   meta = with lib; {
+     description = "An interactive Unix-like shell written in Go";
+-    changelog = "https://github.com/Hilbis/Hilbish/releases/tag/v${version}";
+-    homepage = "https://github.com/Hilbis/Hilbish";
++    changelog = "https://github.com/Rosettea/Hilbish/releases/tag/v${version}";
++    homepage = "https://github.com/Rosettea/Hilbish";
+     maintainers = with maintainers; [ fortuneteller2k ];
+     license = licenses.mit;
+     platforms = platforms.linux; # only officially supported on Linux
