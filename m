@@ -1,40 +1,36 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weechat: 3.1 -> 3.2
-Date: Sun, 13 Jun 2021 08:18:24 +0000
-Message-ID: <126732.patch.098665898d52@nixpkgs.nixlore.dev>
-In-Reply-To: <126732@nixpkgs.nixlore.dev>
-References: <126732@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.awesomeversion: 21.5.0 -> 21.6.0
+Date: Sun, 13 Jun 2021 08:19:56 +0000
+Message-ID: <126733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126732/commits/098665898d52d2e296bb5e96737233d146a174ef
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126733
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/weechat/weechat/releases/tag/v3.2
----
- pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 21.6.0
 
-diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-index 58b462194bbf..ac6be7c97911 100644
---- a/pkgs/applications/networking/irc/weechat/default.nix
-+++ b/pkgs/applications/networking/irc/weechat/default.nix
-@@ -27,14 +27,14 @@ let
-   in
-     assert lib.all (p: p.enabled -> ! (builtins.elem null p.buildInputs)) plugins;
-     stdenv.mkDerivation rec {
--      version = "3.1";
-+      version = "3.2";
-       pname = "weechat";
- 
-       hardeningEnable = [ "pie" ];
- 
-       src = fetchurl {
-         url = "https://weechat.org/files/src/weechat-${version}.tar.bz2";
--        sha256 = "06w147wzrzp6xbqiz6s5nq5xdjy7jn3f18xajxy50pynjd6vmfh5";
-+        sha256 = "0pck4lczkk52mgwa1n0habp1xqi9xsgsh5q6bbsjmdbandvy5vc8";
-       };
- 
-       outputs = [ "out" "man" ] ++ map (p: p.name) enabledPlugins;
+Change log: https://github.com/ludeeus/awesomeversion/releases/tag/21.6.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126733
+base-commit: 181d764372eb1735cc7daad95445e5e7064c08c4
