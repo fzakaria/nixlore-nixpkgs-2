@@ -1,15 +1,21 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "jmc-figueira" <jmc-figueira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: fix for darwin's aarch64 codesigning issue
-Date: Sun, 13 Jun 2021 15:04:14 +0000
-Message-ID: <124888.c860225393@nixpkgs.nixlore.dev>
-In-Reply-To: <124888@nixpkgs.nixlore.dev>
-References: <124888@nixpkgs.nixlore.dev>
+Subject: Re: signal-desktop cannot open links in the browser
+Date: Sun, 13 Jun 2021 15:35:20 +0000
+Message-ID: <124901.c860230021@nixpkgs.nixlore.dev>
+In-Reply-To: <124901@nixpkgs.nixlore.dev>
+References: <124901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124888#issuecomment-860225393
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124901#issuecomment-860230021
+X-GitHub-Login: jmc-figueira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change LGTM. The commit history needs tidying. See the [guidelines for commit messages](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#submitting-changes).
+> @jmc-figueira
+> 
+> > I get a "Firefox is already running but is not responding" error when attempting to open any link.
+> 
+> Do you still get this error if you add `MOZ_DBUS_REMOTE=1` to your environment?
+
+Yes, that does fix it, I found out about that environment variable later. But it only solves the issue for Element in XWayland, mind you, the Signal issue is as you said.
