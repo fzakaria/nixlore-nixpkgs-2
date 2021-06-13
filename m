@@ -1,38 +1,34 @@
-From: "Samuel Noordhuis" <samuel@snoord.com>
+From: "etu" <etu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tanka: 0.15.1 -> 0.16.0
-Date: Sun, 13 Jun 2021 10:18:29 +0000
-Message-ID: <126742.patch.7f934c2827e9@nixpkgs.nixlore.dev>
-In-Reply-To: <126742@nixpkgs.nixlore.dev>
-References: <126742@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/10] [Backport 21.05] php.extensions: Updates to multiple extensions
+Date: Sun, 13 Jun 2021 10:28:08 +0000
+Message-ID: <126743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126742/commits/7f934c2827e901db279a79b72664101d307868d4
-X-GitHub-Login: snoord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126743
+X-GitHub-Login: etu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/tanka/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Backport parts of #126351
 
-diff --git a/pkgs/applications/networking/cluster/tanka/default.nix b/pkgs/applications/networking/cluster/tanka/default.nix
-index 715f75ddc8a0..c792a38001a6 100644
---- a/pkgs/applications/networking/cluster/tanka/default.nix
-+++ b/pkgs/applications/networking/cluster/tanka/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "tanka";
--  version = "0.15.1";
-+  version = "0.16.0";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-aCgr56nXZCkG8k/ZGH2/cDOaqkznnyb6JLEcImqLH64=";
-+    sha256 = "sha256-KvQIVJZD/VvLE5RocWLRVGbb8faLY2cBeFSE/6E7x50=";
-   };
- 
-   vendorSha256 = "sha256-vpm2y/CxRNWkz6+AOMmmZH5AjRQWAa6WD5Fnx5lqJYw=";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126743
+base-commit: 1f91fd1040667e9265a760b0347f8bc416249da7
