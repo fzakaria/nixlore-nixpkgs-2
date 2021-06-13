@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: A headless librsvg so servers/clis don't depend on NixOS environment.noXlibs
-Date: Sun, 13 Jun 2021 17:10:37 +0000
-Message-ID: <126611.c860242716@nixpkgs.nixlore.dev>
-In-Reply-To: <126611@nixpkgs.nixlore.dev>
-References: <126611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] imv: install .desktop file
+Date: Sun, 13 Jun 2021 17:18:34 +0000
+Message-ID: <126762.c860243743@nixpkgs.nixlore.dev>
+In-Reply-To: <126762@nixpkgs.nixlore.dev>
+References: <126762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126611#issuecomment-860242716
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126762#issuecomment-860243743
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would rather avoid creating different variants of derivations if we can split them in non-overlapping fashion. Something like https://github.com/NixOS/nixpkgs/commit/460a9dff0200a49cc5d777ee41b93372e307fa44, though that could use some cleanup as well.
+Can you please squash the two commits?
