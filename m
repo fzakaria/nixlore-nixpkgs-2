@@ -1,54 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fcitx-engines.table-other does not work
-Date: Sun, 13 Jun 2021 12:03:55 +0000
-Message-ID: <126748@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pypdt: init at 0.8.0
+Date: Sun, 13 Jun 2021 12:06:53 +0000
+Message-ID: <126749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126748
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126749
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
-fcitx-engines.table-other does not work properly
-**To Reproduce**
-Steps to reproduce the behavior:
-Add
-```
-  i18n = {
-    defaultLocale = "en_US.UTF-8";
-    inputMethod = {
-      enabled = "fcitx";
-      fcitx.engines = with pkgs.fcitx-engines; [ table-other ];
-    };
-  };
-```
-into your nixos config and rebuild.
+###### Motivation for this change
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
-I expect X-SAMPA to be found in the list of available input methods
+###### Things done
 
-**Notify maintainers**
-
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.40, NixOS, 21.05.906.cedcf2565c6 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(pancake): `""`
- - channels(root): `"nixos-21.05.906.cedcf2565c6, nixos-20.09-20.09.4316.85ed11208f8, nixos-unstable-21.11pre294109.fbfb79400a0"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information: @ericsagnes
-```yaml
-# a list of nixos modules affected by the problem
-module: fcitx
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/126748
+GitHub: https://github.com/NixOS/nixpkgs/pull/126749
+base-commit: 2c2b33c326a3faf5dc86e373dfafe0dcf3eb5136
