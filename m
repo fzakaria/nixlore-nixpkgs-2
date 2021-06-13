@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] dpdk-kmods: init at 2021-04-21
-Date: Sun, 13 Jun 2021 09:50:48 +0000
-Message-ID: <126738.c860183556@nixpkgs.nixlore.dev>
-In-Reply-To: <126738@nixpkgs.nixlore.dev>
-References: <126738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagination: init at 3.6
+Date: Sun, 13 Jun 2021 09:52:02 +0000
+Message-ID: <126728.rc650500123@nixpkgs.nixlore.dev>
+In-Reply-To: <126728.rc650478267@nixpkgs.nixlore.dev>
+References: <126728@nixpkgs.nixlore.dev> <126728.rc650478267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126738#issuecomment-860183556
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126728#discussion_r650500123
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also this backport introduces incompatibilities, I consider it necessary to work with dpdk. See https://github.com/NixOS/nixpkgs/pull/126060#issuecomment-860182031
+> diff --git a/pkgs/applications/video/imagination/default.nix b/pkgs/applications/video/imagination/default.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +
+> +  preBuild = ''
+> +    substituteInPlace src/main-window.c --replace \
+> +      'gtk_icon_theme_load_icon(icon_theme,"image", 20, 0, NULL)' \
+> +      'gtk_icon_theme_load_icon(icon_theme,"insert-image", 20, 0, NULL)'
+> +    substituteInPlace src/main-window.c --replace \
+> +      'gtk_icon_theme_load_icon(icon_theme,"sound", 20, 0, NULL)' \
+> +      'gtk_icon_theme_load_icon(icon_theme,"audio-x-generic", 20, 0, NULL)'
+
+Try adding `gnome.adwaita-icon-theme` to `buildInputs` instead.
