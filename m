@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-generate-config produces network configuration that times out when interface is removed
-Date: Sun, 13 Jun 2021 10:35:10 +0000
-Message-ID: <107908.c860188946@nixpkgs.nixlore.dev>
-In-Reply-To: <107908@nixpkgs.nixlore.dev>
-References: <107908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/borgbackup: Document wrapper script and show excludes file path
+Date: Sun, 13 Jun 2021 17:46:21 +0000
+Message-ID: <107938.c860247044@nixpkgs.nixlore.dev>
+In-Reply-To: <107938@nixpkgs.nixlore.dev>
+References: <107938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107908#issuecomment-860188946
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107938#issuecomment-860247044
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/persistent-network-interfaces-nixos-and-usb-wifi-dongles-how-can-i-get-all-three-to-play-nicely/13587/5
+@rvl WOuld you be okay with removing the `$excludeFile` hack? I think we should first add such an environment variable upstream.
