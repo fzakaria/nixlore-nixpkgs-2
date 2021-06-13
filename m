@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: J standard library not working/included
-Date: Wed, 09 Jun 2021 00:41:08 +0000
-Message-ID: <106034.c857285997@nixpkgs.nixlore.dev>
-In-Reply-To: <106034@nixpkgs.nixlore.dev>
-References: <106034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/navidrome: init module and test
+Date: Sun, 13 Jun 2021 12:18:28 +0000
+Message-ID: <106008.c860201614@nixpkgs.nixlore.dev>
+In-Reply-To: <106008@nixpkgs.nixlore.dev>
+References: <106008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106034#issuecomment-857285997
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106008#issuecomment-860201614
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+Ping, what's keeping this from being merged? The systemd unit has been merged upstream, and the unstable channel has the latest version packaged.
