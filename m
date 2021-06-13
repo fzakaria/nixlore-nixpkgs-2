@@ -1,30 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] home-assistant: test buienradar component
-Date: Sun, 13 Jun 2021 19:40:38 +0000
-Message-ID: <126781.patch.5242e9adaaac@nixpkgs.nixlore.dev>
-In-Reply-To: <126781@nixpkgs.nixlore.dev>
-References: <126781@nixpkgs.nixlore.dev>
+Subject: Re: Cross-compiling SD card image for Rasperry Pi (armv6l) on `nixos-unstable` branch fails
+Date: Sun, 13 Jun 2021 19:47:09 +0000
+Message-ID: <126755.c860261027@nixpkgs.nixlore.dev>
+In-Reply-To: <126755@nixpkgs.nixlore.dev>
+References: <126755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126781/commits/5242e9adaaac2f15582d49aed4aef51cb28156bc
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126755#issuecomment-860261027
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Unrelated to cross-compiling AFAICT.
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index a6deea717568..2d11f5ad424f 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -311,6 +311,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "broadlink"
-     "brother"
-     "bsblan"
-+    "buienradar"
-     "caldav"
-     "calendar"
-     "camera"
+See https://github.com/NixOS/nixpkgs/pull/78430
+
+Since this change, the behaviour for kernel modules in initrd changed in a hugely breaking way, without any kind of strategy to work around the issue.
