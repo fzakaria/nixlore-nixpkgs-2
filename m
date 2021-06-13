@@ -1,31 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos-rebuild: Allow remote building when using flakes
-Date: Fri, 11 Jun 2021 17:08:42 +0000
-Message-ID: <119540.c859722517@nixpkgs.nixlore.dev>
-In-Reply-To: <119540@nixpkgs.nixlore.dev>
-References: <119540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/mattermost: add preferNixConfig option, plugin support, and tests
+Date: Sun, 13 Jun 2021 07:53:59 +0000
+Message-ID: <119200.rc650486131@nixpkgs.nixlore.dev>
+In-Reply-To: <119200.patch.ed433842ae4d@nixpkgs.nixlore.dev>
+References: <119200@nixpkgs.nixlore.dev> <119200.patch.ed433842ae4d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119540#issuecomment-859722517
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119200#discussion_r650486131
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This PR doesn't change behavior if host is not defined and a few people reported success with it, so let's merge it.
+> diff --git a/nixos/modules/services/web-apps/mattermost.nix b/nixos/modules/services/web-apps/mattermost.nix
+> @@ -6,23 +6,97 @@ let
+> [...]
+> +        ${postgresPackage}/bin/createdb \
+> +          --owner ${escapeShellArg localDatabaseUser} ${escapeShellArg localDatabaseName}
+> +      touch ${escapeShellArg "${statePath}/.db-created"}
+> +    fi
+> +  '';
+> +
+> +  mattermostPluginDerivations = with pkgs;
+> +    if cfg.plugins == null then null
 
-This wasn't correct because of the following lines:
-```
-if [ -z "$buildHost" -a -n "$targetHost" ]; then
-    buildHost="$targetHost"
-fi
-if [ "$targetHost" = localhost ]; then
-    targetHost=
-fi
-if [ "$buildHost" = localhost ]; then
-    buildHost=
-fi
-```
-A previous `nixos-rebuild --target-host remote.host --flake <flake>` would build the outputs locally, then nix-copy them over. New behavior would be instantiate the `.drv` and `nix copy` the entire `.drv` closure.
-
-The consequences was that 2000-4400 store paths would need be transferred instead of the previous 100-400 realised paths.
+how about making cfg.plugins default to an empty list so that you can get rid of the if condition all together?
