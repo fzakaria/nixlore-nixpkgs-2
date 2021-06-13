@@ -1,17 +1,20 @@
-From: "aquarial" <aquarial@users.noreply.github.com>
+From: "VergeDX" <VergeDX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redshift-plasma-applet: add patch for compatibility with redshift 1.12 update
-Date: Thu, 10 Jun 2021 07:10:43 +0000
-Message-ID: <101471.c858373510@nixpkgs.nixlore.dev>
-In-Reply-To: <101471@nixpkgs.nixlore.dev>
-References: <101471@nixpkgs.nixlore.dev>
+Subject: Re: Microsoft Edge Dev
+Date: Sun, 13 Jun 2021 04:27:50 +0000
+Message-ID: <101223.c860149350@nixpkgs.nixlore.dev>
+In-Reply-To: <101223@nixpkgs.nixlore.dev>
+References: <101223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/101471#issuecomment-858373510
-X-GitHub-Login: aquarial
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101223#issuecomment-860149350
+X-GitHub-Login: VergeDX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Confirmed this is still an issue after running `sudo nix-channel --update   &&   sudo nixos rebuild --switch`
-
-Rebased the pullrequest onto master. Still no upstream src version release so still have to inline the patch.
+In the latest version `93.0.910.5`, it says missing a shared library `libxshmfence.so.1`.
+After providing the correspond package `xlibs.libxshmfence`, it crash and here is log:
+```````log
+[0613/122436.368641:ERROR:process_memory_range.cc(75)] read out of range
+fish: Job 1, 'microsoft-edge-dev' terminated by signal SIGTRAP (Trace or breakpoint trap)
+```````
