@@ -1,27 +1,23 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagination: init at 3.6
-Date: Sun, 13 Jun 2021 17:34:07 +0000
-Message-ID: <126728.rc650555285@nixpkgs.nixlore.dev>
-In-Reply-To: <126728.rc650478344@nixpkgs.nixlore.dev>
-References: <126728@nixpkgs.nixlore.dev> <126728.rc650478344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.awesomeversion: 21.5.0 -> 21.6.0
+Date: Sun, 13 Jun 2021 17:36:16 +0000
+Message-ID: <126733.c860245848@nixpkgs.nixlore.dev>
+In-Reply-To: <126733@nixpkgs.nixlore.dev>
+References: <126733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126728#discussion_r650555285
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126733#issuecomment-860245848
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/imagination/default.nix b/pkgs/applications/video/imagination/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    substituteInPlace src/main-window.c --replace \
-> +      'gtk_icon_theme_load_icon(icon_theme,"sound", 20, 0, NULL)' \
-> +      'gtk_icon_theme_load_icon(icon_theme,"audio-x-generic", 20, 0, NULL)'
-> +  '';
-> +
-> +  preFixup = ''
-> +    gappsWrapperArgs+=(
-> +       --prefix PATH : "${lib.makeBinPath [ ffmpeg-full sox ]}"
+Result of `nixpkgs-review pr 126733` at 017b2d71 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Moved them there.
+  5 packages built successfully:
+
+- home-assistant
+- python38Packages.awesomeversion
+- python38Packages.pyhaversion
+- python39Packages.awesomeversion
+- python39Packages.pyhaversion
