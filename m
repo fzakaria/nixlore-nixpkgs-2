@@ -1,17 +1,20 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ambee: init at 0.2.1
-Date: Mon, 14 Jun 2021 18:56:05 +0000
-Message-ID: <126326.c860917222@nixpkgs.nixlore.dev>
-In-Reply-To: <126326@nixpkgs.nixlore.dev>
-References: <126326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wled: 0.4.4 -> 0.5.0
+Date: Mon, 14 Jun 2021 19:24:21 +0000
+Message-ID: <126319.c860933879@nixpkgs.nixlore.dev>
+In-Reply-To: <126319@nixpkgs.nixlore.dev>
+References: <126319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126326#issuecomment-860917222
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126319#issuecomment-860933879
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FYI, this thread has resulted in some pretty spirited discussion on [hackernews](https://news.ycombinator.com/item?id=27505277).
+Result of `nixpkgs-review pr 126319` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-We are aware of this. Thanks for the link anyway. :)
+  2 packages built:
+
+- python38Packages.wled
+- python39Packages.wled
