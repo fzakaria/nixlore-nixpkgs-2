@@ -1,17 +1,29 @@
-From: "sydneymeyer" <sydneymeyer@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: xrdp configuration cannot easily get access to xsession start scripts
-Date: Mon, 14 Jun 2021 01:42:02 +0000
-Message-ID: <126265.c860313962@nixpkgs.nixlore.dev>
-In-Reply-To: <126265@nixpkgs.nixlore.dev>
-References: <126265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cherrytree: 0.39.4 -> 0.99.37
+Date: Mon, 14 Jun 2021 01:43:52 +0000
+Message-ID: <126490.rc650609648@nixpkgs.nixlore.dev>
+In-Reply-To: <126490.patch.967beef69ff0@nixpkgs.nixlore.dev>
+References: <126490@nixpkgs.nixlore.dev> <126490.patch.967beef69ff0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126265#issuecomment-860313962
-X-GitHub-Login: sydneymeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126490#discussion_r650609648
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had similar errors in my logs and issues with gtk-apps after the upgrade to 21.05, although i use sway instead of gnome.
+> diff --git a/pkgs/development/libraries/gspell/default.nix b/pkgs/development/libraries/gspell/default.nix
+> @@ -23,18 +26,24 @@ stdenv.mkDerivation rec {
+> [...]
+> +
+>    nativeBuildInputs = [
+>      pkg-config
+>      vala
+>      gobject-introspection
+>      libxml2
+> +    autoreconfHook
+> +    gnome2.gtk-doc
 
-I do not fully understand what has happened here, but after much fiddling around, manually starting a dbus user session with `dbus-daemon --session --address=unix:path=$XDG_RUNTIME_DIR/bus` appears to have things started working again.
+```suggestion
+    gtk-doc
+```
