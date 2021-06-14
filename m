@@ -1,41 +1,39 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] drush: use fetchFromGitHub
-Date: Mon, 14 Jun 2021 22:18:07 +0000
-Message-ID: <126894.patch.2444eaed5641@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] wiggle: use fetchFromGitHub with pname and version
+Date: Mon, 14 Jun 2021 22:18:08 +0000
+Message-ID: <126894.patch.2588c8d4cdb2@nixpkgs.nixlore.dev>
 In-Reply-To: <126894@nixpkgs.nixlore.dev>
 References: <126894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126894/commits/2444eaed5641cca77c37b66f2fc6b8eb45957d46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126894/commits/2588c8d4cdb2c470d335b2a4c5dd55445e51e91e
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/drush/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/tools/wiggle/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/drush/default.nix b/pkgs/development/tools/misc/drush/default.nix
-index 70e7f42c5c22..2700e56b392b 100644
---- a/pkgs/development/tools/misc/drush/default.nix
-+++ b/pkgs/development/tools/misc/drush/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, php, which, makeWrapper, bash, coreutils, ncurses }:
-+{ lib, stdenv, fetchurl, fetchFromGitHub, php, which, makeWrapper, bash, coreutils, ncurses }:
+diff --git a/pkgs/development/tools/wiggle/default.nix b/pkgs/development/tools/wiggle/default.nix
+index 6d1622c5b864..2da789fdc603 100644
+--- a/pkgs/development/tools/wiggle/default.nix
++++ b/pkgs/development/tools/wiggle/default.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchFromGitHub, ncurses, groff }:
  
  stdenv.mkDerivation rec {
-   name = "drush-6.1.0";
-@@ -11,8 +11,10 @@ stdenv.mkDerivation rec {
-     platforms   = platforms.all;
+-  name = "wiggle";
++  pname = "wiggle";
+   version = "1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "neilbrown";
+     repo = "wiggle";
+     rev = "v${version}";
+-    sha256 = "sha256-rlHhYzP81lfblZvtZ1lhiq4iQ6WRpBYukoGqpVP+NKI=";
++    sha256 = "18ilzr9sbal1j8p1d94ilm1j5blac5cngvcvjpdmgmpw6diy2ldf";
    };
  
--  src = fetchurl {
--    url    = "https://github.com/drush-ops/drush/archive/6.1.0.tar.gz";
-+  src = fetchFromGitHub {
-+    owner = "drush-ops";
-+    repo  = pname;
-+    rev = version;
-     sha256 = "1jgnc4jjyapyn04iczvcz92ic0vq8d1w8xi55ismqyy5cxhqj6bp";
-   };
- 
+   buildInputs = [ ncurses groff ];
