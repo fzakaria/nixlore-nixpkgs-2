@@ -1,52 +1,39 @@
-From: "Olli Helenius" <liff@iki.fi>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/77] teams: add an argument for enabling rect-overlay
-Date: Mon, 14 Jun 2021 18:17:54 +0000
-Message-ID: <126862.patch.c878a8a47fdc@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/77] fancy-motd: unstable-2021-05-15 -> unstable-2021-05-20
+Date: Mon, 14 Jun 2021 18:17:55 +0000
+Message-ID: <126862.patch.8826285592e2@nixpkgs.nixlore.dev>
 In-Reply-To: <126862@nixpkgs.nixlore.dev>
 References: <126862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/c878a8a47fdc73302a8539c892446bae8ab05fb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/8826285592e2c2f7b0c62277e30e3063cfbef45a
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rect-overlay doesn’t work on non-composited window managers
-such as i3 but it’s not a problem for others. Make the choice
-available via an argument to the derivation.
-
-The setting defaults to `false` so that it works for a broader
-set of users.
-
-See also: #99279.
 ---
- .../networking/instant-messengers/teams/default.nix          | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/tools/system/fancy-motd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/teams/default.nix b/pkgs/applications/networking/instant-messengers/teams/default.nix
-index cd7efb7ad89c..6941322ad887 100644
---- a/pkgs/applications/networking/instant-messengers/teams/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/teams/default.nix
-@@ -12,7 +12,8 @@
- , coreutils
- , gawk
- , xdg-utils
--, systemd }:
-+, systemd
-+, enableRectOverlay ? false }:
+diff --git a/pkgs/tools/system/fancy-motd/default.nix b/pkgs/tools/system/fancy-motd/default.nix
+index 982dbcd2f5b1..ebfab8aac6f7 100644
+--- a/pkgs/tools/system/fancy-motd/default.nix
++++ b/pkgs/tools/system/fancy-motd/default.nix
+@@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "teams";
-@@ -57,9 +58,11 @@ stdenv.mkDerivation rec {
+   pname = "fancy-motd";
+-  version = "unstable-2021-05-15";
++  version = "unstable-2021-05-20";
  
-     ln -s $out/opt/teams/teams $out/bin/
+   src = fetchFromGitHub {
+     owner = "bcyran";
+     repo = pname;
+-    rev = "b25c1e7d76927d7f947a048d844dad4400de3598";
+-    sha256 = "05jazmijk3im1wl4nprkwmrq6bxhb3ah8syyqym109blajy72841";
++    rev = "57978bdfa31179783c51c6f33e47063ec8641205";
++    sha256 = "0bkgd86721jw81jvliw3rv4p52qpjynsxb6hn81divd068l56prg";
+   };
  
-+    ${lib.optionalString (!enableRectOverlay) ''
-     # Work-around screen sharing bug
-     # https://docs.microsoft.com/en-us/answers/questions/42095/sharing-screen-not-working-anymore-bug.html
-     rm $out/opt/teams/resources/app.asar.unpacked/node_modules/slimcore/bin/rect-overlay
-+    ''}
- 
-     runHook postInstall
-   '';
+   buildInputs = [ bc curl figlet fortune gawk iproute2 ];
