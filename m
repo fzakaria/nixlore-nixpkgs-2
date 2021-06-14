@@ -1,24 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "zeorin" <zeorin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.html-sanitizer: enable tests
-Date: Mon, 14 Jun 2021 09:34:43 +0000
-Message-ID: <126813.c860544132@nixpkgs.nixlore.dev>
-In-Reply-To: <126813@nixpkgs.nixlore.dev>
-References: <126813@nixpkgs.nixlore.dev>
+Subject: Re: firefox on nixos-21-05: Tabs immediatly crash
+Date: Mon, 14 Jun 2021 09:48:27 +0000
+Message-ID: <126602.c860552483@nixpkgs.nixlore.dev>
+In-Reply-To: <126602@nixpkgs.nixlore.dev>
+References: <126602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126813#issuecomment-860544132
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126602#issuecomment-860552483
+X-GitHub-Login: zeorin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126813` at df3964e8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I also have this issue. Here is a relevant crash report: https://crash-stats.mozilla.org/report/index/530c0129-ee63-4e73-817c-4700e0210603
 
-  1 package skipped due to time constraints:
-
-- mirage-im
-
-  2 packages built successfully:
-
-- python38Packages.html-sanitizer
-- python39Packages.html-sanitizer
+I have a Nvidia GTX 970. On my Intel graphics laptop there's no problem.
