@@ -1,54 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/77] python3Packages.fastjsonschema: 2.14.5 -> 2.15.1
-Date: Mon, 14 Jun 2021 18:18:08 +0000
-Message-ID: <126862.patch.3f4b38eb0398@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/77] radsecproxy: 1.8.2 -> 1.9.0
+Date: Mon, 14 Jun 2021 18:18:09 +0000
+Message-ID: <126862.patch.6bec6a789a15@nixpkgs.nixlore.dev>
 In-Reply-To: <126862@nixpkgs.nixlore.dev>
 References: <126862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/3f4b38eb0398995f662f0f88692bc1bc47a088f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/6bec6a789a151e2deb9cd4c6ef575ff7c99865f8
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes CVE-2021-32642.
+https://github.com/radsecproxy/radsecproxy/releases/tag/1.9.0
 ---
- pkgs/development/python-modules/fastjsonschema/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/radsecproxy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fastjsonschema/default.nix b/pkgs/development/python-modules/fastjsonschema/default.nix
-index 34eb0a158d97..6a6cc6ea8046 100644
---- a/pkgs/development/python-modules/fastjsonschema/default.nix
-+++ b/pkgs/development/python-modules/fastjsonschema/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/tools/networking/radsecproxy/default.nix b/pkgs/tools/networking/radsecproxy/default.nix
+index 1a7d895f8102..1c56d520b907 100644
+--- a/pkgs/tools/networking/radsecproxy/default.nix
++++ b/pkgs/tools/networking/radsecproxy/default.nix
+@@ -2,13 +2,13 @@
  
- buildPythonPackage rec {
-   pname = "fastjsonschema";
--  version = "2.14.5";
-+  version = "2.15.1";
+ stdenv.mkDerivation rec {
+   pname = "radsecproxy";
+-  version = "1.8.2";
++  version = "1.9.0";
  
-   disabled = pythonOlder "3.3";
- 
-@@ -17,19 +17,20 @@ buildPythonPackage rec {
-     repo = "python-fastjsonschema";
-     rev = "v${version}";
-     fetchSubmodules = true;
--    sha256 = "1hgzafswdw5zqrd8qhdxa43crzfy7lrlifdn90133a0h3psr7qs1";
-+    sha256 = "sha256-ltxFJ3V5/bckusspQ5o0F4reMoB4KpYWPHF8ZNXGqVQ=";
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = version;
+-    sha256 = "1g7q128cip1dac9jad58rd96afx4xz7x7vsiv0af8iyq2ivqvs2m";
++    sha256 = "0ppgnvmzk5j42zvz74mwaz6767lzf9vpl8y57w612fvqpg65g4bv";
    };
  
-   checkInputs = [ pytestCheckHook ];
-   dontUseSetuptoolsCheck = true;
-   disabledTests = [
-     "benchmark"
--
-     # these tests require network access
-     "remote ref"
-     "definitions"
-   ];
- 
-+  pythonImportsCheck = [ "fastjsonschema" ];
-+
-   meta = with lib; {
-     description = "Fast JSON schema validator for Python.";
-     homepage = "https://horejsek.github.io/python-fastjsonschema/";
+   nativeBuildInputs = [ autoreconfHook ];
