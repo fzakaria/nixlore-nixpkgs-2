@@ -1,19 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-compiling Nix to aarch64-darwin fails with infinite recursion
-Date: Mon, 14 Jun 2021 14:32:21 +0000
-Message-ID: <126829.c860733225@nixpkgs.nixlore.dev>
-In-Reply-To: <126829@nixpkgs.nixlore.dev>
-References: <126829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivial-builders: refactor writeTextFile to be overridable, fixes #126344
+Date: Mon, 14 Jun 2021 14:34:01 +0000
+Message-ID: <126758.c860734527@nixpkgs.nixlore.dev>
+In-Reply-To: <126758@nixpkgs.nixlore.dev>
+References: <126758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126829#issuecomment-860733225
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126758#issuecomment-860734527
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does seem like the usage of `callPackage` is what triggers the problem, i. e. this is a even more focused reproducer: 
-
-```nix
-pkgsCross.aarch64-darwin.buildPackages.callPackage ({ openssl }: openssl) { }
-```
+Yeah, I just figured I'd leave history until we are OK to merge and then I'll squash or force push or something.
