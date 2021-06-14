@@ -1,23 +1,29 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivial-builders: refactor writeTextFile to be overridable, fixes #126344
-Date: Mon, 14 Jun 2021 15:50:13 +0000
-Message-ID: <126758.r683070056@nixpkgs.nixlore.dev>
-In-Reply-To: <126758@nixpkgs.nixlore.dev>
-References: <126758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Adopt some chiptune (gnidorah's) packages
+Date: Mon, 14 Jun 2021 15:52:17 +0000
+Message-ID: <126599.rc651072143@nixpkgs.nixlore.dev>
+In-Reply-To: <126599.rc650874237@nixpkgs.nixlore.dev>
+References: <126599@nixpkgs.nixlore.dev> <126599.rc650874237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126758#pullrequestreview-683070056
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126599#discussion_r651072143
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/audio/uade123/default.nix b/pkgs/applications/audio/uade123/default.nix
+> @@ -1,25 +1,74 @@
+> [...]
+> +  ];
+>  
+>    enableParallelBuilding = true;
+> +
+>    hardeningDisable = [ "format" ];
+>  
+> +  postInstall = ''
+> +    wrapProgram $out/bin/mod2ogg2.sh \
 
-My main complaint is that the three changes are not really split up into multiple commits:
+I disagree. There is no rule that executables in bin must have no extension. In Nixpkgs alone there are thousands of scripts under bin that retain their extension. And no other big distro / package manager with an UADE package removes the extension from this script. Why would you want to introduce inconsistency?
 
-* Adding support for overriding the checkPhase
-* Adding support for disabling tests in `pkgs/tests/writers.nix`
-* Adding tests for `writeShellScript` overriding
-
-I think it'd be probably easier to add a new test under `pkgs/test` instead of shoehorning it into the `writers` tests since `writeShellScript` isn't even a `writer`. Apologies, I mixed that up before for some reason.
+I want to maintain this package, and I think the extension is fine. :)
