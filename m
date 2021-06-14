@@ -1,33 +1,41 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nss: 3.66 -> 3.67
-Date: Mon, 14 Jun 2021 15:20:10 +0000
-Message-ID: <126843@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nspr: 4.30 -> 4.31
+Date: Mon, 14 Jun 2021 15:20:11 +0000
+Message-ID: <126843.patch.4d17360d1706@nixpkgs.nixlore.dev>
+In-Reply-To: <126843@nixpkgs.nixlore.dev>
+References: <126843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126843/commits/4d17360d17062dfe0b6c7bfc4e942a71a5681161
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126843
-base-commit: dbed958bf2d43e9a2b8a0f5d64f23078bf7b8e59
+ pkgs/development/libraries/nspr/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/nspr/default.nix b/pkgs/development/libraries/nspr/default.nix
+index 159f343cf4de..91532b3771e1 100644
+--- a/pkgs/development/libraries/nspr/default.nix
++++ b/pkgs/development/libraries/nspr/default.nix
+@@ -2,15 +2,13 @@
+ , CoreServices ? null
+ , buildPackages }:
+ 
+-let version = "4.30"; in
+-
+-stdenv.mkDerivation {
++stdenv.mkDerivation rec {
+   pname = "nspr";
+-  inherit version;
++  version = "4.31";
+ 
+   src = fetchurl {
+     url = "mirror://mozilla/nspr/releases/v${version}/src/nspr-${version}.tar.gz";
+-    sha256 = "0fwivizfz88625lwv1ngxirnal7w9csq1q9i7m6dr14l83wdhk4d";
++    sha256 = "1j5b2m8cjlhnnv8sq34587avaagkqvh521w4f95miwgvsn3xlaap";
+   };
+ 
+   patches = [
