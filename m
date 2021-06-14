@@ -1,78 +1,35 @@
-From: =?utf-8?q?Milan_P=C3=A4ssler?= <milan@petabyte.dev>
+From: "witkamp" <witkamp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab: 13.12.3 -> 13.12.4
-Date: Mon, 14 Jun 2021 22:04:53 +0000
-Message-ID: <126892.patch.5c04139da22d@nixpkgs.nixlore.dev>
-In-Reply-To: <126892@nixpkgs.nixlore.dev>
-References: <126892@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] irony-server: fix darwin build
+Date: Mon, 14 Jun 2021 22:08:44 +0000
+Message-ID: <126893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126892/commits/5c04139da22d64f59b0f97a7672d875d82bdb7a5
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126893
+X-GitHub-Login: witkamp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://about.gitlab.com/releases/2021/06/14/gitlab-13-12-4-released/
----
- pkgs/applications/version-management/gitlab/data.json  | 10 +++++-----
- .../version-management/gitlab/gitaly/default.nix       |  4 ++--
- .../gitlab/gitlab-workhorse/default.nix                |  2 +-
- 3 files changed, 8 insertions(+), 8 deletions(-)
+###### Motivation for this change
+The build would fail to find "<string>".
 
-diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index d7e6261a9325..60596eee4a9e 100644
---- a/pkgs/applications/version-management/gitlab/data.json
-+++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -1,13 +1,13 @@
- {
--  "version": "13.12.3",
--  "repo_hash": "0kpdl1gwcxy13lwyl96nsia62wysrnxdygil6sz6s72hg0y2fsgr",
-+  "version": "13.12.4",
-+  "repo_hash": "1jp97vwwfnh3iqkh58y0zqcx6lsvqcpnxy8ipd4j9hbmag1jr36i",
-   "owner": "gitlab-org",
-   "repo": "gitlab",
--  "rev": "v13.12.3-ee",
-+  "rev": "v13.12.4-ee",
-   "passthru": {
--    "GITALY_SERVER_VERSION": "13.12.3",
-+    "GITALY_SERVER_VERSION": "13.12.4",
-     "GITLAB_PAGES_VERSION": "1.39.0",
-     "GITLAB_SHELL_VERSION": "13.18.0",
--    "GITLAB_WORKHORSE_VERSION": "13.12.3"
-+    "GITLAB_WORKHORSE_VERSION": "13.12.4"
-   }
- }
-diff --git a/pkgs/applications/version-management/gitlab/gitaly/default.nix b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-index 6276dd75eaf9..8f189338e613 100644
---- a/pkgs/applications/version-management/gitlab/gitaly/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitaly/default.nix
-@@ -21,14 +21,14 @@ let
-       };
-   };
- in buildGoModule rec {
--  version = "13.12.3";
-+  version = "13.12.4";
-   pname = "gitaly";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitaly";
-     rev = "v${version}";
--    sha256 = "sha256-qqLVYNCE8rKPBY5tj6AAoWcyIEtQZkO980NVPg0WO18=";
-+    sha256 = "sha256-5I06tzeOfVdtblgqI7neKBgwzXuU9hI/0V3gYEPMJJ0=";
-   };
- 
-   vendorSha256 = "sha256-drS0L0olEFHYJVC0VYwEZeNYa8fjwrfxlhrEQa4pqzY=";
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index e900a6522ebf..2eb1d14d0a45 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -5,7 +5,7 @@ in
- buildGoModule rec {
-   pname = "gitlab-workhorse";
- 
--  version = "13.12.3";
-+  version = "13.12.4";
- 
-   src = fetchFromGitLab {
-     owner = data.owner;
+###### Things done
+Removed explicit setting of the CMAKE_PREFIX_PATH.
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126893
+base-commit: 8db24dec5368ef35657bbca14f0a3baaeefb0f88
