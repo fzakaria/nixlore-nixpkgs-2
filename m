@@ -1,33 +1,25 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ambee: init at 0.2.1
-Date: Mon, 14 Jun 2021 20:39:47 +0000
-Message-ID: <126326.c860976756@nixpkgs.nixlore.dev>
-In-Reply-To: <126326@nixpkgs.nixlore.dev>
-References: <126326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.wled: 0.4.4 -> 0.5.0
+Date: Mon, 14 Jun 2021 21:00:12 +0000
+Message-ID: <126319.c860991736@nixpkgs.nixlore.dev>
+In-Reply-To: <126319@nixpkgs.nixlore.dev>
+References: <126319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126326#issuecomment-860976756
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126319#issuecomment-860991736
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel I've arrived somewhat late to the discussion, but I think it would be reasonable to weigh in here, because I'm home-assistant's (and coincidentally wled's) primary maintainer on nixpkgs these days.
+For my part: I'm sorry for the way I handled things too. I was attempting to consolidate discussion in a single place and avoid additional NixOS folks from piling on, but locking _all_ of the issues/PRs wasn't particularly helpful and really only served the purpose of shutting frenck out of the discussion (and people continued to pile on anyway); I should have left at least one of the issues open.
 
-The community consensus seems to be that we really want to keep these packages around, as dropping some of them will unnecessarily break user experiences, which I hope is also not in your interest. I'll also hope we can get to a cordial outcome despite our differences of opinion.
+(to @frenck : thanks for your contributions to Home Assistant, and to open source software in general; you're clearly a very talented software developer and we're very grateful for all your efforts in the home automation space and elsewhere)
 
-It is true that a lot of components to this day remain unsupported due to missing packages. This is due to the immense number of dependencies home-assistant relies on - but we are certainly catching up.
+> > We are working on this and because of the amount of packages we won't be done for a while. Users of home-assistant on NixOS need to be aware of this and watch their logs closely.
+> 
+> This is part of the issue I have with the way it is distributed by this project. It gives the user the idea of running Home Assistant, however, at this point, it is known not to be a full Home Assistant and the end-user may run into surprises. In the end, they will knock on the door of Home Assistant and the integration maintainers.
 
-We also run a significant number of tests for the components where we have all dependencies packaged up. We invest a reasonable amount of time to debug failing tests and make sure things work within our environment.
+I was wondering about this: it turns out at the moment I _think_ NixOS HA installs are reported as being HA Core, which is not correct since we don't meet the criteria in https://github.com/home-assistant/architecture/blob/master/adr/0016-home-assistant-core.md (we're not in a venv, we're using the distro-provided Python packages). We should figure out if we can set up HA in some way to explicitly mark it as unsupported by upstream (possibly by forcing https://github.com/home-assistant/core/blob/dev/homeassistant/helpers/system_info.py#L41 to set installation_type to "NixOS Distribution: Unsupported by Home Assistant"?)
 
-We have rarely asked upstream for support, knowing full well that NixOS is a special snowflake with regard to how everything gets composed. But please recognize that this is the place where we collaborate to bring home-assistant together with our philosophy on how system administration should work. 
-
-We take great care when updating home-assistant and its leaf packages, and the index you found is created by tooling that also compares versions of packaged and expected dependencies, so it is somewhat unlikely that we'll ship home-assistant with an outdated dependency.
-
-I also firmly believe that our community is well aware of how we compose home-assistant, so that it runs on NixOS, that they also will be highly aware when breaking changes occur, that they might be our fault.
-
-I'd be happy to more clearly make our users aware, that our distribution is not supported upstream and that issues should first and foremost be directed to us, if that unburdens your project. It was certainly not our intention to sour the relationship with our upstreams.
-
-I hope that puts all technical misunderstandings to rest and we can move on.
-
-Martin Weinelt
+I think @mweinelt was looking at making our documentation more explicit as well that installations through NixOS configurations are unsupported by upstream as well, and should be considered an "unofficial method" per https://github.com/home-assistant/architecture/blob/master/adr/0012-define-supported-installation-method.md, but some in-product note would be useful too.
