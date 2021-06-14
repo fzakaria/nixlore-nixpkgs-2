@@ -1,50 +1,35 @@
-From: "papojari" <papojari-git.ovoid@aleeas.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iosevka-nerdfont: init at 2.1.0
-Date: Mon, 14 Jun 2021 19:20:46 +0000
-Message-ID: <126871.patch.6a57c2e9ea40@nixpkgs.nixlore.dev>
-In-Reply-To: <126871@nixpkgs.nixlore.dev>
-References: <126871@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] mautrix-telegram: 0.9.0 -> 0.10.0
+Date: Mon, 14 Jun 2021 19:21:09 +0000
+Message-ID: <126872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126871/commits/6a57c2e9ea40099cfa9ca30c908ae49b2705ae4f
-X-GitHub-Login: auroraanna
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126872
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/iosevka-nerdfont/default.nix | 25 ++++++++++++++++++++
- 1 file changed, 25 insertions(+)
- create mode 100644 pkgs/data/fonts/iosevka-nerdfont/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/iosevka-nerdfont/default.nix b/pkgs/data/fonts/iosevka-nerdfont/default.nix
-new file mode 100644
-index 000000000000..fb7557debf60
---- /dev/null
-+++ b/pkgs/data/fonts/iosevka-nerdfont/default.nix
-@@ -0,0 +1,25 @@
-+{ lib, stdenv, fetchFromGitHub }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "iosevka-nerdfont";
-+  version = "2021-04-25";
-+
-+  src = fetchFromGitHub {
-+    owner = "ryanoasis";
-+    repo = "nerd-fonts";
-+    rev = "2d218ec31e98c959a368fb9bba45c0ee52103c87";
-+    sha256 = "18m0w5kwlidp5p5pfa06d0jr2kfqcbcs9223k0bs25sgigqikac5";
-+  };
-+
-+  installPhase = ''
-+    mkdir -p $out/share/fonts/truetype
-+    cp $src/*.ttf $out/share/fonts/truetype
-+  '';
-+
-+  meta = with lib; {
-+    description = "Iosevka Nerd Font";
-+    homepage = "https://github.com/ryanoasis/nerd-fonts";
-+    license = licenses.mit;
-+    platforms = platforms.all;
-+  };
-+}
+ChangeLog: https://github.com/tulir/mautrix-telegram/releases/tag/v0.10.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126872
+base-commit: 5a2945b6edea312ec746d5994e681be99b4db070
