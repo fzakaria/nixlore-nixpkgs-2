@@ -1,21 +1,23 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.cstruct-async: init 6.0.0
-Date: Mon, 14 Jun 2021 01:49:03 +0000
-Message-ID: <126116.rc650610557@nixpkgs.nixlore.dev>
-In-Reply-To: <126116.patch.058a2b0dec27@nixpkgs.nixlore.dev>
-References: <126116@nixpkgs.nixlore.dev> <126116.patch.058a2b0dec27@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cherrytree: 0.39.4 -> 0.99.37
+Date: Mon, 14 Jun 2021 01:49:23 +0000
+Message-ID: <126490.rc650610621@nixpkgs.nixlore.dev>
+In-Reply-To: <126490.patch.967beef69ff0@nixpkgs.nixlore.dev>
+References: <126490@nixpkgs.nixlore.dev> <126490.patch.967beef69ff0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126116#discussion_r650610557
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126490#discussion_r650610621
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/cstruct/async.nix b/pkgs/development/ocaml-modules/cstruct/async.nix
-> @@ -0,0 +1,11 @@
-> +{ lib, buildDunePackage, cstruct, async }:
+> diff --git a/pkgs/development/libraries/gspell/default.nix b/pkgs/development/libraries/gspell/default.nix
+> @@ -23,18 +26,24 @@ stdenv.mkDerivation rec {
+>      sha256 = "1pdb4gbjrs8mk6r0ipw5vxyvzav1wvkjq46kiq53r3nyznfpdfyw";
+>    };
+>  
+> +  patches = [
+> +    ./0001-Darwin-build-fix.patch
 
-```suggestion
-{ lib, buildDunePackage, cstruct, async_unix }:
-```
+Could you please try submitting the patch upstream?
