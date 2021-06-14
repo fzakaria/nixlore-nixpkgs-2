@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.notify-py: hardcode paths to aplay and notify-send
-Date: Mon, 14 Jun 2021 11:16:09 +0000
-Message-ID: <126478.merged.1623669369@nixpkgs.nixlore.dev>
-In-Reply-To: <126478@nixpkgs.nixlore.dev>
-References: <126478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Move CompCert into coqPackages.
+Date: Mon, 14 Jun 2021 11:24:40 +0000
+Message-ID: <126214.c860609119@nixpkgs.nixlore.dev>
+In-Reply-To: <126214@nixpkgs.nixlore.dev>
+References: <126214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126478
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126214#issuecomment-860609119
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9d925bd41ecf64c3bc46c51cc2d74a90c0323be.
+For the record, I tested the build of CompCert 3.9 locally and the build of CompCert 3.7 + VST was tested on the coq-nix-toolbox CI. So I think this PR is ready to merge.
