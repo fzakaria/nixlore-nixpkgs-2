@@ -1,15 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "alsoijw" <alsoijw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openssl: fix Darwin cross infinite recursion
-Date: Mon, 14 Jun 2021 17:06:41 +0000
-Message-ID: <126844.c860845277@nixpkgs.nixlore.dev>
-In-Reply-To: <126844@nixpkgs.nixlore.dev>
-References: <126844@nixpkgs.nixlore.dev>
+Subject: Re: AMD random video crash
+Date: Mon, 14 Jun 2021 17:20:58 +0000
+Message-ID: <126771.c860855611@nixpkgs.nixlore.dev>
+In-Reply-To: <126771@nixpkgs.nixlore.dev>
+References: <126771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126844#issuecomment-860845277
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126771#issuecomment-860855611
+X-GitHub-Login: alsoijw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #126852 for `release-21.05`.
+Also, immediately after creating the bug report, I rebooted and chose gnome on wayland. It is not affected by this error.
