@@ -1,23 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backport action: run only when the label starts with 'backport'
-Date: Mon, 14 Jun 2021 12:26:32 +0000
-Message-ID: <126825.rc650900364@nixpkgs.nixlore.dev>
-In-Reply-To: <126825.patch.527686e7611b@nixpkgs.nixlore.dev>
-References: <126825@nixpkgs.nixlore.dev> <126825.patch.527686e7611b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gbsplay: 2016-12-17 -> 0.0.94
+Date: Mon, 14 Jun 2021 12:26:40 +0000
+Message-ID: <126752.merged.1623673600@nixpkgs.nixlore.dev>
+In-Reply-To: <126752@nixpkgs.nixlore.dev>
+References: <126752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126825#discussion_r650900364
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126752
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
-> @@ -5,7 +5,7 @@ on:
->  jobs:
->    backport:
->      name: Backport Pull Request
-> -    if: github.repository_owner == 'NixOS' && github.event.pull_request.merged == true
-> +    if: github.repository_owner == 'NixOS' && github.event.pull_request.merged == true && (github.event_name != 'labeled' || startsWith('backport', github.event.label.name))
-
-Shouldn't it also be triggered by a merge event?
+Merged into master as d4acb6b9bf62478e845ef6219a7b2e47c2489445.
