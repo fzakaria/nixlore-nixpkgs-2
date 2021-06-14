@@ -1,17 +1,15 @@
-From: "erikarvstedt" <erikarvstedt@users.noreply.github.com>
+From: "wakira" <wakira@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] paperless-ng: init at 1.4.5
-Date: Sun, 13 Jun 2021 20:44:34 +0000
-Message-ID: <123046.r682443622@nixpkgs.nixlore.dev>
-In-Reply-To: <123046@nixpkgs.nixlore.dev>
-References: <123046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/pam: prioritize safer auth methods over fingerprints
+Date: Mon, 14 Jun 2021 02:17:59 +0000
+Message-ID: <122674.c860323090@nixpkgs.nixlore.dev>
+In-Reply-To: <122674@nixpkgs.nixlore.dev>
+References: <122674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123046#pullrequestreview-682443622
-X-GitHub-Login: erikarvstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122674#issuecomment-860323090
+X-GitHub-Login: wakira
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: erikarvstedt <erikarvstedt@users.noreply.github.com>
+@SuperSandro2000 Can you merge this PR? Other reviewers seem to be unresponsive
