@@ -1,33 +1,49 @@
-From: "m1cr0man" <m1cr0man@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: ACME renew fails if there is a local DNS server configured as the system resolver
-Date: Sun, 13 Jun 2021 11:07:14 +0000
-Message-ID: <106862.c860192745@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jun 2021 02:01:09 +0000
+Message-ID: <106862.c860318681@nixpkgs.nixlore.dev>
 In-Reply-To: <106862@nixpkgs.nixlore.dev>
 References: <106862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106862#issuecomment-860192745
-X-GitHub-Login: m1cr0man
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106862#issuecomment-860318681
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > You would need to add the dependencies to each renewal service instead.
-> 
-> Do you know what's the best way (nix expression) to do that programmatically?
+Seems to work!
 
-Sorry - I thought I had replied already!
-
-Yeah you can do this quite easily with a bit of mapping. Put this in a file e.g. `acme-dns-fix.nix` and add it to the imports in configuration.nix:
+I added `mkIf config.services.bind.enable` to make it conditional on whether bind is enabled:
 
 ```nix
-{ config, lib, ... }:
 {
-  systemd.services = let
-    dependency = ["bind.service"];
-  in lib.mapAttrs' (name: _: lib.nameValuePair "acme-${name}" {
-    requires = dependency;
-    after = dependency;
-  }) config.security.acme.certs;
+  # Module that fixes LetsEncrypt renewals failing in a startup race with `bind`.
+  # From: https://github.com/NixOS/nixpkgs/issues/106862#issuecomment-860192745
+  acmeBindRaceFixModule = { config, lib, ... }: lib.mkIf config.services.bind.enable {
+    systemd.services =
+      let
+        dependency = [ "bind.service" ];
+      in
+        lib.mapAttrs'
+          (name: _: lib.nameValuePair "acme-${name}" {
+            requires = dependency;
+            after = dependency;
+          })
+          config.security.acme.certs;
+  };
+```
+
+and then using it:
+
+```nix
+{
+  imports = [
+    acmeBindRaceFixModule
+  ];
 }
 ```
+
+The race and errors are gone that way.
+
+@m1cr0man Should we just do that by default in the ACME modules, for all name server modules in nixpkgs?
