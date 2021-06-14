@@ -1,36 +1,39 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python3Packages.mautrix: 0.8.17 -> 0.9.4
-Date: Mon, 14 Jun 2021 19:21:11 +0000
-Message-ID: <126872.patch.09fdfddd952d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] mautrix-telegram: 0.9.0 -> 0.10.0
+Date: Mon, 14 Jun 2021 19:21:12 +0000
+Message-ID: <126872.patch.3babea2a8a3d@nixpkgs.nixlore.dev>
 In-Reply-To: <126872@nixpkgs.nixlore.dev>
 References: <126872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126872/commits/09fdfddd952dfb909d46612ea0ee0f95017f397a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126872/commits/3babea2a8a3d01d360d24c08cf24848687117b2e
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mautrix/default.nix | 4 ++--
+ pkgs/servers/mautrix-telegram/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
-index 6a6e35367331..6989ecac0ec6 100644
---- a/pkgs/development/python-modules/mautrix/default.nix
-+++ b/pkgs/development/python-modules/mautrix/default.nix
-@@ -4,11 +4,11 @@
+diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
+index 6c1d22c8f7e9..f54657db38f8 100644
+--- a/pkgs/servers/mautrix-telegram/default.nix
++++ b/pkgs/servers/mautrix-telegram/default.nix
+@@ -21,14 +21,14 @@ let
  
- buildPythonPackage rec {
-   pname = "mautrix";
--  version = "0.8.17";
-+  version = "0.9.4";
+ in python.pkgs.buildPythonPackage rec {
+   pname = "mautrix-telegram";
+-  version = "0.9.0";
++  version = "0.10.0";
+   disabled = python.pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "9a15a8e39f9d0b36c91dfe0f5dd1efc8752cc1d317057840a3dbffd6ee90e068";
-+    sha256 = "sha256-FDXddvSikrLDNP8Llyv2tqAGwNAo8B7b1NPmVfyzq3s=";
+   src = fetchFromGitHub {
+     owner = "tulir";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1543ljjl3jg3ayid7ifi4bamqh4gq85pmlbs3m8i7phjbbm7g9dn";
++    sha256 = "sha256-lLVKD+/pKqs8oWBdyL+R1lk22LqQOC9nbMlxhCK39xA=";
    };
  
-   propagatedBuildInputs = [
+   patches = [ ./0001-Re-add-entrypoint.patch ./0002-Don-t-depend-on-pytest-runner.patch ];
