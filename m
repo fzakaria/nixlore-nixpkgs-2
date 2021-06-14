@@ -1,39 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "musfay" <musfay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.aisleriot: 3.22.16 -> 3.22.17
-Date: Mon, 14 Jun 2021 17:02:49 +0000
-Message-ID: <126850.patch.3a584a580e35@nixpkgs.nixlore.dev>
-In-Reply-To: <126850@nixpkgs.nixlore.dev>
-References: <126850@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] xfce.xfce4-settings: 4.16.1 -> 4.16.2
+Date: Mon, 14 Jun 2021 17:03:32 +0000
+Message-ID: <126851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126850/commits/3a584a580e35b440e874c9d4e6b75d601d7514bd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126851
+X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/gnome/games/aisleriot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Version bump
 
-diff --git a/pkgs/desktops/gnome/games/aisleriot/default.nix b/pkgs/desktops/gnome/games/aisleriot/default.nix
-index bdd7c9cc1a32..18bfea263f94 100644
---- a/pkgs/desktops/gnome/games/aisleriot/default.nix
-+++ b/pkgs/desktops/gnome/games/aisleriot/default.nix
-@@ -19,14 +19,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aisleriot";
--  version = "3.22.16";
-+  version = "3.22.17";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "GNOME";
-     repo = pname;
-     rev = version;
--    sha256 = "0arjnm5kgnb4pir53hlm94iym80d0srs256sm2hwhwwc5fr1w79i";
-+    sha256 = "sha256-14z/EdEz1XFDrQZlpoeHW73G187XuZX/uQXp+bAUsmI=";
-   };
- 
-   nativeBuildInputs = [
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+cc @romildo for review
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126851
+base-commit: 9de8d634a80b4cc89fabe1670bc3edc320ad1cb2
