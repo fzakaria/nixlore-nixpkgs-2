@@ -1,12 +1,12 @@
 From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] mjolnir: init at 1.1.20, nixos/mjolnir: init, nixos/pantalaimon: init
-Date: Mon, 14 Jun 2021 15:14:15 +0000
-Message-ID: <123896.rc651040706@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jun 2021 15:15:25 +0000
+Message-ID: <123896.rc651041787@nixpkgs.nixlore.dev>
 In-Reply-To: <123896.patch.87ef832e49f9@nixpkgs.nixlore.dev>
 References: <123896@nixpkgs.nixlore.dev> <123896.patch.87ef832e49f9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123896#discussion_r651040706
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123896#discussion_r651041787
 X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/matrix/mjolnir.nix b/nixos/modules/services/matrix/mjolnir.nix
 > @@ -0,0 +1,239 @@
-> [...]
-> +    let
-> +      yqEvalStr = concatImapStringsSep " * " (pos: _: "select(fileIndex == ${toString (pos - 1)})") configFiles;
-> +      yqEvalArgs = concatStringsSep " " configFiles;
-> +    in
-> +    ''
-> +      # mjolnir will try to load a config from "./config/default.yaml" in the working directory
-> +      # -> let's place the generated config there
-> +      mkdir -p ${cfg.dataPath}/config
+> +{ config, lib, pkgs, ... }:
 
-It looks like the mjolnir config is created with some somewhat generous permissions:
-
+The service is in a restart loop by default when connecting to an EMS hosted Matrix:
 ```
-[root@kif:~]# stat /var/lib/mjolnir/config/default.yaml
-  File: /var/lib/mjolnir/config/default.yaml
-  Size: 6550      	Blocks: 10         IO Block: 6656   regular file
-Device: 1bh/27d	Inode: 49088       Links: 1
-Access: (0644/-rw-r--r--)  Uid: (  990/ mjolnir)   Gid: (  989/ mjolnir)
-Access: 2021-06-14 15:07:38.557290877 +0000
-Modify: 2021-06-14 15:12:39.376004070 +0000
-Change: 2021-06-14 15:12:39.376004070 +0000
- Birth: -
-
+Jun 14 15:14:45 kif systemd[1]: Started mjolnir - a moderation tool for Matrix.
+Jun 14 15:14:45 kif mjolnir[22947]: Mon, 14 Jun 2021 15:14:45 GMT [INFO] [index] Starting bot...
+Jun 14 15:14:46 kif mjolnir[22947]: Mon, 14 Jun 2021 15:14:46 GMT [INFO] [index] Resolving protected rooms...
+Jun 14 15:14:46 kif mjolnir[22947]: Mon, 14 Jun 2021 15:14:46 GMT [INFO] [index] Resolving management room...
+Jun 14 15:14:47 kif mjolnir[22947]: Mon, 14 Jun 2021 15:14:47 GMT [ERROR] [MatrixHttpClient (REQ-4)] {
+Jun 14 15:14:47 kif mjolnir[22947]:   consent_uri: 'https://xxx.ems.host/_matrix/consent?u=xxx&h=xxx',
+Jun 14 15:14:47 kif mjolnir[22947]:   errcode: 'M_CONSENT_NOT_GIVEN',
+Jun 14 15:14:47 kif mjolnir[22947]:   error: 'To continue using this homeserver you must review and agree to our terms and conditions at https://xxx.ems.host/_matrix/consent?u=xxx&h=xxx.'
+Jun 14 15:14:47 kif mjolnir[22947]: }
+Jun 14 15:14:47 kif mjolnir[22947]: (node:22947) UnhandledPromiseRejectionWarning: #<IncomingMessage>
+Jun 14 15:14:47 kif mjolnir[22947]: (node:22947) UnhandledPromiseRejectionWarning: Unhandled promise rejection. This error originated either by throwing inside of an async function without a catch block, or by rejecting a promise which was not handled with .catch(). To terminate the node process on unhandled promise rejection, use the CLI flag `--unhandled-rejections=strict` (see https://nodejs.org/api/cli.html#cli_unhandled_rejections_mode). (rejection id: 1)
+Jun 14 15:14:47 kif mjolnir[22947]: (node:22947) [DEP0018] DeprecationWarning: Unhandled promise rejections are deprecated. In the future, promise rejections that are not handled will terminate the Node.js process with a non-zero exit code.
+Jun 14 15:14:47 kif systemd[1]: mjolnir.service: Succeeded.
+Jun 14 15:14:47 kif systemd[1]: mjolnir.service: Consumed 495ms CPU time, received 3.1K IP traffic, sent 1.9K IP traffic.
 ```
-
-however an unprivileged user can't access it due to the parent directory:
-
-```
-[root@kif:~]# stat /var/lib/mjolnir/
-  File: /var/lib/mjolnir/
-  Size: 4         	Blocks: 1          IO Block: 131072 directory
-Device: 1bh/27d	Inode: 264677      Links: 3
-Access: (0700/drwx------)  Uid: (  990/ mjolnir)   Gid: (  989/ mjolnir)
-Access: 2021-06-14 15:07:38.538291044 +0000
-Modify: 2021-06-14 15:12:02.775251291 +0000
-Change: 2021-06-14 15:12:02.775251291 +0000
- Birth: -
-```
-
-but I wonder if we should drop the umask anyway.
+I'm a bit surprised it is "Succeeded" instead of failed here, but perhaps this is a bug in mjolnir?
