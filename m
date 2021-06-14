@@ -1,38 +1,60 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/77] python3Packages.aio-geojson-nsw-rfs-incidents: 0.3 -> 0.4
-Date: Mon, 14 Jun 2021 18:18:23 +0000
-Message-ID: <126862.patch.d97fa35f9464@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/77] google-fonts: unstable-2021-01-19 -> unstable-2021-06-12
+Date: Mon, 14 Jun 2021 18:18:24 +0000
+Message-ID: <126862.patch.77a7b33804df@nixpkgs.nixlore.dev>
 In-Reply-To: <126862@nixpkgs.nixlore.dev>
 References: <126862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/d97fa35f946476a13ed4d59f62c354baf73b3c88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/77a7b33804dffbdaa1d513351d865b0c6942abed
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also move to `stdenvNoCC` to reduce rebuilds
 ---
- .../python-modules/aio-geojson-nsw-rfs-incidents/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/data/fonts/google-fonts/default.nix | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix b/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
-index 845f0fec8cde..792f91bc7f11 100644
---- a/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
-+++ b/pkgs/development/python-modules/aio-geojson-nsw-rfs-incidents/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/data/fonts/google-fonts/default.nix b/pkgs/data/fonts/google-fonts/default.nix
+index 210902a0e71e..9689fddd3913 100644
+--- a/pkgs/data/fonts/google-fonts/default.nix
++++ b/pkgs/data/fonts/google-fonts/default.nix
+@@ -1,22 +1,18 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub }:
++{ lib, stdenvNoCC, fetchFromGitHub }:
  
- buildPythonPackage rec {
-   pname = "aio-geojson-nsw-rfs-incidents";
--  version = "0.3";
-+  version = "0.4";
+-stdenv.mkDerivation {
++stdenvNoCC.mkDerivation {
+   pname = "google-fonts";
+-  version = "unstable-2021-01-19";
++  version = "unstable-2021-06-12";
+ 
+   outputs = [ "out" "adobeBlank" ];
  
    src = fetchFromGitHub {
-     owner = "exxamalte";
-     repo = "python-aio-geojson-nsw-rfs-incidents";
-     rev = "v${version}";
--    sha256 = "0g7a5sbp1y4shhsik924zssa2n7ima6p2zk1l890y66lyc168vws";
-+    sha256 = "sha256-o9tuoJ7VZ6bg0rYeRWClKxdbxxj6wPgkSF7ZdOfmJew=";
+     owner = "google";
+     repo = "fonts";
+-    rev = "a3a831f0fe44cd58465c6937ea06873728f2ba0d";
+-    sha256 = "19abx2bj7mkysv2ihr43m3kpyf6kv6v2qjlm1skxc82rb72xqhix";
++    rev = "370c795d7e5f9b02db9a793c2779e2c8f94c6adc";
++    sha256 = "sha256-XKjxmupY2KuefCtKZMXWaba1TnNwdYM/P0xGXOtBGmM=";
    };
  
-   propagatedBuildInputs = [
+-  phases = [ "unpackPhase" "patchPhase" "installPhase" ];
+-
+   patchPhase = ''
+     # These directories need to be removed because they contain
+     # older or duplicate versions of fonts also present in other
+@@ -33,6 +29,8 @@ stdenv.mkDerivation {
+     fi
+   '';
+ 
++  dontBuild = true;
++
+   installPhase = ''
+     adobeBlankDest=$adobeBlank/share/fonts/truetype
+     install -m 444 -Dt $adobeBlankDest ofl/adobeblank/AdobeBlank-Regular.ttf
