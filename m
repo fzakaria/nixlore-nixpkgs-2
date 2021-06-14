@@ -1,27 +1,27 @@
-From: "deviant" <deviant@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] obs-studio: add plugin wrapper
-Date: Mon, 14 Jun 2021 14:35:12 +0000
-Message-ID: <125308.rc651005025@nixpkgs.nixlore.dev>
-In-Reply-To: <125308.rc650920030@nixpkgs.nixlore.dev>
-References: <125308@nixpkgs.nixlore.dev> <125308.rc650920030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux-testing: update to latest 5.13-rc6
+Date: Mon, 14 Jun 2021 16:40:10 +0000
+Message-ID: <125082.rc651107752@nixpkgs.nixlore.dev>
+In-Reply-To: <125082.patch.6d33412d6d76@nixpkgs.nixlore.dev>
+References: <125082@nixpkgs.nixlore.dev> <125082.patch.6d33412d6d76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125308#discussion_r651005025
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125082#discussion_r651107752
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/obs-studio/plugins/wlrobs.nix b/pkgs/applications/video/obs-studio/plugins/wlrobs.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/pkgs/os-specific/linux/kernel/linux-testing.nix b/pkgs/os-specific/linux/kernel/linux-testing.nix
+> @@ -3,15 +3,15 @@
 > [...]
-> +  nativeBuildInputs = [ meson pkg-config ninja ];
-> +  buildInputs = [ wayland obs-studio libX11 ];
-> +
-> +  meta = with lib; {
-> +    description = "An obs-studio plugin that allows you to screen capture on wlroots based wayland compositors";
-> +    homepage = "https://hg.sr.ht/~scoopta/wlrobs";
-> +    maintainers = with maintainers; [ grahamc V ];
-> +    license = licenses.gpl3;
+>  
+>    # modDirVersion needs to be x.y.z, will always add .0
+>    modDirVersion = if (modDirVersionArg == null) then builtins.replaceStrings ["-"] [".0-"] version else modDirVersionArg;
+>  
+>    src = fetchurl {
+>      url = "https://git.kernel.org/torvalds/t/linux-${version}.tar.gz";
+> -    sha256 = "0w0zk2byimdbcvn8myqaq0ab6lyd43493fnkv9a1407dimpxb03d";
+> +    sha256 = "sha256-PunFd6tOsmrsPItp2QX4TEVxHnvvi1BMSwWio/DTlMU=";
 
-[GPL-3.0+](https://hg.sr.ht/~scoopta/wlrobs/browse/src/main.c?rev=4184a4a8ea7dc054c993efa16007f3a75b2c6f51#L7)
+Not sure, if we are allowed to use prefixed hashes in `nixpkgs` yet. @SuperSandro2000 might know.
