@@ -1,17 +1,35 @@
-From: "neumantm" <neumantm@users.noreply.github.com>
+From: "wizeman" <wizeman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox on nixos-21-05: Tabs immediatly crash
-Date: Mon, 14 Jun 2021 13:38:11 +0000
-Message-ID: <126602.c860691940@nixpkgs.nixlore.dev>
-In-Reply-To: <126602@nixpkgs.nixlore.dev>
-References: <126602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] kyotocabinet: 1.2.76 -> 1.2.79
+Date: Mon, 14 Jun 2021 13:45:23 +0000
+Message-ID: <126836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126602#issuecomment-860691940
-X-GitHub-Login: neumantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126836
+X-GitHub-Login: wizeman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have a Nvidia GTX 970. On my Intel graphics laptop there's no problem.
+###### Motivation for this change
 
-Interestingly it happens on my laptop with Intel graphics  (Intel HD Graphics 520)
+Also clarify license and fix download URL and homepage.
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126836
+base-commit: 7823c13074517cd2ce8d2e11bb53e444d504783e
