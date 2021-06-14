@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pennae" <pennae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [WIP] vscode-extensions: support multiple extension registries
-Date: Sat, 12 Jun 2021 19:11:47 +0000
-Message-ID: <121583.c860096583@nixpkgs.nixlore.dev>
-In-Reply-To: <121583@nixpkgs.nixlore.dev>
-References: <121583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mosquitto: fix escaping, types, allow multiple listeners
+Date: Mon, 14 Jun 2021 08:29:32 +0000
+Message-ID: <121888.c860496189@nixpkgs.nixlore.dev>
+In-Reply-To: <121888@nixpkgs.nixlore.dev>
+References: <121888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121583#issuecomment-860096583
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121888#issuecomment-860496189
+X-GitHub-Login: pennae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @SuperSandro2000 Any preferences on paths and naming here?
-
-Not really right now. I am a vscode user but I don't use it on NixOS (yet).
+@peterhoeg heya, it's totally fine if you don't have the time to review! if that is so, is there someone else who could take that over?
