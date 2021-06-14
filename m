@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] gurobi: 8.1.0 -> 9.1.2
-Date: Mon, 14 Jun 2021 14:58:33 +0000
-Message-ID: <120525.r683020628@nixpkgs.nixlore.dev>
-In-Reply-To: <120525@nixpkgs.nixlore.dev>
-References: <120525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvmce: 21.0.0 -> 21.2.0
+Date: Mon, 14 Jun 2021 16:43:33 +0000
+Message-ID: <120072.c860830124@nixpkgs.nixlore.dev>
+In-Reply-To: <120072@nixpkgs.nixlore.dev>
+References: <120072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120525#pullrequestreview-683020628
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120072#issuecomment-860830124
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@thiagokokada I'm having issues on the current graalvmce derivation arch, we need to remove the macos support on graalvmce8, but this derivation uses a generic approach, we need to think in a better way to organize that
