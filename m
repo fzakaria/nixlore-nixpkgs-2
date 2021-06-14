@@ -1,30 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] home-assistant: test xbox component
-Date: Mon, 14 Jun 2021 18:56:15 +0000
-Message-ID: <126868.patch.2e0b0761f19b@nixpkgs.nixlore.dev>
-In-Reply-To: <126868@nixpkgs.nixlore.dev>
-References: <126868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssl: fix Darwin cross infinite recursion
+Date: Mon, 14 Jun 2021 18:56:51 +0000
+Message-ID: <126844.c860917677@nixpkgs.nixlore.dev>
+In-Reply-To: <126844@nixpkgs.nixlore.dev>
+References: <126844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126868/commits/2e0b0761f19b329a2147b046b6ac90fe0e020bec
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126844#issuecomment-860917677
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+For the record, I think we need to solve this differently. I fear that this workaround which only tackles one specific case may not be enough in the long run. I'll try to have a look at the new trace tomorrow and see if I can come up with anything.
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 551ab4dedf64..b1cc7faa627b 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -677,6 +677,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "worldclock"
-     "wsdot"
-     "wunderground"
-+    "xbox"
-     "xiaomi"
-     "xiaomi_aqara"
-     "xiaomi_miio"
+I think at the very least we should keep #126829 (with a modified title) open for now.
