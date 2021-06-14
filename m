@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Kha" <Kha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: .xprofile is being sourced twice
-Date: Mon, 14 Jun 2021 11:17:48 +0000
-Message-ID: <119513.c860605280@nixpkgs.nixlore.dev>
-In-Reply-To: <119513@nixpkgs.nixlore.dev>
-References: <119513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ccache: 4.2 -> 4.2.1
+Date: Mon, 14 Jun 2021 20:51:28 +0000
+Message-ID: <119176.c860983337@nixpkgs.nixlore.dev>
+In-Reply-To: <119176@nixpkgs.nixlore.dev>
+References: <119176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119513#issuecomment-860605280
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119176#issuecomment-860983337
+X-GitHub-Login: Kha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/xprofile-being-sourced-twice-after-updating-to-21-05/13619/1
+@kira-bruneau It looks like test.modules started failing again on macOS on Hydra some while ago: https://hydra.nixos.org/build/144701939/nixlog/1
+Do you know if it's the same error message as before?
