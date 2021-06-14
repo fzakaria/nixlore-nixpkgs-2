@@ -1,23 +1,18 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencv: update cuda_opt_flow.patch
-Date: Mon, 14 Jun 2021 05:51:51 +0000
-Message-ID: <126632.r682533355@nixpkgs.nixlore.dev>
-In-Reply-To: <126632@nixpkgs.nixlore.dev>
-References: <126632@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.05] opencv: update cuda_opt_flow.patch
+Date: Mon, 14 Jun 2021 05:55:19 +0000
+Message-ID: <126811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126632#pullrequestreview-682533355
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126811
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+# Description
+Backport of #126632 to `release-21.05`.
 
-LGTM
-
-Result of nixpkgs-review pr 126632 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- nvidia-optical-flow-sdk
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126811
+base-commit: 162c4e4e16205589b27fdd42540754fdc7f84f0b
