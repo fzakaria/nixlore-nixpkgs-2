@@ -1,37 +1,36 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python3Packages.telethon: 1.17.5 -> 1.21.1
-Date: Mon, 14 Jun 2021 19:21:10 +0000
-Message-ID: <126872.patch.8dd7ef84dd83@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python3Packages.mautrix: 0.8.17 -> 0.9.4
+Date: Mon, 14 Jun 2021 19:21:11 +0000
+Message-ID: <126872.patch.09fdfddd952d@nixpkgs.nixlore.dev>
 In-Reply-To: <126872@nixpkgs.nixlore.dev>
 References: <126872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126872/commits/8dd7ef84dd83de37319a59da1fe614cf03741d93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126872/commits/09fdfddd952dfb909d46612ea0ee0f95017f397a
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/telethon/default.nix | 4 ++--
+ pkgs/development/python-modules/mautrix/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/telethon/default.nix b/pkgs/development/python-modules/telethon/default.nix
-index dbf0f26c3a3f..041b102ce348 100644
---- a/pkgs/development/python-modules/telethon/default.nix
-+++ b/pkgs/development/python-modules/telethon/default.nix
-@@ -2,12 +2,12 @@
+diff --git a/pkgs/development/python-modules/mautrix/default.nix b/pkgs/development/python-modules/mautrix/default.nix
+index 6a6e35367331..6989ecac0ec6 100644
+--- a/pkgs/development/python-modules/mautrix/default.nix
++++ b/pkgs/development/python-modules/mautrix/default.nix
+@@ -4,11 +4,11 @@
  
  buildPythonPackage rec {
-   pname = "telethon";
--  version = "1.17.5";
-+  version = "1.21.1";
+   pname = "mautrix";
+-  version = "0.8.17";
++  version = "0.9.4";
  
    src = fetchPypi {
-     inherit version;
-     pname = "Telethon";
--    sha256 = "1v1rgr030z8s1ldv5lm1811znyd568c22pmlrzzf3ls972xk514m";
-+    sha256 = "sha256-mTyDfvdFrd+XKifXv7oM5Riihj0aUOBzclW3ZNI+DvI=";
+     inherit pname version;
+-    sha256 = "9a15a8e39f9d0b36c91dfe0f5dd1efc8752cc1d317057840a3dbffd6ee90e068";
++    sha256 = "sha256-FDXddvSikrLDNP8Llyv2tqAGwNAo8B7b1NPmVfyzq3s=";
    };
  
-   patchPhase = ''
+   propagatedBuildInputs = [
