@@ -1,18 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] backport: symfony-cli
-Date: Mon, 14 Jun 2021 12:30:25 +0000
-Message-ID: <126654.r682850856@nixpkgs.nixlore.dev>
-In-Reply-To: <126654@nixpkgs.nixlore.dev>
-References: <126654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] markdown-anki-decks: init at 1.0.0
+Date: Mon, 14 Jun 2021 12:31:15 +0000
+Message-ID: <126782.rc650903627@nixpkgs.nixlore.dev>
+In-Reply-To: <126782.patch.9bc2a2e2651b@nixpkgs.nixlore.dev>
+References: <126782@nixpkgs.nixlore.dev> <126782.patch.9bc2a2e2651b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126654#pullrequestreview-682850856
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126782#discussion_r650903627
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/misc/markdown-anki-decks/default.nix b/pkgs/tools/misc/markdown-anki-decks/default.nix
+> @@ -0,0 +1,46 @@
+> +{
+> +  lib,
+> +  python3,
+> +}:
 
-I noticed that you did not cherry-pick the commits with the ``-x`` flag.
-Please follow https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#backporting-changes when backporting changes.
+```suggestion
+{ lib
+, python3
+}:
+```
