@@ -1,33 +1,37 @@
-From: "ElXreno" <ElXreno@users.noreply.github.com>
+From: "ElXreno" <elxreno@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hashcat: 6.2.1 -> 6.2.2
-Date: Mon, 14 Jun 2021 10:42:21 +0000
-Message-ID: <126820@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hashcat: 6.2.1 -> 6.2.2
+Date: Mon, 14 Jun 2021 10:42:22 +0000
+Message-ID: <126820.patch.96547db5e784@nixpkgs.nixlore.dev>
+In-Reply-To: <126820@nixpkgs.nixlore.dev>
+References: <126820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126820
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126820/commits/96547db5e784e38c5c22c411774383ac846b205b
 X-GitHub-Login: ElXreno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Change-Id: I3aa4d98b448b1a046cdcc103011c58a1a67c23de
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126820
-base-commit: 8e3e137e249ca5205f9c5d07ab227e3106bab86a
+ pkgs/tools/security/hashcat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/security/hashcat/default.nix b/pkgs/tools/security/hashcat/default.nix
+index f3e618354210..3f38493d752c 100644
+--- a/pkgs/tools/security/hashcat/default.nix
++++ b/pkgs/tools/security/hashcat/default.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname   = "hashcat";
+-  version = "6.2.1";
++  version = "6.2.2";
+ 
+   src = fetchurl {
+     url = "https://hashcat.net/files/hashcat-${version}.tar.gz";
+-    sha256 = "sha256-SZTp7o7wUIgdXHmGsrlaOr8hFPeeTbqiilN/jirVyTs=";
++    sha256 = "0xbs3i5g2w8h5031jwgm13algs3f721k12fghnwfzi05fmzw8d0f";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
