@@ -1,54 +1,35 @@
 From: "mtreca" <maxime.treca@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] sumo: 1.8.0 -> 1.9.2
-Date: Mon, 14 Jun 2021 19:53:18 +0000
-Message-ID: <126878.patch.66ca618b3366@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] maintainers: update mtreca
+Date: Mon, 14 Jun 2021 19:53:19 +0000
+Message-ID: <126878.patch.6beaa711035c@nixpkgs.nixlore.dev>
 In-Reply-To: <126878@nixpkgs.nixlore.dev>
 References: <126878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126878/commits/66ca618b336643e6d593c1dd1bf57ce653c6b5d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126878/commits/6beaa711035c6fec6842d2f65320e9dc4f3b85c4
 X-GitHub-Login: mtreca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/networking/sumo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ maintainers/maintainer-list.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/science/networking/sumo/default.nix b/pkgs/applications/science/networking/sumo/default.nix
-index af252da04f81..9cdf576b9c68 100644
---- a/pkgs/applications/science/networking/sumo/default.nix
-+++ b/pkgs/applications/science/networking/sumo/default.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sumo";
--  version = "1.8.0";
-+  version = "1.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "eclipse";
-     repo = "sumo";
-     rev = "v${lib.replaceStrings ["."] ["_"] version}";
--    sha256 = "1w9im1zz8xnkdwmv4v11kn1xcqm889268g1fw4y2s9f6shi41mxx";
-+    sha256 = "0zpd331vy1kfi4hfiszv3m8wl4m0wdfr3zzza200kkaakw5hjxhs";
-     fetchSubmodules = true;
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b55f2d16bfc8..1226812e7edc 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7102,10 +7102,10 @@
+     name = "Marko Poikonen";
    };
- 
-@@ -33,7 +33,6 @@ stdenv.mkDerivation rec {
-     jdk
-     libGL
-     libGLU
--    libX11
-     libjpeg
-     libpng
-     libtiff
-@@ -44,6 +43,7 @@ stdenv.mkDerivation rec {
-     zlib
-     python3
-   ] ++ (with xorg; [
-+    libX11
-     libXcursor
-     libXext
-     libXfixes
+   mtreca = {
+-    email = "maxime@treca.dev";
+-    name = "Maxime Tréca";
++    email = "maxime.treca@gmail.com";
+     github = "mtreca";
+     githubId = 16440823;
++    name = "Maxime Tréca";
+   };
+   mtreskin = {
+     email = "zerthurd@gmail.com";
