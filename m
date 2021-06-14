@@ -1,27 +1,33 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/gnome: document GIO modules
-Date: Mon, 14 Jun 2021 20:15:22 +0000
-Message-ID: <126591.rc651246635@nixpkgs.nixlore.dev>
-In-Reply-To: <126591.rc651155401@nixpkgs.nixlore.dev>
-References: <126591@nixpkgs.nixlore.dev> <126591.rc651155401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rpg-cli: 0.4.0 -> 0.4.1
+Date: Mon, 14 Jun 2021 20:15:24 +0000
+Message-ID: <126884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126591#discussion_r651246635
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126884
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/gnome.section.md b/doc/languages-frameworks/gnome.section.md
-> @@ -8,12 +8,30 @@ Programs in the GNOME universe are written in various languages but they all use
-> [...]
-> +GLib’s [GIO](https://developer.gnome.org/gio/stable/ch01.html) library supports several [extension points](https://developer.gnome.org/gio/stable/extending-gio.html). Notably, they allow:
-> +
-> +* implementing settings backends (already [mentioned](#ssec-gnome-settings))
-> +* adding TLS support
-> +* proxy settings
-> +* virtual file systems
-> +
-> +The modules are typically installed to `lib/gio/modules/` directory of a package and you need to add them to `GIO_EXTRA_MODULES` if you need any of those features.
+###### Motivation for this change
 
-I tend to omit the outputs since it is already complicated enough and it would have to be `${!outputLib}`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126884
+base-commit: 8a362be5fee28b7081fe2c0a37a6b0c53498a4ae
