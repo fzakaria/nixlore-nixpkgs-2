@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ocamlPackages.cairo2: refactor
-Date: Mon, 14 Jun 2021 05:09:18 +0000
-Message-ID: <126431.c860366331@nixpkgs.nixlore.dev>
-In-Reply-To: <126431@nixpkgs.nixlore.dev>
-References: <126431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] [21.05] Staging next
+Date: Mon, 14 Jun 2021 05:52:46 +0000
+Message-ID: <126251.c860387576@nixpkgs.nixlore.dev>
+In-Reply-To: <126251@nixpkgs.nixlore.dev>
+References: <126251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126431#issuecomment-860366331
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126251#issuecomment-860387576
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have closed this PR to save reviewers time. It is not very relevant.
+I don't think that is needed.  Typically the phase of jobset just discovering builds already in cache is quite fast.  EDIT: it seemed (mostly?) done when I first posted this comment already.
