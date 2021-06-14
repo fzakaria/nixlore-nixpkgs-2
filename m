@@ -1,74 +1,39 @@
-From: "figsoda" <figsoda@pm.me>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/77] stylua: init at 0.8.1
-Date: Mon, 14 Jun 2021 18:18:15 +0000
-Message-ID: <126862.patch.c3218e1ff702@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/77] python3Packages.androidtv: 0.0.59 -> 0.0.60
+Date: Mon, 14 Jun 2021 18:18:16 +0000
+Message-ID: <126862.patch.0874136de685@nixpkgs.nixlore.dev>
 In-Reply-To: <126862@nixpkgs.nixlore.dev>
 References: <126862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/c3218e1ff70242566acd4e08b992d6a26b823bd7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/0874136de6854112c7d8b3e3de979482e7252f28
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/stylua/default.nix | 35 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/tools/stylua/default.nix
+ pkgs/development/python-modules/androidtv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/stylua/default.nix b/pkgs/development/tools/stylua/default.nix
-new file mode 100644
-index 000000000000..56c57483ddc5
---- /dev/null
-+++ b/pkgs/development/tools/stylua/default.nix
-@@ -0,0 +1,35 @@
-+{ fetchFromGitHub
-+, lib
-+, rustPlatform
-+, stdenvNoCC
-+, lua52Support ? true
-+, luauSupport ? false
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "stylua";
-+  version = "0.8.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "johnnymorganz";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0gjm9pvwfbwhd49pm5sw5plwhlhvbfkms44h67zgvy7xzqv8h3dw";
-+  };
-+
-+  cargoSha256 = "117m78naldp6yvwcccvsrbnx6x6287cvq0saa06pmiqv1rqm50m3";
-+
-+  cargoBuildFlags = lib.optionals lua52Support [ "--features" "lua52" ]
-+    ++ lib.optionals luauSupport [ "--features" "luau" ];
-+
-+  # test_standard fails on darwin
-+  doCheck = !stdenvNoCC.isDarwin;
-+
-+  meta = with lib; {
-+    description = "An opinionated Lua code formatter";
-+    homepage = "https://github.com/johnnymorganz/stylua";
-+    changelog = "https://github.com/johnnymorganz/stylua/blob/v${version}/CHANGELOG.md";
-+    license = licenses.mpl20;
-+    maintainers = with maintainers; [ figsoda ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 453c4758ae4e..e0d49336a3e5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14002,6 +14002,8 @@ in
+diff --git a/pkgs/development/python-modules/androidtv/default.nix b/pkgs/development/python-modules/androidtv/default.nix
+index 02edcea42efd..e49f4ba53fe5 100644
+--- a/pkgs/development/python-modules/androidtv/default.nix
++++ b/pkgs/development/python-modules/androidtv/default.nix
+@@ -11,14 +11,14 @@
  
-   strace = callPackage ../development/tools/misc/strace { };
+ buildPythonPackage rec {
+   pname = "androidtv";
+-  version = "0.0.59";
++  version = "0.0.60";
  
-+  stylua = callPackage ../development/tools/stylua { };
-+
-   summon = callPackage ../development/tools/summon { };
+   # pypi does not contain tests, using github sources instead
+   src = fetchFromGitHub {
+     owner = "JeffLIrion";
+     repo = "python-androidtv";
+     rev = "v${version}";
+-    sha256 = "sha256-QuKWOo+QMBpVJglwvaSMbKKYMN/MW31E7BgIMchESG8=";
++    sha256 = "sha256-GWCiRxZ6pHrcVkOKNGxSK8lUD0RohtED8czXIWUoVaM=";
+   };
  
-   svlint = callPackage ../development/tools/analysis/svlint { };
+   propagatedBuildInputs = [ adb-shell pure-python-adb ]
