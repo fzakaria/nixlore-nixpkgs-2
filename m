@@ -1,25 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pyatag: init at 0.3.5.3
-Date: Mon, 14 Jun 2021 06:05:43 +0000
-Message-ID: <126793.r682538886@nixpkgs.nixlore.dev>
-In-Reply-To: <126793@nixpkgs.nixlore.dev>
-References: <126793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.coolbear.systemd-unit-file: init at 1.0.6
+Date: Mon, 14 Jun 2021 06:08:00 +0000
+Message-ID: <126780.c860399493@nixpkgs.nixlore.dev>
+In-Reply-To: <126780@nixpkgs.nixlore.dev>
+References: <126780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126793#pullrequestreview-682538886
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126780#issuecomment-860399493
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 126793 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- home-assistant
-- python38Packages.pyatag
-- python39Packages.pyatag
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Result of `nixpkgs-review pr 126780` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
