@@ -1,78 +1,54 @@
-From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/77] pythonPackages.pyathena: init at 2.3.0
-Date: Mon, 14 Jun 2021 18:18:07 +0000
-Message-ID: <126862.patch.7c02bd1fae16@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/77] python3Packages.fastjsonschema: 2.14.5 -> 2.15.1
+Date: Mon, 14 Jun 2021 18:18:08 +0000
+Message-ID: <126862.patch.3f4b38eb0398@nixpkgs.nixlore.dev>
 In-Reply-To: <126862@nixpkgs.nixlore.dev>
 References: <126862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/7c02bd1fae16824d208d81ba4461f5d5d0ea8537
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/3f4b38eb0398995f662f0f88692bc1bc47a088f9
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyathena/default.nix       | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 41 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyathena/default.nix
+ pkgs/development/python-modules/fastjsonschema/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyathena/default.nix b/pkgs/development/python-modules/pyathena/default.nix
-new file mode 100644
-index 000000000000..c7a8599a048a
---- /dev/null
-+++ b/pkgs/development/python-modules/pyathena/default.nix
-@@ -0,0 +1,39 @@
-+{ lib
-+, buildPythonPackage
-+, fetchPypi
-+, sqlalchemy
-+, boto3
-+, botocore
-+, pandas
-+, tenacity
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pyathena";
-+  version = "2.3.0";
-+
-+  src = fetchPypi {
-+    pname = "PyAthena";
-+    inherit version;
-+    sha256 = "08fl653yayvqi991zvcai5ifcxwy9ip6xh0cr3lbimggjnjgwsl5";
-+  };
-+
-+  # Nearly all tests depend on a working AWS Athena instance,
-+  # therefore deactivating them.
-+  # https://github.com/laughingman7743/PyAthena/#testing
-+  doCheck = false;
-+
-+  propagatedBuildInputs = [
-+    boto3
-+    botocore
-+    pandas
-+    tenacity
-+  ];
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/laughingman7743/PyAthena/";
-+    license = licenses.mit;
-+    description = "Python DB API 2.0 (PEP 249) client for Amazon Athena";
-+    maintainers = with maintainers; [ turion ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0e284963befd..69a09baaef56 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5494,6 +5494,8 @@ in {
+diff --git a/pkgs/development/python-modules/fastjsonschema/default.nix b/pkgs/development/python-modules/fastjsonschema/default.nix
+index 34eb0a158d97..6a6cc6ea8046 100644
+--- a/pkgs/development/python-modules/fastjsonschema/default.nix
++++ b/pkgs/development/python-modules/fastjsonschema/default.nix
+@@ -8,7 +8,7 @@
  
-   pyasn1-modules = callPackage ../development/python-modules/pyasn1-modules { };
+ buildPythonPackage rec {
+   pname = "fastjsonschema";
+-  version = "2.14.5";
++  version = "2.15.1";
  
-+  pyathena = callPackage ../development/python-modules/pyathena { };
+   disabled = pythonOlder "3.3";
+ 
+@@ -17,19 +17,20 @@ buildPythonPackage rec {
+     repo = "python-fastjsonschema";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    sha256 = "1hgzafswdw5zqrd8qhdxa43crzfy7lrlifdn90133a0h3psr7qs1";
++    sha256 = "sha256-ltxFJ3V5/bckusspQ5o0F4reMoB4KpYWPHF8ZNXGqVQ=";
+   };
+ 
+   checkInputs = [ pytestCheckHook ];
+   dontUseSetuptoolsCheck = true;
+   disabledTests = [
+     "benchmark"
+-
+     # these tests require network access
+     "remote ref"
+     "definitions"
+   ];
+ 
++  pythonImportsCheck = [ "fastjsonschema" ];
 +
-   pyatmo = callPackage ../development/python-modules/pyatmo { };
- 
-   pyatspi = callPackage ../development/python-modules/pyatspi { };
+   meta = with lib; {
+     description = "Fast JSON schema validator for Python.";
+     homepage = "https://horejsek.github.io/python-fastjsonschema/";
