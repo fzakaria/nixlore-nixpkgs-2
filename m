@@ -1,15 +1,15 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux-testing: update to latest 5.13-rc6
-Date: Mon, 14 Jun 2021 16:40:44 +0000
-Message-ID: <125082.r683129551@nixpkgs.nixlore.dev>
-In-Reply-To: <125082@nixpkgs.nixlore.dev>
-References: <125082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux_xanmod: 5.12.8 -> 5.12.10
+Date: Mon, 14 Jun 2021 17:40:09 +0000
+Message-ID: <125553.merged.1623692409@nixpkgs.nixlore.dev>
+In-Reply-To: <125553@nixpkgs.nixlore.dev>
+References: <125553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125082#pullrequestreview-683129551
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125553
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-otherwise looks good to me!
+Merged into master as 80819f182e58aa5e7b357bd4301d8d028c835610.
