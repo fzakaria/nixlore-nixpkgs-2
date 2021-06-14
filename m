@@ -1,18 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/mattermost: add preferNixConfig option, plugin support, and tests
-Date: Sun, 13 Jun 2021 07:57:18 +0000
-Message-ID: <119200.c860170156@nixpkgs.nixlore.dev>
-In-Reply-To: <119200@nixpkgs.nixlore.dev>
-References: <119200@nixpkgs.nixlore.dev>
+Subject: Re: .xprofile is being sourced twice
+Date: Mon, 14 Jun 2021 11:17:48 +0000
+Message-ID: <119513.c860605280@nixpkgs.nixlore.dev>
+In-Reply-To: <119513@nixpkgs.nixlore.dev>
+References: <119513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119200#issuecomment-860170156
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119513#issuecomment-860605280
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Generally looks good. I have one tiny nit.
-On a separate note a couple of things (optional, just if you are interested)
-- mattermost hasn't been updated in a while.
-- There is a PR to split it into a server and the webapp. (just in case you have particular knowledge about mattermost and are interested). https://github.com/NixOS/nixpkgs/pull/126629
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/xprofile-being-sourced-twice-after-updating-to-21-05/13619/1
