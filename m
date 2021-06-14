@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: add `interfaceName` option
-Date: Mon, 14 Jun 2021 09:25:08 +0000
-Message-ID: <125731.merged.1623662708@nixpkgs.nixlore.dev>
-In-Reply-To: <125731@nixpkgs.nixlore.dev>
-References: <125731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ocamlPackages.pprint: 20171003 -> 20200410
+Date: Mon, 14 Jun 2021 11:36:44 +0000
+Message-ID: <125894.c860615687@nixpkgs.nixlore.dev>
+In-Reply-To: <125894@nixpkgs.nixlore.dev>
+References: <125894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125731
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125894#issuecomment-860615687
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 799cdbd8342c5ad3adbede25caf6d544c56f019b.
+The fix looks worse than the problem, IMO.
