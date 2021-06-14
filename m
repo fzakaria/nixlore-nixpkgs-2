@@ -1,21 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.androidtv: 0.0.59 -> 0.0.60
-Date: Mon, 14 Jun 2021 10:06:56 +0000
-Message-ID: <126815.c860564632@nixpkgs.nixlore.dev>
-In-Reply-To: <126815@nixpkgs.nixlore.dev>
-References: <126815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aemet-opendata: init at 0.2.1
+Date: Mon, 14 Jun 2021 10:08:54 +0000
+Message-ID: <126796.r682735538@nixpkgs.nixlore.dev>
+In-Reply-To: <126796@nixpkgs.nixlore.dev>
+References: <126796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126815#issuecomment-860564632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126796#pullrequestreview-682735538
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126815` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+- [x] package path fits guidelines
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] `meta.description` is set and fits guidelines
+- [x] `meta.license` fits upstream license
+- [x] `meta.maintainers` is set
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/126796#issuecomment-860311273)
+- [x] all depending packages build
+- [x] tested on x86_64
 
-- home-assistant
-- python38Packages.androidtv
-- python39Packages.androidtv
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
