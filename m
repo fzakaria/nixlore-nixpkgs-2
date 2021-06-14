@@ -1,24 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive: allow substitutes for texlive packages
-Date: Mon, 14 Jun 2021 06:05:43 +0000
-Message-ID: <126458.rc650668096@nixpkgs.nixlore.dev>
-In-Reply-To: <126458.rc650337355@nixpkgs.nixlore.dev>
-References: <126458@nixpkgs.nixlore.dev> <126458.rc650337355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/26] [21.05] Staging next
+Date: Mon, 14 Jun 2021 06:08:18 +0000
+Message-ID: <126251.c860399658@nixpkgs.nixlore.dev>
+In-Reply-To: <126251@nixpkgs.nixlore.dev>
+References: <126251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126458#discussion_r650668096
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126251#issuecomment-860399658
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-> @@ -121,36 +121,31 @@ let
->        src = fetchurl { inherit urls sha512; };
->  
->        passthru = {
-> -        inherit pname tlType version;
-> -      } // lib.optionalAttrs (sha512 != "") { inherit src; };
-> +        inherit pname src tlType version;
+> I don't think that is needed. Typically the phase of jobset just discovering builds already in cache is quite fast. EDIT: it seemed (mostly?) done when I first posted this comment already.
 
-I am also not sure if tarballs.nixos.org even serves tarballs for sha512 hashes, it might not.
+staging-next-21.05 shares haven't been dialed back from stabilizing the release. Most jobsets have <1000 shares, staging-next-21.05 has 20M https://hydra.nixos.org/jobset/nixpkgs/staging-next-21.05#tabs-configuration
