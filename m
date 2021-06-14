@@ -1,34 +1,36 @@
-From: "Vonfry" <Vonfry@users.noreply.github.com>
+From: "adisbladis" <adisbladis@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] emacsPackages.nongnuPackages: init
-Date: Mon, 14 Jun 2021 03:48:27 +0000
-Message-ID: <126807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] emacs2nix: Bump emacs2nix
+Date: Mon, 14 Jun 2021 03:48:28 +0000
+Message-ID: <126807.patch.5194fc4d541a@nixpkgs.nixlore.dev>
+In-Reply-To: <126807@nixpkgs.nixlore.dev>
+References: <126807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126807/commits/5194fc4d541abeae91cef11f9b3d4198707fb58d
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add nongnu elpa packages. Related: ttuegel/emacs2nix#59
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126807
-base-commit: ef9be9288ba44656f5b9b9f0f64ff50dcfd3f1c2
+ .../applications/editors/emacs/elisp-packages/emacs2nix.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix b/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix
+index 5d4c438bce90..c2ea756a06ea 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix
+@@ -2,10 +2,10 @@ let
+   pkgs = import ../../../../.. { };
+ 
+   src = pkgs.fetchgit {
+-    url = "https://github.com/ttuegel/emacs2nix.git";
++    url = "https://github.com/nix-community/emacs2nix.git";
+     fetchSubmodules = true;
+-    rev = "860da04ca91cbb69c9b881a54248d16bdaaf9923";
+-    sha256 = "1r3xmyk9rfgx7ln69dk8mgbnh3awcalm3r1c5ia2shlsrymvv1df";
++    rev = "703b144eeb490e87133c777f82e198b4e515c312";
++    sha256 = "sha256-YBbRh/Cb8u9+Pn6/Bc0atI6knKVjr8jiTGgFkD2FNGI=";
+   };
+ in
+ pkgs.mkShell {
