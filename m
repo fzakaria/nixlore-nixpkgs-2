@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.html-sanitizer: enable tests
-Date: Mon, 14 Jun 2021 11:52:08 +0000
-Message-ID: <126813.merged.1623671528@nixpkgs.nixlore.dev>
-In-Reply-To: <126813@nixpkgs.nixlore.dev>
-References: <126813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Adopt some chiptune (gnidorah's) packages
+Date: Mon, 14 Jun 2021 11:52:19 +0000
+Message-ID: <126599.rc650878326@nixpkgs.nixlore.dev>
+In-Reply-To: <126599.rc650873376@nixpkgs.nixlore.dev>
+References: <126599@nixpkgs.nixlore.dev> <126599.rc650873376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126813
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126599#discussion_r650878326
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 701624a3744c3b82e2512ebd3855820bb3670366.
+> diff --git a/pkgs/tools/audio/opl3bankeditor/common.nix b/pkgs/tools/audio/opl3bankeditor/common.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "Wohlstand";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    inherit sha256;
+> +  };
+> +
+> +  prePatch = ''
+
+Yes, I got line ending related problems without this. I think I saw another derivation doing this as well.
