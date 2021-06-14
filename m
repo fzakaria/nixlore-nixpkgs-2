@@ -1,15 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thefuck: 3.30 -> 3.31
-Date: Mon, 14 Jun 2021 18:49:23 +0000
-Message-ID: <126854.merged.1623696563@nixpkgs.nixlore.dev>
-In-Reply-To: <126854@nixpkgs.nixlore.dev>
-References: <126854@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.05] texlive: allow substitutes for texlive packages
+Date: Mon, 14 Jun 2021 18:52:06 +0000
+Message-ID: <126866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126854
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126866
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcf0bd04d80c6a2d1ae230cbd2dc06a1d770d7e4.
+# Description
+Backport of #126458 to `release-21.05`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126866
+base-commit: 32d2d1309427269763a24f530fcacdc2ca06e528
