@@ -1,27 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "amaxine" <amaxine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivial-builders: refactor writeTextFile to be overridable, fixes #126344
-Date: Mon, 14 Jun 2021 15:40:59 +0000
-Message-ID: <126758.rc651063153@nixpkgs.nixlore.dev>
-In-Reply-To: <126758.r683070056@nixpkgs.nixlore.dev>
-References: <126758@nixpkgs.nixlore.dev> <126758.r683070056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ell: 0.40 -> 0.41, iwd: 1.14 -> 1.15
+Date: Mon, 14 Jun 2021 15:43:06 +0000
+Message-ID: <126766.c860788487@nixpkgs.nixlore.dev>
+In-Reply-To: <126766@nixpkgs.nixlore.dev>
+References: <126766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126758#discussion_r651063153
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126766#issuecomment-860788487
+X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/writers/test.nix b/pkgs/build-support/writers/test.nix
-> @@ -192,13 +229,25 @@ let
->        fi
->      '';
->  
-> +  enabledTest = name: test:
-> +    let enabled = if builtins.hasAttr name enabledTests
-> +                    then builtins.getAttr name enabledTests
-> +                    else false;
-
-```suggestion
-    let enabled = enabledTests."${name}" or false;
-```
+@Ma27 I haven't managed to reproduce that, so I don't really know what I can do about it... :)
