@@ -1,34 +1,32 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Simon Thoby" <git@nightmared.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] nixos/transmission: add the web UI files to apparmor allowed paths
-Date: Mon, 14 Jun 2021 20:28:40 +0000
-Message-ID: <126886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/services/torrent/transmission.nix: add the web UI files to apparmor allowed paths
+Date: Mon, 14 Jun 2021 20:28:41 +0000
+Message-ID: <126886.patch.9d0a88e91fb3@nixpkgs.nixlore.dev>
+In-Reply-To: <126886@nixpkgs.nixlore.dev>
+References: <126886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126886/commits/9d0a88e91fb35c73055275a7aa0c42a07e1176f4
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport https://github.com/NixOS/nixpkgs/pull/124179, to unbreak using apparmor.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit f02264af8244de928c9c72bba3bbd35d2ccb0de4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126886
-base-commit: 32d2d1309427269763a24f530fcacdc2ca06e528
+ pkgs/applications/networking/p2p/transmission/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/applications/networking/p2p/transmission/default.nix b/pkgs/applications/networking/p2p/transmission/default.nix
+index cfccff689fe0..1efa9ec76da7 100644
+--- a/pkgs/applications/networking/p2p/transmission/default.nix
++++ b/pkgs/applications/networking/p2p/transmission/default.nix
+@@ -98,6 +98,8 @@ in stdenv.mkDerivation {
+       rwk /tmp/tr_session_id_*,
+       r /run/systemd/resolve/stub-resolv.conf,
+ 
++      r $out/share/transmission/web/**,
++
+       include <local/bin.transmission-daemon>
+     }
+     EOF
