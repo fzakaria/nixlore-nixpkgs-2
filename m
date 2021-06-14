@@ -1,12 +1,12 @@
 From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/sysctl: dynamic inotify watches or higher defaults
-Date: Mon, 14 Jun 2021 16:36:41 +0000
-Message-ID: <126777.rc651105355@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jun 2021 16:38:43 +0000
+Message-ID: <126777.rc651106725@nixpkgs.nixlore.dev>
 In-Reply-To: <126777.rc650564209@nixpkgs.nixlore.dev>
 References: <126777@nixpkgs.nixlore.dev> <126777.rc650564209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126777#discussion_r651105355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126777#discussion_r651106725
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    boot.kernel.sysctl."fs.inotify.max_user_instances" =
 > +      if lib.versionAtLeast config.boot.kernelPackages.kernel.version "5.12"
 
-Thanks, it should be `kernalAtLeast` :+1: I'll use those, instead.
+Done in https://github.com/NixOS/nixpkgs/compare/cbe2715c72c66cea81815e31a642d7c852607b81..c366d5ec80c58130feff4f3e98ca9a8b03c33e1f
