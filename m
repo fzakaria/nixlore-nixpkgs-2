@@ -1,45 +1,33 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cloud-hypervisor: 15.0 -> 16.0
-Date: Mon, 14 Jun 2021 19:56:22 +0000
-Message-ID: <126879.patch.533ee6e18510@nixpkgs.nixlore.dev>
-In-Reply-To: <126879@nixpkgs.nixlore.dev>
-References: <126879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-providers.kafka: 0.2.12 -> 0.3.3
+Date: Mon, 14 Jun 2021 19:56:51 +0000
+Message-ID: <126880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126879/commits/533ee6e18510742dc03987ec367c2b8b068cc05d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126880
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/cloud-hypervisor/default.nix             | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/cloud-hypervisor/default.nix b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
-index d04c0230c97f..78cbfe68f8a8 100644
---- a/pkgs/applications/virtualization/cloud-hypervisor/default.nix
-+++ b/pkgs/applications/virtualization/cloud-hypervisor/default.nix
-@@ -2,19 +2,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cloud-hypervisor";
--  version = "15.0";
-+  version = "16.0";
- 
-   src = fetchFromGitHub {
-     owner = "cloud-hypervisor";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "14s80vs7j5fxzl2a6k44fjlbk8i13lln28i37xaa6yk1q3d9jwic";
-+    sha256 = "sha256-q64LeNbQmRr3rBHikt3nh4ZbgKNoA3aK6SVL3qOW4Qw=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ openssl ] ++ lib.optional stdenv.isAarch64 dtc;
- 
--  cargoSha256 = "02q4k7j1hyibsiwsbqa5bd4vr3fs1vngnnhqa4kzvih73bkagvk7";
-+  cargoSha256 = "sha256-/rtou95d8KcsHFFhfHqBeetshKNoENlJEa4szIEcZxc=";
- 
-   meta = with lib; {
-     homepage = "https://github.com/cloud-hypervisor/cloud-hypervisor";
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126880
+base-commit: 8a362be5fee28b7081fe2c0a37a6b0c53498a4ae
