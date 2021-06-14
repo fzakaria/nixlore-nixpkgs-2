@@ -1,34 +1,135 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/cowsay: init
-Date: Mon, 14 Jun 2021 19:41:07 +0000
-Message-ID: <126876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/cowsay: init module
+Date: Mon, 14 Jun 2021 19:41:08 +0000
+Message-ID: <126876.patch.897c2bf4991b@nixpkgs.nixlore.dev>
+In-Reply-To: <126876@nixpkgs.nixlore.dev>
+References: <126876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126876/commits/897c2bf4991b9a8e3a9aeea161c49f38f4187868
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-adds a cowsay module, to declaratively manage cows
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126876
-base-commit: 8a362be5fee28b7081fe2c0a37a6b0c53498a4ae
+ nixos/modules/module-list.nix     |  1 +
+ nixos/modules/programs/cowsay.nix | 97 +++++++++++++++++++++++++++++++
+ 2 files changed, 98 insertions(+)
+ create mode 100644 nixos/modules/programs/cowsay.nix
+
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 2938f79fb16a..5272bac444fe 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -126,6 +126,7 @@
+   ./programs/chromium.nix
+   ./programs/clickshare.nix
+   ./programs/command-not-found/command-not-found.nix
++  ./programs/cowsay.nix
+   ./programs/criu.nix
+   ./programs/dconf.nix
+   ./programs/digitalbitbox/default.nix
+diff --git a/nixos/modules/programs/cowsay.nix b/nixos/modules/programs/cowsay.nix
+new file mode 100644
+index 000000000000..246444a8e589
+--- /dev/null
++++ b/nixos/modules/programs/cowsay.nix
+@@ -0,0 +1,97 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.programs.cowsay;
++
++  mkCow = cow: ''
++    $the_cow = <<EOC;
++      ${builtins.replaceStrings [ "\n" ] [ "\n  " ] cow}
++    EOC
++  '';
++
++  mkCows = cows:
++    let
++      mkCowFile = name: cow: {
++        "cowsayCow${name}" = {
++          target = "cows/${name}.cow";
++          text = mkCow cow;
++        };
++      };
++    in mkMerge (attrsets.mapAttrsToList mkCowFile cows);
++
++in {
++  options.programs.cowsay = {
++    enable = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Whether to enable cowsay.
++        Might conflict with cowsay installed via other means.
++      '';
++    };
++
++    package = mkOption {
++      type = types.path;
++      description = ''
++        The cowsay package to use.
++      '';
++      default = pkgs.cowsay;
++      example = literalExample "pkgs.cowsay";
++    };
++
++    cows = mkOption {
++      type = types.attrsOf types.lines;
++      default = { };
++      description = ''
++        Set of cows; Backslashes have to be escaped
++      '';
++      example = lib.literalExample ''{
++        giraffe = \'\'
++          $thoughts
++           $thoughts
++            $thoughts
++               ^__^
++               (oo)
++               (__)
++                 \\ \\
++                  \\ \\
++                   \\ \\
++                    \\ \\
++                     \\ \\
++                      \\ \\
++                       \\ \\
++                        \\ \\______
++                         \\       )\\/\\/\\
++                          ||----w |
++                          ||     ||
++        \'\';
++      };'';
++    };
++  };
++
++  config = mkIf cfg.enable {
++    environment = {
++      systemPackages = with pkgs; [
++        (writeShellScriptBin "cowsay" ''
++          export COWPATH="/etc/cows:${cfg.package}/share/cows"
++          exec "${cfg.package}/bin/cowsay" $@
++        '')
++        (writeShellScriptBin "cowthink" ''
++          export COWPATH="/etc/cows:${cfg.package}/share/cows"
++          exec "${cfg.package}/bin/cowthink" $@
++        '')
++        # only installs the man pages
++        #TODO: is there a way to fix conflicts that could arise when also using native-package-manager/nix-env/home-manager/nix-shell
++        (cowsay.overrideAttrs (oldAttrs: {
++          meta = oldAttrs.meta // {
++            outputsToInstall = [ "man" ];
++          };
++        }))
++      ];
++
++      etc = mkCows cfg.cows;
++    };
++  };
++}
