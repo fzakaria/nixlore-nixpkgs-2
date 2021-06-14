@@ -1,38 +1,50 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/77] zsh-powerlevel10k: 1.14.6 -> 1.15.0
-Date: Mon, 14 Jun 2021 18:18:02 +0000
-Message-ID: <126862.patch.1f3c5be76d66@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/77] linux_xanmod: 5.12.8 -> 5.12.10
+Date: Mon, 14 Jun 2021 18:18:03 +0000
+Message-ID: <126862.patch.0e4ade244d0f@nixpkgs.nixlore.dev>
 In-Reply-To: <126862@nixpkgs.nixlore.dev>
 References: <126862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/1f3c5be76d66f987c19b4d4791e7d6fab942e866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/0e4ade244d0f1b01a378aa58c235a1576778c1fd
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/shells/zsh/zsh-powerlevel10k/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/kernel/linux-xanmod.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
-index c18a863c636e..b3a1c191cd3b 100644
---- a/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
-+++ b/pkgs/shells/zsh/zsh-powerlevel10k/default.nix
-@@ -19,13 +19,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "powerlevel10k";
--  version = "1.14.6";
-+  version = "1.15.0";
+diff --git a/pkgs/os-specific/linux/kernel/linux-xanmod.nix b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
+index aa8988fae8e1..fafa0e538102 100644
+--- a/pkgs/os-specific/linux/kernel/linux-xanmod.nix
++++ b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, buildLinux, fetchFromGitHub, ... } @ args:
  
-   src = fetchFromGitHub {
-     owner = "romkatv";
-     repo = "powerlevel10k";
-     rev = "v${version}";
--    sha256 = "1z6xipd7bgq7fc03x9j2dmg3yv59xyjf4ic5f1l6l6pw7w3q4sq7";
-+    sha256 = "1b3j2riainx3zz4irww72z0pb8l8ymnh1903zpsy5wmjgb0wkcwq";
+ let
+-  version = "5.12.8";
++  version = "5.12.10";
+   suffix = "xanmod1-cacule";
+ in
+ buildLinux (args // rec {
+@@ -12,16 +12,13 @@ buildLinux (args // rec {
+     owner = "xanmod";
+     repo = "linux";
+     rev = modDirVersion;
+-    sha256 = "sha256-i3exBrEKyTHM2Iq8AJEIHwaw6KJarfcahlm/pPxAhmo=";
+-    extraPostFetch = ''
+-      rm $out/.config
+-    '';
++    sha256 = "sha256-DxWkknL8kgFmdI+jb5chVnWCz6oDKOw6iuT69zDaDNs=";
    };
  
-   patches = [
+   extraMeta = {
+     branch = "5.12-cacule";
+     maintainers = with lib.maintainers; [ fortuneteller2k ];
+     description = "Built with custom settings and new features built to provide a stable, responsive and smooth desktop experience";
+-    broken = stdenv.hostPlatform.isAarch64;
++    broken = stdenv.isAarch64;
+   };
+ } // (args.argsOverride or { }))
