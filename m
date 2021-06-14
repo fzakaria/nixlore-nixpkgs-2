@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-compiling Nix to aarch64-darwin fails with infinite recursion
-Date: Mon, 14 Jun 2021 15:20:19 +0000
-Message-ID: <126829.c860770891@nixpkgs.nixlore.dev>
-In-Reply-To: <126829@nixpkgs.nixlore.dev>
-References: <126829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alsa-utils: remove sh file extension from alsa-info
+Date: Mon, 14 Jun 2021 15:21:39 +0000
+Message-ID: <126841.merged.1623684099@nixpkgs.nixlore.dev>
+In-Reply-To: <126841@nixpkgs.nixlore.dev>
+References: <126841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126829#issuecomment-860770891
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126841
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @thefloweringash as this once must have worked due to how bootstrap files were generated.
+Merged into staging as 4fac534d0ae48d107bd895f68453251580a1bbdc.
