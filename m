@@ -1,15 +1,31 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/77] Merge pull request #126790 from IvarWithoutBones/init/cglm
-Date: Mon, 14 Jun 2021 18:18:35 +0000
-Message-ID: <126862.patch.092d0407282f@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/77] darwin.mas: Fix dontBuild
+Date: Mon, 14 Jun 2021 18:18:36 +0000
+Message-ID: <126862.patch.b083c7e9eb35@nixpkgs.nixlore.dev>
 In-Reply-To: <126862@nixpkgs.nixlore.dev>
 References: <126862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/092d0407282f37ea2bc1d6570144fa735f4afc45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/b083c7e9eb35ea7a85a94a8d19c0c64d925227d1
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 092d0407282f37ea2bc1d6570144fa735f4afc45 is a merge and has no patch of its own.]
+---
+ pkgs/os-specific/darwin/mas/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/darwin/mas/default.nix b/pkgs/os-specific/darwin/mas/default.nix
+index 15de553b76bf..907d21853273 100644
+--- a/pkgs/os-specific/darwin/mas/default.nix
++++ b/pkgs/os-specific/darwin/mas/default.nix
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     bsdtar -xf Payload~
+   '';
+ 
+-  doBuild = false;
++  dontBuild = true;
+ 
+   installPhase = ''
+     mkdir -p $out
