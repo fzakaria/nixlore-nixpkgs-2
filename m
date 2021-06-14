@@ -1,13 +1,13 @@
-From: "JOOpdenhoevel" <JOOpdenhoevel@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/borgbackup: add extraPackages option
-Date: Mon, 14 Jun 2021 18:21:14 +0000
-Message-ID: <126759.rc651174898@nixpkgs.nixlore.dev>
-In-Reply-To: <126759.rc650554951@nixpkgs.nixlore.dev>
-References: <126759@nixpkgs.nixlore.dev> <126759.rc650554951@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jun 2021 18:21:29 +0000
+Message-ID: <126759.rc651175058@nixpkgs.nixlore.dev>
+In-Reply-To: <126759.rc650554545@nixpkgs.nixlore.dev>
+References: <126759@nixpkgs.nixlore.dev> <126759.rc650554545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126759#discussion_r651174898
-X-GitHub-Login: JOOpdenhoevel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126759#discussion_r651175058
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -18,5 +18,8 @@ Content-Transfer-Encoding: 8bit
 >            };
 >  
 > +          extraPackages = mkOption {
+> +            type = with types; listOf package;
+> +            default = [];
+> +            defaultText = literalExample "[];";
 
-I think `path` is better as this option appends packages to the `path` option of the systemd service.
+I think you can remove it completely.
