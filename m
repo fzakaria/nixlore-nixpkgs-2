@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AMD random video crash
-Date: Mon, 14 Jun 2021 16:55:45 +0000
-Message-ID: <126771.c860838257@nixpkgs.nixlore.dev>
-In-Reply-To: <126771@nixpkgs.nixlore.dev>
-References: <126771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hashcat: 6.2.1 -> 6.2.2
+Date: Mon, 14 Jun 2021 16:57:27 +0000
+Message-ID: <126820.merged.1623689847@nixpkgs.nixlore.dev>
+In-Reply-To: <126820@nixpkgs.nixlore.dev>
+References: <126820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126771#issuecomment-860838257
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126820
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems like every firmware bump results in some kind of an issue. Maybe we should ship a set of firmware packages?
+Merged into master as 92a5fe180a807813abc8a405cc72d860cd925f4f.
