@@ -1,15 +1,19 @@
-From: "ErikMcClure" <ErikMcClure@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: LLVM: Invalid value for `LLVM_INSTALL_PREFIX` due to incorrect number of `get_filename_component` lines in `LLVMConfig.cmake`
-Date: Mon, 14 Jun 2021 06:46:39 +0000
-Message-ID: <126583.c860424451@nixpkgs.nixlore.dev>
-In-Reply-To: <126583@nixpkgs.nixlore.dev>
-References: <126583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-slicer: 2.2.54.2 -> 2.3.56.5
+Date: Mon, 14 Jun 2021 07:02:05 +0000
+Message-ID: <126671.c860435433@nixpkgs.nixlore.dev>
+In-Reply-To: <126671@nixpkgs.nixlore.dev>
+References: <126671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126583#issuecomment-860424451
-X-GitHub-Login: ErikMcClure
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126671#issuecomment-860435433
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is not what the `LLVM_INSTALL_PREFIX` means in a traditional LLVM install. I'm not sure what you mean by "LLVM subdirs", are there other cmake variables that terra could use instead?
+Result of `nixpkgs-review pr 126671` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- super-slicer
