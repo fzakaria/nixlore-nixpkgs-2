@@ -1,19 +1,29 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] backport action: run only when the label starts with 'backport'
-Date: Mon, 14 Jun 2021 12:58:11 +0000
-Message-ID: <126825.r682877965@nixpkgs.nixlore.dev>
-In-Reply-To: <126825@nixpkgs.nixlore.dev>
-References: <126825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] g203-led: init at 20210508-git
+Date: Mon, 14 Jun 2021 12:58:50 +0000
+Message-ID: <126729.rc650923864@nixpkgs.nixlore.dev>
+In-Reply-To: <126729.patch.eacb00cf2ee0@nixpkgs.nixlore.dev>
+References: <126729@nixpkgs.nixlore.dev> <126729.patch.eacb00cf2ee0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126825#pullrequestreview-682877965
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126729#discussion_r650923864
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/misc/g203-led/default.nix b/pkgs/tools/misc/g203-led/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    ]))
+> +  ];
+> +
+> +  postPatch = ''
+> +    patchShebangs g203-led.py
+> +  '';
+> +
+> +  doBuild = false;
 
-LGTM
-
-Reviewed-by: blaggacao <blaggacao@users.noreply.github.com>
+```suggestion
+  dontBuild = true;
+```
