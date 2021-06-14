@@ -1,15 +1,23 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.zigpy: 0.33.0 -> 0.34.0, python3Packages.bellows: 0.24.0 -> 0.25.0
-Date: Mon, 14 Jun 2021 05:51:39 +0000
-Message-ID: <126667.c860386800@nixpkgs.nixlore.dev>
-In-Reply-To: <126667@nixpkgs.nixlore.dev>
-References: <126667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencv: update cuda_opt_flow.patch
+Date: Mon, 14 Jun 2021 05:51:51 +0000
+Message-ID: <126632.r682533355@nixpkgs.nixlore.dev>
+In-Reply-To: <126632@nixpkgs.nixlore.dev>
+References: <126632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126667#issuecomment-860386800
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126632#pullrequestreview-682533355
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it is probably this commit that fixes it, we should wait until zigpy-znp 0.6.0 is tagged to include in this PR. https://github.com/zigpy/zigpy-znp/commit/582cffb68fdf0c5bc14d55efca2a683222d7fed7
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 126632 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- nvidia-optical-flow-sdk
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
