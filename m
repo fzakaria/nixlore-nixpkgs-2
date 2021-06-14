@@ -1,38 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluez-alsa: 3.0.0 -> 3.1.0
-Date: Mon, 14 Jun 2021 19:37:04 +0000
-Message-ID: <126875.patch.76775f94dc7e@nixpkgs.nixlore.dev>
-In-Reply-To: <126875@nixpkgs.nixlore.dev>
-References: <126875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/cowsay: init
+Date: Mon, 14 Jun 2021 19:41:07 +0000
+Message-ID: <126876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126875/commits/76775f94dc7e362a2d67f651e226b3d2604114c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126876
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/bluetooth/bluez-alsa/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+adds a cowsay module, to declaratively manage cows
 
-diff --git a/pkgs/tools/bluetooth/bluez-alsa/default.nix b/pkgs/tools/bluetooth/bluez-alsa/default.nix
-index 175fa92bad2f..a108d55c6b5a 100644
---- a/pkgs/tools/bluetooth/bluez-alsa/default.nix
-+++ b/pkgs/tools/bluetooth/bluez-alsa/default.nix
-@@ -13,13 +13,13 @@ with lib;
- 
- stdenv.mkDerivation rec {
-   pname = "bluez-alsa";
--  version = "3.0.0";
-+  version = "3.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "Arkq";
-     repo = "bluez-alsa";
-     rev = "v${version}";
--    sha256 = "1jlsgxyqfhncfhx1sy3ry0dp6p95kd4agh7g2b7g51h0c4cv74h8";
-+    sha256 = "sha256-bohc/0hUr1mcV2JbFy71TjY8MXOU3oBBPCcupgkWsWY=";
-   };
- 
-   nativeBuildInputs = [ pkg-config autoreconfHook ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126876
+base-commit: 8a362be5fee28b7081fe2c0a37a6b0c53498a4ae
