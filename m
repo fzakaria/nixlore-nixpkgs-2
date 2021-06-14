@@ -1,33 +1,34 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alsa-utils: remove sh file extension from alsa-info
-Date: Mon, 14 Jun 2021 14:53:46 +0000
-Message-ID: <126841.patch.260e88ac2441@nixpkgs.nixlore.dev>
-In-Reply-To: <126841@nixpkgs.nixlore.dev>
-References: <126841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.fastjsonschema: 2.14.5 -> 2.15.1
+Date: Mon, 14 Jun 2021 14:55:00 +0000
+Message-ID: <126735.c860750761@nixpkgs.nixlore.dev>
+In-Reply-To: <126735@nixpkgs.nixlore.dev>
+References: <126735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126841/commits/260e88ac2441a7247fc444ac0a8c56555b409a95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126735#issuecomment-860750761
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-other distros also ship the file without the extension and files in $PATH should normally not contain an extension
----
- pkgs/os-specific/linux/alsa-project/alsa-utils/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/os-specific/linux/alsa-project/alsa-utils/default.nix b/pkgs/os-specific/linux/alsa-project/alsa-utils/default.nix
-index 47da04de5aef..37bda86b0a6a 100644
---- a/pkgs/os-specific/linux/alsa-project/alsa-utils/default.nix
-+++ b/pkgs/os-specific/linux/alsa-project/alsa-utils/default.nix
-@@ -17,7 +17,8 @@ stdenv.mkDerivation rec {
-   installFlags = [ "ASOUND_STATE_DIR=$(TMPDIR)/dummy" ];
- 
-   postFixup = ''
--    wrapProgram $out/bin/alsa-info.sh --prefix PATH : "${lib.makeBinPath [ which pciutils ]}"
-+    mv $out/bin/alsa-info.sh $out/bin/alsa-info
-+    wrapProgram $out/bin/alsa-info --prefix PATH : "${lib.makeBinPath [ which pciutils ]}"
-   '';
- 
-   meta = with lib; {
+Result of `nixpkgs-review pr 126735` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+14 packages built:
+
+- python38Packages.fastjsonschema
+- python38Packages.qiskit
+- python38Packages.qiskit-aer
+- python38Packages.qiskit-aqua
+- python38Packages.qiskit-ibmq-provider
+- python38Packages.qiskit-ignis
+- python38Packages.qiskit-terra
+- python39Packages.fastjsonschema
+- python39Packages.qiskit
+- python39Packages.qiskit-aer
+- python39Packages.qiskit-aqua
+- python39Packages.qiskit-ibmq-provider
+- python39Packages.qiskit-ignis
+- python39Packages.qiskit-terra
