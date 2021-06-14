@@ -1,35 +1,104 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] applications/development: /s/name/pname&version/
-Date: Mon, 14 Jun 2021 22:18:04 +0000
-Message-ID: <126894@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] flashtool: remove
+Date: Mon, 14 Jun 2021 22:18:05 +0000
+Message-ID: <126894.patch.936168eee567@nixpkgs.nixlore.dev>
+In-Reply-To: <126894@nixpkgs.nixlore.dev>
+References: <126894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126894
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126894/commits/936168eee567d5dcc73b4d3442fbc7a5c5293803
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#103997
-
-###### Things done
-partly automated renaming of `name` to `pname` & `version`.
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Because the download is down for copyright reasons and the site looks very fishy and very similar to the ones used to distribute content illegally.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126894
-base-commit: 6fc46db36910aaab277f4844fa14b30df4d4f11c
+ pkgs/development/mobile/flashtool/default.nix | 62 -------------------
+ pkgs/top-level/all-packages.nix               |  4 --
+ 2 files changed, 66 deletions(-)
+ delete mode 100644 pkgs/development/mobile/flashtool/default.nix
+
+diff --git a/pkgs/development/mobile/flashtool/default.nix b/pkgs/development/mobile/flashtool/default.nix
+deleted file mode 100644
+index e00ff3acce02..000000000000
+--- a/pkgs/development/mobile/flashtool/default.nix
++++ /dev/null
+@@ -1,62 +0,0 @@
+-{ stdenv, lib, requireFile, p7zip, jre, libusb1, platform-tools, gtk2, glib, libXtst }:
+-
+-# TODO:
+-#
+-#   The FlashTool and FlashToolConsole scripts are messy and should probably we
+-#   replaced entirely. All these scripts do is try to guess the environment in
+-#   which to run the Java binary (and they guess wrong on NixOS).
+-#
+-#   The FlashTool scripts run 'chmod' on the binaries installed in the Nix
+-#   store. These commands fail, naturally, because the Nix story is (hopefully)
+-#   mounted read-only. This doesn't matter, though, because the build
+-#   instructions fix the executable bits already.
+-
+-stdenv.mkDerivation rec {
+-  name = "flashtool-0.9.14.0";
+-
+-  src = requireFile {
+-    url = "http://dfiles.eu/files/n8c1c3pgc";
+-    name = "flashtool-0.9.14.0-linux.tar.7z";
+-    sha256 = "0mfjdjj7clz2dhkg7lzy1m8hk8ngla7zgcryf51aki1gnpbb2zc1";
+-  };
+-
+-  buildInputs = [ p7zip jre ];
+-
+-  unpackPhase = ''
+-    7z e ${src}
+-    tar xf ${name}-linux.tar
+-    sourceRoot=FlashTool
+-  '';
+-
+-  buildPhase = ''
+-    ln -s ${platform-tools}/libexec/android-sdk/platform-tools/adb x10flasher_lib/adb.linux
+-    ln -s ${platform-tools}/libexec/android-sdk/platform-tools/fastboot x10flasher_lib/fastboot.linux
+-    ln -s ${libusb1.out}/lib/libusb-1.0.so.0 ./x10flasher_lib/linux/lib32/libusbx-1.0.so
+-
+-    chmod +x x10flasher_lib/unyaffs.linux.x86 x10flasher_lib/bin2elf x10flasher_lib/bin2sin
+-    patchelf --set-interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" x10flasher_lib/unyaffs.linux.x86
+-    ln -sf unyaffs.linux.x86 x10flasher_lib/unyaffs.linux
+-
+-    ln -s swt32.jar x10flasher_lib/swtlin/swt.jar
+-
+-    sed -i \
+-      -e 's|$(uname -m)|i686|' \
+-      -e 's|export JAVA_HOME=.*|export JAVA_HOME=${jre}|' \
+-      -e 's|export LD_LIBRARY_PATH=.*|export LD_LIBRARY_PATH=${lib.makeLibraryPath [ libXtst glib gtk2 ]}:./x10flasher_lib/linux/lib32|' \
+-      FlashTool FlashToolConsole
+-  '';
+-
+-  installPhase = ''
+-    mkdir -p $out
+-    mv * $out/
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "http://www.flashtool.net/";
+-    description = "S1 flashing software for Sony phones from X10 to Xperia Z Ultra";
+-    license = licenses.unfreeRedistributableFirmware;
+-    platforms = [ "i686-linux" ];
+-    hydraPlatforms = platforms.none;
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 0e616c611939..0e5c1b759c67 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4767,10 +4767,6 @@ in
+ 
+   flamerobin = callPackage ../applications/misc/flamerobin { };
+ 
+-  flashtool = pkgsi686Linux.callPackage ../development/mobile/flashtool {
+-    inherit (androidenv.androidPkgs_9_0) platform-tools;
+-  };
+-
+   flashrom = callPackage ../tools/misc/flashrom { };
+ 
+   flent = python3Packages.callPackage ../applications/networking/flent { };
