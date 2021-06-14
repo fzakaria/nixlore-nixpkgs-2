@@ -1,23 +1,155 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cherrytree: 0.39.4 -> 0.99.37
-Date: Mon, 14 Jun 2021 01:49:23 +0000
-Message-ID: <126490.rc650610621@nixpkgs.nixlore.dev>
-In-Reply-To: <126490.patch.967beef69ff0@nixpkgs.nixlore.dev>
-References: <126490@nixpkgs.nixlore.dev> <126490.patch.967beef69ff0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.notify-py: hardcode paths to aplay and notify-send
+Date: Mon, 14 Jun 2021 01:50:20 +0000
+Message-ID: <126478.c860316211@nixpkgs.nixlore.dev>
+In-Reply-To: <126478@nixpkgs.nixlore.dev>
+References: <126478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126490#discussion_r650610621
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126478#issuecomment-860316211
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gspell/default.nix b/pkgs/development/libraries/gspell/default.nix
-> @@ -23,18 +26,24 @@ stdenv.mkDerivation rec {
->      sha256 = "1pdb4gbjrs8mk6r0ipw5vxyvzav1wvkjq46kiq53r3nyznfpdfyw";
->    };
->  
-> +  patches = [
-> +    ./0001-Darwin-build-fix.patch
+Result of `nixpkgs-review pr 126478` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Could you please try submitting the patch upstream?
+  14 packages marked as broken and skipped:
+
+- cq-editor
+- maestral
+- nagstamon
+- numberstation
+- python38Packages.maestral
+- python38Packages.myjwt
+- python38Packages.ndjson
+- python38Packages.staticjinja
+- python39Packages.maestral
+- python39Packages.myjwt
+- python39Packages.ndjson
+- python39Packages.staticjinja
+- staticjinja
+- sublime-music
+
+  11 packages failed to build:
+
+- apache-airflow
+- cabal2nix
+- chia
+- ledger-autosync
+- mnemosyne
+- pass-secret-service
+- python38Packages.salmon-mail
+- python38Packages.teslajsonpy
+- python38Packages.toggl-cli
+- python39Packages.salmon-mail
+- python39Packages.teslajsonpy
+
+  106 packages built:
+
+- aws-google-auth
+- backintime (backintime-qt)
+- backintime-common
+- breezy (python38Packages.breezy)
+- cmake-language-server
+- coursera-dl
+- dep2nix
+- devpi-client
+- jira-cli
+- jrnl
+- keepkey_agent (python38Packages.keepkey_agent)
+- ledger_agent (python38Packages.ledger_agent)
+- lexicon
+- luigi
+- nix-prefetch-bzr
+- nix-prefetch-scripts
+- nix-update-source
+- pantalaimon
+- passExtensions.pass-import
+- pferd
+- pgcli (python38Packages.pgcli)
+- python38Packages.aioeafm
+- python38Packages.ansible-kernel
+- python38Packages.ansible-runner
+- python38Packages.aria2p
+- python38Packages.astroquery
+- python38Packages.backoff
+- python38Packages.browser-cookie3
+- python38Packages.bugwarrior
+- python38Packages.censys
+- python38Packages.check-manifest
+- python38Packages.gtts
+- python38Packages.hypothesis-auto
+- python38Packages.jeepney
+- python38Packages.karton-mwdb-reporter
+- python38Packages.keyring
+- python38Packages.keyrings-cryptfile
+- python38Packages.launchpadlib
+- python38Packages.libagent
+- python38Packages.mwdblib
+- python38Packages.myfitnesspal
+- python38Packages.nagiosplugin
+- python38Packages.notify-py
+- python38Packages.ofxclient
+- python38Packages.poetry
+- python38Packages.pyairnow
+- python38Packages.pyicloud
+- python38Packages.pypiserver
+- python38Packages.pyscreenshot
+- python38Packages.pysnow
+- python38Packages.python-daemon
+- python38Packages.python-miio
+- python38Packages.questionary
+- python38Packages.secretstorage
+- python38Packages.toonapi
+- trezor_agent (python38Packages.trezor_agent)
+- twine (python38Packages.twine)
+- python38Packages.url-normalize
+- python38Packages.wled
+- python38Packages.yalesmartalarmclient
+- python39Packages.aioeafm
+- python39Packages.ansible-kernel
+- python39Packages.ansible-runner
+- python39Packages.astroquery
+- python39Packages.backoff
+- python39Packages.breezy
+- python39Packages.browser-cookie3
+- python39Packages.bugwarrior
+- python39Packages.censys
+- python39Packages.check-manifest
+- python39Packages.gtts
+- python39Packages.hypothesis-auto
+- python39Packages.jeepney
+- python39Packages.karton-mwdb-reporter
+- python39Packages.keepkey_agent
+- python39Packages.keyring
+- python39Packages.keyrings-cryptfile
+- python39Packages.launchpadlib
+- python39Packages.ledger_agent
+- python39Packages.libagent
+- python39Packages.mwdblib
+- python39Packages.myfitnesspal
+- python39Packages.nagiosplugin
+- python39Packages.ofxclient
+- python39Packages.pgcli
+- python39Packages.poetry
+- python39Packages.pyairnow
+- python39Packages.pyicloud
+- python39Packages.pypiserver
+- python39Packages.pyscreenshot
+- python39Packages.pysnow
+- python39Packages.python-daemon
+- python39Packages.python-miio
+- python39Packages.questionary
+- python39Packages.secretstorage
+- python39Packages.toonapi
+- python39Packages.trezor_agent
+- python39Packages.twine
+- python39Packages.url-normalize
+- python39Packages.wled
+- python39Packages.yalesmartalarmclient
+- theharvester
+- urlwatch
+- vcstool
+- wapiti
+- wlc
