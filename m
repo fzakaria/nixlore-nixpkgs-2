@@ -1,19 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.xfce4-screenshooter: 1.9.8 -> 1.9.9
-Date: Mon, 14 Jun 2021 10:47:21 +0000
-Message-ID: <126786.r682766797@nixpkgs.nixlore.dev>
-In-Reply-To: <126786@nixpkgs.nixlore.dev>
-References: <126786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] onedrive: 2.4.11 -> 2.4.12
+Date: Mon, 14 Jun 2021 10:48:07 +0000
+Message-ID: <126809.rc650840769@nixpkgs.nixlore.dev>
+In-Reply-To: <126809.patch.4489d3e844ef@nixpkgs.nixlore.dev>
+References: <126809@nixpkgs.nixlore.dev> <126809.patch.4489d3e844ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126786#pullrequestreview-682766797
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126809#discussion_r650840769
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/sync/onedrive/default.nix b/pkgs/applications/networking/sync/onedrive/default.nix
+> @@ -1,22 +1,34 @@
+> [...]
+> +, ldc
+> +, installShellFiles
+> +, pkg-config
+> +, curl
+> +, sqlite
+> +, libnotify
+> +, withSystemd ? stdenv.isLinux
+> +, systemd ? null
 
-diff LGTM
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+, systemd
+```
