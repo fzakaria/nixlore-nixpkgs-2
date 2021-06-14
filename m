@@ -1,24 +1,35 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "jshholland" <jshholland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AMD random video crash
-Date: Mon, 14 Jun 2021 16:25:16 +0000
-Message-ID: <126771.c860818354@nixpkgs.nixlore.dev>
-In-Reply-To: <126771@nixpkgs.nixlore.dev>
-References: <126771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gnuapl: set meta.mainProgram
+Date: Mon, 14 Jun 2021 16:36:34 +0000
+Message-ID: <126849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126771#issuecomment-860818354
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126849
+X-GitHub-Login: jshholland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-reverting https://github.com/NixOS/nixpkgs/commit/9380cb337c73af4c630e7d6896eec0168aee281f helped and there are no more crashes for me after a whole day of work.
+###### Motivation for this change
 
-x395 with Sway on 21.05 with linux_zen kernel
-```
-uname -a
-Linux cobalt 5.12.9-zen1 #1-NixOS ZEN SMP Tue Jan 1 00:00:00 UTC 1980 x86_64 GNU/Linux
-```
+Make `nix run nixpkgs#gnuapl` work.
 
-Feel free to use my branch based on top of nixos-unstable while waiting for fix upstream (there are some other changes, most notably latest nvim, but for the rest it's the same):
-https://github.com/rvolosatovs/nixpkgs/commit/1bde75899a6946da9c43e78173537c48e8919074
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126849
+base-commit: ded9ec24f88b8fe20a2e49c13f1fbeb7ec2ace81
