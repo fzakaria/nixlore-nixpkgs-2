@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.aisleriot: 3.22.16 -> 3.22.17
-Date: Mon, 14 Jun 2021 23:21:58 +0000
-Message-ID: <126850.r683433690@nixpkgs.nixlore.dev>
-In-Reply-To: <126850@nixpkgs.nixlore.dev>
-References: <126850@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cheat: 4.2.1 -> 4.2.2
+Date: Mon, 14 Jun 2021 23:22:08 +0000
+Message-ID: <126865.r683433740@nixpkgs.nixlore.dev>
+In-Reply-To: <126865@nixpkgs.nixlore.dev>
+References: <126865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126850#pullrequestreview-683433690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126865#pullrequestreview-683433740
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 126850 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 126865 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- gnome.aisleriot
+- cheat
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
