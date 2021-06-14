@@ -1,60 +1,42 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "Serhii Zhuravel" <1804871+dxops@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/77] google-fonts: unstable-2021-01-19 -> unstable-2021-06-12
-Date: Mon, 14 Jun 2021 18:18:24 +0000
-Message-ID: <126862.patch.77a7b33804df@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/77] Allow to extend PHP_INI_SCAN_DIR
+Date: Mon, 14 Jun 2021 18:18:25 +0000
+Message-ID: <126862.patch.9fb4d19c2ec8@nixpkgs.nixlore.dev>
 In-Reply-To: <126862@nixpkgs.nixlore.dev>
 References: <126862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/77a7b33804dffbdaa1d513351d865b0c6942abed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/9fb4d19c2ec8d86439457e4cc10bc12becdc7268
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also move to `stdenvNoCC` to reduce rebuilds
+Fixes #109383
 ---
- pkgs/data/fonts/google-fonts/default.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+ pkgs/development/interpreters/php/generic.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/data/fonts/google-fonts/default.nix b/pkgs/data/fonts/google-fonts/default.nix
-index 210902a0e71e..9689fddd3913 100644
---- a/pkgs/data/fonts/google-fonts/default.nix
-+++ b/pkgs/data/fonts/google-fonts/default.nix
-@@ -1,22 +1,18 @@
--{ lib
--, stdenv
--, fetchFromGitHub }:
-+{ lib, stdenvNoCC, fetchFromGitHub }:
+diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
+index 558fa45a1fd9..d86ea48afe1a 100644
+--- a/pkgs/development/interpreters/php/generic.nix
++++ b/pkgs/development/interpreters/php/generic.nix
+@@ -124,15 +124,15 @@ let
+                 ln -s ${extraInit} $out/lib/php.ini
  
--stdenv.mkDerivation {
-+stdenvNoCC.mkDerivation {
-   pname = "google-fonts";
--  version = "unstable-2021-01-19";
-+  version = "unstable-2021-06-12";
+                 if test -e $out/bin/php; then
+-                  wrapProgram $out/bin/php --set PHP_INI_SCAN_DIR $out/lib
++                  wrapProgram $out/bin/php --prefix PHP_INI_SCAN_DIR : $out/lib
+                 fi
  
-   outputs = [ "out" "adobeBlank" ];
+                 if test -e $out/bin/php-fpm; then
+-                  wrapProgram $out/bin/php-fpm --set PHP_INI_SCAN_DIR $out/lib
++                  wrapProgram $out/bin/php-fpm --prefix PHP_INI_SCAN_DIR : $out/lib
+                 fi
  
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "fonts";
--    rev = "a3a831f0fe44cd58465c6937ea06873728f2ba0d";
--    sha256 = "19abx2bj7mkysv2ihr43m3kpyf6kv6v2qjlm1skxc82rb72xqhix";
-+    rev = "370c795d7e5f9b02db9a793c2779e2c8f94c6adc";
-+    sha256 = "sha256-XKjxmupY2KuefCtKZMXWaba1TnNwdYM/P0xGXOtBGmM=";
-   };
- 
--  phases = [ "unpackPhase" "patchPhase" "installPhase" ];
--
-   patchPhase = ''
-     # These directories need to be removed because they contain
-     # older or duplicate versions of fonts also present in other
-@@ -33,6 +29,8 @@ stdenv.mkDerivation {
-     fi
-   '';
- 
-+  dontBuild = true;
-+
-   installPhase = ''
-     adobeBlankDest=$adobeBlank/share/fonts/truetype
-     install -m 444 -Dt $adobeBlankDest ofl/adobeblank/AdobeBlank-Regular.ttf
+                 if test -e $out/bin/phpdbg; then
+-                  wrapProgram $out/bin/phpdbg --set PHP_INI_SCAN_DIR $out/lib
++                  wrapProgram $out/bin/phpdbg --prefix PHP_INI_SCAN_DIR : $out/lib
+                 fi
+               '';
+             };
