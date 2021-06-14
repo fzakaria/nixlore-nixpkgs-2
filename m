@@ -1,52 +1,33 @@
-From: "Daniel Schaefer" <git@danielschaefer.me>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/77] flashrom: Build and install manpage
-Date: Mon, 14 Jun 2021 18:17:58 +0000
-Message-ID: <126862.patch.2a8bb1ad60c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/77] zanshin: use `boost` instead of `boost160`
+Date: Mon, 14 Jun 2021 18:17:59 +0000
+Message-ID: <126862.patch.ba65f9762022@nixpkgs.nixlore.dev>
 In-Reply-To: <126862@nixpkgs.nixlore.dev>
 References: <126862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/2a8bb1ad60c396d09691f8469ef900386107b358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/ba65f9762022e499d0a2aa56c08cc31001b0a422
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems flashrom has two build systems at the moment.
-One based on meson/ninja and one based on Make.
-
-The latter can build and install the manpage but the former cannot.
-ArchLinux does the same, call make after finishing the meson build.
 ---
- pkgs/tools/misc/flashrom/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/misc/flashrom/default.nix b/pkgs/tools/misc/flashrom/default.nix
-index 8fcfa9acb1f8..66a8b213403c 100644
---- a/pkgs/tools/misc/flashrom/default.nix
-+++ b/pkgs/tools/misc/flashrom/default.nix
-@@ -7,6 +7,7 @@
- , libftdi1
- , libusb1
- , pciutils
-+, installShellFiles
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8f19cd1a6790..b4280a30d074 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27892,9 +27892,7 @@ in
  
- stdenv.mkDerivation rec {
-@@ -18,8 +19,15 @@ stdenv.mkDerivation rec {
-     sha256 = "0ax4kqnh7kd3z120ypgp73qy1knz47l6qxsqzrfkd97mh5cdky71";
-   };
+   zam-plugins = callPackage ../applications/audio/zam-plugins { };
  
-+  # Meson build doesn't build and install manpage. Only Makefile can.
-+  # Build manpage from source directory. Here we're inside the ./build subdirectory
-+  postInstall = ''
-+    make flashrom.8 -C ..
-+    installManPage ../flashrom.8
-+  '';
-+
-   mesonFlags = lib.optionals stdenv.isAarch64 [ "-Dpciutils=false" ];
--  nativeBuildInputs = [ meson pkg-config ninja ];
-+  nativeBuildInputs = [ meson pkg-config ninja installShellFiles ];
-   buildInputs = [ libftdi1 libusb1 pciutils ];
+-  zanshin = libsForQt5.callPackage ../applications/office/zanshin {
+-    boost = boost160;
+-  };
++  zanshin = libsForQt5.callPackage ../applications/office/zanshin { };
  
-   meta = with lib; {
+   zathura = callPackage ../applications/misc/zathura { };
+ 
