@@ -1,38 +1,27 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openssl: fix Darwin cross infinite recursion
-Date: Mon, 14 Jun 2021 15:43:51 +0000
-Message-ID: <126844.patch.502de3c377ec@nixpkgs.nixlore.dev>
-In-Reply-To: <126844@nixpkgs.nixlore.dev>
-References: <126844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivial-builders: refactor writeTextFile to be overridable, fixes #126344
+Date: Mon, 14 Jun 2021 15:44:52 +0000
+Message-ID: <126758.rc651066377@nixpkgs.nixlore.dev>
+In-Reply-To: <126758.r683070056@nixpkgs.nixlore.dev>
+References: <126758@nixpkgs.nixlore.dev> <126758.r683070056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126844/commits/502de3c377ec6a20673c395062b484a1a99c21fd
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126758#discussion_r651066377
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-stdenv depends on openssl, and isGNU depends on stdenv.
+> diff --git a/pkgs/build-support/writers/test.nix b/pkgs/build-support/writers/test.nix
+> @@ -8,9 +8,46 @@
+> [...]
+> +      shopt -u extglob
+> +      export -n BASHOPTS
+> +    '';
+> +    assert_fail = old: ''
+> +      ! { ${old.checkPhase}; }
+> +    '';
+> +    plain = case: writeShellScript "test-trivial-plain-${case}" bash_script;
+> +    callp = case: callPackage ({writeShellScript}: writeShellScript "test-trivial-callp-${case}" bash_script) {};
 
-Thanks-to: sternenseemann <0rpkxez4ksa01gb3typccl0i@systemli.org>
-Fixes: https://github.com/NixOS/nixpkgs/issues/126829
----
- pkgs/development/libraries/openssl/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
-index 2a586f9e9efc..77a6b513ee6e 100644
---- a/pkgs/development/libraries/openssl/default.nix
-+++ b/pkgs/development/libraries/openssl/default.nix
-@@ -54,7 +54,10 @@ let
- 
-     outputs = [ "bin" "dev" "out" "man" ] ++ optional withDocs "doc";
-     setOutputFlags = false;
--    separateDebugInfo = !(stdenv.hostPlatform.useLLVM or false) && stdenv.cc.isGNU;
-+    separateDebugInfo =
-+      !stdenv.hostPlatform.isDarwin &&
-+      !(stdenv.hostPlatform.useLLVM or false) &&
-+      stdenv.cc.isGNU;
- 
-     nativeBuildInputs = [ perl ];
-     buildInputs = lib.optional withCryptodev cryptodev
+I don't think this one isn't necessary anymore since `callPackage` does *only* screw with `override` and if something else happened to `overrideAttrs`, the tests would fail anyways.
