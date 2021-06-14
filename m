@@ -1,105 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "maaslalani" <maaslalani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: use more featureful modprobe by default
-Date: Mon, 14 Jun 2021 14:54:11 +0000
-Message-ID: <126199.c860750141@nixpkgs.nixlore.dev>
-In-Reply-To: <126199@nixpkgs.nixlore.dev>
-References: <126199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slides: init at 0.2.0
+Date: Mon, 14 Jun 2021 15:03:24 +0000
+Message-ID: <126299.rc651031513@nixpkgs.nixlore.dev>
+In-Reply-To: <126299.rc648297431@nixpkgs.nixlore.dev>
+References: <126299@nixpkgs.nixlore.dev> <126299.rc648297431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126199#issuecomment-860750141
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126299#discussion_r651031513
+X-GitHub-Login: maaslalani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126199` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/misc/slides/default.nix b/pkgs/applications/misc/slides/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +    repo = "slides";
+> +    rev = "v${version}";
+> +    sha256 = "0gsjq8866rdbhgl8nmawx3iqm4ww26xlnybwl16a4mwvwcai0min";
+> +  };
+> +
+> +  vendorSha256 = "1wld36xi7ybl8k6m9kvszhrzr492k5yl87p5vc8vkx21bnblv1qp";
+> +
+> +  doCheck = false;
 
-  2 packages marked as broken and skipped:
-
-- nix-exec
-- ovftool
-
-  2 packages blacklisted:
-
-- tests.nixos-functions.nixos-test
-- tests.trivial
-
-  1 package failed to build:
-
-- nixos-install-tools
-
-  73 packages built:
-
-- bootiso
-- bundix
-- busybox
-- busybox-sandbox-shell
-- cabal2nix
-- cachix
-- common-updater-scripts
-- crate2nix
-- crystal2nix
-- dep2nix
-- dydisnix
-- epson-escpr2
-- fcron
-- fusionInventory
-- go2nix
-- haskellPackages.cachix
-- haskellPackages.hercules-ci-agent
-- haskellPackages.hercules-ci-cnix-expr
-- haskellPackages.hercules-ci-cnix-store
-- haskellPackages.nix-paths
-- haskellPackages.nvfetcher
-- haskellPackages.update-nix-fetchgit
-- hercules-ci-agent
-- hydra-unstable
-- lazpaint
-- libnixxml
-- lightdm
-- lightdm-enso-os-greeter
-- lightdm-mini-greeter
-- lightdm-tiny-greeter
-- lightdm_gtk_greeter
-- lightdm_qt
-- lispPackages.quicklisp-to-nix
-- lispPackages.quicklisp-to-nix-system-info
-- molly-guard
-- nix (nixStable)
-- nix-bundle
-- nix-direnv
-- nix-doc
-- nix-du
-- nix-index
-- nix-pin
-- nix-plugins
-- nix-prefetch
-- nix-prefetch-bzr
-- nix-prefetch-cvs
-- nix-prefetch-docker
-- nix-prefetch-git
-- nix-prefetch-hg
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-serve
-- nix-update
-- nix-update-source
-- nixStatic
-- nixUnstable
-- nixos-generators
-- nixos-rebuild
-- nixos-shell
-- nixpkgs-review
-- nixui
-- nvfetcher
-- pantheon.elementary-greeter
-- pipework
-- python38Packages.nix-kernel
-- python38Packages.nixpkgs
-- python38Packages.pythonix
-- python39Packages.nix-kernel
-- python39Packages.nixpkgs
-- python39Packages.pythonix
-- update-nix-fetchgit
-- vgo2nix
-- vulnix
+When I bumped to `0.2.0` then I did need the checks to be disabled so I added a comment.
