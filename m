@@ -1,17 +1,35 @@
-From: "zeorin" <zeorin@users.noreply.github.com>
+From: "zhaofengli" <zhaofengli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox on nixos-21-05: Tabs immediatly crash
-Date: Mon, 14 Jun 2021 09:48:27 +0000
-Message-ID: <126602.c860552483@nixpkgs.nixlore.dev>
-In-Reply-To: <126602@nixpkgs.nixlore.dev>
-References: <126602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] duktape: Add pkgconfig file
+Date: Mon, 14 Jun 2021 09:51:17 +0000
+Message-ID: <126818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126602#issuecomment-860552483
-X-GitHub-Login: zeorin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126818
+X-GitHub-Login: zhaofengli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also have this issue. Here is a relevant crash report: https://crash-stats.mozilla.org/report/index/530c0129-ee63-4e73-817c-4700e0210603
+###### Motivation for this change
 
-I have a Nvidia GTX 970. On my Intel graphics laptop there's no problem.
+Due to how the upstream is set up, it's easier to just add the pkgconfig downstream like what other distros have done ([Debian](https://salsa.debian.org/debian-iot-team/duktape/-/blob/cd5a799a57e10ffb4395a2cdd2b170ed213281cf/debian/duktape.pc.in), [Alpine](https://git.alpinelinux.org/aports/tree/community/duktape/duktape.pc), [OpenSUSE](https://build.opensuse.org/package/view_file/openSUSE:Factory/duktape/duktape.pc.in?expand=1)).
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126818
+base-commit: 799cdbd8342c5ad3adbede25caf6d544c56f019b
