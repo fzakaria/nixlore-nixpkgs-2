@@ -1,17 +1,35 @@
-From: "zeorin" <zeorin@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox on nixos-21-05: Tabs immediatly crash
-Date: Mon, 14 Jun 2021 09:58:32 +0000
-Message-ID: <126602.c860559076@nixpkgs.nixlore.dev>
-In-Reply-To: <126602@nixpkgs.nixlore.dev>
-References: <126602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kitty: 0.21.0 -> 0.21.1
+Date: Mon, 14 Jun 2021 10:03:20 +0000
+Message-ID: <126819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126602#issuecomment-860559076
-X-GitHub-Login: zeorin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126819
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@neumantm Do you have a lot of fonts installed? That was part of why it happened for me.
+###### Motivation for this change
+https://github.com/kovidgoyal/kitty/releases/tag/v0.21.1
+Update kitty and also run preBuild and postBuild in the buildPhase.
 
-I have a workaround ([from a chat on the Mozilla Matrix](https://matrix.to/#/!gTeEstkMlPUdxvIdCE:mozilla.org/$ypZE5gfT6-qkm8zEe2Jnu5oOQY3KC3aUt0fYYlv_7jg?via=mozilla.org&via=matrix.org&via=privacytools.io)): change `gfx.e10s.font-list.shared` to `false` in `about:config`; or you can use Firefox Beta, Developer Edition, or Nightly, since they have the [bug fixed](https://bugzilla.mozilla.org/show_bug.cgi?id=1664151).
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126819
+base-commit: 799cdbd8342c5ad3adbede25caf6d544c56f019b
