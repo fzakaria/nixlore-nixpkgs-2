@@ -1,37 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.androidtv: 0.0.59 -> 0.0.60
-Date: Mon, 14 Jun 2021 07:53:52 +0000
-Message-ID: <126815@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.androidtv: 0.0.59 -> 0.0.60
+Date: Mon, 14 Jun 2021 07:53:53 +0000
+Message-ID: <126815.patch.0874136de685@nixpkgs.nixlore.dev>
+In-Reply-To: <126815@nixpkgs.nixlore.dev>
+References: <126815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126815
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126815/commits/0874136de6854112c7d8b3e3de979482e7252f28
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Change log: https://github.com/JeffLIrion/python-androidtv/compare/v0.0.59..v0.0.60
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/51812
-- Target Home Assistant release: current (only dependency update, no code changes)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126815
-base-commit: 86752e44440dfcd17f53d08fc117bd96c8bac144
+ pkgs/development/python-modules/androidtv/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/androidtv/default.nix b/pkgs/development/python-modules/androidtv/default.nix
+index 02edcea42efd..e49f4ba53fe5 100644
+--- a/pkgs/development/python-modules/androidtv/default.nix
++++ b/pkgs/development/python-modules/androidtv/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "androidtv";
+-  version = "0.0.59";
++  version = "0.0.60";
+ 
+   # pypi does not contain tests, using github sources instead
+   src = fetchFromGitHub {
+     owner = "JeffLIrion";
+     repo = "python-androidtv";
+     rev = "v${version}";
+-    sha256 = "sha256-QuKWOo+QMBpVJglwvaSMbKKYMN/MW31E7BgIMchESG8=";
++    sha256 = "sha256-GWCiRxZ6pHrcVkOKNGxSK8lUD0RohtED8czXIWUoVaM=";
+   };
+ 
+   propagatedBuildInputs = [ adb-shell pure-python-adb ]
