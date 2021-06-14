@@ -1,37 +1,33 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] songrec: install /share
-Date: Mon, 14 Jun 2021 21:10:51 +0000
-Message-ID: <126891@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] songrec: install /share
+Date: Mon, 14 Jun 2021 21:10:52 +0000
+Message-ID: <126891.patch.9fa60416b411@nixpkgs.nixlore.dev>
+In-Reply-To: <126891@nixpkgs.nixlore.dev>
+References: <126891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126891
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126891/commits/9fa60416b41165d0c07c7630c75ccbd0d3547b87
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Installs the desktop entry, icons and AppStream files provided by upstream.
-
-cc @tcbravo
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126891
-base-commit: 8a362be5fee28b7081fe2c0a37a6b0c53498a4ae
+ pkgs/applications/audio/songrec/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/audio/songrec/default.nix b/pkgs/applications/audio/songrec/default.nix
+index 2928771b3ec7..17bfbc2e6138 100644
+--- a/pkgs/applications/audio/songrec/default.nix
++++ b/pkgs/applications/audio/songrec/default.nix
+@@ -25,6 +25,10 @@ rustPlatform.buildRustPackage rec {
+ 
+   buildInputs = [ alsa-lib gtk3 openssl ffmpeg ];
+ 
++  postInstall = ''
++    mv packaging/rootfs/usr/share "$out"/share
++  '';
++
+   meta = with lib; {
+     description = "An open-source Shazam client for Linux, written in Rust";
+     homepage = "https://github.com/marin-m/SongRec";
