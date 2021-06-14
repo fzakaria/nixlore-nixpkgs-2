@@ -1,72 +1,87 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.tgcrypto: init at 1.2.2
-Date: Mon, 14 Jun 2021 19:03:39 +0000
-Message-ID: <126869.patch.14476f323181@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pyrogram: init at 1.2.0
+Date: Mon, 14 Jun 2021 19:03:40 +0000
+Message-ID: <126869.patch.51a82fb43aae@nixpkgs.nixlore.dev>
 In-Reply-To: <126869@nixpkgs.nixlore.dev>
 References: <126869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126869/commits/14476f323181c094b99fb93f236e7e6fd8641357
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126869/commits/51a82fb43aae3453ee49639d6d1a042642ee89b8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/tgcrypto/default.nix       | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/tgcrypto/default.nix
+ .../python-modules/pyrogram/default.nix       | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyrogram/default.nix
 
-diff --git a/pkgs/development/python-modules/tgcrypto/default.nix b/pkgs/development/python-modules/tgcrypto/default.nix
+diff --git a/pkgs/development/python-modules/pyrogram/default.nix b/pkgs/development/python-modules/pyrogram/default.nix
 new file mode 100644
-index 000000000000..7fd62d7bcbe3
+index 000000000000..6710d3d286e6
 --- /dev/null
-+++ b/pkgs/development/python-modules/tgcrypto/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/pyrogram/default.nix
+@@ -0,0 +1,48 @@
 +{ lib
 +, buildPythonPackage
 +, pythonOlder
 +, fetchFromGitHub
++, pyaes
++, pysocks
++, async-lru
 +, pytestCheckHook
++, pytest-asyncio
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "tgcrypto";
-+  version = "1.2.2";
++  pname = "pyrogram";
++  version = "1.2.0";
 +
 +  disabled = pythonOlder "3.6";
 +
 +  src = fetchFromGitHub {
 +    owner = "pyrogram";
-+    repo = "tgcrypto";
++    repo = "pyrogram";
 +    rev = "v${version}";
-+    sha256 = "1vyjycjb2n790371kf47qc0mkvd4bxmhh65cfxjsrcjpiri7shjf";
++    sha256 = "0clbnhk1icr4vl29693r6r28f5by5n6pjxjqih21g3yd64q55q3q";
 +  };
++
++  propagatedBuildInputs = [
++    pyaes
++    pysocks
++    async-lru
++  ];
 +
 +  checkInputs = [
 +    pytestCheckHook
++    pytest-asyncio
 +  ];
 +
-+  pythonImportsCheck = [ "tgcrypto" ];
++  pythonImportsCheck = [
++    "pyrogram"
++    "pyrogram.errors"
++    "pyrogram.types"
++  ];
 +
 +  meta = with lib; {
-+    description = "Fast and Portable Telegram Crypto Library for Python";
-+    homepage = "https://github.com/pyrogram/tgcrypto";
++    description = "Telegram MTProto API Client Library and Framework for Python";
++    homepage = "https://github.com/pyrogram/pyrogram";
 +    license = licenses.lgpl3Plus;
 +    maintainers = with maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 00809c82520e..8901560c9d58 100644
+index 8901560c9d58..8ef4adcfab37 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8349,6 +8349,8 @@ in {
+@@ -5199,6 +5199,8 @@ in {
  
-   tflearn = callPackage ../development/python-modules/tflearn { };
+   pynx584 = callPackage ../development/python-modules/pynx584 { };
  
-+  tgcrypto = callPackage ../development/python-modules/tgcrypto { };
++  pyrogram = callPackage ../development/python-modules/pyrogram { };
 +
-   Theano = callPackage ../development/python-modules/Theano rec {
-     cudaSupport = pkgs.config.cudaSupport or false;
-     cudnnSupport = cudaSupport;
+   pysbd = callPackage ../development/python-modules/pysbd { };
+ 
+   pyshark = callPackage ../development/python-modules/pyshark { };
