@@ -1,35 +1,37 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] mautrix-telegram: 0.9.0 -> 0.10.0
-Date: Mon, 14 Jun 2021 19:21:09 +0000
-Message-ID: <126872@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python3Packages.telethon: 1.17.5 -> 1.21.1
+Date: Mon, 14 Jun 2021 19:21:10 +0000
+Message-ID: <126872.patch.8dd7ef84dd83@nixpkgs.nixlore.dev>
+In-Reply-To: <126872@nixpkgs.nixlore.dev>
+References: <126872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126872/commits/8dd7ef84dd83de37319a59da1fe614cf03741d93
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-ChangeLog: https://github.com/tulir/mautrix-telegram/releases/tag/v0.10.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126872
-base-commit: 5a2945b6edea312ec746d5994e681be99b4db070
+ pkgs/development/python-modules/telethon/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/telethon/default.nix b/pkgs/development/python-modules/telethon/default.nix
+index dbf0f26c3a3f..041b102ce348 100644
+--- a/pkgs/development/python-modules/telethon/default.nix
++++ b/pkgs/development/python-modules/telethon/default.nix
+@@ -2,12 +2,12 @@
+ 
+ buildPythonPackage rec {
+   pname = "telethon";
+-  version = "1.17.5";
++  version = "1.21.1";
+ 
+   src = fetchPypi {
+     inherit version;
+     pname = "Telethon";
+-    sha256 = "1v1rgr030z8s1ldv5lm1811znyd568c22pmlrzzf3ls972xk514m";
++    sha256 = "sha256-mTyDfvdFrd+XKifXv7oM5Riihj0aUOBzclW3ZNI+DvI=";
+   };
+ 
+   patchPhase = ''
