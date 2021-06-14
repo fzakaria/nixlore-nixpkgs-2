@@ -1,90 +1,27 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vdirsyncer: 0.16.8 -> 0.18.0
-Date: Mon, 14 Jun 2021 08:34:40 +0000
-Message-ID: <126817.patch.ef3c2016952d@nixpkgs.nixlore.dev>
-In-Reply-To: <126817@nixpkgs.nixlore.dev>
-References: <126817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging] glib: add removeGIOModuleCache postIntall phase
+Date: Mon, 14 Jun 2021 08:38:55 +0000
+Message-ID: <126810.c860503940@nixpkgs.nixlore.dev>
+In-Reply-To: <126810@nixpkgs.nixlore.dev>
+References: <126810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126817/commits/ef3c2016952da69598079949b66789b62b430f35
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126810#issuecomment-860503940
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/vdirsyncer/default.nix     | 29 ++++++++-----------
- 1 file changed, 12 insertions(+), 17 deletions(-)
+> However, this cache does not make sense on a per-package basis, as it's meant to represent the present modules in a given environment. So when many packages are introduced these cache will no longer be valid.
 
-diff --git a/pkgs/development/python-modules/vdirsyncer/default.nix b/pkgs/development/python-modules/vdirsyncer/default.nix
-index eb720c7f2066..1dd80b52d19b 100644
---- a/pkgs/development/python-modules/vdirsyncer/default.nix
-+++ b/pkgs/development/python-modules/vdirsyncer/default.nix
-@@ -2,7 +2,7 @@
- , buildPythonPackage
- , fetchPypi
- , fetchpatch
--, isPy27
-+, pythonOlder
- , click
- , click-log
- , click-threading
-@@ -18,21 +18,23 @@
- }:
- 
- buildPythonPackage rec {
--  version = "0.16.8";
-+  version = "0.18.0";
-   pname = "vdirsyncer";
--  disabled = isPy27;
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "bfdb422f52e1d4d60bd0635d203fb59fa7f613397d079661eb48e79464ba13c5";
-+    sha256 = "sha256-J7w+1R93STX7ujkpFcjI1M9jmuUaRLZ0aGtJoQJfwgE=";
-   };
- 
-   propagatedBuildInputs = [
--    click click-log click-threading
--    requests_toolbelt
-+    atomicwrites
-+    click
-+    click-log
-+    click-threading
-     requests
-     requests_oauthlib # required for google oauth sync
--    atomicwrites
-+    requests_toolbelt
-   ];
- 
-   nativeBuildInputs = [
-@@ -46,16 +48,8 @@ buildPythonPackage rec {
-     pytest-subtesthack
-   ];
- 
--  patches = [
--    (fetchpatch {
--      name = "update-usage-deprecated-method.patch";
--      url = "https://github.com/pimutils/vdirsyncer/commit/7577fa21177442aacc2d86640ef28cebf1c4aaef.patch";
--      sha256 = "0inkr1wfal20kssij8l5myhpjivxg8wlvhppqc3lvml9d1i75qbh";
--    })
--  ];
--
-   postPatch = ''
--    substituteInPlace setup.py --replace "click>=5.0,<6.0" "click"
-+    sed -i -e '/--cov/d' -e '/--no-cov/d' setup.cfg
-   '';
- 
-   preCheck = ''
-@@ -63,8 +57,9 @@ buildPythonPackage rec {
-   '';
- 
-   disabledTests = [
--    "test_verbosity"
-     "test_create_collections" # Flaky test exceeds deadline on hydra: https://github.com/pimutils/vdirsyncer/issues/837
-+    "test_request_ssl"
-+    "test_verbosity"
-   ];
- 
-   meta = with lib; {
+I do not think this is true. The cache seems to be [per-directory and local to the scanning function](https://github.com/GNOME/glib/blob/b519cf0f3e8252790f6f54bd4e569c5b7575f72d/gio/giomodule.c#L470) so it is perfectly fine in the most common use case – scanning directories passed through the `GIO_EXTRA_MODULES` environment variable by the wrapper.
+
+I think the issue is that the `moduleDir` should not actually be linked into the profile at all. The profile paths will not be listed in `GIO_EXTRA_MODULES` so it is pointless anyway.
+
+In the rare case one needs to add a module (e.g. gvfs), they would add its path directly to `GIO_EXTRA_MODULES` like the [gvfs NixOS module does](https://github.com/NixOS/nixpkgs/blob/86752e44440dfcd17f53d08fc117bd96c8bac144/nixos/modules/services/desktops/gvfs.nix#L59).
+
+In the case you want a single `buildEnv`, the builder will need to take care of running [`gio-querymodules`](https://developer.gnome.org/gio/stable/gio-querymodules.html). Just like the NixOS builder does:
+
+https://github.com/NixOS/nixpkgs/blob/86752e44440dfcd17f53d08fc117bd96c8bac144/nixos/modules/config/system-path.nix#L165-L174
+
+(Note that the schema compilation in there is useless these days since we are moving schemas to a different directory.)
