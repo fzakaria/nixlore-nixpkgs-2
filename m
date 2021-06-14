@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-compiling Nix to aarch64-darwin fails with infinite recursion
-Date: Mon, 14 Jun 2021 12:27:47 +0000
-Message-ID: <126829.c860644259@nixpkgs.nixlore.dev>
-In-Reply-To: <126829@nixpkgs.nixlore.dev>
-References: <126829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kube3d: 4.4.4 -> 4.4.5
+Date: Mon, 14 Jun 2021 12:28:40 +0000
+Message-ID: <126784.merged.1623673720@nixpkgs.nixlore.dev>
+In-Reply-To: <126784@nixpkgs.nixlore.dev>
+References: <126784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126829#issuecomment-860644259
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126784
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be related to `stdenv.cc.isGNU` in openssl expression.
+Merged into master as 686cc84aeb2d17ca7ce86c3576901ad52286dcbe.
