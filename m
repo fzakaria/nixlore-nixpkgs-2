@@ -1,42 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] consul-template: 0.25.2 -> 0.26.0
-Date: Mon, 14 Jun 2021 20:18:18 +0000
-Message-ID: <126885.patch.90293c9b68a2@nixpkgs.nixlore.dev>
-In-Reply-To: <126885@nixpkgs.nixlore.dev>
-References: <126885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] nixos/transmission: add the web UI files to apparmor allowed paths
+Date: Mon, 14 Jun 2021 20:28:40 +0000
+Message-ID: <126886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126885/commits/90293c9b68a2517edee79a1ad89715279944a51a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126886
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/consul-template/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Backport https://github.com/NixOS/nixpkgs/pull/124179, to unbreak using apparmor.
 
-diff --git a/pkgs/tools/system/consul-template/default.nix b/pkgs/tools/system/consul-template/default.nix
-index c04b69675808..5326f8722d81 100644
---- a/pkgs/tools/system/consul-template/default.nix
-+++ b/pkgs/tools/system/consul-template/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "consul-template";
--  version = "0.25.2";
-+  version = "0.26.0";
- 
-   src = fetchFromGitHub {
-     owner = "hashicorp";
-     repo = "consul-template";
-     rev = "v${version}";
--    sha256 = "sha256-r9/CxXFaeod48NgOFWhl+axiNqjaU+RIEHI71fmYzP8=";
-+    sha256 = "sha256-upVCztpfT+SuuB343GEnT4KSnWul10/cItKJvUqJYo4=";
-   };
- 
--  vendorSha256 = "sha256-DLjaDj3fJYl5ICxJuaCLKdd/AfwfUIM8teJLs3a2MHo=";
-+  vendorSha256 = "sha256-IAWuqg8zZ9/ny3ZijxGgHAJDICV09NTGxPvLLP4oLzw=";
- 
-   # consul-template tests depend on vault and consul services running to
-   # execute tests so we skip them here
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126886
+base-commit: 32d2d1309427269763a24f530fcacdc2ca06e528
