@@ -1,38 +1,35 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ucarp: init at 1.5.2 / nixos/ucarp: init / nixos/test/ucarp: init
-Date: Mon, 14 Jun 2021 20:37:54 +0000
-Message-ID: <126785.c860975715@nixpkgs.nixlore.dev>
-In-Reply-To: <126785@nixpkgs.nixlore.dev>
-References: <126785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.diff-so-fancy: 1.4.1 -> 1.4.2
+Date: Mon, 14 Jun 2021 20:39:39 +0000
+Message-ID: <126887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126785#issuecomment-860975715
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126887
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The sources are from 2010. Is it really a good idea to integrate unmaintained software, specially when it aims high availability solutions?
 
-Thanks for bringing up this issue, @markuskowa.
+###### Motivation for this change
+ChangeLog: https://github.com/so-fancy/diff-so-fancy/releases/tag/v1.4.2
 
-Prior to packaging ucarp and finalizing this PR, I took a look at other distributions.
-The following list is a result from the more famous distributions shipping ucarp, fetched by [Repology](https://repology.org/project/ucarp/versions).
+###### Things done
 
-- Alpine Linux uses the same tarball, [build script](https://git.alpinelinux.org/aports/tree/main/ucarp/APKBUILD).
-- Arch Linux uses the same tarball, [build script](https://github.com/archlinux/svntogit-community/blob/packages/ucarp/trunk/PKGBUILD).
-- Debian uses the same version within a [Debianified repository](https://salsa.debian.org/eevans/ucarp/-/blob/master/debian/changelog).
-- DragonFly BSD uses an abandoned fork <https://github.com/jedisct1/UCarp>, [package description](https://github.com/DragonFlyBSD/DPorts/blob/master/net/ucarp/pkg-descr).
-- Fedora uses the same tarball, [build script](https://src.fedoraproject.org/rpms/ucarp/blob/main/f/ucarp.spec).
-- FreeBSD uses the same fork as DragonFly BSD, [package description](https://cgit.freebsd.org/ports/tree/net/ucarp/pkg-descr).
-- MacPorts uses the same tarball or at least domain, [build script](https://github.com/macports/macports-ports/blob/master/net/ucarp/Portfile).
-- Ubuntu packages the same version, [information](https://launchpad.net/ubuntu/+source/ucarp/).
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-In a nutshell, most major distributions provide the same software.
-
-Even if the software is old, there are no known security vulnerabilities.
-Furthermore, one can find quite recent blog posts about ucarp online.
-For the best CARP experience, one should probably use OpenBSD, but ucarp works and is actively used.
-
-For myself, I had a reason to use it and package it for NixOS.
-This should be enough as an argument.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126887
+base-commit: 8a362be5fee28b7081fe2c0a37a6b0c53498a4ae
