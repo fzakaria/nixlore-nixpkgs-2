@@ -1,27 +1,41 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.xbox-webapi: init at 2.0.11
-Date: Mon, 14 Jun 2021 22:39:52 +0000
-Message-ID: <126868.r683410691@nixpkgs.nixlore.dev>
-In-Reply-To: <126868@nixpkgs.nixlore.dev>
-References: <126868@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] RFC: nixos/home-assistant: NixOS is an unsupported installation method
+Date: Mon, 14 Jun 2021 22:44:32 +0000
+Message-ID: <126895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126868#pullrequestreview-683410691
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126895
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
 
-LGTM
+###### Motivation for this change
 
-Result of nixpkgs-review pr 126868 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+Trying to steer NixOS users away from reporting bugs to the upstream,
+when they don't have the capacity to support bugs that could be the
+result of our downstreaming setup.
 
-- home-assistant
-- python38Packages.ms-cv
-- python38Packages.xbox-webapi
-- python39Packages.ms-cv
-- python39Packages.xbox-webapi
+Probably not the perfect place to put this, but I couldn't think of a
+better one yet.
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126895
+base-commit: 189a13688782682f2022023c025733bfb269f9d3
