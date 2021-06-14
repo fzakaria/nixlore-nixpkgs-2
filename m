@@ -1,74 +1,48 @@
-From: "Peter Hoeg" <peter@hoeg.com>
+From: =?utf-8?q?Mustafa_=C3=87al=C4=B1=C5=9Fkan?= <musfay@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/77] onedrive: 2.4.11 -> 2.4.12
-Date: Mon, 14 Jun 2021 18:18:41 +0000
-Message-ID: <126862.patch.4489d3e844ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/77] bootiso: add missing dependencies
+Date: Mon, 14 Jun 2021 18:18:42 +0000
+Message-ID: <126862.patch.fb754bad11af@nixpkgs.nixlore.dev>
 In-Reply-To: <126862@nixpkgs.nixlore.dev>
 References: <126862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/4489d3e844ef848b1eeb88804a3e81637e47a06a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126862/commits/fb754bad11af1cf985f68af6070082a7af636f28
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/sync/onedrive/default.nix      | 28 +++++++++++++------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+ pkgs/tools/cd-dvd/bootiso/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/networking/sync/onedrive/default.nix b/pkgs/applications/networking/sync/onedrive/default.nix
-index b7e9f220f009..d53464df7a97 100644
---- a/pkgs/applications/networking/sync/onedrive/default.nix
-+++ b/pkgs/applications/networking/sync/onedrive/default.nix
-@@ -1,22 +1,34 @@
--{ stdenv, lib, fetchFromGitHub, autoreconfHook, ldc, installShellFiles, pkg-config
--, curl, sqlite, libnotify
--, withSystemd ? stdenv.isLinux, systemd ? null }:
-+{ stdenv
-+, lib
-+, fetchFromGitHub
-+, autoreconfHook
-+, ldc
-+, installShellFiles
-+, pkg-config
-+, curl
-+, sqlite
-+, libnotify
-+, withSystemd ? stdenv.isLinux
-+, systemd
-+}:
+diff --git a/pkgs/tools/cd-dvd/bootiso/default.nix b/pkgs/tools/cd-dvd/bootiso/default.nix
+index e6a902488599..5acb901a5494 100644
+--- a/pkgs/tools/cd-dvd/bootiso/default.nix
++++ b/pkgs/tools/cd-dvd/bootiso/default.nix
+@@ -5,6 +5,8 @@
+ , makeWrapper
+ , bc
+ , jq
++, coreutils
++, util-linux
+ , wimlib
+ , file
+ , syslinux
+@@ -26,15 +28,12 @@ stdenvNoCC.mkDerivation rec {
+   strictDeps = true;
+   buildInputs = [ bash ];
+   nativeBuildInputs = [ makeWrapper ];
+-  postPatch = ''
+-    patchShebangs --host bootiso
+-  '';
  
- stdenv.mkDerivation rec {
-   pname = "onedrive";
--  version = "2.4.11";
-+  version = "2.4.12";
+   makeFlags = [ "prefix=${placeholder "out"}" ];
  
-   src = fetchFromGitHub {
-     owner = "abraunegg";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-ioOrkhVeHHqIjoEXcYo8ATJW+2+nZOehf3XbAJUEXpY=";
-+    sha256 = "sha256-rG9W90+wGLnhnfhqJjUIFGP6ZcmaxGkrdhPxQVRyxoc=";
-   };
+   postInstall = ''
+     wrapProgram $out/bin/bootiso \
+-      --prefix PATH : ${lib.makeBinPath [ bc jq wimlib file syslinux gnugrep busybox ]} \
++      --prefix PATH : ${lib.makeBinPath [ bc jq coreutils util-linux wimlib file syslinux gnugrep busybox ]} \
+       --prefix BOOTISO_SYSLINUX_LIB_ROOT : ${syslinux}/share/syslinux
+   '';
  
-   nativeBuildInputs = [ autoreconfHook ldc installShellFiles pkg-config ];
- 
-   buildInputs = [
--    curl sqlite libnotify
-+    curl
-+    sqlite
-+    libnotify
-   ] ++ lib.optional withSystemd systemd;
- 
-   configureFlags = [
-@@ -36,8 +48,8 @@ stdenv.mkDerivation rec {
-   meta = with lib; {
-     description = "A complete tool to interact with OneDrive on Linux";
-     homepage = "https://github.com/abraunegg/onedrive";
--    license = licenses.gpl3;
--    maintainers = with maintainers; [ srgom ianmjones ];
-+    license = licenses.gpl3Only;
-+    maintainers = with maintainers; [ srgom peterhoeg ];
-     platforms = platforms.linux;
-   };
- }
