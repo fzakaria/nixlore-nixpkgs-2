@@ -1,12 +1,12 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] [21.05] Staging next
-Date: Mon, 14 Jun 2021 06:31:40 +0000
-Message-ID: <126251.rc650677942@nixpkgs.nixlore.dev>
+Date: Mon, 14 Jun 2021 06:33:16 +0000
+Message-ID: <126251.rc650678594@nixpkgs.nixlore.dev>
 In-Reply-To: <126251.rc650673019@nixpkgs.nixlore.dev>
 References: <126251@nixpkgs.nixlore.dev> <126251.rc650673019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126251#discussion_r650677942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126251#discussion_r650678594
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -      sha256 = "00w7qggrdxpcrs4rfpqkjhcghi8pcx6zzjim9wlz6vsrxlr9dwva";
 > +      sha256 = "9StypcMZw+UW7XqS4SMTmm6Hrwii3EPXdXck9hMubbA=";
 
-Fixed in 39889643872.
+Cross-ref: PR #124242.
