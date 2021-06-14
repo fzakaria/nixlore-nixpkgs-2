@@ -1,36 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] armadillo: 10.5.1 -> 10.5.2
-Date: Mon, 14 Jun 2021 18:00:29 +0000
-Message-ID: <126860.patch.506c862fbbfc@nixpkgs.nixlore.dev>
-In-Reply-To: <126860@nixpkgs.nixlore.dev>
-References: <126860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.xfce4-settings: 4.16.1 -> 4.16.2
+Date: Mon, 14 Jun 2021 18:01:23 +0000
+Message-ID: <126851.c860881432@nixpkgs.nixlore.dev>
+In-Reply-To: <126851@nixpkgs.nixlore.dev>
+References: <126851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126860/commits/506c862fbbfc4f7a952da8efb3613bf87f800c21
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126851#issuecomment-860881432
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/armadillo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 126851` at a737db01 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/armadillo/default.nix b/pkgs/development/libraries/armadillo/default.nix
-index 9e81ce0c6c8f..9fdccfb3faa0 100644
---- a/pkgs/development/libraries/armadillo/default.nix
-+++ b/pkgs/development/libraries/armadillo/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "armadillo";
--  version = "10.5.1";
-+  version = "10.5.2";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/arma/armadillo-${version}.tar.xz";
--    sha256 = "sha256-lq1uHLzyjz0cH/ly3ixA2t3b12gyVrrVAtPEY9L2TN8=";
-+    sha256 = "sha256-Y/I87cVIpelASBblDPj4/MSSqxqtxsDO8wv8Kvzq2V8=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+  1 package built successfully:
+
+- xfce.xfce4settings (xfce.xfce4-settings)
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near lib/attrsets.nix:366:7:
+```
+    |
+366 |       value = f name (catAttrs name sets);
+    |       ^
+```
