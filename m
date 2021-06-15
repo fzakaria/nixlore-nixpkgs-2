@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dart: 2.12.2 -> 2.13.1
-Date: Tue, 15 Jun 2021 19:58:51 +0000
-Message-ID: <126979.r684431979@nixpkgs.nixlore.dev>
-In-Reply-To: <126979@nixpkgs.nixlore.dev>
-References: <126979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sylpheed: Use SNI; fixes TLSv1.3 to imap.gmail.com
+Date: Tue, 15 Jun 2021 19:59:04 +0000
+Message-ID: <126915.rc652109253@nixpkgs.nixlore.dev>
+In-Reply-To: <126915.rc651672195@nixpkgs.nixlore.dev>
+References: <126915@nixpkgs.nixlore.dev> <126915.rc651672195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126979#pullrequestreview-684431979
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126915#discussion_r652109253
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/networking/mailreaders/sylpheed/default.nix b/pkgs/applications/networking/mailreaders/sylpheed/default.nix
+> @@ -15,6 +15,17 @@ stdenv.mkDerivation rec {
+>      sha256 = "0j9y5vdzch251s264diw9clrn88dn20bqqkwfmis9l7m8vmwasqd";
+>    };
+>  
+> +  patches = [
+> +    (fetchurl {
+
+Thanks, updated the PR.
