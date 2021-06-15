@@ -1,48 +1,15 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 91.0.4472.101 -> 91.0.4472.106
-Date: Tue, 15 Jun 2021 09:59:41 +0000
-Message-ID: <126924.patch.8540133fb7db@nixpkgs.nixlore.dev>
-In-Reply-To: <126924@nixpkgs.nixlore.dev>
-References: <126924@nixpkgs.nixlore.dev>
+Subject: Re: Cross-compiling Nix to aarch64-darwin fails with infinite recursion
+Date: Tue, 15 Jun 2021 10:00:09 +0000
+Message-ID: <126829.reopened.1623751209@nixpkgs.nixlore.dev>
+In-Reply-To: <126829@nixpkgs.nixlore.dev>
+References: <126829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126924/commits/8540133fb7db4ad988ea2844c429b8b547dde370
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126829
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2021/06/stable-channel-update-for-desktop_14.html
----
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 35a999e762b4..68ca4a13e446 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "91.0.4472.101",
--    "sha256": "1d3y621iclkq6nvxrapk5aihv50x13hjha0c2gcp2xxfma96253q",
--    "sha256bin64": "12j5q5b9v0jpiznjnh89831w8lv399vd1z4ljhbsnsidbsygrbr1",
-+    "version": "91.0.4472.106",
-+    "sha256": "1fxy1l2dl0f6v8566lykcng18ma6fv4nlwxmdb0hh06fgp6khpjl",
-+    "sha256bin64": "11l88fqrl1r7b02j78zgrr6kajayl8kw8mb8b91ard18w5kz1xvd",
-     "deps": {
-       "gn": {
-         "version": "2021-04-06",
-@@ -12,9 +12,9 @@
-       }
-     },
-     "chromedriver": {
--      "version": "91.0.4472.19",
--      "sha256_linux": "0pg9y55644i87qxa0983lvfizbmfiak9bg9249xhifl5kykghrb2",
--      "sha256_darwin": "07v5k07100vrzsbm6r59xg8j80ffzs3gnnf2kcfgqrzprx284gf2"
-+      "version": "91.0.4472.101",
-+      "sha256_linux": "0dzx565z2rd0y4i57rv5kd7dsm69sffza96y3c773hqaghm4y1ng",
-+      "sha256_darwin": "0nff1jmmrn6a4clfvhyzrhfp8hx85z72563jwk28apflqmnm0k68"
-     }
-   },
-   "beta": {
+Reopened.
