@@ -1,30 +1,23 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: test blebox component
-Date: Tue, 15 Jun 2021 17:46:28 +0000
-Message-ID: <126975.patch.78a62d3e93c6@nixpkgs.nixlore.dev>
-In-Reply-To: <126975@nixpkgs.nixlore.dev>
-References: <126975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.azure-eventhub: init at 5.5.0
+Date: Tue, 15 Jun 2021 17:48:09 +0000
+Message-ID: <126972.r684317358@nixpkgs.nixlore.dev>
+In-Reply-To: <126972@nixpkgs.nixlore.dev>
+References: <126972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126975/commits/78a62d3e93c62ff3f34655c899144f2becbd13f3
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126972#pullrequestreview-684317358
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index bf1798a905f5..8fba5108a760 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -306,6 +306,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "bayesian"
-     "binary_sensor"
-     "blackbird"
-+    "blebox"
-     "blueprint"
-     "bluetooth_le_tracker"
-     "bosch_shc"
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/126972#issuecomment-861702075)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
