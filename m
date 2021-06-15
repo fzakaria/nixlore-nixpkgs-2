@@ -1,10 +1,12 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nano: 5.7 -> 5.8
-Date: Tue, 15 Jun 2021 14:15:28 +0000
-Message-ID: <126952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nano: 5.7 -> 5.8
+Date: Tue, 15 Jun 2021 14:15:29 +0000
+Message-ID: <126952.patch.cca2d27de2f6@nixpkgs.nixlore.dev>
+In-Reply-To: <126952@nixpkgs.nixlore.dev>
+References: <126952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126952/commits/cca2d27de2f6b4ece1d9918493704650f5c7afab
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 See https://lists.gnu.org/archive/html/info-gnu/2021-06/msg00006.html
 for release information.
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126952
-base-commit: 16b157c3462f547e989faf7a74203bf0f44a9c94
+ pkgs/applications/editors/nano/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/nano/default.nix b/pkgs/applications/editors/nano/default.nix
+index 1a92ca3decbb..bd61933b38d7 100644
+--- a/pkgs/applications/editors/nano/default.nix
++++ b/pkgs/applications/editors/nano/default.nix
+@@ -16,11 +16,11 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "nano";
+-  version = "5.7";
++  version = "5.8";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/nano/${pname}-${version}.tar.xz";
+-    sha256 = "1ynarilx0ca0a5h6hl5bf276cymyy8s9wr5l24vyy7f15v683cfl";
++    sha256 = "133nhxg4xfxisjzi85rn2l575hdbvcax1s13l4m6wcvq5zdn6fz4";
+   };
+ 
+   nativeBuildInputs = [ texinfo ] ++ optional enableNls gettext;
