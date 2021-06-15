@@ -1,19 +1,19 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "queezle42" <queezle42@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install fails with getting attributes of path /nix/store/...: No such file or directory
-Date: Tue, 15 Jun 2021 17:04:07 +0000
-Message-ID: <126141.c861672849@nixpkgs.nixlore.dev>
-In-Reply-To: <126141@nixpkgs.nixlore.dev>
-References: <126141@nixpkgs.nixlore.dev>
+Subject: Re: steam: Bind mount for /etc/resolv.conf fails often
+Date: Tue, 15 Jun 2021 17:08:55 +0000
+Message-ID: <126234.c861676386@nixpkgs.nixlore.dev>
+In-Reply-To: <126234@nixpkgs.nixlore.dev>
+References: <126234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126141#issuecomment-861672849
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126234#issuecomment-861676386
+X-GitHub-Login: queezle42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i've seen this happen ~7 times in the past week
+Thanks for the direction.
 
-here's one just 1 hour ago https://www.reddit.com/r/NixOS/comments/o0gil2/does_anyone_know_how_to_fix_this_error/
+After updating (new Steam runtime https://github.com/NixOS/nixpkgs/pull/126138/) and reinstalling Steam (it wouldn't launch anything with the new runtime) I can't reproduce the problem any more.
 
-and theres one in the Nix / NixOS matrix server right now
+If the problem reappears I will report this upstream, otherwise I am going to close the issue in a few days.
