@@ -1,49 +1,18 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: 91.0.4472.101 -> 91.0.4472.106
-Date: Tue, 15 Jun 2021 11:17:12 +0000
-Message-ID: <126932.patch.011f8b932506@nixpkgs.nixlore.dev>
-In-Reply-To: <126932@nixpkgs.nixlore.dev>
-References: <126932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] chromium: 91.0.4472.101 -> 91.0.4472.106
+Date: Tue, 15 Jun 2021 11:17:20 +0000
+Message-ID: <126933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126932/commits/011f8b93250676bcb940954a11c0b116f881e9eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126933
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://chromereleases.googleblog.com/2021/06/stable-channel-update-for-desktop_14.html
-(cherry picked from commit 8540133fb7db4ad988ea2844c429b8b547dde370)
----
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+# Description
+Backport of #126924 to `release-21.05`.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index fdf94438ed77..0a109faf743d 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -1,8 +1,8 @@
- {
-   "stable": {
--    "version": "91.0.4472.101",
--    "sha256": "1d3y621iclkq6nvxrapk5aihv50x13hjha0c2gcp2xxfma96253q",
--    "sha256bin64": "12j5q5b9v0jpiznjnh89831w8lv399vd1z4ljhbsnsidbsygrbr1",
-+    "version": "91.0.4472.106",
-+    "sha256": "1fxy1l2dl0f6v8566lykcng18ma6fv4nlwxmdb0hh06fgp6khpjl",
-+    "sha256bin64": "11l88fqrl1r7b02j78zgrr6kajayl8kw8mb8b91ard18w5kz1xvd",
-     "deps": {
-       "gn": {
-         "version": "2021-04-06",
-@@ -12,9 +12,9 @@
-       }
-     },
-     "chromedriver": {
--      "version": "91.0.4472.19",
--      "sha256_linux": "0pg9y55644i87qxa0983lvfizbmfiak9bg9249xhifl5kykghrb2",
--      "sha256_darwin": "07v5k07100vrzsbm6r59xg8j80ffzs3gnnf2kcfgqrzprx284gf2"
-+      "version": "91.0.4472.101",
-+      "sha256_linux": "0dzx565z2rd0y4i57rv5kd7dsm69sffza96y3c773hqaghm4y1ng",
-+      "sha256_darwin": "0nff1jmmrn6a4clfvhyzrhfp8hx85z72563jwk28apflqmnm0k68"
-     }
-   },
-   "beta": {
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126933
+base-commit: 6c784b44c721c1fee70e26114d1a50949571e17a
