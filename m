@@ -1,27 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slides: init at 0.2.0
-Date: Tue, 15 Jun 2021 00:43:03 +0000
-Message-ID: <126299.rc651367330@nixpkgs.nixlore.dev>
-In-Reply-To: <126299.rc648297431@nixpkgs.nixlore.dev>
-References: <126299@nixpkgs.nixlore.dev> <126299.rc648297431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Init vikunja package and module
+Date: Tue, 15 Jun 2021 00:46:35 +0000
+Message-ID: <126531.rc651368357@nixpkgs.nixlore.dev>
+In-Reply-To: <126531.patch.08ea63831aba@nixpkgs.nixlore.dev>
+References: <126531@nixpkgs.nixlore.dev> <126531.patch.08ea63831aba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126299#discussion_r651367330
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531#discussion_r651368357
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/slides/default.nix b/pkgs/applications/misc/slides/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/nixos/modules/services/web-apps/vikunja.nix b/nixos/modules/services/web-apps/vikunja.nix
+> @@ -0,0 +1,235 @@
 > [...]
-> +    repo = "slides";
-> +    rev = "v${version}";
-> +    sha256 = "0gsjq8866rdbhgl8nmawx3iqm4ww26xlnybwl16a4mwvwcai0min";
-> +  };
+> +      ];
+> +    };
 > +
-> +  vendorSha256 = "1wld36xi7ybl8k6m9kvszhrzr492k5yl87p5vc8vkx21bnblv1qp";
+> +    services.mysql = optionalAttrs (useMysql && cfg.config.database.createDatabase) {
+> +      enable = mkDefault true;
+> +      package = mkDefault pkgs.mariadb;
 > +
-> +  doCheck = false;
+> +      ensureDatabases = [ cfg.config.database.database ];
 
-One last question: do we have the program that are required for the tests already in nixpkgs? You can add them with checkInputs. I think we should try enabling tests to make sure the package works correctly.
+I have mixed (mostly negative) feelings about the `ensureDatabases` options.
+
+After reading [this](https://vikunja.io/docs/utf-8-settings/) I suggest you consider if setting `createLocally` will land your sysadmins in an [uncomfortable spot](https://github.com/NixOS/nixpkgs/pull/87712) where they have to convert database character sets and collations (read the release notes section of the linked PR :disappointed:). If you test out that database character sets and collations are being properly provisioned feel free to continue with the understanding that `ensure*` options can promote a `configuration.nix` which does not match the deployed system.
