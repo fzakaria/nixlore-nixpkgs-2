@@ -1,30 +1,23 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: test arcam_fmj component
-Date: Tue, 15 Jun 2021 15:58:30 +0000
-Message-ID: <126965.patch.55f04f4142ab@nixpkgs.nixlore.dev>
-In-Reply-To: <126965@nixpkgs.nixlore.dev>
-References: <126965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.tibber: init at 0.17.1
+Date: Tue, 15 Jun 2021 15:58:39 +0000
+Message-ID: <126947.r684199336@nixpkgs.nixlore.dev>
+In-Reply-To: <126947@nixpkgs.nixlore.dev>
+References: <126947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126965/commits/55f04f4142abb90e98cdb8e8461847f5b2267925
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126947#pullrequestreview-684199336
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 0892859dd5fd..8ae8a1530fb6 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -294,6 +294,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "apple_tv"
-     "apprise"
-     "aprs"
-+    "arcam_fmj"
-     "arlo"
-     "asuswrt"
-     "atag"
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/126947#issuecomment-861617224)
+- [ ] all depending packages build
+- [x] tested on x86_64
+
+Looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
