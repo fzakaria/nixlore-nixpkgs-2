@@ -1,21 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "kira64xyz" <kira64xyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.aioazuredevops: init at 1.3.5
-Date: Tue, 15 Jun 2021 18:38:50 +0000
-Message-ID: <126968.c861741991@nixpkgs.nixlore.dev>
-In-Reply-To: <126968@nixpkgs.nixlore.dev>
-References: <126968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] yafetch: unstable-2021-06-01 -> unstable-2021-06-15
+Date: Tue, 15 Jun 2021 18:44:02 +0000
+Message-ID: <126945.closed.1623782642@nixpkgs.nixlore.dev>
+In-Reply-To: <126945@nixpkgs.nixlore.dev>
+References: <126945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126968#issuecomment-861741991
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126945
+X-GitHub-Login: kira64xyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126968` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built:
-
-- home-assistant
-- python38Packages.aioazuredevops
-- python39Packages.aioazuredevops
+Closed without merging.
