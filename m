@@ -1,33 +1,42 @@
-From: "kira64xyz" <kira64xyz@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] yafetch: unstable-2021-06-01 -> unstable-2021-06-15
-Date: Tue, 15 Jun 2021 13:04:39 +0000
-Message-ID: <126945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] home-assistant: test more components
+Date: Tue, 15 Jun 2021 13:04:40 +0000
+Message-ID: <126945.patch.15cdd5dd09ac@nixpkgs.nixlore.dev>
+In-Reply-To: <126945@nixpkgs.nixlore.dev>
+References: <126945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126945/commits/15cdd5dd09ac08755ce5b3c4d4c7f820e80db41c
 X-GitHub-Login: kira64xyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126945
-base-commit: 25182e079c4fb5903d791e75ac1b5b6c0dc6fb10
+ pkgs/servers/home-assistant/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index dcb426f0359e..819b1cf808fa 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -388,7 +388,9 @@ in with py.pkgs; buildPythonApplication rec {
+     "fritzbox"
+     "fritzbox_callmonitor"
+     "frontend"
++    "garages_amsterdam"
+     "garmin_connect"
++    "gdacs"
+     "generic"
+     "generic_thermostat"
+     "geo_json_events"
+@@ -397,8 +399,8 @@ in with py.pkgs; buildPythonApplication rec {
+     "geofency"
+     "geonetnz_quakes"
+     "geonetnz_volcano"
+-    "glances"
+     "gios"
++    "glances"
+     "gogogate2"
+     "google"
+     "google_assistant"
