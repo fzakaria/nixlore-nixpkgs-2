@@ -1,23 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph-csi: init at 3.3.1
-Date: Mon, 14 Jun 2021 11:51:06 +0000
-Message-ID: <123472.rc650877586@nixpkgs.nixlore.dev>
-In-Reply-To: <123472.rc648264617@nixpkgs.nixlore.dev>
-References: <123472@nixpkgs.nixlore.dev> <123472.rc648264617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2Packages.pymysql: reinit at 0.10.1
+Date: Tue, 15 Jun 2021 21:57:49 +0000
+Message-ID: <123300.c861863658@nixpkgs.nixlore.dev>
+In-Reply-To: <123300@nixpkgs.nixlore.dev>
+References: <123300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123472#discussion_r650877586
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123300#issuecomment-861863658
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/ceph-csi/default.nix b/pkgs/tools/filesystems/ceph-csi/default.nix
-> @@ -0,0 +1,34 @@
-> +{ stdenv, lib, go, ceph, fetchFromGitHub }:
-> +
-> +stdenv.mkDerivation rec{
-
-> the go.mod/sum of the project seemed broken
-
-Broken in what way? The makefiles are most likely not compatible with NixOS and do not set all ENVs and options correct.
+This was a one-time offer for the 21.05 release cycle, I see no reason to make excuses for trac now.
