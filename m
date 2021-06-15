@@ -1,15 +1,15 @@
-From: "hmenke" <hmenke@users.noreply.github.com>
+From: "supermarin" <supermarin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Evolution, epiphany: Webkitgtk bubblewrapper crashes when LD_LIBRARY path points into /run/current-system/** (the case on a pipewire system with jack emulation)
-Date: Tue, 01 Jun 2021 12:47:58 +0000
-Message-ID: <110468.c852096418@nixpkgs.nixlore.dev>
-In-Reply-To: <110468@nixpkgs.nixlore.dev>
-References: <110468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] darwin.CoreFoundation: update to swift newest version
+Date: Tue, 15 Jun 2021 07:35:08 +0000
+Message-ID: <110357.c861260034@nixpkgs.nixlore.dev>
+In-Reply-To: <110357@nixpkgs.nixlore.dev>
+References: <110357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110468#issuecomment-852096418
-X-GitHub-Login: hmenke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110357#issuecomment-861260034
+X-GitHub-Login: supermarin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just updated from nixos-20.09 to nixos-21.05 with `services.pipewire.jack.enable = true` and get the same error.
+@holymonson @SuperSandro2000 can we move this forward and update Swift to 5.5?
