@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [WIP] rhash: fix static build
-Date: Fri, 11 Jun 2021 23:14:19 +0000
-Message-ID: <121483.c859952326@nixpkgs.nixlore.dev>
-In-Reply-To: <121483@nixpkgs.nixlore.dev>
-References: <121483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gnupg23: add variant for beta 2.3.3
+Date: Tue, 15 Jun 2021 17:04:45 +0000
+Message-ID: <121083.r684270055@nixpkgs.nixlore.dev>
+In-Reply-To: <121083@nixpkgs.nixlore.dev>
+References: <121083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121483#issuecomment-859952326
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121083#pullrequestreview-684270055
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-was just about to close :)
+Looks good to me
