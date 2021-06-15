@@ -1,39 +1,15 @@
-From: "Stig Palmquist" <stig@stig.io>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] convos: 6.11 -> 6.24
-Date: Tue, 15 Jun 2021 13:50:10 +0000
-Message-ID: <126948.patch.f13ce435a401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [21.05] convos: 6.11 -> 6.24
+Date: Tue, 15 Jun 2021 13:53:29 +0000
+Message-ID: <126948.c861518245@nixpkgs.nixlore.dev>
 In-Reply-To: <126948@nixpkgs.nixlore.dev>
 References: <126948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126948/commits/f13ce435a401f8d0973dc0d4fb72230083fc385c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126948#issuecomment-861518245
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 09b17967b3b59bd2dffa3cbf76092aa88e112abc)
----
- pkgs/applications/networking/irc/convos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/irc/convos/default.nix b/pkgs/applications/networking/irc/convos/default.nix
-index ba1837ee96f2..8ff5c50b8a78 100644
---- a/pkgs/applications/networking/irc/convos/default.nix
-+++ b/pkgs/applications/networking/irc/convos/default.nix
-@@ -6,13 +6,13 @@ with lib;
- 
- perlPackages.buildPerlPackage rec {
-   pname = "convos";
--  version = "6.11";
-+  version = "6.24";
- 
-   src = fetchFromGitHub {
-     owner = "convos-chat";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "19nzm7f3glvj34nj9pvnp0h9xx6baq58c11ddkqfmq7w3sci49hi";
-+    sha256 = "0hrz74fybypkjf9hraknylxrhnz7bhk00pk6wla2wfg8s2798zlx";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ]
+@GrahamcOfBorg build convos
