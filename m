@@ -1,15 +1,38 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "yeetpro420" <yeetpro420@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eksctl: 0.52.0 -> 0.53.0
-Date: Mon, 14 Jun 2021 23:42:56 +0000
-Message-ID: <126890.merged.1623714176@nixpkgs.nixlore.dev>
-In-Reply-To: <126890@nixpkgs.nixlore.dev>
-References: <126890@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] auto-cpufreq: 1.6.1 -> 1.6.4
+Date: Tue, 15 Jun 2021 00:08:13 +0000
+Message-ID: <126897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126890
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126897
+X-GitHub-Login: yeetpro420
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8010a87811158ab375e1d4209bd248a70822318b.
+###### Motivation for this change
+Needed to workaround #81138, minor version bump
+
+Closes #126320
+
+###### Things done
+Update to 1.6.4
+Workaround #81138
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126897
+base-commit: 8010a87811158ab375e1d4209bd248a70822318b
