@@ -1,30 +1,23 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: test bmw_connected_drive component
-Date: Tue, 15 Jun 2021 19:15:42 +0000
-Message-ID: <126983.patch.ad94d74c973b@nixpkgs.nixlore.dev>
-In-Reply-To: <126983@nixpkgs.nixlore.dev>
-References: <126983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yafetch: unstable-2021-06-01 -> unstable-2021-06-15
+Date: Tue, 15 Jun 2021 19:17:19 +0000
+Message-ID: <126981.r684398086@nixpkgs.nixlore.dev>
+In-Reply-To: <126981@nixpkgs.nixlore.dev>
+References: <126981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126983/commits/ad94d74c973be2b5c55305aaa39fd451071a1977
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126981#pullrequestreview-684398086
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index eb2fa70bbb92..6c72440ae06d 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -310,6 +310,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "blebox"
-     "blueprint"
-     "bluetooth_le_tracker"
-+    "bmw_connected_drive"
-     "bond"
-     "bosch_shc"
-     "braviatv"
+Result of `nixpkgs-review pr 126981` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- yafetch
+
+Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
