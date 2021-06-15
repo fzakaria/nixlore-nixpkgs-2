@@ -1,15 +1,18 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nano: 5.7 -> 5.8
-Date: Tue, 15 Jun 2021 15:01:23 +0000
-Message-ID: <126952.merged.1623769283@nixpkgs.nixlore.dev>
-In-Reply-To: <126952@nixpkgs.nixlore.dev>
-References: <126952@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/testing: mark test attr sets for recursion by tools
+Date: Tue, 15 Jun 2021 15:02:29 +0000
+Message-ID: <126957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126952
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126957
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fbf1aa9a335b3797d3dcda42688387114379a206.
+This is intended to teach ofborg to happily evaluate
+`@ofborg test installer` as _all_ tests under the installer node
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126957
+base-commit: fbf1aa9a335b3797d3dcda42688387114379a206
