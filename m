@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin: temporarily disable bootstrap stdenv test
-Date: Tue, 15 Jun 2021 07:47:52 +0000
-Message-ID: <126734.merged.1623743272@nixpkgs.nixlore.dev>
-In-Reply-To: <126734@nixpkgs.nixlore.dev>
-References: <126734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fonttosfnt: 1.2.1 -> 1.2.2
+Date: Tue, 15 Jun 2021 08:08:03 +0000
+Message-ID: <126906.c861283355@nixpkgs.nixlore.dev>
+In-Reply-To: <126906@nixpkgs.nixlore.dev>
+References: <126906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126734
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126906#issuecomment-861283355
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b7c8d538e1aed2bc30b6e7eb1cbd96063ad4132.
+The two grub failures predate this PR.
+
+I've added the license attribute as suggested, should I also add myself as maintainer? It seems like only one `xorg` package has a maintainer, is there some other way of keeping track of maintainership in this package set?
+
+EDIT: not that there's much to maintain, anyway...
