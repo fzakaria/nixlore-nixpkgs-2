@@ -1,55 +1,39 @@
-From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
+From: "liketechnik" <liketechnik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] openblas: disable AVX512, make optional
-Date: Tue, 15 Jun 2021 12:03:43 +0000
-Message-ID: <126942.patch.95bb2c374ff8@nixpkgs.nixlore.dev>
-In-Reply-To: <126942@nixpkgs.nixlore.dev>
-References: <126942@nixpkgs.nixlore.dev>
+Subject: Re: ccls can't find standard headers
+Date: Tue, 15 Jun 2021 12:08:51 +0000
+Message-ID: <126936.c861443847@nixpkgs.nixlore.dev>
+In-Reply-To: <126936@nixpkgs.nixlore.dev>
+References: <126936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126942/commits/95bb2c374ff88c0ddf4ab03f8a088c70da928db6
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126936#issuecomment-861443847
+X-GitHub-Login: liketechnik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This effectly reverts 383075f38b94b25ff30ec68a1bb19b35dc9ce4e8.
+I did some more investigation into this issue:
 
-Some AVX512 optimized kernels seem to be broken in openblas.
-See https://github.com/NixOS/nixpkgs/issues/124250.
+The current version of ccls in the 21.05 tree reports the following version info and uses the following [resource dir](https://github.com/MaskRay/ccls/wiki/Install#clang-resource-directory):
 
-(cherry picked from commit 5946bc724fe4f7f37ba907ae01d851f070fc97e0)
----
- .../development/libraries/science/math/openblas/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+```
+$ ccls --version
+ccls version 0.20210330
+clang version 11.1.0
 
-diff --git a/pkgs/development/libraries/science/math/openblas/default.nix b/pkgs/development/libraries/science/math/openblas/default.nix
-index f464a755f6e4..fe7f088a4113 100644
---- a/pkgs/development/libraries/science/math/openblas/default.nix
-+++ b/pkgs/development/libraries/science/math/openblas/default.nix
-@@ -17,6 +17,10 @@
- , target ? null
- # Select whether DYNAMIC_ARCH is enabled or not.
- , dynamicArch ? null
-+# enable AVX512 optimized kernels.
-+# These kernels have been a source of trouble in the past.
-+# Use with caution.
-+, enableAVX512 ? false
- , enableStatic ? stdenv.hostPlatform.isStatic
- , enableShared ? !stdenv.hostPlatform.isStatic
- }:
-@@ -71,6 +75,7 @@ let
-       BINARY = 64;
-       TARGET = setTarget "ATHLON";
-       DYNAMIC_ARCH = setDynamicArch true;
-+      NO_AVX512 = !enableAVX512;
-       USE_OPENMP = false;
-       MACOSX_DEPLOYMENT_TARGET = "10.7";
-     };
-@@ -79,6 +84,7 @@ let
-       BINARY = 64;
-       TARGET = setTarget "ATHLON";
-       DYNAMIC_ARCH = setDynamicArch true;
-+      NO_AVX512 = !enableAVX512;
-       USE_OPENMP = !stdenv.hostPlatform.isMusl;
-     };
- 
+$ ls /nix/store/8ksw8lwn10vmiz5nzhmkpa6i7l05al68-clang-11.1.0/lib/clang/11.1.0
+ls: cannot access '/nix/store/8ksw8lwn10vmiz5nzhmkpa6i7l05al68-clang-11.1.0/lib/clang/11.1.0': No such file or directory
+```
+
+In contrast this is what the ccls in the 20.09 tree reports:
+
+```
+$ ccls --version
+ccls version 0.20190823.6
+clang version 8.0.1 (tags/RELEASE_801/final)
+
+$ ls /nix/store/xzjgfyaaiz6g2cw69f10xafjpyxfk86q-clang-wrapper-8.0.1/resource-root
+include  lib
+```
+
+I'm absolutely not experienced with nix or this kind of issues, but this looks related to #126873 to me.
