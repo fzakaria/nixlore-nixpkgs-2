@@ -1,41 +1,15 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs-14_x: 14.17.0 -> 14.17.1
-Date: Tue, 15 Jun 2021 13:55:29 +0000
-Message-ID: <126950.patch.3a61dc3cae9e@nixpkgs.nixlore.dev>
-In-Reply-To: <126950@nixpkgs.nixlore.dev>
-References: <126950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sogo: 5.0.1 -> 5.1.1
+Date: Tue, 15 Jun 2021 13:57:51 +0000
+Message-ID: <126741.merged.1623765471@nixpkgs.nixlore.dev>
+In-Reply-To: <126741@nixpkgs.nixlore.dev>
+References: <126741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126950/commits/3a61dc3cae9ed275ab6da0c577d828734ac99295
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126741
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/nodejs/node/releases/tag/v14.17.1
----
- pkgs/development/web/nodejs/v14.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/web/nodejs/v14.nix b/pkgs/development/web/nodejs/v14.nix
-index 7054e4c66b87..27b2a4f33191 100644
---- a/pkgs/development/web/nodejs/v14.nix
-+++ b/pkgs/development/web/nodejs/v14.nix
-@@ -1,14 +1,13 @@
--{ callPackage, icu68, python3, lib, stdenv, enableNpm ? true }:
-+{ callPackage, python3, lib, stdenv, enableNpm ? true }:
- 
- let
-   buildNodejs = callPackage ./nodejs.nix {
--    icu = icu68;
-     python = python3;
-   };
- in
-   buildNodejs {
-     inherit enableNpm;
--    version = "14.17.0";
--    sha256 = "1vf989canwcx0wdpngvkbz2x232yccp7fzs1vcbr60rijgzmpq2n";
-+    version = "14.17.1";
-+    sha256 = "0zr4b9gja8f9611rnmc9yacmh90bd76xv9ayikcyqdfzdpax5wfx";
-     patches = lib.optional stdenv.isDarwin ./bypass-xcodebuild.diff;
-   }
+Merged into master as 16b157c3462f547e989faf7a74203bf0f44a9c94.
