@@ -1,39 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.georss-ign-sismologia-client: 0.2 -> 0.3
-Date: Tue, 15 Jun 2021 15:42:45 +0000
-Message-ID: <126963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.georss-ign-sismologia-client: 0.2 -> 0.3
+Date: Tue, 15 Jun 2021 15:42:46 +0000
+Message-ID: <126963.patch.55113259096a@nixpkgs.nixlore.dev>
+In-Reply-To: <126963@nixpkgs.nixlore.dev>
+References: <126963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126963/commits/55113259096a7d4a2204f0ed6a9a0e0da952da49
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.3
-
-Change log: https://github.com/exxamalte/python-georss-ign-sismologia-client/releases/tag/v0.3
-
-- Related Home Assistant change: https://github.com/home-assistant/core/pull/51838
-- Target Home Assistant release: current (only dependency update, no code changes)
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126963
-base-commit: 90cef56ce37a5dcbd9504353c6171e763ee8b725
+ .../python-modules/georss-ign-sismologia-client/default.nix   | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/georss-ign-sismologia-client/default.nix b/pkgs/development/python-modules/georss-ign-sismologia-client/default.nix
+index 4ce833668474..3fada45d0c8c 100644
+--- a/pkgs/development/python-modules/georss-ign-sismologia-client/default.nix
++++ b/pkgs/development/python-modules/georss-ign-sismologia-client/default.nix
+@@ -8,14 +8,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "georss-ign-sismologia-client";
+-  version = "0.2";
++  version = "0.3";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "exxamalte";
+     repo = "python-georss-ign-sismologia-client";
+     rev = "v${version}";
+-    sha256 = "1xylgvbdrpl3wxa6qqc8jma4c9520rld0pv28y3b6b0m07ab6ijl";
++    sha256 = "sha256-7Jj6uWb4HyPAh3/XtVTy0N23bk33mlIiqlt9z/PW+4Y=";
+   };
+ 
+   propagatedBuildInputs = [
