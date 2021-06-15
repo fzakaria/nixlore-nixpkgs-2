@@ -1,33 +1,79 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.aioazuredevops: init at 1.3.5
-Date: Tue, 15 Jun 2021 16:17:33 +0000
-Message-ID: <126968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.aioazuredevops: init at 1.3.5
+Date: Tue, 15 Jun 2021 16:17:34 +0000
+Message-ID: <126968.patch.b012d3feefed@nixpkgs.nixlore.dev>
+In-Reply-To: <126968@nixpkgs.nixlore.dev>
+References: <126968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126968/commits/b012d3feefed231b833f5d7c9791097e7da3591b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126968
-base-commit: 593f8bde3c97f5202d762d8195c295ebc03665da
+ .../python-modules/aioazuredevops/default.nix | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aioazuredevops/default.nix
+
+diff --git a/pkgs/development/python-modules/aioazuredevops/default.nix b/pkgs/development/python-modules/aioazuredevops/default.nix
+new file mode 100644
+index 000000000000..3568e98a59ec
+--- /dev/null
++++ b/pkgs/development/python-modules/aioazuredevops/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, isPy27
++, fetchPypi
++, aiohttp
++, click
++}:
++
++buildPythonPackage rec {
++  pname = "aioazuredevops";
++  version = "1.3.5";
++
++  disabled = isPy27;
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "4c98a995d0516f502ba191fa3ac973ee72b93425e7eab3cdf770516c6e93c780";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    click
++  ];
++
++  # no tests implemented
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "aioazuredevops.builds"
++    "aioazuredevops.client"
++    "aioazuredevops.core"
++  ];
++
++  meta = with lib; {
++    description = "Get data from the Azure DevOps API";
++    homepage = "https://github.com/timmo001/aioazuredevops";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 865c6aa8fcb3..0c134e34dd2d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -245,6 +245,8 @@ in {
+ 
+   aioasuswrt = callPackage ../development/python-modules/aioasuswrt { };
+ 
++  aioazuredevops = callPackage ../development/python-modules/aioazuredevops { };
++
+   aiocache = callPackage ../development/python-modules/aiocache { };
+ 
+   aiocoap = callPackage ../development/python-modules/aiocoap { };
