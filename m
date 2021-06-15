@@ -1,38 +1,50 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Emery Hemingway" <ehmry@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nim: 1.4.6 -> 1.4.8
-Date: Tue, 15 Jun 2021 08:58:50 +0000
-Message-ID: <126920@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nim: 1.4.6 -> 1.4.8
+Date: Tue, 15 Jun 2021 08:58:51 +0000
+Message-ID: <126920.patch.84a4536e58ec@nixpkgs.nixlore.dev>
+In-Reply-To: <126920@nixpkgs.nixlore.dev>
+References: <126920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126920/commits/84a4536e58ec7974fd08ee75ec1a4d40031088e4
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://nim-lang.org/blog/2021/05/25/version-148-released.html
 
 Set a default $CC and $CXX in the Nim wrapper script, this makes
 the wrapper usuable outside of build environments.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126920
-base-commit: 4b7c8d538e1aed2bc30b6e7eb1cbd96063ad4132
+ pkgs/development/compilers/nim/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/nim/default.nix b/pkgs/development/compilers/nim/default.nix
+index 21d1017a6753..25b1c4873572 100644
+--- a/pkgs/development/compilers/nim/default.nix
++++ b/pkgs/development/compilers/nim/default.nix
+@@ -95,12 +95,12 @@ in {
+ 
+   nim-unwrapped = stdenv.mkDerivation rec {
+     pname = "nim-unwrapped";
+-    version = "1.4.6";
++    version = "1.4.8";
+     strictDeps = true;
+ 
+     src = fetchurl {
+       url = "https://nim-lang.org/download/nim-${version}.tar.xz";
+-      hash = "sha256-D7wPkoLP/oXembxHv6h2Ulud3aKi6uVcGFoIgEuY070=";
++      hash = "sha256-t5jFd0EdfZW4YxJh27Nnbp0a/Z42dA0ESWagVVtBRBo=";
+     };
+ 
+     buildInputs = [ boehmgc openssl pcre readline sqlite ];
+@@ -290,6 +290,8 @@ in {
+ 
+       makeWrapper \
+         ${nim'}/nim/bin/nim $out/bin/${targetPlatform.config}-nim \
++        --set-default CC $(command -v $CC) \
++        --set-default CXX $(command -v $CXX) \
+         $wrapperArgs
+       ln -s $out/bin/${targetPlatform.config}-nim $out/bin/nim
+ 
