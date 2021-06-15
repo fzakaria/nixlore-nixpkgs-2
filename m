@@ -1,33 +1,76 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.pyfireservicerota: init at 0.0.40
-Date: Tue, 15 Jun 2021 10:22:33 +0000
-Message-ID: <126926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pyfireservicerota: init at 0.0.40
+Date: Tue, 15 Jun 2021 10:22:34 +0000
+Message-ID: <126926.patch.816b68f48902@nixpkgs.nixlore.dev>
+In-Reply-To: <126926@nixpkgs.nixlore.dev>
+References: <126926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126926/commits/816b68f48902fd1e3dd12ccf36f3b12b15dc1f0a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126926
-base-commit: 58fbce466b0172a03f519dccda6e3acbe0f61aa6
+ .../pyfireservicerota/default.nix             | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyfireservicerota/default.nix
+
+diff --git a/pkgs/development/python-modules/pyfireservicerota/default.nix b/pkgs/development/python-modules/pyfireservicerota/default.nix
+new file mode 100644
+index 000000000000..99d910dd8af2
+--- /dev/null
++++ b/pkgs/development/python-modules/pyfireservicerota/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pytz
++, oauthlib
++, requests
++, websocket_client
++}:
++
++buildPythonPackage rec {
++  pname = "pyfireservicerota";
++  version = "0.0.40";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "8d8173f6682ef2a61367660a15559c8c7a7e00db3f98092e0fa52e771df356f4";
++  };
++
++  propagatedBuildInputs = [
++    pytz
++    oauthlib
++    requests
++    websocket_client
++  ];
++
++  # no tests implemented
++  doCheck = false;
++
++  pythonImportsCheck = [ "pyfireservicerota" ];
++
++  meta = with lib; {
++    description = "Python 3 API wrapper for FireServiceRota/BrandweerRooster";
++    homepage = "https://github.com/cyberjunky/python-fireservicerota";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a84a3adfb507..84b49fd40ef7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5187,6 +5187,8 @@ in {
+ 
+   pyatag = callPackage ../development/python-modules/pyatag { };
+ 
++  pyfireservicerota = callPackage ../development/python-modules/pyfireservicerota { };
++
+   pynndescent = callPackage ../development/python-modules/pynndescent { };
+ 
+   pynobo = callPackage ../development/python-modules/pynobo { };
