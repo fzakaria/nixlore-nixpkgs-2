@@ -1,23 +1,33 @@
-From: "jkachmar" <jkachmar@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ncurses: Enable '--with-termlib' & '--with-versioned-symbols'
-Date: Tue, 15 Jun 2021 21:26:07 +0000
-Message-ID: <126991.rc652164419@nixpkgs.nixlore.dev>
-In-Reply-To: <126991.rc652140408@nixpkgs.nixlore.dev>
-References: <126991@nixpkgs.nixlore.dev> <126991.rc652140408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kdeltachat: unstable-2021-06-06 -> unstable-2021-06-14
+Date: Tue, 15 Jun 2021 21:29:45 +0000
+Message-ID: <126997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126991#discussion_r652164419
-X-GitHub-Login: jkachmar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126997
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
-> @@ -173,7 +183,7 @@ stdenv.mkDerivation rec {
->    };
->  
->    passthru = {
-> -    ldflags = "-lncurses";
-> +    ldflags = "-lncurses -ltinfo";
+###### Motivation for this change
 
-Rebased & removed this.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126997
+base-commit: 4c971831b73501179e39531f367c3c2b96acff38
