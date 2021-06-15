@@ -1,15 +1,15 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: cross-file: fix used linker
-Date: Tue, 15 Jun 2021 00:45:20 +0000
-Message-ID: <126567.c861086282@nixpkgs.nixlore.dev>
-In-Reply-To: <126567@nixpkgs.nixlore.dev>
-References: <126567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] skytemple-files: add support for patches
+Date: Tue, 15 Jun 2021 00:46:02 +0000
+Message-ID: <126676.merged.1623717962@nixpkgs.nixlore.dev>
+In-Reply-To: <126676@nixpkgs.nixlore.dev>
+References: <126676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126567#issuecomment-861086282
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126676
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 I don't think that is necessary, because we are agreeing to close it.
+Merged into master as f380d32141fde1255dab4cc6cc873c51d19324ce.
