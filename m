@@ -1,15 +1,17 @@
-From: "NANASHI0X74" <NANASHI0X74@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter: 2.0.3 -> 2.2.1
-Date: Tue, 15 Jun 2021 10:15:12 +0000
-Message-ID: <125365.closed.1623752112@nixpkgs.nixlore.dev>
-In-Reply-To: <125365@nixpkgs.nixlore.dev>
-References: <125365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] jetbrains: add mainPrograms
+Date: Tue, 15 Jun 2021 11:47:54 +0000
+Message-ID: <125498.c861429969@nixpkgs.nixlore.dev>
+In-Reply-To: <125498@nixpkgs.nixlore.dev>
+References: <125498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125365
-X-GitHub-Login: NANASHI0X74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125498#issuecomment-861429969
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> The problem is, I can't reproduce the eval error. Are you able to?
+
+I think meta.mainProgram is missing here https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/openjdk/darwin/11.nix#L73 when evaling on darwin.
