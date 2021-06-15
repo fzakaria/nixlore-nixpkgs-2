@@ -1,37 +1,33 @@
-From: "polynomial" <polynomial@users.noreply.github.com>
+From: "Benjamin Smith" <bsmith@extole.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] terraform_0_11: 0.11.14 -> 0.11.15
-Date: Tue, 15 Jun 2021 04:48:29 +0000
-Message-ID: <126909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] update terraform_0_11 to 0.11.15
+Date: Tue, 15 Jun 2021 04:48:30 +0000
+Message-ID: <126909.patch.a4bfb6abcac6@nixpkgs.nixlore.dev>
+In-Reply-To: <126909@nixpkgs.nixlore.dev>
+References: <126909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126909/commits/a4bfb6abcac6fd7e8c17d68de1c3f9045360e260
 X-GitHub-Login: polynomial
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://discuss.hashicorp.com/t/hcsec-2021-12-codecov-security-event-and-hashicorp-gpg-key-exposure/23512
-
-HashiCorp was impacted by a security incident with a third party (Codecov) that led to potential disclosure of sensitive information. As a result, the GPG key used for release signing and verification has been rotated. Customers who verify HashiCorp release signatures may need to update their process to use the new key.
-
-###### Things done
-This is a minor version increment, but very improtant for security!
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126909
-base-commit: 84c91c3e8f03c9cb23d38c5e301d3e94b615841d
+ pkgs/applications/networking/cluster/terraform/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
+index b531055a1bfc..e8e6ea8e7368 100644
+--- a/pkgs/applications/networking/cluster/terraform/default.nix
++++ b/pkgs/applications/networking/cluster/terraform/default.nix
+@@ -110,8 +110,8 @@ let
+   ];
+ in rec {
+   terraform_0_11 = pluggable (generic {
+-    version = "0.11.14";
+-    sha256 = "1bzz5wy13gh8j47mxxp6ij6yh20xmxd9n5lidaln3mf1bil19dmc";
++    version = "0.11.15";
++    sha256 = "15qs7zwz18cmp8xnkf9rwqmracy7va1n480apxiaijrgvai8sv8n";
+     patches = [ ./provider-path.patch ];
+     passthru = { inherit plugins; };
+   });
