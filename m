@@ -1,52 +1,37 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-whatsapp: 0.1.6 -> unstable-2021-06-15
-Date: Tue, 15 Jun 2021 16:06:17 +0000
-Message-ID: <126966.patch.5c7156faf1c7@nixpkgs.nixlore.dev>
-In-Reply-To: <126966@nixpkgs.nixlore.dev>
-References: <126966@nixpkgs.nixlore.dev>
+Subject: Kernel modules vanished after updating to 21.05?
+Date: Tue, 15 Jun 2021 16:06:28 +0000
+Message-ID: <126967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126966/commits/5c7156faf1c766166d663a68e666678992ca2b2a
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126967
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On `master` there are a few more bugfixes. Most notably, each message
-sent by me was marked as "not sent" by WhatsApp for the last four days
-until you hit a "Resend" in WhatsApp.
+**Describe the bug**
 
-As the update to the latest `master` has solved the issue and being able
-to correctly send messages is one of the core features of this package,
-I decided to update the package in `nixpkgs` as well.
+It seems to me that the `fbcon`, the `crc32c` and maybe even other kernel modules vanished from the 5.4 kernel from 20.09 to 21.05?
+The former is not (yet?) an issue for me, but the `crc32c` might become an issue in one of my machines (not sure yet).
+
+Why did these vanish? Are they just being renamed? If so, why does this happen in a stable kernel? Is this a NixOS issue?
+
+I have them in `initrd.availableKernelModules`.
+
+**Notify maintainers**
+
+@thoughtpolice as [maintainer of the 5.4 kernel](https://search.nixos.org/packages?channel=21.05&show=linuxPackages_5_4.kernel&from=0&size=50&sort=relevance&query=linuxPackages_5_4.kernel)
+
+**Metadata**
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.114, NixOS, 20.09.git.eb7e1ef185f (Nightingale)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.10`
+ - channels(root): `"nixos-19.09.2209.dca7ec628e5"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
 ---
- pkgs/servers/mautrix-whatsapp/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
-index 934ce797d504..b13958739344 100644
---- a/pkgs/servers/mautrix-whatsapp/default.nix
-+++ b/pkgs/servers/mautrix-whatsapp/default.nix
-@@ -2,18 +2,18 @@
- 
- buildGoModule rec {
-   pname = "mautrix-whatsapp";
--  version = "0.1.6";
-+  version = "unstable-2021-06-15";
- 
-   src = fetchFromGitHub {
-     owner = "tulir";
-     repo = "mautrix-whatsapp";
--    rev = "v${version}";
--    sha256 = "sha256-0nwE3+GkJAvz5s8G23TvLVO8ykQK0ZIwEWAaTWHHOuU=";
-+    rev = "d3b9f4f63744398cd2282c1927d02cb5bdb8c474";
-+    sha256 = "sha256-ueqAvfgQDTcNIad9fRCKiRpR0vGUJZbf3EmcJpQ2Y/g=";
-   };
- 
-   buildInputs = [ olm ];
- 
--  vendorSha256 = "sha256-FRXG0HmYfum9G/LYm6oWLLx1ZYQ3Jq7qV/mq6ofN9f5=";
-+  vendorSha256 = "sha256-Iscojrn6wVnweOQV1GvhZ4QjUdTfDLOsCP1hVR4u/b4=";
- 
-   doCheck = false;
- 
+GitHub: https://github.com/NixOS/nixpkgs/issues/126967
