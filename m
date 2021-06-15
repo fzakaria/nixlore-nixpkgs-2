@@ -1,21 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotkrnl" <dotkrnl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.aioazuredevops: init at 1.3.5
-Date: Tue, 15 Jun 2021 18:21:35 +0000
-Message-ID: <126968.c861731561@nixpkgs.nixlore.dev>
-In-Reply-To: <126968@nixpkgs.nixlore.dev>
-References: <126968@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reattach-to-user-namespace: support apple silicon
+Date: Tue, 15 Jun 2021 18:34:33 +0000
+Message-ID: <126978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126968#issuecomment-861731561
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126978
+X-GitHub-Login: dotkrnl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126968` at 13945363 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Adding `reattach-to-user-namespace` build target for Apple Silicon (`aarch64-darwin`).
 
-  3 packages built successfully:
+###### Things done
 
-- home-assistant
-- python38Packages.aioazuredevops
-- python39Packages.aioazuredevops
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+c.c @SuperSandro2000 who reviewed my last PR to reattach-to-user-namespace
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126978
+base-commit: 25182e079c4fb5903d791e75ac1b5b6c0dc6fb10
