@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.wallbox: init at 0.4.5
-Date: Tue, 15 Jun 2021 10:48:04 +0000
-Message-ID: <126896.c861395756@nixpkgs.nixlore.dev>
-In-Reply-To: <126896@nixpkgs.nixlore.dev>
-References: <126896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nim: 1.4.6 -> 1.4.8
+Date: Tue, 15 Jun 2021 10:49:20 +0000
+Message-ID: <126920.merged.1623754160@nixpkgs.nixlore.dev>
+In-Reply-To: <126920@nixpkgs.nixlore.dev>
+References: <126920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126896#issuecomment-861395756
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126920
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/125482/commits/35ca5b370a0d0b5d3b6a94696ed5990f23ef7bdb would enable Home Assistant's tests.
+Merged into master as d6baa132fb7d4be3f6e7c56cdbe1fb86f8c18c72.
