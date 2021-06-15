@@ -1,33 +1,28 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Init vikunja package and module
-Date: Tue, 15 Jun 2021 00:35:20 +0000
-Message-ID: <126531.rc651364962@nixpkgs.nixlore.dev>
-In-Reply-To: <126531.patch.08ea63831aba@nixpkgs.nixlore.dev>
-References: <126531@nixpkgs.nixlore.dev> <126531.patch.08ea63831aba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-telegram-bot: 13.5 -> 13.6
+Date: Tue, 15 Jun 2021 00:38:17 +0000
+Message-ID: <126258.rc651365864@nixpkgs.nixlore.dev>
+In-Reply-To: <126258.patch.36048062444d@nixpkgs.nixlore.dev>
+References: <126258@nixpkgs.nixlore.dev> <126258.patch.36048062444d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531#discussion_r651364962
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126258#discussion_r651365864
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/vikunja.nix b/nixos/modules/services/web-apps/vikunja.nix
-> @@ -0,0 +1,235 @@
+> diff --git a/pkgs/development/python-modules/python-telegram-bot/default.nix b/pkgs/development/python-modules/python-telegram-bot/default.nix
+> @@ -1,27 +1,30 @@
 > [...]
-> +        group = "vikunja";
-> +        isSystemUser = true;
-> +      };
-> +    };
-> +
-> +    users.groups.vikunja = {};
-> +
-> +    environment.etc."vikunja/config.json".source = configFile;
+>  , APScheduler
+>  , buildPythonPackage
+> +, cachetools
+>  , certifi
+>  , decorator
+>  , fetchPypi
+>  , future
+>  , isPy3k
 
-After reading upstream documentation it makes perfect sense that you did this. I will mention that there is a small "issue" we need to account for here: whenever the user changes `/etc/vikunja/config.json` (via NixOS options) the `systemd` service won't be restarted and changes won't take effect!
-
-You need to make sure your `systemd` service has a hard dependency on the `configFile` so it will restart every time configuration is changed:
-
-```
-systemd.services.vikunja.restartTriggers = [ configFile ];
+```suggestion
 ```
