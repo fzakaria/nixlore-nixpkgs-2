@@ -1,35 +1,45 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] development: /s/name/pname&version/
-Date: Tue, 15 Jun 2021 20:52:50 +0000
-Message-ID: <126993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] ilixi: use github sources and use pname&version
+Date: Tue, 15 Jun 2021 20:52:51 +0000
+Message-ID: <126993.patch.7a945d8e45c0@nixpkgs.nixlore.dev>
+In-Reply-To: <126993@nixpkgs.nixlore.dev>
+References: <126993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126993/commits/7a945d8e45c0453acc4ba37f771be070aabb18df
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#103997
-continuation of #126894
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126993
-base-commit: 6fc46db36910aaab277f4844fa14b30df4d4f11c
+ pkgs/development/libraries/ilixi/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/ilixi/default.nix b/pkgs/development/libraries/ilixi/default.nix
+index b6f1c0ac78a5..385baaaf10df 100644
+--- a/pkgs/development/libraries/ilixi/default.nix
++++ b/pkgs/development/libraries/ilixi/default.nix
+@@ -1,14 +1,17 @@
+-{ lib, stdenv, fetchurl, pkg-config, directfb, libsigcxx, libxml2, fontconfig }:
++{ lib, stdenv, fetchFromGitHub, pkg-config, directfb, libsigcxx, libxml2, fontconfig }:
+ 
+ # TODO: optional deps: baresip, FusionDale, FusionSound, SaWMan, doxygen,
+ # Reflex, Wnn, NLS
+ 
+ stdenv.mkDerivation rec {
+-  name = "ilixi-1.0.0";
++  pname = "ilixi";
++  version = "1.0.0";
+ 
+-  src = fetchurl {
+-    url = "http://www.directfb.org/downloads/Libs/${name}.tar.gz";
+-    sha256 = "1kmdmqf68jiv7y6as41bhbgdy70yy2i811a3l6kccbazlzpif34v";
++  src = fetchFromGitHub {
++    owner = "ilixi";
++    repo = "ilixi";
++    rev = version;
++    sha256 = "05h862r9mhis26v8yf967n86qf8y1gdgfzhbqfsr6pjw1k3v3wdr";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
