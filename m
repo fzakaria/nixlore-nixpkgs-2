@@ -1,30 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: test foscam component
-Date: Tue, 15 Jun 2021 11:27:28 +0000
-Message-ID: <126935.patch.3d89dacd1253@nixpkgs.nixlore.dev>
-In-Reply-To: <126935@nixpkgs.nixlore.dev>
-References: <126935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fonttosfnt: 1.2.1 -> 1.2.2
+Date: Tue, 15 Jun 2021 11:30:32 +0000
+Message-ID: <126906.c861420254@nixpkgs.nixlore.dev>
+In-Reply-To: <126906@nixpkgs.nixlore.dev>
+References: <126906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126935/commits/3d89dacd1253bfd9affcad0b756baf2c03123b18
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126906#issuecomment-861420254
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> @lourkeur, maybe you need to tell your formatter to ignore generated files?
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index eb2fa70bbb92..38025dac38a3 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -386,6 +386,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "folder"
-     "folder_watcher"
-     "foobot"
-+    "foscam"
-     "freebox"
-     "freedns"
-     "fritz"
+I absolutely do, I have a pre-commit-hook with `nixpkgs-fmt`, sorry about that.
