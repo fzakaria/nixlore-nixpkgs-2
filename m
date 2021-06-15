@@ -1,15 +1,27 @@
-From: "yeetpro420" <yeetpro420@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: auto-cpufreq: should start on boot if enabled
-Date: Tue, 15 Jun 2021 00:14:03 +0000
-Message-ID: <126320.c861073508@nixpkgs.nixlore.dev>
-In-Reply-To: <126320@nixpkgs.nixlore.dev>
-References: <126320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Init vikunja package and module
+Date: Tue, 15 Jun 2021 00:17:32 +0000
+Message-ID: <126531.rc651359447@nixpkgs.nixlore.dev>
+In-Reply-To: <126531.patch.08ea63831aba@nixpkgs.nixlore.dev>
+References: <126531@nixpkgs.nixlore.dev> <126531.patch.08ea63831aba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126320#issuecomment-861073508
-X-GitHub-Login: yeetpro420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126531#discussion_r651359447
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for being late, #126897 should fix this.
+> diff --git a/nixos/modules/services/web-apps/vikunja.nix b/nixos/modules/services/web-apps/vikunja.nix
+> @@ -0,0 +1,235 @@
+> [...]
+> +let
+> +  cfg = config.services.vikunja;
+> +  configFile = pkgs.writeText "config.json" (
+> +    builtins.toJSON (
+> +      cfg.config // cfg.extraConfig // {
+> +        service.frontendurl = "${cfg.frontendScheme}://${cfg.frontendHostname}";
+> +        }
+> +   ));
+
+Note that **everything** under `services.vikunja.config` is written to this `json` file, including unwanted NixOS specific options like`database.createLocally`.
