@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform_0_11: 0.11.14 -> 0.11.15
-Date: Tue, 15 Jun 2021 08:59:30 +0000
-Message-ID: <126909.c861320699@nixpkgs.nixlore.dev>
-In-Reply-To: <126909@nixpkgs.nixlore.dev>
-References: <126909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.aisleriot: 3.22.16 -> 3.22.17
+Date: Tue, 15 Jun 2021 09:05:19 +0000
+Message-ID: <126850.c861325446@nixpkgs.nixlore.dev>
+In-Reply-To: <126850@nixpkgs.nixlore.dev>
+References: <126850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126909#issuecomment-861320699
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126850#issuecomment-861325446
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Did a bit of cleanup, https://github.com/NixOS/nixpkgs/pull/126919 will drop that version.
+Translations only: https://gitlab.gnome.org/GNOME/aisleriot/-/compare/3.22.16...3.22.17
