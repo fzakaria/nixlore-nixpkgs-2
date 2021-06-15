@@ -1,47 +1,75 @@
-From: "Enno Richter" <enno@nerdworks.de>
+From: "kephas" <kephas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sylpheed: Use SNI; fixes TLSv1.3 to imap.gmail.com
-Date: Tue, 15 Jun 2021 08:08:40 +0000
-Message-ID: <126915.patch.f28175adcf42@nixpkgs.nixlore.dev>
-In-Reply-To: <126915@nixpkgs.nixlore.dev>
-References: <126915@nixpkgs.nixlore.dev>
+Subject: create-elm-app doesn't work out of the box (fails to copy read-only directory)
+Date: Tue, 15 Jun 2021 08:16:08 +0000
+Message-ID: <126916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126915/commits/f28175adcf42adbdddd97aae93d7875fd56e4241
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126916
+X-GitHub-Login: kephas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/mailreaders/sylpheed/default.nix     | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+**Describe the bug**
+`create-elm-app` fails to create files when copying its template from Nix store
 
-diff --git a/pkgs/applications/networking/mailreaders/sylpheed/default.nix b/pkgs/applications/networking/mailreaders/sylpheed/default.nix
-index 48a212b4ffb1..9a65bec21c20 100644
---- a/pkgs/applications/networking/mailreaders/sylpheed/default.nix
-+++ b/pkgs/applications/networking/mailreaders/sylpheed/default.nix
-@@ -1,5 +1,5 @@
- { lib, stdenv, fetchurl, pkg-config, gtk2, openssl ? null, gpgme ? null
--, gpgSupport ? true, sslSupport ? true }:
-+, gpgSupport ? true, sslSupport ? true, fetchpatch }:
- 
- assert gpgSupport -> gpgme != null;
- assert sslSupport -> openssl != null;
-@@ -15,6 +15,17 @@ stdenv.mkDerivation rec {
-     sha256 = "0j9y5vdzch251s264diw9clrn88dn20bqqkwfmis9l7m8vmwasqd";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      # patch upstream bug https://sylpheed.sraoss.jp/redmine/issues/306
-+      name = "patch-libsylph_ssl_c.patch";
-+      url = "https://cvsweb.openbsd.org/cgi-bin/cvsweb/~checkout~/ports/mail/sylpheed/patches/patch-libsylph_ssl_c?rev=1.4&content-type=text/plain";
-+      sha256 = "sha256-k9OwPtHrEjaxXdH0trNqXgJMhR8kjgtei9pi6OFvILk=";
-+    })
-+  ];
-+
-+  patchFlags = [ "-p0" ];
-+
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs = [ gtk2 ]
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Install `create-elm-app`
+2. Run `create-elm-app`
+
+**Expected behavior**
+A new Elm project is created
+
+**Screenshots**
+```
+pierre@viper ~> nix-shell '<nixpkgs>' -p elmPackages.create-elm-app
+
+[nix-shell:~]$ create-elm-app foo
+
+Creating foo project...
+
+Error: EACCES: permission denied, copyfile '/nix/store/12x5whhsfi40rn4ksjkab0jhy7fqq9yp-node_create-elm-app-5.22.0/lib/node_modules/create-elm-app/template/README.md' -> '/home/pierre/foo/README.md'
+    at Object.copyFileSync (fs.js:1907:3)
+    at copyFile (/nix/store/12x5whhsfi40rn4ksjkab0jhy7fqq9yp-node_create-elm-app-5.22.0/lib/node_modules/create-elm-app/node_modules/fs-extra/lib/copy-sync/copy-sync.js:68:8)
+    at onFile (/nix/store/12x5whhsfi40rn4ksjkab0jhy7fqq9yp-node_create-elm-app-5.22.0/lib/node_modules/create-elm-app/node_modules/fs-extra/lib/copy-sync/copy-sync.js:52:41)
+    at getStats (/nix/store/12x5whhsfi40rn4ksjkab0jhy7fqq9yp-node_create-elm-app-5.22.0/lib/node_modules/create-elm-app/node_modules/fs-extra/lib/copy-sync/copy-sync.js:47:39)
+    at startCopy (/nix/store/12x5whhsfi40rn4ksjkab0jhy7fqq9yp-node_create-elm-app-5.22.0/lib/node_modules/create-elm-app/node_modules/fs-extra/lib/copy-sync/copy-sync.js:37:10)
+    at copyDirItem (/nix/store/12x5whhsfi40rn4ksjkab0jhy7fqq9yp-node_create-elm-app-5.22.0/lib/node_modules/create-elm-app/node_modules/fs-extra/lib/copy-sync/copy-sync.js:134:10)
+    at /nix/store/12x5whhsfi40rn4ksjkab0jhy7fqq9yp-node_create-elm-app-5.22.0/lib/node_modules/create-elm-app/node_modules/fs-extra/lib/copy-sync/copy-sync.js:127:39
+    at Array.forEach (<anonymous>)
+    at copyDir (/nix/store/12x5whhsfi40rn4ksjkab0jhy7fqq9yp-node_create-elm-app-5.22.0/lib/node_modules/create-elm-app/node_modules/fs-extra/lib/copy-sync/copy-sync.js:127:23)
+    at mkDirAndCopy (/nix/store/12x5whhsfi40rn4ksjkab0jhy7fqq9yp-node_create-elm-app-5.22.0/lib/node_modules/create-elm-app/node_modules/fs-extra/lib/copy-sync/copy-sync.js:123:10) {
+  errno: -13,
+  syscall: 'copyfile',
+  code: 'EACCES',
+  path: '/nix/store/12x5whhsfi40rn4ksjkab0jhy7fqq9yp-node_create-elm-app-5.22.0/lib/node_modules/create-elm-app/template/README.md',
+  dest: '/home/pierre/foo/README.md'
+}
+```
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+@turboMaCk
+
+**Metadata**
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.0-7-amd64, Debian GNU/Linux, 11 (bullseye)`
+ - multi-user?: `no`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.3.12`
+ - channels(pierre): `"nixpkgs-21.11pre293448.2a1c29ef4ba"`
+ - nixpkgs: `/home/pierre/.nix-defexpr/channels/nixpkgs`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: elmPackages.create-elm-app
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/126916
