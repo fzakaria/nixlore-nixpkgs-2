@@ -1,38 +1,35 @@
-From: "Karl Fischer" <fishi0x01@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vsh: 0.11.0 -> 0.12.0
-Date: Tue, 15 Jun 2021 09:57:39 +0000
-Message-ID: <126923.patch.7d940ef3e1c1@nixpkgs.nixlore.dev>
-In-Reply-To: <126923@nixpkgs.nixlore.dev>
-References: <126923@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: 91.0.4472.101 -> 91.0.4472.106
+Date: Tue, 15 Jun 2021 09:59:40 +0000
+Message-ID: <126924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126923/commits/7d940ef3e1c1cf793ba584855ac362deadde45a0
-X-GitHub-Login: fishi0x01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126924
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/vsh/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://chromereleases.googleblog.com/2021/06/stable-channel-update-for-desktop_14.html
 
-diff --git a/pkgs/tools/misc/vsh/default.nix b/pkgs/tools/misc/vsh/default.nix
-index a94c58368a4f..13a3df4d6b94 100644
---- a/pkgs/tools/misc/vsh/default.nix
-+++ b/pkgs/tools/misc/vsh/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "vsh";
--  version = "0.11.0";
-+  version = "0.12.0";
- 
-   src = fetchFromGitHub {
-     owner = "fishi0x01";
-     repo = "vsh";
-     rev = "v${version}";
--    sha256 = "0dhn2aqd52fgasy4j3ar67fzwzcxfi1vl09kni8jwcna8rjgg3fj";
-+    sha256 = "059zzsg94287sxlk5clz6in7jscqaq530c84xqgy537f6cq3vr2p";
-   };
- 
-   # vendor directory is part of repository
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126924
+base-commit: 874ef4b6c615eba5b22ddbdf0ecb77b73a3f0453
