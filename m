@@ -1,34 +1,54 @@
-From: "babbaj" <babbaj@users.noreply.github.com>
+From: "Babbaj" <babbaj45@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libpqxx: 6.4.5 -> 7.5.2
-Date: Tue, 15 Jun 2021 21:15:54 +0000
-Message-ID: <126996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libpqxx: 6.4.5 -> 7.5.2
+Date: Tue, 15 Jun 2021 21:15:55 +0000
+Message-ID: <126996.patch.3979f8df9e9b@nixpkgs.nixlore.dev>
+In-Reply-To: <126996@nixpkgs.nixlore.dev>
+References: <126996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126996/commits/3979f8df9e9be3d87ed3f16f42c5f087f29eefd5
 X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-I disabled building documentation and removed related dependencies because it was not working and it does not appear that it was working before.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126996
-base-commit: c06cb69ca0dc02b37e27104ac8415c3cab173328
+ pkgs/development/libraries/libpqxx/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/libpqxx/default.nix b/pkgs/development/libraries/libpqxx/default.nix
+index feb9c7e65147..a1d99117515d 100644
+--- a/pkgs/development/libraries/libpqxx/default.nix
++++ b/pkgs/development/libraries/libpqxx/default.nix
+@@ -1,24 +1,24 @@
+-{ lib, stdenv, fetchFromGitHub, postgresql, doxygen, xmlto, python2, gnused }:
++{ lib, stdenv, fetchFromGitHub, postgresql, python3, gnused }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libpqxx";
+-  version = "6.4.5";
++  version = "7.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "jtv";
+     repo = pname;
+     rev = version;
+-    sha256 = "0djmjr2b5x5nd2a4idv5j8s6w0kdmvil910iv1kyc7x94dirbrni";
++    sha256 = "15ifd28v6xbbx931icydy8xmkd8030b20xzqjja6vwwvzss2w9fa";
+   };
+ 
+-  nativeBuildInputs = [ gnused python2 ];
+-  buildInputs = [ postgresql doxygen xmlto ];
++  nativeBuildInputs = [ gnused python3 ];
++  buildInputs = [ postgresql ];
+ 
+   preConfigure = ''
+-    patchShebangs .
++    patchShebangs ./tools/splitconfig
+   '';
+ 
+-  configureFlags = [ "--enable-shared" ];
++  configureFlags = [ "--enable-shared --disable-documentation" ];
+ 
+   meta = {
+     description = "A C++ library to access PostgreSQL databases";
