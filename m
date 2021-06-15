@@ -1,22 +1,22 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ucarp: init at 1.5.2 / nixos/ucarp: init / nixos/test/ucarp: init
-Date: Tue, 15 Jun 2021 15:28:49 +0000
-Message-ID: <126785.c861599273@nixpkgs.nixlore.dev>
-In-Reply-To: <126785@nixpkgs.nixlore.dev>
-References: <126785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] RFC: nixos/home-assistant: NixOS is an unsupported installation method
+Date: Tue, 15 Jun 2021 15:30:53 +0000
+Message-ID: <126895.rc651909018@nixpkgs.nixlore.dev>
+In-Reply-To: <126895.rc651798746@nixpkgs.nixlore.dev>
+References: <126895@nixpkgs.nixlore.dev> <126895.rc651798746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126785#issuecomment-861599273
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126895#discussion_r651909018
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your review, @aanderse.
+> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+> @@ -799,6 +799,7 @@ in with py.pkgs; buildPythonApplication rec {
+>      tests = {
+>        inherit (nixosTests) home-assistant;
+>      };
+> +    pythonPackages = py.pkgs;
 
-I updated this PR once again and tried to address the issues raised by @aanderse and @markuskowa.
-- Both package as well as NixOS module have a note attached regarding the potential unmaintained state of the ucarp software.
-- The `mkOption` descriptions are ending with a dot.
-- The redundant type hint for `vhId` was removed.
-- A second `passwordFile` option was added which is mutual exclusive to `pass`.
-- Both `upscript` and `downscript` are now a `path`.
+I guess it's personal preference but we override `python`, not `pythonPackages`, so I think that should be the thing in `passthru`.
