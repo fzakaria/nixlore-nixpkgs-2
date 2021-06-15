@@ -1,17 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Adopt some chiptune (gnidorah's) packages
-Date: Tue, 15 Jun 2021 11:38:03 +0000
-Message-ID: <126599.c861424543@nixpkgs.nixlore.dev>
-In-Reply-To: <126599@nixpkgs.nixlore.dev>
-References: <126599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/ssh: Add an example of verbatim keys
+Date: Tue, 15 Jun 2021 11:38:31 +0000
+Message-ID: <126922.r683891470@nixpkgs.nixlore.dev>
+In-Reply-To: <126922@nixpkgs.nixlore.dev>
+References: <126922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126599#issuecomment-861424543
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126922#pullrequestreview-683891470
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do you think we need to update them often? If so I think slimming them would be nice. If they are not updated often either way is fine.
+Approved.
 
-New releases seem to be tagged \~ once a year, so it should be fine. I expect that we can drop these patches by the next release.
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
