@@ -1,15 +1,23 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "jkachmar" <jkachmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microcodeIntel: 20210216 -> 20210608
-Date: Tue, 15 Jun 2021 21:21:58 +0000
-Message-ID: <126888.c861842479@nixpkgs.nixlore.dev>
-In-Reply-To: <126888@nixpkgs.nixlore.dev>
-References: <126888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: Enable '--with-termlib' & '--with-versioned-symbols'
+Date: Tue, 15 Jun 2021 21:26:07 +0000
+Message-ID: <126991.rc652164419@nixpkgs.nixlore.dev>
+In-Reply-To: <126991.rc652140408@nixpkgs.nixlore.dev>
+References: <126991@nixpkgs.nixlore.dev> <126991.rc652140408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126888#issuecomment-861842479
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126991#discussion_r652164419
+X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #126291?
+> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+> @@ -173,7 +183,7 @@ stdenv.mkDerivation rec {
+>    };
+>  
+>    passthru = {
+> -    ldflags = "-lncurses";
+> +    ldflags = "-lncurses -ltinfo";
+
+Rebased & removed this.
