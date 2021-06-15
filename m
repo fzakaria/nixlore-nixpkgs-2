@@ -1,33 +1,88 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.blebox-uniapi: init at 1.3.3
-Date: Tue, 15 Jun 2021 17:46:25 +0000
-Message-ID: <126975@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.blebox-uniapi: init at 1.3.3
+Date: Tue, 15 Jun 2021 17:46:26 +0000
+Message-ID: <126975.patch.1878c369a71c@nixpkgs.nixlore.dev>
+In-Reply-To: <126975@nixpkgs.nixlore.dev>
+References: <126975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126975
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126975/commits/1878c369a71c4e11b9cb12e447c86d7fdf2af8d4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126975
-base-commit: 25182e079c4fb5903d791e75ac1b5b6c0dc6fb10
+ .../python-modules/blebox-uniapi/default.nix  | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/blebox-uniapi/default.nix
+
+diff --git a/pkgs/development/python-modules/blebox-uniapi/default.nix b/pkgs/development/python-modules/blebox-uniapi/default.nix
+new file mode 100644
+index 000000000000..c3dbe3ccd321
+--- /dev/null
++++ b/pkgs/development/python-modules/blebox-uniapi/default.nix
+@@ -0,0 +1,49 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, aiohttp
++, semver
++, asynctest
++, deepmerge
++, pytest-asyncio
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "blebox-uniapi";
++  version = "1.3.3";
++
++  src = fetchFromGitHub {
++    owner = "blebox";
++    repo = "blebox_uniapi";
++    rev = "v${version}";
++    sha256 = "0qvv2697yhqjmgvh37h8wgz3a77n61kqmxvsk4pf47wn43hks15c";
++  };
++
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "pytest-runner" ""
++  '';
++
++  propagatedBuildInputs = [
++    aiohttp
++    semver
++  ];
++
++  checkInputs = [
++    asynctest
++    deepmerge
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "blebox_uniapi" ];
++
++  meta = with lib; {
++    description = "Python API for accessing BleBox smart home devices";
++    homepage = "https://github.com/blebox/blebox_uniapi";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2c51f9ccbab9..46613d95cd06 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1099,6 +1099,8 @@ in {
+ 
+   bleak = callPackage ../development/python-modules/bleak { };
+ 
++  blebox-uniapi = callPackage ../development/python-modules/blebox-uniapi { };
++
+   blessed = callPackage ../development/python-modules/blessed { };
+ 
+   blessings = callPackage ../development/python-modules/blessings { };
