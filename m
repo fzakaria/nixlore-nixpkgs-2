@@ -1,18 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport staging-21.05] spidermonkey_78: 78.8.0 -> 78.11.0
-Date: Tue, 15 Jun 2021 22:44:25 +0000
-Message-ID: <127008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] microcodeIntel: 20210216 -> 20210608
+Date: Tue, 15 Jun 2021 22:44:26 +0000
+Message-ID: <127007.patch.bdb8c20f2835@nixpkgs.nixlore.dev>
+In-Reply-To: <127007@nixpkgs.nixlore.dev>
+References: <127007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127007/commits/bdb8c20f2835d4bc72ba7d4b64b55f1061c95676
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Description
-Backport of #125302 to `staging-21.05`.
-
+(cherry picked from commit d94f35f69bff4eff7655279d45793003338f5c3c)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127008
-base-commit: 9a84eb7ec89bbb89e39183bf52393429033f9592
+ pkgs/os-specific/linux/microcode/intel.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/microcode/intel.nix b/pkgs/os-specific/linux/microcode/intel.nix
+index 3ac8e6dcd4af..f8bb7c67d8e5 100644
+--- a/pkgs/os-specific/linux/microcode/intel.nix
++++ b/pkgs/os-specific/linux/microcode/intel.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "microcode-intel";
+-  version = "20210216";
++  version = "20210608";
+ 
+   src = fetchFromGitHub {
+     owner = "intel";
+     repo = "Intel-Linux-Processor-Microcode-Data-Files";
+     rev = "microcode-${version}";
+-    sha256 = "17wrfp7h7xbvncgm1fp103zkyz9n1f820jy6yca1aq208264hjkv";
++    sha256 = "08nk353z2lcqsjbm2qdsfapfgrvlfw0rj7r9scr9pllzkjj5n9x3";
+   };
+ 
+   nativeBuildInputs = [ iucode-tool libarchive ];
