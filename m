@@ -1,50 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python3Packages.pydaikin: 2.4.1 -> 2.4.2
-Date: Tue, 15 Jun 2021 19:35:48 +0000
-Message-ID: <126984.patch.4eddeb7a0fad@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] home-assistant: drop tzdata workaround
+Date: Tue, 15 Jun 2021 19:35:49 +0000
+Message-ID: <126984.patch.3b1494252c45@nixpkgs.nixlore.dev>
 In-Reply-To: <126984@nixpkgs.nixlore.dev>
 References: <126984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126984/commits/4eddeb7a0fad36cf6a0a3b9bbbfd2ae5dee92893
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126984/commits/3b1494252c4517aa8934c761e88b8543c471f964
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The backports-zoneinfo package was fixed by patching in the reference to
+the tzdata files, this means we don't have to export PYTHONTZPATH
+anymore.
 ---
- pkgs/development/python-modules/pydaikin/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydaikin/default.nix b/pkgs/development/python-modules/pydaikin/default.nix
-index 209ef3dbc235..fbb205bb9f78 100644
---- a/pkgs/development/python-modules/pydaikin/default.nix
-+++ b/pkgs/development/python-modules/pydaikin/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 9c03f34c924a..4737b9597976 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -3,7 +3,6 @@
+ , fetchFromGitHub
+ , python3
+ , inetutils
+-, tzdata
+ , nixosTests
  
- buildPythonPackage rec {
-   pname = "pydaikin";
--  version = "2.4.1";
-+  version = "2.4.2";
-   disabled = pythonOlder "3.6";
+ # Look up dependencies of specified components in component-packages.nix
+@@ -785,9 +784,6 @@ in with py.pkgs; buildPythonApplication rec {
+     # put ping binary into PATH, e.g. for wake_on_lan tests
+     export PATH=${inetutils}/bin:$PATH
  
-   src = fetchFromBitbucket {
-     owner = "mustang51";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1624adp4lqd1n9flnf0wqrcibml2nd19ga3fmxzjg4x5z6767bs3";
-+    sha256 = "13cslszjhd1x7j0ja0n0wpy62hb2sdmkrmjl3qhwqfggps2w2wy1";
-   };
- 
-   propagatedBuildInputs = [
-@@ -28,6 +28,10 @@ buildPythonPackage rec {
-     urllib3
-   ];
- 
-+  # while they have tests, they do not run them in their CI and they fail as of 2.4.2
-+  # AttributeError: 'DaikinBRP069' object has no attribute 'last_hour_cool_energy_consumption'
-+  doCheck = false;
-+
-   checkInputs = [
-     freezegun
-     pytest-aiohttp
+-    # set up zoneinfo data for backports-zoneinfo in pvpc_hourly_pricing tests
+-    export PYTHONTZPATH="${tzdata}/share/zoneinfo"
+-
+     # error out when component test directory is missing, otherwise hidden by xdist execution :(
+     for component in ${lib.concatStringsSep " " (map lib.escapeShellArg componentTests)}; do
+       test -d "tests/components/$component" || {
