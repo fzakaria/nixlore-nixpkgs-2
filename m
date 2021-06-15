@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mautrix-whatsapp: 0.1.6 -> unstable-2021-06-15
-Date: Tue, 15 Jun 2021 16:06:16 +0000
-Message-ID: <126966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mautrix-whatsapp: 0.1.6 -> unstable-2021-06-15
+Date: Tue, 15 Jun 2021 16:06:17 +0000
+Message-ID: <126966.patch.5c7156faf1c7@nixpkgs.nixlore.dev>
+In-Reply-To: <126966@nixpkgs.nixlore.dev>
+References: <126966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126966/commits/5c7156faf1c766166d663a68e666678992ca2b2a
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 On `master` there are a few more bugfixes. Most notably, each message
 sent by me was marked as "not sent" by WhatsApp for the last four days
 until you hit a "Resend" in WhatsApp.
@@ -19,23 +19,34 @@ until you hit a "Resend" in WhatsApp.
 As the update to the latest `master` has solved the issue and being able
 to correctly send messages is one of the core features of this package,
 I decided to update the package in `nixpkgs` as well.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126966
-base-commit: 189a13688782682f2022023c025733bfb269f9d3
+ pkgs/servers/mautrix-whatsapp/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
+index 934ce797d504..b13958739344 100644
+--- a/pkgs/servers/mautrix-whatsapp/default.nix
++++ b/pkgs/servers/mautrix-whatsapp/default.nix
+@@ -2,18 +2,18 @@
+ 
+ buildGoModule rec {
+   pname = "mautrix-whatsapp";
+-  version = "0.1.6";
++  version = "unstable-2021-06-15";
+ 
+   src = fetchFromGitHub {
+     owner = "tulir";
+     repo = "mautrix-whatsapp";
+-    rev = "v${version}";
+-    sha256 = "sha256-0nwE3+GkJAvz5s8G23TvLVO8ykQK0ZIwEWAaTWHHOuU=";
++    rev = "d3b9f4f63744398cd2282c1927d02cb5bdb8c474";
++    sha256 = "sha256-ueqAvfgQDTcNIad9fRCKiRpR0vGUJZbf3EmcJpQ2Y/g=";
+   };
+ 
+   buildInputs = [ olm ];
+ 
+-  vendorSha256 = "sha256-FRXG0HmYfum9G/LYm6oWLLx1ZYQ3Jq7qV/mq6ofN9f5=";
++  vendorSha256 = "sha256-Iscojrn6wVnweOQV1GvhZ4QjUdTfDLOsCP1hVR4u/b4=";
+ 
+   doCheck = false;
+ 
