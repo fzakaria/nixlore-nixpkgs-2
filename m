@@ -1,42 +1,48 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "Ashley Chiara" <PersonaVinny@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] home-assistant: test more components
-Date: Tue, 15 Jun 2021 13:04:40 +0000
-Message-ID: <126945.patch.15cdd5dd09ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] yafetch: unstable-2021-06-01 -> unstable-2021-06-15
+Date: Tue, 15 Jun 2021 13:04:41 +0000
+Message-ID: <126945.patch.f36dca9298d3@nixpkgs.nixlore.dev>
 In-Reply-To: <126945@nixpkgs.nixlore.dev>
 References: <126945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126945/commits/15cdd5dd09ac08755ce5b3c4d4c7f820e80db41c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126945/commits/f36dca9298d3c14104d2c75d8c0b31d9d21b8525
 X-GitHub-Login: kira64xyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/tools/misc/yafetch/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index dcb426f0359e..819b1cf808fa 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -388,7 +388,9 @@ in with py.pkgs; buildPythonApplication rec {
-     "fritzbox"
-     "fritzbox_callmonitor"
-     "frontend"
-+    "garages_amsterdam"
-     "garmin_connect"
-+    "gdacs"
-     "generic"
-     "generic_thermostat"
-     "geo_json_events"
-@@ -397,8 +399,8 @@ in with py.pkgs; buildPythonApplication rec {
-     "geofency"
-     "geonetnz_quakes"
-     "geonetnz_volcano"
--    "glances"
-     "gios"
-+    "glances"
-     "gogogate2"
-     "google"
-     "google_assistant"
+diff --git a/pkgs/tools/misc/yafetch/default.nix b/pkgs/tools/misc/yafetch/default.nix
+index c3bea1d9e8c5..8dad93d0debb 100644
+--- a/pkgs/tools/misc/yafetch/default.nix
++++ b/pkgs/tools/misc/yafetch/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "yafetch";
+-  version = "unstable-2021-06-01";
++  version = "unstable-2021-06-15";
+ 
+   src = fetchFromGitLab {
+     owner = "cyberkitty";
+     repo = pname;
+-    rev = "d9bbc1e4abca87028f898473c9a265161af3c287";
+-    sha256 = "0hyb5k7drnm9li720z1fdvz7b15xgf7n6yajnz1j98day3k88bqk";
++    rev = "423a7d1f1ef8f0e4caf586710828620d3cb593e3";
++    sha256 = "184yy7i8ca2fh6d1rxyhxi9gqb57fpz7ia0i56dl1zhg769m8b99";
+   };
+ 
+   # Use the provided NixOS logo automatically
+@@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+     homepage = "https://gitlab.com/cyberkitty/yafetch";
+     description = "Yet another fetch clone written in C++";
+     license = licenses.gpl2Only;
+-    maintainers = [ maintainers.ivar ];
++    maintainers = with maintainers; [ ivar ashley ];
+     platforms = platforms.linux;
+   };
+ }
