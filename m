@@ -1,34 +1,70 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discourse: 2.7.0 -> 2.7.4
-Date: Tue, 15 Jun 2021 16:21:34 +0000
-Message-ID: <126969@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discourse: 2.7.0 -> 2.7.4
+Date: Tue, 15 Jun 2021 16:21:35 +0000
+Message-ID: <126969.patch.f7fb0d20a624@nixpkgs.nixlore.dev>
+In-Reply-To: <126969@nixpkgs.nixlore.dev>
+References: <126969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126969/commits/f7fb0d20a624c4d7fa12ba8a6e6d551655106a29
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update `discourse` to the latest version.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126969
-base-commit: 189a13688782682f2022023c025733bfb269f9d3
+ pkgs/servers/web-apps/discourse/default.nix          | 4 ++--
+ pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock | 2 +-
+ pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix   | 4 ++--
+ 3 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/servers/web-apps/discourse/default.nix b/pkgs/servers/web-apps/discourse/default.nix
+index 12ae858ea3a4..5e7c4d5368a4 100644
+--- a/pkgs/servers/web-apps/discourse/default.nix
++++ b/pkgs/servers/web-apps/discourse/default.nix
+@@ -6,13 +6,13 @@
+ }:
+ 
+ let
+-  version = "2.7.0";
++  version = "2.7.4";
+ 
+   src = fetchFromGitHub {
+     owner = "discourse";
+     repo = "discourse";
+     rev = "v${version}";
+-    sha256 = "sha256-w26pwGDL2j7qbporUzZATgw7E//E6xwahCbXv35QNnc=";
++    sha256 = "sha256-3cvrdWBXRM5F8qFEqbe8ru1U0wBqCkRxK7GAV0beJNk=";
+   };
+ 
+   runtimeDeps = [
+diff --git a/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock b/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
+index d3f999d34f47..af968cdf3313 100644
+--- a/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
++++ b/pkgs/servers/web-apps/discourse/rubyEnv/Gemfile.lock
+@@ -232,7 +232,7 @@ GEM
+     multipart-post (2.1.1)
+     mustache (1.1.1)
+     nio4r (2.5.7)
+-    nokogiri (1.11.3)
++    nokogiri (1.11.5)
+       mini_portile2 (~> 2.5.0)
+       racc (~> 1.4)
+     nokogumbo (2.0.5)
+diff --git a/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix b/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix
+index 4b3ce8ce2192..974df1ed4eae 100644
+--- a/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix
++++ b/pkgs/servers/web-apps/discourse/rubyEnv/gemset.nix
+@@ -1284,10 +1284,10 @@
+     platforms = [];
+     source = {
+       remotes = ["https://rubygems.org"];
+-      sha256 = "19d78mdg2lbz9jb4ph6nk783c9jbsdm8rnllwhga6pd53xffp6x0";
++      sha256 = "1i80ny61maqzqr1fq5wgpkijmh5j8abisrmhn16kv7mzmxqg5w0m";
+       type = "gem";
+     };
+-    version = "1.11.3";
++    version = "1.11.5";
+   };
+   nokogumbo = {
+     dependencies = ["nokogiri"];
