@@ -1,37 +1,21 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Kernel modules vanished after updating to 21.05?
-Date: Tue, 15 Jun 2021 16:06:28 +0000
-Message-ID: <126967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ucarp: init at 1.5.2 / nixos/ucarp: init / nixos/test/ucarp: init
+Date: Tue, 15 Jun 2021 16:08:00 +0000
+Message-ID: <126785.r684204572@nixpkgs.nixlore.dev>
+In-Reply-To: <126785@nixpkgs.nixlore.dev>
+References: <126785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126967
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126785#pullrequestreview-684204572
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+Changes requested.
 
-It seems to me that the `fbcon`, the `crc32c` and maybe even other kernel modules vanished from the 5.4 kernel from 20.09 to 21.05?
-The former is not (yet?) an issue for me, but the `crc32c` might become an issue in one of my machines (not sure yet).
+Great work! I think this is pretty much good to go... with one minor nag on my side: the `pass` option. I really want to emphasize that a goal of NixOS is to remove **every** password option, so I don't like merging PRs which introduce new ones...
 
-Why did these vanish? Are they just being renamed? If so, why does this happen in a stable kernel? Is this a NixOS issue?
+This software seems to have a password file option built right in! That is **great**. We should really encourage that. Of course we don't want to tell our users they **can't** do something insecure, just that they shouldn't - hence only having `passwordFile` allows people to use `pkgs.writeText` and store their password in the nix store if they need to.
 
-I have them in `initrd.availableKernelModules`.
-
-**Notify maintainers**
-
-@thoughtpolice as [maintainer of the 5.4 kernel](https://search.nixos.org/packages?channel=21.05&show=linuxPackages_5_4.kernel&from=0&size=50&sort=relevance&query=linuxPackages_5_4.kernel)
-
-**Metadata**
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.114, NixOS, 20.09.git.eb7e1ef185f (Nightingale)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.10`
- - channels(root): `"nixos-19.09.2209.dca7ec628e5"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/126967
+I approve this module and want to say you did a great job on it. If you're dead set against removing the `pass` option please state your reasons why and we can discuss.
