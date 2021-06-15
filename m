@@ -1,35 +1,40 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [21.05] convos: 6.11 -> 6.24
-Date: Tue, 15 Jun 2021 13:50:08 +0000
-Message-ID: <126948@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] perlPackages.MojoliciousPluginWebpack: 0.14 -> 1.01
+Date: Tue, 15 Jun 2021 13:50:09 +0000
+Message-ID: <126948.patch.b0b44c1c1dba@nixpkgs.nixlore.dev>
+In-Reply-To: <126948@nixpkgs.nixlore.dev>
+References: <126948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126948/commits/b0b44c1c1dbab34991d8b03cae59e94cf87078c3
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of #126946
-
-This PR is backported to make sure new convos users on 21.05 automatically connects to #convos on Libera.Chat rather than Freenode.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit f09f0be1834c14bc1b7dbffeacf20d3801267741)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126948
-base-commit: 856dc82a7fe625692a59b5f7f443029678841bd7
+ pkgs/top-level/perl-packages.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 7b0c8b5fe9a1..d34d4f489806 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -13803,12 +13803,12 @@ let
+ 
+   MojoliciousPluginWebpack = buildPerlPackage {
+     pname = "Mojolicious-Plugin-Webpack";
+-    version = "0.14";
++    version = "1.01";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/Mojolicious-Plugin-Webpack-0.14.tar.gz";
+-      sha256 = "0b1a9rm5rlpqj6skgic4qzy4b1p35r2dhkh3rwaaypf9ha70i9gc";
++      url = "mirror://cpan/authors/id/J/JH/JHTHORSEN/Mojolicious-Plugin-Webpack-1.01.tar.gz";
++      sha256 = "1w6dr7yb8lvvx5z2xsmshp2cf4b7dynv05yhq0rk7zwif5v6gsvm";
+     };
+-    propagatedBuildInputs = [ Mojolicious ];
++    propagatedBuildInputs = [ Mojolicious Filechdir ];
+     meta = {
+       homepage = "https://github.com/jhthorsen/mojolicious-plugin-webpack";
+       description = "Mojolicious <3 Webpack";
