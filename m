@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cross-compiling Nix to aarch64-darwin fails with infinite recursion
-Date: Tue, 15 Jun 2021 10:22:22 +0000
-Message-ID: <126829.c861380317@nixpkgs.nixlore.dev>
-In-Reply-To: <126829@nixpkgs.nixlore.dev>
-References: <126829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.wled: 0.5.0 -> 0.6.0
+Date: Tue, 15 Jun 2021 10:22:25 +0000
+Message-ID: <126917.c861380349@nixpkgs.nixlore.dev>
+In-Reply-To: <126917@nixpkgs.nixlore.dev>
+References: <126917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126829#issuecomment-861380317
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126917#issuecomment-861380349
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refs https://github.com/NixOS/nixpkgs/issues/66851
+@GrahamcOfBorg build home-assistant
