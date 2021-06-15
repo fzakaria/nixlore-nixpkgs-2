@@ -1,42 +1,24 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant: test more components
-Date: Tue, 15 Jun 2021 11:39:12 +0000
-Message-ID: <126938.patch.b9ff2b61c161@nixpkgs.nixlore.dev>
-In-Reply-To: <126938@nixpkgs.nixlore.dev>
-References: <126938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvpx: fix cross-compilation
+Date: Tue, 15 Jun 2021 11:39:26 +0000
+Message-ID: <126912.rc651705302@nixpkgs.nixlore.dev>
+In-Reply-To: <126912.patch.7907718faf90@nixpkgs.nixlore.dev>
+References: <126912@nixpkgs.nixlore.dev> <126912.patch.7907718faf90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126938/commits/b9ff2b61c161b6d3f1b9c24ba61a9fd414216410
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126912#discussion_r651705302
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/libraries/libvpx/default.nix b/pkgs/development/libraries/libvpx/default.nix
+> @@ -65,7 +65,15 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-EZP33U10fchyqy7Jr26vHgUUfWR6xtG3fcMWUII0m9w=";
+>    };
+>  
+> -  postPatch = "patchShebangs .";
+> +  postPatch = ''
+> +    patchShebangs .
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index dcb426f0359e..819b1cf808fa 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -388,7 +388,9 @@ in with py.pkgs; buildPythonApplication rec {
-     "fritzbox"
-     "fritzbox_callmonitor"
-     "frontend"
-+    "garages_amsterdam"
-     "garmin_connect"
-+    "gdacs"
-     "generic"
-     "generic_thermostat"
-     "geo_json_events"
-@@ -397,8 +399,8 @@ in with py.pkgs; buildPythonApplication rec {
-     "geofency"
-     "geonetnz_quakes"
-     "geonetnz_volcano"
--    "glances"
-     "gios"
-+    "glances"
-     "gogogate2"
-     "google"
-     "google_assistant"
+Please be more specific which files need to be patched.
