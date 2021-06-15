@@ -1,66 +1,66 @@
 From: "Johannes Arnold" <johannes.arnold@stud.uni-hannover.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packages.downloader-cli: init at 0.3.1
-Date: Tue, 15 Jun 2021 21:53:10 +0000
-Message-ID: <127000.patch.4c7a1acd2a83@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] python3Packages.itunespy: init at 1.6
+Date: Tue, 15 Jun 2021 21:53:11 +0000
+Message-ID: <127000.patch.484e29479e90@nixpkgs.nixlore.dev>
 In-Reply-To: <127000@nixpkgs.nixlore.dev>
 References: <127000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127000/commits/4c7a1acd2a83c26adae03ac326989dbaec47c3c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127000/commits/484e29479e90f1f672de1b9a426409829e455df9
 X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/downloader-cli/default.nix | 27 +++++++++++++++++++
+ .../python-modules/itunespy/default.nix       | 27 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
  2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/downloader-cli/default.nix
+ create mode 100644 pkgs/development/python-modules/itunespy/default.nix
 
-diff --git a/pkgs/development/python-modules/downloader-cli/default.nix b/pkgs/development/python-modules/downloader-cli/default.nix
+diff --git a/pkgs/development/python-modules/itunespy/default.nix b/pkgs/development/python-modules/itunespy/default.nix
 new file mode 100644
-index 000000000000..608286c8bcf6
+index 000000000000..4720101d8177
 --- /dev/null
-+++ b/pkgs/development/python-modules/downloader-cli/default.nix
++++ b/pkgs/development/python-modules/itunespy/default.nix
 @@ -0,0 +1,27 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, urllib3, pytest }:
++{ lib, buildPythonPackage, fetchFromGitHub, requests, pycountry, mypy }:
 +
 +buildPythonPackage rec {
-+  pname = "downloader-cli";
-+  version = "0.3.1";
++  pname = "itunespy";
++  version = "1.6";
 +
 +  src = fetchFromGitHub {
-+    owner = "deepjyoti30";
++    owner = "sleepyfran";
 +    repo = pname;
 +    rev = version;
-+    sha256 = "0gbbjxb9vf5g890cls3mwzl8lmcn6jkpgm5cbrif740mn2b4q228";
++    sha256 = "0yc3az5531qs8nbcw4rhgrszwczgy4bikfwfar7xb2044360sslw";
 +  };
 +
-+  propagatedBuildInputs = [ urllib3 ];
++  propagatedBuildInputs = [ requests pycountry mypy ];
 +
-+  # Disable checks due to networking (Errno 101)
++  # This module has no tests
 +  doCheck = false;
 +
-+  pythonImportsCheck = [ "downloader_cli" ];
++  pythonImportsCheck = [ "itunespy" ];
 +
 +  meta = with lib; {
-+    description = "A simple downloader written in Python with an awesome customizable progressbar. ";
-+    homepage = "https://github.com/deepjyoti30/downloader-cli";
++    description = "A simple library to fetch data from the iTunes Store API";
++    homepage = "https://github.com/sleepyfran/itunespy";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ j0hax ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 369a5e7a696a..19bb7e11ce3c 100644
+index 19bb7e11ce3c..0697be6220b3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2132,6 +2132,8 @@ in {
+@@ -3528,6 +3528,8 @@ in {
  
-   dotmap = callPackage ../development/python-modules/dotmap { };
+   itsdangerous = callPackage ../development/python-modules/itsdangerous { };
  
-+  downloader-cli = callPackage ../development/python-modules/downloader-cli { };
++  itunespy = callPackage ../development/python-modules/itunespy { };
 +
-   dparse = callPackage ../development/python-modules/dparse { };
+   itypes = callPackage ../development/python-modules/itypes { };
  
-   dpath = callPackage ../development/python-modules/dpath { };
+   j2cli = callPackage ../development/python-modules/j2cli { };
