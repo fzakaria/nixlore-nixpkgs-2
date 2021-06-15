@@ -1,30 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "polygon" <polygon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: test flick_electric component
-Date: Tue, 15 Jun 2021 10:34:17 +0000
-Message-ID: <126927.patch.7127fa617977@nixpkgs.nixlore.dev>
-In-Reply-To: <126927@nixpkgs.nixlore.dev>
-References: <126927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Flowblade
+Date: Tue, 15 Jun 2021 10:38:23 +0000
+Message-ID: <126569.rc651666240@nixpkgs.nixlore.dev>
+In-Reply-To: <126569.rc651383689@nixpkgs.nixlore.dev>
+References: <126569@nixpkgs.nixlore.dev> <126569.rc651383689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126927/commits/7127fa617977ee0a6b744677676d9b879b5fc82b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126569#discussion_r651666240
+X-GitHub-Login: polygon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/video/flowblade/default.nix b/pkgs/applications/video/flowblade/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "jliljebl";
+> +    repo = pname;
+> +    rev = "v${version}";
+> +    sha256 = "sha256-/EkI3qiceB5eKTVQnpG+z4e6yaE9hDtn6I+iN/J+h/g=";
+> +  };
+> +
+> +  buildInputs = [ ffmpeg frei0r sox gtk3 python_env gobject-introspection ladspaPlugins ];
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index dcb426f0359e..940171a5a3b2 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -376,6 +376,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "filter"
-     "fireservicerota"
-     "firmata"
-+    "flick_electric"
-     "flo"
-     "flume"
-     "flunearyou"
+Got an `error: value is a set while a list was expected` here. Added it inside the list directly. Hope that works, too,
