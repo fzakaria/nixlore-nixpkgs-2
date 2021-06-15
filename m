@@ -1,15 +1,17 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "stefandeml" <stefandeml@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: remove deluge-1_x and libtorrent-rasterbar-1_1_x
-Date: Thu, 10 Jun 2021 07:27:18 +0000
-Message-ID: <107280.closed.1623310038@nixpkgs.nixlore.dev>
-In-Reply-To: <107280@nixpkgs.nixlore.dev>
-References: <107280@nixpkgs.nixlore.dev>
+Subject: Re: Can't build linux-headers on armv6l
+Date: Tue, 15 Jun 2021 09:01:15 +0000
+Message-ID: <107386.c861322158@nixpkgs.nixlore.dev>
+In-Reply-To: <107386@nixpkgs.nixlore.dev>
+References: <107386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107280
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107386#issuecomment-861322158
+X-GitHub-Login: stefandeml
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> Thanks for the testing @Gaelan. I'm not sure what's more important, cross compiling to arm32 or native compiling! Hopefully @Ericson2314 can shed some light here.
+
+I'm running into the exact same issue using arm emulation via `qemu-arm-static` on my x64 machine.
