@@ -1,27 +1,52 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Terraform cleanup
-Date: Tue, 15 Jun 2021 10:08:21 +0000
-Message-ID: <126919.rc651645685@nixpkgs.nixlore.dev>
-In-Reply-To: <126919.rc651634011@nixpkgs.nixlore.dev>
-References: <126919@nixpkgs.nixlore.dev> <126919.rc651634011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.elgato: init at 2.1.1
+Date: Tue, 15 Jun 2021 10:12:02 +0000
+Message-ID: <126918.c861373373@nixpkgs.nixlore.dev>
+In-Reply-To: <126918@nixpkgs.nixlore.dev>
+References: <126918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126919#discussion_r651645685
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126918#issuecomment-861373373
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/cluster/terraform/default.nix b/pkgs/applications/networking/cluster/terraform/default.nix
-> @@ -127,76 +143,47 @@ let
-> [...]
-> -    sha256 = "18f4a6l24s3cym7gk40agxikd90i56q84wziskw1spy9rgv2yx6d";
-> -    vendorSha256 = "12hrpxay6k3kz89ihyhl91c4lw4wp821ppa245w9977fq09fhnx0";
-> -    patches = [ ./provider-path-0_15.patch ];
-> -    passthru = { inherit plugins; };
-> -  });
-> -
-> -  terraform_1_0_0 = pluggable (generic {
-> +  terraform_1_0_0 = mkTerraform {
+Result of `nixpkgs-review pr 126918` at fea7825e run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-good idea. This one slipped previously.
+  2 packages built successfully:
+
+- python38Packages.elgato
+- python39Packages.elgato
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `packaging`.
+Near pkgs/development/python-modules/elgato/default.nix:7:3:
+```
+  |
+7 | , packaging
+  |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 126918` at fea7825e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python38Packages.elgato
+- python39Packages.elgato
+
+  1 suggestion:
+
+- warning: unused-argument
+
+Unused argument: `packaging`.
+Near pkgs/development/python-modules/elgato/default.nix:7:3:
+```
+  |
+7 | , packaging
+  |   ^
+```
