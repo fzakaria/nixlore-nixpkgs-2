@@ -1,21 +1,15 @@
 From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ucarp: init at 1.5.2 / nixos/ucarp: init / nixos/test/ucarp: init
-Date: Tue, 15 Jun 2021 22:48:11 +0000
-Message-ID: <126785.r684554018@nixpkgs.nixlore.dev>
-In-Reply-To: <126785@nixpkgs.nixlore.dev>
-References: <126785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [staging] perl: 5.32.1 -> 5.34.0
+Date: Tue, 15 Jun 2021 22:51:04 +0000
+Message-ID: <126962.c861885215@nixpkgs.nixlore.dev>
+In-Reply-To: <126962@nixpkgs.nixlore.dev>
+References: <126962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126785#pullrequestreview-684554018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126962#issuecomment-861885215
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Module looks great and comes with a test ❤️. Full bonus points awarded! :tada:
-
-Great job.
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+Thanks @stigtsp ❤️
