@@ -1,35 +1,48 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "Michael Weiss" <dev.primeos@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: 91.0.4472.101 -> 91.0.4472.106
-Date: Tue, 15 Jun 2021 09:59:40 +0000
-Message-ID: <126924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: 91.0.4472.101 -> 91.0.4472.106
+Date: Tue, 15 Jun 2021 09:59:41 +0000
+Message-ID: <126924.patch.8540133fb7db@nixpkgs.nixlore.dev>
+In-Reply-To: <126924@nixpkgs.nixlore.dev>
+References: <126924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126924/commits/8540133fb7db4ad988ea2844c429b8b547dde370
 X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://chromereleases.googleblog.com/2021/06/stable-channel-update-for-desktop_14.html
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126924
-base-commit: 874ef4b6c615eba5b22ddbdf0ecb77b73a3f0453
+ .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+index 35a999e762b4..68ca4a13e446 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
+@@ -1,8 +1,8 @@
+ {
+   "stable": {
+-    "version": "91.0.4472.101",
+-    "sha256": "1d3y621iclkq6nvxrapk5aihv50x13hjha0c2gcp2xxfma96253q",
+-    "sha256bin64": "12j5q5b9v0jpiznjnh89831w8lv399vd1z4ljhbsnsidbsygrbr1",
++    "version": "91.0.4472.106",
++    "sha256": "1fxy1l2dl0f6v8566lykcng18ma6fv4nlwxmdb0hh06fgp6khpjl",
++    "sha256bin64": "11l88fqrl1r7b02j78zgrr6kajayl8kw8mb8b91ard18w5kz1xvd",
+     "deps": {
+       "gn": {
+         "version": "2021-04-06",
+@@ -12,9 +12,9 @@
+       }
+     },
+     "chromedriver": {
+-      "version": "91.0.4472.19",
+-      "sha256_linux": "0pg9y55644i87qxa0983lvfizbmfiak9bg9249xhifl5kykghrb2",
+-      "sha256_darwin": "07v5k07100vrzsbm6r59xg8j80ffzs3gnnf2kcfgqrzprx284gf2"
++      "version": "91.0.4472.101",
++      "sha256_linux": "0dzx565z2rd0y4i57rv5kd7dsm69sffza96y3c773hqaghm4y1ng",
++      "sha256_darwin": "0nff1jmmrn6a4clfvhyzrhfp8hx85z72563jwk28apflqmnm0k68"
+     }
+   },
+   "beta": {
