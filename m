@@ -1,18 +1,33 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "fishi0x01" <fishi0x01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] WIP: mattermost: split and build webapp from source
-Date: Tue, 15 Jun 2021 09:56:29 +0000
-Message-ID: <126629.c861361662@nixpkgs.nixlore.dev>
-In-Reply-To: <126629@nixpkgs.nixlore.dev>
-References: <126629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vsh: 0.11.0 -> 0.12.0
+Date: Tue, 15 Jun 2021 09:57:38 +0000
+Message-ID: <126923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126629#issuecomment-861361662
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126923
+X-GitHub-Login: fishi0x01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a branch here, just adding one commit to show what the build process with node2nix would be like
-https://github.com/happysalada/nixpkgs/tree/mattermost
+###### Motivation for this change
 
-For me running this results in a segfault. If it works on your machine, then you should be able to continue with it.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126923
+base-commit: 874ef4b6c615eba5b22ddbdf0ecb77b73a3f0453
