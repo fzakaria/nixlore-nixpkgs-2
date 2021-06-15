@@ -1,12 +1,12 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] emacs: fix for darwin's aarch64 codesigning issue
-Date: Tue, 15 Jun 2021 18:48:12 +0000
-Message-ID: <124888.c861748106@nixpkgs.nixlore.dev>
+Date: Tue, 15 Jun 2021 18:48:59 +0000
+Message-ID: <124888.c861748635@nixpkgs.nixlore.dev>
 In-Reply-To: <124888@nixpkgs.nixlore.dev>
 References: <124888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124888#issuecomment-861748106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124888#issuecomment-861748635
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
