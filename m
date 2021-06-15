@@ -1,35 +1,42 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] development: /s/name/pname&version/
-Date: Tue, 15 Jun 2021 22:06:17 +0000
-Message-ID: <127003@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] openspecfun: use fetchFromGitHub and pname&version
+Date: Tue, 15 Jun 2021 22:06:18 +0000
+Message-ID: <127003.patch.bf884a789e87@nixpkgs.nixlore.dev>
+In-Reply-To: <127003@nixpkgs.nixlore.dev>
+References: <127003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127003
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127003/commits/bf884a789e87a6d5b69900161584352f29780c2d
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#103997
-continuation of  #126993
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127003
-base-commit: 02d1c6307feea1600cdeee18cf0e4384bd659d42
+ .../science/math/openspecfun/default.nix          | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/openspecfun/default.nix b/pkgs/development/libraries/science/math/openspecfun/default.nix
+index a341264d9894..cb72fbd2ca48 100644
+--- a/pkgs/development/libraries/science/math/openspecfun/default.nix
++++ b/pkgs/development/libraries/science/math/openspecfun/default.nix
+@@ -1,10 +1,13 @@
+-{ lib, stdenv, fetchurl, gfortran }:
++{ lib, stdenv, fetchFromGitHub, gfortran }:
+ 
+-stdenv.mkDerivation {
+-  name = "openspecfun-0.5.3";
+-  src = fetchurl {
+-    url = "https://github.com/JuliaLang/openspecfun/archive/v0.5.3.tar.gz";
+-    sha256 = "1rs1bv8jq751fv9vq79890wqf9xlbjc7lvz3ighzyfczbyjcf18m";
++stdenv.mkDerivation rec {
++  pname = "openspecfun";
++  version = "0.5.3";
++  src = fetchFromGitHub {
++    owner = "JuliaLang";
++    repo = "openspecfun";
++    rev = "v${version}";
++    sha256 = "0pfw6l3ch7isz403llx7inxlvavqh01jh1hb9dpidi86sjjx9kfh";
+   };
+ 
+   makeFlags = [ "prefix=$(out)" ];
