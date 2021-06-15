@@ -1,33 +1,82 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.bimmer-connected: init at 0.7.15
-Date: Tue, 15 Jun 2021 19:15:39 +0000
-Message-ID: <126983@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.bimmer-connected: init at 0.7.15
+Date: Tue, 15 Jun 2021 19:15:40 +0000
+Message-ID: <126983.patch.495818f35a7c@nixpkgs.nixlore.dev>
+In-Reply-To: <126983@nixpkgs.nixlore.dev>
+References: <126983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126983/commits/495818f35a7c0c58c88594988b5a7728e041470c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126983
-base-commit: 593f8bde3c97f5202d762d8195c295ebc03665da
+ .../bimmer-connected/default.nix              | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bimmer-connected/default.nix
+
+diff --git a/pkgs/development/python-modules/bimmer-connected/default.nix b/pkgs/development/python-modules/bimmer-connected/default.nix
+new file mode 100644
+index 000000000000..c7abe9cfd990
+--- /dev/null
++++ b/pkgs/development/python-modules/bimmer-connected/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, pbr
++, requests
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "bimmer-connected";
++  version = "0.7.15";
++
++  disabled = pythonOlder "3.5";
++
++  src = fetchFromGitHub {
++    owner = "bimmerconnected";
++    repo = "bimmer_connected";
++    rev = version;
++    sha256 = "193m16rrq7mfvzjcq823icdr9fp3i8grqqn3ci8zhcsq6w3vnb90";
++  };
++
++  nativeBuildInputs = [
++    pbr
++  ];
++
++  PBR_VERSION = version;
++
++  propagatedBuildInputs = [
++    requests
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++  ];
++
++  meta = with lib; {
++    description = "Library to read data from the BMW Connected Drive portal";
++    homepage = "https://github.com/bimmerconnected/bimmer_connected";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 865c6aa8fcb3..73ec53bc393f 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -1055,6 +1055,8 @@ in {
+ 
+   billiard = callPackage ../development/python-modules/billiard { };
+ 
++  bimmer-connected = callPackage ../development/python-modules/bimmer-connected { };
++
+   binaryornot = callPackage ../development/python-modules/binaryornot { };
+ 
+   binho-host-adapter = callPackage ../development/python-modules/binho-host-adapter { };
