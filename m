@@ -1,40 +1,65 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zfs: add latestCompatibleLinuxPackages option
-Date: Tue, 15 Jun 2021 18:55:57 +0000
-Message-ID: <126980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zfs: add latestCompatibleLinuxPackages option
+Date: Tue, 15 Jun 2021 18:55:58 +0000
+Message-ID: <126980.patch.c276b34f4bff@nixpkgs.nixlore.dev>
+In-Reply-To: <126980@nixpkgs.nixlore.dev>
+References: <126980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126980/commits/c276b34f4bfffc3d7c600cbcdc3fd231880dec1a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-It's been brought up that people would like some way to more easily determine the latest compatible version with zfs.
-
-This is a compromise in not being able to do so at all, to being able to determine the latest given all module restrictions. Just add something specifically to zfs itself.
-
-example usage:
-```
-  boot.kernelPackages = config.boot.zfs.package.latestCompatibleLinuxPackges;
-```
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126980
-base-commit: e8a41956a7a1ffed308d497f456d25bb2d3a5dbe
+ pkgs/os-specific/linux/zfs/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/zfs/default.nix b/pkgs/os-specific/linux/zfs/default.nix
+index 7784aa8e03fe..517e6036e780 100644
+--- a/pkgs/os-specific/linux/zfs/default.nix
++++ b/pkgs/os-specific/linux/zfs/default.nix
+@@ -14,6 +14,9 @@
+ # Kernel dependencies
+ , kernel ? null
+ , enablePython ? true
++
++# for determining the latest compatible linuxPackages
++, linuxPackages_5_13
+ }:
+ 
+ with lib;
+@@ -28,6 +31,7 @@ let
+     , extraPatches ? []
+     , rev ? "zfs-${version}"
+     , isUnstable ? false
++    , latestCompatibleLinuxPackages
+     , kernelCompatible ? null }:
+ 
+     stdenv.mkDerivation {
+@@ -161,7 +165,7 @@ let
+       outputs = [ "out" ] ++ optionals buildUser [ "dev" ];
+ 
+       passthru = {
+-        inherit enableMail;
++        inherit enableMail latestCompatibleLinuxPackages;
+ 
+         tests =
+           if isUnstable then [
+@@ -196,6 +200,7 @@ in {
+   zfsStable = common {
+     # check the release notes for compatible kernels
+     kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.14";
++    latestCompatibleLinuxPackages = linuxPackages_5_13;
+ 
+     # this package should point to the latest release.
+     version = "2.1.0";
+@@ -206,6 +211,7 @@ in {
+   zfsUnstable = common {
+     # check the release notes for compatible kernels
+     kernelCompatible = kernel.kernelAtLeast "3.10" && kernel.kernelOlder "5.14";
++    latestCompatibleLinuxPackages = linuxPackages_5_13;
+ 
+     # this package should point to a version / git revision compatible with the latest kernel release
+     version = "2.1.0";
