@@ -1,35 +1,36 @@
-From: "JesusMtnez" <JesusMtnez@users.noreply.github.com>
+From: "JesusMtnez" <jesusmartinez93@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sbt: 1.5.3 -> 1.5.4
-Date: Tue, 15 Jun 2021 04:13:42 +0000
-Message-ID: <126908@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sbt: 1.5.3 -> 1.5.4
+Date: Tue, 15 Jun 2021 04:13:43 +0000
+Message-ID: <126908.patch.43d18553782c@nixpkgs.nixlore.dev>
+In-Reply-To: <126908@nixpkgs.nixlore.dev>
+References: <126908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126908/commits/43d18553782c0731af9bd3cc5b751874b3a5686e
 X-GitHub-Login: JesusMtnez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Upgrade `sbt` to latest release 1.5.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126908
-base-commit: 2d29f4f2e79342c2dd1ee95cdd47683059652e27
+ pkgs/development/tools/build-managers/sbt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
+index 89628b81fbc2..677b31063ac5 100644
+--- a/pkgs/development/tools/build-managers/sbt/default.nix
++++ b/pkgs/development/tools/build-managers/sbt/default.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "sbt";
+-  version = "1.5.3";
++  version = "1.5.4";
+ 
+   src = fetchurl {
+     url = "https://github.com/sbt/sbt/releases/download/v${version}/sbt-${version}.tgz";
+-    sha256 = "10kIQNy+3V1SD4uEZs/BJ4E6bTCRV3wjBN8gw9jr9VQ=";
++    sha256 = "035jl4czx9ixl12z874bksq5wxdnajxr06cl1yvfj2v92yx3l5wf";
+   };
+ 
+   postPatch = ''
