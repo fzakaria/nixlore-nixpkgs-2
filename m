@@ -1,67 +1,41 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Random crashes while using Cardboard
-Date: Tue, 15 Jun 2021 03:06:57 +0000
-Message-ID: <126905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fonttosfnt: 1.2.1 -> 1.2.2
+Date: Tue, 15 Jun 2021 03:10:54 +0000
+Message-ID: <126906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126905
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126906
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+https://lists.x.org/archives/xorg-announce/2021-June/003093.html
 
-When using Cardboard window manager, the manager hangs randomly. I can't use the keyboard, mouse or whatever to recover. 
+The reason I'm updating so quickly (and [*abusively coerced*](https://gitlab.freedesktop.org/xorg/app/fonttosfnt/-/merge_requests/11#note_958133) upstream into releasing) is that I want to replace `fontforge` with `fonttosfnt` in the derivation for `dina-font`, now that all spacing bugs seem to be fixed.
 
-On the other hand, the system can still be used, only the graphics hang; I have accessed my machine via SSH and it worked OK - allowing me to `pkill cardboard`.
+Sorry about the large diff for `tarballs.list`, it seems like the last commit introduced its own formatting (@lourkeur, maybe you need to tell your formatter to ignore generated files?).
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Install and use cardboard
-2. Wait. (Sometimes playing Youtube videos trigger this bad behaviour)
+@rnhmjoj @TredwellGit
 
-**Expected behavior**
-A stable system without hangs
+###### Things done
 
-**Additional context**
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-My dmesg: https://pastebin.com/Ucbt90rk
-
-Similar reports: 
-- https://bbs.archlinux.org/viewtopic.php?id=266358
-- https://launchpadlibrarian.net/538596683/dmesg-3.log
-- https://forum.manjaro.org/t/system-freezes-randomly/62509/3
-
-
-**Notify maintainers**
-
-@AndersonTorres - ups, it is myself!
-
-But this can be a bug in the AMD drivers
-
-**Metadata**
-
-[anderson@hendrix:~]$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
-  /nix/store/q2bh089frm32ys4gx104gc2c3p96b647-nix-info
-copying path '/nix/store/q2bh089frm32ys4gx104gc2c3p96b647-nix-info' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.43, NixOS, 21.05.20210614.8db24de (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210503_6d2553a`
- - channels(root): `"nixos-21.03pre243434.e0759a49733, nixos-20.03-20.03.2964.252bfe01075, nixos-unstable-21.03pre243434.e0759a49733"`
- - channels(anderson): `""`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: pkgs.cardboard
-# a list of nixos modules affected by the problem
-module:
-```
+Tested on at least one font.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/126905
+GitHub: https://github.com/NixOS/nixpkgs/pull/126906
+base-commit: 4b7c8d538e1aed2bc30b6e7eb1cbd96063ad4132
