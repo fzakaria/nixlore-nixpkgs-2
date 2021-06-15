@@ -1,37 +1,36 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Stig Palmquist" <stig@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rakudo: 2021.02.1 -> 2021.05
-Date: Tue, 15 Jun 2021 17:36:55 +0000
-Message-ID: <126973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] moarvm: 2021.02 -> 2021.05
+Date: Tue, 15 Jun 2021 17:36:56 +0000
+Message-ID: <126973.patch.e721ba5567e8@nixpkgs.nixlore.dev>
+In-Reply-To: <126973@nixpkgs.nixlore.dev>
+References: <126973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126973/commits/e721ba5567e888c611ae8daf30a129de6d90d88e
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/rakudo/rakudo/blob/2021.05/docs/ChangeLog
-
-dependencies:
-moarvm: 2021.02 -> 2021.05
-nqp: 2021.02 -> 2021.05
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126973
-base-commit: b3a337757a464a618d2dfc87ad995021c2e8a247
+ pkgs/development/interpreters/rakudo/moarvm.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/interpreters/rakudo/moarvm.nix b/pkgs/development/interpreters/rakudo/moarvm.nix
+index e5baacf5c295..0dbe0f5d97e3 100644
+--- a/pkgs/development/interpreters/rakudo/moarvm.nix
++++ b/pkgs/development/interpreters/rakudo/moarvm.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "moarvm";
+-  version = "2021.02";
++  version = "2021.05";
+ 
+   src = fetchurl {
+     url = "https://www.moarvm.org/releases/MoarVM-${version}.tar.gz";
+-    sha256 = "08ri9mvbk97qfxcy6lj4cb7j3a789ck052m2vqfhis3vkrkw780r";
++    sha256 = "15x8lra3k7lpcisfxvrrz3jqp2dilfrwgqzxkknwlfsfcrw8fk5i";
+    };
+ 
+   buildInputs = [ perl ] ++ lib.optionals stdenv.isDarwin [ CoreServices ApplicationServices ];
