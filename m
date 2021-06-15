@@ -1,42 +1,43 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] wildmidi: 0.4.3 -> 0.4.4 and use fetchFromGitHub and pname&version
-Date: Tue, 15 Jun 2021 20:52:55 +0000
-Message-ID: <126993.patch.f2e47305ea26@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] yajl: use fetchFromGitHub and pname&version
+Date: Tue, 15 Jun 2021 20:52:56 +0000
+Message-ID: <126993.patch.567fb837599f@nixpkgs.nixlore.dev>
 In-Reply-To: <126993@nixpkgs.nixlore.dev>
 References: <126993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126993/commits/f2e47305ea26eb6636f0ae0c55637da685898355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126993/commits/567fb837599f1f51d4dd981c2ebf8ea9f2f19f5d
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/wildmidi/default.nix | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
+ pkgs/development/libraries/yajl/default.nix | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/libraries/wildmidi/default.nix b/pkgs/development/libraries/wildmidi/default.nix
-index 81c1b51e6589..7983806a3090 100644
---- a/pkgs/development/libraries/wildmidi/default.nix
-+++ b/pkgs/development/libraries/wildmidi/default.nix
-@@ -1,11 +1,14 @@
--{ lib, stdenv, fetchurl, cmake, alsa-lib, freepats }:
-+{ lib, stdenv, fetchFromGitHub, cmake, alsa-lib, freepats }:
+diff --git a/pkgs/development/libraries/yajl/default.nix b/pkgs/development/libraries/yajl/default.nix
+index df47168c79b7..645329f83cdb 100644
+--- a/pkgs/development/libraries/yajl/default.nix
++++ b/pkgs/development/libraries/yajl/default.nix
+@@ -1,12 +1,14 @@
+-{ lib, stdenv, fetchurl, cmake }:
++{ lib, stdenv, fetchFromGitHub, cmake }:
  
  stdenv.mkDerivation rec {
--  name = "wildmidi-0.4.3";
-+  pname = "wildmidi";
-+  version = "0.4.4";
+-  name = "yajl-2.1.0";
++  pname = "yajl";
++  version = "2.1.0";
  
 -  src = fetchurl {
--    url = "https://github.com/Mindwerks/wildmidi/archive/${name}.tar.gz";
--    sha256 = "1igkxv4axnqap59d8pjgqj94x0khn3fdd2hq6wdvkd2v8nb5m3j9";
+-    url = "https://github.com/lloyd/yajl/tarball/2.1.0";
+-    name = "${name}.tar.gz";
+-    sha256 = "0f6yrjc05aa26wfi7lqn2gslm19m6rm81b30ksllpkappvh162ji";
 +  src = fetchFromGitHub {
-+    owner = "Mindwerks";
-+    repo = "wildmidi";
-+    rev = "${pname}-${version}";
-+    sha256 = "08fbbsvw6pkwwqarjwcvdp8mq4zn5sgahf025hynwc6rvf4sp167";
++    owner = "lloyd";
++    repo = "yajl";
++    rev = version;
++    sha256 = "00yj06drb6izcxfxfqlhimlrb089kka0w0x8k27pyzyiq7qzcvml";
    };
  
    nativeBuildInputs = [ cmake ];
