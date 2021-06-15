@@ -1,39 +1,102 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dina-font: use fonttosfnt instead of fontforge to generate OTB files
-Date: Tue, 15 Jun 2021 14:37:40 +0000
-Message-ID: <126955@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dina-font: use fonttosfnt instead of fontforge
+Date: Tue, 15 Jun 2021 14:37:41 +0000
+Message-ID: <126955.patch.00bda76bc7bf@nixpkgs.nixlore.dev>
+In-Reply-To: <126955@nixpkgs.nixlore.dev>
+References: <126955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126955/commits/00bda76bc7bff22c1477a2bec071dec64aa69802
 X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Using  fontforge results in weird spacing issues in lemonbar-xft: no matter what I try, glyphs seem to have uneven widths.
-
-fonttosfnt 1.2.2 (#126906) [fixed](https://gitlab.freedesktop.org/xorg/app/fonttosfnt/-/merge_requests/11) the last issue I had with the fonttosfnt-generated version; it now renders perfectly at all sizes in lemonbar-xft, firefox, rofi, alacritty and xterm. It's also much lighter than fontforge, so I suggest we switch.
-
-@rnhmjoj do you remember what exactly the Unicode problem you mentioned in 36ca91e25306df0f72332a24c8dd67f7a59552bd was, and if it's still a thing?
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/126955
-base-commit: b626e8a230073534e244f6a5cc64745175a839f7
+ pkgs/data/fonts/dina/default.nix | 46 ++++++++++++++++++--------------
+ 1 file changed, 26 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/data/fonts/dina/default.nix b/pkgs/data/fonts/dina/default.nix
+index 2a770222ed10..3b5d75acb503 100644
+--- a/pkgs/data/fonts/dina/default.nix
++++ b/pkgs/data/fonts/dina/default.nix
+@@ -1,53 +1,59 @@
+ { lib, stdenv, fetchurl, unzip
+-, bdftopcf, mkfontscale, fontforge
++, bdftopcf, mkfontscale, fonttosfnt
+ }:
+ 
+ stdenv.mkDerivation {
+   pname = "dina-font";
+   version = "2.92";
+ 
++  outputs = [ "out" "bdf" ];
++
+   src = fetchurl {
+     url = "http://www.donationcoder.com/Software/Jibz/Dina/downloads/Dina.zip";
+     sha256 = "1kq86lbxxgik82aywwhawmj80vsbz3hfhdyhicnlv9km7yjvnl8z";
+   };
+ 
+   nativeBuildInputs =
+-    [ unzip bdftopcf mkfontscale fontforge ];
++    [ unzip bdftopcf mkfontscale fonttosfnt ];
+ 
+-  patchPhase = "sed -i 's/microsoft-cp1252/ISO8859-1/' *.bdf";
++  postPatch = ''
++    sed -i 's/microsoft-cp1252/ISO8859-1/' *.bdf
++  '';
+ 
+   buildPhase = ''
++    runHook preBuild
++
+     newName() {
+-      test "''${1:5:1}" = i && _it=Italic || _it=
+-      case ''${1:6:3} in
+-        400) test -z $it && _weight=Medium ;;
+-        700) _weight=Bold ;;
+-      esac
+-      _pt=''${1%.bdf}
+-      _pt=''${_pt#*-}
+-      echo "Dina$_weight$_it$_pt"
++        test "''${1:5:1}" = i && _it=Italic || _it=
++        case ''${1:6:3} in
++            400) test -z $it && _weight=Medium ;;
++            700) _weight=Bold ;;
++        esac
++        _pt=''${1%.bdf}
++        _pt=''${_pt#*-}
++        echo "Dina$_weight$_it$_pt"
+     }
+ 
+-    # convert bdf fonts to pcf
+-    for i in *.bdf; do
+-      bdftopcf -t -o $(newName "$i").pcf "$i"
++    for f in *.bdf; do
++        name=$(newName "$f")
++        bdftopcf -t -o "$name.pcf" "$f"
++        fonttosfnt -v -o "$name.otb" "$f"
+     done
+     gzip -n -9 *.pcf
+ 
+-    # convert bdf fonts to otb
+-    for i in *.bdf; do
+-      fontforge -lang=ff -c "Open(\"$i\"); Generate(\"$(newName $i).otb\")"
+-    done
++    runHook postBuild
+   '';
+ 
+   installPhase = ''
++    runHook preInstall
++
+     install -D -m 644 -t "$out/share/fonts/misc" *.pcf.gz *.otb
+     install -D -m 644 -t "$bdf/share/fonts/misc" *.bdf
+     mkfontdir "$out/share/fonts/misc"
+     mkfontdir "$bdf/share/fonts/misc"
+-  '';
+ 
+-  outputs = [ "out" "bdf" ];
++    runHook postInstall
++  '';
+ 
+   meta = with lib; {
+     description = "A monospace bitmap font aimed at programmers";
