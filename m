@@ -1,65 +1,63 @@
 From: "Johannes Arnold" <johannes.arnold@stud.uni-hannover.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.youtube_search: init at unstable-2021-02-27
-Date: Tue, 15 Jun 2021 21:53:07 +0000
-Message-ID: <127000.patch.d76b0940f00f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.pydes: init at unstable-2019-01-08
+Date: Tue, 15 Jun 2021 21:53:08 +0000
+Message-ID: <127000.patch.a1e75a9ab494@nixpkgs.nixlore.dev>
 In-Reply-To: <127000@nixpkgs.nixlore.dev>
 References: <127000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127000/commits/d76b0940f00f5a8e7a888d2a60ceb95be82fa798
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127000/commits/a1e75a9ab4944810086dd3cbdecfe3587bf53f8c
 X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/youtube-search/default.nix | 26 +++++++++++++++++++
+ .../python-modules/pydes/default.nix          | 24 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/development/python-modules/youtube-search/default.nix
+ 2 files changed, 26 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pydes/default.nix
 
-diff --git a/pkgs/development/python-modules/youtube-search/default.nix b/pkgs/development/python-modules/youtube-search/default.nix
+diff --git a/pkgs/development/python-modules/pydes/default.nix b/pkgs/development/python-modules/pydes/default.nix
 new file mode 100644
-index 000000000000..41424aa56d2e
+index 000000000000..78f131d42437
 --- /dev/null
-+++ b/pkgs/development/python-modules/youtube-search/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, buildPythonPackage, fetchFromGitHub, requests }:
++++ b/pkgs/development/python-modules/pydes/default.nix
+@@ -0,0 +1,24 @@
++{ lib, buildPythonPackage, fetchFromGitHub }:
 +
 +buildPythonPackage rec {
-+  pname = "youtube-search";
-+  version = "unstable-2021-02-27";
++  pname = "pydes";
++  version = "unstable-2019-01-08";
 +
 +  src = fetchFromGitHub {
-+    owner = "joetats";
-+    repo = "youtube_search";
-+    rev = "886fe1b16c829215ee0984b6859f874b4a30d875";
-+    sha256 = "sha256-3ECJ6iHNzx5PLgpTFraFzAYbKnyMYRf/iJ0zajU+hlo=";
++    owner = "twhiteman";
++    repo = "pyDes";
++    rev = "e988a5ffc9abb8010fc75dba54904d1c5dbe83db";
++    sha256 = "0sic8wbyk5azb4d4m6zbc96lfqcw8s2pzcv9nric5yqc751613ww";
 +  };
 +
-+  propagatedBuildInputs = [ requests ];
++  checkPhase = "python test_pydes.py";
 +
-+  # Check disabled due to relative import with no known parent package
-+  doCheck = false;
-+  pythonImportsCheck = [ "youtube_search" ];
++  pythonImportsCheck = [ "pyDes" ];
 +
 +  meta = with lib; {
-+    description = "Tool for searching for youtube videos to avoid using their heavily rate-limited API";
-+    homepage = "https://github.com/joetats/youtube_search";
++    description = "A pure python module which implements the DES and Triple-DES encryption algorithms";
++    homepage = "https://github.com/twhiteman/pyDes";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ j0hax ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2c51f9ccbab9..17d426884d93 100644
+index 17d426884d93..1ee7481a85e2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9198,6 +9198,8 @@ in {
-     phantomjsSupport = false;
-   };
+@@ -5701,6 +5701,8 @@ in {
  
-+  youtube-search = callPackage ../development/python-modules/youtube-search { };
+   pydenticon = callPackage ../development/python-modules/pydenticon { };
+ 
++  pydes = callPackage ../development/python-modules/pydes { };
 +
-   yowsup = callPackage ../development/python-modules/yowsup { };
+   py-desmume = callPackage ../development/python-modules/py-desmume { };
  
-   yq = callPackage ../development/python-modules/yq {
+   pydexcom = callPackage ../development/python-modules/pydexcom { };
