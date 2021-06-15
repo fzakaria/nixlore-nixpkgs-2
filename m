@@ -1,27 +1,25 @@
-From: "axelf4" <axelf4@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] gurobi: 8.1.0 -> 9.1.2
-Date: Mon, 14 Jun 2021 17:17:49 +0000
-Message-ID: <120525.rc651133516@nixpkgs.nixlore.dev>
-In-Reply-To: <120525.rc651026743@nixpkgs.nixlore.dev>
-References: <120525@nixpkgs.nixlore.dev> <120525.rc651026743@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [staging] boost: bump default version to 1.7x
+Date: Tue, 15 Jun 2021 00:52:28 +0000
+Message-ID: <120259.rc651370262@nixpkgs.nixlore.dev>
+In-Reply-To: <120259.rc645598560@nixpkgs.nixlore.dev>
+References: <120259@nixpkgs.nixlore.dev> <120259.rc645598560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120525#discussion_r651133516
-X-GitHub-Login: axelf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120259#discussion_r651370262
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/gurobipy/linux.nix b/pkgs/development/python-modules/gurobipy/linux.nix
-> @@ -1,21 +1,15 @@
-> [...]
-> +  patches = [ ./no-clever-setup.patch ];
-> +  postInstall = "mv lib/libgurobi*.so* $out/lib";
-> +  postFixup =
-> +    ''
-> +      patchelf --set-rpath $out/lib \
-> +        $out/lib/${python.libPrefix}/site-packages/gurobipy/gurobipy.so
-> +    '';
-> +}
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -13442,7 +13442,7 @@ in
+>    boost174 = callPackage ../development/libraries/boost/1.74.nix { };
+>    boost175 = callPackage ../development/libraries/boost/1.75.nix { };
+>    boost17x = boost175;
+> -  boost = boost16x;
+> +  boost = boost17x;
 
-Not really sure of how exactly the metadata ought to look, but maybe that is out of scope of this PR.
+I have a quite beefy remote build farm available but I can't build 5000+ packages. I don't know how we should continue with this PR.
+
+@jonringer can you assist?
