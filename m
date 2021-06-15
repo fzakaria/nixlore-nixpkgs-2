@@ -1,17 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.elgato: init at 2.1.1
-Date: Tue, 15 Jun 2021 10:46:01 +0000
-Message-ID: <126918.c861394734@nixpkgs.nixlore.dev>
-In-Reply-To: <126918@nixpkgs.nixlore.dev>
-References: <126918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoxide: 0.7.0 -> 0.7.2
+Date: Tue, 15 Jun 2021 10:46:18 +0000
+Message-ID: <126853.merged.1623753978@nixpkgs.nixlore.dev>
+In-Reply-To: <126853@nixpkgs.nixlore.dev>
+References: <126853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126918#issuecomment-861394734
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126853
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of #126047. 
-
-I can close my PR if that one here is updated (`component-packages` and tests).
+Merged into master as b17b8bb89aca8e6f79e3e002c9222d794f2b143d.
