@@ -1,27 +1,34 @@
-From: "polygon" <polygon@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Flowblade
-Date: Tue, 15 Jun 2021 10:38:23 +0000
-Message-ID: <126569.rc651666240@nixpkgs.nixlore.dev>
-In-Reply-To: <126569.rc651383689@nixpkgs.nixlore.dev>
-References: <126569@nixpkgs.nixlore.dev> <126569.rc651383689@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] grafana: 8.0.1 -> 8.0.2
+Date: Tue, 15 Jun 2021 10:43:08 +0000
+Message-ID: <126928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126569#discussion_r651666240
-X-GitHub-Login: polygon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126928
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/flowblade/default.nix b/pkgs/applications/video/flowblade/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "jliljebl";
-> +    repo = pname;
-> +    rev = "v${version}";
-> +    sha256 = "sha256-/EkI3qiceB5eKTVQnpG+z4e6yaE9hDtn6I+iN/J+h/g=";
-> +  };
-> +
-> +  buildInputs = [ ffmpeg frei0r sox gtk3 python_env gobject-introspection ladspaPlugins ];
+###### Motivation for this change
 
-Got an `error: value is a set while a list was expected` here. Added it inside the list directly. Hope that works, too,
+https://github.com/grafana/grafana/releases/tag/v8.0.2
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126928
+base-commit: 58fbce466b0172a03f519dccda6e3acbe0f61aa6
