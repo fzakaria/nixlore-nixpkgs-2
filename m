@@ -1,19 +1,21 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just: 0.9.4 -> 0.9.5
-Date: Tue, 15 Jun 2021 15:15:51 +0000
-Message-ID: <126958.c861587937@nixpkgs.nixlore.dev>
-In-Reply-To: <126958@nixpkgs.nixlore.dev>
-References: <126958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/testing: mark test attr sets for recursion by tools
+Date: Tue, 15 Jun 2021 15:15:54 +0000
+Message-ID: <126957.c861587996@nixpkgs.nixlore.dev>
+In-Reply-To: <126957@nixpkgs.nixlore.dev>
+References: <126957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126958#issuecomment-861587937
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126957#issuecomment-861587996
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126958` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Let's see :eyes: 
 
-  1 package built:
+@GrahamcOfBorg test installer
 
-- just
+[Nay :cry: ](https://github.com/NixOS/nixpkgs/pull/126957/checks?check_run_id=2830911553)
+
+Something's missing on ofborg side?
