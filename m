@@ -1,15 +1,15 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] gitlab: 13.12.3 -> 13.12.4
-Date: Tue, 15 Jun 2021 15:10:35 +0000
-Message-ID: <126956.merged.1623769835@nixpkgs.nixlore.dev>
-In-Reply-To: <126956@nixpkgs.nixlore.dev>
-References: <126956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang-ls: 0.16.0 -> 0.17.0
+Date: Tue, 15 Jun 2021 15:12:55 +0000
+Message-ID: <126911.c861585516@nixpkgs.nixlore.dev>
+In-Reply-To: <126911@nixpkgs.nixlore.dev>
+References: <126911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126956
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126911#issuecomment-861585516
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 34b9ccb9c81b4bdb1b0fe31242a4692d575339da.
+Same here, looks ok to me :)
