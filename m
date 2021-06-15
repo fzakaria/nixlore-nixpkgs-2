@@ -1,23 +1,34 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "hqurve" <hqurve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sylpheed: Use SNI; fixes TLSv1.3 to imap.gmail.com
-Date: Tue, 15 Jun 2021 19:59:04 +0000
-Message-ID: <126915.rc652109253@nixpkgs.nixlore.dev>
-In-Reply-To: <126915.rc651672195@nixpkgs.nixlore.dev>
-References: <126915@nixpkgs.nixlore.dev> <126915.rc651672195@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/15] Add option to notify users about channel updates
+Date: Tue, 15 Jun 2021 20:03:19 +0000
+Message-ID: <126987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126915#discussion_r652109253
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126987
+X-GitHub-Login: hqurve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/mailreaders/sylpheed/default.nix b/pkgs/applications/networking/mailreaders/sylpheed/default.nix
-> @@ -15,6 +15,17 @@ stdenv.mkDerivation rec {
->      sha256 = "0j9y5vdzch251s264diw9clrn88dn20bqqkwfmis9l7m8vmwasqd";
->    };
->  
-> +  patches = [
-> +    (fetchurl {
+###### Motivation for this change
+Currently, updating the system requires manually checking the nixos version, found at `/nix/var/nix/profiles/system/nixos-version`, against the channel at <channel-url>/git-revision. This pull request would add an option for a systemd timer which would notify users when their current system version is not the same as the channel.
 
-Thanks, updated the PR.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/126987
+base-commit: 14c798bc16aa5d472e69eba60a5c32bba1aee0ed
