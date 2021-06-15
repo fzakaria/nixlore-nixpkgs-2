@@ -1,19 +1,15 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix #98209. Test all agda packages
-Date: Wed, 09 Jun 2021 10:01:32 +0000
-Message-ID: <98214.c857562267@nixpkgs.nixlore.dev>
-In-Reply-To: <98214@nixpkgs.nixlore.dev>
-References: <98214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncoid: split in multiple systemd services and harden them
+Date: Tue, 15 Jun 2021 21:31:40 +0000
+Message-ID: <98455.c861847718@nixpkgs.nixlore.dev>
+In-Reply-To: <98455@nixpkgs.nixlore.dev>
+References: <98455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98214#issuecomment-857562267
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/98455#issuecomment-861847718
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure about all the changes to the documentation, as I believe that is aimed more at users, but I am happy with all the code changes
-
-Yes, I understand. That's why this section is at the end, so mere users will stop reading at some point and not miss anything important. However my impression is that nixpkgs is a rabbit hole, and after some time of using, users automatically evolve into maintainers, and then it's great if they have some docs to get started. (I remember having a hard time starting to contribute to the Haskell ecosystem in nixpkgs, and I'd like to prevent that for future maintainers.) Also, sometimes Agda library authors might want to have their library included, so they can directly jump to that place.
-
-Should I maybe add a sentence saying something to the effect of "If you just want to use Agda, you don't need to read this"?
+Rebased against latest `master`, solving merge conflit with d87903ac6b184df2a944229c8905e2a0eea1ead2
