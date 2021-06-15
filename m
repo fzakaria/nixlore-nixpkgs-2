@@ -1,90 +1,31 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.arcam-fmj: init at 0.7.0
-Date: Tue, 15 Jun 2021 15:58:28 +0000
-Message-ID: <126965.patch.1b48bdb7031d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] home-assistant: update component-packages.nix
+Date: Tue, 15 Jun 2021 15:58:29 +0000
+Message-ID: <126965.patch.3517d419a3ea@nixpkgs.nixlore.dev>
 In-Reply-To: <126965@nixpkgs.nixlore.dev>
 References: <126965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126965/commits/1b48bdb7031d848408cfffe6759eec0a54d1c7e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126965/commits/3517d419a3eaaaf95406ac0f3bd032f5e77ca9f3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/arcam-fmj/default.nix      | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/arcam-fmj/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/arcam-fmj/default.nix b/pkgs/development/python-modules/arcam-fmj/default.nix
-new file mode 100644
-index 000000000000..4c3ff7d85a57
---- /dev/null
-+++ b/pkgs/development/python-modules/arcam-fmj/default.nix
-@@ -0,0 +1,51 @@
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchFromGitHub
-+, aiohttp
-+, attrs
-+, defusedxml
-+, pytest-aiohttp
-+, pytest-mock
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "arcam-fmj";
-+  version = "0.7.0";
-+
-+  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "elupus";
-+    repo = "arcam_fmj";
-+    rev = version;
-+    sha256 = "0y4wvvbcsizjd9qz6iw4gjhq5qf0qcqs27hpx1cd90vhy6rclxm0";
-+  };
-+
-+  propagatedBuildInputs = [
-+    aiohttp
-+    attrs
-+    defusedxml
-+  ];
-+
-+  checkInputs = [
-+    pytest-aiohttp
-+    pytest-mock
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "arcam.fmj"
-+    "arcam.fmj.client"
-+    "arcam.fmj.state"
-+    "arcam.fmj.utils"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Python library for speaking to Arcam receivers";
-+    homepage = "https://github.com/elupus/arcam_fmj";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 08586736d4f3..5fcad2a1f4e2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -499,6 +499,8 @@ in {
- 
-   arabic-reshaper = callPackage ../development/python-modules/arabic-reshaper { };
- 
-+  arcam-fmj = callPackage ../development/python-modules/arcam-fmj { };
-+
-   archinfo = callPackage ../development/python-modules/archinfo { };
- 
-   area = callPackage ../development/python-modules/area { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 5e70d9100410..68a4155b0137 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -45,7 +45,7 @@
+     "aprs" = ps: with ps; [ aprslib geopy ];
+     "aqualogic" = ps: with ps; [ aqualogic ];
+     "aquostv" = ps: with ps; [ ]; # missing inputs: sharp_aquos_rc
+-    "arcam_fmj" = ps: with ps; [ ]; # missing inputs: arcam-fmj
++    "arcam_fmj" = ps: with ps; [ arcam-fmj ];
+     "arduino" = ps: with ps; [ ]; # missing inputs: PyMata
+     "arest" = ps: with ps; [ ];
+     "arlo" = ps: with ps; [ ha-ffmpeg pyarlo ];
