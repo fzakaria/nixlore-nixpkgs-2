@@ -1,40 +1,25 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jkachmar" <jkachmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker-slim: 1.35.2 -> 1.36.0
-Date: Tue, 15 Jun 2021 20:41:49 +0000
-Message-ID: <126992.patch.6a99510c72a4@nixpkgs.nixlore.dev>
-In-Reply-To: <126992@nixpkgs.nixlore.dev>
-References: <126992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ncurses: Enable '--with-termlib' & '--with-versioned-symbols'
+Date: Tue, 15 Jun 2021 20:46:02 +0000
+Message-ID: <126991.rc652138216@nixpkgs.nixlore.dev>
+In-Reply-To: <126991.patch.4177b2d3e9a0@nixpkgs.nixlore.dev>
+References: <126991@nixpkgs.nixlore.dev> <126991.patch.4177b2d3e9a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126992/commits/6a99510c72a4cfb533da95e9480255a19a2f3ba3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126991#discussion_r652138216
+X-GitHub-Login: jkachmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/docker-slim/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/ncurses/default.nix b/pkgs/development/libraries/ncurses/default.nix
+> @@ -12,6 +14,12 @@
+>  , buildPackages
+>  }:
+>  
+> +let
+> +  soname_tinfo = if onlytinfo
+> +    then "tinfo"
+> +    else "tinfow";
 
-diff --git a/pkgs/applications/virtualization/docker-slim/default.nix b/pkgs/applications/virtualization/docker-slim/default.nix
-index e9acf58713c5..68cd70aab45a 100644
---- a/pkgs/applications/virtualization/docker-slim/default.nix
-+++ b/pkgs/applications/virtualization/docker-slim/default.nix
-@@ -6,7 +6,7 @@
- 
- buildGoPackage rec {
-   pname = "docker-slim";
--  version = "1.35.2";
-+  version = "1.36.0";
- 
-   goPackagePath = "github.com/docker-slim/docker-slim";
- 
-@@ -14,7 +14,7 @@ buildGoPackage rec {
-     owner = "docker-slim";
-     repo = "docker-slim";
-     rev = version;
--    sha256 = "sha256-Pg3vPvnEo1OkCakwkwS/HaFnvmpjuHHlGqIjddO6jwQ=";
-+    sha256 = "sha256-4wSQ5R0haVnbtWk2im83A1FzrJDHVEFLqnkROGNF4q8=";
-   };
- 
-   subPackages = [ "cmd/docker-slim" "cmd/docker-slim-sensor" ];
+I'm kinda blindly copying this idiom from the OpenSUSE packaging docs, but it seems like the only "sane" way to handle this situation where something else might also be providing `libtinfo` (unless I'm misunderstanding something here).
