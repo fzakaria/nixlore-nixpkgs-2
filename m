@@ -1,17 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/borgbackup: Document wrapper script and show excludes file path
-Date: Tue, 15 Jun 2021 02:27:43 +0000
-Message-ID: <107938.c861121955@nixpkgs.nixlore.dev>
-In-Reply-To: <107938@nixpkgs.nixlore.dev>
-References: <107938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/swap: add discardPolicy option
+Date: Tue, 15 Jun 2021 12:40:21 +0000
+Message-ID: <107728.merged.1623760821@nixpkgs.nixlore.dev>
+In-Reply-To: <107728@nixpkgs.nixlore.dev>
+References: <107728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107938#issuecomment-861121955
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107728
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK thanks @dotlambda - rebased and squashed.
-
-It's not unreasonable to have environment variables for every CLI option, and sometimes it's quite helpful. But most of the software we package does not work like this. Borgbackup has a handful of settings which can be controlled by env var - generally things that apply to every `borg` subcommand. Our purpose is to package the software and make it easy to configure and use, not to fix every upstream package.
+Merged into master as 2b49e4e735c6a7199760df1470fed2a6c7ff4e0c.
