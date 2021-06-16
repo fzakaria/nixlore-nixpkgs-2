@@ -1,34 +1,45 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] protoc-gen-twirp: 8.0.0 -> 8.1.0
-Date: Wed, 16 Jun 2021 11:23:05 +0000
-Message-ID: <127072@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] protoc-gen-twirp: 8.0.0 -> 8.1.0
+Date: Wed, 16 Jun 2021 11:23:06 +0000
+Message-ID: <127072.patch.728c149ebda3@nixpkgs.nixlore.dev>
+In-Reply-To: <127072@nixpkgs.nixlore.dev>
+References: <127072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127072/commits/728c149ebda3303456b58a8b2b178a15d67a79d8
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest release https://github.com/twitchtv/twirp/releases/tag/v8.1.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127072
-base-commit: ce591b7b1b43eb135bb7ef334fe02b2b79eedb9c
+ pkgs/development/tools/protoc-gen-twirp/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/protoc-gen-twirp/default.nix b/pkgs/development/tools/protoc-gen-twirp/default.nix
+index 5db843e6f61f..363dfcaed612 100644
+--- a/pkgs/development/tools/protoc-gen-twirp/default.nix
++++ b/pkgs/development/tools/protoc-gen-twirp/default.nix
+@@ -2,20 +2,19 @@
+ 
+ buildGoPackage rec {
+   pname = "protoc-gen-twirp";
+-  version = "8.0.0";
++  version = "8.1.0";
+ 
+   src = fetchFromGitHub {
+     owner = "twitchtv";
+     repo = "twirp";
+     rev = "v${version}";
+-    sha256 = "sha256-lwozRwH96nh4Zlf6ggOF+FuUEfxkN38wxygg5HXw/M0=";
++    sha256 = "sha256-ezSNrDfOE1nj4FlX7E7Z7/eGfQw1B7NP34aj8ml5pDk=";
+   };
+ 
+   goPackagePath = "github.com/twitchtv/twirp";
+ 
+   subPackages = [
+     "protoc-gen-twirp"
+-    "protoc-gen-twirp_python"
+   ];
+ 
+   doCheck = true;
