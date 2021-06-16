@@ -1,36 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graylog: 3.3.9 -> 4.0.7
-Date: Wed, 16 Jun 2021 01:14:04 +0000
-Message-ID: <127019.patch.dab4502cc759@nixpkgs.nixlore.dev>
-In-Reply-To: <127019@nixpkgs.nixlore.dev>
-References: <127019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] applications/development: /s/name/pname&version/
+Date: Wed, 16 Jun 2021 01:14:52 +0000
+Message-ID: <126894.rc652276161@nixpkgs.nixlore.dev>
+In-Reply-To: <126894.patch.2588c8d4cdb2@nixpkgs.nixlore.dev>
+References: <126894@nixpkgs.nixlore.dev> <126894.patch.2588c8d4cdb2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127019/commits/dab4502cc759ffed295af7586ab2dd7a86917091
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126894#discussion_r652276161
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/graylog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/wiggle/default.nix b/pkgs/development/tools/wiggle/default.nix
+> @@ -1,12 +1,15 @@
+> -{ lib, stdenv, fetchurl, ncurses, groff }:
 
-diff --git a/pkgs/tools/misc/graylog/default.nix b/pkgs/tools/misc/graylog/default.nix
-index b41cc9cb0699..8d18d654c72f 100644
---- a/pkgs/tools/misc/graylog/default.nix
-+++ b/pkgs/tools/misc/graylog/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "graylog";
--  version = "3.3.9";
-+  version = "4.0.7";
- 
-   src = fetchurl {
-     url = "https://packages.graylog2.org/releases/graylog/graylog-${version}.tgz";
--    sha256 = "1wl9j2jgjg5gwcsh92qr5f68wx12nvwadc9xkaa9wwd7x3z825jq";
-+    sha256 = "sha256-sZn/ug4oh/SHbICbiQeAmtEIwT3++DBWbT2XBkYGYUc=";
-   };
- 
-   dontBuild = true;
+I already fixed this package in https://github.com/NixOS/nixpkgs/commit/2b6b345900f470dde8bdbeea24fddf9ff37749ed. It would be great if you could drop the changes from this PR to prevent a merge conflict.
