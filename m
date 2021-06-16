@@ -1,15 +1,44 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-whatsapp: unstable-2021-06-15 -> 0.1.7
-Date: Wed, 16 Jun 2021 01:49:01 +0000
-Message-ID: <126988.c861946911@nixpkgs.nixlore.dev>
-In-Reply-To: <126988@nixpkgs.nixlore.dev>
-References: <126988@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] visidata: add missing deps, enable tests
+Date: Wed, 16 Jun 2021 01:49:31 +0000
+Message-ID: <127024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126988#issuecomment-861946911
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127024
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #127023 for `release-21.05`.
+###### Motivation for this change
+
+This adds some missing dependencies for the visidata package and enables running the test suite.
+
+
+###### Remarks
+
+* Some other optional dependencies which are not already packaged on nixpkgs are omitted (commented).
+
+* Almost all of the added and existing dependencies are optional, although nice to have by default in this "data multi-tool app".
+  I'm not sure whether it's necessary to add `withDep ? true, dep ? null` parameters for all of them since they can be easily be disabled by setting them to `null` when calling the package.
+
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127024
+base-commit: 71a97e076d116729ab763896088bb0c721e94e4d
