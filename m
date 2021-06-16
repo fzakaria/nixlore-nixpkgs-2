@@ -1,25 +1,21 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/solanum: implement reload and allow config changes
-Date: Tue, 15 Jun 2021 23:52:07 +0000
-Message-ID: <125019.c861907263@nixpkgs.nixlore.dev>
-In-Reply-To: <125019@nixpkgs.nixlore.dev>
-References: <125019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.selectors34: drop
+Date: Wed, 16 Jun 2021 00:57:32 +0000
+Message-ID: <124897.rc652270953@nixpkgs.nixlore.dev>
+In-Reply-To: <124897.patch.2d82a3e2cad0@nixpkgs.nixlore.dev>
+References: <124897@nixpkgs.nixlore.dev> <124897.patch.2d82a3e2cad0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125019#issuecomment-861907263
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124897#discussion_r652270953
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-21.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -6,9 +6,9 @@ let
+>    # Removing recurseForDerivation prevents derivations of aliased attribute
+>    # set to appear while listing all the packages available.
+>    removeRecurseForDerivations = alias: with lib;
 
-Please cherry-pick the changes locally:
-```bash
-git fetch origin staging-21.05
-git worktree add -d .worktree/backport-125019-to-staging-21.05 origin/staging-21.05
-cd .worktree/backport-125019-to-staging-21.05
-git checkout -b backport-125019-to-staging-21.05
-ancref=$(git merge-base 99d6ee52b1f6b1a887eb6ca7796a3e75a56e60c4 2441e82399ad349bac570cbbe72cfe1b3158cc59)
-git cherry-pick -x $ancref..2441e82399ad349bac570cbbe72cfe1b3158cc59
-```
+This file is a direct copy of aliases.nix and should be kept in sync. Please undo the formatting changes and only keep the added alias.
