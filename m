@@ -1,39 +1,55 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Bump my packages
-Date: Wed, 16 Jun 2021 09:06:54 +0000
-Message-ID: <127061@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ptcollab: 0.4.0 -> 0.4.1
+Date: Wed, 16 Jun 2021 09:06:55 +0000
+Message-ID: <127061.patch.7b3c26031b76@nixpkgs.nixlore.dev>
+In-Reply-To: <127061@nixpkgs.nixlore.dev>
+References: <127061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127061/commits/7b3c26031b767b1d0bf7c908a112a77a80ec9914
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Bumping some of my packages with update.nix.
-
-- ptcollab: 0.4.0 -> 0.4.1
-- libsidplayfp: 2.1.1 -> 2.2.0
-- sidplayfp: 2.1.1 -> 2.2.0
-- punes: unstable-2021-04-25 -> unstable-2021-06-05 
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127061
-base-commit: 5ad54b5bc9c705020cce51dbd91f81a019792628
+ pkgs/applications/audio/ptcollab/default.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/audio/ptcollab/default.nix b/pkgs/applications/audio/ptcollab/default.nix
+index f5752dd96f4a..c5b9f2b804e8 100644
+--- a/pkgs/applications/audio/ptcollab/default.nix
++++ b/pkgs/applications/audio/ptcollab/default.nix
+@@ -4,6 +4,7 @@
+ , fetchFromGitHub
+ , nix-update-script
+ , qmake
++, pkg-config
+ , qtbase
+ , qtmultimedia
+ , libvorbis
+@@ -12,21 +13,16 @@
+ 
+ mkDerivation rec {
+   pname = "ptcollab";
+-  version = "0.4.0";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "yuxshao";
+     repo = "ptcollab";
+     rev = "v${version}";
+-    sha256 = "1yfnf47saxxj17x0vyxihr343kp7gz3fashzky79j80sqlm6ng85";
++    sha256 = "sha256-98v9it9M5FXCsOpWvO10uKYmEH15v1FEH1hH73XHa7w=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace src/editor.pro \
+-      --replace '/usr/include/rtmidi' '${rtmidi}/include/rtmidi'
+-  '';
+-
+-  nativeBuildInputs = [ qmake ];
++  nativeBuildInputs = [ qmake pkg-config ];
+ 
+   buildInputs = [ qtbase qtmultimedia libvorbis rtmidi ];
+ 
