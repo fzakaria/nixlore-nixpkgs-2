@@ -1,15 +1,15 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] gnupg23: add variant for beta 2.3.3
-Date: Tue, 15 Jun 2021 17:04:45 +0000
-Message-ID: <121083.r684270055@nixpkgs.nixlore.dev>
-In-Reply-To: <121083@nixpkgs.nixlore.dev>
-References: <121083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] kernel/generic: add kernelTests automatically
+Date: Wed, 16 Jun 2021 11:20:12 +0000
+Message-ID: <121518.c862295869@nixpkgs.nixlore.dev>
+In-Reply-To: <121518@nixpkgs.nixlore.dev>
+References: <121518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121083#pullrequestreview-684270055
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121518#issuecomment-862295869
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good to me
+Fixed merge conflict. Could you review this @NeQuissimus?
