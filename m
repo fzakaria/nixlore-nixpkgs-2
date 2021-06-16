@@ -1,17 +1,23 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] texlive: allow substitutes for texlive packages
-Date: Wed, 16 Jun 2021 20:05:54 +0000
-Message-ID: <126866.c862676714@nixpkgs.nixlore.dev>
-In-Reply-To: <126866@nixpkgs.nixlore.dev>
-References: <126866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] janet: 1.16.0 -> 1.16.1
+Date: Wed, 16 Jun 2021 20:08:45 +0000
+Message-ID: <127045.r685608429@nixpkgs.nixlore.dev>
+In-Reply-To: <127045@nixpkgs.nixlore.dev>
+References: <127045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126866#issuecomment-862676714
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127045#pullrequestreview-685608429
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Interesting, now the backport commit refers to the two commits in the PR, rather than the commit on master. I hope that's ok.
+Approved.
 
-I'm pretty sure it is; otherwise someone will fix the automation. Don't worry :)
+LGTM
+
+Result of nixpkgs-review pr 127045 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- janet
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
