@@ -1,15 +1,24 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ucarp: init at 1.5.2 / nixos/ucarp: init / nixos/test/ucarp: init
-Date: Wed, 16 Jun 2021 17:08:15 +0000
-Message-ID: <126785.c862556666@nixpkgs.nixlore.dev>
-In-Reply-To: <126785@nixpkgs.nixlore.dev>
-References: <126785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvpx: fix cross-compilation
+Date: Wed, 16 Jun 2021 17:37:25 +0000
+Message-ID: <126912.rc652907032@nixpkgs.nixlore.dev>
+In-Reply-To: <126912.rc651705302@nixpkgs.nixlore.dev>
+References: <126912@nixpkgs.nixlore.dev> <126912.rc651705302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126785#issuecomment-862556666
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126912#discussion_r652907032
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once again, I wanted to thank you for the excellent and quick reviews. Thanks a million for your work, @SuperSandro2000, @markuskowa, and @aanderse.
+> diff --git a/pkgs/development/libraries/libvpx/default.nix b/pkgs/development/libraries/libvpx/default.nix
+> @@ -65,7 +65,15 @@ stdenv.mkDerivation rec {
+>      sha256 = "sha256-EZP33U10fchyqy7Jr26vHgUUfWR6xtG3fcMWUII0m9w=";
+>    };
+>  
+> -  postPatch = "patchShebangs .";
+> +  postPatch = ''
+> +    patchShebangs .
+
+Used some wildcards, but hope it's now specific enough.
