@@ -1,37 +1,17 @@
-From: "Minijackson" <minijackson@riseup.net>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/manual: mention xdg.portal.wlr module in Wayland
-Date: Wed, 16 Jun 2021 12:51:49 +0000
-Message-ID: <127085.patch.ab15091abeb4@nixpkgs.nixlore.dev>
-In-Reply-To: <127085@nixpkgs.nixlore.dev>
-References: <127085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.VST: 2.7.1 -> 2.8
+Date: Wed, 16 Jun 2021 12:54:26 +0000
+Message-ID: <127079.c862355111@nixpkgs.nixlore.dev>
+In-Reply-To: <127079@nixpkgs.nixlore.dev>
+References: <127079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127085/commits/ab15091abeb4da09df74503a12dc80774958f3b7
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127079#issuecomment-862355111
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/configuration/wayland.xml | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Once you fix the minor issue I noted, I will trigger a full `coqPackages` test run at https://github.com/coq-community/coq-nix-toolbox.
 
-diff --git a/nixos/doc/manual/configuration/wayland.xml b/nixos/doc/manual/configuration/wayland.xml
-index 231c219cf081..2aefda3e22c0 100644
---- a/nixos/doc/manual/configuration/wayland.xml
-+++ b/nixos/doc/manual/configuration/wayland.xml
-@@ -20,4 +20,14 @@
-   essential utilities. Now you can start <package>sway</package> from the TTY
-   console.
-  </para>
-+
-+ <para>
-+  If you are using a wlroots-based compositor, like sway, and want to be able to
-+  share your screen, you might want to activate this option:
-+<programlisting>
-+<xref linkend="opt-xdg.portal.wlr.enable"/> = true;
-+</programlisting>
-+  and configure Pipewire using <xref linkend="opt-services.pipewire.enable"/>
-+  and related options.
-+ </para>
- </chapter>
+EDIT: FWIW, I've documented this process here: https://github.com/coq-community/coq-nix-toolbox/pull/37
