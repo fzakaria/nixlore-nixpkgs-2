@@ -1,15 +1,15 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: dash-to-panel Gnome extension broken in 20.09
-Date: Tue, 15 Jun 2021 19:03:20 +0000
-Message-ID: <105001.closed.1623783800@nixpkgs.nixlore.dev>
-In-Reply-To: <105001@nixpkgs.nixlore.dev>
-References: <105001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gforth: fix cross-compilation
+Date: Wed, 16 Jun 2021 06:34:11 +0000
+Message-ID: <104778.c862088004@nixpkgs.nixlore.dev>
+In-Reply-To: <104778@nixpkgs.nixlore.dev>
+References: <104778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105001
-X-GitHub-Login: buckley310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104778#issuecomment-862088004
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Ah ok, good to know. The bleeding edge experience I described above, it didn't go very well.
