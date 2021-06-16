@@ -1,33 +1,34 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "jojosch" <jojosch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Package.numpy: enable test on pypy
-Date: Wed, 16 Jun 2021 11:22:33 +0000
-Message-ID: <127071.patch.c4d866ad8793@nixpkgs.nixlore.dev>
-In-Reply-To: <127071@nixpkgs.nixlore.dev>
-References: <127071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] protoc-gen-twirp: 8.0.0 -> 8.1.0
+Date: Wed, 16 Jun 2021 11:23:05 +0000
+Message-ID: <127072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127071/commits/c4d866ad8793ce68910f2f0da8e0eaf3b1f02ba4
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127072
+X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bug in question was closed in 2019 and I saw no issue building
-pypyPackages.numpy.
----
- pkgs/development/python-modules/numpy/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+###### Motivation for this change
+Update to latest release https://github.com/twitchtv/twirp/releases/tag/v8.1.0
 
-diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
-index b73f7a0e9649..dbbd750acf5b 100644
---- a/pkgs/development/python-modules/numpy/default.nix
-+++ b/pkgs/development/python-modules/numpy/default.nix
-@@ -75,8 +75,6 @@ in buildPythonPackage rec {
- 
-   enableParallelBuilding = true;
- 
--  doCheck = !isPyPy; # numpy 1.16+ hits a bug in pypy's ctypes, using either numpy or pypy HEAD fixes this (https://github.com/numpy/numpy/issues/13807)
--
-   checkInputs = [
-     pytest
-     hypothesis
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127072
+base-commit: ce591b7b1b43eb135bb7ef334fe02b2b79eedb9c
