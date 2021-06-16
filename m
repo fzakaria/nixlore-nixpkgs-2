@@ -1,38 +1,26 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zimlib: 6.3.0 -> 6.3.2
-Date: Wed, 16 Jun 2021 12:46:49 +0000
-Message-ID: <127084.patch.23731ae2a3fe@nixpkgs.nixlore.dev>
-In-Reply-To: <127084@nixpkgs.nixlore.dev>
-References: <127084@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.VST: 2.7.1 -> 2.8
+Date: Wed, 16 Jun 2021 12:51:41 +0000
+Message-ID: <127079.rc652657344@nixpkgs.nixlore.dev>
+In-Reply-To: <127079.patch.67b5290b30e1@nixpkgs.nixlore.dev>
+References: <127079@nixpkgs.nixlore.dev> <127079.patch.67b5290b30e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127084/commits/23731ae2a3feb4471f11bba1c19f4aeb1ddaa60d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127079#discussion_r652657344
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/zimlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/coq-modules/compcert/default.nix b/pkgs/development/coq-modules/compcert/default.nix
+> @@ -15,7 +15,8 @@ let compcert = mkCoqDerivation rec {
+>    releaseRev = v: "v${v}";
+>  
+>    defaultVersion =  with versions; switch coq.version [
+> -      { case = range "8.8" "8.13"; out = "3.8"; }
+> +      { case = range "8.8" "8.11"; out = "3.8"; }
+> +      { case = range "8.2" "8.13"; out = "3.9"; }
 
-diff --git a/pkgs/development/libraries/zimlib/default.nix b/pkgs/development/libraries/zimlib/default.nix
-index 76d54ed62563..9f8e357d3ab0 100644
---- a/pkgs/development/libraries/zimlib/default.nix
-+++ b/pkgs/development/libraries/zimlib/default.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "zimlib";
--  version = "6.3.0";
-+  version = "6.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "openzim";
-     repo = "libzim";
-     rev = version;
--    sha256 = "0iy0f1clhihq277x218ccx3mszgpr3h9l0by48b9ykr115nffw3s";
-+    sha256 = "sha256-xlYu74akK9WFy86hcQe7zp11TImwl8llgDIZBRgmbAI=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+      { case = range "8.12" "8.13"; out = "3.9"; }
+```
