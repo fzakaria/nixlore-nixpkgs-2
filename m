@@ -1,31 +1,37 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/tools/misc/autoconf/default.nix
-Date: Wed, 16 Jun 2021 09:01:52 +0000
-Message-ID: <127059.patch.e81a4c282801@nixpkgs.nixlore.dev>
-In-Reply-To: <127059@nixpkgs.nixlore.dev>
-References: <127059@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] go-ethereum: also add clef output
+Date: Wed, 16 Jun 2021 09:03:37 +0000
+Message-ID: <127060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127059/commits/e81a4c2828011a21cf305ba8756ce384c6ddddca
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127060
+X-GitHub-Login: attila-lendvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/misc/autoconf/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/misc/autoconf/default.nix b/pkgs/development/tools/misc/autoconf/default.nix
-index cd0296c82503..a2c160f56622 100644
---- a/pkgs/development/tools/misc/autoconf/default.nix
-+++ b/pkgs/development/tools/misc/autoconf/default.nix
-@@ -10,7 +10,7 @@ stdenv.mkDerivation rec {
-   version = "2.71";
- 
-   src = fetchurl {
--    url = "mirror://gnu/autoconf/${pname}-${version}.tar.xz";
-+    url = "mirror://gnu/autoconf/autoconf-${version}.tar.xz";
-     sha256 = "197sl23irn6s9pd54rxj5vcp5y8dv65jb9yfqgr2g56cxg7q6k7i";
-   };
- 
+a pending PR for packaging bee requires the clef binary: https://github.com/NixOS/nixpkgs/pull/113940
+
+importing the latest `go-ethereum` from git HEAD using callPackage is cumbersome (darwin issues leak into linux, see the PR's discussion). getting this merged separately simplifies life, and the standalone `clef` external signer will probably be needed in other scenarios anyway.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127060
+base-commit: 5ad54b5bc9c705020cce51dbd91f81a019792628
