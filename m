@@ -1,39 +1,47 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xdg-desktop-portal-wlr: 0.3.0 -> 0.4.0 and module
-Date: Wed, 16 Jun 2021 12:51:46 +0000
-Message-ID: <127085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xdg-desktop-portal-wlr: 0.3.0 -> 0.4.0
+Date: Wed, 16 Jun 2021 12:51:47 +0000
+Message-ID: <127085.patch.d5cdbb7b326d@nixpkgs.nixlore.dev>
+In-Reply-To: <127085@nixpkgs.nixlore.dev>
+References: <127085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127085/commits/d5cdbb7b326d16d7e1a56b07c7e4e494ea3906c7
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Changelog: https://github.com/emersion/xdg-desktop-portal-wlr/releases/tag/v0.4.0
-
-This also introduces a NixOS module that generates a config file, and add the wlr portal to `xdg.portal.extraPortals`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc @NixOS/freedesktop since to my knowledge it's the first desktop portal to have its own module, so I want to check if you're fine with the design.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127085
-base-commit: 3b8bbacf815a28abcf95482308ade6d22b7ee80d
+ .../libraries/xdg-desktop-portal-wlr/default.nix          | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix b/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix
+index 3739284d70ac..4f842e5de186 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal-wlr/default.nix
+@@ -1,20 +1,20 @@
+ { lib, stdenv, fetchFromGitHub, makeWrapper
+ , meson, ninja, pkg-config, wayland-protocols
+-, pipewire, wayland, systemd, libdrm, iniparser, scdoc, grim, slurp }:
++, pipewire, wayland, systemd, libdrm, inih, scdoc, grim, slurp }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "xdg-desktop-portal-wlr";
+-  version = "0.3.0";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "emersion";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-6ArUQfWx5rNdpsd8Q22MqlpxLT8GTSsymAf21zGe1KI=";
++    sha256 = "sha256:13fbzh8bjnhk4xs8j9bpc01q3hy27zpbf0gkk1fnh3hm5pnyfyiv";
+   };
+ 
+   nativeBuildInputs = [ meson ninja pkg-config wayland-protocols makeWrapper ];
+-  buildInputs = [ pipewire wayland systemd libdrm iniparser scdoc ];
++  buildInputs = [ pipewire wayland systemd libdrm inih scdoc ];
+ 
+   mesonFlags = [
+     "-Dsd-bus-provider=libsystemd"
