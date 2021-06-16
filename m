@@ -1,64 +1,49 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.websocket-client: 0.58.0 -> 1.1.0
-Date: Wed, 16 Jun 2021 14:32:24 +0000
-Message-ID: <127099.patch.600d787b9b7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.jellyfin-apiclient-python: add six dependency
+Date: Wed, 16 Jun 2021 14:32:25 +0000
+Message-ID: <127099.patch.6bf47f445217@nixpkgs.nixlore.dev>
 In-Reply-To: <127099@nixpkgs.nixlore.dev>
 References: <127099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127099/commits/600d787b9b7bb7b82ff4515cfb01925e121ae6ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127099/commits/6bf47f4452171e0e5fa4a8494a7bb2fe9a65d11e
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../websocket-client/default.nix              | 20 ++++++++-----------
- 1 file changed, 8 insertions(+), 12 deletions(-)
+ .../jellyfin-apiclient-python/default.nix        | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/websocket-client/default.nix b/pkgs/development/python-modules/websocket-client/default.nix
-index b6b2c7ee0361..ee09ceb10504 100644
---- a/pkgs/development/python-modules/websocket-client/default.nix
-+++ b/pkgs/development/python-modules/websocket-client/default.nix
-@@ -1,27 +1,22 @@
- { lib
--, backports_ssl_match_hostname
- , buildPythonPackage
- , fetchPypi
--, isPy27
+diff --git a/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix b/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
+index 2dc34b883be7..ca96e63060da 100644
+--- a/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
++++ b/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
+@@ -1,5 +1,11 @@
+-{ lib, buildPythonPackage, fetchPypi, requests
+-, websocket-client, pythonOlder }:
++{ lib
++, buildPythonPackage
 +, pythonOlder
- , pytestCheckHook
--, six
-+, pysocks
- }:
++, fetchPypi
++, requests
++, six
++, websocket-client
++}:
  
  buildPythonPackage rec {
-   pname = "websocket-client";
--  version = "0.58.0";
-+  version = "1.1.0";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
--    pname = "websocket_client";
--    inherit version;
--    sha256 = "sha256-Y1CbQdFYrlt/Z+tK0g/su07umUNOc+FANU3D/44JcW8=";
-+    inherit pname version;
-+    sha256 = "sha256-to5JWdcEdo+iDjXJ1QjI3Cu8BB/Y0mfA1zRc/+KCRWg=";
+   pname = "jellyfin-apiclient-python";
+@@ -11,7 +17,11 @@ buildPythonPackage rec {
+     sha256 = "sha256-nSLUa9/jAT6XrHo77kV5HYBxPO/lhcWKqPfpES7ul9A=";
    };
  
--  propagatedBuildInputs = [
--    six
--  ] ++ lib.optional isPy27 backports_ssl_match_hostname;
--
--  checkInputs = [ pytestCheckHook ];
-+  checkInputs = [ pytestCheckHook pysocks ];
+-  propagatedBuildInputs = [ requests websocket-client ];
++  propagatedBuildInputs = [
++    requests
++    six
++    websocket-client
++  ];
  
-   pythonImportsCheck = [ "websocket" ];
- 
-@@ -30,5 +25,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/websocket-client/websocket-client";
-     license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [ fab ];
-+    changelog = "https://github.com/websocket-client/websocket-client/blob/v${version}/ChangeLog";
-   };
- }
+   doCheck = false; # no tests
+   pythonImportsCheck = [ "jellyfin_apiclient_python" ];
