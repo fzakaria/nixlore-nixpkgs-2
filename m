@@ -1,40 +1,35 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terminus_font_ttf: 4.47.0 -> 4.49.1
-Date: Wed, 16 Jun 2021 00:03:04 +0000
-Message-ID: <127015.patch.c2564222c5d0@nixpkgs.nixlore.dev>
-In-Reply-To: <127015@nixpkgs.nixlore.dev>
-References: <127015@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [21.05] solanum: Reload support and License clarification
+Date: Wed, 16 Jun 2021 00:10:44 +0000
+Message-ID: <127016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127015/commits/c2564222c5d0626cb5bf7f3aead74ad61bdcd8d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127016
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/terminus-font-ttf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/data/fonts/terminus-font-ttf/default.nix b/pkgs/data/fonts/terminus-font-ttf/default.nix
-index f9d25a0128ef..1a65798891f5 100644
---- a/pkgs/data/fonts/terminus-font-ttf/default.nix
-+++ b/pkgs/data/fonts/terminus-font-ttf/default.nix
-@@ -1,7 +1,7 @@
- { lib, fetchzip }:
- 
- let
--  version = "4.47.0";
-+  version = "4.49.1";
- in fetchzip {
-   name = "terminus-font-ttf-${version}";
- 
-@@ -18,7 +18,7 @@ in fetchzip {
-     install -Dm 644 COPYING "$out/share/doc/terminus-font-ttf/COPYING"
-   '';
- 
--  sha256 = "1mnx3vlnl0r15yzsa4zb9qqab4hpi603gdwhlbw960wg03i3xn8z";
-+  sha256 = "sha256-UaTnCamIRN/3xZsYt5nYzvykXQ3ri94a047sWOJ2RfU=";
- 
-   meta = with lib; {
-     description = "A clean fixed width TTF font";
+Backport #125019 #124263
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127016
+base-commit: c0c5925832c1da45b1100a10ae5c5a55a6952acf
