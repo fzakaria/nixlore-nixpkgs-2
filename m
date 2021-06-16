@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tlsh output does not include the binary
-Date: Wed, 16 Jun 2021 01:35:41 +0000
-Message-ID: <106332.c861942423@nixpkgs.nixlore.dev>
-In-Reply-To: <106332@nixpkgs.nixlore.dev>
-References: <106332@nixpkgs.nixlore.dev>
+Subject: Re: asciidoctor: add bibtex support
+Date: Wed, 16 Jun 2021 01:36:00 +0000
+Message-ID: <106364.c861942531@nixpkgs.nixlore.dev>
+In-Reply-To: <106364@nixpkgs.nixlore.dev>
+References: <106364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106332#issuecomment-861942423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106364#issuecomment-861942531
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
