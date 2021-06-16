@@ -1,56 +1,31 @@
-From: "Vincent Bernat" <vincent@bernat.ch>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lldpd: add patch for CVE-2020-27827
-Date: Wed, 16 Jun 2021 08:28:35 +0000
-Message-ID: <127053.patch.7b69cd386533@nixpkgs.nixlore.dev>
-In-Reply-To: <127053@nixpkgs.nixlore.dev>
-References: <127053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnome.gnome-shell-extensions: 40.1 -> 40.2
+Date: Wed, 16 Jun 2021 08:29:40 +0000
+Message-ID: <127027.r684876157@nixpkgs.nixlore.dev>
+In-Reply-To: <127027@nixpkgs.nixlore.dev>
+References: <127027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127053/commits/7b69cd38653308bbf7d91044909035dd17b77f5e
-X-GitHub-Login: vincentbernat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127027#pullrequestreview-684876157
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are the two patches listed here:
- https://lldpd.github.io/security.html
+Approved.
 
-Fix #120396
+[Changes](https://ftp.gnome.org/pub/GNOME/sources/gnome-shell-extensions/40/gnome-shell-extensions-40.2.news):
 
-Signed-off-by: Vincent Bernat <vincent@bernat.ch>
----
- pkgs/tools/networking/lldpd/default.nix | 15 +++++++++++++++
- 1 file changed, 15 insertions(+)
+> 40.2
+> ====
+> * window-list: Extend reactive area of minimap to screen edges [Adam; !171 <https://gitlab.gnome.org/GNOME/gnome-shell-extensions/merge_requests/171>]
+> * Misc. bug fixes [Florian; !172 <https://gitlab.gnome.org/GNOME/gnome-shell-extensions/merge_requests/172>]
+>
+> Contributors:
+>   Adam Goode, Florian Müllner
+>
+> Translators:
+>   Hugo Carvalho [pt], Juliano de Souza Camargo [pt]
+>
 
-diff --git a/pkgs/tools/networking/lldpd/default.nix b/pkgs/tools/networking/lldpd/default.nix
-index 8462d907a1f6..b2d7e73d0613 100644
---- a/pkgs/tools/networking/lldpd/default.nix
-+++ b/pkgs/tools/networking/lldpd/default.nix
-@@ -1,5 +1,6 @@
- { stdenv, lib, fetchurl, pkgconfig, removeReferencesTo
- , libevent, readline, net-snmp, openssl
-+, fetchpatch
- }:
- 
- stdenv.mkDerivation rec {
-@@ -11,6 +12,20 @@ stdenv.mkDerivation rec {
-     sha256 = "16fbqrs3l976gdslx647nds8x7sz4h5h3h4l4yxzrayvyh9b5lrd";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      name = "CVE-2020-27827-1.patch";
-+      url = "https://github.com/lldpd/lldpd/commit/a8d3c90feca548fc0656d95b5d278713db86ff61.patch";
-+      sha256 = "135hnq3wzga3zpmpy65jyyqyn67id9di1y3kv2qczp5jdgxfx9cy";
-+    })
-+    (fetchpatch {
-+      name = "CVE-2020-27827-2.patch";
-+      url = "https://github.com/lldpd/lldpd/commit/7d60bf30effc4c88f17f3d58ecaa72479f16d4be.patch";
-+      sha256 = "0b2j8sn2z7p9250iki7rx88f9cdrxv5by7cbmmmwa0h4c5cb6b61";
-+      excludes = [ "NEWS" ];
-+    })
-+  ];
-+
-   configureFlags = [
-     "--localstatedir=/var"
-     "--enable-pie"
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
