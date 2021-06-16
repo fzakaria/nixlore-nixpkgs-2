@@ -1,36 +1,23 @@
-From: "yorickvP" <yorickvP@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.tensorflow: 2.4.1 -> 2.5.0
-Date: Wed, 16 Jun 2021 06:21:27 +0000
-Message-ID: <125328.c862080324@nixpkgs.nixlore.dev>
-In-Reply-To: <125328@nixpkgs.nixlore.dev>
-References: <125328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git: fix pkgsStatic build
+Date: Wed, 16 Jun 2021 07:35:14 +0000
+Message-ID: <125476.rc652427403@nixpkgs.nixlore.dev>
+In-Reply-To: <125476.patch.fc1c4bab77a0@nixpkgs.nixlore.dev>
+References: <125476@nixpkgs.nixlore.dev> <125476.patch.fc1c4bab77a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125328#issuecomment-862080324
-X-GitHub-Login: yorickvP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125476#discussion_r652427403
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-workspace.patch:
-```diff
-diff --git a/tensorflow/workspace3.bzl b/tensorflow/workspace3.bzl
-index 16f7176d..0c0038b6 100644
---- a/tensorflow/workspace3.bzl
-+++ b/tensorflow/workspace3.bzl
-@@ -3,6 +3,14 @@
- load("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
- 
- def workspace():
-+
-+    http_archive(
-+        name = "io_bazel_rules_docker",
-+        sha256 = "1698624e878b0607052ae6131aa216d45ebb63871ec497f26c67455b34119c80",
-+        strip_prefix = "rules_docker-0.15.0",
-+        urls = ["https://github.com/bazelbuild/rules_docker/releases/download/v0.15.0/rules_docker-v0.15.0.tar.gz"],
-+    )
-+
-     http_archive(
-         name = "io_bazel_rules_closure",
-         sha256 = "5b00383d08dd71f28503736db0500b6fb4dda47489ff5fc6bed42557c07c6ba9",
-```
+> diff --git a/pkgs/applications/version-management/git-and-tools/git/default.nix b/pkgs/applications/version-management/git-and-tools/git/default.nix
+> @@ -78,7 +78,7 @@ stdenv.mkDerivation {
+>      ++ lib.optionals withLibsecret [ pkg-config glib libsecret ];
+>  
+>    # required to support pthread_cancel()
+> -  NIX_LDFLAGS = lib.optionalString (!stdenv.cc.isClang) "-lgcc_s"
+> +  NIX_LDFLAGS = lib.optionalString (!stdenv.cc.isClang && !stdenv.hostPlatform.isMusl) "-lgcc_s"
+
+I wonder if it wouldn't be better to do a positive check only for the platform that needs this flag (GCC + glibc?).
