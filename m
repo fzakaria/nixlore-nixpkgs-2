@@ -1,25 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] perl: 5.32.1 -> 5.34.0
-Date: Wed, 16 Jun 2021 01:46:24 +0000
-Message-ID: <126962.rc652285922@nixpkgs.nixlore.dev>
-In-Reply-To: <126962.patch.73de228e716e@nixpkgs.nixlore.dev>
-References: <126962@nixpkgs.nixlore.dev> <126962.patch.73de228e716e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.blinkpy: init at 0.17.1
+Date: Wed, 16 Jun 2021 01:46:52 +0000
+Message-ID: <126977.c861946155@nixpkgs.nixlore.dev>
+In-Reply-To: <126977@nixpkgs.nixlore.dev>
+References: <126977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126962#discussion_r652285922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126977#issuecomment-861946155
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -18932,14 +18932,14 @@ in
->    ### DEVELOPMENT / PERL MODULES
->  
->    perlInterpreters = callPackages ../development/interpreters/perl {};
-> -  inherit (perlInterpreters) perl530 perl532 perldevel;
-> +  inherit (perlInterpreters) perl532 perl534 perldevel;
->  
-> -  perl530Packages = recurseIntoAttrs perl530.pkgs;
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Do we want to add an alias for the removed version?
+Result of `nixpkgs-review pr 126977` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and already failed to build on hydra master:
+
+- home-assistant: plain log <https://termbin.com/2fzd>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/ea4b03eb1b001352c6a94da5983a14f6/raw/index.html>
+
+2 packages built:
+
+- python38Packages.blinkpy
+- python39Packages.blinkpy
