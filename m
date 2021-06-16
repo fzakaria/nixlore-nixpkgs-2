@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git: fix pkgsStatic build
-Date: Wed, 16 Jun 2021 16:37:38 +0000
-Message-ID: <125476.rc652861307@nixpkgs.nixlore.dev>
+Date: Wed, 16 Jun 2021 16:47:16 +0000
+Message-ID: <125476.rc652868166@nixpkgs.nixlore.dev>
 In-Reply-To: <125476.rc652427403@nixpkgs.nixlore.dev>
 References: <125476@nixpkgs.nixlore.dev> <125476.rc652427403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125476#discussion_r652861307
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125476#discussion_r652868166
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,6 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  NIX_LDFLAGS = lib.optionalString (!stdenv.cc.isClang) "-lgcc_s"
 > +  NIX_LDFLAGS = lib.optionalString (!stdenv.cc.isClang && !stdenv.hostPlatform.isMusl) "-lgcc_s"
 
-```suggestion
-  NIX_LDFLAGS = lib.optionalString stdenv.cc.isGNU "-lgcc_s"
-```
+I updated the PR, tell me what you think.
