@@ -1,43 +1,19 @@
-From: "markuskowa" <markus.kowalewski@gmail.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Apply suggestions from code review
-Date: Wed, 16 Jun 2021 11:49:34 +0000
-Message-ID: <127077.patch.c37549677265@nixpkgs.nixlore.dev>
-In-Reply-To: <127077@nixpkgs.nixlore.dev>
-References: <127077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reuse: 0.12.1 -> 0.13.0
+Date: Wed, 16 Jun 2021 11:51:32 +0000
+Message-ID: <127075.c862314222@nixpkgs.nixlore.dev>
+In-Reply-To: <127075@nixpkgs.nixlore.dev>
+References: <127075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127077/commits/c375496772656054fd807476c9a55898f2b673b2
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127075#issuecomment-862314222
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/development/libraries/hwloc/default.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+Result of `nixpkgs-review pr 127075` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/hwloc/default.nix b/pkgs/development/libraries/hwloc/default.nix
-index 446215284635..9692ac531517 100644
---- a/pkgs/development/libraries/hwloc/default.nix
-+++ b/pkgs/development/libraries/hwloc/default.nix
-@@ -6,16 +6,12 @@ assert x11Support -> libX11 != null && cairo != null;
- 
- with lib;
- 
--let
--  version = "2.5.0";
--  versmm = versions.major version + "." + versions.minor version;
--
--in stdenv.mkDerivation {
-+stdenv.mkDerivation rec {
-   pname = "hwloc";
--  inherit version;
-+  version = "2.5.0";
- 
-   src = fetchurl {
--    url = "https://www.open-mpi.org/software/hwloc/v${versmm}/downloads/hwloc-${version}.tar.bz2";
-+    url = "https://www.open-mpi.org/software/hwloc/v${versions.majorMinor version}/downloads/hwloc-${version}.tar.bz2";
-     sha256 = "1j2j9wn39a8v91r23xncm1rzls6rjkgkvdvqghbdsnq8ps491kx9";
-   };
- 
+  1 package built:
+
+- reuse
