@@ -1,34 +1,40 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] hqplayer-desktop: 4.12.0-34 -> 4.12.1-35
-Date: Wed, 16 Jun 2021 20:58:55 +0000
-Message-ID: <127138@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] hqplayer-desktop: run pre/postInstall hooks
+Date: Wed, 16 Jun 2021 20:58:56 +0000
+Message-ID: <127138.patch.5117c97a5a36@nixpkgs.nixlore.dev>
+In-Reply-To: <127138@nixpkgs.nixlore.dev>
+References: <127138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127138
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127138/commits/5117c97a5a36a8e4d425551ffa082f2e037e8478
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Also includes some assorted fixes to the pkg
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127138
-base-commit: 3a058740c5ef7f437adc3081801fb7177628afd0
+ pkgs/applications/audio/hqplayer-desktop/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/applications/audio/hqplayer-desktop/default.nix b/pkgs/applications/audio/hqplayer-desktop/default.nix
+index af1818fe7188..85af26f57cf2 100644
+--- a/pkgs/applications/audio/hqplayer-desktop/default.nix
++++ b/pkgs/applications/audio/hqplayer-desktop/default.nix
+@@ -47,6 +47,8 @@ mkDerivation rec {
+   dontBuild = true;
+ 
+   installPhase = ''
++    runHook preInstall
++
+     # main executable
+     mkdir -p $out/bin
+     cp ./usr/bin/* $out/bin
+@@ -62,6 +64,8 @@ mkDerivation rec {
+     # pixmaps
+     mkdir -p $out/share/pixmaps
+     cp ./usr/share/pixmaps/* $out/share/pixmaps
++
++    runHook postInstall
+   '';
+ 
+   postInstall = ''
