@@ -1,15 +1,22 @@
-From: "supermarin" <supermarin@users.noreply.github.com>
+From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] darwin.CoreFoundation: update to swift newest version
-Date: Tue, 15 Jun 2021 07:57:39 +0000
-Message-ID: <110357.c861275900@nixpkgs.nixlore.dev>
-In-Reply-To: <110357@nixpkgs.nixlore.dev>
-References: <110357@nixpkgs.nixlore.dev>
+Subject: Re: The matomo web-analytics service has a constrained url for archiving requests
+Date: Wed, 16 Jun 2021 18:12:03 +0000
+Message-ID: <110547.c862601209@nixpkgs.nixlore.dev>
+In-Reply-To: <110547@nixpkgs.nixlore.dev>
+References: <110547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/110357#issuecomment-861275900
-X-GitHub-Login: supermarin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/110547#issuecomment-862601209
+X-GitHub-Login: ThibautMarty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good, will keep an  eye on the other ones
+Agreed.
+When using nginx, this should probably be:
+```nix
+ExecStart = "${cfg.package}/bin/matomo-console core:archive --url=https://${cfg.nginx.serverName}";
+```
+with maybe some logic for http/https.
+
+cc @florianjacob
