@@ -1,15 +1,17 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] apacheHttpd: 2.4.46 -> 2.4.48
-Date: Wed, 16 Jun 2021 23:42:52 +0000
-Message-ID: <127142.c862803935@nixpkgs.nixlore.dev>
-In-Reply-To: <127142@nixpkgs.nixlore.dev>
-References: <127142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkerd: 2020-05-01 -> edge-21.6.2
+Date: Wed, 16 Jun 2021 23:44:58 +0000
+Message-ID: <127130.r685750919@nixpkgs.nixlore.dev>
+In-Reply-To: <127130@nixpkgs.nixlore.dev>
+References: <127130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127142#issuecomment-862803935
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127130#pullrequestreview-685750919
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will run tests tomorrow (today in Germany)
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
