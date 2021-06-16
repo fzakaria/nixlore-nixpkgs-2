@@ -1,26 +1,22 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] development: /s/name/pname&version/
-Date: Wed, 16 Jun 2021 16:19:55 +0000
-Message-ID: <126993.rc652847875@nixpkgs.nixlore.dev>
-In-Reply-To: <126993.patch.3c12e95ad183@nixpkgs.nixlore.dev>
-References: <126993@nixpkgs.nixlore.dev> <126993.patch.3c12e95ad183@nixpkgs.nixlore.dev>
+Date: Wed, 16 Jun 2021 16:21:30 +0000
+Message-ID: <126993.rc652849073@nixpkgs.nixlore.dev>
+In-Reply-To: <126993.patch.c9d456ad6050@nixpkgs.nixlore.dev>
+References: <126993@nixpkgs.nixlore.dev> <126993.patch.c9d456ad6050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126993#discussion_r652847875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126993#discussion_r652849073
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/NSPlist/default.nix b/pkgs/development/libraries/NSPlist/default.nix
-> @@ -1,7 +1,8 @@
->  { lib, stdenv, fetchFromGitHub, cmake }:
+> diff --git a/pkgs/development/interpreters/proglodyte-wasm/default.nix b/pkgs/development/interpreters/proglodyte-wasm/default.nix
+> @@ -30,7 +30,8 @@ let
+>  in
 >  
 >  stdenv.mkDerivation {
-> -  name = "NSPlist-713decf";
-> +  pname = "NSPlist";
-> +  version = "713decf";
+> -  name = "wasm-0.0.1";
 
-```suggestion
-  version = "unstable-2017-04-11";
-```
+We might as well drop this. The repo has 0 stars and is unmaintained since 5 years.
