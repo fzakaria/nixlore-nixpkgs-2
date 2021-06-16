@@ -1,30 +1,39 @@
-From: "Attila Lendvai" <attila@lendvai.name>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-ethereum: also add clef output, needed by bee
-Date: Wed, 16 Jun 2021 09:03:38 +0000
-Message-ID: <127060.patch.2373d518a661@nixpkgs.nixlore.dev>
-In-Reply-To: <127060@nixpkgs.nixlore.dev>
-References: <127060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Bump my packages
+Date: Wed, 16 Jun 2021 09:06:54 +0000
+Message-ID: <127061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127060/commits/2373d518a66151331437f8a06e425a0b16238a97
-X-GitHub-Login: attila-lendvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127061
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/go-ethereum.nix | 1 +
- 1 file changed, 1 insertion(+)
+###### Motivation for this change
+Bumping some of my packages with update.nix.
 
-diff --git a/pkgs/applications/blockchains/go-ethereum.nix b/pkgs/applications/blockchains/go-ethereum.nix
-index 4310f809bacd..40f6946d1446 100644
---- a/pkgs/applications/blockchains/go-ethereum.nix
-+++ b/pkgs/applications/blockchains/go-ethereum.nix
-@@ -4,6 +4,7 @@ let
-   # A list of binaries to put into separate outputs
-   bins = [
-     "geth"
-+    "clef"
-   ];
- 
- in buildGoModule rec {
+- ptcollab: 0.4.0 -> 0.4.1
+- libsidplayfp: 2.1.1 -> 2.2.0
+- sidplayfp: 2.1.1 -> 2.2.0
+- punes: unstable-2021-04-25 -> unstable-2021-06-05 
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127061
+base-commit: 5ad54b5bc9c705020cce51dbd91f81a019792628
