@@ -1,27 +1,37 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] development: /s/name/pname&version/
-Date: Wed, 16 Jun 2021 16:18:43 +0000
-Message-ID: <126993.rc652846970@nixpkgs.nixlore.dev>
-In-Reply-To: <126993.patch.3c12e95ad183@nixpkgs.nixlore.dev>
-References: <126993@nixpkgs.nixlore.dev> <126993.patch.3c12e95ad183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sysctl: dynamic inotify watches or higher defaults
+Date: Wed, 16 Jun 2021 16:19:02 +0000
+Message-ID: <126777.rc652847193@nixpkgs.nixlore.dev>
+In-Reply-To: <126777.rc652794140@nixpkgs.nixlore.dev>
+References: <126777@nixpkgs.nixlore.dev> <126777.rc652794140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126993#discussion_r652846970
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126777#discussion_r652847193
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/eventlog/default.nix b/pkgs/development/libraries/eventlog/default.nix
-> @@ -1,10 +1,11 @@
+> diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
+> @@ -59,5 +59,19 @@ in
 > [...]
-> -  name = "eventlog-0.2.12";
-> +stdenv.mkDerivation rec {
-> +  pname = "eventlog";
-> +  version = "0.2.12";
->  
->    src = fetchurl {
-> -    url = "http://www.balabit.com/downloads/files/eventlog/0.2/eventlog_0.2.12.tar.gz";
-> +    url = "http://www.balabit.com/downloads/files/eventlog/${lib.versions.majorMinor version}/${pname}_${version}.tar.gz";
+> +      else mkDefault 8192; # instead of 128
+> +
+> +    # Dynamic since kernel v5.11
+> +    # https://github.com/torvalds/linux/commit/92890123749bafc317bbfacbe0a62ce08d78efb7
+> +    boot.kernel.sysctl."fs.inotify.max_user_watches" =
+> +      mkIf
+> +        (config.boot.kernelPackages.kernel.kernelAtLeast "5.11")
+> +        (mkDefault 1048576); # instead of 8192
 
-No longer available and redirects to https://www.oneidentity.com/
+Current state:
+
+```nix
+{
+    boot.kernel.sysctl."fs.inotify.max_user_watches" = mkIf
+      (!(config.boot.kernelPackages.kernel.kernelAtLeast "5.11"))
+      (mkDefault 1048576); # instead of 8192
+}
+```
+
+Is that good? That is: doesn't set `fs.inotify.max_user_watches` at all for kernel versions that are not at least 5.11?
