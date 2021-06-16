@@ -1,34 +1,52 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Weihua Lu" <luwh364@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] logseq: 0.1.3 -> 0.1.8
-Date: Wed, 16 Jun 2021 04:10:23 +0000
-Message-ID: <127032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] logseq: 0.1.3 -> 0.1.8
+Date: Wed, 16 Jun 2021 04:10:24 +0000
+Message-ID: <127032.patch.6a41e5719e64@nixpkgs.nixlore.dev>
+In-Reply-To: <127032@nixpkgs.nixlore.dev>
+References: <127032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127032/commits/6a41e5719e6485c737bc79e8d05b676c61f70953
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-update to 0.1.8, latest logseq can work with latest electron, no longer needs electron version specified.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127032
-base-commit: ca35dfd337d4bca2e3704953bfa081dbddf97034
+ pkgs/applications/misc/logseq/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix           | 4 +---
+ 2 files changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/applications/misc/logseq/default.nix b/pkgs/applications/misc/logseq/default.nix
+index 1900b92e3bbe..83356b9550a0 100644
+--- a/pkgs/applications/misc/logseq/default.nix
++++ b/pkgs/applications/misc/logseq/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "logseq";
+-  version = "0.1.3";
++  version = "0.1.8";
+ 
+   src = fetchurl {
+     url = "https://github.com/logseq/logseq/releases/download/${version}/logseq-linux-x64-${version}.AppImage";
+-    sha256 = "1akg3xjbh01nb7l06qpvz3xsjj64kf042xjnapn60jlgg5y34vbm";
++    sha256 = "0q8lci72rzzc04wnfqry31zav07srw0iymjlq5mxygsq4h9bcq01";
+     name = "${pname}-${version}.AppImage";
+   };
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index a0424516b1d2..72e6b0574328 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -932,9 +932,7 @@ in
+     flavour = "git";
+   };
+ 
+-  logseq = callPackage ../applications/misc/logseq {
+-    electron = electron_12;
+-  };
++  logseq = callPackage ../applications/misc/logseq { };
+ 
+   lxterminal = callPackage ../applications/terminal-emulators/lxterminal { };
+ 
