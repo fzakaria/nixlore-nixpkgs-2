@@ -1,23 +1,27 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "babbaj" <babbaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-20.09] microcodeIntel: 20210216 -> 20210608
-Date: Wed, 16 Jun 2021 20:12:54 +0000
-Message-ID: <127006.r685615028@nixpkgs.nixlore.dev>
-In-Reply-To: <127006@nixpkgs.nixlore.dev>
-References: <127006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpqxx: 6.4.5 -> 7.5.2
+Date: Wed, 16 Jun 2021 20:12:59 +0000
+Message-ID: <126996.rc653012580@nixpkgs.nixlore.dev>
+In-Reply-To: <126996.rc652856191@nixpkgs.nixlore.dev>
+References: <126996@nixpkgs.nixlore.dev> <126996.rc652856191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127006#pullrequestreview-685615028
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126996#discussion_r653012580
+X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/libpqxx/default.nix b/pkgs/development/libraries/libpqxx/default.nix
+> @@ -1,24 +1,24 @@
+> [...]
+> +  buildInputs = [ postgresql ];
+>  
+>    preConfigure = ''
+>      patchShebangs .
+>    '';
+>  
+> -  configureFlags = [ "--enable-shared" ];
+> +  configureFlags = [ "--enable-shared --disable-documentation" ];
 
-LGTM
-
-Result of nixpkgs-review pr 127006 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- microcodeIntel
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+doxygen html docs. They're available online at https://libpqxx.readthedocs.io/en/stable/index.html
