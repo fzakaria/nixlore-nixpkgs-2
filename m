@@ -1,33 +1,86 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Commanderx16: make a helper script
-Date: Wed, 16 Jun 2021 18:51:22 +0000
-Message-ID: <127123@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] commanderx16: create x16-run script
+Date: Wed, 16 Jun 2021 18:51:23 +0000
+Message-ID: <127123.patch.37916df9d0e2@nixpkgs.nixlore.dev>
+In-Reply-To: <127123@nixpkgs.nixlore.dev>
+References: <127123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127123/commits/37916df9d0e23a4408e823ad45bb96b2f0424ca4
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+In a typical FHS-compliant system, the rom and the emulator share the same
+directory tree, and x16emu explores it. But Nix/Nixpkgs breaks this assumption.
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Therefore, I made a useful script tailored to a regular user of Nixpkgs invoke
+it in a more straightforward way. With this, the end user does not need to
+explicitly set the default rom path.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127123
-base-commit: 961cae37edeb34b5dec8060e49e5abbde3af9c00
+ pkgs/misc/emulators/commander-x16/run.nix | 39 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  4 +++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/misc/emulators/commander-x16/run.nix
+
+diff --git a/pkgs/misc/emulators/commander-x16/run.nix b/pkgs/misc/emulators/commander-x16/run.nix
+new file mode 100644
+index 000000000000..cf14252b487c
+--- /dev/null
++++ b/pkgs/misc/emulators/commander-x16/run.nix
+@@ -0,0 +1,39 @@
++{ lib
++, stdenv
++, runtimeShell
++, symlinkJoin
++, writeTextFile
++}:
++
++{ emulator, rom }:
++
++assert emulator.version == rom.version;
++
++let
++  runScript = writeTextFile {
++    name = "run-x16";
++    text = ''
++      #!${runtimeShell}
++
++      defaultRom="${rom}/share/x16-rom/rom.bin"
++
++      exec "${emulator}/bin/x16emu" -rom $defaultRom "$@"
++    '';
++    executable = true;
++    destination = "/bin/run-x16";
++  };
++in
++symlinkJoin {
++  name = "run-x16-${emulator.version}";
++
++  paths = [
++    emulator
++    rom
++    runScript
++  ];
++}
++# TODO [ AndersonTorres ]:
++
++# 1. Parse the command line in order to allow the user to set an optional
++# rom-file
++# 2. generate runScript based on symlinkJoin (maybe a postBuild?)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2cb0404e139e..07ec28f70e85 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -31617,6 +31617,10 @@ in
+ 
+   x16-emulator = callPackage ../misc/emulators/commander-x16/emulator.nix { };
+   x16-rom = callPackage ../misc/emulators/commander-x16/rom.nix { };
++  x16-run = (callPackage ../misc/emulators/commander-x16/run.nix { }) {
++    emulator = x16-emulator;
++    rom = x16-rom;
++  };
+ 
+   bullet = callPackage ../development/libraries/bullet {
+     inherit (darwin.apple_sdk.frameworks) Cocoa OpenGL;
