@@ -1,26 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.blinkpy: init at 0.17.1
-Date: Wed, 16 Jun 2021 01:46:52 +0000
-Message-ID: <126977.c861946155@nixpkgs.nixlore.dev>
-In-Reply-To: <126977@nixpkgs.nixlore.dev>
-References: <126977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] mautrix-whatsapp: unstable-2021-06-15 -> 0.1.7
+Date: Wed, 16 Jun 2021 01:48:59 +0000
+Message-ID: <127023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126977#issuecomment-861946155
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127023
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+# Description
+Backport of #126988 to `release-21.05`.
 
-Result of `nixpkgs-review pr 126977` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build and already failed to build on hydra master:
-
-- home-assistant: plain log <https://termbin.com/2fzd>  |  pretty log  <https://htmlpreview.github.io/?https://gist.githubusercontent.com/SuperSandroBot/ea4b03eb1b001352c6a94da5983a14f6/raw/index.html>
-
-2 packages built:
-
-- python38Packages.blinkpy
-- python39Packages.blinkpy
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127023
+base-commit: c0c5925832c1da45b1100a10ae5c5a55a6952acf
