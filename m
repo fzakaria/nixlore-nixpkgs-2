@@ -1,31 +1,33 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] firefox/update.nix: Use fingerprint instead of keyid
-Date: Wed, 16 Jun 2021 10:43:23 +0000
-Message-ID: <127067.patch.eaef28d6c42f@nixpkgs.nixlore.dev>
-In-Reply-To: <127067@nixpkgs.nixlore.dev>
-References: <127067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromiumDev: 93.0.4535.3 -> 93.0.4542.2
+Date: Wed, 16 Jun 2021 10:55:42 +0000
+Message-ID: <127069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127067/commits/eaef28d6c42f01f459ef16c52d017ca8665fe70b
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127069
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/firefox/update.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/firefox/update.nix b/pkgs/applications/networking/browsers/firefox/update.nix
-index 5bcfe3c84770..bbfd17d1fea8 100644
---- a/pkgs/applications/networking/browsers/firefox/update.nix
-+++ b/pkgs/applications/networking/browsers/firefox/update.nix
-@@ -21,7 +21,7 @@ writeScript "update-${attrPath}" ''
-   set -eux
-   HOME=`mktemp -d`
-   export GNUPGHOME=`mktemp -d`
--  gpg --receive-keys 61B7B526D98F0353
-+  gpg --receive-keys 14F26682D0916CDD81E37B6D61B7B526D98F0353
- 
-   url=${baseUrl}
- 
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127069
+base-commit: 8feaae5b602cc5727b1f1e2d4e7dc895d62f6347
