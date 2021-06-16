@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kaidan: init at 0.8.0
-Date: Wed, 16 Jun 2021 13:33:31 +0000
-Message-ID: <125884.merged.1623850411@nixpkgs.nixlore.dev>
-In-Reply-To: <125884@nixpkgs.nixlore.dev>
-References: <125884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos test ref/02 normalise test driver nix expressions
+Date: Wed, 16 Jun 2021 16:59:13 +0000
+Message-ID: <125973.r685429398@nixpkgs.nixlore.dev>
+In-Reply-To: <125973@nixpkgs.nixlore.dev>
+References: <125973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125884
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125973#pullrequestreview-685429398
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0e706475e54fbab862c2b52565f24f3be469adc0.
+Approved.
+
+Reviewed-by: tfc <tfc@users.noreply.github.com>
