@@ -1,36 +1,32 @@
-From: "talyz" <talyz@users.noreply.github.com>
+From: "talyz" <kim.lindberger@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/fail2ban: Remove `reloadIfChanged = true`
-Date: Wed, 16 Jun 2021 09:11:54 +0000
-Message-ID: <127063@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/fail2ban: Remove `reloadIfChanged = true`
+Date: Wed, 16 Jun 2021 09:11:55 +0000
+Message-ID: <127063.patch.b4c069b1476a@nixpkgs.nixlore.dev>
+In-Reply-To: <127063@nixpkgs.nixlore.dev>
+References: <127063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127063
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127063/commits/b4c069b1476a92a540e906ef95cd7fb380d29c63
 X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-`reloadIfChanged` makes the service fail when upgrading the package, so let's remove it and properly restart the service instead.
-
-cc @pennae
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+This makes the service fail when upgrading the package, so let's
+properly restart it instead.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127063
-base-commit: 0dbdef2f173132f7494ecd234aeb5c2d9d03534b
+ nixos/modules/services/security/fail2ban.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/nixos/modules/services/security/fail2ban.nix b/nixos/modules/services/security/fail2ban.nix
+index 0c24972823dd..07702bfb9d0f 100644
+--- a/nixos/modules/services/security/fail2ban.nix
++++ b/nixos/modules/services/security/fail2ban.nix
+@@ -257,7 +257,6 @@ in
+       partOf = optional config.networking.firewall.enable "firewall.service";
+ 
+       restartTriggers = [ fail2banConf jailConf pathsConf ];
+-      reloadIfChanged = true;
+ 
+       path = [ cfg.package cfg.packageFirewall pkgs.iproute2 ] ++ cfg.extraPackages;
+ 
