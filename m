@@ -1,34 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.httpcore: 0.13.4 -> 0.13.6
-Date: Wed, 16 Jun 2021 08:34:22 +0000
-Message-ID: <127054@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.httpcore: 0.13.4 -> 0.13.6
+Date: Wed, 16 Jun 2021 08:34:23 +0000
+Message-ID: <127054.patch.db704687c1a8@nixpkgs.nixlore.dev>
+In-Reply-To: <127054@nixpkgs.nixlore.dev>
+References: <127054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127054
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127054/commits/db704687c1a8a8233b54724a243b184638276f7e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/NixOS/nixpkgs/pull/126661#issuecomment-860171921
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/encode/httpcore/releases/tag/0.13.5
+https://github.com/encode/httpcore/releases/tag/0.13.6
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127054
-base-commit: b556e18c99d97a000423964c6d14e2ab885c2a37
+ pkgs/development/python-modules/httpcore/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/httpcore/default.nix b/pkgs/development/python-modules/httpcore/default.nix
+index 64e2b1144527..7781dbe8b319 100644
+--- a/pkgs/development/python-modules/httpcore/default.nix
++++ b/pkgs/development/python-modules/httpcore/default.nix
+@@ -17,14 +17,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "httpcore";
+-  version = "0.13.4";
++  version = "0.13.6";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "encode";
+     repo = pname;
+     rev = version;
+-    sha256 = "0vfdkd3bq14mnjd2gfg3ajsgygmd796md7pv96nicpx20prw3a2p";
++    sha256 = "sha256-7G7jchOQTgcFSGZfoMPFm0NY9ofg5MM5Xn5lV+W9w8k=";
+   };
+ 
+   propagatedBuildInputs = [
