@@ -1,18 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "06kellyjac" <dev@j-k.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] deno: 1.11.0 -> 1.11.1
-Date: Wed, 16 Jun 2021 15:57:34 +0000
-Message-ID: <127105@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deno: 1.11.0 -> 1.11.1
+Date: Wed, 16 Jun 2021 15:57:35 +0000
+Message-ID: <127105.patch.7de7910c12bd@nixpkgs.nixlore.dev>
+In-Reply-To: <127105@nixpkgs.nixlore.dev>
+References: <127105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127105/commits/7de7910c12bd3cb386aaf3c11587350ac7b49199
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Description
-Backport of #127050 to `release-21.05`.
-
+(cherry picked from commit a58e5facde96ec107ac4b92cffbd48a231a75fc5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127105
-base-commit: 9420363b95521e65a76eb5153de1eaee4a2e41c6
+ pkgs/development/web/deno/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
+index dee8ad0c9b84..1211440b6b43 100644
+--- a/pkgs/development/web/deno/default.nix
++++ b/pkgs/development/web/deno/default.nix
+@@ -17,15 +17,15 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "deno";
+-  version = "1.11.0";
++  version = "1.11.1";
+ 
+   src = fetchFromGitHub {
+     owner = "denoland";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-rsQ9MdMgYPqnLzMfW4rwDpx5QKVDm6TMCCHqJzvTpjw=";
++    sha256 = "sha256-+EXkWtqJihNx5wvEhRycVpPDs1QxfoqcbMW5aLrofI8=";
+   };
+-  cargoSha256 = "sha256-nKbc73bEKb0XzuBZApu21E1OzkgU9sqbCaaWhUMiWdQ=";
++  cargoSha256 = "sha256-j/1NJlGRq1MuE+EU7VstwSMmRYfudBmv3nAe3bAyv+U=";
+ 
+   # Install completions post-install
+   nativeBuildInputs = [ installShellFiles ];
