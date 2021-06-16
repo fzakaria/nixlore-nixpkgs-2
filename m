@@ -1,17 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] knot-dns: 3.0.6 -> 3.0.7
-Date: Wed, 16 Jun 2021 11:10:49 +0000
-Message-ID: <127044.r685030997@nixpkgs.nixlore.dev>
-In-Reply-To: <127044@nixpkgs.nixlore.dev>
-References: <127044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] applications/development: /s/name/pname&version/
+Date: Wed, 16 Jun 2021 11:16:06 +0000
+Message-ID: <126894.rc652590809@nixpkgs.nixlore.dev>
+In-Reply-To: <126894.patch.6f04cd0e6967@nixpkgs.nixlore.dev>
+References: <126894@nixpkgs.nixlore.dev> <126894.patch.6f04cd0e6967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127044#pullrequestreview-685030997
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126894#discussion_r652590809
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/audio/cdparanoia/default.nix b/pkgs/applications/audio/cdparanoia/default.nix
+> @@ -1,10 +1,11 @@
+> [...]
+>  stdenv.mkDerivation rec {
+> -  name = "cdparanoia-III-10.2";
+> +  pname = "cdparanoia-III";
+> +  version = "10.2";
+>  
+>    src = fetchurl {
+> -    url = "http://downloads.xiph.org/releases/cdparanoia/${name}.src.tgz";
+> +    url = "https://downloads.xiph.org/releases/${pname}/${pname}-${version}.src.tgz";
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+The directory name does not exist.
