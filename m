@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-21.05] knot-dns: 3.0.6 -> 3.0.7
-Date: Wed, 16 Jun 2021 12:00:21 +0000
-Message-ID: <127076.merged.1623844821@nixpkgs.nixlore.dev>
-In-Reply-To: <127076@nixpkgs.nixlore.dev>
-References: <127076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reuse: 0.12.1 -> 0.13.0
+Date: Wed, 16 Jun 2021 12:04:06 +0000
+Message-ID: <127075.c862321972@nixpkgs.nixlore.dev>
+In-Reply-To: <127075@nixpkgs.nixlore.dev>
+References: <127075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127076
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127075#issuecomment-862321972
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 0d40179fd4cd7252bd8f8763c02cc8991b891219.
+Ahh I should have checked for PRs
