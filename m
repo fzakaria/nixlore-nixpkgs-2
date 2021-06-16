@@ -1,21 +1,22 @@
-From: "baloo" <baloo@users.noreply.github.com>
+From: "Arthur Gautier" <baloo@superbaloo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rust-bindgen: some features of bindgen require a recent version of llvm
-Date: Wed, 16 Jun 2021 19:55:56 +0000
-Message-ID: <127128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rust-bindgen: some features of bindgen require a recent version of llvm
+Date: Wed, 16 Jun 2021 19:55:57 +0000
+Message-ID: <127128.patch.61a9aafda632@nixpkgs.nixlore.dev>
+In-Reply-To: <127128@nixpkgs.nixlore.dev>
+References: <127128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127128/commits/61a9aafda6327883ffeadd9102c878387a4be704
 X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Features likes 'asm goto' are only available if compiled with llvm >= 11.
 
 This is required for rust-in-linux development for example. I believe
 binding to llvmPackages_latest is an acceptable tradeoff.
+
 ```
   RUSTC L rust/build_error.o
 error: unknown argument: '-fmacro-prefix-map=./='
@@ -77,22 +78,28 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 make[1]: *** [rust/Makefile:141: rust/bindings_generated.rs] Error 1
 make[1]: *** Deleting file 'rust/bindings_generated.rs'
 ```
-###### Things done
 
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Signed-off-by: Arthur Gautier <baloo@superbaloo.net>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127128
-base-commit: 154cd7d9afabbca6f9b52ea54bd939ce7aaee996
+ pkgs/development/tools/rust/bindgen/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/rust/bindgen/default.nix b/pkgs/development/tools/rust/bindgen/default.nix
+index 598d01a8af5f..267cc4fcfbab 100644
+--- a/pkgs/development/tools/rust/bindgen/default.nix
++++ b/pkgs/development/tools/rust/bindgen/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, fetchFromGitHub, rustPlatform, clang, llvmPackages, rustfmt, writeScriptBin
++{ lib, fetchFromGitHub, rustPlatform, clang, llvmPackages_latest, rustfmt, writeScriptBin
+ , runtimeShell
+ , bash
+ }:
+@@ -19,7 +19,7 @@ rustPlatform.buildRustPackage rec {
+   cargoSha256 = "0r60smhlx1992a1s1k5sxjpdqllb2xsqcimgx3ldp5fdkfphk3cw";
+ 
+   #for substituteAll
+-  libclang = llvmPackages.libclang.lib;
++  libclang = llvmPackages_latest.libclang.lib;
+   inherit bash;
+ 
+   buildInputs = [ libclang ];
