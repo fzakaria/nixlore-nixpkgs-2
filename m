@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.{vim-speeddating,vim-surround,vim-unimpaired}: add dependency vim-repeat
-Date: Wed, 16 Jun 2021 20:01:36 +0000
-Message-ID: <127116.r685598441@nixpkgs.nixlore.dev>
-In-Reply-To: <127116@nixpkgs.nixlore.dev>
-References: <127116@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] discord-canary: 0.0.124 -> 0.0.125
+Date: Wed, 16 Jun 2021 20:03:35 +0000
+Message-ID: <127110.r685600117@nixpkgs.nixlore.dev>
+In-Reply-To: <127110@nixpkgs.nixlore.dev>
+References: <127110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127116#pullrequestreview-685598441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127110#pullrequestreview-685600117
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,8 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 127116 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  5 packages built:
+Result of nixpkgs-review pr 127110 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
 
-- spacevim
-- tests.vim.test_vim_with_vim_nix
-- vimPlugins.vim-speeddating
-- vimPlugins.vim-surround
-- vimPlugins.vim-unimpaired
+- discord-canary
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
