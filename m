@@ -1,50 +1,36 @@
-From: "lucc" <lucc@users.noreply.github.com>
+From: "talyz" <talyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `nixos-rebuild build` hides the exit code of `nix build`
-Date: Wed, 16 Jun 2021 09:08:26 +0000
-Message-ID: <127062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/fail2ban: Remove `reloadIfChanged = true`
+Date: Wed, 16 Jun 2021 09:11:54 +0000
+Message-ID: <127063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127062
-X-GitHub-Login: lucc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127063
+X-GitHub-Login: talyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Running `nixos-rebuild build` with a broken config returns exit code 0 even though error messages are printed.
+###### Motivation for this change
+`reloadIfChanged` makes the service fail when upgrading the package, so let's remove it and properly restart the service instead.
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. add a small mistake to your configuration.nix, for example define an option twice in the same file, use an undefined variable, ...
-2. run `nixos-rebuild build` 
-3. run `echo $?` to see the exit code
+cc @pennae
 
-**Expected behavior**
-The exit code should be non zero (as it is with `nixos-rebuild switch` with the same error in the config)
+###### Things done
 
-**Screenshots**
- NA
-
-**Additional context**
-I am using flakes for my system config but I assume the bug is inherent to the nixos-rebuild script. I did not test this with a legacy configuration.
-
-**Notify maintainers**
-The script is developed inside nixpkgs and there is no meta info for the derivation (I could not find it at least)
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.40, NixOS, 21.11.20210610.432fc2d (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.4pre20210601_5985b8b`
- - channels(root): `"nixos-21.11pre293089.1c2986bbb80"`
- - channels(luc): `""`
- - nixpkgs: `/nix/store/v13yb14bkddyc1rxlrna5j3441pyh0r8-source`
-```
-
-Maintainer information:
-NA
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/127062
+GitHub: https://github.com/NixOS/nixpkgs/pull/127063
+base-commit: 0dbdef2f173132f7494ecd234aeb5c2d9d03534b
