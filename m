@@ -1,36 +1,40 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [20.09] apacheHttpd: 2.4.46 -> 2.4.48
-Date: Wed, 16 Jun 2021 22:18:45 +0000
-Message-ID: <127142@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] apacheHttpd: 2.4.46 -> 2.4.48
+Date: Wed, 16 Jun 2021 22:18:46 +0000
+Message-ID: <127142.patch.92a684926f12@nixpkgs.nixlore.dev>
+In-Reply-To: <127142@nixpkgs.nixlore.dev>
+References: <127142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127142
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127142/commits/92a684926f12c3b5584459a8541070fb7f8af363
 X-GitHub-Login: mohe2015
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Backport https://github.com/NixOS/nixpkgs/pull/126422 (a security fix)
+(cherry picked from commit b7abce543af256de7c88a255cb722d0b2ec51657)
 
-https://httpd.apache.org/security/vulnerabilities_24.html
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+Co-authored-by: Moritz Hedtke <Moritz.Hedtke@t-online.de>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127142
-base-commit: 686720050c323dc6f43635b1caae33e709e145e6
+ pkgs/servers/http/apache-httpd/2.4.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/apache-httpd/2.4.nix b/pkgs/servers/http/apache-httpd/2.4.nix
+index 4b63b589ea95..3b417eb7294a 100644
+--- a/pkgs/servers/http/apache-httpd/2.4.nix
++++ b/pkgs/servers/http/apache-httpd/2.4.nix
+@@ -16,12 +16,12 @@ assert ldapSupport -> aprutil.ldapSupport && openldap != null;
+ assert http2Support -> nghttp2 != null;
+ 
+ stdenv.mkDerivation rec {
+-  version = "2.4.46";
++  version = "2.4.48";
+   pname = "apache-httpd";
+ 
+   src = fetchurl {
+     url = "mirror://apache/httpd/httpd-${version}.tar.bz2";
+-    sha256 = "1sj1rwgbcjgkzac3ybjy7j68c9b3dv3ap71m48mrjhf6w7vds3kl";
++    sha256 = "0v4npxnvih5mlxx6dywwhhfs8xvgcckc0hxzwk3hi0g8nbkjdj0v";
+   };
+ 
+   # FIXME: -dev depends on -doc
