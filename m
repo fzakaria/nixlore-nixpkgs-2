@@ -1,17 +1,16 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't build linux-headers on armv6l
-Date: Wed, 16 Jun 2021 07:46:47 +0000
-Message-ID: <107386.c862134077@nixpkgs.nixlore.dev>
-In-Reply-To: <107386@nixpkgs.nixlore.dev>
-References: <107386@nixpkgs.nixlore.dev>
+Subject: Re: [20.09] 3-minute delay at boot waiting for wpa_supplicant to restart; may also result in failure to configure the wireless interface
+Date: Wed, 16 Jun 2021 08:17:45 +0000
+Message-ID: <107341.c862155447@nixpkgs.nixlore.dev>
+In-Reply-To: <107341@nixpkgs.nixlore.dev>
+References: <107341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107386#issuecomment-862134077
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107341#issuecomment-862155447
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC GHC was the only package affected by the bug in my NixOS closure when I had it running on an armv7 machine back in 2019 and it was also happening on native builds; had nothing to do with musl or cross.
-
-Couldn't we just make a special binutils with the patch for GHC and the (at worst) handful of other programs which need it?
+No, unless systemd-udev-settle is removed from *every* service, there is still the possibility of a deadlock like this.
+There are a couple of services that still requires it: prominently gnome and zfs. There's nothing I can do besides waiting for upstream to fix the issue.i
