@@ -1,37 +1,15 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cairo: Apply patch to fix PDF output
-Date: Wed, 16 Jun 2021 18:02:28 +0000
-Message-ID: <127120.patch.17dd56864307@nixpkgs.nixlore.dev>
-In-Reply-To: <127120@nixpkgs.nixlore.dev>
-References: <127120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] signal-desktop: 5.4.1 -> 5.5.0
+Date: Wed, 16 Jun 2021 18:14:18 +0000
+Message-ID: <127113.merged.1623867258@nixpkgs.nixlore.dev>
+In-Reply-To: <127113@nixpkgs.nixlore.dev>
+References: <127113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127120/commits/17dd5686430778d827f1244ad429b7733ee86c1f
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127113
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise PDFs exported from Inkscape trip up ghostscript.
----
- pkgs/development/libraries/cairo/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/development/libraries/cairo/default.nix b/pkgs/development/libraries/cairo/default.nix
-index 839b7e9f40b9..c7e5c01adb62 100644
---- a/pkgs/development/libraries/cairo/default.nix
-+++ b/pkgs/development/libraries/cairo/default.nix
-@@ -35,6 +35,13 @@ in stdenv.mkDerivation rec {
-       url    = "https://gitlab.freedesktop.org/cairo/cairo/commit/6edf572ebb27b00d3c371ba5ae267e39d27d5b6d.patch";
-       sha256 = "112hgrrsmcwxh1r52brhi5lksq4pvrz4xhkzcf2iqp55jl2pb7n1";
-     })
-+
-+    # Fix PDF output.
-+    # https://gitlab.freedesktop.org/cairo/cairo/issues/342
-+    (fetchpatch {
-+      url = "https://gitlab.freedesktop.org/cairo/cairo/commit/5e34c5a9640e49dcc29e6b954c4187cfc838dbd1.patch";
-+      sha256 = "yCwsDUY7efVvOZkA6a0bPS+RrVc8Yk9bfPwWHeOjq5o=";
-+    })
-   ] ++ optionals stdenv.hostPlatform.isDarwin [
-     # Workaround https://gitlab.freedesktop.org/cairo/cairo/-/issues/121
-     ./skip-configure-stderr-check.patch
+Merged into release-21.05 as 314d647bf7a2cd7fccfbe6698038d1315816ebf3.
