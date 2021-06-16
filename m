@@ -1,27 +1,25 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] applications/development: /s/name/pname&version/
-Date: Wed, 16 Jun 2021 12:29:42 +0000
-Message-ID: <126894.rc652640439@nixpkgs.nixlore.dev>
-In-Reply-To: <126894.patch.1e7f88a5235c@nixpkgs.nixlore.dev>
-References: <126894@nixpkgs.nixlore.dev> <126894.patch.1e7f88a5235c@nixpkgs.nixlore.dev>
+Date: Wed, 16 Jun 2021 12:31:57 +0000
+Message-ID: <126894.rc652642086@nixpkgs.nixlore.dev>
+In-Reply-To: <126894.rc652633792@nixpkgs.nixlore.dev>
+References: <126894@nixpkgs.nixlore.dev> <126894.rc652633792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126894#discussion_r652640439
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126894#discussion_r652642086
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/ocaml/camlp5/default.nix b/pkgs/development/tools/ocaml/camlp5/default.nix
-> @@ -4,12 +4,13 @@ if lib.versionOlder ocaml.version "4.02"
-> [...]
-> -stdenv.mkDerivation {
-> +stdenv.mkDerivation rec {
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -4725,10 +4725,6 @@ in
 >  
-> -  name = "camlp5-7.14";
-> +  pname = "camlp5";
-> +  version = "7.14";
+>    flamerobin = callPackage ../applications/misc/flamerobin { };
 >  
->    src = fetchzip {
+> -  flashtool = pkgsi686Linux.callPackage ../development/mobile/flashtool {
+> -    inherit (androidenv.androidPkgs_9_0) platform-tools;
+> -  };
+> -
 
-This can be replaced by `fetchFromGitHub` with `rev = "rel${builtins.replaceStrings [ "." ] [ "" ] version}"`.
+@SuperSandro2000 suggested: https://github.com/NixOS/nixpkgs/pull/126894#discussion_r651379506
