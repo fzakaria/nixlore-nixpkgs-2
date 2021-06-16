@@ -1,15 +1,103 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotenv-linter: 3.0.0 -> 3.1.0
-Date: Wed, 16 Jun 2021 16:33:01 +0000
-Message-ID: <126994.merged.1623861181@nixpkgs.nixlore.dev>
-In-Reply-To: <126994@nixpkgs.nixlore.dev>
-References: <126994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: presence.nvim -> presence.nvim@main
+Date: Wed, 16 Jun 2021 16:34:32 +0000
+Message-ID: <127029.c862530331@nixpkgs.nixlore.dev>
+In-Reply-To: <127029@nixpkgs.nixlore.dev>
+References: <127029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127029#issuecomment-862530331
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4d374223f71eb415fcf932511a968c70950f9a59.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 127029` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+83 packages built:
+
+- spacevim
+- tests.vim.test_vim_with_vim_nix
+- vimPlugins.LeaderF
+- vimPlugins.Spacegray-vim
+- vimPlugins.auto-session
+- vimPlugins.barbar-nvim
+- vimPlugins.chadtree
+- vimPlugins.ci_dark
+- vimPlugins.coc-nvim
+- vimPlugins.completion-treesitter
+- vimPlugins.conjure
+- vimPlugins.denite-nvim
+- vimPlugins.deol-nvim
+- vimPlugins.diffview-nvim
+- vimPlugins.falcon
+- vimPlugins.ferret
+- vimPlugins.friendly-snippets
+- vimPlugins.gina-vim
+- vimPlugins.git-blame-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.gruvbox-flat-nvim
+- vimPlugins.hologram-nvim
+- vimPlugins.indent-blankline-nvim
+- vimPlugins.lightline-ale
+- vimPlugins.lightline-bufferline
+- vimPlugins.lsp_signature-nvim
+- vimPlugins.ncm2-ultisnips
+- vimPlugins.neogit
+- vimPlugins.nlua-nvim
+- vimPlugins.nord-vim
+- vimPlugins.nvim-autopairs
+- vimPlugins.nvim-base16
+- vimPlugins.nvim-bufferline-lua
+- vimPlugins.nvim-compe
+- vimPlugins.nvim-dap
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-dap-virtual-text
+- vimPlugins.nvim-highlite
+- vimPlugins.nvim-hlslens
+- vimPlugins.nvim-jdtls
+- vimPlugins.nvim-lspconfig
+- vimPlugins.nvim-tree-lua
+- vimPlugins.nvim-treesitter
+- vimPlugins.nvim-treesitter-textobjects
+- vimPlugins.nvim-ts-rainbow
+- vimPlugins.one-nvim
+- vimPlugins.packer-nvim
+- vimPlugins.plenary-nvim
+- vimPlugins.presence-nvim
+- vimPlugins.registers-nvim
+- vimPlugins.rust-tools-nvim
+- vimPlugins.telescope-frecency-nvim
+- vimPlugins.telescope-fzf-writer-nvim
+- vimPlugins.telescope-fzy-native-nvim
+- vimPlugins.telescope-nvim
+- vimPlugins.telescope-symbols-nvim
+- vimPlugins.telescope-z-nvim
+- vimPlugins.todo-comments-nvim
+- vimPlugins.traces-vim
+- vimPlugins.trouble-nvim
+- vimPlugins.ultisnips
+- vimPlugins.vim-clap
+- vimPlugins.vim-elixir
+- vimPlugins.vim-fugitive
+- vimPlugins.vim-go
+- vimPlugins.vim-gruvbox8
+- vimPlugins.vim-hardtime
+- vimPlugins.vim-illuminate
+- vimPlugins.vim-lsp
+- vimPlugins.vim-matchup
+- vimPlugins.vim-pandoc
+- vimPlugins.vim-polyglot
+- vimPlugins.vim-ruby
+- vimPlugins.vim-snippets
+- vimPlugins.vim-terraform
+- vimPlugins.vim-tpipeline
+- vimPlugins.vim-ultest
+- vimPlugins.vim-visual-multi
+- vimPlugins.vim-xtabline
+- vimPlugins.vimspector
+- vimPlugins.vimtex
+- vimPlugins.vista-vim
+- vimPlugins.zig-vim
