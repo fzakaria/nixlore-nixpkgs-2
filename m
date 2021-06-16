@@ -1,15 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] free42: 3.0.3 -> 3.0.4
-Date: Wed, 16 Jun 2021 03:35:26 +0000
-Message-ID: <127017.merged.1623814526@nixpkgs.nixlore.dev>
-In-Reply-To: <127017@nixpkgs.nixlore.dev>
-References: <127017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.shellFor: Work around hoogle generation failure
+Date: Wed, 16 Jun 2021 04:02:23 +0000
+Message-ID: <127028.rc652332806@nixpkgs.nixlore.dev>
+In-Reply-To: <127028.patch.d8daa7af7383@nixpkgs.nixlore.dev>
+References: <127028@nixpkgs.nixlore.dev> <127028.patch.d8daa7af7383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127017
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127028#discussion_r652332806
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca35dfd337d4bca2e3704953bfa081dbddf97034.
+> diff --git a/pkgs/development/haskell-modules/hoogle.nix b/pkgs/development/haskell-modules/hoogle.nix
+> @@ -63,10 +63,11 @@ buildPackages.stdenv.mkDerivation {
+>    passAsFile = ["buildCommand"];
+>  
+>    buildCommand = ''
+> -    ${lib.optionalString (packages != [] -> docPackages == [])
+> +    ${let packages' = lib.filter (p: p != null) packages;
+
+Could you add a comment here (maybe linking to the issue in question) that explains why we are explicitly filtering out `null`?
