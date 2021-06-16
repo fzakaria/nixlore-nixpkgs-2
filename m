@@ -1,34 +1,36 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] autoconf: use pname & version instead of name
-Date: Wed, 16 Jun 2021 09:01:50 +0000
-Message-ID: <127059@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] autoconf: use pname & version instead of name
+Date: Wed, 16 Jun 2021 09:01:51 +0000
+Message-ID: <127059.patch.52b5e8955341@nixpkgs.nixlore.dev>
+In-Reply-To: <127059@nixpkgs.nixlore.dev>
+References: <127059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127059/commits/52b5e89553419daa49d4922f0947ee61d08a7e49
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-#103997
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127059
-base-commit: 55e26235e8cb2f63b227b2392e48c1efbe3f8c6b
+ pkgs/development/tools/misc/autoconf/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/autoconf/default.nix b/pkgs/development/tools/misc/autoconf/default.nix
+index 3b70e819c899..cd0296c82503 100644
+--- a/pkgs/development/tools/misc/autoconf/default.nix
++++ b/pkgs/development/tools/misc/autoconf/default.nix
+@@ -6,10 +6,11 @@
+ # files.
+ 
+ stdenv.mkDerivation rec {
+-  name = "autoconf-2.71";
++  pname = "autoconf";
++  version = "2.71";
+ 
+   src = fetchurl {
+-    url = "mirror://gnu/autoconf/${name}.tar.xz";
++    url = "mirror://gnu/autoconf/${pname}-${version}.tar.xz";
+     sha256 = "197sl23irn6s9pd54rxj5vcp5y8dv65jb9yfqgr2g56cxg7q6k7i";
+   };
+ 
