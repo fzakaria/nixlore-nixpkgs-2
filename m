@@ -1,26 +1,19 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] i3lock-color: 2.13.c.3 -> 2.13.c.4
-Date: Wed, 16 Jun 2021 19:53:35 +0000
-Message-ID: <125881.r685591502@nixpkgs.nixlore.dev>
-In-Reply-To: <125881@nixpkgs.nixlore.dev>
-References: <125881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] shared-mime-info: 1.13.1 -> 2.1
+Date: Wed, 16 Jun 2021 20:41:43 +0000
+Message-ID: <126050.c862708761@nixpkgs.nixlore.dev>
+In-Reply-To: <126050@nixpkgs.nixlore.dev>
+References: <126050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125881#pullrequestreview-685591502
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126050#issuecomment-862708761
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Note that this does break cross-compilation. I'll see if I can do anything about that. The first thing that I see is that libxml2 seems to be required in the nativeBuildInputs now, but after that it tries to run the update-mimedb tool, which is not configured correctly in meson as a tool that might need to be run on the 'build' platform (the terminology keeps confusing me...).
 
-LGTM
+That's something that (ideally) needs to be addressed upstream though, I'll check if I can convince them to fix that :).
 
-Result of nixpkgs-review pr 125881 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- betterlockscreen
-- i3lock-color
-- i3lock-fancy
-- multilockscreen
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+shared-mime-info 1.13.1 did seem to cross-compile ok.
