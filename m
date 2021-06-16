@@ -1,29 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autoconf: use pname & version instead of name
-Date: Wed, 16 Jun 2021 15:49:21 +0000
-Message-ID: <127059.rc652822259@nixpkgs.nixlore.dev>
-In-Reply-To: <127059.patch.e81a4c282801@nixpkgs.nixlore.dev>
-References: <127059@nixpkgs.nixlore.dev> <127059.patch.e81a4c282801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hwloc: 2.4.1 -> 2.5.0
+Date: Wed, 16 Jun 2021 15:49:53 +0000
+Message-ID: <127077.rc652822739@nixpkgs.nixlore.dev>
+In-Reply-To: <127077.patch.c37549677265@nixpkgs.nixlore.dev>
+References: <127077@nixpkgs.nixlore.dev> <127077.patch.c37549677265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127059#discussion_r652822259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127077#discussion_r652822739
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/autoconf/default.nix b/pkgs/development/tools/misc/autoconf/default.nix
-> @@ -6,10 +6,11 @@
+> diff --git a/pkgs/development/libraries/hwloc/default.nix b/pkgs/development/libraries/hwloc/default.nix
+> @@ -7,16 +7,16 @@ assert x11Support -> libX11 != null && cairo != null;
 > [...]
->  stdenv.mkDerivation rec {
-> -  name = "autoconf-2.71";
-> +  pname = "autoconf";
-> +  version = "2.71";
 >  
->    src = fetchurl {
-> -    url = "mirror://gnu/autoconf/${name}.tar.xz";
-> +    url = "mirror://gnu/autoconf/${pname}-${version}.tar.xz";
+>  let
+> -  version = "2.4.1";
+> +  version = "2.5.0";
+>    versmm = versions.major version + "." + versions.minor version;
+> -  name = "hwloc-${version}";
+>  
+>  in stdenv.mkDerivation {
 
 ```suggestion
-    url = "mirror://gnu/autoconf/autoconf-${version}.tar.xz";
+stdenv.mkDerivation rec {
 ```
