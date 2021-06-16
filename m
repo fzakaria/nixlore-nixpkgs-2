@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] apacheHttpd: 2.4.47 -> 2.4.48
-Date: Wed, 16 Jun 2021 23:05:01 +0000
-Message-ID: <126553.merged.1623884701@nixpkgs.nixlore.dev>
-In-Reply-To: <126553@nixpkgs.nixlore.dev>
-References: <126553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] usql: init at 0.9.1
+Date: Wed, 16 Jun 2021 23:18:16 +0000
+Message-ID: <126207.merged.1623885496@nixpkgs.nixlore.dev>
+In-Reply-To: <126207@nixpkgs.nixlore.dev>
+References: <126207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126553
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126207
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 246502ae2d5ca9def252abe0ce6363a0f08382a7.
+Merged into master as 29affb16038238bbdd3c0b8e1dc23eae091ac24b.
