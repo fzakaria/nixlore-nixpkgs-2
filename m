@@ -1,35 +1,43 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] packer: 1.7.2 -> 1.7.3
-Date: Wed, 16 Jun 2021 08:50:42 +0000
-Message-ID: <127057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] packer: 1.7.2 -> 1.7.3
+Date: Wed, 16 Jun 2021 08:50:43 +0000
+Message-ID: <127057.patch.f99afba17de4@nixpkgs.nixlore.dev>
+In-Reply-To: <127057@nixpkgs.nixlore.dev>
+References: <127057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127057/commits/f99afba17de40d08eda61f08803b35293e06179b
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 ChangeLog: https://github.com/hashicorp/packer/blob/v1.7.3/CHANGELOG.md#173-june-15-2021
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127057
-base-commit: b556e18c99d97a000423964c6d14e2ab885c2a37
+ pkgs/development/tools/packer/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/packer/default.nix b/pkgs/development/tools/packer/default.nix
+index 6c59eaa73838..c4b0546ec368 100644
+--- a/pkgs/development/tools/packer/default.nix
++++ b/pkgs/development/tools/packer/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "packer";
+-  version = "1.7.2";
++  version = "1.7.3";
+ 
+   src = fetchFromGitHub {
+     owner = "hashicorp";
+     repo = "packer";
+     rev = "v${version}";
+-    sha256 = "sha256-Ey1gkld7WosJgoqnNp4Lz2x3PTI+w5p+A8Cwv4+uUZw=";
++    sha256 = "sha256-k5GCUFzjf0mipIQlnf7VCUS2j7cFwoGCeM7T6qgGnJA=";
+   };
+ 
+-  vendorSha256 = null;
++  vendorSha256 = "sha256-5Wb7WAUGXJ7VMWiQyboH3PXJazsqitD9N0Acd+WItaY=";
+ 
+   subPackages = [ "." ];
+ 
