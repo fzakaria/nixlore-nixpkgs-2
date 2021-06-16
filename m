@@ -1,34 +1,40 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libxc: 5.1.4 -> 5.1.5
-Date: Wed, 16 Jun 2021 12:15:38 +0000
-Message-ID: <127080@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libxc: 5.1.4 -> 5.1.5
+Date: Wed, 16 Jun 2021 12:15:39 +0000
+Message-ID: <127080.patch.2a528f843467@nixpkgs.nixlore.dev>
+In-Reply-To: <127080@nixpkgs.nixlore.dev>
+References: <127080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127080
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127080/commits/2a528f843467e22fe135fb3f96f232b26fcf091d
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://www.tddft.org/programs/libxc/changes/
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127080
-base-commit: ce2c9bd765fc90fd1574259ca7e87a8759899c4a
+ pkgs/development/libraries/libxc/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libxc/default.nix b/pkgs/development/libraries/libxc/default.nix
+index 48c5a4f9b475..95ce2406223c 100644
+--- a/pkgs/development/libraries/libxc/default.nix
++++ b/pkgs/development/libraries/libxc/default.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, fetchFromGitLab, cmake, gfortran, perl }:
+ 
+ let
+-  version = "5.1.4";
++  version = "5.1.5";
+ 
+ in stdenv.mkDerivation {
+   pname = "libxc";
+@@ -11,7 +11,7 @@ in stdenv.mkDerivation {
+     owner = "libxc";
+     repo = "libxc";
+     rev = version;
+-    sha256 = "0rs6v72zz3jr22r29zxxdk8wdsfv6wid6cx2661974z09dbvbr1f";
++    sha256 = "0cy3x2zn1bldc5i0rzislfbc8h4nqgds445jkfqjv0d1shvdy0zn";
+   };
+ 
+   buildInputs = [ gfortran ];
