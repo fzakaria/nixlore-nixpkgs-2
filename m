@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: scudo memory allocator segfaults when upgrading from 20.09 to 21.05
-Date: Wed, 16 Jun 2021 11:13:20 +0000
-Message-ID: <127070.c862291723@nixpkgs.nixlore.dev>
-In-Reply-To: <127070@nixpkgs.nixlore.dev>
-References: <127070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] firefox, firefox-bin: 89.0 -> 89.0.1 [Moderate security fix]
+Date: Wed, 16 Jun 2021 11:17:45 +0000
+Message-ID: <127067.c862294300@nixpkgs.nixlore.dev>
+In-Reply-To: <127067@nixpkgs.nixlore.dev>
+References: <127067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127070#issuecomment-862291723
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127067#issuecomment-862294300
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/nixos-rebuild-switch-boot-segfault/13643/13
+The MSA (https://www.mozilla.org/en-US/security/advisories/mfsa2021-27/) says the security issue only affects Windows, so no need to hurry.
