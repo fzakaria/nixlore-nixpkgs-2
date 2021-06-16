@@ -1,15 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "knedlsepp" <knedlsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] mautrix-whatsapp: unstable-2021-06-15 -> 0.1.7
-Date: Wed, 16 Jun 2021 06:41:55 +0000
-Message-ID: <127023.merged.1623825715@nixpkgs.nixlore.dev>
-In-Reply-To: <127023@nixpkgs.nixlore.dev>
-References: <127023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hdf4: fix build on aarch64-darwin
+Date: Wed, 16 Jun 2021 06:42:44 +0000
+Message-ID: <127038.c862092959@nixpkgs.nixlore.dev>
+In-Reply-To: <127038@nixpkgs.nixlore.dev>
+References: <127038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127023
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127038#issuecomment-862092959
+X-GitHub-Login: knedlsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 25fab5232e8b6d6d1f3e0925ee78d57ba1451b8e.
+Great! I had trouble addressing that issue due to lack of right hardware.
+I think it could be nice to open a PR at https://github.com/HDFGroup/hdf4 and fetching the patch from there instead of directly including it here.
+Otherwise looks good. (I don't have merge rights to finish this however)
