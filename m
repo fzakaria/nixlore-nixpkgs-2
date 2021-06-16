@@ -1,33 +1,82 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.pycontrol4: init at 0.1.0
-Date: Wed, 16 Jun 2021 13:06:51 +0000
-Message-ID: <127088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pycontrol4: init at 0.1.0
+Date: Wed, 16 Jun 2021 13:06:52 +0000
+Message-ID: <127088.patch.743a7ab1ca58@nixpkgs.nixlore.dev>
+In-Reply-To: <127088@nixpkgs.nixlore.dev>
+References: <127088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127088/commits/743a7ab1ca58347373cf93086d0a9867a2368e02
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127088
-base-commit: 14c798bc16aa5d472e69eba60a5c32bba1aee0ed
+ .../python-modules/pycontrol4/default.nix     | 43 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 45 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pycontrol4/default.nix
+
+diff --git a/pkgs/development/python-modules/pycontrol4/default.nix b/pkgs/development/python-modules/pycontrol4/default.nix
+new file mode 100644
+index 000000000000..93f7dcdc0a23
+--- /dev/null
++++ b/pkgs/development/python-modules/pycontrol4/default.nix
+@@ -0,0 +1,43 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, aiohttp
++, xmltodict
++}:
++
++buildPythonPackage rec {
++  pname = "pycontrol4";
++  version = "0.1.0";
++
++  disabled = pythonOlder "3.6";
++
++  src = fetchFromGitHub {
++    owner = "lawtancool";
++    repo = "pyControl4";
++    rev = "v${version}";
++    sha256 = "0idw9kv6yxrbp0r33vb1jlzgil20m2rjjfrxhcwxmbjjqv93zn6d";
++  };
++
++  propagatedBuildInputs = [
++    aiohttp
++    xmltodict
++  ];
++
++  # tests access network
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "pyControl4.account"
++    "pyControl4.alarm"
++    "pyControl4.director"
++    "pyControl4.light"
++  ];
++
++  meta = with lib; {
++    description = "Python 3 asyncio package for interacting with Control4 systems";
++    homepage = "https://github.com/lawtancool/pyControl4";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 528d5dffbf76..7e7103781a29 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5222,6 +5222,8 @@ in {
+ 
+   pyatag = callPackage ../development/python-modules/pyatag { };
+ 
++  pycontrol4 = callPackage ../development/python-modules/pycontrol4 { };
++
+   pyfireservicerota = callPackage ../development/python-modules/pyfireservicerota { };
+ 
+   pyflick = callPackage ../development/python-modules/pyflick { };
