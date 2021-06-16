@@ -1,27 +1,17 @@
-From: "babbaj" <babbaj@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpqxx: 6.4.5 -> 7.5.2
-Date: Wed, 16 Jun 2021 20:23:45 +0000
-Message-ID: <126996.rc653021671@nixpkgs.nixlore.dev>
-In-Reply-To: <126996.rc652856267@nixpkgs.nixlore.dev>
-References: <126996@nixpkgs.nixlore.dev> <126996.rc652856267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvpx: fix cross-compilation
+Date: Wed, 16 Jun 2021 20:29:33 +0000
+Message-ID: <126912.c862700670@nixpkgs.nixlore.dev>
+In-Reply-To: <126912@nixpkgs.nixlore.dev>
+References: <126912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126996#discussion_r653021671
-X-GitHub-Login: babbaj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126912#issuecomment-862700670
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libpqxx/default.nix b/pkgs/development/libraries/libpqxx/default.nix
-> @@ -1,24 +1,24 @@
-> [...]
->      rev = version;
-> -    sha256 = "0djmjr2b5x5nd2a4idv5j8s6w0kdmvil910iv1kyc7x94dirbrni";
-> +    sha256 = "15ifd28v6xbbx931icydy8xmkd8030b20xzqjja6vwwvzss2w9fa";
->    };
->  
-> -  nativeBuildInputs = [ gnused python2 ];
-> -  buildInputs = [ postgresql doxygen xmlto ];
-> +  nativeBuildInputs = [ gnused python39 ];
+Please follow [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md) and [manual#submitting-changes-making-patches ](https://nixos.org/nixpkgs/manual/#submitting-changes-making-patches) and squash the fix-up commits.
 
-oh I didn't know realize that existed It doesn't show up on search.nixos.org
+ `git rebase -i` is a powerful command which achieves this, I created a small video demonstrating it's use [here](https://www.youtube.com/watch?v=OR8Q-4PLalc). A more indepth text tutorial can be found [here](https://www.atlassian.com/git/tutorials/rewriting-history/git-rebase)
