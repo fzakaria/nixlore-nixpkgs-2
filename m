@@ -1,13 +1,13 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "babbaj" <babbaj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libpqxx: 6.4.5 -> 7.5.2
-Date: Wed, 16 Jun 2021 20:20:50 +0000
-Message-ID: <126996.rc653019702@nixpkgs.nixlore.dev>
+Date: Wed, 16 Jun 2021 20:23:45 +0000
+Message-ID: <126996.rc653021671@nixpkgs.nixlore.dev>
 In-Reply-To: <126996.rc652856267@nixpkgs.nixlore.dev>
 References: <126996@nixpkgs.nixlore.dev> <126996.rc652856267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126996#discussion_r653019702
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126996#discussion_r653021671
+X-GitHub-Login: babbaj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ postgresql doxygen xmlto ];
 > +  nativeBuildInputs = [ gnused python39 ];
 
-he meant, just `python3`, so this gets updated when the default python3 gets updated (currently it's python38)
+oh I didn't know realize that existed It doesn't show up on search.nixos.org
