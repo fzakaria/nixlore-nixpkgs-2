@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging] cdparanoia: cleanup, fix build on powerpc
-Date: Wed, 16 Jun 2021 20:13:43 +0000
-Message-ID: <106413.merged.1623874423@nixpkgs.nixlore.dev>
-In-Reply-To: <106413@nixpkgs.nixlore.dev>
-References: <106413@nixpkgs.nixlore.dev>
+Subject: Re: tsm-client package: broken on 20.09 due to "patchelf: unsupported overlap of SHT_NOTE and PT_NOTE"
+Date: Wed, 16 Jun 2021 21:31:18 +0000
+Message-ID: <106257.c862740760@nixpkgs.nixlore.dev>
+In-Reply-To: <106257@nixpkgs.nixlore.dev>
+References: <106257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106413
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106257#issuecomment-862740760
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as ee3104002198db8fccbd6fc490ccaa6a8ae454b2.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
