@@ -1,27 +1,15 @@
-From: "pacien" <pacien@users.noreply.github.com>
+From: "sableseyler" <sableseyler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] visidata: add missing deps, enable tests
-Date: Wed, 16 Jun 2021 23:47:35 +0000
-Message-ID: <127024.rc653126081@nixpkgs.nixlore.dev>
-In-Reply-To: <127024.rc652287407@nixpkgs.nixlore.dev>
-References: <127024@nixpkgs.nixlore.dev> <127024.rc652287407@nixpkgs.nixlore.dev>
+Subject: Re: LLVM: Invalid value for `LLVM_INSTALL_PREFIX` due to incorrect number of `get_filename_component` lines in `LLVMConfig.cmake`
+Date: Wed, 16 Jun 2021 23:49:32 +0000
+Message-ID: <126583.c862806478@nixpkgs.nixlore.dev>
+In-Reply-To: <126583@nixpkgs.nixlore.dev>
+References: <126583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127024#discussion_r653126081
-X-GitHub-Login: pacien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126583#issuecomment-862806478
+X-GitHub-Login: sableseyler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/visidata/default.nix b/pkgs/applications/misc/visidata/default.nix
-> @@ -25,19 +33,59 @@ buildPythonApplication rec {
-> [...]
-> +    rm tests/edit-type.vd
-> +
-> +    # tests use git to compare outputs to references
-> +    git init -b "test-reference"
-> +    git config user.name "nobody"; git config user.email "no@where"
-> +    git add .; git commit -m "test reference"
-> +
-> +    substituteInPlace dev/test.sh --replace "bin/vd" "$out/bin/vd"
-
-Amended to disable the checks when cross-compiling :+1:
+Yeah, I think Terra's going to stick with working around this. I looked a lot closer at that code and Nixpkgs' `gnu-install-dirs.patch`, and now I see what's going on here. Although we could possibly get what we need by ascending a few levels in the directory tree from `LLVM_LIBRARY_DIR`, that's still iffy and leans unpleasantly on the assumption of Clang being bundled with LLVM directly. Thank y'all for all the clarification and assistance.
