@@ -1,36 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnumeric: 1.12.49 -> 1.12.50
-Date: Wed, 16 Jun 2021 04:47:24 +0000
-Message-ID: <127037.patch.580aba4edd90@nixpkgs.nixlore.dev>
-In-Reply-To: <127037@nixpkgs.nixlore.dev>
-References: <127037@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hdf4: fix build on aarch64-darwin
+Date: Wed, 16 Jun 2021 04:54:26 +0000
+Message-ID: <127038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127037/commits/580aba4edd90bfcafd72e4a79bdfcce53b4b1d0e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127038
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/gnumeric/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/office/gnumeric/default.nix b/pkgs/applications/office/gnumeric/default.nix
-index aacc2a2a579c..5ab9be9fa75a 100644
---- a/pkgs/applications/office/gnumeric/default.nix
-+++ b/pkgs/applications/office/gnumeric/default.nix
-@@ -7,11 +7,11 @@ let
-   inherit (python3Packages) python pygobject3;
- in stdenv.mkDerivation rec {
-   pname = "gnumeric";
--  version = "1.12.49";
-+  version = "1.12.50";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    sha256 = "kcBy7JXDLgCxVv/oAVyTsyuO3zaPkEFDYZPPoy6E7Vc=";
-+    sha256 = "dYgZuhvWmDgp+efG1xp/ogzXWjZSonHluwA9XYvMFLg=";
-   };
- 
-   configureFlags = [ "--disable-component" ];
+This resolves #126156 by preventing the headers from confusing Linux aarch64 with Apple. This fix goes some way to unblocking the builds of gdal, postgis and probably some other popular packages.
+
+The package's own extensive tests pass fine without further changes.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127038
+base-commit: 305f0d8ab8ccfed693a48dce83cb78dc369be5c4
