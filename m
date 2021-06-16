@@ -1,15 +1,18 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krita: 4.4.3 -> 4.4.5
-Date: Wed, 16 Jun 2021 17:15:40 +0000
-Message-ID: <127058.merged.1623863740@nixpkgs.nixlore.dev>
-In-Reply-To: <127058@nixpkgs.nixlore.dev>
-References: <127058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] signal-desktop: 5.4.1 -> 5.5.0
+Date: Wed, 16 Jun 2021 17:18:12 +0000
+Message-ID: <127113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127058
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127113
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d86f21194aed2b84256509d05f0a527a8c063229.
+# Description
+Backport of #127109 to `release-21.05`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127113
+base-commit: 947f18f2975c29c4f20f6c8c2d381b550e14947e
