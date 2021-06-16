@@ -1,30 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lf: add dotlambda as maintainer
-Date: Wed, 16 Jun 2021 14:18:54 +0000
-Message-ID: <127095.patch.46ed36ffb1f4@nixpkgs.nixlore.dev>
-In-Reply-To: <127095@nixpkgs.nixlore.dev>
-References: <127095@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.pycoolmasternet-async: init at 0.1.2
+Date: Wed, 16 Jun 2021 14:24:31 +0000
+Message-ID: <127096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127095/commits/46ed36ffb1f45e0071214c2b390eea9dc825191c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127096
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/lf/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/misc/lf/default.nix b/pkgs/tools/misc/lf/default.nix
-index 36ec23b159f1..b268b170ebbf 100644
---- a/pkgs/tools/misc/lf/default.nix
-+++ b/pkgs/tools/misc/lf/default.nix
-@@ -35,6 +35,6 @@ buildGoModule rec {
-     changelog = "https://github.com/gokcehan/lf/releases/tag/r${version}";
-     license = licenses.mit;
-     platforms = platforms.unix;
--    maintainers = with maintainers; [ ];
-+    maintainers = with maintainers; [ dotlambda ];
-   };
- }
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127096
+base-commit: 989eb20b4f02df92934687f02678cbf2df8b3747
