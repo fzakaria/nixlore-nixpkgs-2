@@ -1,23 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gappa: 1.3.5 -> 1.4.0
-Date: Wed, 16 Jun 2021 20:16:11 +0000
-Message-ID: <127010.r685617658@nixpkgs.nixlore.dev>
-In-Reply-To: <127010@nixpkgs.nixlore.dev>
-References: <127010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.aioazuredevops: init at 1.3.5
+Date: Wed, 16 Jun 2021 20:16:46 +0000
+Message-ID: <126968.c862683559@nixpkgs.nixlore.dev>
+In-Reply-To: <126968@nixpkgs.nixlore.dev>
+References: <126968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127010#pullrequestreview-685617658
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126968#issuecomment-862683559
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 126968` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  3 packages built:
 
-Result of nixpkgs-review pr 127010 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- gappa
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+- home-assistant
+- python38Packages.aioazuredevops
+- python39Packages.aioazuredevops
