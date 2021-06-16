@@ -1,46 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mautrix-whatsapp: unstable-2021-06-15 -> 0.1.7
-Date: Wed, 16 Jun 2021 01:49:00 +0000
-Message-ID: <127023.patch.f6ed1a99f407@nixpkgs.nixlore.dev>
-In-Reply-To: <127023@nixpkgs.nixlore.dev>
-References: <127023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mautrix-whatsapp: unstable-2021-06-15 -> 0.1.7
+Date: Wed, 16 Jun 2021 01:49:01 +0000
+Message-ID: <126988.c861946911@nixpkgs.nixlore.dev>
+In-Reply-To: <126988@nixpkgs.nixlore.dev>
+References: <126988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127023/commits/f6ed1a99f4071be546f1ff7b5a82de66bc893a13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126988#issuecomment-861946911
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/tulir/mautrix-whatsapp/releases/tag/v0.1.7
-
-Not a functional change as I already included all the fixes in my
-previous bump, but I think it's better to use a stable tag by default to
-build :)
-
-(cherry picked from commit 6e4ce705350a2adf5a14bc2a9a830d87f03c1ee5)
----
- pkgs/servers/mautrix-whatsapp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/mautrix-whatsapp/default.nix b/pkgs/servers/mautrix-whatsapp/default.nix
-index b13958739344..a5b2f14e9d58 100644
---- a/pkgs/servers/mautrix-whatsapp/default.nix
-+++ b/pkgs/servers/mautrix-whatsapp/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "mautrix-whatsapp";
--  version = "unstable-2021-06-15";
-+  version = "0.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "tulir";
-     repo = "mautrix-whatsapp";
--    rev = "d3b9f4f63744398cd2282c1927d02cb5bdb8c474";
--    sha256 = "sha256-ueqAvfgQDTcNIad9fRCKiRpR0vGUJZbf3EmcJpQ2Y/g=";
-+    rev = "v${version}";
-+    sha256 = "sha256-PXahSrA+jBWreFhqCp1Ar9yYfIJGJfU2xH88Ax3fdkE=";
-   };
- 
-   buildInputs = [ olm ];
+Successfully created backport PR #127023 for `release-21.05`.
