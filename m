@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakounePlugins.kak-connect: init at 2020-11-01
-Date: Wed, 16 Jun 2021 01:35:24 +0000
-Message-ID: <107034.c861942330@nixpkgs.nixlore.dev>
-In-Reply-To: <107034@nixpkgs.nixlore.dev>
-References: <107034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/caddy: add resume option
+Date: Wed, 16 Jun 2021 01:35:28 +0000
+Message-ID: <106854.c861942346@nixpkgs.nixlore.dev>
+In-Reply-To: <106854@nixpkgs.nixlore.dev>
+References: <106854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107034#issuecomment-861942330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/106854#issuecomment-861942346
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
