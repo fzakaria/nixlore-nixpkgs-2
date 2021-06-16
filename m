@@ -1,114 +1,74 @@
 From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/*: Type the last options
-Date: Wed, 16 Jun 2021 10:29:09 +0000
-Message-ID: <127066.patch.dc1535be31e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lib/options: Warn about options without type
+Date: Wed, 16 Jun 2021 10:29:10 +0000
+Message-ID: <127066.patch.feadddc6df06@nixpkgs.nixlore.dev>
 In-Reply-To: <127066@nixpkgs.nixlore.dev>
 References: <127066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127066/commits/dc1535be31e5e7186668426e1f249c67c2670325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127066/commits/feadddc6df06df2be37ce6445e856d80ed8f2929
 X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/nsd.nix      |  1 +
- nixos/modules/services/networking/unbound.nix  |  1 +
- nixos/modules/services/networking/vsftpd.nix   |  1 +
- .../services/x11/display-managers/default.nix  | 18 ++++++++++++++++++
- nixos/modules/system/boot/kernel.nix           |  2 +-
- nixos/modules/system/boot/stage-1.nix          |  2 +-
- 6 files changed, 23 insertions(+), 2 deletions(-)
+This is a follow-up to #76184
 
-diff --git a/nixos/modules/services/networking/nsd.nix b/nixos/modules/services/networking/nsd.nix
-index cf6c9661dc1b..ed2ab88835ff 100644
---- a/nixos/modules/services/networking/nsd.nix
-+++ b/nixos/modules/services/networking/nsd.nix
-@@ -247,6 +247,7 @@ let
+Co-Authored-By: Silvan Mosberger <contact@infinisil.com>
+---
+ lib/options.nix                                           | 8 +++++++-
+ .../doc/manual/development/option-declarations.section.md | 5 ++---
+ .../from_md/development/option-declarations.section.xml   | 5 ++---
+ 3 files changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/lib/options.nix b/lib/options.nix
+index 5d52f065af08..c7970d38e733 100644
+--- a/lib/options.nix
++++ b/lib/options.nix
+@@ -185,7 +185,13 @@ rec {
+             then true
+             else opt.visible or true;
+           readOnly = opt.readOnly or false;
+-          type = opt.type.description or null;
++          type =
++            if opt.type.name == "unspecified"
++            then lib.warn
++              ("Option `${showOption loc}' defined in ${showFiles opt.declarations} has no type.\n"
++              +"       Please specify a valid types from <nixpkgs/lib/types.nix> or use types.raw if there is no appropriate type.")
++              null
++            else opt.type.description or null;
+         }
+         // optionalAttrs (opt ? example) { example = scrubOptionValue opt.example; }
+         // optionalAttrs (opt ? default) { default = scrubOptionValue opt.default; }
+diff --git a/nixos/doc/manual/development/option-declarations.section.md b/nixos/doc/manual/development/option-declarations.section.md
+index be56529992ab..d2fde88c4522 100644
+--- a/nixos/doc/manual/development/option-declarations.section.md
++++ b/nixos/doc/manual/development/option-declarations.section.md
+@@ -27,9 +27,8 @@ The function `mkOption` accepts the following arguments.
  
-       children = mkOption {
-         default = {};
-+        type = types.attrsOf types.unspecified;
-         description = ''
-           Children zones inherit all options of their parents. Attributes
-           defined in a child will overwrite the ones of its parent. Only
-diff --git a/nixos/modules/services/networking/unbound.nix b/nixos/modules/services/networking/unbound.nix
-index f6e963490924..87873c8c1e83 100644
---- a/nixos/modules/services/networking/unbound.nix
-+++ b/nixos/modules/services/networking/unbound.nix
-@@ -62,6 +62,7 @@ in {
-       };
+ `type`
  
-       stateDir = mkOption {
-+        type = types.path;
-         default = "/var/lib/unbound";
-         description = "Directory holding all state for unbound to run.";
-       };
-diff --git a/nixos/modules/services/networking/vsftpd.nix b/nixos/modules/services/networking/vsftpd.nix
-index 710c2d9ca17b..d205302051e1 100644
---- a/nixos/modules/services/networking/vsftpd.nix
-+++ b/nixos/modules/services/networking/vsftpd.nix
-@@ -153,6 +153,7 @@ in
+-:   The type of the option (see [](#sec-option-types)). It may be
+-    omitted, but that's not advisable since it may lead to errors that
+-    are hard to diagnose.
++:   The type of the option (see [](#sec-option-types)). This
++    argument is mandatory.
  
-       userlist = mkOption {
-         default = [];
-+        type = types.listOf types.str;
-         description = "See <option>userlistFile</option>.";
-       };
+ `default`
  
-diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
-index bdc46faa7fd0..b3820a90ca42 100644
---- a/nixos/modules/services/x11/display-managers/default.nix
-+++ b/nixos/modules/services/x11/display-managers/default.nix
-@@ -217,6 +217,24 @@ in
- 
-       session = mkOption {
-         default = [];
-+        type = with types; listOf (submodule ({ ... }: {
-+          options = {
-+            manage = mkOption {
-+              description = "Whether this is a desktop or a window manager";
-+              type = enum [ "desktop" "window" ];
-+            };
-+
-+            name = mkOption {
-+              description = "Name of this session";
-+              type = str;
-+            };
-+
-+            start = mkOption {
-+              description = "Commands to run to start this session";
-+              type = lines;
-+            };
-+          };
-+        }));
-         example = literalExpression
-           ''
-             [ { manage = "desktop";
-diff --git a/nixos/modules/system/boot/kernel.nix b/nixos/modules/system/boot/kernel.nix
-index d147155d796c..dde70dc5ab6a 100644
---- a/nixos/modules/system/boot/kernel.nix
-+++ b/nixos/modules/system/boot/kernel.nix
-@@ -36,7 +36,7 @@ in
- 
-     boot.kernelPackages = mkOption {
-       default = pkgs.linuxPackages;
--      type = types.unspecified // { merge = mergeEqualOption; };
-+      type = types.anything // { merge = mergeEqualOption; };
-       apply = kernelPackages: kernelPackages.extend (self: super: {
-         kernel = super.kernel.override (originalArgs: {
-           inherit randstructSeed;
-diff --git a/nixos/modules/system/boot/stage-1.nix b/nixos/modules/system/boot/stage-1.nix
-index 409424a5b0f6..14eaf7596ec3 100644
---- a/nixos/modules/system/boot/stage-1.nix
-+++ b/nixos/modules/system/boot/stage-1.nix
-@@ -575,7 +575,7 @@ in
-         else "gzip"
-       );
-       defaultText = literalDocBook "<literal>zstd</literal> if the kernel supports it (5.9+), <literal>gzip</literal> if not";
--      type = types.unspecified; # We don't have a function type...
-+      type = types.anything; # We don't have a function type...
-       description = ''
-         The compressor to use on the initrd image. May be any of:
- 
+diff --git a/nixos/doc/manual/from_md/development/option-declarations.section.xml b/nixos/doc/manual/from_md/development/option-declarations.section.xml
+index 2845e37659b1..7954dee1d9c0 100644
+--- a/nixos/doc/manual/from_md/development/option-declarations.section.xml
++++ b/nixos/doc/manual/from_md/development/option-declarations.section.xml
+@@ -38,9 +38,8 @@ options = {
+       <listitem>
+         <para>
+           The type of the option (see
+-          <xref linkend="sec-option-types" />). It may be omitted, but
+-          that’s not advisable since it may lead to errors that are hard
+-          to diagnose.
++          <xref linkend="sec-option-types" />). This argument is
++          mandatory.
+         </para>
+       </listitem>
+     </varlistentry>
