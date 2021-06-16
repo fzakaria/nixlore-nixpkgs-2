@@ -1,19 +1,18 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: development/running-nixos-tests* to CommonMark
-Date: Wed, 16 Jun 2021 18:38:48 +0000
-Message-ID: <127121.rc652952233@nixpkgs.nixlore.dev>
-In-Reply-To: <127121.patch.1bfb74ce585d@nixpkgs.nixlore.dev>
-References: <127121@nixpkgs.nixlore.dev> <127121.patch.1bfb74ce585d@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-21.05] ppsspp: fix build against ffmpeg 4.4
+Date: Wed, 16 Jun 2021 18:50:05 +0000
+Message-ID: <127122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127121#discussion_r652952233
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127122
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.xml b/nixos/doc/manual/development/running-nixos-tests-interactively.xml
-> @@ -10,7 +10,7 @@
->    developing or debugging a test:
+# Description
+Backport of #123843 to `release-21.05`.
 
-This file should get removed.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127122
+base-commit: 314d647bf7a2cd7fccfbe6698038d1315816ebf3
