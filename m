@@ -1,27 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wamserma" <wamserma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] home-assistant: 2021.6.4 -> 2021.6.5
-Date: Wed, 16 Jun 2021 07:13:24 +0000
-Message-ID: <126984.rc652412354@nixpkgs.nixlore.dev>
-In-Reply-To: <126984.rc652094836@nixpkgs.nixlore.dev>
-References: <126984@nixpkgs.nixlore.dev> <126984.rc652094836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] evince: 40.1 -> 40.2
+Date: Wed, 16 Jun 2021 07:14:33 +0000
+Message-ID: <127018.r684803196@nixpkgs.nixlore.dev>
+In-Reply-To: <127018@nixpkgs.nixlore.dev>
+References: <127018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126984#discussion_r652412354
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127018#pullrequestreview-684803196
+X-GitHub-Login: wamserma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/garminconnect-ha/default.nix b/pkgs/development/python-modules/garminconnect-ha/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +
-> +  pythonImportsCheck = [ "garminconnect_ha" ];
-> +
-> +  meta = with lib; {
-> +    description = "Minimal Garmin Connect Python 3 API wrapper for Home Assistant";
-> +    homepage = "https://github.com/cyberjunky/python-garminconnect-ha";
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [ fab ];
+Approved.
 
-Both options are fine with me.
+build successful; opening a PDF worked
+
+Reviewed-by: wamserma <wamserma@users.noreply.github.com>
