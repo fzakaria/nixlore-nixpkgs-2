@@ -1,16 +1,34 @@
-From: "fzakaria" <fzakaria@users.noreply.github.com>
+From: "git-machete-bot" <git-machete-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openjdk11: remove default library path
-Date: Wed, 16 Jun 2021 17:53:37 +0000
-Message-ID: <127106.c862586105@nixpkgs.nixlore.dev>
-In-Reply-To: <127106@nixpkgs.nixlore.dev>
-References: <127106@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.git-machete: 3.1.1 -> 3.2.0
+Date: Wed, 16 Jun 2021 17:56:51 +0000
+Message-ID: <127119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127106#issuecomment-862586105
-X-GitHub-Login: fzakaria
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127119
+X-GitHub-Login: git-machete-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The patch is nearly identical to the JDK8 one.
-Please compare against https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/compilers/openjdk/fix-library-path-jdk8.patch
+###### Motivation for this change
+Update to latest upstream version
+
+###### Things done
+ * [ ]  Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+ * Built on platform(s)
+   * [x]  NixOS
+   * [ ]  macOS
+   * [ ]  other Linux distributions
+ * [ ]  Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+ * [ ]  Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+ * [x]  Tested execution of all binary files (usually in `./result/bin/`)
+ * [ ]  Determined the impact on package closure size (by running `nix path-info -S` before and after)
+ * [ ]  Ensured that relevant documentation is up to date
+ * [x]  Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+###### Notify maintainers
+cc @blitz @tfc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127119
+base-commit: d86f21194aed2b84256509d05f0a527a8c063229
