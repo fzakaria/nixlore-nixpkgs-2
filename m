@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ju1m" <ju1m@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mastodon-archive: init at 1.3.1
-Date: Wed, 16 Jun 2021 17:32:31 +0000
-Message-ID: <116181.rc652903573@nixpkgs.nixlore.dev>
+Date: Wed, 16 Jun 2021 17:36:13 +0000
+Message-ID: <116181.rc652906243@nixpkgs.nixlore.dev>
 In-Reply-To: <116181.rc652902525@nixpkgs.nixlore.dev>
 References: <116181@nixpkgs.nixlore.dev> <116181.rc652902525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116181#discussion_r652903573
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116181#discussion_r652906243
+X-GitHub-Login: ju1m
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    python = python3;
 > +  };
 
-This should also be in the `TOOLS` section.
+Done
