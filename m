@@ -1,15 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] README: replace 20.09 with 21.05
-Date: Wed, 16 Jun 2021 21:37:31 +0000
-Message-ID: <127102.c862744319@nixpkgs.nixlore.dev>
-In-Reply-To: <127102@nixpkgs.nixlore.dev>
-References: <127102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkerd: 2020-05-01 -> edge-21.6.2
+Date: Wed, 16 Jun 2021 21:42:30 +0000
+Message-ID: <127130.c862746935@nixpkgs.nixlore.dev>
+In-Reply-To: <127130@nixpkgs.nixlore.dev>
+References: <127130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127102#issuecomment-862744319
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127130#issuecomment-862746935
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-not sure, backporting from 21.05 would go to 20.09 :shrug:
+> _Thou shall never start version attributes with non-numerical characters_
+
+Fixed.
