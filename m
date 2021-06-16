@@ -1,37 +1,50 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "Bernardo Meurer" <bernardo@meurer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] hqplayerd: 4.24.0-61 -> 4.24.1-62
-Date: Wed, 16 Jun 2021 20:36:39 +0000
-Message-ID: <127135@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] hqplayerd: run postInstall hook
+Date: Wed, 16 Jun 2021 20:36:40 +0000
+Message-ID: <127135.patch.1bdcc68fbb2a@nixpkgs.nixlore.dev>
+In-Reply-To: <127135@nixpkgs.nixlore.dev>
+References: <127135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127135/commits/1bdcc68fbb2a713718505610ebfb9e8d462ba656
 X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- hqplayerd: run postInstall hook
-- hqplayerd: 4.24.0-61 -> 4.24.1-62
-- hqplayerd: remove broken changelog link
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127135
-base-commit: 3a058740c5ef7f437adc3081801fb7177628afd0
+ pkgs/servers/hqplayerd/default.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/servers/hqplayerd/default.nix b/pkgs/servers/hqplayerd/default.nix
+index 10524c71612b..721de0a2866f 100644
+--- a/pkgs/servers/hqplayerd/default.nix
++++ b/pkgs/servers/hqplayerd/default.nix
+@@ -45,6 +45,8 @@ stdenv.mkDerivation rec {
+   dontBuild = true;
+ 
+   installPhase = ''
++    runHook preInstall
++
+     # main executable
+     mkdir -p $out/bin
+     cp ./usr/bin/hqplayerd $out/bin
+@@ -62,12 +64,14 @@ stdenv.mkDerivation rec {
+     cp ./usr/lib/systemd/system/hqplayerd.service $out/lib/systemd/system
+ 
+     # documentation
+-    mkdir -p $out/share/doc/${pname}
+-    cp ./usr/share/doc/${pname}/* $out/share/doc/${pname}
++    mkdir -p $out/share/doc/hqplayerd
++    cp ./usr/share/doc/hqplayerd/* $out/share/doc/hqplayerd
+ 
+     # misc service support files
+-    mkdir -p $out/var/lib/${pname}
+-    cp -r ./var/hqplayer/web $out/var/lib/${pname}
++    mkdir -p $out/var/lib/hqplayerd
++    cp -r ./var/hqplayer/web $out/var/lib/hqplayerd
++
++    runHook postInstall
+   '';
+ 
+   postInstall = ''
