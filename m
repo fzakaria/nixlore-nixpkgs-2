@@ -1,33 +1,35 @@
-From: "urlordjames" <urlordjames@users.noreply.github.com>
+From: "urlordjames" <urlordjames@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] drogon: init at 1.6.0
-Date: Wed, 16 Jun 2021 17:44:47 +0000
-Message-ID: <127117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add urlordjames
+Date: Wed, 16 Jun 2021 17:44:48 +0000
+Message-ID: <127117.patch.9965d9ce43d6@nixpkgs.nixlore.dev>
+In-Reply-To: <127117@nixpkgs.nixlore.dev>
+References: <127117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127117/commits/9965d9ce43d6585213fe960051d60f2431142e03
 X-GitHub-Login: urlordjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127117
-base-commit: ea12a8ea1742389348950c77e75097320bd9d2dd
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 66b3ab91e82b..246e80ceff95 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -10650,6 +10650,12 @@
+     githubId = 33242106;
+     name = "Uri Baghin";
+   };
++  urlordjames = {
++    email = "urlordjames@gmail.com";
++    github = "urlordjames";
++    githubId = 32751441;
++    name = "urlordjames";
++  };
+   uskudnik = {
+     email = "urban.skudnik@gmail.com";
+     github = "uskudnik";
