@@ -1,27 +1,29 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sysctl: dynamic inotify watches or higher defaults
-Date: Wed, 16 Jun 2021 16:13:51 +0000
-Message-ID: <126777.rc652843174@nixpkgs.nixlore.dev>
-In-Reply-To: <126777.rc652794140@nixpkgs.nixlore.dev>
-References: <126777@nixpkgs.nixlore.dev> <126777.rc652794140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] development: /s/name/pname&version/
+Date: Wed, 16 Jun 2021 16:14:30 +0000
+Message-ID: <126993.rc652843714@nixpkgs.nixlore.dev>
+In-Reply-To: <126993.r685372888@nixpkgs.nixlore.dev>
+References: <126993@nixpkgs.nixlore.dev> <126993.r685372888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126777#discussion_r652843174
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126993#discussion_r652843714
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
-> @@ -59,5 +59,19 @@ in
+> diff --git a/pkgs/development/libraries/kyotocabinet/default.nix b/pkgs/development/libraries/kyotocabinet/default.nix
+> @@ -1,10 +1,11 @@
 > [...]
-> +      else mkDefault 8192; # instead of 128
-> +
-> +    # Dynamic since kernel v5.11
-> +    # https://github.com/torvalds/linux/commit/92890123749bafc317bbfacbe0a62ce08d78efb7
-> +    boot.kernel.sysctl."fs.inotify.max_user_watches" =
-> +      mkIf
-> +        (config.boot.kernelPackages.kernel.kernelAtLeast "5.11")
-> +        (mkDefault 1048576); # instead of 8192
+>  stdenv.mkDerivation rec {
+> -  name = "kyotocabinet-1.2.76";
+> +  pname = "kyotocabinet";
+> +  version = "1.2.76";
+>  
+>    src = fetchurl {
+> -    url = "http://fallabs.com/kyotocabinet/pkg/${name}.tar.gz";
+> +    url = "http://fallabs.com/kyotocabinet/pkg/${pname}-${version}.tar.gz";
 
-Unfortunately, that didn't fix it. How can I express that with nix appropriately?
+```suggestion
+    url = "https://dbmx.net//kyotocabinet/pkg/${pname}-${version}.tar.gz";
+```
