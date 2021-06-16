@@ -1,33 +1,70 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python3Packages.pycoolmasternet-async: init at 0.1.2
-Date: Wed, 16 Jun 2021 14:24:31 +0000
-Message-ID: <127096@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pycoolmasternet-async: init at 0.1.2
+Date: Wed, 16 Jun 2021 14:24:32 +0000
+Message-ID: <127096.patch.80c38e967fa4@nixpkgs.nixlore.dev>
+In-Reply-To: <127096@nixpkgs.nixlore.dev>
+References: <127096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127096/commits/80c38e967fa43275bc71ef6aa41a82119929eba1
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127096
-base-commit: 989eb20b4f02df92934687f02678cbf2df8b3747
+ .../pycoolmasternet-async/default.nix         | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pycoolmasternet-async/default.nix
+
+diff --git a/pkgs/development/python-modules/pycoolmasternet-async/default.nix b/pkgs/development/python-modules/pycoolmasternet-async/default.nix
+new file mode 100644
+index 000000000000..45b40ddeadb9
+--- /dev/null
++++ b/pkgs/development/python-modules/pycoolmasternet-async/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++}:
++
++buildPythonPackage rec {
++  pname = "pycoolmasternet-async";
++  version = "0.1.2";
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "OnFreund";
++    repo = "pycoolmasternet-async";
++    rev = "v${version}";
++    sha256 = "0qzdk18iqrvin8p8zrydf69d6pii3j47j11h7ymmsx08gh7c176g";
++  };
++
++  # no tests implemented
++  doCheck = false;
++
++  pythonImportsCheck = [ "pycoolmasternet_async" ];
++
++  meta = with lib; {
++    description = "Python library to control CoolMasterNet HVAC bridges over asyncio";
++    homepage = "https://github.com/OnFreund/pycoolmasternet-async";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6711851e0a03..e5f55b22c358 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5234,6 +5234,8 @@ in {
+ 
+   pycontrol4 = callPackage ../development/python-modules/pycontrol4 { };
+ 
++  pycoolmasternet-async = callPackage ../development/python-modules/pycoolmasternet-async { };
++
+   pyfireservicerota = callPackage ../development/python-modules/pyfireservicerota { };
+ 
+   pyflick = callPackage ../development/python-modules/pyflick { };
