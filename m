@@ -1,49 +1,45 @@
 From: "Drew Risinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.jellyfin-apiclient-python: add six dependency
-Date: Wed, 16 Jun 2021 14:32:25 +0000
-Message-ID: <127099.patch.6bf47f445217@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] octoprint: pin websocket-client to 0.58.0
+Date: Wed, 16 Jun 2021 14:32:26 +0000
+Message-ID: <127099.patch.8bc99a162f0a@nixpkgs.nixlore.dev>
 In-Reply-To: <127099@nixpkgs.nixlore.dev>
 References: <127099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127099/commits/6bf47f4452171e0e5fa4a8494a7bb2fe9a65d11e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127099/commits/8bc99a162f0aad7239b1253db562be164b59f6ca
 X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../jellyfin-apiclient-python/default.nix        | 16 +++++++++++++---
- 1 file changed, 13 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/octoprint/default.nix | 16 ++++++++++++++++
+ 1 file changed, 16 insertions(+)
 
-diff --git a/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix b/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
-index 2dc34b883be7..ca96e63060da 100644
---- a/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
-+++ b/pkgs/development/python-modules/jellyfin-apiclient-python/default.nix
-@@ -1,5 +1,11 @@
--{ lib, buildPythonPackage, fetchPypi, requests
--, websocket-client, pythonOlder }:
-+{ lib
-+, buildPythonPackage
-+, pythonOlder
-+, fetchPypi
-+, requests
-+, six
-+, websocket-client
-+}:
+diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
+index 16937fa57b02..0c0dae0da42e 100644
+--- a/pkgs/applications/misc/octoprint/default.nix
++++ b/pkgs/applications/misc/octoprint/default.nix
+@@ -33,6 +33,22 @@ let
+         (mkOverride "unidecode" "0.04.21" "280a6ab88e1f2eb5af79edff450021a0d3f0448952847cd79677e55e58bad051")
+         (mkOverride "sarge" "0.1.5.post0" "1c1ll7pys9vra5cfi8jxlgrgaql6c27l6inpy15aprgqhc4ck36s")
  
- buildPythonPackage rec {
-   pname = "jellyfin-apiclient-python";
-@@ -11,7 +17,11 @@ buildPythonPackage rec {
-     sha256 = "sha256-nSLUa9/jAT6XrHo77kV5HYBxPO/lhcWKqPfpES7ul9A=";
-   };
- 
--  propagatedBuildInputs = [ requests websocket-client ];
-+  propagatedBuildInputs = [
-+    requests
-+    six
-+    websocket-client
-+  ];
- 
-   doCheck = false; # no tests
-   pythonImportsCheck = [ "jellyfin_apiclient_python" ];
++        # Requires websocket-client <1.0, >=0.57. Cannot do mkOverride b/c differing underscore/hyphen in pypi source name
++        (
++          self: super: {
++            websocket-client = super.websocket-client.overridePythonAttrs (
++              oldAttrs: rec {
++                version = "0.58.0";
++                src = oldAttrs.src.override {
++                  pname = "websocket_client";
++                  inherit version;
++                  sha256 = "63509b41d158ae5b7f67eb4ad20fecbb4eee99434e73e140354dc3ff8e09716f";
++                };
++              }
++            );
++          }
++        )
++
+         # Octoprint needs zeroconf >=0.24 <0.25. While this should be done in
+         # the mkOverride aboves, this package also has broken tests, so we need
+         # a proper override.
