@@ -1,37 +1,69 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] containerd: 1.5.1 -> 1.5.2
-Date: Wed, 16 Jun 2021 23:06:08 +0000
-Message-ID: <127145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] containerd: 1.5.1 -> 1.5.2, use buildGoModule
+Date: Wed, 16 Jun 2021 23:06:09 +0000
+Message-ID: <127145.patch.daed0cc14f83@nixpkgs.nixlore.dev>
+In-Reply-To: <127145@nixpkgs.nixlore.dev>
+References: <127145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127145/commits/daed0cc14f83ecde8190feba3e80246d5a2b88a3
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-Closes #123741
-
-cc @jonringer @SuperSandro2000
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127145
-base-commit: 8bae808a2152cf0d1e2d2cf3bf591cfcb960686f
+ .../virtualization/containerd/default.nix       | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/containerd/default.nix b/pkgs/applications/virtualization/containerd/default.nix
+index 5435c88f58d6..ca9ae20f3468 100644
+--- a/pkgs/applications/virtualization/containerd/default.nix
++++ b/pkgs/applications/virtualization/containerd/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , fetchFromGitHub
+-, buildGoPackage
++, buildGoModule
+ , btrfs-progs
+ , go-md2man
+ , installShellFiles
+@@ -8,19 +8,20 @@
+ , nixosTests
+ }:
+ 
+-buildGoPackage rec {
++buildGoModule rec {
+   pname = "containerd";
+-  version = "1.5.1";
++  version = "1.5.2";
++
++  outputs = [ "out" "man" ];
+ 
+   src = fetchFromGitHub {
+     owner = "containerd";
+     repo = "containerd";
+     rev = "v${version}";
+-    sha256 = "sha256-jVyg+fyMuDnV/TM0Z2t+Cr17a6XBv11aWijhsqMnA5s=";
++    sha256 = "sha256-RDLAmPBjDHCx9al+gstUTrvKc/L0vAm8IEd/mvX5Als=";
+   };
+ 
+-  goPackagePath = "github.com/containerd/containerd";
+-  outputs = [ "out" "man" ];
++  vendorSha256 = null;
+ 
+   nativeBuildInputs = [ go-md2man installShellFiles util-linux ];
+ 
+@@ -28,11 +29,9 @@ buildGoPackage rec {
+ 
+   buildFlags = [ "VERSION=v${version}" "REVISION=${src.rev}" ];
+ 
+-  BUILDTAGS = [ ]
+-    ++ lib.optional (btrfs-progs == null) "no_btrfs";
++  BUILDTAGS = lib.optionals (btrfs-progs == null) [ "no_btrfs" ];
+ 
+   buildPhase = ''
+-    cd go/src/${goPackagePath}
+     patchShebangs .
+     make binaries man $buildFlags
+   '';
