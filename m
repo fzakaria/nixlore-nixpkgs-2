@@ -1,15 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Packaging Request: scli
-Date: Tue, 15 Jun 2021 22:17:50 +0000
-Message-ID: <120615.closed.1623795470@nixpkgs.nixlore.dev>
-In-Reply-To: <120615@nixpkgs.nixlore.dev>
-References: <120615@nixpkgs.nixlore.dev>
+Subject: Re: migrate away from ffmpeg_3
+Date: Wed, 16 Jun 2021 01:49:19 +0000
+Message-ID: <120705.c861947053@nixpkgs.nixlore.dev>
+In-Reply-To: <120705@nixpkgs.nixlore.dev>
+References: <120705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120615
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/120705#issuecomment-861947053
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+It looks like PRs for capture and mediatomb have been merged now.
