@@ -1,42 +1,19 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: 1.11.0 -> 1.11.1
-Date: Wed, 16 Jun 2021 15:57:35 +0000
-Message-ID: <127105.patch.7de7910c12bd@nixpkgs.nixlore.dev>
-In-Reply-To: <127105@nixpkgs.nixlore.dev>
-References: <127105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubesec: 2.11.1 -> 2.11.2
+Date: Wed, 16 Jun 2021 16:01:29 +0000
+Message-ID: <127104.c862504558@nixpkgs.nixlore.dev>
+In-Reply-To: <127104@nixpkgs.nixlore.dev>
+References: <127104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127105/commits/7de7910c12bd3cb386aaf3c11587350ac7b49199
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127104#issuecomment-862504558
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a58e5facde96ec107ac4b92cffbd48a231a75fc5)
----
- pkgs/development/web/deno/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 127104` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index dee8ad0c9b84..1211440b6b43 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -17,15 +17,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "1.11.0";
-+  version = "1.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-rsQ9MdMgYPqnLzMfW4rwDpx5QKVDm6TMCCHqJzvTpjw=";
-+    sha256 = "sha256-+EXkWtqJihNx5wvEhRycVpPDs1QxfoqcbMW5aLrofI8=";
-   };
--  cargoSha256 = "sha256-nKbc73bEKb0XzuBZApu21E1OzkgU9sqbCaaWhUMiWdQ=";
-+  cargoSha256 = "sha256-j/1NJlGRq1MuE+EU7VstwSMmRYfudBmv3nAe3bAyv+U=";
- 
-   # Install completions post-install
-   nativeBuildInputs = [ installShellFiles ];
+  1 package built:
+
+- kubesec
