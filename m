@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.lightspeed-nvim: init at 2021-06-16
-Date: Wed, 16 Jun 2021 17:07:46 +0000
-Message-ID: <127111.merged.1623863266@nixpkgs.nixlore.dev>
-In-Reply-To: <127111@nixpkgs.nixlore.dev>
-References: <127111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] README: replace 20.09 with 21.05
+Date: Wed, 16 Jun 2021 17:09:54 +0000
+Message-ID: <127102.c862557736@nixpkgs.nixlore.dev>
+In-Reply-To: <127102@nixpkgs.nixlore.dev>
+References: <127102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127111
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127102#issuecomment-862557736
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 446b975aad6c13ef9d9bb5186fb144c9c7b6dde2.
+Should it be backported? I guess it doesn't matter.
