@@ -1,37 +1,30 @@
-From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
+From: "Attila Lendvai" <attila@lendvai.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-ethereum: also add clef output
-Date: Wed, 16 Jun 2021 09:03:37 +0000
-Message-ID: <127060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-ethereum: also add clef output, needed by bee
+Date: Wed, 16 Jun 2021 09:03:38 +0000
+Message-ID: <127060.patch.2373d518a661@nixpkgs.nixlore.dev>
+In-Reply-To: <127060@nixpkgs.nixlore.dev>
+References: <127060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127060/commits/2373d518a66151331437f8a06e425a0b16238a97
 X-GitHub-Login: attila-lendvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-a pending PR for packaging bee requires the clef binary: https://github.com/NixOS/nixpkgs/pull/113940
-
-importing the latest `go-ethereum` from git HEAD using callPackage is cumbersome (darwin issues leak into linux, see the PR's discussion). getting this merged separately simplifies life, and the standalone `clef` external signer will probably be needed in other scenarios anyway.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127060
-base-commit: 5ad54b5bc9c705020cce51dbd91f81a019792628
+ pkgs/applications/blockchains/go-ethereum.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/pkgs/applications/blockchains/go-ethereum.nix b/pkgs/applications/blockchains/go-ethereum.nix
+index 4310f809bacd..40f6946d1446 100644
+--- a/pkgs/applications/blockchains/go-ethereum.nix
++++ b/pkgs/applications/blockchains/go-ethereum.nix
+@@ -4,6 +4,7 @@ let
+   # A list of binaries to put into separate outputs
+   bins = [
+     "geth"
++    "clef"
+   ];
+ 
+ in buildGoModule rec {
