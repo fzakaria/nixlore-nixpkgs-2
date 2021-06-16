@@ -1,29 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] applications/development: /s/name/pname&version/
-Date: Wed, 16 Jun 2021 22:04:59 +0000
-Message-ID: <126894.rc653087331@nixpkgs.nixlore.dev>
-In-Reply-To: <126894.rc652275454@nixpkgs.nixlore.dev>
-References: <126894@nixpkgs.nixlore.dev> <126894.rc652275454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _389-ds-base: 1.3.9.1 -> 2.0.5
+Date: Wed, 16 Jun 2021 22:10:56 +0000
+Message-ID: <126641.rc653090044@nixpkgs.nixlore.dev>
+In-Reply-To: <126641.rc650414734@nixpkgs.nixlore.dev>
+References: <126641@nixpkgs.nixlore.dev> <126641.rc650414734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126894#discussion_r653087331
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126641#discussion_r653090044
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/drush/default.nix b/pkgs/development/tools/misc/drush/default.nix
-> @@ -11,8 +12,10 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/servers/ldap/389/default.nix b/pkgs/servers/ldap/389/default.nix
+> @@ -1,32 +1,108 @@
 > [...]
->  
-> -  src = fetchurl {
-> -    url    = "https://github.com/drush-ops/drush/archive/6.1.0.tar.gz";
-> +  src = fetchFromGitHub {
-> +    owner = "drush-ops";
-> +    repo  = pname;
-> +    rev = version;
->      sha256 = "1jgnc4jjyapyn04iczvcz92ic0vq8d1w8xi55ismqyy5cxhqj6bp";
+> +
+> +, enableDna ? true
+> +, enableLdapi ? true
+> +, enableAutobind ? false
+> +, enableAutoDnSuffix ? false
+> +, enableBitwise ? true
+> +, enableAcctPolicy ? true
+> +, enablePosixWinsync ? true
 
-```suggestion
-    sha256 = "sha256-0nf/m+xJmfHsFLuordiMp8UyrGGXuS70+zFHkIxLWhU=";
-```
+I tested toggling them in a number of combinations and they all built fine.
+
+I followed the enable / disable pattern from the fedora pkg.
