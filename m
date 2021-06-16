@@ -1,29 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.georss-ign-sismologia-client: 0.2 -> 0.3
-Date: Wed, 16 Jun 2021 05:08:13 +0000
-Message-ID: <126963.c862043182@nixpkgs.nixlore.dev>
-In-Reply-To: <126963@nixpkgs.nixlore.dev>
-References: <126963@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-linter: 2020-09-25 -> 2021-06-16
+Date: Wed, 16 Jun 2021 05:18:07 +0000
+Message-ID: <127040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126963#issuecomment-862043182
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127040
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126963` at 55113259 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Also add to haskellPackages
 
-  2 packages built successfully:
+###### Motivation for this change
 
-- python38Packages.georss-ign-sismologia-client
-- python39Packages.georss-ign-sismologia-client
+###### Things done
 
---------
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 126963` at 55113259 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python38Packages.georss-ign-sismologia-client
-- python39Packages.georss-ign-sismologia-client
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127040
+base-commit: 4327400c1b4caa98c6b9fb95d6f82d773885a87e
