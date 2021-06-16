@@ -1,15 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity: 3.7.4 -> 3.8.0
-Date: Wed, 16 Jun 2021 16:46:42 +0000
-Message-ID: <127005.merged.1623862002@nixpkgs.nixlore.dev>
-In-Reply-To: <127005@nixpkgs.nixlore.dev>
-References: <127005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dina-font: use fonttosfnt instead of fontforge to generate OTB files
+Date: Wed, 16 Jun 2021 16:47:14 +0000
+Message-ID: <126955.c862542300@nixpkgs.nixlore.dev>
+In-Reply-To: <126955@nixpkgs.nixlore.dev>
+References: <126955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127005
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126955#issuecomment-862542300
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4f8cd4e72a5cf40802662101e3cd99a51a58c6d.
+> 1 suggestion:
+> 
+>     * warning: [patch-phase](https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/patch-phase.md)
+>       `patchPhase` should not be overridden, use `postPatch` instead.
+>       Near pkgs/data/fonts/dina/default.nix:19:3:
+>       ```
+>          |
+>       19 |   patchPhase = "sed -i 's/microsoft-cp1252/ISO8859-1/' *.bdf";
+>          |   ^
+>       ```
+
+Done
