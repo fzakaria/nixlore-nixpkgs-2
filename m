@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "aszlig" <aszlig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.blebox-uniapi: init at 1.3.3
-Date: Wed, 16 Jun 2021 02:12:11 +0000
-Message-ID: <126975.merged.1623809531@nixpkgs.nixlore.dev>
-In-Reply-To: <126975@nixpkgs.nixlore.dev>
-References: <126975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/tests/overlayfs: Fix erroneous backslashes
+Date: Wed, 16 Jun 2021 02:32:51 +0000
+Message-ID: <127025.c861989511@nixpkgs.nixlore.dev>
+In-Reply-To: <127025@nixpkgs.nixlore.dev>
+References: <127025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126975
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127025#issuecomment-861989511
+X-GitHub-Login: aszlig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56e1dac7c81ec3efd937111966949e55134efab8.
+@ofborg test overlayfs
