@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "liamwhite" <liamwhite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/dotnetPackages: remove packages
-Date: Wed, 16 Jun 2021 01:25:32 +0000
-Message-ID: <126307.merged.1623806732@nixpkgs.nixlore.dev>
-In-Reply-To: <126307@nixpkgs.nixlore.dev>
-References: <126307@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install fails with getting attributes of path /nix/store/...: No such file or directory
+Date: Wed, 16 Jun 2021 01:34:15 +0000
+Message-ID: <126141.c861941992@nixpkgs.nixlore.dev>
+In-Reply-To: <126141@nixpkgs.nixlore.dev>
+References: <126141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126307
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126141#issuecomment-861941992
+X-GitHub-Login: liamwhite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 973b16c79ce6a572c53bd73c94642974c252175b.
+> Curious if flakification efforts of `nixos-install` caused some regressions.
+
+Maybe, but it can be reproduced without using nixos-install at all. See nix bug: https://github.com/NixOS/nix/issues/4912
