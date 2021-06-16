@@ -1,34 +1,44 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Markus Kowalewski" <markus.kowalewski@fysik.su.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hwloc: 2.4.1 -> 2.5.0
-Date: Wed, 16 Jun 2021 11:49:32 +0000
-Message-ID: <127077@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hwloc: 2.4.1 -> 2.5.0
+Date: Wed, 16 Jun 2021 11:49:33 +0000
+Message-ID: <127077.patch.d04f6dc4f42d@nixpkgs.nixlore.dev>
+In-Reply-To: <127077@nixpkgs.nixlore.dev>
+References: <127077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127077/commits/d04f6dc4f42dc7b79ed1bc4e052b8741aa9b8f1f
 X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://raw.githubusercontent.com/open-mpi/hwloc/v2.5/NEWS
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127077
-base-commit: 0dbdef2f173132f7494ecd234aeb5c2d9d03534b
+ pkgs/development/libraries/hwloc/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/libraries/hwloc/default.nix b/pkgs/development/libraries/hwloc/default.nix
+index a6fb316d659f..446215284635 100644
+--- a/pkgs/development/libraries/hwloc/default.nix
++++ b/pkgs/development/libraries/hwloc/default.nix
+@@ -7,16 +7,16 @@ assert x11Support -> libX11 != null && cairo != null;
+ with lib;
+ 
+ let
+-  version = "2.4.1";
++  version = "2.5.0";
+   versmm = versions.major version + "." + versions.minor version;
+-  name = "hwloc-${version}";
+ 
+ in stdenv.mkDerivation {
+-  inherit name;
++  pname = "hwloc";
++  inherit version;
+ 
+   src = fetchurl {
+-    url = "https://www.open-mpi.org/software/hwloc/v${versmm}/downloads/${name}.tar.bz2";
+-    sha256 = "sha256-OSQh5p8mEgyKuV0VH+mJ8rS2nas8dzV0HE4KbX3l3mM=";
++    url = "https://www.open-mpi.org/software/hwloc/v${versmm}/downloads/hwloc-${version}.tar.bz2";
++    sha256 = "1j2j9wn39a8v91r23xncm1rzls6rjkgkvdvqghbdsnq8ps491kx9";
+   };
+ 
+   configureFlags = [
