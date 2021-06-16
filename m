@@ -1,15 +1,21 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] development: /s/name/pname&version/
-Date: Wed, 16 Jun 2021 09:24:56 +0000
-Message-ID: <126993.c862201801@nixpkgs.nixlore.dev>
-In-Reply-To: <126993@nixpkgs.nixlore.dev>
-References: <126993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.arcam-fmj: init at 0.7.0
+Date: Wed, 16 Jun 2021 09:25:40 +0000
+Message-ID: <126965.c862202273@nixpkgs.nixlore.dev>
+In-Reply-To: <126965@nixpkgs.nixlore.dev>
+References: <126965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126993#issuecomment-862201801
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126965#issuecomment-862202273
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-is this preferred to be merged into master? or any package, that should get separated?
+Result of `nixpkgs-review pr 126965` at bac41053 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- home-assistant
+- python38Packages.arcam-fmj
+- python39Packages.arcam-fmj
