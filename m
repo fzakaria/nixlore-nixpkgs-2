@@ -1,44 +1,35 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] doc/stdenv/cross-compilation: expand a bit emulation example
-Date: Wed, 16 Jun 2021 17:37:01 +0000
-Message-ID: <127115.patch.1fdac5afd2d1@nixpkgs.nixlore.dev>
-In-Reply-To: <127115@nixpkgs.nixlore.dev>
-References: <127115@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.{vim-speeddating,vim-surround,vim-unimpaired}: add dependency vim-repeat
+Date: Wed, 16 Jun 2021 17:42:27 +0000
+Message-ID: <127116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127115/commits/1fdac5afd2d1edeb11c2530cf95f4f30529f7cdc
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127116
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/stdenv/cross-compilation.chapter.md | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/doc/stdenv/cross-compilation.chapter.md b/doc/stdenv/cross-compilation.chapter.md
-index 08e1a9bc22c7..18f3b2344607 100644
---- a/doc/stdenv/cross-compilation.chapter.md
-+++ b/doc/stdenv/cross-compilation.chapter.md
-@@ -161,10 +161,20 @@ stdenv.mkDerivation {
- To run a cross-compiled binary outside the Nix sandbox, build it and invoke the emulator from a shell. This is also a quick way to verify the dispatch table above:
- 
- ```ShellSession
--$ nix-build '<nixpkgs>' -A pkgsCross.aarch64-multiplatform.hello
-+$ nix-build '<nixpkgs>' -A pkgsCross.aarch64-multiplatform.hello # Should be available in cache.nixos.org
-+```
-+
-+To get a path for an emulator, given a `crossSystem.config` (e.g with `aarch64-linux`):
-+
-+```ShellSession
- $ nix-instantiate --eval --strict -E \
-     '(import <nixpkgs> { crossSystem.config = "aarch64-unknown-linux-gnu"; }).stdenv.hostPlatform.emulator (import <nixpkgs> {})'
- "/nix/store/.../bin/qemu-aarch64"
-+```
-+
-+And specifically for `aarch64-linux`, and many other platforms, you have all of them available in `qemu` package, meaning you can simply run:
-+
-+```ShellSession
- $ nix-shell -p qemu --run 'qemu-aarch64 ./result/bin/hello'
- Hello, world!
- ```
+These plugins require `vim-repeat` to have sane behavior of `.` (repeat) command. Though `vim-repeat` *could* be optional, it will hurts user experience when simply get it installed without further tweak. This makes their behaviors as expected in default.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127116
+base-commit: d86f21194aed2b84256509d05f0a527a8c063229
