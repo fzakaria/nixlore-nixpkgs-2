@@ -1,19 +1,20 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube3d: 4.4.5 -> 4.4.6
-Date: Wed, 16 Jun 2021 14:40:24 +0000
-Message-ID: <127100.c862438812@nixpkgs.nixlore.dev>
-In-Reply-To: <127100@nixpkgs.nixlore.dev>
-References: <127100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.websocket-client: 0.58.0 -> 1.1.0
+Date: Wed, 16 Jun 2021 14:40:34 +0000
+Message-ID: <127099.rc652758299@nixpkgs.nixlore.dev>
+In-Reply-To: <127099.patch.600d787b9b7b@nixpkgs.nixlore.dev>
+References: <127099@nixpkgs.nixlore.dev> <127099.patch.600d787b9b7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127100#issuecomment-862438812
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127099#discussion_r652758299
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127100` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/websocket-client/default.nix b/pkgs/development/python-modules/websocket-client/default.nix
+> @@ -2,26 +2,23 @@
+>  , backports_ssl_match_hostname
 
-  1 package built:
-
-- kube3d
+```suggestion
+```
