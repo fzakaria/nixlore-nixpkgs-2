@@ -1,144 +1,39 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] ytmdl: init at 2021.05.26
-Date: Wed, 16 Jun 2021 07:11:34 +0000
-Message-ID: <127000.c862111359@nixpkgs.nixlore.dev>
-In-Reply-To: <127000@nixpkgs.nixlore.dev>
-References: <127000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode-extensions.b4dm4n.vscode-nixpkgs-fmt: remove unused buildInput
+Date: Wed, 16 Jun 2021 07:12:08 +0000
+Message-ID: <127047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127000#issuecomment-862111359
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127047
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127000` at 126132f8 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  11 packages built successfully:
+removing uneeded buildInput dependency for nixpkgs-fmt plugin.
+You can verify that the dependency is still included in the final result with
+`jq '.contributes.configuration.properties."nixpkgs-fmt.path".default'  ./result/share/vscode/extensions/B4dM4n.nixpkgs-fmt/package.json`
 
-- python38Packages.downloader-cli
-- python38Packages.itunespy
-- python38Packages.pydes
-- python38Packages.simber
-- python38Packages.youtube_search
-- python39Packages.downloader-cli
-- python39Packages.itunespy
-- python39Packages.pydes
-- python39Packages.simber
-- python39Packages.youtube_search
-- ytmdl
+Leaving this open one day in case anybody wants to have a look.
 
-  5 suggestions:
+###### Things done
 
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/pydes/default.nix:14:0:
-```
-   |
-14 |     description = "A pure python module which implements the DES and Triple-DES encryption algorithms";
-   | ^
-```
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/simber/default.nix:16:0:
-```
-   |
-16 |     description = "Simple, minimal and powerful logger for Python";
-   | ^
-```
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/itunespy/default.nix:16:0:
-```
-   |
-16 |     description = "A simple library to fetch data from the iTunes Store API";
-   | ^
-```
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/downloader-cli/default.nix:16:0:
-```
-   |
-16 |     description = "A simple downloader written in Python with an awesome customizable progressbar. ";
-   | ^
-```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/youtube_search/default.nix:18:0:
-```
-   |
-18 |     description = "Tool for searching for youtube videos to avoid using their heavily rate-limited API";
-   | ^
-```
---------
-
-Result of `nixpkgs-review pr 127000` at 126132f8 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  11 packages built successfully:
-
-- python38Packages.downloader-cli
-- python38Packages.itunespy
-- python38Packages.pydes
-- python38Packages.simber
-- python38Packages.youtube_search
-- python39Packages.downloader-cli
-- python39Packages.itunespy
-- python39Packages.pydes
-- python39Packages.simber
-- python39Packages.youtube_search
-- ytmdl
-
-  5 suggestions:
-
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/itunespy/default.nix:16:0:
-```
-   |
-16 |     description = "A simple library to fetch data from the iTunes Store API";
-   | ^
-```
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/simber/default.nix:16:0:
-```
-   |
-16 |     description = "Simple, minimal and powerful logger for Python";
-   | ^
-```
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/downloader-cli/default.nix:16:0:
-```
-   |
-16 |     description = "A simple downloader written in Python with an awesome customizable progressbar. ";
-   | ^
-```
-- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
-
-Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
-Near pkgs/development/python-modules/pydes/default.nix:14:0:
-```
-   |
-14 |     description = "A pure python module which implements the DES and Triple-DES encryption algorithms";
-   | ^
-```
-- warning: python-include-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/python-include-tests.md>
-
-Consider adding a `checkPhase` for tests, or if not feasible, `pythonImportsCheck`.
-
-Near pkgs/development/python-modules/youtube_search/default.nix:18:0:
-```
-   |
-18 |     description = "Tool for searching for youtube videos to avoid using their heavily rate-limited API";
-   | ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127047
+base-commit: e264354b616f5cd0a614ad79aca81cb43daf28a1
