@@ -1,24 +1,33 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.georss-ign-sismologia-client: 0.2 -> 0.3
-Date: Wed, 16 Jun 2021 05:39:45 +0000
-Message-ID: <126963.r684741836@nixpkgs.nixlore.dev>
-In-Reply-To: <126963@nixpkgs.nixlore.dev>
-References: <126963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rakudo: 2021.02.1 -> 2021.05
+Date: Wed, 16 Jun 2021 05:52:07 +0000
+Message-ID: <126973.c862063910@nixpkgs.nixlore.dev>
+In-Reply-To: <126973@nixpkgs.nixlore.dev>
+References: <126973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126963#pullrequestreview-684741836
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126973#issuecomment-862063910
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 126973` at 5c17943b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-LGTM
+  4 packages built successfully:
 
-Result of nixpkgs-review pr 126963 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
+- moarvm
+- nqp
+- rakudo
+- zef
 
-- python38Packages.georss-ign-sismologia-client
-- python39Packages.georss-ign-sismologia-client
+--------
 
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Result of `nixpkgs-review pr 126973` at 5c17943b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built successfully:
+
+- moarvm
+- nqp
+- rakudo
+- zef
