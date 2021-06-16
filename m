@@ -1,25 +1,29 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.bond-api: init at 0.1.12
-Date: Wed, 16 Jun 2021 01:12:58 +0000
-Message-ID: <127002.r684637909@nixpkgs.nixlore.dev>
-In-Reply-To: <127002@nixpkgs.nixlore.dev>
-References: <127002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] applications/development: /s/name/pname&version/
+Date: Wed, 16 Jun 2021 01:13:27 +0000
+Message-ID: <126894.rc652275703@nixpkgs.nixlore.dev>
+In-Reply-To: <126894.patch.6f04cd0e6967@nixpkgs.nixlore.dev>
+References: <126894@nixpkgs.nixlore.dev> <126894.patch.6f04cd0e6967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127002#pullrequestreview-684637909
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126894#discussion_r652275703
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/neoload/default.nix b/pkgs/development/tools/neoload/default.nix
+> @@ -30,15 +30,16 @@ let dotInstall4j = path: writeTextFile { name = "dot-install4j"; text = ''
+> [...]
+> +in stdenv.mkDerivation rec {
+> +  pname = "neoload";
+> +  version = "4.1.4";
+>  
+>    src = fetchurl (
+>      if stdenv.hostPlatform.system == "x86_64-linux" then
+> -      { url = "http://neoload.installers.neotys.com/documents/download/neoload/v4.1/neoload_4_1_4_linux_x64.sh";
+> +      { url = "http://neoload.installers.neotys.com/documents/download/${pname}/v${lib.versions.majorMinor version}/${pname}_4_1_4_linux_x64.sh";
 
-LGTM
-
-Result of nixpkgs-review pr 127002 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  3 packages built:
-
-- home-assistant
-- python38Packages.bond-api
-- python39Packages.bond-api
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+```suggestion
+      { url = "http://neoload.installers.neotys.com/documents/download/${pname}/v${lib.versions.majorMinor version}/${pname}_${replaceStrings [ "." ] [ "_" ] version}_linux_x64.sh";
+```
