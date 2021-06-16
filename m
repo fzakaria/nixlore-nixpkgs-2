@@ -1,48 +1,36 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnutls: fix homepage
-Date: Wed, 16 Jun 2021 13:36:39 +0000
-Message-ID: <127092.patch.b2ba2a9a4c2d@nixpkgs.nixlore.dev>
-In-Reply-To: <127092@nixpkgs.nixlore.dev>
-References: <127092@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [21.05] ptcollab: 0.4.0 -> 0.4.1
+Date: Wed, 16 Jun 2021 13:39:27 +0000
+Message-ID: <127093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127092/commits/b2ba2a9a4c2d45a72499ee5fa4cf4f4a08d28244
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127093
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
-  <head>
-    <title>GnuTLS - GNU Project - Free Software Foundation</title>
-    <meta http-equiv="content-type" content='text/html; charset=utf-8' />
+(cherry picked from commit dffffdc912c6dfc3690f31edb55a51c2becffa6a)
 
-    <meta http-equiv="refresh" content="1; url=https://gnutls.org/" />
-    <script type="text/javascript">
-          window.location.href = "https://gnutls.org/"
-    </script>
-  </head>
-  <body>
-    <p>GnuTLS is at <a
-    href="https://gnutls.org/">https://gnutls.org/</a>.</p>
-    <hr/>
-  </body>
-</html>
+###### Motivation for this change
+Backport of simple patch bump from #127061. Should be better now @dotlambda.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/gnutls/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/gnutls/default.nix b/pkgs/development/libraries/gnutls/default.nix
-index bec366b8e168..2d9d280ba75f 100644
---- a/pkgs/development/libraries/gnutls/default.nix
-+++ b/pkgs/development/libraries/gnutls/default.nix
-@@ -112,7 +112,7 @@ stdenv.mkDerivation {
-        tampering, or message forgery."
-     '';
- 
--    homepage = "https://www.gnu.org/software/gnutls/";
-+    homepage = "https://gnutls.org/";
-     license = licenses.lgpl21Plus;
-     maintainers = with maintainers; [ eelco fpletz ];
-     platforms = platforms.all;
+GitHub: https://github.com/NixOS/nixpkgs/pull/127093
+base-commit: 0d40179fd4cd7252bd8f8763c02cc8991b891219
