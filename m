@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protoc-gen-twirp: 8.0.0 -> 8.1.0
-Date: Wed, 16 Jun 2021 15:43:45 +0000
-Message-ID: <127072.merged.1623858225@nixpkgs.nixlore.dev>
-In-Reply-To: <127072@nixpkgs.nixlore.dev>
-References: <127072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autoconf: use pname & version instead of name
+Date: Wed, 16 Jun 2021 15:49:21 +0000
+Message-ID: <127059.rc652822259@nixpkgs.nixlore.dev>
+In-Reply-To: <127059.patch.e81a4c282801@nixpkgs.nixlore.dev>
+References: <127059@nixpkgs.nixlore.dev> <127059.patch.e81a4c282801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127059#discussion_r652822259
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f68a20933e1de5f44b321589393bfa7a7d4e198e.
+> diff --git a/pkgs/development/tools/misc/autoconf/default.nix b/pkgs/development/tools/misc/autoconf/default.nix
+> @@ -6,10 +6,11 @@
+> [...]
+>  stdenv.mkDerivation rec {
+> -  name = "autoconf-2.71";
+> +  pname = "autoconf";
+> +  version = "2.71";
+>  
+>    src = fetchurl {
+> -    url = "mirror://gnu/autoconf/${name}.tar.xz";
+> +    url = "mirror://gnu/autoconf/${pname}-${version}.tar.xz";
+
+```suggestion
+    url = "mirror://gnu/autoconf/autoconf-${version}.tar.xz";
+```
