@@ -1,31 +1,32 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libwpe: 1.10.0 -> 1.10.1
-Date: Wed, 16 Jun 2021 16:53:40 +0000
-Message-ID: <127073.c862546577@nixpkgs.nixlore.dev>
-In-Reply-To: <127073@nixpkgs.nixlore.dev>
-References: <127073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.lightspeed-nvim: init at 2021-06-16
+Date: Wed, 16 Jun 2021 17:05:44 +0000
+Message-ID: <127111.c862555103@nixpkgs.nixlore.dev>
+In-Reply-To: <127111@nixpkgs.nixlore.dev>
+References: <127111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127073#issuecomment-862546577
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127111#issuecomment-862555103
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127073` at e120493d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-  3 packages built successfully:
+Result of `nixpkgs-review pr 127111` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- cog
-- libwpe
-- libwpe-fdo
+12 packages built:
 
---------
-
-Result of `nixpkgs-review pr 127073` at e120493d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- cog
-- libwpe
-- libwpe-fdo
+- spacevim
+- vimPlugins.coc-nvim
+- vimPlugins.gitsigns-nvim
+- vimPlugins.lightspeed-nvim
+- vimPlugins.nvim-dap-ui
+- vimPlugins.nvim-lspconfig
+- vimPlugins.registers-nvim
+- vimPlugins.traces-vim
+- vimPlugins.vim-elixir
+- vimPlugins.vim-lsp
+- vimPlugins.vim-ultest
+- vimPlugins.vimtex
