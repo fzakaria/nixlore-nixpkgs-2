@@ -1,19 +1,15 @@
-From: "freezeboy" <freezeboy@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glab: 1.18.0 -> 1.18.1
-Date: Wed, 16 Jun 2021 06:10:13 +0000
-Message-ID: <127022.r684757578@nixpkgs.nixlore.dev>
-In-Reply-To: <127022@nixpkgs.nixlore.dev>
-References: <127022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dua: 2.13.0 -> 2.13.1
+Date: Wed, 16 Jun 2021 06:13:17 +0000
+Message-ID: <126999.c862075286@nixpkgs.nixlore.dev>
+In-Reply-To: <126999@nixpkgs.nixlore.dev>
+References: <126999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127022#pullrequestreview-684757578
-X-GitHub-Login: freezeboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126999#issuecomment-862075286
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: freezeboy <freezeboy@users.noreply.github.com>
+Nothing major here, so just merging.
