@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nginxModules: some modules fail to build
-Date: Wed, 16 Jun 2021 01:35:55 +0000
-Message-ID: <90702.c861942501@nixpkgs.nixlore.dev>
-In-Reply-To: <90702@nixpkgs.nixlore.dev>
-References: <90702@nixpkgs.nixlore.dev>
+Subject: Re: buildRustCrate does not support features with spaces
+Date: Wed, 16 Jun 2021 21:31:24 +0000
+Message-ID: <90605.c862740820@nixpkgs.nixlore.dev>
+In-Reply-To: <90605@nixpkgs.nixlore.dev>
+References: <90605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90702#issuecomment-861942501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/90605#issuecomment-862740820
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
