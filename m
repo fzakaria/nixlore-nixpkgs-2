@@ -1,29 +1,28 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] _389-ds-base: 1.3.9.1 -> 2.0.5
-Date: Wed, 16 Jun 2021 21:39:25 +0000
-Message-ID: <126641.rc653072276@nixpkgs.nixlore.dev>
-In-Reply-To: <126641.rc650414734@nixpkgs.nixlore.dev>
-References: <126641@nixpkgs.nixlore.dev> <126641.rc650414734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postfix: 3.6.0 -> 3.6.1
+Date: Wed, 16 Jun 2021 21:41:36 +0000
+Message-ID: <126834.r685689663@nixpkgs.nixlore.dev>
+In-Reply-To: <126834@nixpkgs.nixlore.dev>
+References: <126834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126641#discussion_r653072276
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126834#pullrequestreview-685689663
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/ldap/389/default.nix b/pkgs/servers/ldap/389/default.nix
-> @@ -1,32 +1,108 @@
-> [...]
-> +
-> +, enableDna ? true
-> +, enableLdapi ? true
-> +, enableAutobind ? false
-> +, enableAutoDnSuffix ? false
-> +, enableBitwise ? true
-> +, enableAcctPolicy ? true
-> +, enablePosixWinsync ? true
+Approved.
 
-I don't really use this, I just wanted to update it since the current version we have in nixpkgs in insecure.
+LGTM
 
-I'd rather we expose these things so it's easy for users to override than not :)
+Result of nixpkgs-review pr 126834 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  6 packages built:
+
+- mailman
+- postfix
+- python38Packages.mailman
+- python38Packages.mailman-hyperkitty
+- python39Packages.mailman
+- python39Packages.mailman-hyperkitty
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
