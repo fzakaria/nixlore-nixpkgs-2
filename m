@@ -1,15 +1,15 @@
 From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gforth: fix cross-compilation
-Date: Wed, 16 Jun 2021 08:52:46 +0000
-Message-ID: <104778.c862179701@nixpkgs.nixlore.dev>
-In-Reply-To: <104778@nixpkgs.nixlore.dev>
-References: <104778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chicken: fix cross-compilation
+Date: Wed, 16 Jun 2021 17:47:21 +0000
+Message-ID: <104775.c862582063@nixpkgs.nixlore.dev>
+In-Reply-To: <104775@nixpkgs.nixlore.dev>
+References: <104775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104778#issuecomment-862179701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104775#issuecomment-862582063
 X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will incorporate your diffs into this PR and rebase on master, but looks like we're stuck for a while and should revisit next release.
+Hey @Mindavi, if you're free, could you also take a look at cross-compilation of CHICKEN as well? Let me know if you have any questions.
