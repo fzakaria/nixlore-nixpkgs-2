@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.xmonad-wallpaper: jailbreak
-Date: Wed, 16 Jun 2021 09:23:19 +0000
-Message-ID: <127021.c862200713@nixpkgs.nixlore.dev>
-In-Reply-To: <127021@nixpkgs.nixlore.dev>
-References: <127021@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] development: /s/name/pname&version/
+Date: Wed, 16 Jun 2021 09:24:56 +0000
+Message-ID: <126993.c862201801@nixpkgs.nixlore.dev>
+In-Reply-To: <126993@nixpkgs.nixlore.dev>
+References: <126993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127021#issuecomment-862200713
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126993#issuecomment-862201801
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you link the upstream issue in a comment, we can still intermediately merge this PR as a workaround until a new release is on hackage.
+is this preferred to be merged into master? or any package, that should get separated?
