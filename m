@@ -1,15 +1,15 @@
-From: "thefloweringash" <thefloweringash@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgsCross.armv7l-hf-multiplatform.spidermonkey_78: error: field 'ufp' has incomplete type 'user_vfp'
-Date: Wed, 16 Jun 2021 03:31:44 +0000
-Message-ID: <106947.c862010287@nixpkgs.nixlore.dev>
-In-Reply-To: <106947@nixpkgs.nixlore.dev>
-References: <106947@nixpkgs.nixlore.dev>
+Subject: Re: The NixOS SD image cannot be cross-compiled
+Date: Wed, 16 Jun 2021 19:45:29 +0000
+Message-ID: <106759.c862664284@nixpkgs.nixlore.dev>
+In-Reply-To: <106759@nixpkgs.nixlore.dev>
+References: <106759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106947#issuecomment-862010287
-X-GitHub-Login: thefloweringash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106759#issuecomment-862664284
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still important to me. This should be fixed by https://github.com/NixOS/nixpkgs/pull/114942.
+Talloc now also cross-builds, as mentioned in the issue.
