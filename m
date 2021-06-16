@@ -1,29 +1,22 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xdg-desktop-portal-wlr: 0.3.0 -> 0.4.0 and module
-Date: Wed, 16 Jun 2021 23:15:07 +0000
-Message-ID: <127085.c862792144@nixpkgs.nixlore.dev>
-In-Reply-To: <127085@nixpkgs.nixlore.dev>
-References: <127085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkerd: 2020-05-01 -> edge-21.6.2
+Date: Wed, 16 Jun 2021 23:16:08 +0000
+Message-ID: <127130.c862792637@nixpkgs.nixlore.dev>
+In-Reply-To: <127130@nixpkgs.nixlore.dev>
+References: <127130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127085#issuecomment-862792144
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127130#issuecomment-862792637
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127085` at a958a07b run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-  2 packages built successfully:
+Result of `nixpkgs-review pr 127130` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- nixos-install-tools
-- xdg-desktop-portal-wlr
+2 packages built:
 
---------
-
-Result of `nixpkgs-review pr 127085` at fdf96497 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- nixos-install-tools
-- xdg-desktop-portal-wlr
+- linkerd (linkerd_edge)
+- linkerd_stable
