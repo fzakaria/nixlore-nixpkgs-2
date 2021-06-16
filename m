@@ -1,15 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: microsoft teams shows black window with red border
-Date: Wed, 09 Jun 2021 01:17:15 +0000
-Message-ID: <95202.c857297926@nixpkgs.nixlore.dev>
-In-Reply-To: <95202@nixpkgs.nixlore.dev>
-References: <95202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fileSystems: strip trailing slash of mountPoints
+Date: Wed, 16 Jun 2021 01:35:28 +0000
+Message-ID: <95308.c861942345@nixpkgs.nixlore.dev>
+In-Reply-To: <95308@nixpkgs.nixlore.dev>
+References: <95308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95202#issuecomment-857297926
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95308#issuecomment-861942345
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe this was fixed
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
