@@ -1,12 +1,12 @@
 From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avocode: 4.14.0 -> 4.14.1
-Date: Wed, 16 Jun 2021 03:04:51 +0000
-Message-ID: <125239.r684683078@nixpkgs.nixlore.dev>
-In-Reply-To: <125239@nixpkgs.nixlore.dev>
-References: <125239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python38Packages.hg-evolve: 10.3.1 -> 10.3.2
+Date: Wed, 16 Jun 2021 03:04:54 +0000
+Message-ID: <125106.r684683095@nixpkgs.nixlore.dev>
+In-Reply-To: <125106@nixpkgs.nixlore.dev>
+References: <125106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125239#pullrequestreview-684683078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125106#pullrequestreview-684683095
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,8 +16,9 @@ Approved.
 
 LGTM
 
-Result of nixpkgs-review pr 125239 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+Result of nixpkgs-review pr 125106 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
-- avocode
+- python38Packages.hg-evolve
+- python39Packages.hg-evolve
 
 Reviewed-by: jonringer <jonringer@users.noreply.github.com>
