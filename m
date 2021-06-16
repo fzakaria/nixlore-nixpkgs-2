@@ -1,10 +1,12 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] knot-dns: 3.0.6 -> 3.0.7
-Date: Wed, 16 Jun 2021 06:37:15 +0000
-Message-ID: <127044@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] knot-dns: 3.0.6 -> 3.0.7
+Date: Wed, 16 Jun 2021 06:37:16 +0000
+Message-ID: <127044.patch.28dd3b6177da@nixpkgs.nixlore.dev>
+In-Reply-To: <127044@nixpkgs.nixlore.dev>
+References: <127044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127044/commits/28dd3b6177dae61005cfdaebac405e8dbf70b2dc
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,23 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 Fixes various bugs and introduces a few requested features.
 https://gitlab.nic.cz/knot/knot-dns/-/tags/v3.0.7
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127044
-base-commit: e264354b616f5cd0a614ad79aca81cb43daf28a1
+ pkgs/servers/dns/knot-dns/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/dns/knot-dns/default.nix b/pkgs/servers/dns/knot-dns/default.nix
+index 11adceb0f74d..0ded992dcee7 100644
+--- a/pkgs/servers/dns/knot-dns/default.nix
++++ b/pkgs/servers/dns/knot-dns/default.nix
+@@ -7,11 +7,11 @@ let inherit (lib) optional optionals; in
+ 
+ stdenv.mkDerivation rec {
+   pname = "knot-dns";
+-  version = "3.0.6";
++  version = "3.0.7";
+ 
+   src = fetchurl {
+     url = "https://secure.nic.cz/files/knot-dns/knot-${version}.tar.xz";
+-    sha256 = "63756ac5a00c3e4a066ed231a287faef5963a9183d77326e30bf0644cdf74f86";
++    sha256 = "2bad8be0be95c8f54a26d1e16299e65f31ae1b34bd6ad3819aa50e7b40521484";
+   };
+ 
+   outputs = [ "bin" "out" "dev" ];
