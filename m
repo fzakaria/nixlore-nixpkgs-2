@@ -1,24 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "yorickvP" <yorickvP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python38Packages.hg-evolve: 10.3.1 -> 10.3.2
-Date: Wed, 16 Jun 2021 03:04:54 +0000
-Message-ID: <125106.r684683095@nixpkgs.nixlore.dev>
-In-Reply-To: <125106@nixpkgs.nixlore.dev>
-References: <125106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.tensorflow: 2.4.1 -> 2.5.0
+Date: Wed, 16 Jun 2021 06:10:07 +0000
+Message-ID: <125328.c862073592@nixpkgs.nixlore.dev>
+In-Reply-To: <125328@nixpkgs.nixlore.dev>
+References: <125328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125106#pullrequestreview-684683095
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125328#issuecomment-862073592
+X-GitHub-Login: yorickvP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 125106 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
-
-- python38Packages.hg-evolve
-- python39Packages.hg-evolve
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+@CMCDragonkai keras-nightly (and the other python dependencies) are not required during the build, as far as I can tell.
