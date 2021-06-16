@@ -1,34 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "drewrisinger" <drewrisinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] README: replace 20.09 with 21.05
-Date: Wed, 16 Jun 2021 14:44:28 +0000
-Message-ID: <127102.patch.7473c61f09aa@nixpkgs.nixlore.dev>
-In-Reply-To: <127102@nixpkgs.nixlore.dev>
-References: <127102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.websocket-client: 0.58.0 -> 1.1.0
+Date: Wed, 16 Jun 2021 14:52:24 +0000
+Message-ID: <127099.rc652769792@nixpkgs.nixlore.dev>
+In-Reply-To: <127099.rc652758299@nixpkgs.nixlore.dev>
+References: <127099@nixpkgs.nixlore.dev> <127099.rc652758299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127102/commits/7473c61f09aab5fd4937d0027777cb792e71bedd
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127099#discussion_r652769792
+X-GitHub-Login: drewrisinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- README.md | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/websocket-client/default.nix b/pkgs/development/python-modules/websocket-client/default.nix
+> @@ -2,26 +2,23 @@
+>  , backports_ssl_match_hostname
 
-diff --git a/README.md b/README.md
-index 66025a20c4f2..3a03be0d4496 100644
---- a/README.md
-+++ b/README.md
-@@ -46,9 +46,9 @@ Nixpkgs and NixOS are built and tested by our continuous integration
- system, [Hydra](https://hydra.nixos.org/).
- 
- * [Continuous package builds for unstable/master](https://hydra.nixos.org/jobset/nixos/trunk-combined)
--* [Continuous package builds for the NixOS 20.09 release](https://hydra.nixos.org/jobset/nixos/release-20.09)
-+* [Continuous package builds for the NixOS 21.05 release](https://hydra.nixos.org/jobset/nixos/release-21.05)
- * [Tests for unstable/master](https://hydra.nixos.org/job/nixos/trunk-combined/tested#tabs-constituents)
--* [Tests for the NixOS 20.09 release](https://hydra.nixos.org/job/nixos/release-20.09/tested#tabs-constituents)
-+* [Tests for the NixOS 21.05 release](https://hydra.nixos.org/job/nixos/release-21.05/tested#tabs-constituents)
- 
- Artifacts successfully built with Hydra are published to cache at
- https://cache.nixos.org/. When successful build and test criteria are
+Thanks.
