@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitlab-runner service including "/cache" mount for docker executors even if overridden
-Date: Wed, 16 Jun 2021 01:35:56 +0000
-Message-ID: <106960.c861942507@nixpkgs.nixlore.dev>
-In-Reply-To: <106960@nixpkgs.nixlore.dev>
-References: <106960@nixpkgs.nixlore.dev>
+Subject: Re: unifi: lock down systemd settings
+Date: Wed, 16 Jun 2021 01:35:57 +0000
+Message-ID: <106951.c861942513@nixpkgs.nixlore.dev>
+In-Reply-To: <106951@nixpkgs.nixlore.dev>
+References: <106951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106960#issuecomment-861942507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106951#issuecomment-861942513
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
