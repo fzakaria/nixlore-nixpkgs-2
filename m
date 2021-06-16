@@ -1,39 +1,43 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pytorch: 1.8.1 -> 1.9.0
-Date: Wed, 16 Jun 2021 13:44:54 +0000
-Message-ID: <127094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pytorch: 1.8.1 -> 1.9.0
+Date: Wed, 16 Jun 2021 13:44:55 +0000
+Message-ID: <127094.patch.91bde9718faf@nixpkgs.nixlore.dev>
+In-Reply-To: <127094@nixpkgs.nixlore.dev>
+References: <127094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127094/commits/91bde9718faf27698c0fbea95ac9429ebf8830f8
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 Changelog:
 
 https://github.com/pytorch/pytorch/releases/tag/v1.9.0
-
-Tested build against CUDA :heavy_check_mark: .
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127094
-base-commit: 0082e65f4fe8b7d921e8a1b3f7474e0f484037b6
+ pkgs/development/python-modules/pytorch/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pytorch/default.nix b/pkgs/development/python-modules/pytorch/default.nix
+index 8fae54c84660..35eb79d8b2d3 100644
+--- a/pkgs/development/python-modules/pytorch/default.nix
++++ b/pkgs/development/python-modules/pytorch/default.nix
+@@ -117,7 +117,7 @@ let
+ in buildPythonPackage rec {
+   pname = "pytorch";
+   # Don't forget to update pytorch-bin to the same version.
+-  version = "1.8.1";
++  version = "1.9.0";
+ 
+   disabled = !isPy3k;
+ 
+@@ -132,7 +132,7 @@ in buildPythonPackage rec {
+     repo   = "pytorch";
+     rev    = "v${version}";
+     fetchSubmodules = true;
+-    sha256 = "sha256-HERbvmrfhWwH164GFHU/M0KbhVAuhI5sBZSxCZy8mRk=";
++    sha256 = "sha256-gZmEhV1zzfr/5T2uNfS+8knzyJIxnv2COWVyiAzU9jM=";
+   };
+ 
+   patches = lib.optionals stdenv.isDarwin [
