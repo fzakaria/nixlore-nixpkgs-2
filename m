@@ -1,33 +1,15 @@
-From: "Anna Kudriavtsev" <anna328p@gmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bundler: 2.1.4 -> 2.2.20
-Date: Wed, 16 Jun 2021 21:23:37 +0000
-Message-ID: <127140.patch.4c533ea1aa2a@nixpkgs.nixlore.dev>
-In-Reply-To: <127140@nixpkgs.nixlore.dev>
-References: <127140@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkerd: 2020-05-01 -> edge-21.6.2
+Date: Wed, 16 Jun 2021 21:25:05 +0000
+Message-ID: <127130.c862737452@nixpkgs.nixlore.dev>
+In-Reply-To: <127130@nixpkgs.nixlore.dev>
+References: <127130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127140/commits/4c533ea1aa2ac41c208d2983121c63f1d575acc8
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127130#issuecomment-862737452
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ruby-modules/bundler/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/ruby-modules/bundler/default.nix b/pkgs/development/ruby-modules/bundler/default.nix
-index fc2733de3f00..912bace20201 100644
---- a/pkgs/development/ruby-modules/bundler/default.nix
-+++ b/pkgs/development/ruby-modules/bundler/default.nix
-@@ -4,8 +4,8 @@ buildRubyGem rec {
-   inherit ruby;
-   name = "${gemName}-${version}";
-   gemName = "bundler";
--  version = "2.1.4";
--  source.sha256 = "12glbb1357x91fvd004jgkw7ihlkpc9dwr349pd7j83isqhls0ah";
-+  version = "2.2.20";
-+  source.sha256 = "259ba486173d72a71df43fee8e3bc8dcb868c8a65e0c4020af3a6f13c3a57ff8";
-   dontPatchShebangs = true;
- 
-   postFixup = ''
+_Thou shall never start version attributes with non-numerical characters_
