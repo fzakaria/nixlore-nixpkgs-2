@@ -1,22 +1,22 @@
-From: "mohe2015" <mohe2015@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] modules/apache-httpd: remove extra line in phpIni
-Date: Wed, 16 Jun 2021 13:56:59 +0000
-Message-ID: <127065.rc652716184@nixpkgs.nixlore.dev>
-In-Reply-To: <127065.rc652715497@nixpkgs.nixlore.dev>
-References: <127065@nixpkgs.nixlore.dev> <127065.rc652715497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: move availableComponents to passthru
+Date: Wed, 16 Jun 2021 13:58:45 +0000
+Message-ID: <127091.rc652717847@nixpkgs.nixlore.dev>
+In-Reply-To: <127091.rc652693724@nixpkgs.nixlore.dev>
+References: <127091@nixpkgs.nixlore.dev> <127091.rc652693724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127065#discussion_r652716184
-X-GitHub-Login: mohe2015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127091#discussion_r652717847
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-servers/apache-httpd/default.nix b/nixos/modules/services/web-servers/apache-httpd/default.nix
-> @@ -365,7 +365,6 @@ let
->        preferLocalBuild = true;
->      }
->      ''
-> -      cat ${php}/etc/php.ini > $out
+> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+> @@ -798,6 +796,7 @@ in with py.pkgs; buildPythonApplication rec {
+>    '';
+>  
+>    passthru = {
+> +    inherit availableComponents;
 
-At least I think this needs a cleanup somewhere somehow.
+Hmm, we could extend the update script to handle component tests automatically. :thinking:
