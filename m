@@ -1,38 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] intel-media-sdk: 21.2.0 -> 21.2.2
-Date: Wed, 16 Jun 2021 07:48:21 +0000
-Message-ID: <127049.patch.03becf0b5445@nixpkgs.nixlore.dev>
-In-Reply-To: <127049@nixpkgs.nixlore.dev>
-References: <127049@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] deno: 1.11.0 -> 1.11.1
+Date: Wed, 16 Jun 2021 07:50:35 +0000
+Message-ID: <127050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127049/commits/03becf0b54455d5d9e4f7119debeea7540501880
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127050
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/intel-media-sdk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/intel-media-sdk/default.nix b/pkgs/development/libraries/intel-media-sdk/default.nix
-index 78e2ebae96ac..47a3ca4f9f99 100644
---- a/pkgs/development/libraries/intel-media-sdk/default.nix
-+++ b/pkgs/development/libraries/intel-media-sdk/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "intel-media-sdk";
--  version = "21.2.0";
-+  version = "21.2.2";
- 
-   src = fetchFromGitHub {
-     owner = "Intel-Media-SDK";
-     repo = "MediaSDK";
-     rev = "intel-mediasdk-${version}";
--    sha256 = "sha256-LusgmvlWOMEQjy47IpA9IYcl/cUTSMmvxSwvV/ihs2g=";
-+    sha256 = "sha256-iSrr9g6C8YRcmu92sTyDCh76Cdu8wbDL3COwiVxox4Q=";
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
+Bump deno to `1.11.1`
+
+Backporting would also be great to keep stable up to date
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127050
+base-commit: e264354b616f5cd0a614ad79aca81cb43daf28a1
