@@ -1,30 +1,17 @@
-From: "expipiplus1" <expipiplus1@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.shellFor: Work around hoogle generation failure
-Date: Wed, 16 Jun 2021 07:18:01 +0000
-Message-ID: <127028.c862115716@nixpkgs.nixlore.dev>
-In-Reply-To: <127028@nixpkgs.nixlore.dev>
-References: <127028@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tfk8s: 0.1.3 -> 0.1.4
+Date: Wed, 16 Jun 2021 07:19:58 +0000
+Message-ID: <127048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127028#issuecomment-862115716
-X-GitHub-Login: expipiplus1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127048
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks
+tfk8s: 0.1.3 -> 0.1.4
 
-On Wed, 16 Jun 2021, 2:01 pm Dennis Gosnell, ***@***.***>
-wrote:
-
-> Merged #127028 <https://github.com/NixOS/nixpkgs/pull/127028> into
-> haskell-updates.
->
-> —
-> You are receiving this because you were mentioned.
-> Reply to this email directly, view it on GitHub
-> <https://github.com/NixOS/nixpkgs/pull/127028#event-4895553711>, or
-> unsubscribe
-> <https://github.com/notifications/unsubscribe-auth/AAGRJXHQE3PRKTYMM2IYBDLTTA44DANCNFSM46YOCWUA>
-> .
->
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127048
+base-commit: e264354b616f5cd0a614ad79aca81cb43daf28a1
