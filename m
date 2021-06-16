@@ -1,41 +1,15 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: 1.11.0 -> 1.11.1
-Date: Wed, 16 Jun 2021 07:50:36 +0000
-Message-ID: <127050.patch.a58e5facde96@nixpkgs.nixlore.dev>
-In-Reply-To: <127050@nixpkgs.nixlore.dev>
-References: <127050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] skaware: April 2021 bugfix update (plus an mdevd feature)
+Date: Wed, 16 Jun 2021 07:59:52 +0000
+Message-ID: <126953.merged.1623830392@nixpkgs.nixlore.dev>
+In-Reply-To: <126953@nixpkgs.nixlore.dev>
+References: <126953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127050/commits/a58e5facde96ec107ac4b92cffbd48a231a75fc5
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126953
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/deno/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/web/deno/default.nix b/pkgs/development/web/deno/default.nix
-index dee8ad0c9b84..1211440b6b43 100644
---- a/pkgs/development/web/deno/default.nix
-+++ b/pkgs/development/web/deno/default.nix
-@@ -17,15 +17,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "1.11.0";
-+  version = "1.11.1";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-rsQ9MdMgYPqnLzMfW4rwDpx5QKVDm6TMCCHqJzvTpjw=";
-+    sha256 = "sha256-+EXkWtqJihNx5wvEhRycVpPDs1QxfoqcbMW5aLrofI8=";
-   };
--  cargoSha256 = "sha256-nKbc73bEKb0XzuBZApu21E1OzkgU9sqbCaaWhUMiWdQ=";
-+  cargoSha256 = "sha256-j/1NJlGRq1MuE+EU7VstwSMmRYfudBmv3nAe3bAyv+U=";
- 
-   # Install completions post-install
-   nativeBuildInputs = [ installShellFiles ];
+Merged into master as 593f8bde3c97f5202d762d8195c295ebc03665da.
