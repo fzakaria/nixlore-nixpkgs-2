@@ -1,15 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "expipiplus1" <expipiplus1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.xknx: 0.18.5 -> 0.18.7
-Date: Wed, 16 Jun 2021 07:17:26 +0000
-Message-ID: <126666.c862115311@nixpkgs.nixlore.dev>
-In-Reply-To: <126666@nixpkgs.nixlore.dev>
-References: <126666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] CODEOWNERS: add expipiplus1 for Haskell files
+Date: Wed, 16 Jun 2021 07:17:40 +0000
+Message-ID: <127033.c862115472@nixpkgs.nixlore.dev>
+In-Reply-To: <127033@nixpkgs.nixlore.dev>
+References: <127033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126666#issuecomment-862115311
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127033#issuecomment-862115472
+X-GitHub-Login: expipiplus1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We are already limiting other Home Assistant dependencies (e.g., `snitun`). Could be an option here to get rid of the build failure.
+Thanks!
+
+On Wed, 16 Jun 2021, 1:54 pm Dennis Gosnell, ***@***.***>
+wrote:
+
+> Thanks!
+>
+> —
+> You are receiving this because you authored the thread.
+> Reply to this email directly, view it on GitHub
+> <https://github.com/NixOS/nixpkgs/pull/127033#issuecomment-862064661>, or
+> unsubscribe
+> <https://github.com/notifications/unsubscribe-auth/AAGRJXADFINSPL53LOQ62WLTTA36PANCNFSM46YRSICQ>
+> .
+>
