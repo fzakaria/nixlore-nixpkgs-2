@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "tbidne" <tbidne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-20.09] chromium: 91.0.4472.101 -> 91.0.4472.106
-Date: Wed, 16 Jun 2021 10:55:59 +0000
-Message-ID: <126932.merged.1623840959@nixpkgs.nixlore.dev>
-In-Reply-To: <126932@nixpkgs.nixlore.dev>
-References: <126932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.xmonad-wallpaper: jailbreak
+Date: Wed, 16 Jun 2021 10:56:01 +0000
+Message-ID: <127021.c862281050@nixpkgs.nixlore.dev>
+In-Reply-To: <127021@nixpkgs.nixlore.dev>
+References: <127021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126932
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127021#issuecomment-862281050
+X-GitHub-Login: tbidne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-20.09 as af2c2ac1f73bfe8434d78a5dc9b5bc875d1fa218.
+Thanks for the suggestion @sternenseemann. I didn't see a link to the repo on hackage, and it totally slipped my mind to look for it manually. Issue here: yeyan/xmonad-wallpaper/issues/2.
