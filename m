@@ -1,33 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Vala updates
-Date: Thu, 17 Jun 2021 16:27:43 +0000
-Message-ID: <127237@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] vala_0_48: 0.48.17 -> 0.48.18
+Date: Thu, 17 Jun 2021 16:27:44 +0000
+Message-ID: <127237.patch.34e4aa1c4909@nixpkgs.nixlore.dev>
+In-Reply-To: <127237@nixpkgs.nixlore.dev>
+References: <127237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127237/commits/34e4aa1c49094be43b2316af7535124f9ae6f354
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127237
-base-commit: b038fe144a81bb45037a005744c130561b98937c
+ pkgs/development/compilers/vala/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
+index 0c002227914a..ef31c0bcd934 100644
+--- a/pkgs/development/compilers/vala/default.nix
++++ b/pkgs/development/compilers/vala/default.nix
+@@ -127,8 +127,8 @@ in rec {
+   };
+ 
+   vala_0_48 = generic {
+-    version = "0.48.17";
+-    sha256 = "1wlb4vd7k6hg10s09npglbhfcgjzxkywd4v0l96qhn19m9b8cszj";
++    version = "0.48.18";
++    sha256 = "1pbz4nyrrf9wp8rp953sczx545s4g0h5mars9ynkn788dzs2h3wy";
+   };
+ 
+   vala_0_50 = generic {
