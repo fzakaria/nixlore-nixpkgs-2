@@ -1,37 +1,39 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] python3Packages.pyroute2-ipset: 0.6.1 -> 0.6.4
-Date: Thu, 17 Jun 2021 00:57:47 +0000
-Message-ID: <127151.patch.1603996fa052@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] python3Packages.pytest-cov: fix build, add missing deps
+Date: Thu, 17 Jun 2021 00:57:48 +0000
+Message-ID: <127151.patch.62fafe2329b0@nixpkgs.nixlore.dev>
 In-Reply-To: <127151@nixpkgs.nixlore.dev>
 References: <127151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/1603996fa052d38fc21ea84e37f4e30d9ee5b5c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/62fafe2329b07a000fcaac6f6be441fd27575b9c
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyroute2-ipset/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pytest-cov/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyroute2-ipset/default.nix b/pkgs/development/python-modules/pyroute2-ipset/default.nix
-index 5ea6c7ce5d4d..34a99898e74c 100644
---- a/pkgs/development/python-modules/pyroute2-ipset/default.nix
-+++ b/pkgs/development/python-modules/pyroute2-ipset/default.nix
-@@ -6,12 +6,12 @@
+diff --git a/pkgs/development/python-modules/pytest-cov/default.nix b/pkgs/development/python-modules/pytest-cov/default.nix
+index 732b69ec67aa..87f5972a747d 100644
+--- a/pkgs/development/python-modules/pytest-cov/default.nix
++++ b/pkgs/development/python-modules/pytest-cov/default.nix
+@@ -3,6 +3,7 @@
+ , fetchPypi
+ , pytest
+ , coverage
++, toml
+ }:
  
  buildPythonPackage rec {
-   pname = "pyroute2-ipset";
--  version = "0.6.1";
-+  version = "0.6.4";
+@@ -16,7 +17,7 @@ buildPythonPackage rec {
  
-   src = fetchPypi {
-     pname = "pyroute2.ipset";
-     inherit version;
--    sha256 = "1d5l9f028y7fjfbxpp5wls9ffdgrln24dlz8k4p11b5n445liakx";
-+    sha256 = "sha256-V6aUGYv4PGhxHoEjgNuqoRbd6ftqirO/ofNDQEACTy8=";
-   };
+   buildInputs = [ pytest ];
  
-   propagatedBuildInputs = [
+-  propagatedBuildInputs = [ coverage ];
++  propagatedBuildInputs = [ coverage toml ];
+ 
+   # xdist related tests fail with the following error
+   # OSError: [Errno 13] Permission denied: 'py/_code'
