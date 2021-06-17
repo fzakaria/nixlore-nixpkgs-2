@@ -1,33 +1,61 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yaru: add myself as maintainer, format
-Date: Thu, 17 Jun 2021 17:49:58 +0000
-Message-ID: <127246@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yaru: add myself as maintainer, format
+Date: Thu, 17 Jun 2021 17:49:59 +0000
+Message-ID: <127246.patch.d4a596b215c2@nixpkgs.nixlore.dev>
+In-Reply-To: <127246@nixpkgs.nixlore.dev>
+References: <127246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127246/commits/d4a596b215c2133a3718cdf99bf40223eb33e6a1
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127246
-base-commit: b26545db7e07e26f2ebacf449400f5aa04ee7f29
+ pkgs/data/themes/yaru/default.nix | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/data/themes/yaru/default.nix b/pkgs/data/themes/yaru/default.nix
+index c158ec3f5a95..b37a921bbab8 100644
+--- a/pkgs/data/themes/yaru/default.nix
++++ b/pkgs/data/themes/yaru/default.nix
+@@ -1,5 +1,18 @@
+-{ lib, stdenv, fetchFromGitHub, meson, sassc, pkg-config, glib, ninja,
+-  python3, gtk3, gnome, gtk-engine-murrine, humanity-icon-theme, hicolor-icon-theme }:
++{ lib
++, stdenv
++, fetchFromGitHub
++, meson
++, sassc
++, pkg-config
++, glib
++, ninja
++, python3
++, gtk3
++, gnome
++, gtk-engine-murrine
++, humanity-icon-theme
++, hicolor-icon-theme
++}:
+ 
+ stdenv.mkDerivation rec {
+   pname = "yaru";
+@@ -13,7 +26,9 @@ stdenv.mkDerivation rec {
+   };
+ 
+   nativeBuildInputs = [ meson sassc pkg-config glib ninja python3 ];
++
+   buildInputs = [ gtk3 gnome.gnome-themes-extra ];
++
+   propagatedBuildInputs = [ humanity-icon-theme hicolor-icon-theme ];
+ 
+   propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+@@ -27,6 +42,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/ubuntu/yaru";
+     license = with licenses; [ cc-by-sa-40 gpl3Plus lgpl21Only lgpl3Only ];
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ fortuneteller2k ];
+   };
+ }
