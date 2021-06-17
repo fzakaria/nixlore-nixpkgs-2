@@ -1,18 +1,37 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] makeDBusConf: make apparmor argument optional
-Date: Thu, 17 Jun 2021 19:49:49 +0000
-Message-ID: <127260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] makeDBusConf: make apparmor argument optional
+Date: Thu, 17 Jun 2021 19:49:50 +0000
+Message-ID: <127260.patch.88889d719a61@nixpkgs.nixlore.dev>
+In-Reply-To: <127260@nixpkgs.nixlore.dev>
+References: <127260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127260/commits/88889d719a6126beb3b51daf59e8348a520be518
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Description
-Backport of #127126 to `release-21.05`.
+The only in-tree use of this is the DBus NixOS module, which always
+passes apparmor (but the services.dbus.apparmor option defaults to
+"disabled").  Set the default in the function as well so other users
+of the function can take advantage of it.
 
+(cherry picked from commit e9f45cc69d6fb2a2e2446ce9606eb7e9c376959f)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127260
-base-commit: 246502ae2d5ca9def252abe0ce6363a0f08382a7
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 20daf163363b..0e42d2e389dc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14521,7 +14521,7 @@ in
+   dbus-sharp-glib-1_0 = callPackage ../development/libraries/dbus-sharp-glib/dbus-sharp-glib-1.0.nix { };
+   dbus-sharp-glib-2_0 = callPackage ../development/libraries/dbus-sharp-glib { };
+ 
+-  makeDBusConf = { suidHelper, serviceDirectories, apparmor }:
++  makeDBusConf = { suidHelper, serviceDirectories, apparmor ? "disabled" }:
+     callPackage ../development/libraries/dbus/make-dbus-conf.nix {
+       inherit suidHelper serviceDirectories apparmor;
+     };
