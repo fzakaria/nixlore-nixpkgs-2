@@ -1,40 +1,40 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python3Packages.labelbox: 2.5.4 -> 2.6.0
-Date: Thu, 17 Jun 2021 00:58:34 +0000
-Message-ID: <127151.patch.68ea5a10980a@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python3Packages.libcst: 0.3.18 -> 0.3.19
+Date: Thu, 17 Jun 2021 00:58:35 +0000
+Message-ID: <127151.patch.90f7a102748e@nixpkgs.nixlore.dev>
 In-Reply-To: <127151@nixpkgs.nixlore.dev>
 References: <127151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/68ea5a10980a60e5011bb8a7a978de64e6a01569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/90f7a102748e1ad42eee9b524cbe3e62528a8b13
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/labelbox/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/libcst/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/labelbox/default.nix b/pkgs/development/python-modules/labelbox/default.nix
-index 957b8ad5fd1f..423185b6f226 100644
---- a/pkgs/development/python-modules/labelbox/default.nix
-+++ b/pkgs/development/python-modules/labelbox/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/libcst/default.nix b/pkgs/development/python-modules/libcst/default.nix
+index 314bc82cd4fb..5a1ef3b7f737 100644
+--- a/pkgs/development/python-modules/libcst/default.nix
++++ b/pkgs/development/python-modules/libcst/default.nix
+@@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "labelbox";
--  version = "2.5.4";
-+  version = "2.6.0";
+   pname = "libcst";
+-  version = "0.3.18";
++  version = "0.3.19";
    disabled = pythonOlder "3.6";
  
-   src = fetchFromGitHub {
-     owner = "Labelbox";
-     repo = "labelbox-python";
--    rev = "v${version}";
--    sha256 = "0182klvm8bjcm8fkl9w8ypj12s026czgid8ldl6jjvmzhxpmss68";
-+    rev = "V${version}";
-+    sha256 = "1lkvc926i3c7isqhaja6k013qgla44cdhvkx76gpdyywq53i9mcb";
+   # Some files for tests missing from PyPi
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "instagram";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-19yGaKBLpGASSPv/aSX0kx9lh2JxKExHJDKKtuBbuqI=";
++    sha256 = "012g1hyaj015k2sf38a7jnpzjic0f8j97ar84d0f00w2ifzwx4ma";
    };
  
    propagatedBuildInputs = [
