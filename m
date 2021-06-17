@@ -1,42 +1,56 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "thyeun" <thyeun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Firefox: installing too many fonts crashes the content process
-Date: Thu, 17 Jun 2021 14:35:21 +0000
-Message-ID: <127224@nixpkgs.nixlore.dev>
+Subject: Error new installation with qtile
+Date: Thu, 17 Jun 2021 14:43:12 +0000
+Message-ID: <127225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127224
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127225
+X-GitHub-Login: thyeun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. install `firefox` and `google-fonts`
-2. attempt to load any webpage in firefox
-3. observe "tab has crashed" message in the GUI and a lot of "too many file handles for one message" errors in stdout
-4. after removing `google-fonts` everything is fine again
+Having the error as below
 
-**Expected behavior**
-webpages load normally
+```
+cannot build derivation '/nix/store/dp90xkys40nakl214jmx0ylmlqf1nzji-python3.7-cairocffi-1.2.0.drv': 1 dependencies couldn't be built
+building '/nix/store/p5ip57nvp8vmfl4sdv6pbinkcv7a2iiy-runuser.pam.drv'...
+cannot build derivation '/nix/store/csn1zcca2k9mycgciycmbfjzsq6jckn9-qtile-0.16.0.drv': 1 dependencies couldn't be built
+copying path '/nix/store/g2yvq9b49y2cv1xz1ichv9jm3gdcs828-libpcap-1.10.0' to 'local'...
+copying path '/nix/store/yqv4saggspw24f1kivgmhdwg20nzxa9q-libpciaccess-0.16' to 'local'...
+copying path '/nix/store/lvaxbhybgv7l31hwcxc9v99br61xhlwc-libpng-apng-1.6.37' to 'local'...
+copying path '/nix/store/4zbx7b3kk5q5pdzvc7vmmx8q6g5bip6l-libsamplerate-0.1.9' to 'local'...
+copying path '/nix/store/ifxjpgw7k8xv277964gkj305jzfmyj48-libselinux-3.0' to 'local'...
+copying path '/nix/store/9js2inf8b82yl2n6q1hs2yj2mkld93j7-libsodium-1.0.18' to 'local'...
+copying path '/nix/store/6mnxliaf20k1yg9zm7a32w18552d4i47-libssh2-1.9.0' to 'local'...
+cannot build derivation '/nix/store/93wcq5653cczcdz2ik9i1x7vqgwwvyv2-system-path.drv': 1 dependencies couldn't be built
+building '/nix/store/q2cgx9jhp4za44vyzw4gms34wb6w66zq-unit-40-eno1.link.drv'...
+cannot build derivation '/nix/store/saa0v6p9dqa88m1gx6mlll4v09kkmml3-xsession.drv': 1 dependencies couldn't be built
+cannot build derivation '/nix/store/c0q220ar9ikiiqgai5pgbj58kl53gwc6-nixos-system-thyeun-21.05.961.1f91fd10406.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/c0q220ar9ikiiqgai5pgbj58kl53gwc6-nixos-system-thyeun-21.05.961.1f91fd10406.drv' failed
+```
 
-**Notify maintainers**
-@edolstra @mweinelt 
+setting on  `configuration.nix` as below
 
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.43, NixOS, 21.11.git.c02751f4069M (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(root): `"nixos-21.11pre295280.fa0326ce523"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: firefox
+```
+nixpkgs.overlays = [
+                          (self: super: {
+                              qtile = super.qtile.overrideAttrs(oldAttrs: {
+                              pythonPath = oldAttrs.pythonPath ++ (with self.python37Packages; [
+                              xcffib
+  			      #cairocffi
+    			      setuptools
+                              setuptools-scm
+			      dateutil
+    			      dbus-python
+    			      mpd2
+    			      psutil
+    			      pyxdg
+ 			      pygobject3
+                            ]);
+                          });
+                        })];
 ```
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/127224
+GitHub: https://github.com/NixOS/nixpkgs/issues/127225
