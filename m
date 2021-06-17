@@ -1,17 +1,18 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amidst: 4.6 -> 4.7
-Date: Thu, 17 Jun 2021 01:13:32 +0000
-Message-ID: <127149.r685785488@nixpkgs.nixlore.dev>
-In-Reply-To: <127149@nixpkgs.nixlore.dev>
-References: <127149@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] [Backport release-21.05] linkerd: 2020-05-01 -> edge-21.6.2
+Date: Thu, 17 Jun 2021 01:15:09 +0000
+Message-ID: <127154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127149#pullrequestreview-685785488
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127154
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+# Description
+Backport of #127130 to `release-21.05`.
 
-Reviewed-by: IvarWithoutBones <IvarWithoutBones@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127154
+base-commit: 246502ae2d5ca9def252abe0ce6363a0f08382a7
