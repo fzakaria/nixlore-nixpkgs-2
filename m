@@ -1,37 +1,36 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mutt: 2.0.7 -> 2.1.0
-Date: Thu, 17 Jun 2021 19:52:24 +0000
-Message-ID: <127261@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mutt: 2.0.7 -> 2.1.0
+Date: Thu, 17 Jun 2021 19:52:25 +0000
+Message-ID: <127261.patch.2ae3954b824d@nixpkgs.nixlore.dev>
+In-Reply-To: <127261@nixpkgs.nixlore.dev>
+References: <127261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127261
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127261/commits/2ae3954b824d3dc407cf8241f77416f5081db511
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Version bump
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change (just mutt)
-- [x] Tested execution of all binary files
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
-cc: @matthiasbeyer
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127261
-base-commit: c06cb69ca0dc02b37e27104ac8415c3cab173328
+ pkgs/applications/networking/mailreaders/mutt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/mutt/default.nix b/pkgs/applications/networking/mailreaders/mutt/default.nix
+index b5f938b264ec..1428fa6a4287 100644
+--- a/pkgs/applications/networking/mailreaders/mutt/default.nix
++++ b/pkgs/applications/networking/mailreaders/mutt/default.nix
+@@ -27,11 +27,11 @@ with lib;
+ 
+ stdenv.mkDerivation rec {
+   pname = "mutt";
+-  version = "2.0.7";
++  version = "2.1.0";
+ 
+   src = fetchurl {
+     url = "http://ftp.mutt.org/pub/mutt/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-lXaIxqUhVhmS1PLyfPn+sjnHxsAELGBhwOR0p90mzJE=";
++    sha256 = "0dqd6gg1wwhxjgdfl8j0kf93mw43kvd6wrwrzkscq2wjrsy5p0w0";
+   };
+ 
+   patches = optional smimeSupport (fetchpatch {
