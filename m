@@ -1,35 +1,81 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rekor-cli, rekor-server: 0.1.1 -> 0.2.0
-Date: Thu, 17 Jun 2021 08:48:30 +0000
-Message-ID: <127191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rekor-cli, rekor-server: 0.1.1 -> 0.2.0
+Date: Thu, 17 Jun 2021 08:48:31 +0000
+Message-ID: <127191.patch.7a026e746548@nixpkgs.nixlore.dev>
+In-Reply-To: <127191@nixpkgs.nixlore.dev>
+References: <127191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127191/commits/7a026e746548bcac31adf41e60c2cea066712b75
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
 https://github.com/sigstore/rekor/releases/tag/v0.2.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127191
-base-commit: bb4697102b18ff2b45240ef2f4260901c6812205
+ pkgs/tools/security/rekor/default.nix | 30 ++++++++++-----------------
+ 1 file changed, 11 insertions(+), 19 deletions(-)
+
+diff --git a/pkgs/tools/security/rekor/default.nix b/pkgs/tools/security/rekor/default.nix
+index b260d46f934f..b9b49d4e2df0 100644
+--- a/pkgs/tools/security/rekor/default.nix
++++ b/pkgs/tools/security/rekor/default.nix
+@@ -1,21 +1,25 @@
+ { lib, buildGoModule, fetchFromGitHub }:
+ 
+ let
+-  generic = { pname, subPackages, description, postInstall }:
++  generic = { pname, packageToBuild, description }:
+     buildGoModule rec {
+       inherit pname;
+-      version = "0.1.1";
++      version = "0.2.0";
+ 
+       src = fetchFromGitHub {
+         owner = "sigstore";
+         repo = "rekor";
+         rev = "v${version}";
+-        sha256 = "1hvkfvc747g5r4h8vb1d8ikqxmlyxsycnlh78agmmjpxlasspmbk";
++        sha256 = "1y6qw55r30jgkcwc6434ly0v9dcfa2lc7z5djn7rjcqrjg3gn7yv";
+       };
+ 
+-      vendorSha256 = "0vdir9ia3hv27rkm6jnvhsfc3mxw36xfvwqnfd34rgzmzcfxlrbv";
++      vendorSha256 = "1wlh505ypwyr91wi80fpbap3far3fljwjd4mql2qcqgg0b1yay9s";
+ 
+-      inherit subPackages postInstall;
++      subPackages = [ packageToBuild ];
++
++      preBuild = ''
++        buildFlagsArray+=("-ldflags" "-s -w -X github.com/sigstore/rekor/${packageToBuild}/app.gitVersion=v${version}")
++      '';
+ 
+       meta = with lib; {
+         inherit description;
+@@ -28,24 +32,12 @@ let
+ in {
+   rekor-cli = generic {
+     pname = "rekor-cli";
+-    subPackages = [ "cmd/cli" ];
+-    # Will not be needed with the next version, the package as been renamed upstream
+-    postInstall = ''
+-      if [ -f "$out/bin/cli" ]; then
+-        mv "$out/bin/cli" "$out/bin/rekor-client"
+-      fi
+-    '';
++    packageToBuild = "cmd/rekor-cli";
+     description = "CLI client for Sigstore, the Signature Transparency Log";
+   };
+   rekor-server = generic {
+     pname = "rekor-server";
+-    subPackages = [ "cmd/server" ];
+-    # Will not be needed with the next version, the package as been renamed upstream
+-    postInstall = ''
+-      if [ -f "$out/bin/server" ]; then
+-        mv "$out/bin/server" "$out/bin/rekor-server"
+-      fi
+-    '';
++    packageToBuild = "cmd/rekor-server";
+     description = "Sigstore server, the Signature Transparency Log";
+   };
+ }
