@@ -1,33 +1,45 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] expect: fix missing tclsh in PATH; tcl: add tclWrapperArgs
-Date: Thu, 17 Jun 2021 18:43:31 +0000
-Message-ID: <127252@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tcl: allow passing in extra wrapper args through tclWrapperArgs
+Date: Thu, 17 Jun 2021 18:43:32 +0000
+Message-ID: <127252.patch.4109b119c20b@nixpkgs.nixlore.dev>
+In-Reply-To: <127252@nixpkgs.nixlore.dev>
+References: <127252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127252/commits/4109b119c20bd6b3aec646a945ea5f32e1146894
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127252
-base-commit: 204eb98e85679f3da6190048730434c3e62bfb90
+ pkgs/development/interpreters/tcl/tcl-package-hook.sh | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/interpreters/tcl/tcl-package-hook.sh b/pkgs/development/interpreters/tcl/tcl-package-hook.sh
+index 747783cb1c27..41603037931f 100644
+--- a/pkgs/development/interpreters/tcl/tcl-package-hook.sh
++++ b/pkgs/development/interpreters/tcl/tcl-package-hook.sh
+@@ -2,6 +2,8 @@
+ # * wrap any installed executables with a wrapper that configures TCLLIBPATH
+ # * write a setup hook that extends the TCLLIBPATH of any anti-dependencies
+ 
++tclWrapperArgs=( ${tclWrapperArgs-} )
++
+ # Add a directory to TCLLIBPATH, provided that it exists
+ _addToTclLibPath() {
+     local tclPkg="$1"
+@@ -50,10 +52,12 @@ wrapTclBins() {
+         return
+     fi
+ 
++    tclWrapperArgs+=(--prefix TCLLIBPATH ' ' "$TCLLIBPATH")
++
+     find "$tclBinsDir" -type f -executable -print |
+         while read -r someBin; do
+             echo "Adding TCLLIBPATH wrapper for $someBin"
+-            wrapProgram "$someBin" --prefix TCLLIBPATH ' ' "$TCLLIBPATH"
++            wrapProgram "$someBin" "${tclWrapperArgs[@]}"
+         done
+ }
+ 
