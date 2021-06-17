@@ -1,27 +1,19 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivial-builders: refactor writeTextFile to be overridable, fixes #126344
-Date: Thu, 17 Jun 2021 15:10:36 +0000
-Message-ID: <126758.rc653659105@nixpkgs.nixlore.dev>
-In-Reply-To: <126758.rc653610780@nixpkgs.nixlore.dev>
-References: <126758@nixpkgs.nixlore.dev> <126758.rc653610780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Terraform cleanup
+Date: Thu, 17 Jun 2021 15:32:00 +0000
+Message-ID: <126919.c863340501@nixpkgs.nixlore.dev>
+In-Reply-To: <126919@nixpkgs.nixlore.dev>
+References: <126919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126758#discussion_r653659105
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126919#issuecomment-863340501
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/trivial-builders/test-overriding.nix b/pkgs/build-support/trivial-builders/test-overriding.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +  };
-> +
-> +  # Run old checkPhase, but only succeed if it fails
-> +  assertFail = old: {
-> +    # write old checkPhase into a shell script, so we can check for
-> +    # the phase to fail even though we have `set -e`.
-> +    checkPhase = ''
-> +      if source "${writeShellScript "old-check-phase" old.checkPhase}" 2>/dev/null; then
+> This feels a bit premature - Especially as not all organizations have been able to move to 0.15 yet - I think we probably should give this a couple of months rather than dropping this - especially as keeping a terraform version in an overlay is _somewhat_ annoying.
+> 
+> (I know I'm not the only person who now wouldn't be able to update their primary system for a little while due to this change, which is quite unfortunate).
 
-I agree.
+I agree. Can we change the default but leave older versions until next release?
