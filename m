@@ -1,21 +1,15 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] obs-studio: add plugin wrapper
-Date: Thu, 17 Jun 2021 17:56:49 +0000
-Message-ID: <125308.c863443814@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jun 2021 17:58:34 +0000
+Message-ID: <125308.c863445071@nixpkgs.nixlore.dev>
 In-Reply-To: <125308@nixpkgs.nixlore.dev>
 References: <125308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125308#issuecomment-863443814
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125308#issuecomment-863445071
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
-
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
-
----
-
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+/status needs_reviewer
