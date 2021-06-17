@@ -1,15 +1,18 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.golang.Go: 0.18.1 -> 0.25.1
-Date: Thu, 17 Jun 2021 04:45:16 +0000
-Message-ID: <127176.merged.1623905116@nixpkgs.nixlore.dev>
-In-Reply-To: <127176@nixpkgs.nixlore.dev>
-References: <127176@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/12] [Backport release-21.05] Kernels 2021-06-17
+Date: Thu, 17 Jun 2021 04:45:45 +0000
+Message-ID: <127184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127176
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127184
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f0cc7b5f230859550a298c02e0a1152edfae90d.
+# Description
+Backport of #127155 to `release-21.05`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127184
+base-commit: 246502ae2d5ca9def252abe0ce6363a0f08382a7
