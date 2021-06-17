@@ -1,36 +1,39 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] darwin.Libsystem: add definitions TARGET_OS_{IOS,WATCH,BRIDGE,TV,SIMULATOR,NANO} to TargetConditionals.h
-Date: Thu, 17 Jun 2021 15:08:23 +0000
-Message-ID: <127229@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] darwin.Libsystem: add definitions TARGET_OS_{IOS,WATCH,BRIDGE,TV,SIMULATOR,NANO} to TargetConditionals.h
+Date: Thu, 17 Jun 2021 15:08:24 +0000
+Message-ID: <127229.patch.03137b50d2e4@nixpkgs.nixlore.dev>
+In-Reply-To: <127229@nixpkgs.nixlore.dev>
+References: <127229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127229/commits/03137b50d2e44e4649e505a429deac7272c3084f
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
+These are defined in the SDK for Apple compilers and some projects assume those are defined unconditionally.
 
-An alternative fix for #125449
-See discussion in https://reviews.llvm.org/D103598
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://reviews.llvm.org/D103598
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127229
-base-commit: b038fe144a81bb45037a005744c130561b98937c
+ .../darwin/apple-source-releases/Libsystem/default.nix      | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
+index cb85566b5128..66190b7b4e37 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/Libsystem/default.nix
+@@ -69,7 +69,13 @@ appleDerivation' stdenv {
+     #define TARGET_OS_UNIX          0
+     #define TARGET_OS_EMBEDDED      0
+     #define TARGET_OS_IPHONE        0
++    #define TARGET_OS_IOS           0
++    #define TARGET_OS_WATCH         0
++    #define TARGET_OS_BRIDGE        0
++    #define TARGET_OS_TV            0
++    #define TARGET_OS_SIMULATOR     0
+     #define TARGET_IPHONE_SIMULATOR 0
++    #define TARGET_OS_NANO          0
+     #define TARGET_OS_LINUX         0
+ 
+     #define TARGET_CPU_PPC          0
