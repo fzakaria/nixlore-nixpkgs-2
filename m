@@ -1,48 +1,61 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] tomcat10: init at 10.0.6
-Date: Thu, 17 Jun 2021 02:11:58 +0000
-Message-ID: <127167.patch.d2080550e3b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] tomcat7: drop package
+Date: Thu, 17 Jun 2021 02:11:59 +0000
+Message-ID: <127167.patch.b6ce33677523@nixpkgs.nixlore.dev>
 In-Reply-To: <127167@nixpkgs.nixlore.dev>
 References: <127167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127167/commits/d2080550e3b4c2fd492576e558b0f81022ffe436
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127167/commits/b6ce336775238977d4f8f050efc9b4f97d912128
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/tomcat/default.nix | 6 ++++++
- pkgs/top-level/all-packages.nix      | 3 ++-
- 2 files changed, 8 insertions(+), 1 deletion(-)
+ pkgs/servers/http/tomcat/default.nix | 6 ------
+ pkgs/top-level/aliases.nix           | 1 +
+ pkgs/top-level/all-packages.nix      | 1 -
+ 3 files changed, 1 insertion(+), 7 deletions(-)
 
 diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index 5b695c9e2090..5e0fe279b8ef 100644
+index 5e0fe279b8ef..7684b9ef41fd 100644
 --- a/pkgs/servers/http/tomcat/default.nix
 +++ b/pkgs/servers/http/tomcat/default.nix
-@@ -47,4 +47,10 @@ in {
-     versionMinor = "0.46";
-     sha256 = "02p1d7xkmfna5brwi5imjz83g5va1g6fxkiaj4q22l8jpkr6xf6h";
-   };
-+
-+  tomcat10 = common {
-+    versionMajor = "10";
-+    versionMinor = "0.6";
-+    sha256 = "1bpcxpsfws3b8ykq53vrcx3f04mvs5if80p329jm3x2dvdvj3d9n";
-+  };
- }
+@@ -30,12 +30,6 @@ let
+   });
+ 
+ in {
+-  tomcat7 = common {
+-    versionMajor = "7";
+-    versionMinor = "0.100";
+-    sha256 = "0wjjnvxjz0xbnsfgyp0xc7nlij4z093v54hg59vww2nmkz5mg01v";
+-  };
+-
+   tomcat8 = common {
+     versionMajor = "8";
+     versionMinor = "5.51";
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index eedf4fc75efc..7704bb953984 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -834,6 +834,7 @@ mapAliases ({
+   tex-gyre-termes-math = tex-gyre-math.termes; # added 2018-04-03
+   tftp_hpa = tftp-hpa; # added 2015-04-03
+   timescale-prometheus = promscale; # added 2020-09-29
++  tomcat7 = throw "tomcat7 has been removed from nixpkgs as it has reached end of life."; # added 2022-06-16
+   tomcat85 = tomcat8; # added 2020-03-11
+   torbrowser = tor-browser-bundle-bin; # added 2017-04-05
+   torch = throw "torch has been removed, as the upstream project has been abandoned"; # added 2020-03-28
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2cb0404e139e..c51b7caaccf3 100644
+index c51b7caaccf3..b82b89211dff 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -20014,7 +20014,8 @@ in
+@@ -20012,7 +20012,6 @@ in
+   trafficserver = callPackage ../servers/http/trafficserver { };
+ 
    inherit (callPackages ../servers/http/tomcat { })
-     tomcat7
+-    tomcat7
      tomcat8
--    tomcat9;
-+    tomcat9
-+    tomcat10;
- 
-   tomcat_mysql_jdbc = callPackage ../servers/http/tomcat/jdbc/mysql { };
- 
+     tomcat9
+     tomcat10;
