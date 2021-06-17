@@ -1,34 +1,45 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.strictyaml: 1.3.2 -> 1.4.2
-Date: Thu, 17 Jun 2021 01:17:30 +0000
-Message-ID: <127156@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.strictyaml: 1.3.2 -> 1.4.2
+Date: Thu, 17 Jun 2021 01:17:31 +0000
+Message-ID: <127156.patch.0b548037bf06@nixpkgs.nixlore.dev>
+In-Reply-To: <127156@nixpkgs.nixlore.dev>
+References: <127156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127156
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127156/commits/0b548037bf06ee8e3876e34c697896c3b434358f
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-updating packages I maintain
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127156
-base-commit: 1ffadaa858be623d87ce0c7907db6e72bee86451
+ pkgs/development/python-modules/strictyaml/default.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/strictyaml/default.nix b/pkgs/development/python-modules/strictyaml/default.nix
+index ddc497a64ab6..30028a9599cf 100644
+--- a/pkgs/development/python-modules/strictyaml/default.nix
++++ b/pkgs/development/python-modules/strictyaml/default.nix
+@@ -7,15 +7,20 @@
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "1.3.2";
++  version = "1.4.2";
+   pname = "strictyaml";
+   disabled = isPy27;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "637399fd80dccc95f5287b2606b74098b23c08031b7ec33c5afb314ccbf10948";
++    sha256 = "sha256-3bTk6AfdUQybx/xQ/I0Tae1pbtXMktSUtedSuoJ2paI=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace "ruamel.yaml==0.17.4" "ruamel.yaml"
++  '';
++
+   propagatedBuildInputs = [ ruamel_yaml python-dateutil ];
+ 
+   # Library tested with external tool
