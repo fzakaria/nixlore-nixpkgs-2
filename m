@@ -1,37 +1,32 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] tomcat updates
-Date: Thu, 17 Jun 2021 02:11:55 +0000
-Message-ID: <127167@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] tomcat9: 9.0.31 -> 9.0.46
+Date: Thu, 17 Jun 2021 02:11:56 +0000
+Message-ID: <127167.patch.120dfe621738@nixpkgs.nixlore.dev>
+In-Reply-To: <127167@nixpkgs.nixlore.dev>
+References: <127167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127167/commits/120dfe62173840ed564f2d95d70dcce384d70194
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-- long overdue version bumps
-- drop [unsupported versions](https://en.wikipedia.org/wiki/Apache_Tomcat#Releases) which should have been dropped long ago
-- add missing version
-- [update maintainers list](https://github.com/NixOS/nixpkgs/pull/84377#discussion_r409917670)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127167
-base-commit: 961cae37edeb34b5dec8060e49e5abbde3af9c00
+ pkgs/servers/http/tomcat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
+index 78e108d8c8da..5b695c9e2090 100644
+--- a/pkgs/servers/http/tomcat/default.nix
++++ b/pkgs/servers/http/tomcat/default.nix
+@@ -44,7 +44,7 @@ in {
+ 
+   tomcat9 = common {
+     versionMajor = "9";
+-    versionMinor = "0.31";
+-    sha256 = "0hybcy280qhhp9if58xw0rmyyqz1m1bzby7qnwz3y2wc1y4is48v";
++    versionMinor = "0.46";
++    sha256 = "02p1d7xkmfna5brwi5imjz83g5va1g6fxkiaj4q22l8jpkr6xf6h";
+   };
+ }
