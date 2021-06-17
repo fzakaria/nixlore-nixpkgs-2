@@ -1,15 +1,18 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lasem: 0.4.4 -> 0.5.1
-Date: Thu, 17 Jun 2021 19:46:09 +0000
-Message-ID: <127219.closed.1623959169@nixpkgs.nixlore.dev>
-In-Reply-To: <127219@nixpkgs.nixlore.dev>
-References: <127219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] makeDBusConf: make apparmor argument optional
+Date: Thu, 17 Jun 2021 19:49:49 +0000
+Message-ID: <127260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127219
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127260
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+# Description
+Backport of #127126 to `release-21.05`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127260
+base-commit: 246502ae2d5ca9def252abe0ce6363a0f08382a7
