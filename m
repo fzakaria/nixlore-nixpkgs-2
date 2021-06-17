@@ -1,27 +1,56 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] drogon: init at 1.6.0
-Date: Thu, 17 Jun 2021 01:46:48 +0000
-Message-ID: <127117.rc653166284@nixpkgs.nixlore.dev>
-In-Reply-To: <127117@nixpkgs.nixlore.dev>
-References: <127117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxmp: 4.4.1 -> 4.5.0
+Date: Thu, 17 Jun 2021 01:50:16 +0000
+Message-ID: <127097.c862851909@nixpkgs.nixlore.dev>
+In-Reply-To: <127097@nixpkgs.nixlore.dev>
+References: <127097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127117#discussion_r653166284
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127097#issuecomment-862851909
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/drogon/no_unused_parameter.patch b/pkgs/development/libraries/drogon/no_unused_parameter.patch
-> @@ -0,0 +1,12 @@
-> [...]
-> +index f4b3b25..200870e 100755
-> +--- a/CMakeLists.txt
-> ++++ b/CMakeLists.txt
-> +@@ -71,6 +71,7 @@ endif (BUILD_DROGON_SHARED)
-> + 
-> + if (CMAKE_CXX_COMPILER_ID MATCHES GNU)
-> +     target_compile_options(${PROJECT_NAME} PRIVATE -Wall -Wextra -Werror)
-> ++    set(CMAKE_CXX_FLAGS -Wno-unused-parameter)
+Result of `nixpkgs-review pr 127097` at 34fa2109 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This isn't nix-specific, should probably be upstreamed
+  3 packages built successfully:
+
+- easyrpg-player
+- libxmp
+- xmp
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/libraries/libxmp/default.nix:6:3:
+```
+  |
+6 |   meta = with lib; {
+  |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 127097` at 34fa2109 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built successfully:
+
+- easyrpg-player
+- libxmp
+- xmp
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/libraries/libxmp/default.nix:6:3:
+```
+  |
+6 |   meta = with lib; {
+  |   ^
+```
