@@ -1,15 +1,15 @@
-From: "endocrimes" <endocrimes@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform_0_{12,13,14,15}: help users upgrade
-Date: Thu, 17 Jun 2021 12:41:35 +0000
-Message-ID: <127203.c863205621@nixpkgs.nixlore.dev>
-In-Reply-To: <127203@nixpkgs.nixlore.dev>
-References: <127203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-panel: init at 0.3.2
+Date: Thu, 17 Jun 2021 12:41:36 +0000
+Message-ID: <127163.r686252043@nixpkgs.nixlore.dev>
+In-Reply-To: <127163@nixpkgs.nixlore.dev>
+References: <127163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127203#issuecomment-863205621
-X-GitHub-Login: endocrimes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127163#pullrequestreview-686252043
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@grahamc We also probably need to add a release note for the original PR about the removals of all pre-1.0 terraform versions tbh
+Changes requested.
