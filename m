@@ -1,38 +1,39 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 057/100] python3Packages.aio-geojson-geonetnz-volcano: 0.5 -> 0.6
-Date: Thu, 17 Jun 2021 00:57:56 +0000
-Message-ID: <127151.patch.98659a4cf196@nixpkgs.nixlore.dev>
+Subject: [PATCH 058/100] python3Packages.aio-georss-client: 0.7 -> 0.8
+Date: Thu, 17 Jun 2021 00:57:57 +0000
+Message-ID: <127151.patch.92bd51f82e75@nixpkgs.nixlore.dev>
 In-Reply-To: <127151@nixpkgs.nixlore.dev>
 References: <127151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/98659a4cf196d617f5f2cbf98642e8fbcaae2b4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/92bd51f82e7567725f597be43b82b2d12a797c03
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/aio-geojson-geonetnz-volcano/default.nix   | 4 ++--
+ pkgs/development/python-modules/aio-georss-client/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aio-geojson-geonetnz-volcano/default.nix b/pkgs/development/python-modules/aio-geojson-geonetnz-volcano/default.nix
-index 97adb2f8fe07..3cc46ae3afb9 100644
---- a/pkgs/development/python-modules/aio-geojson-geonetnz-volcano/default.nix
-+++ b/pkgs/development/python-modules/aio-geojson-geonetnz-volcano/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/development/python-modules/aio-georss-client/default.nix b/pkgs/development/python-modules/aio-georss-client/default.nix
+index 1ac37e8b602a..2b40028721a7 100644
+--- a/pkgs/development/python-modules/aio-georss-client/default.nix
++++ b/pkgs/development/python-modules/aio-georss-client/default.nix
+@@ -15,14 +15,14 @@
  
  buildPythonPackage rec {
-   pname = "aio-geojson-geonetnz-volcano";
--  version = "0.5";
-+  version = "0.6";
+   pname = "aio-georss-client";
+-  version = "0.7";
++  version = "0.8";
+   disabled = pythonOlder "3.7";
  
    src = fetchFromGitHub {
      owner = "exxamalte";
-     repo = "python-aio-geojson-geonetnz-volcano";
+     repo = "python-aio-georss-client";
      rev = "v${version}";
--    sha256 = "0x4i9gjwb2j788aw4j47bxin0d2ma3khssprq4ga3cjzx2qjwjvn";
-+    sha256 = "0n97kij2fprzajh57sy1z57kaqiil7pd5y67lq2hqm2cnvkar5ci";
+-    sha256 = "1nhw2sf92dbizxdcil1wdmbaa3hbmsiriy8jfzpqxsliw5dc0kmh";
++    sha256 = "0447scp5n906p8kfzy0lwdq06f6hkq71r2zala6g3vr6b3kla6h8";
    };
  
    propagatedBuildInputs = [
