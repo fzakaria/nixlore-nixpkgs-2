@@ -1,57 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pytest-xdist: 2.2.1 -> 2.3.0
-Date: Thu, 17 Jun 2021 18:03:13 +0000
-Message-ID: <127247.patch.2f4ac3039960@nixpkgs.nixlore.dev>
-In-Reply-To: <127247@nixpkgs.nixlore.dev>
-References: <127247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] gtkmm: 3.24.4 -> 3.24.5; 4.0.1 -> 4.2.0
+Date: Thu, 17 Jun 2021 18:09:25 +0000
+Message-ID: <127248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127247/commits/2f4ac30399602f02ca56c9559f5fe46106df781e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127248
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pytest-dev/pytest-xdist/blob/v2.3.0/CHANGELOG.rst
----
- .../python-modules/pytest-xdist/default.nix            | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/pytest-xdist/default.nix b/pkgs/development/python-modules/pytest-xdist/default.nix
-index f87169a630bd..e9b13177d9dd 100644
---- a/pkgs/development/python-modules/pytest-xdist/default.nix
-+++ b/pkgs/development/python-modules/pytest-xdist/default.nix
-@@ -1,7 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
--, isPy27
-+, pythonOlder
- , setuptools-scm
- , pytestCheckHook
- , filelock
-@@ -13,12 +13,12 @@
- 
- buildPythonPackage rec {
-   pname = "pytest-xdist";
--  version = "2.2.1";
--  disabled = isPy27;
-+  version = "2.3.0";
-+  disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "718887296892f92683f6a51f25a3ae584993b06f7076ce1e1fd482e59a8220a2";
-+    sha256 = "e8ecde2f85d88fbcadb7d28cb33da0fa29bca5cf7d5967fa89fc0e97e5299ea5";
-   };
- 
-   nativeBuildInputs = [ setuptools-scm ];
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-   ];
- 
-   meta = with lib; {
--    description = "py.test xdist plugin for distributed testing and loop-on-failing modes";
-+    description = "Pytest xdist plugin for distributed testing and loop-on-failing modes";
-     homepage = "https://github.com/pytest-dev/pytest-xdist";
-     license = licenses.mit;
-     maintainers = with maintainers; [ dotlambda ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127248
+base-commit: c9cc001679617321b64641cbfcf969fc749a8295
