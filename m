@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] python3Packages.twitter: 1.18.0 -> 1.19.3
-Date: Thu, 17 Jun 2021 00:57:18 +0000
-Message-ID: <127151.patch.ca50e23870b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] python3Packages.typecode: 21.2.24 -> 21.6.1
+Date: Thu, 17 Jun 2021 00:57:19 +0000
+Message-ID: <127151.patch.8899d9168f71@nixpkgs.nixlore.dev>
 In-Reply-To: <127151@nixpkgs.nixlore.dev>
 References: <127151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/ca50e23870b42f33cb947eb9559a2d538947b536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/8899d9168f71517bb5da4a888e60aef59758a07a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/twitter/default.nix | 4 ++--
+ pkgs/development/python-modules/typecode/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/twitter/default.nix b/pkgs/development/python-modules/twitter/default.nix
-index 7114dc661f42..2434db6cd3d5 100644
---- a/pkgs/development/python-modules/twitter/default.nix
-+++ b/pkgs/development/python-modules/twitter/default.nix
-@@ -5,11 +5,11 @@
- 
+diff --git a/pkgs/development/python-modules/typecode/default.nix b/pkgs/development/python-modules/typecode/default.nix
+index c1208193f017..baed3c7fe41c 100644
+--- a/pkgs/development/python-modules/typecode/default.nix
++++ b/pkgs/development/python-modules/typecode/default.nix
+@@ -13,11 +13,11 @@
+ }:
  buildPythonPackage rec {
-   pname = "twitter";
--  version = "1.18.0";
-+  version = "1.19.3";
+   pname = "typecode";
+-  version = "21.2.24";
++  version = "21.6.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "acdc85e5beea752967bb64c63bde8b915c49a31a01db1b2fecccf9f2c1d5c44d";
-+    sha256 = "a56ff9575fbd50a51ce91107dcb5a4c3fd00c2ba1bcb172ce538b0948d3626e6";
+-    sha256 = "eaac8aee0b9c6142ad44671252ba00748202d218347d1c0451ce6cd76561e01b";
++    sha256 = "d3a82859df5607c900972e08e1bca31e3fe2daed37afd1b8231cad2ef613d8d6";
    };
  
-   doCheck = false;
+   dontConfigure = true;
