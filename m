@@ -1,48 +1,32 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome.gnome-todo: 40.0 -> 40.1
-Date: Thu, 17 Jun 2021 14:04:41 +0000
-Message-ID: <127223.patch.890449fca464@nixpkgs.nixlore.dev>
-In-Reply-To: <127223@nixpkgs.nixlore.dev>
-References: <127223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: 2.68.2 -> 2.68.3
+Date: Thu, 17 Jun 2021 14:17:19 +0000
+Message-ID: <127213.r686370105@nixpkgs.nixlore.dev>
+In-Reply-To: <127213@nixpkgs.nixlore.dev>
+References: <127213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127223/commits/890449fca4647ecf66c80a8178fa726fdade3e03
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127213#pullrequestreview-686370105
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ftp.gnome.org/pub/GNOME/sources/gnome-todo/40/gnome-todo-40.1.news
----
- pkgs/desktops/gnome/apps/gnome-todo/default.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+Approved.
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-todo/default.nix b/pkgs/desktops/gnome/apps/gnome-todo/default.nix
-index ae1334cd562b..985c6dfe2677 100644
---- a/pkgs/desktops/gnome/apps/gnome-todo/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-todo/default.nix
-@@ -25,11 +25,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-todo";
--  version = "40.0";
-+  version = "40.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    sha256 = "aAl8lvBnXHFCZn0QQ0ToNHLdf8xTj+wKzb9gJrucobE=";
-+    sha256 = "A0tCNN7BCCuZnngnkvn+4wUeHkOSCL9G6nBu+f5YLuQ=";
-   };
- 
-   nativeBuildInputs = [
-@@ -62,10 +62,6 @@ stdenv.mkDerivation rec {
-   postPatch = ''
-     chmod +x build-aux/meson/meson_post_install.py
-     patchShebangs build-aux/meson/meson_post_install.py
--
--    # https://gitlab.gnome.org/GNOME/gnome-todo/merge_requests/103
--    substituteInPlace src/meson.build \
--      --replace 'Gtk-3.0' 'Gtk-4.0'
-   '';
- 
-   passthru = {
+[Changes](https://ftp.gnome.org/pub/GNOME/sources/glib/2.68/glib-2.68.3.news) look okay:
+
+> Overview of changes in GLib 2.68.3
+> ==================================
+>
+> * Bugs fixed:
+> 	   - #2311 <https://gitlab.gnome.org/GNOME/glib/issues/2311> testfilemonitor test leaks ip_watched_file_t struct
+> 	   - #2417 <https://gitlab.gnome.org/GNOME/glib/issues/2417> GFile: `g_file_replace_contents()` reports `G_IO_ERROR_WRONG_ETAG` when saving from a symlink
+> 	   - !2133 <https://gitlab.gnome.org/GNOME/glib/merge_requests/2133> Backport !2128 <https://gitlab.gnome.org/GNOME/glib/merge_requests/2128> “inotify: Fix a memory leak” to glib-2-68
+> 	   - !2137 <https://gitlab.gnome.org/GNOME/glib/merge_requests/2137> Backport !2136 <https://gitlab.gnome.org/GNOME/glib/merge_requests/2136> “tlscertificate: Avoid possible invalid read” to glib-2-68
+> 	   - !2141 <https://gitlab.gnome.org/GNOME/glib/merge_requests/2141> Backport !2138 <https://gitlab.gnome.org/GNOME/glib/merge_requests/2138> “glocalfileoutputstream: Fix ETag check when replacing through a symlink” to glib-2-68
+>
+
+Thanks.
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
