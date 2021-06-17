@@ -1,31 +1,26 @@
-From: "Phillip Cloud" <cpcloud@gmail.com>
+From: "andir" <andir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] tensorflow-lite: quote CXXSTANDARD value
-Date: Thu, 17 Jun 2021 12:38:22 +0000
-Message-ID: <127209.patch.00c1a942c195@nixpkgs.nixlore.dev>
-In-Reply-To: <127209@nixpkgs.nixlore.dev>
-References: <127209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform_0_{12,13,14,15}: help users upgrade
+Date: Thu, 17 Jun 2021 12:39:17 +0000
+Message-ID: <127203.rc653524849@nixpkgs.nixlore.dev>
+In-Reply-To: <127203.patch.e95442a5fe6e@nixpkgs.nixlore.dev>
+References: <127203@nixpkgs.nixlore.dev> <127203.patch.e95442a5fe6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127209/commits/00c1a942c195c61147131aa2ac39fbe5e92a2135
-X-GitHub-Login: cpcloud
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127203#discussion_r653524849
+X-GitHub-Login: andir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/math/tensorflow-lite/default.nix          | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -818,10 +818,19 @@ mapAliases ({
+>    telepathy_salut = telepathy-salut; # added 2018-02-25
+>    telnet = inetutils; # added 2018-05-15
+>    terraform_1_0_0 = terraform_1_0; # added 2021-06-15
+> -  terraform_0_12 = throw "terraform 0.12 has been removed"; # added 2021-06-15
+> -  terraform_0_13 = throw "terraform 0.13 has been removed"; # added 2021-06-15
+> -  terraform_0_14 = throw "terraform 0.14 has been removed"; # added 2021-06-15
+> -  terraform_0_15 = throw "terraform 0.15 has been removed"; # added 2021-06-15
+> +  terraform_0_12 = throw ''
 
-diff --git a/pkgs/development/libraries/science/math/tensorflow-lite/default.nix b/pkgs/development/libraries/science/math/tensorflow-lite/default.nix
-index d512ee965eb5..cf2346bad271 100644
---- a/pkgs/development/libraries/science/math/tensorflow-lite/default.nix
-+++ b/pkgs/development/libraries/science/math/tensorflow-lite/default.nix
-@@ -150,7 +150,7 @@ stdenv.mkDerivation rec {
-       # such and would be used in dependents like libedgetpu
-       buildFlagsArray+=(
-         INCLUDES="-I $PWD ${includes}"
--        CXXSTANDARD=-std=c++17
-+        CXXSTANDARD="-std=c++17"
-         TARGET_TOOLCHAIN_PREFIX=""
-         -j$NIX_BUILD_CORES
-         all)
+Why do we have two different flavors of throws here? Why shouldn't a user of 0.14 receive the nice error message?
