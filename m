@@ -1,38 +1,19 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bosh-cli: 6.4.3 -> 6.4.4
-Date: Thu, 17 Jun 2021 01:36:43 +0000
-Message-ID: <127159.patch.dd1b9306467d@nixpkgs.nixlore.dev>
-In-Reply-To: <127159@nixpkgs.nixlore.dev>
-References: <127159@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Revert "python3Packages.tensorflow: 2.4.1 -> 2.5.0"
+Date: Thu, 17 Jun 2021 01:39:03 +0000
+Message-ID: <127160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127159/commits/dd1b9306467d6ad3cfaabfb0d8d5a79c8c76404b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127160
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/bosh-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Reverts NixOS/nixpkgs#125328
 
-diff --git a/pkgs/applications/networking/cluster/bosh-cli/default.nix b/pkgs/applications/networking/cluster/bosh-cli/default.nix
-index 070af87f9c4b..2354a41a6a66 100644
---- a/pkgs/applications/networking/cluster/bosh-cli/default.nix
-+++ b/pkgs/applications/networking/cluster/bosh-cli/default.nix
-@@ -8,13 +8,13 @@
- buildGoModule rec {
-   pname = "bosh-cli";
- 
--  version = "6.4.3";
-+  version = "6.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "cloudfoundry";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1glxwk0fv52rjim7ihcxkjx19fsn9k7gzg9zmwxgx8wpsjrdcq3f";
-+    sha256 = "sha256-N7GrxePNewxhHnkQP/XBdUIEL5FsFD4avouZaIO+BKc=";
-   };
-   vendorSha256 = null;
- 
+Script which merges if everything was successfully built still triggered after canceling the `nixpkgs-review`... I apologize for the bad merge
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127160
+base-commit: 43362bd872ee56f7c3c391e84d7bfaf900de7f93
