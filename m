@@ -1,31 +1,34 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] top-level: fix typo
-Date: Thu, 17 Jun 2021 09:16:56 +0000
-Message-ID: <127194.patch.670806197565@nixpkgs.nixlore.dev>
-In-Reply-To: <127194@nixpkgs.nixlore.dev>
-References: <127194@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] portfolio: 0.52.0 -> 0.53.1
+Date: Thu, 17 Jun 2021 09:35:05 +0000
+Message-ID: <127195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127194/commits/6708061975655d43dca265f10865673d5fa2a66f
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127195
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/stage.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Update portfolio.
 
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 931ad1f01ae9..a7905d0db299 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -151,7 +151,7 @@ let
-   otherPackageSets = self: super: {
-     # This maps each entry in lib.systems.examples to its own package
-     # set. Each of these will contain all packages cross compiled for
--    # that target system. For instance, pkgsCross.rasberryPi.hello,
-+    # that target system. For instance, pkgsCross.raspberryPi.hello,
-     # will refer to the "hello" package built for the ARM6-based
-     # Raspberry Pi.
-     pkgsCross = lib.mapAttrs (n: crossSystem:
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127195
+base-commit: acb6aaddf34d326b98a1b4c5bff2dede399d41e7
