@@ -1,39 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python3Packages.jc: 1.14.4 -> 1.15.4
-Date: Thu, 17 Jun 2021 00:58:32 +0000
-Message-ID: <127151.patch.1c955842b945@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] python3Packages.kmapper: 2.0.0 -> 2.0.1
+Date: Thu, 17 Jun 2021 00:58:33 +0000
+Message-ID: <127151.patch.b999db7ae6ac@nixpkgs.nixlore.dev>
 In-Reply-To: <127151@nixpkgs.nixlore.dev>
 References: <127151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/1c955842b9458429c8c4b60fca899028ee7ea22e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/b999db7ae6acefb5504c6cb3daf5675945c39913
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/jc/default.nix | 4 ++--
+ pkgs/development/python-modules/kmapper/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jc/default.nix b/pkgs/development/python-modules/jc/default.nix
-index 61c9e85ced2e..10f09d912e78 100644
---- a/pkgs/development/python-modules/jc/default.nix
-+++ b/pkgs/development/python-modules/jc/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/development/python-modules/kmapper/default.nix b/pkgs/development/python-modules/kmapper/default.nix
+index 87f22172c495..630c025e0936 100644
+--- a/pkgs/development/python-modules/kmapper/default.nix
++++ b/pkgs/development/python-modules/kmapper/default.nix
+@@ -15,13 +15,13 @@
  
  buildPythonPackage rec {
-   pname = "jc";
--  version = "1.14.4";
-+  version = "1.15.4";
-   disabled = isPy27;
+   pname = "kmapper";
+-  version = "2.0.0";
++  version = "2.0.1";
  
    src = fetchFromGitHub {
-     owner = "kellyjonbrazil";
-     repo = "jc";
+     owner = "scikit-tda";
+     repo = "kepler-mapper";
      rev = "v${version}";
--    sha256 = "sha256-RJiJByORpdMWZkA7q7A+WoV4S/UcOP/VZ5TVxFMLYSg=";
-+    sha256 = "1y3807i9rlif78qp1vq9n5hpzmc60i9h5ycw70gvf8mgzxxrl8jx";
+-    sha256 = "0djm27si2bn18khrbb7rwhflc5ma6g9smhikhk5i1apwn5avm6l4";
++    sha256 = "1jqqrn7ig9kylcc8xbslxmchzghr9jgffaab3g3y3nyghk8azlgj";
    };
  
-   propagatedBuildInputs = [ ruamel_yaml xmltodict pygments ];
+   propagatedBuildInputs = [
