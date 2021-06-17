@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.websocket-client: 0.58.0 -> 1.1.0
-Date: Thu, 17 Jun 2021 01:08:54 +0000
-Message-ID: <127099.merged.1623892134@nixpkgs.nixlore.dev>
-In-Reply-To: <127099@nixpkgs.nixlore.dev>
-References: <127099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-20.09] dhcp: 4.4.2 -> 4.4.2-P1
+Date: Thu, 17 Jun 2021 01:09:39 +0000
+Message-ID: <127131.c862836695@nixpkgs.nixlore.dev>
+In-Reply-To: <127131@nixpkgs.nixlore.dev>
+References: <127131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127099
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127131#issuecomment-862836695
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b72a051c5542178b628ed3f74401aa7c0464ba14.
+Held back to let staging-20.09 (#126555) complete.
