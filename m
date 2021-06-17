@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python38: 3.8.9 -> 3.8.10; python39: 3.9.4 -> 3.9.5; python310: 3.10.0a5 -> 3.10.0b2
-Date: Thu, 17 Jun 2021 15:17:06 +0000
-Message-ID: <127171.c863328499@nixpkgs.nixlore.dev>
-In-Reply-To: <127171@nixpkgs.nixlore.dev>
-References: <127171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel-remote: 2.0.1 -> 2.1.0
+Date: Thu, 17 Jun 2021 15:21:35 +0000
+Message-ID: <127153.merged.1623943295@nixpkgs.nixlore.dev>
+In-Reply-To: <127153@nixpkgs.nixlore.dev>
+References: <127153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127171#issuecomment-863328499
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127153
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build python38.tests python39.tests pyton310.tests
+Merged into master as 818201e4b515c1a4e0fe5fa1e10d7d9d2651e482.
