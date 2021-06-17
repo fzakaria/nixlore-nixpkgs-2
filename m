@@ -1,33 +1,38 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pango: 1.48.4 -> 1.48.5
-Date: Thu, 17 Jun 2021 13:18:34 +0000
-Message-ID: <127215@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pango: 1.48.4 -> 1.48.5
+Date: Thu, 17 Jun 2021 13:18:35 +0000
+Message-ID: <127215.patch.2c8545b81362@nixpkgs.nixlore.dev>
+In-Reply-To: <127215@nixpkgs.nixlore.dev>
+References: <127215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127215
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127215/commits/2c8545b81362772dc9c24bab0a0904f6cdaafe64
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127215
-base-commit: 8a8243d995d4c46edee98f72923f1079b3b7d184
+ pkgs/development/libraries/pango/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/pango/default.nix b/pkgs/development/libraries/pango/default.nix
+index f4dba00d3518..98a97e65a6ff 100644
+--- a/pkgs/development/libraries/pango/default.nix
++++ b/pkgs/development/libraries/pango/default.nix
+@@ -21,13 +21,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "pango";
+-  version = "1.48.4";
++  version = "1.48.5";
+ 
+   outputs = [ "bin" "out" "dev" "devdoc" ];
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    sha256 = "0ym3cvajy2asapj8xbhfpy05rak79afrhi32hiss0w900vxi72a1";
++    sha256 = "0aivpd6l5687lj5293j859zd7vq97yxpzvad0b6jvh3kc54p87jh";
+   };
+ 
+   nativeBuildInputs = [
