@@ -1,15 +1,15 @@
-From: "piegamesde" <piegamesde@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Streamlit is out of date
-Date: Tue, 15 Jun 2021 22:16:27 +0000
-Message-ID: <118764.c861872009@nixpkgs.nixlore.dev>
-In-Reply-To: <118764@nixpkgs.nixlore.dev>
-References: <118764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: prevent build result from being garbage-collected in switch
+Date: Thu, 17 Jun 2021 02:15:13 +0000
+Message-ID: <118946.c862861720@nixpkgs.nixlore.dev>
+In-Reply-To: <118946@nixpkgs.nixlore.dev>
+References: <118946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/118764#issuecomment-861872009
-X-GitHub-Login: piegamesde
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118946#issuecomment-862861720
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@yrashk ping
+other was merged
