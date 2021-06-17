@@ -1,15 +1,26 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libqmi: 1.28.4 -> 1.28.6
-Date: Thu, 17 Jun 2021 20:56:02 +0000
-Message-ID: <127240.merged.1623963362@nixpkgs.nixlore.dev>
-In-Reply-To: <127240@nixpkgs.nixlore.dev>
-References: <127240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-panel: init at 0.3.2
+Date: Thu, 17 Jun 2021 20:57:17 +0000
+Message-ID: <127163.rc653934812@nixpkgs.nixlore.dev>
+In-Reply-To: <127163.rc653523467@nixpkgs.nixlore.dev>
+References: <127163@nixpkgs.nixlore.dev> <127163.rc653523467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127240
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127163#discussion_r653934812
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4542d4ce83dca2e16e42e093c9e375465815a401.
+> diff --git a/pkgs/applications/misc/nwg-panel/default.nix b/pkgs/applications/misc/nwg-panel/default.nix
+> @@ -0,0 +1,68 @@
+> +{ lib, fetchFromGitHub
+> +, python3Packages, wrapGAppsHook, gobject-introspection
+> +, gtk-layer-shell, pango, gdk-pixbuf, atk
+> +# Extra packages called by various internal nwg-panel modules
+> +, sway             # swaylock, swaymsg
+> +, systemd          # systemctl
+> +, wlr-randr        # wlr-randr
+> +, nwg-menu ? null
+
+Depends on #127164
