@@ -1,38 +1,40 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python3Packages.cfn-lint: 0.48.0 -> 0.51.0
-Date: Thu, 17 Jun 2021 00:58:09 +0000
-Message-ID: <127151.patch.3e3e1cb638e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python3Packages.chainer: 7.7.0 -> 7.8.0
+Date: Thu, 17 Jun 2021 00:58:10 +0000
+Message-ID: <127151.patch.b17d6947cf18@nixpkgs.nixlore.dev>
 In-Reply-To: <127151@nixpkgs.nixlore.dev>
 References: <127151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/3e3e1cb638e9cd32cfd54bc5af5f941ffa6db4eb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/b17d6947cf18ef21b2e6cadacfaf7b826c061007
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cfn-lint/default.nix | 4 ++--
+ pkgs/development/python-modules/chainer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cfn-lint/default.nix b/pkgs/development/python-modules/cfn-lint/default.nix
-index a5f229089933..dcfc6d8ecaa1 100644
---- a/pkgs/development/python-modules/cfn-lint/default.nix
-+++ b/pkgs/development/python-modules/cfn-lint/default.nix
-@@ -21,13 +21,13 @@
+diff --git a/pkgs/development/python-modules/chainer/default.nix b/pkgs/development/python-modules/chainer/default.nix
+index 9dd656efa88b..1ccce2caeeb9 100644
+--- a/pkgs/development/python-modules/chainer/default.nix
++++ b/pkgs/development/python-modules/chainer/default.nix
+@@ -5,7 +5,7 @@
  
  buildPythonPackage rec {
-   pname = "cfn-lint";
--  version = "0.48.0";
-+  version = "0.51.0";
+   pname = "chainer";
+-  version = "7.7.0";
++  version = "7.8.0";
+   disabled = !isPy3k; # python2.7 abandoned upstream
  
-   src = fetchFromGitHub {
-     owner = "aws-cloudformation";
-     repo = "cfn-python-lint";
+   # no tests in Pypi tarball
+@@ -13,7 +13,7 @@ buildPythonPackage rec {
+     owner = "chainer";
+     repo = "chainer";
      rev = "v${version}";
--    sha256 = "03j5w9cyvpbxh634jd2dhkgfs3c2hmgqh77w664855lgy2ph9zll";
-+    sha256 = "1027s243sik25c6sqw6gla7k7vl3jdicrik5zdsa8pafxh2baja4";
+-    sha256 = "0m97k5bv4pcp5rvbczvrr2vxddwzw2h42cm021f5y779jx5ghclh";
++    sha256 = "1zfj3pk54gzxd4nid0qjx4kw1wdngwscvn4hk4cijxvwqi4a5zxj";
    };
  
-   postPatch = ''
+   checkInputs = [
