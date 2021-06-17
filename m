@@ -1,40 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python3Packages.libcst: 0.3.18 -> 0.3.19
-Date: Thu, 17 Jun 2021 00:58:35 +0000
-Message-ID: <127151.patch.90f7a102748e@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python3Packages.lsassy: 2.1.3 -> 2.1.5
+Date: Thu, 17 Jun 2021 00:58:36 +0000
+Message-ID: <127151.patch.51f1a87fbe75@nixpkgs.nixlore.dev>
 In-Reply-To: <127151@nixpkgs.nixlore.dev>
 References: <127151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/90f7a102748e1ad42eee9b524cbe3e62528a8b13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/51f1a87fbe759d378c03c226b94c50470c8e3c2d
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/libcst/default.nix | 4 ++--
+ pkgs/development/python-modules/lsassy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/libcst/default.nix b/pkgs/development/python-modules/libcst/default.nix
-index 314bc82cd4fb..5a1ef3b7f737 100644
---- a/pkgs/development/python-modules/libcst/default.nix
-+++ b/pkgs/development/python-modules/libcst/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/lsassy/default.nix b/pkgs/development/python-modules/lsassy/default.nix
+index ad9d09b32662..19d9141a0d31 100644
+--- a/pkgs/development/python-modules/lsassy/default.nix
++++ b/pkgs/development/python-modules/lsassy/default.nix
+@@ -8,13 +8,13 @@
  
  buildPythonPackage rec {
-   pname = "libcst";
--  version = "0.3.18";
-+  version = "0.3.19";
-   disabled = pythonOlder "3.6";
+   pname = "lsassy";
+-  version = "2.1.3";
++  version = "2.1.5";
  
-   # Some files for tests missing from PyPi
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "instagram";
+   src = fetchFromGitHub {
+     owner = "Hackndo";
      repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-19yGaKBLpGASSPv/aSX0kx9lh2JxKExHJDKKtuBbuqI=";
-+    sha256 = "012g1hyaj015k2sf38a7jnpzjic0f8j97ar84d0f00w2ifzwx4ma";
+-    sha256 = "1zig34ymc1h18gjc2ji0w0711im5sm9xm6nydc01c13yfpvvj1rh";
++    sha256 = "15w12asy797dxsz57avbxy6dbi7va9p5jx6i3gm9df9mbj0j3lcc";
    };
  
    propagatedBuildInputs = [
