@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "samuelgrf" <samuelgrf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] makeDBusConf: make apparmor argument optional
-Date: Thu, 17 Jun 2021 20:20:32 +0000
-Message-ID: <127260.merged.1623961232@nixpkgs.nixlore.dev>
-In-Reply-To: <127260@nixpkgs.nixlore.dev>
-References: <127260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] times-newer-roman: init at 2018-09-11
+Date: Thu, 17 Jun 2021 20:26:33 +0000
+Message-ID: <127262.c863541977@nixpkgs.nixlore.dev>
+In-Reply-To: <127262@nixpkgs.nixlore.dev>
+References: <127262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127260
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127262#issuecomment-863541977
+X-GitHub-Login: samuelgrf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as bad3ccd099ebe9a8aa017bda8500ab02787d90aa.
+@Synthetica9 Sounds like a good idea, this would also make it easier to search for font packages.
