@@ -1,39 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python3Packages.h3: 3.7.2 -> 3.7.3
-Date: Thu, 17 Jun 2021 00:58:28 +0000
-Message-ID: <127151.patch.509e0bf97080@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python3Packages.ibm-watson: 5.1.0 -> 5.2.0
+Date: Thu, 17 Jun 2021 00:58:29 +0000
+Message-ID: <127151.patch.a417f5d48f63@nixpkgs.nixlore.dev>
 In-Reply-To: <127151@nixpkgs.nixlore.dev>
 References: <127151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/509e0bf97080ea729078767b4082d6c2b2d3d805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/a417f5d48f639ecd3544977915555f705af230a4
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/h3/default.nix | 4 ++--
+ pkgs/development/python-modules/ibm-watson/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/h3/default.nix b/pkgs/development/python-modules/h3/default.nix
-index 3552b6922fcd..6e5965053f4a 100644
---- a/pkgs/development/python-modules/h3/default.nix
-+++ b/pkgs/development/python-modules/h3/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/ibm-watson/default.nix b/pkgs/development/python-modules/ibm-watson/default.nix
+index 1c59878b4784..7684f1a689cb 100644
+--- a/pkgs/development/python-modules/ibm-watson/default.nix
++++ b/pkgs/development/python-modules/ibm-watson/default.nix
+@@ -14,13 +14,13 @@
  
  buildPythonPackage rec {
-   pname = "h3";
--  version = "3.7.2";
-+  version = "3.7.3";
+   pname = "ibm-watson";
+-  version = "5.1.0";
++  version = "5.2.0";
  
-   # pypi version does not include tests
    src = fetchFromGitHub {
-     owner = "uber";
-     repo = "h3-py";
+     owner = "watson-developer-cloud";
+     repo = "python-sdk";
      rev = "v${version}";
--    sha256 = "00yi5ncfhi2wpakwm9visi1jlnnaaha66y90fjcsfyvi4hkm8xv2";
-+    sha256 = "0wc1fz8v59r97wlayr4lnsgwzd4fxm991xbs9690d4vwdkapafll";
+-    sha256 = "sha256:16llw7kybwndgf2ryrg5698v4j3rhrdx52lf3kdzhxdi0q3kmwdn";
++    sha256 = "1abink5mv9nw506nwm9hlvnr1lq6dkxxj2j12iwphcyd7xs63n2s";
    };
  
-   dontConfigure = true;
+   checkInputs = [
