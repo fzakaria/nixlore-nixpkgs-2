@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox: installing too many fonts crashes the content process
-Date: Thu, 17 Jun 2021 14:56:48 +0000
-Message-ID: <127224.c863311697@nixpkgs.nixlore.dev>
-In-Reply-To: <127224@nixpkgs.nixlore.dev>
-References: <127224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glib: 2.68.2 -> 2.68.3
+Date: Thu, 17 Jun 2021 14:57:12 +0000
+Message-ID: <127213.merged.1623941832@nixpkgs.nixlore.dev>
+In-Reply-To: <127213@nixpkgs.nixlore.dev>
+References: <127213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127224#issuecomment-863311697
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127213
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have google-fonts installed and my content panes do not crash. I use fission and webrender, maybe that changes things? Also I've never witnessed this even with fresh profiles, which I regularly rely on to test updates.
+Merged into staging as 57bbd4e524ef7f3ac5e21a1d045b6556948142e0.
