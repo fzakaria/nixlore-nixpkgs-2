@@ -1,19 +1,32 @@
-From: "dsommers" <dsommers@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvpn3: init at 13_beta
-Date: Wed, 16 Jun 2021 16:01:01 +0000
-Message-ID: <120352.c862504213@nixpkgs.nixlore.dev>
-In-Reply-To: <120352@nixpkgs.nixlore.dev>
-References: <120352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] gurobi: 8.1.0 -> 9.1.2
+Date: Thu, 17 Jun 2021 11:29:02 +0000
+Message-ID: <120525.rc653476210@nixpkgs.nixlore.dev>
+In-Reply-To: <120525.patch.78cc1216bf1c@nixpkgs.nixlore.dev>
+References: <120525@nixpkgs.nixlore.dev> <120525.patch.78cc1216bf1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120352#issuecomment-862504213
-X-GitHub-Login: dsommers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/120525#discussion_r653476210
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I might be wrong, but I think that the python packages need to be wrapped with the correct PYTHONPATH, for the import to work. (e.g launching ./result/bin/openvpn3 didn't work on my side).
+> diff --git a/pkgs/development/python-modules/gurobipy/linux.nix b/pkgs/development/python-modules/gurobipy/linux.nix
+> @@ -1,21 +1,27 @@
+> [...]
+> +
+> +  postInstall = "mv lib/libgurobi*.so* $out/lib";
+> +
+> +  postFixup =
+> +    ''
+> +      patchelf --set-rpath $out/lib \
+> +        $out/lib/${python.libPrefix}/site-packages/gurobipy/gurobipy.so
+> +    '';
 
-Hmm.  The `openvpn3` binary should not depend on Python at all; that's a C++ program.  The `openvpn2` "binary" is a Python script; PYTHONPATH might not be correct - but need to verify that better.  But can you clarify if you're using `openvpn3` or `openvpn2` first?
-
-Also note that OpenVPN 2.x is using just `openvpn` (no digits), just so we don't mix in that into the confusion here.  The `openvpn2` Python script is a wrapper provided by OpenVPN 3 Linux, to give a more OpenVPN 2.x-like command line.
+```suggestion
+  postFixup = ''
+    patchelf --set-rpath $out/lib \
+      $out/lib/${python.libPrefix}/site-packages/gurobipy/gurobipy.so
+  '';
+```
