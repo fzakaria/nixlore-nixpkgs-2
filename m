@@ -1,12 +1,12 @@
 From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] vala_0_36: drop
-Date: Thu, 17 Jun 2021 17:14:29 +0000
-Message-ID: <127243.patch.7f90512ca5bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] vala_0_44: drop
+Date: Thu, 17 Jun 2021 17:14:30 +0000
+Message-ID: <127243.patch.c352a08ade5e@nixpkgs.nixlore.dev>
 In-Reply-To: <127243@nixpkgs.nixlore.dev>
 References: <127243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127243/commits/7f90512ca5bc03f46836095f7710deecd5811f46
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127243/commits/c352a08ade5ec477dad5adc1bef388bf3dfa2a96
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,30 +18,30 @@ Content-Transfer-Encoding: 8bit
  2 files changed, 6 deletions(-)
 
 diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-index 0c002227914a..1e4c2b88d5f7 100644
+index 1e4c2b88d5f7..9de2f9f73f4b 100644
 --- a/pkgs/development/compilers/vala/default.nix
 +++ b/pkgs/development/compilers/vala/default.nix
-@@ -106,11 +106,6 @@ let
-   });
+@@ -111,11 +111,6 @@ in rec {
+     sha256 = "1pxpack8rrmywlf47v440hc6rv3vi8q9c6niwqnwikxvb2pwf3w7";
+   };
  
- in rec {
--  vala_0_36 = generic {
--    version = "0.36.20";
--    sha256 = "19v7zjhr9yxkh9lxg46n9gjr0lb7j6v0xqfhrdvgz18xhj3hm5my";
+-  vala_0_44 = generic {
+-    version = "0.44.11";
+-    sha256 = "06spdvm9q9k4riq1d2fxkyc8d88bcv460v360465iy1lnj3z9x2s";
 -  };
 -
-   vala_0_40 = generic {
-     version = "0.40.25";
-     sha256 = "1pxpack8rrmywlf47v440hc6rv3vi8q9c6niwqnwikxvb2pwf3w7";
+   vala_0_46 = generic {
+     version = "0.46.13";
+     sha256 = "0d7l4vh2xra3q75kw3sy2d9bn5p6s3g3r7j37bdn6ir8l3wp2ivs";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c5fd86d0ebf5..3a0100edb7bc 100644
+index 3a0100edb7bc..d195b9fa0b19 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12076,7 +12076,6 @@ in
-   vala-lint = callPackage ../development/tools/vala-lint { };
+@@ -12077,7 +12077,6 @@ in
  
    inherit (callPackage ../development/compilers/vala { })
--    vala_0_36
      vala_0_40
-     vala_0_44
+-    vala_0_44
      vala_0_46
+     vala_0_48
+     vala_0_50
