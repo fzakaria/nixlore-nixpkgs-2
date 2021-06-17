@@ -1,33 +1,46 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "Victor Freire" <victor@freire.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.foam.foam-vscode: init at 0.13.7
-Date: Thu, 17 Jun 2021 03:56:11 +0000
-Message-ID: <127179@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.foam.foam-vscode: init at 0.13.7
+Date: Thu, 17 Jun 2021 03:56:12 +0000
+Message-ID: <127179.patch.c486f0c38457@nixpkgs.nixlore.dev>
+In-Reply-To: <127179@nixpkgs.nixlore.dev>
+References: <127179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127179
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127179/commits/c486f0c384574c5a87c5e407f5e75a09e28a2bf4
 X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127179
-base-commit: 961cae37edeb34b5dec8060e49e5abbde3af9c00
+ pkgs/misc/vscode-extensions/default.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 13665b3531f4..2963a131d967 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -452,6 +452,23 @@ let
+         };
+       };
+ 
++      foam.foam-vscode = buildVscodeMarketplaceExtension {
++        meta = with lib; {
++          changelog = "https://marketplace.visualstudio.com/items/foam.foam-vscode/changelog";
++          description = "A personal knowledge management and sharing system for VSCode ";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=foam.foam-vscode";
++          homepage = "https://foambubble.github.io/";
++          license = licenses.mit;
++          maintainers = with maintainers; [ ratsclub ];
++        };
++        mktplcRef = {
++          name = "foam-vscode";
++          publisher = "foam";
++          version = "0.13.7";
++          sha256 = "Y2pcd4iXPiuhJdD/9d+tbTJN18O4+kRMqUdOtbx8xy8=";
++        };
++      };
++
+       formulahendry.auto-close-tag = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "auto-close-tag";
