@@ -1,40 +1,35 @@
-From: "Lassi Haasio" <ilikeavocadoes@hush.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] notmuch: 0.31.4 -> 0.32.1
-Date: Thu, 17 Jun 2021 18:47:31 +0000
-Message-ID: <127253.patch.25726dcabe2c@nixpkgs.nixlore.dev>
-In-Reply-To: <127253@nixpkgs.nixlore.dev>
-References: <127253@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] citrix_workspace: add 21.04.0.11
+Date: Thu, 17 Jun 2021 18:48:23 +0000
+Message-ID: <127254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127253/commits/25726dcabe2c3b1a19f5d979d7135f8bacf598bc
-X-GitHub-Login: ilikeavocadoes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127254
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/mailreaders/notmuch/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ChangeLog: https://docs.citrix.com/en-us/citrix-workspace-app-for-linux/whats-new.html#whats-new-in-2104
 
-diff --git a/pkgs/applications/networking/mailreaders/notmuch/default.nix b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-index 6919e31342e4..dceb9c92deb8 100644
---- a/pkgs/applications/networking/mailreaders/notmuch/default.nix
-+++ b/pkgs/applications/networking/mailreaders/notmuch/default.nix
-@@ -12,7 +12,7 @@
- with lib;
- 
- stdenv.mkDerivation rec {
--  version = "0.31.4";
-+  version = "0.32.1";
-   pname = "notmuch";
- 
-   passthru = {
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchgit {
-     url = "https://git.notmuchmail.org/git/notmuch";
--    sha256 = "sha256-M+LEf257OcDlHOCYYxzEVQpop+i2gzO/QJPdajz/CRM=";
-+    sha256 = "sha256:06r0hdz8mxnzag74md62a9m6c2zm0fxn45n4n1c26j5cmrys7j16";
-     rev = version;
-   };
- 
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127254
+base-commit: e8e025516256498d4217086e349e6b4b291e352e
