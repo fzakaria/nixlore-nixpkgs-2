@@ -1,40 +1,34 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3.pkgs.pycairo: 1.20.0 -> 1.20.1
-Date: Thu, 17 Jun 2021 13:20:00 +0000
-Message-ID: <127216.patch.513ba8156576@nixpkgs.nixlore.dev>
-In-Reply-To: <127216@nixpkgs.nixlore.dev>
-References: <127216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cosmopolitan: 0.3 -> 1.0
+Date: Thu, 17 Jun 2021 13:21:27 +0000
+Message-ID: <127217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127216/commits/513ba8156576f3dafc04857ad32d34ad2422a767
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127217
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycairo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/jart/cosmopolitan/releases/tag/1.0
 
-diff --git a/pkgs/development/python-modules/pycairo/default.nix b/pkgs/development/python-modules/pycairo/default.nix
-index c8df65c2b7e1..587013e30f8c 100644
---- a/pkgs/development/python-modules/pycairo/default.nix
-+++ b/pkgs/development/python-modules/pycairo/default.nix
-@@ -12,7 +12,7 @@
- 
- buildPythonPackage rec {
-   pname = "pycairo";
--  version = "1.20.0";
-+  version = "1.20.1";
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "pygobject";
-     repo = "pycairo";
-     rev = "v${version}";
--    sha256 = "0ifw4wjbml512w9kqj80y9gfqa7fkgfa1zkvi478k5krghjgk3lr";
-+    sha256 = "09aisph7ycgb4xi2xglvrn59i3cyqms8jbb876cl9763g7yqbcr6";
-   };
- 
-   nativeBuildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127217
+base-commit: 05965901d75371d94a6de7b6a2b51c6b4f8242e7
