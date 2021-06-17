@@ -1,47 +1,35 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "kidonng" <kidonng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vala_0_44: drop
-Date: Thu, 17 Jun 2021 17:14:30 +0000
-Message-ID: <127243.patch.c352a08ade5e@nixpkgs.nixlore.dev>
-In-Reply-To: <127243@nixpkgs.nixlore.dev>
-References: <127243@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] file: 5.39 -> 5.40
+Date: Thu, 17 Jun 2021 17:30:05 +0000
+Message-ID: <127244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127243/commits/c352a08ade5ec477dad5adc1bef388bf3dfa2a96
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127244
+X-GitHub-Login: kidonng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/vala/default.nix | 5 -----
- pkgs/top-level/all-packages.nix             | 1 -
- 2 files changed, 6 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/compilers/vala/default.nix b/pkgs/development/compilers/vala/default.nix
-index 1e4c2b88d5f7..9de2f9f73f4b 100644
---- a/pkgs/development/compilers/vala/default.nix
-+++ b/pkgs/development/compilers/vala/default.nix
-@@ -111,11 +111,6 @@ in rec {
-     sha256 = "1pxpack8rrmywlf47v440hc6rv3vi8q9c6niwqnwikxvb2pwf3w7";
-   };
- 
--  vala_0_44 = generic {
--    version = "0.44.11";
--    sha256 = "06spdvm9q9k4riq1d2fxkyc8d88bcv460v360465iy1lnj3z9x2s";
--  };
--
-   vala_0_46 = generic {
-     version = "0.46.13";
-     sha256 = "0d7l4vh2xra3q75kw3sy2d9bn5p6s3g3r7j37bdn6ir8l3wp2ivs";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3a0100edb7bc..d195b9fa0b19 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12077,7 +12077,6 @@ in
- 
-   inherit (callPackage ../development/compilers/vala { })
-     vala_0_40
--    vala_0_44
-     vala_0_46
-     vala_0_48
-     vala_0_50
+Version bump.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127244
+base-commit: 123739ed438c9ee986c8f7652373f43adf8c1d00
