@@ -1,15 +1,72 @@
-From: "grahamc" <grahamc@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform_0_{12,13,14,15}: help users upgrade
-Date: Thu, 17 Jun 2021 13:24:29 +0000
-Message-ID: <127203.c863236705@nixpkgs.nixlore.dev>
-In-Reply-To: <127203@nixpkgs.nixlore.dev>
-References: <127203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graylog: 3.3.9 -> 4.0.7
+Date: Thu, 17 Jun 2021 13:25:12 +0000
+Message-ID: <127207.c863237247@nixpkgs.nixlore.dev>
+In-Reply-To: <127207@nixpkgs.nixlore.dev>
+References: <127207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127203#issuecomment-863236705
-X-GitHub-Login: grahamc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127207#issuecomment-863237247
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we essentially need to bring back terraform versions 0.13, 0.14, 0.15, and 1.0 -- then drop 0.14 then 0.15, and maybe hold on to 0.13 until after 21.10 releases.
+Result of `nixpkgs-review pr 127207` at 335dea28 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- graylog
+
+  2 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/misc/graylog/default.nix:29:5:
+```
+   |
+29 |     license     = licenses.gpl3;
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/misc/graylog/default.nix:20:3:
+```
+   |
+20 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 127207` at 335dea28 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- graylog
+
+  2 suggestions:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/misc/graylog/default.nix:29:5:
+```
+   |
+29 |     license     = licenses.gpl3;
+   |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/misc/graylog/default.nix:20:3:
+```
+   |
+20 |   installPhase = ''
+   |   ^
+```
