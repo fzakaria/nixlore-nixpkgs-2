@@ -1,21 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "bryanasdev000" <bryanasdev000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] Kernels 2021-06-17
-Date: Thu, 17 Jun 2021 01:59:10 +0000
-Message-ID: <127155.r685801811@nixpkgs.nixlore.dev>
-In-Reply-To: <127155@nixpkgs.nixlore.dev>
-References: <127155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-21.05] linkerd: 2020-05-01 -> edge-21.6.2
+Date: Thu, 17 Jun 2021 02:01:37 +0000
+Message-ID: <127154.c862855895@nixpkgs.nixlore.dev>
+In-Reply-To: <127154@nixpkgs.nixlore.dev>
+References: <127154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127155#pullrequestreview-685801811
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127154#issuecomment-862855895
+X-GitHub-Login: bryanasdev000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Changes LGTM, going to compile 5.12.11-hardened and reboot
-
-EDIT: Booted without problem
-
-Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>
+Hmm looks like tests failed...
