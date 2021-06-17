@@ -1,38 +1,34 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.mkl-service: 2.3.0 -> 2.4.0
-Date: Thu, 17 Jun 2021 00:58:39 +0000
-Message-ID: <127151.patch.f507690b2252@nixpkgs.nixlore.dev>
-In-Reply-To: <127151@nixpkgs.nixlore.dev>
-References: <127151@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yamllint: 1.26.0 -> 1.26.1
+Date: Thu, 17 Jun 2021 01:00:14 +0000
+Message-ID: <127152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/f507690b22520dc87041b0276d5e3e2d76dbead1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127152
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mkl-service/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Updating package I maintain
 
-diff --git a/pkgs/development/python-modules/mkl-service/default.nix b/pkgs/development/python-modules/mkl-service/default.nix
-index c8531299620e..c54da3055e7c 100644
---- a/pkgs/development/python-modules/mkl-service/default.nix
-+++ b/pkgs/development/python-modules/mkl-service/default.nix
-@@ -2,13 +2,13 @@
- 
- buildPythonPackage rec {
-   pname = "mkl-service";
--  version = "2.3.0";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "IntelPython";
-     repo = "mkl-service";
-     rev = "v${version}";
--    sha256 = "1b4dkkl439rfaa86ywzc2zf9ifawhvdlaiqcg0il83cn5bzs7g5z";
-+    sha256 = "1x8j0ij582dyhay0gaqq45a2jz1m4fr8xw0v65ngviajj3cxmcpb";
-   };
- 
-   MKLROOT = mkl;
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127152
+base-commit: a4280003f9e3f67a9726faff5355deb6a1f6c226
