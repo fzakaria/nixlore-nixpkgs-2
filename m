@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "buzo-ffm" <buzo-ffm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bear: 3.0.9 -> 3.0.10
-Date: Wed, 16 Jun 2021 01:33:18 +0000
-Message-ID: <117413.closed.1623807198@nixpkgs.nixlore.dev>
-In-Reply-To: <117413@nixpkgs.nixlore.dev>
-References: <117413@nixpkgs.nixlore.dev>
+Subject: Re: packaging request: DN42 root certificate
+Date: Thu, 17 Jun 2021 16:16:01 +0000
+Message-ID: <117530.c863376322@nixpkgs.nixlore.dev>
+In-Reply-To: <117530@nixpkgs.nixlore.dev>
+References: <117530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/117413
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/117530#issuecomment-863376322
+X-GitHub-Login: buzo-ffm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm the maintainer of the AUR package. I think NixOS is a cool project, so I'd like to help.
+
+Would this file need to be part of the Arch package, or does it just need to be in the AUR git?
+
+But keep in mind that I'm just a packager here, too, like you. So the AUR is definitely not an “official” source for anything regarding DN42.
