@@ -1,36 +1,22 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] amidst: 4.6 -> 4.7
-Date: Thu, 17 Jun 2021 00:39:30 +0000
-Message-ID: <127149.patch.b3165ac5b805@nixpkgs.nixlore.dev>
-In-Reply-To: <127149@nixpkgs.nixlore.dev>
-References: <127149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Package.numpy: enable tests on pypy
+Date: Thu, 17 Jun 2021 00:50:41 +0000
+Message-ID: <127071.rc653148536@nixpkgs.nixlore.dev>
+In-Reply-To: <127071.patch.c4d866ad8793@nixpkgs.nixlore.dev>
+References: <127071@nixpkgs.nixlore.dev> <127071.patch.c4d866ad8793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127149/commits/b3165ac5b8056041859411bdf8cc8d61457f24eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127071#discussion_r653148536
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/games/amidst/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/numpy/default.nix b/pkgs/development/python-modules/numpy/default.nix
+> @@ -75,8 +75,6 @@ in buildPythonPackage rec {
+>  
+>    enableParallelBuilding = true;
+>  
+> -  doCheck = !isPyPy; # numpy 1.16+ hits a bug in pypy's ctypes, using either numpy or pypy HEAD fixes this (https://github.com/numpy/numpy/issues/13807)
 
-diff --git a/pkgs/tools/games/amidst/default.nix b/pkgs/tools/games/amidst/default.nix
-index 886ba3752a0b..552efee1537e 100644
---- a/pkgs/tools/games/amidst/default.nix
-+++ b/pkgs/tools/games/amidst/default.nix
-@@ -6,11 +6,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "amidst";
--  version = "4.6";
-+  version = "4.7";
- 
-   src = fetchurl { # TODO: Compile from src
-     url = "https://github.com/toolbox4minecraft/amidst/releases/download/v${version}/amidst-v${lib.replaceStrings [ "." ] [ "-" ] version}.jar";
--    sha256 = "0nz6xfhshy36j8k81kqdfbbxih96l7f3s9156f9lmw0mi1qlyzqk";
-+    sha256 = "sha256-oecRjD7JUuvFym8N/hSE5cbAFQojS6yxOuxpwWRlW9M=";
-   };
- 
-   dontUnpack = true;
+Bug was closed in 2019, building with pypy caused no problems.
