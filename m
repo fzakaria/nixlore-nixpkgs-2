@@ -1,20 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.angrcli: init at 1.1.1
-Date: Thu, 17 Jun 2021 17:01:37 +0000
-Message-ID: <126515.c863407618@nixpkgs.nixlore.dev>
-In-Reply-To: <126515@nixpkgs.nixlore.dev>
-References: <126515@nixpkgs.nixlore.dev>
+Subject: Re: plank: gsettings schema not installed
+Date: Thu, 17 Jun 2021 20:22:07 +0000
+Message-ID: <126212.c863539148@nixpkgs.nixlore.dev>
+In-Reply-To: <126212@nixpkgs.nixlore.dev>
+References: <126212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126515#issuecomment-863407618
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126212#issuecomment-863539148
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 126515` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- python38Packages.angrcli
-- python39Packages.angrcli
+a workaround
+```
+environment.variables.XDG_DATA_DIRS = [ "${pkgs.plank}/share/gsettings-schemas/${pkgs.plank.name}" ];
+```
