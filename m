@@ -1,52 +1,46 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] bluez: 5.58 -> 5.59
-Date: Thu, 17 Jun 2021 04:39:07 +0000
-Message-ID: <127183.patch.96aefebb025c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] bluez: switch to external ell
+Date: Thu, 17 Jun 2021 04:39:08 +0000
+Message-ID: <127183.patch.48011a685016@nixpkgs.nixlore.dev>
 In-Reply-To: <127183@nixpkgs.nixlore.dev>
 References: <127183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127183/commits/96aefebb025c5d5f511bbfae4fb2d06f858cc5a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127183/commits/48011a685016d94ca1b075ee0d02b96798632e0e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/bluez/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/os-specific/linux/bluez/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/os-specific/linux/bluez/default.nix b/pkgs/os-specific/linux/bluez/default.nix
-index f995c8c5c1e2..b3522e7d614a 100644
+index b3522e7d614a..52fc6a12f5b9 100644
 --- a/pkgs/os-specific/linux/bluez/default.nix
 +++ b/pkgs/os-specific/linux/bluez/default.nix
-@@ -6,6 +6,7 @@
+@@ -3,6 +3,7 @@
+ , fetchurl
+ , alsa-lib
+ , dbus
++, ell
  , glib
  , json_c
  , libical
-+, docutils
- , pkg-config
- , python3
- , readline
-@@ -19,11 +20,11 @@
-   ];
- in stdenv.mkDerivation rec {
-   pname = "bluez";
--  version = "5.58";
-+  version = "5.59";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/bluetooth/${pname}-${version}.tar.xz";
--    sha256 = "1wgiv8cqya6n1w5fz24cb8q401bhn5aa6s7g95l26rzblmsmw1n8";
-+    sha256 = "05kk8zdh3msf5j88jbai8m877rvya6fpkzhicfhv5gyhhsrrasq4";
-   };
- 
+@@ -30,6 +31,7 @@ in stdenv.mkDerivation rec {
    buildInputs = [
-@@ -38,6 +39,7 @@ in stdenv.mkDerivation rec {
-   ];
- 
-   nativeBuildInputs = [
-+    docutils
-     pkg-config
-     python3.pkgs.wrapPython
-   ];
+     alsa-lib
+     dbus
++    ell
+     glib
+     json_c
+     libical
+@@ -57,6 +59,7 @@ in stdenv.mkDerivation rec {
+     "--enable-library"
+     "--enable-cups"
+     "--enable-pie"
++    "--enable-external-ell"
+     "--with-dbusconfdir=${placeholder "out"}/share"
+     "--with-dbussystembusdir=${placeholder "out"}/share/dbus-1/system-services"
+     "--with-dbussessionbusdir=${placeholder "out"}/share/dbus-1/services"
