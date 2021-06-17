@@ -1,45 +1,37 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmbim: fix cross by disabling introspection
-Date: Thu, 17 Jun 2021 20:37:30 +0000
-Message-ID: <127265.patch.309a4d2e99f3@nixpkgs.nixlore.dev>
-In-Reply-To: <127265@nixpkgs.nixlore.dev>
-References: <127265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vala.updateScript: init
+Date: Thu, 17 Jun 2021 20:45:16 +0000
+Message-ID: <127266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127265/commits/309a4d2e99f3e966afbe57bbc52f4a8dd730783e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127266
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libmbim/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libmbim/default.nix b/pkgs/development/libraries/libmbim/default.nix
-index 9695b221cb97..ef13fdc9de12 100644
---- a/pkgs/development/libraries/libmbim/default.nix
-+++ b/pkgs/development/libraries/libmbim/default.nix
-@@ -1,11 +1,12 @@
- { lib, stdenv
- , fetchurl
- , pkg-config
--, gobject-introspection
- , glib
- , python3
- , systemd
- , libgudev
-+, withIntrospection ? stdenv.hostPlatform == stdenv.buildPlatform
-+, gobject-introspection
- }:
- 
- stdenv.mkDerivation rec {
-@@ -21,7 +22,7 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [
-     "--with-udev-base-dir=${placeholder "out"}/lib/udev"
--    "--enable-introspection"
-+    (lib.enableFeature withIntrospection "introspection")
-   ];
- 
-   nativeBuildInputs = [
+https://github.com/NixOS/nixpkgs/pull/59372 was replaced with #98304, which was merged as
+74c547209048372ca10fa92660108b03363c3489, so I'm following the
+instructions in the comment and enabling the updateScript. Seems to work.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127266
+base-commit: c06cb69ca0dc02b37e27104ac8415c3cab173328
