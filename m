@@ -1,50 +1,73 @@
-From: "Francesco Gazzetta" <fgaz@fgaz.me>
+From: "OPNA2608" <christoph.neidahl@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] soundtracker: 1.0.1 -> 1.0.2.1
-Date: Thu, 17 Jun 2021 18:28:36 +0000
-Message-ID: <127251.patch.7cc5590b9236@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] soundtracker: Fix on Darwin
+Date: Thu, 17 Jun 2021 18:28:37 +0000
+Message-ID: <127251.patch.ade48138df8b@nixpkgs.nixlore.dev>
 In-Reply-To: <127251@nixpkgs.nixlore.dev>
 References: <127251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127251/commits/7cc5590b9236a62ba53b92e36a06f1c61b4ef682
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127251/commits/ade48138df8b77c1d76f4b5f016be5ebee06565e
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/soundtracker/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ .../audio/soundtracker/default.nix            | 28 ++++++++++++++++---
+ 1 file changed, 24 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/applications/audio/soundtracker/default.nix b/pkgs/applications/audio/soundtracker/default.nix
-index 3dc9089b241f..25e784b2735b 100644
+index 25e784b2735b..251725ea6b29 100644
 --- a/pkgs/applications/audio/soundtracker/default.nix
 +++ b/pkgs/applications/audio/soundtracker/default.nix
-@@ -12,15 +12,15 @@
- 
- stdenv.mkDerivation rec {
-   pname = "soundtracker";
--  version = "1.0.1";
-+  version = "1.0.2.1";
- 
-   src = fetchurl {
-     # Past releases get moved to the "old releases" directory.
-     # Only the latest release is at the top level.
-     # Nonetheless, only the name of the file seems to affect which file is
-     # downloaded, so this path should be fine both for old and current releases.
--    url = "mirror://sourceforge/soundtracker/soundtracker-${version}.tar.bz2";
--    sha256 = "0m5iiqccch6w53khpvdldz59zymw13vmwqc5ggx3sn41riwbd6ks";
-+    url = "mirror://sourceforge/soundtracker/soundtracker-${version}.tar.xz";
-+    sha256 = "0nh0dwz8nldc040q6n06vlazhss8ms42r2dffhjcrqj3hbrvfx82";
+@@ -1,7 +1,7 @@
+ { lib, stdenv
+ , fetchurl
+ , pkg-config
+-, autoconf
++, autoreconfHook
+ , gtk2
+ , alsa-lib
+ , SDL
+@@ -23,10 +23,32 @@ stdenv.mkDerivation rec {
+     sha256 = "0nh0dwz8nldc040q6n06vlazhss8ms42r2dffhjcrqj3hbrvfx82";
    };
  
++  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # Darwin binutils don't support D option for ar
++    # ALSA macros are missing on Darwin, causing error
++    substituteInPlace configure.ac \
++      --replace ARFLAGS=crD ARFLAGS=cru \
++      --replace AM_PATH_ALSA '#AM_PATH_ALSA'
++    # Avoid X11-specific workaround code on more than just Windows
++    substituteInPlace app/keys.c \
++      --replace '!defined(_WIN32)' '!defined(_WIN32) && !defined(__APPLE__)'
++    # "The application with bundle ID (null) is running setugid(), which is not allowed."
++    sed -i -e '/seteuid/d' -e '/setegid/d' app/main.c
++  '';
++
++  configureFlags = [
++    "--with-graphics-backend=gdk"
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    "--disable-alsa"
++  ];
++
++  enableParallelBuilding = true;
++
    nativeBuildInputs = [
-@@ -35,8 +35,6 @@ stdenv.mkDerivation rec {
-     goocanvas
-   ] ++ lib.optional stdenv.isLinux alsa-lib;
- 
--  hardeningDisable = [ "format" ];
--
-   meta = with lib; {
-     description = "A music tracking tool similar in design to the DOS program FastTracker and the Amiga legend ProTracker";
-     longDescription = ''
+     pkg-config
+-    autoconf
++    autoreconfHook
+   ];
++
+   buildInputs = [
+     gtk2
+     SDL
+@@ -49,7 +71,5 @@ stdenv.mkDerivation rec {
+     license = licenses.gpl2Plus;
+     maintainers = with maintainers; [ fgaz ];
+     platforms = platforms.all;
+-    # gdk/gdkx.h not found
+-    broken = stdenv.isDarwin;
+   };
+ }
