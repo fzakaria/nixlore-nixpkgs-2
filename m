@@ -1,15 +1,15 @@
-From: "FRidh" <FRidh@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python38: 3.8.9 -> 3.8.10; python39: 3.9.4 -> 3.9.5; python310: 3.10.0a5 -> 3.10.0b2
-Date: Thu, 17 Jun 2021 12:08:31 +0000
-Message-ID: <127171.c863184198@nixpkgs.nixlore.dev>
-In-Reply-To: <127171@nixpkgs.nixlore.dev>
-References: <127171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal2nix: wrap with runtime dependencies
+Date: Thu, 17 Jun 2021 12:11:02 +0000
+Message-ID: <127107.c863185828@nixpkgs.nixlore.dev>
+In-Reply-To: <127107@nixpkgs.nixlore.dev>
+References: <127107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127171#issuecomment-863184198
-X-GitHub-Login: FRidh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127107#issuecomment-863185828
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you. Seems like I missed an e-mail. Note this should target staging. Please also build all Python passthru tests.
+Mostly if you run `${cabal2nix-unstable}/bin/cabal2nix` and don't have `nix-prefetch-scripts` installed globally (or are using a pure shell). So not necessary for our hackage2nix setup, but I thought might as well while I'm at it…
