@@ -1,15 +1,27 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] earthly: 0.5.16 -> 0.5.17
-Date: Thu, 17 Jun 2021 15:31:21 +0000
-Message-ID: <127196.merged.1623943881@nixpkgs.nixlore.dev>
-In-Reply-To: <127196@nixpkgs.nixlore.dev>
-References: <127196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.doorbirdpy: init at 2.1.0
+Date: Thu, 17 Jun 2021 15:50:30 +0000
+Message-ID: <127205.rc653696789@nixpkgs.nixlore.dev>
+In-Reply-To: <127205.rc653639927@nixpkgs.nixlore.dev>
+References: <127205@nixpkgs.nixlore.dev> <127205.rc653639927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127196
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127205#discussion_r653696789
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b1221f6017b12dc798a4700e74d5b399c62650e.
+> diff --git a/pkgs/development/python-modules/doorbirdpy/default.nix b/pkgs/development/python-modules/doorbirdpy/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    sha256 = "ed0e94953cdf96111c7f73c5fcf358f65dc0ff5e47f63fc057bf18ca7512e606";
+> +  };
+> +
+> +  propagatedBuildInputs = [
+> +    requests
+> +  ];
+> +
+> +  # no tests on PyPI, no tags on GitLab
+
+technically, this just makes it as much of a guarantee as a normal pypi install :)
