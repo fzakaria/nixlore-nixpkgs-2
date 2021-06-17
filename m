@@ -1,39 +1,31 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] python3Packages.maestral: 1.4.3 -> 1.4.4
-Date: Thu, 17 Jun 2021 00:58:37 +0000
-Message-ID: <127151.patch.e4ab259caae5@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] python3Packages.mcstatus: 6.0.0 -> 6.1.0
+Date: Thu, 17 Jun 2021 00:58:38 +0000
+Message-ID: <127151.patch.91418bf957dd@nixpkgs.nixlore.dev>
 In-Reply-To: <127151@nixpkgs.nixlore.dev>
 References: <127151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/e4ab259caae5107a4f5cbb9f7d795f3dbe0b4254
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/91418bf957ddc0d4a6b57ae1f508c38b3b23cb9a
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/maestral/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/mcstatus/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/maestral/default.nix b/pkgs/development/python-modules/maestral/default.nix
-index 63425b6c853a..c801998fc984 100644
---- a/pkgs/development/python-modules/maestral/default.nix
-+++ b/pkgs/development/python-modules/maestral/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "maestral";
--  version = "1.4.3";
-+  version = "1.4.4";
-   disabled = pythonOlder "3.6";
- 
-   src = fetchFromGitHub {
-     owner = "SamSchott";
-     repo = "maestral";
+diff --git a/pkgs/development/python-modules/mcstatus/default.nix b/pkgs/development/python-modules/mcstatus/default.nix
+index 221410fa3eae..43906cd95aae 100644
+--- a/pkgs/development/python-modules/mcstatus/default.nix
++++ b/pkgs/development/python-modules/mcstatus/default.nix
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "Dinnerbone";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "sha256-3GleQNkJrGIkFqOL2Dq0jTpgw7ts9ecpovKbyh3OrEI=";
-+    sha256 = "03scg4y13jbi8n454hc4vq8p02isbhppqx0zhbady639p7l3ggfg";
+-    sha256 = "sha256-ncw8ILOD+i5aW78opv62VRcV58MQb5IG33MGTqNgDRk=";
++    sha256 = "068dc2ilw1kkvw394vqhqgkia5smnvzaca5zbdd2xyl3nch3rk4x";
    };
  
    propagatedBuildInputs = [
