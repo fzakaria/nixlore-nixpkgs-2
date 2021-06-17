@@ -1,32 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xlockmore: add preConfigure to compile with DPMS support
-Date: Thu, 17 Jun 2021 12:24:44 +0000
-Message-ID: <127051.c863194394@nixpkgs.nixlore.dev>
-In-Reply-To: <127051@nixpkgs.nixlore.dev>
-References: <127051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Terraform cleanup
+Date: Thu, 17 Jun 2021 12:26:33 +0000
+Message-ID: <126919.c863195555@nixpkgs.nixlore.dev>
+In-Reply-To: <126919@nixpkgs.nixlore.dev>
+References: <126919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127051#issuecomment-863194394
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126919#issuecomment-863195555
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127051` at ddb625d3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This feels a bit premature - Especially as not all organizations have been able to move to 0.15 yet - I think we probably should give this a couple of months rather than dropping this - especially as keeping a terraform version in an overlay is _somewhat_ annoying.
 
-  1 package built successfully:
-
-- xlockmore
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/misc/screensavers/xlockmore/default.nix:37:5:
-```
-   |
-37 |     license = licenses.gpl2;
-   |     ^
-```
+(I know I'm not the only person who now wouldn't be able to update their primary system for a little while due to this change, which is quite unfortunate).
