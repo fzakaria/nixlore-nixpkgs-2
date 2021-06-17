@@ -1,15 +1,35 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xdg-desktop-portal-wlr: 0.3.0 -> 0.4.0 and module
-Date: Thu, 17 Jun 2021 08:39:20 +0000
-Message-ID: <127085.c863049572@nixpkgs.nixlore.dev>
-In-Reply-To: <127085@nixpkgs.nixlore.dev>
-References: <127085@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rekor-cli, rekor-server: 0.1.1 -> 0.2.0
+Date: Thu, 17 Jun 2021 08:48:30 +0000
+Message-ID: <127191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127085#issuecomment-863049572
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127191
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Writing the bit in the documentation makes me wonder if we should automatically enable Pipewire and xdg-desktop-portal-wlr when `programs.sway.enable` is `true`. It would definitely lead to a better user experience. The issue I see with that is that Pipewire kinda collides with Pulseaudio. I think it can be configured not to, but this would be confusing for wayland + pipewire without pulseaudio users.
+###### Motivation for this change
+
+https://github.com/sigstore/rekor/releases/tag/v0.2.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127191
+base-commit: bb4697102b18ff2b45240ef2f4260901c6812205
