@@ -1,34 +1,38 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] spicetify-cli: 1.2.1 -> 2.2.6
-Date: Thu, 17 Jun 2021 00:38:17 +0000
-Message-ID: <127148@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] spicetify-cli: 1.2.1 -> 2.2.6
+Date: Thu, 17 Jun 2021 00:38:18 +0000
+Message-ID: <127148.patch.820ff1508f13@nixpkgs.nixlore.dev>
+In-Reply-To: <127148@nixpkgs.nixlore.dev>
+References: <127148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127148
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127148/commits/820ff1508f13da0516c0b2369c22b360068b2381
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-update packages I maintain
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127148
-base-commit: 41fa3118b60d9e379710ac1f12fa00b138272659
+ pkgs/applications/misc/spicetify-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/spicetify-cli/default.nix b/pkgs/applications/misc/spicetify-cli/default.nix
+index 62a6d4785f12..e20b95922f9a 100644
+--- a/pkgs/applications/misc/spicetify-cli/default.nix
++++ b/pkgs/applications/misc/spicetify-cli/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "spicetify-cli";
+-  version = "1.2.1";
++  version = "2.2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "khanhas";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-HASFaPqm/A1QQ4nkd2hgeyqWplwE1RTrWA937rJA5Oo=";
++    sha256 = "sha256-9g6rkSDjE7x/YprPX0dkzqgpjgED5qBpUUQoVv6fGkk=";
+   };
+ 
+   vendorSha256 = "sha256-g0RYIVIq4oMXdRZDBDnVYg7ombN5WEo/6O9hChQvOYs=";
