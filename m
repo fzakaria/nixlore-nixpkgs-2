@@ -1,38 +1,32 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "SubhrajyotiSen" <SubhrajyotiSen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fsmon: 1.8.2 -> 1.8.4
-Date: Thu, 17 Jun 2021 10:01:17 +0000
-Message-ID: <127197.patch.3a9f72ba859a@nixpkgs.nixlore.dev>
-In-Reply-To: <127197@nixpkgs.nixlore.dev>
-References: <127197@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] kotlin: add maintainer SubhrajyotiSen
+Date: Thu, 17 Jun 2021 10:07:12 +0000
+Message-ID: <127198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127197/commits/3a9f72ba859aebc5c02e685ef320175bb0774804
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127198
+X-GitHub-Login: SubhrajyotiSen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/fsmon/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Kotlin does not have a maintainer at the moment
 
-diff --git a/pkgs/tools/misc/fsmon/default.nix b/pkgs/tools/misc/fsmon/default.nix
-index c845c3de8e95..94b209bcd000 100644
---- a/pkgs/tools/misc/fsmon/default.nix
-+++ b/pkgs/tools/misc/fsmon/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fsmon";
--  version = "1.8.2";
-+  version = "1.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "nowsecure";
-     repo = "fsmon";
-     rev = version;
--    sha256 = "0y0gqb07girhz3r7gn9yrrysvhj5fapdafim0q8n7krk5y23hmh0";
-+    sha256 = "sha256-4KF8h+YdCMrF9Yk/9y71WqNjzyoEZnddriDZAdpIaa4=";
-   };
- 
-   installPhase = ''
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [ ] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127198
+base-commit: 930ccdeadea6093e0f425636d1240ba365a403c6
