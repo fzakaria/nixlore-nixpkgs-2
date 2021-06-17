@@ -1,38 +1,40 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python3Packages.kmapper: 2.0.0 -> 2.0.1
-Date: Thu, 17 Jun 2021 00:58:33 +0000
-Message-ID: <127151.patch.b999db7ae6ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python3Packages.labelbox: 2.5.4 -> 2.6.0
+Date: Thu, 17 Jun 2021 00:58:34 +0000
+Message-ID: <127151.patch.68ea5a10980a@nixpkgs.nixlore.dev>
 In-Reply-To: <127151@nixpkgs.nixlore.dev>
 References: <127151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/b999db7ae6acefb5504c6cb3daf5675945c39913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151/commits/68ea5a10980a60e5011bb8a7a978de64e6a01569
 X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/kmapper/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/labelbox/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/kmapper/default.nix b/pkgs/development/python-modules/kmapper/default.nix
-index 87f22172c495..630c025e0936 100644
---- a/pkgs/development/python-modules/kmapper/default.nix
-+++ b/pkgs/development/python-modules/kmapper/default.nix
-@@ -15,13 +15,13 @@
+diff --git a/pkgs/development/python-modules/labelbox/default.nix b/pkgs/development/python-modules/labelbox/default.nix
+index 957b8ad5fd1f..423185b6f226 100644
+--- a/pkgs/development/python-modules/labelbox/default.nix
++++ b/pkgs/development/python-modules/labelbox/default.nix
+@@ -19,14 +19,14 @@
  
  buildPythonPackage rec {
-   pname = "kmapper";
--  version = "2.0.0";
-+  version = "2.0.1";
+   pname = "labelbox";
+-  version = "2.5.4";
++  version = "2.6.0";
+   disabled = pythonOlder "3.6";
  
    src = fetchFromGitHub {
-     owner = "scikit-tda";
-     repo = "kepler-mapper";
-     rev = "v${version}";
--    sha256 = "0djm27si2bn18khrbb7rwhflc5ma6g9smhikhk5i1apwn5avm6l4";
-+    sha256 = "1jqqrn7ig9kylcc8xbslxmchzghr9jgffaab3g3y3nyghk8azlgj";
+     owner = "Labelbox";
+     repo = "labelbox-python";
+-    rev = "v${version}";
+-    sha256 = "0182klvm8bjcm8fkl9w8ypj12s026czgid8ldl6jjvmzhxpmss68";
++    rev = "V${version}";
++    sha256 = "1lkvc926i3c7isqhaja6k013qgla44cdhvkx76gpdyywq53i9mcb";
    };
  
    propagatedBuildInputs = [
