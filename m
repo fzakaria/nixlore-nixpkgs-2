@@ -1,26 +1,17 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] duktape: Add pkgconfig file
-Date: Thu, 17 Jun 2021 00:42:02 +0000
-Message-ID: <126818.r685774562@nixpkgs.nixlore.dev>
-In-Reply-To: <126818@nixpkgs.nixlore.dev>
-References: <126818@nixpkgs.nixlore.dev>
+Subject: Re: LLVM: Invalid value for `LLVM_INSTALL_PREFIX` due to incorrect number of `get_filename_component` lines in `LLVMConfig.cmake`
+Date: Thu, 17 Jun 2021 00:59:50 +0000
+Message-ID: <126583.c862832581@nixpkgs.nixlore.dev>
+In-Reply-To: <126583@nixpkgs.nixlore.dev>
+References: <126583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126818#pullrequestreview-685774562
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126583#issuecomment-862832581
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for finding another ways, both of you, I really appreciate it!
 
-LGTM
-
-Result of nixpkgs-review pr 126818 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  4 packages built:
-
-- duktape
-- edbrowse
-- gerbera
-- openrct2
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+Now I just need to get those patches over the finish line.
