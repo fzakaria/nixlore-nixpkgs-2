@@ -1,17 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] terraform_0_{12,13,14,15}: help users upgrade
-Date: Thu, 17 Jun 2021 15:29:20 +0000
-Message-ID: <127203.c863338194@nixpkgs.nixlore.dev>
-In-Reply-To: <127203@nixpkgs.nixlore.dev>
-References: <127203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] earthly: 0.5.16 -> 0.5.17
+Date: Thu, 17 Jun 2021 15:31:21 +0000
+Message-ID: <127196.merged.1623943881@nixpkgs.nixlore.dev>
+In-Reply-To: <127196@nixpkgs.nixlore.dev>
+References: <127196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127203#issuecomment-863338194
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127196
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changing the default version of `terraform` at the same time as dropping 0.12 doesn't feel great. Changing the default and leaving it in for at least another month would be IMO a little nicer to end users.
-
-At least my position is that changing the default version and dropping the previous default at the same time is a bit forceful, especially for software like Terraform.
+Merged into master as 8b1221f6017b12dc798a4700e74d5b399c62650e.
