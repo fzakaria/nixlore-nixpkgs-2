@@ -1,43 +1,29 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "ilikeavocadoes" <ilikeavocadoes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] scid: add todo comments
-Date: Thu, 17 Jun 2021 18:43:34 +0000
-Message-ID: <127252.patch.8d6ca95ea7d2@nixpkgs.nixlore.dev>
-In-Reply-To: <127252@nixpkgs.nixlore.dev>
-References: <127252@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] notmuch: 0.31.4 -> 0.32.1
+Date: Thu, 17 Jun 2021 18:47:30 +0000
+Message-ID: <127253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127252/commits/8d6ca95ea7d2a79ed91c3c65312c2f05c3fc3632
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127253
+X-GitHub-Login: ilikeavocadoes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/scid-vs-pc/default.nix | 1 +
- pkgs/games/scid/default.nix       | 1 +
- 2 files changed, 2 insertions(+)
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/games/scid-vs-pc/default.nix b/pkgs/games/scid-vs-pc/default.nix
-index 2837f96357a7..9d3cdeb02e93 100644
---- a/pkgs/games/scid-vs-pc/default.nix
-+++ b/pkgs/games/scid-vs-pc/default.nix
-@@ -42,6 +42,7 @@ tcl.mkTclDerivation rec {
- 
-   dontPatchShebangs = true;
- 
-+  # TODO: can this use tclWrapperArgs?
-   postFixup = ''
-     sed -i -e '1c#!'"$out"'/bin/tcscid' "$out/bin/scidpgn"
-     sed -i -e '1c#!${tk}/bin/wish' "$out/bin/sc_remote"
-diff --git a/pkgs/games/scid/default.nix b/pkgs/games/scid/default.nix
-index 43794f6bc255..a1955e9cced0 100644
---- a/pkgs/games/scid/default.nix
-+++ b/pkgs/games/scid/default.nix
-@@ -31,6 +31,7 @@ tcl.mkTclDerivation {
- 
-   dontPatchShebangs = true;
- 
-+  # TODO: can this use tclWrapperArgs?
-   postFixup = ''
-     for cmd in sc_addmove sc_eco sc_epgn scidpgn \
-                sc_import sc_spell sc_tree spliteco
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127253
+base-commit: e8e025516256498d4217086e349e6b4b291e352e
