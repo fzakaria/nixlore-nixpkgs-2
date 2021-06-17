@@ -1,73 +1,17 @@
-From: "OPNA2608" <christoph.neidahl@gmail.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] soundtracker: Fix on Darwin
-Date: Thu, 17 Jun 2021 18:28:37 +0000
-Message-ID: <127251.patch.ade48138df8b@nixpkgs.nixlore.dev>
-In-Reply-To: <127251@nixpkgs.nixlore.dev>
-References: <127251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] jitsi-meet: stable/jitsi-meet_5390 -> stable/jitsi-meet_5963
+Date: Thu, 17 Jun 2021 18:28:48 +0000
+Message-ID: <127236.c863467154@nixpkgs.nixlore.dev>
+In-Reply-To: <127236@nixpkgs.nixlore.dev>
+References: <127236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127251/commits/ade48138df8b77c1d76f4b5f016be5ebee06565e
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127236#issuecomment-863467154
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../audio/soundtracker/default.nix            | 28 ++++++++++++++++---
- 1 file changed, 24 insertions(+), 4 deletions(-)
+https://github.com/NixOS/nixpkgs/pull/127236/commits/0d245614871bec72af16239464cff622671d73fc should account for the changes made in https://github.com/jitsi/jitsi-meet/commit/b6f7f8fba7ba81c5a0ab5477a1d103b7279bf38f.
 
-diff --git a/pkgs/applications/audio/soundtracker/default.nix b/pkgs/applications/audio/soundtracker/default.nix
-index 25e784b2735b..251725ea6b29 100644
---- a/pkgs/applications/audio/soundtracker/default.nix
-+++ b/pkgs/applications/audio/soundtracker/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv
- , fetchurl
- , pkg-config
--, autoconf
-+, autoreconfHook
- , gtk2
- , alsa-lib
- , SDL
-@@ -23,10 +23,32 @@ stdenv.mkDerivation rec {
-     sha256 = "0nh0dwz8nldc040q6n06vlazhss8ms42r2dffhjcrqj3hbrvfx82";
-   };
- 
-+  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    # Darwin binutils don't support D option for ar
-+    # ALSA macros are missing on Darwin, causing error
-+    substituteInPlace configure.ac \
-+      --replace ARFLAGS=crD ARFLAGS=cru \
-+      --replace AM_PATH_ALSA '#AM_PATH_ALSA'
-+    # Avoid X11-specific workaround code on more than just Windows
-+    substituteInPlace app/keys.c \
-+      --replace '!defined(_WIN32)' '!defined(_WIN32) && !defined(__APPLE__)'
-+    # "The application with bundle ID (null) is running setugid(), which is not allowed."
-+    sed -i -e '/seteuid/d' -e '/setegid/d' app/main.c
-+  '';
-+
-+  configureFlags = [
-+    "--with-graphics-backend=gdk"
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    "--disable-alsa"
-+  ];
-+
-+  enableParallelBuilding = true;
-+
-   nativeBuildInputs = [
-     pkg-config
--    autoconf
-+    autoreconfHook
-   ];
-+
-   buildInputs = [
-     gtk2
-     SDL
-@@ -49,7 +71,5 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl2Plus;
-     maintainers = with maintainers; [ fgaz ];
-     platforms = platforms.all;
--    # gdk/gdkx.h not found
--    broken = stdenv.isDarwin;
-   };
- }
+There is one last issue though. The [prosody-plugins](https://github.com/jitsi/jitsi-meet/tree/stable/jitsi-meet_5963/resources/prosody-plugins) folder does not exist in the Jitsi web deb file or "https://download.jitsi.org/jitsi-meet/src/jitsi-meet-${version}.tar.bz2". The plugins folder must be included in the jitsi-meet service definition as `services.prosody.extraPluginPaths = [ "/path/to/prosody-plugins" ];`. I tested this in my deployment by just copying the folder locally and adding `extraPluginPaths = [ ./prosody-plugins ];`. Should this folder just be fetched from github, or is there a better way?
