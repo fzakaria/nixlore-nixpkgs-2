@@ -1,26 +1,17 @@
-From: "berbiche" <berbiche@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nwg-panel: init at 0.3.2
-Date: Thu, 17 Jun 2021 20:57:17 +0000
-Message-ID: <127163.rc653934812@nixpkgs.nixlore.dev>
-In-Reply-To: <127163.rc653523467@nixpkgs.nixlore.dev>
-References: <127163@nixpkgs.nixlore.dev> <127163.rc653523467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vala.updateScript: init
+Date: Thu, 17 Jun 2021 20:57:28 +0000
+Message-ID: <127266.c863558402@nixpkgs.nixlore.dev>
+In-Reply-To: <127266@nixpkgs.nixlore.dev>
+References: <127266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127163#discussion_r653934812
-X-GitHub-Login: berbiche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127266#issuecomment-863558402
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/nwg-panel/default.nix b/pkgs/applications/misc/nwg-panel/default.nix
-> @@ -0,0 +1,68 @@
-> +{ lib, fetchFromGitHub
-> +, python3Packages, wrapGAppsHook, gobject-introspection
-> +, gtk-layer-shell, pango, gdk-pixbuf, atk
-> +# Extra packages called by various internal nwg-panel modules
-> +, sway             # swaylock, swaymsg
-> +, systemd          # systemctl
-> +, wlr-randr        # wlr-randr
-> +, nwg-menu ? null
+I guess the only remaining issue was merging the changes when running multiple update workers which should now be handled automatically by git.
 
-Depends on #127164
+:+1:
