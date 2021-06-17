@@ -1,13 +1,13 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "snoord" <snoord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] terraform-docs: 0.13.0 -> 0.14.1
-Date: Thu, 17 Jun 2021 07:37:31 +0000
-Message-ID: <127180.rc653306501@nixpkgs.nixlore.dev>
-In-Reply-To: <127180.patch.f1cb9e772d89@nixpkgs.nixlore.dev>
-References: <127180@nixpkgs.nixlore.dev> <127180.patch.f1cb9e772d89@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jun 2021 07:40:39 +0000
+Message-ID: <127180.rc653308805@nixpkgs.nixlore.dev>
+In-Reply-To: <127180.rc653306501@nixpkgs.nixlore.dev>
+References: <127180@nixpkgs.nixlore.dev> <127180.rc653306501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127180#discussion_r653306501
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127180#discussion_r653308805
+X-GitHub-Login: snoord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    buildFlagsArray+=("-ldflags" "-X main.version=${version}")
 > +    buildFlagsArray+=("-ldflags" "-X github.com/terraform-docs/terraform-docs/internal/version.commit=${version}")
 
-```
-$ ./results/terraform-docs/bin/terraform-docs --version
-terraform-docs version v0.14.1 0.14.1 linux/amd64
-```
-I think the commit is meant to contain the git commit ID. Since we are using the tagged release it's probably fine to remove it entirely. TBI
+Fair call!
