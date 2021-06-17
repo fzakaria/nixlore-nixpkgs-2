@@ -1,13 +1,13 @@
-From: "andir" <andir@users.noreply.github.com>
+From: "grahamc" <grahamc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] terraform_0_{12,13,14,15}: help users upgrade
-Date: Thu, 17 Jun 2021 12:39:17 +0000
-Message-ID: <127203.rc653524849@nixpkgs.nixlore.dev>
-In-Reply-To: <127203.patch.e95442a5fe6e@nixpkgs.nixlore.dev>
-References: <127203@nixpkgs.nixlore.dev> <127203.patch.e95442a5fe6e@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jun 2021 12:41:27 +0000
+Message-ID: <127203.rc653526479@nixpkgs.nixlore.dev>
+In-Reply-To: <127203.rc653524849@nixpkgs.nixlore.dev>
+References: <127203@nixpkgs.nixlore.dev> <127203.rc653524849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127203#discussion_r653524849
-X-GitHub-Login: andir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127203#discussion_r653526479
+X-GitHub-Login: grahamc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -  terraform_0_15 = throw "terraform 0.15 has been removed"; # added 2021-06-15
 > +  terraform_0_12 = throw ''
 
-Why do we have two different flavors of throws here? Why shouldn't a user of 0.14 receive the nice error message?
+I thought they were all nice... 0.14 users don't need to go by way of 0.13, so I didn't think needed the more in-depth explanation of how to go from 0.12 to 0.13.
