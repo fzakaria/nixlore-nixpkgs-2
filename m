@@ -1,52 +1,33 @@
-From: "Simon Bruder" <simon@sbruder.de>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] printrun: make gsettings schemas available
-Date: Thu, 17 Jun 2021 20:33:02 +0000
-Message-ID: <127264.patch.a76948637842@nixpkgs.nixlore.dev>
-In-Reply-To: <127264@nixpkgs.nixlore.dev>
-References: <127264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libmbim: fix cross by disabling introspection
+Date: Thu, 17 Jun 2021 20:37:29 +0000
+Message-ID: <127265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127264/commits/a769486378424615278ae3650ae9aebb2e72a116
-X-GitHub-Login: sbruder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127265
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/printrun/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/printrun/default.nix b/pkgs/applications/misc/printrun/default.nix
-index 631609551306..7ae8662e2c19 100644
---- a/pkgs/applications/misc/printrun/default.nix
-+++ b/pkgs/applications/misc/printrun/default.nix
-@@ -1,4 +1,4 @@
--{ lib, python3Packages, fetchFromGitHub }:
-+{ lib, python3Packages, fetchFromGitHub, glib, wrapGAppsHook }:
- 
- python3Packages.buildPythonApplication rec {
-   pname = "printrun";
-@@ -11,6 +11,8 @@ python3Packages.buildPythonApplication rec {
-     sha256 = "179x8lwrw2h7cxnkq7izny6qcb4nhjnd8zx893i77zfhzsa6kx81";
-   };
- 
-+  nativeBuildInputs = [ glib wrapGAppsHook ];
-+
-   propagatedBuildInputs = with python3Packages; [
-     appdirs cython dbus-python numpy six wxPython_4_0 psutil pyglet pyopengl pyserial
-   ];
-@@ -29,6 +31,14 @@ python3Packages.buildPythonApplication rec {
-     done
-   '';
- 
-+  dontWrapGApps = true;
-+  # https://github.com/NixOS/nixpkgs/issues/56943
-+  strictDeps = false;
-+
-+  preFixup = ''
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-+  '';
-+
-   meta = with lib; {
-     description = "Pronterface, Pronsole, and Printcore - Pure Python 3d printing host software";
-     homepage = "https://github.com/kliment/Printrun";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127265
+base-commit: 43884eb1f37d053a27847a1f5433d0976200dc33
