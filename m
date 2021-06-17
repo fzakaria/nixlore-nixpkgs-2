@@ -1,30 +1,17 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Chili-Man" <Chili-Man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmbim: fix cross by disabling introspection
-Date: Thu, 17 Jun 2021 21:10:45 +0000
-Message-ID: <127265.rc653947477@nixpkgs.nixlore.dev>
-In-Reply-To: <127265.rc653946810@nixpkgs.nixlore.dev>
-References: <127265@nixpkgs.nixlore.dev> <127265.rc653946810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes-helm: 3.6.0 -> 3.6.1
+Date: Thu, 17 Jun 2021 21:20:10 +0000
+Message-ID: <127256.r686829607@nixpkgs.nixlore.dev>
+In-Reply-To: <127256@nixpkgs.nixlore.dev>
+References: <127256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127265#discussion_r653947477
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127256#pullrequestreview-686829607
+X-GitHub-Login: Chili-Man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libmbim/default.nix b/pkgs/development/libraries/libmbim/default.nix
-> @@ -1,11 +1,12 @@
-> [...]
->  , fetchurl
->  , pkg-config
-> -, gobject-introspection
->  , glib
->  , python3
->  , systemd
->  , libgudev
-> +, withIntrosection ? stdenv.hostPlatform == stdenv.buildPlatform
+Approved.
 
-Can also be inlined
-
-```
-(lib.enableFeature (stdenv.hostPlatform == stdenv.buildPlatform) "introspection")
+Reviewed-by: Chili-Man <Chili-Man@users.noreply.github.com>
