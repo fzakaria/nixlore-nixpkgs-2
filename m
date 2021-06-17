@@ -1,22 +1,31 @@
-From: "RamKromberg" <RamKromberg@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: termpdfpy is broken
-Date: Thu, 17 Jun 2021 11:44:17 +0000
-Message-ID: <126384.c863169292@nixpkgs.nixlore.dev>
-In-Reply-To: <126384@nixpkgs.nixlore.dev>
-References: <126384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams: 1.4.00.7556 -> 1.4.00.13653
+Date: Thu, 17 Jun 2021 11:54:06 +0000
+Message-ID: <126252.c863175080@nixpkgs.nixlore.dev>
+In-Reply-To: <126252@nixpkgs.nixlore.dev>
+References: <126252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126384#issuecomment-863169292
-X-GitHub-Login: RamKromberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126252#issuecomment-863175080
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-a more minimal example:
-`nix-shell -p python39Packages.pymupdf --run 'python -c "import fitz"'`
+Impossible download this version from Microsoft:
 
-btw, be sure to try a more recent minor version. the current one is 1.18.14 and fixed a few bugs that might or might not be related.
+```
+building '/nix/store/givwpw09kggm4bb1q8rlranpsmq5fjhv-teams_1.4.00.13653_amd64.deb.drv'...
+copying path '/nix/store/60ncgyr2anh1r1h7c7i7p1hz3p56sg0w-cairo-1.16.0-dev' from 'https://cache.nixos.org'...
+copying path '/nix/store/x805vlv62fwqw2k0sskfg7zayshjhf71-pango-1.48.4-dev' from 'https://cache.nixos.org'...
 
-p.s. the config.h patch seems unrelated: 
-`_config.h – (Optional) PyMuPDF’s configuration to control the binary file size. Copy-rename it to /include/mupdf/fitz/config.h. This reduces the size of the PyMuPDF binary extension module to around 11 MB. If omitting this change, that size will be over 30 MB – without impacting functionality.`
-[https://pymupdf.readthedocs.io/en/latest/installation.html](https://pymupdf.readthedocs.io/en/latest/installation.html)
+trying https://packages.microsoft.com/repos/ms-teams/pool/main/t/teams/teams_1.4.00.13653_amd64.deb
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0   153    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404
+error: cannot download teams_1.4.00.13653_amd64.deb from any mirror
+builder for '/nix/store/givwpw09kggm4bb1q8rlranpsmq5fjhv-teams_1.4.00.13653_amd64.deb.drv' failed with exit code 1
+cannot build derivation '/nix/store/jzmpp0p6fzlwy7ygzflvshj8f1mxwzym-teams-1.4.00.13653.drv': 1 dependencies couldn't be built
+error: build of '/nix/store/jzmpp0p6fzlwy7ygzflvshj8f1mxwzym-teams-1.4.00.13653.drv' failed
+ ```
