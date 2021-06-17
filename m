@@ -1,30 +1,32 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] python3Packags.pytile: remove version boundary
-Date: Thu, 17 Jun 2021 04:22:11 +0000
-Message-ID: <127182.patch.54bf6c078305@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] home-assistant: disable test_hue_events test
+Date: Thu, 17 Jun 2021 04:22:12 +0000
+Message-ID: <127182.patch.b362f002cac9@nixpkgs.nixlore.dev>
 In-Reply-To: <127182@nixpkgs.nixlore.dev>
 References: <127182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127182/commits/54bf6c078305798a1ea631d3b53d7a38caa4a402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127182/commits/b362f002cac9e7ca78e1cc054f09b3de782160f9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It is prone to race conditions.
 ---
- pkgs/development/python-modules/pytile/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pytile/default.nix b/pkgs/development/python-modules/pytile/default.nix
-index c1901a750864..0d269522e1a0 100644
---- a/pkgs/development/python-modules/pytile/default.nix
-+++ b/pkgs/development/python-modules/pytile/default.nix
-@@ -14,7 +14,6 @@
- buildPythonPackage rec {
-   pname = "pytile";
-   version = "5.2.1";
--  disabled = pythonAtLeast "3.9";
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 58d7898132b3..e2c943c2f4c7 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -782,6 +782,8 @@ in with py.pkgs; buildPythonApplication rec {
+     # onboarding tests rpi_power component, for which we are lacking rpi_bad_power library
+     "test_onboarding_core_sets_up_rpi_power"
+     "test_onboarding_core_no_rpi_power"
++    # hue/test_sensor_base.py: Race condition when counting events
++    "test_hue_events"
+   ];
  
-   src = fetchFromGitHub {
-     owner = "bachya";
+   preCheck = ''
