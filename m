@@ -1,18 +1,41 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] [Backport release-21.05] Kernels 2021-06-17
-Date: Thu, 17 Jun 2021 04:45:45 +0000
-Message-ID: <127184@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] linux: 4.14.236 -> 4.14.237
+Date: Thu, 17 Jun 2021 04:45:46 +0000
+Message-ID: <127184.patch.ae8b33704107@nixpkgs.nixlore.dev>
+In-Reply-To: <127184@nixpkgs.nixlore.dev>
+References: <127184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127184/commits/ae8b33704107ad5e4b2827364c53415bfb48e056
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Description
-Backport of #127155 to `release-21.05`.
-
+(cherry picked from commit 5efcab85a67f25cdb597ccf860f5751c7b8272d5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127184
-base-commit: 246502ae2d5ca9def252abe0ce6363a0f08382a7
+ pkgs/os-specific/linux/kernel/linux-4.14.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-4.14.nix b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+index 9f40429f0ada..a550008b9d50 100644
+--- a/pkgs/os-specific/linux/kernel/linux-4.14.nix
++++ b/pkgs/os-specific/linux/kernel/linux-4.14.nix
+@@ -3,7 +3,7 @@
+ with lib;
+ 
+ buildLinux (args // rec {
+-  version = "4.14.236";
++  version = "4.14.237";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,7 +13,7 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v4.x/linux-${version}.tar.xz";
+-    sha256 = "0albmgxj3cb1dvjagj54l0ffa7kwi8brh7bqwj6gvzpylsby5sp4";
++    sha256 = "0kib9p61hhwjbr8zhir9aw86qik7k6bm95503n3k09ayyachajpq";
+   };
+ 
+   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_4_14 ];
