@@ -1,146 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "terraform: drop old versions"
-Date: Thu, 17 Jun 2021 16:53:27 +0000
-Message-ID: <127239.c863402425@nixpkgs.nixlore.dev>
-In-Reply-To: <127239@nixpkgs.nixlore.dev>
-References: <127239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fontconfig: 2.13.92 -> 2.13.93
+Date: Thu, 17 Jun 2021 16:58:10 +0000
+Message-ID: <127212.c863405422@nixpkgs.nixlore.dev>
+In-Reply-To: <127212@nixpkgs.nixlore.dev>
+References: <127212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127239#issuecomment-863402425
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127212#issuecomment-863405422
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127239` at 56f08c07 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes: https://gitlab.freedesktop.org/fontconfig/fontconfig/-/compare/2.13.92...2.13.93
 
-  4 packages built successfully:
+Interesting commits:
 
-- terraform_0_12
-- terraform_0_13
-- terraform_0_14
-- terraform_0_15
+- Take effect sysroot functionality to the default config file
 
-  6 suggestions:
+  Likely not an issue for us – from the message, it seems like it is only affected by environment variable. Unless FcConfigGetSysRoot returns $out.
 
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+- Fix cache conflicts on OSTree based system 
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:176:17:
-```
-    |
-176 |     patches = [ ./provider-path.patch ];
-    |                 ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+  We also reset mtime IIRC but we generate cache ourselves so hopefully, this is not issue. I think the cache is loaded at program start-up so it should not affect us anyway.
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:200:17:
-```
-    |
-200 |     patches = [ ./provider-path-0_15.patch ];
-    |                 ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+  Or are cache rebuilds supposed to be reflected at app at runtime?
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:184:17:
-```
-    |
-184 |     patches = [ ./provider-path.patch ];
-    |                 ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+- Add Meson build system
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:192:17:
-```
-    |
-192 |     patches = [ ./provider-path-0_15.patch ];
-    |                 ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+  Do we want to switch now or later?
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:163:7:
-```
-    |
-163 |       ./provider-path.patch
-    |       ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+- Make more clearer the license terms
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:164:7:
-```
-    |
-164 |       (fetchpatch {
-    |       ^
-```
---------
-
-Result of `nixpkgs-review pr 127239` at 56f08c07 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built successfully:
-
-- terraform_0_12
-- terraform_0_13
-- terraform_0_14
-- terraform_0_15
-
-  6 suggestions:
-
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:163:7:
-```
-    |
-163 |       ./provider-path.patch
-    |       ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:184:17:
-```
-    |
-184 |     patches = [ ./provider-path.patch ];
-    |                 ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:176:17:
-```
-    |
-176 |     patches = [ ./provider-path.patch ];
-    |                 ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:192:17:
-```
-    |
-192 |     patches = [ ./provider-path-0_15.patch ];
-    |                 ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:164:7:
-```
-    |
-164 |       (fetchpatch {
-    |       ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/applications/networking/cluster/terraform/default.nix:200:17:
-```
-    |
-200 |     patches = [ ./provider-path-0_15.patch ];
-    |                 ^
-```
+  Still a mess, probably nothing to do for now.
