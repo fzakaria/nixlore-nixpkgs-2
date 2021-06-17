@@ -1,31 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Adopt some chiptune (gnidorah's) packages
-Date: Thu, 17 Jun 2021 11:32:17 +0000
-Message-ID: <126599.rc653478397@nixpkgs.nixlore.dev>
-In-Reply-To: <126599.rc650874237@nixpkgs.nixlore.dev>
-References: <126599@nixpkgs.nixlore.dev> <126599.rc650874237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlockmore: add preConfigure to compile with DPMS support
+Date: Thu, 17 Jun 2021 12:24:44 +0000
+Message-ID: <127051.c863194394@nixpkgs.nixlore.dev>
+In-Reply-To: <127051@nixpkgs.nixlore.dev>
+References: <127051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126599#discussion_r653478397
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127051#issuecomment-863194394
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/uade123/default.nix b/pkgs/applications/audio/uade123/default.nix
-> @@ -1,25 +1,74 @@
-> [...]
-> +  ];
->  
->    enableParallelBuilding = true;
-> +
->    hardeningDisable = [ "format" ];
->  
-> +  postInstall = ''
-> +    wrapProgram $out/bin/mod2ogg2.sh \
+Result of `nixpkgs-review pr 127051` at ddb625d3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thats wrong. Debian removes the script extensions but whatever, I will patch the things that I use over time.
+  1 package built successfully:
 
-https://www.debian.org/doc/debian-policy/ch-files.html#scripts
+- xlockmore
 
-> When scripts are installed into a directory in the system PATH, the script name should not include an extension such as .sh or .pl that denotes the scripting language currently used to implement it.
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
+
+Near pkgs/misc/screensavers/xlockmore/default.nix:37:5:
+```
+   |
+37 |     license = licenses.gpl2;
+   |     ^
+```
