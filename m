@@ -1,29 +1,33 @@
-From: "herrmoltke" <herrmoltke@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: scudo memory allocator segfaults when upgrading from 20.09 to 21.05
-Date: Thu, 17 Jun 2021 13:19:20 +0000
-Message-ID: <127070.c863232879@nixpkgs.nixlore.dev>
-In-Reply-To: <127070@nixpkgs.nixlore.dev>
-References: <127070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3.pkgs.pycairo: 1.20.0 -> 1.20.1
+Date: Thu, 17 Jun 2021 13:19:59 +0000
+Message-ID: <127216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127070#issuecomment-863232879
-X-GitHub-Login: herrmoltke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127216
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same issue here; also running hardened Linux kernel.
+###### Motivation for this change
 
-Maybe useful additional context: when I run `nix-collect-garbage -d` first, the following immediately precedes the segfault:
-```
-copying path '/nix/store/f475vzr63m77nfww608dni9385ahpvl1-nix-2.3.12' from 'https://cache.nixos.org'...
-downloading 'https://cache.nixos.org/nar/1zg4wj9llxhp3yzjmbcwg0f4x79z6aa4ik0mxg5np4llxi8svvvz.nar.xz'...
-building '/nix/store/cyabp6896yjakhr3nqd4hw0h2zwnzqnc-nixos-rebuild.drv'...
-fish: “sudo nixos-rebuild switch --sho…” terminated by signal SIGSEGV (Address boundary error)
-```
-without running that command first, this does:
-```
-evaluating file '/nix/store/7fzian8afq2d8cm1h0igl4ghcaxvlj8m-nixos-21.05.993.93963c27b93/nixos/pkgs/development/tools/jq/default.nix'
-evaluating file '/nix/store/7fzian8afq2d8cm1h0igl4ghcaxvlj8m-nixos-21.05.993.93963c27b93/nixos/pkgs/development/libraries/oniguruma/default.nix'
-fish: “sudo nixos-rebuild switch --sho…” terminated by signal SIGSEGV (Address boundary error)
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127216
+base-commit: 8a8243d995d4c46edee98f72923f1079b3b7d184
