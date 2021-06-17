@@ -1,38 +1,38 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] vala: drop 0.36, 0.44
-Date: Thu, 17 Jun 2021 17:14:27 +0000
-Message-ID: <127243@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] birdfont: unpin vala
+Date: Thu, 17 Jun 2021 17:14:28 +0000
+Message-ID: <127243.patch.c19fd1cd7e2c@nixpkgs.nixlore.dev>
+In-Reply-To: <127243@nixpkgs.nixlore.dev>
+References: <127243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127243
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127243/commits/c19fd1cd7e2c6a2db31049deab0ebe9112f07490
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Both have been EOL for a while.
-
-This necessitated bumping birdfont to a newer version. It seems to build and run fine with either 0.48 and 0.52, but I just moved it to the closest LTS release. Perhaps we don't need to pin vala versions at all here?
-
-Dropping 0.46 seems a bit more annoying, so I'll try doing that later in a separate PR.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127243
-base-commit: c419ced74d36ae760f48fe3aad48f5be66d0f527
+ pkgs/tools/misc/birdfont/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/birdfont/default.nix b/pkgs/tools/misc/birdfont/default.nix
+index 1b1fefc0a7cf..57b42952c854 100644
+--- a/pkgs/tools/misc/birdfont/default.nix
++++ b/pkgs/tools/misc/birdfont/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, pkg-config, python3, xmlbird,
+-cairo, gdk-pixbuf, libgee, glib, gtk3, webkitgtk, libnotify, sqlite, vala_0_44,
++cairo, gdk-pixbuf, libgee, glib, gtk3, webkitgtk, libnotify, sqlite, vala,
+ gobject-introspection, gsettings-desktop-schemas, wrapGAppsHook }:
+ 
+ stdenv.mkDerivation rec {
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-caNY6PrsqBrYwC61MxNsf8B9E8it1Ls1d+hdbf8u+o8=";
+   };
+ 
+-  nativeBuildInputs = [ python3 pkg-config vala_0_44 gobject-introspection wrapGAppsHook ];
++  nativeBuildInputs = [ python3 pkg-config vala gobject-introspection wrapGAppsHook ];
+   buildInputs = [ xmlbird libgee cairo gdk-pixbuf glib gtk3 webkitgtk libnotify sqlite gsettings-desktop-schemas ];
+ 
+   postPatch = ''
