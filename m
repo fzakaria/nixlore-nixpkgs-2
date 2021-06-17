@@ -1,27 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] stdenv: add uutils-coreutils stdenv
-Date: Thu, 17 Jun 2021 09:53:57 +0000
-Message-ID: <116274.rc653412338@nixpkgs.nixlore.dev>
-In-Reply-To: <116274.rc653363133@nixpkgs.nixlore.dev>
-References: <116274@nixpkgs.nixlore.dev> <116274.rc653363133@nixpkgs.nixlore.dev>
+Date: Thu, 17 Jun 2021 15:52:51 +0000
+Message-ID: <116274.c863358394@nixpkgs.nixlore.dev>
+In-Reply-To: <116274@nixpkgs.nixlore.dev>
+References: <116274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116274#discussion_r653412338
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116274#issuecomment-863358394
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/uutils-coreutils/default.nix b/pkgs/tools/misc/uutils-coreutils/default.nix
-> @@ -7,29 +7,26 @@
-> [...]
-> -      --replace uutils coreutils
-> -  '';
-> -
->    cargoDeps = rustPlatform.fetchCargoTarball {
->      inherit src;
->      name = "${pname}-${version}";
-> -    hash = "sha256-92BHPSVIPZLn399AcaJJjRq2WkxzDm8knKN3FIdAxAA=";
-> +    hash = "sha256-M3v2Gurj+zjV4Vx9jK51bADH9gh7ZyZ1FOncWkUOwCE=";
+I don't think renaming coreutils to gnu-coreutils is a good idea.  coreutils is the name of the package name on in every other package manager (even ones where the base system doesn't use GNU coreutils, like pkgsrc), and is really just the canonical name of the package.  Why can't we have `coreutils` being GNU coreutils, `uutils` or `uutils-coreutils` being uutils, and stdenv.coreutils being the default?
 
-The unstable updater has some problem and always produces the wrong vendorSha.
+I think we also need to make a policy decision here about whether we _want_ stdenv to be portable.  Would a bsdStdenv be acceptable, where the GNU coreutils are replaced with those from a BSD base system?  What about a zshStdenv or a dashStdenv?  I'm worried about stdenv becoming very difficult to maintain if it has to end up full of hacks for every coreutils alternative or POSIX-ish shell implementation.
