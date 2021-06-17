@@ -1,25 +1,21 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.angrcli: init at 1.1.1
-Date: Thu, 17 Jun 2021 20:41:30 +0000
-Message-ID: <126515.r686801208@nixpkgs.nixlore.dev>
-In-Reply-To: <126515@nixpkgs.nixlore.dev>
-References: <126515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/btrfs: handle new checksum types in initrd
+Date: Thu, 17 Jun 2021 23:59:01 +0000
+Message-ID: <126158.c863634038@nixpkgs.nixlore.dev>
+In-Reply-To: <126158@nixpkgs.nixlore.dev>
+References: <126158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126515#pullrequestreview-686801208
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126158#issuecomment-863634038
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see a cli command export..
-```
-$ tree -L 2 ./results/python38Packages.angrcli/
-./results/python38Packages.angrcli/
-├── lib
-│   └── python3.8
-└── nix-support
-    └── propagated-build-inputs
-```
+**Reminder: Please review!**
 
-Can we get upstream to export a proper `entry_points`?
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
