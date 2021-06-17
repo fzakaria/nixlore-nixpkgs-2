@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alehed" <alehed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usql: init at 0.9.1
-Date: Wed, 16 Jun 2021 23:18:16 +0000
-Message-ID: <126207.merged.1623885496@nixpkgs.nixlore.dev>
-In-Reply-To: <126207@nixpkgs.nixlore.dev>
-References: <126207@nixpkgs.nixlore.dev>
+Subject: Re: Black screen on boot in nixos 21.05
+Date: Thu, 17 Jun 2021 08:01:31 +0000
+Message-ID: <126473.c863022006@nixpkgs.nixlore.dev>
+In-Reply-To: <126473@nixpkgs.nixlore.dev>
+References: <126473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126207
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126473#issuecomment-863022006
+X-GitHub-Login: alehed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 29affb16038238bbdd3c0b8e1dc23eae091ac24b.
+Fixed by a recent update
