@@ -1,32 +1,35 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: haskellPackages.hashable fails to cross-compile due to dos2unix
-Date: Thu, 17 Jun 2021 15:59:55 +0000
-Message-ID: <127232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terraform-ls: 0.18.0 -> 0.18.1
+Date: Thu, 17 Jun 2021 16:05:19 +0000
+Message-ID: <127233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127232
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127233
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-$ LC_ALL=C NIX_PATH=nixpkgs=https://github.com/NixOS/nixpkgs/archive/830ef6422f643d5c639fd79bca834c726787ec51.tar.gz nix-build '<nixpkgs>' -A pkgsCross.aarch64-multiplatform-musl.pkgsStatic.haskellPackages.hashable
-these derivations will be built:
-  /nix/store/8rj3xfq3bgq2aq96n6n712cab1qsd3gx-hashable-1.3.0.0-aarch64-unknown-linux-musl.drv
-building '/nix/store/8rj3xfq3bgq2aq96n6n712cab1qsd3gx-hashable-1.3.0.0-aarch64-unknown-linux-musl.drv'...
-setupCompilerEnvironmentPhase
-Build with /nix/store/dv3yajfq1hggx2px1is963a4spayyb32-aarch64-unknown-linux-musl-ghc-8.10.4.
-unpacking sources
-unpacking source archive /nix/store/vr120dzx21zxklwmmwmd9qvd9nm1qai8-hashable-1.3.0.0.tar.gz
-source root is hashable-1.3.0.0
-setting SOURCE_DATE_EPOCH to timestamp 1000000000 of file hashable-1.3.0.0/tests/Regress/Mmap.hsc
-patching sources
-Replace Cabal file with edited version from mirror://hackage/hashable-1.3.0.0/revision/2.cabal.
-/nix/store/9s2rp2sqjkv5nzk01hk5qh1fiz1yyjha-stdenv-linux/setup: line 83: /nix/store/lwhyx0wakc9arm4288d7rf8y81fr1580-dos2unix-static-aarch64-unknown-linux-musl-7.4.2/bin/dos2unix: cannot execute binary file: Exec format error
-builder for '/nix/store/8rj3xfq3bgq2aq96n6n712cab1qsd3gx-hashable-1.3.0.0-aarch64-unknown-linux-musl.drv' failed with exit code 126
-error: build of '/nix/store/8rj3xfq3bgq2aq96n6n712cab1qsd3gx-hashable-1.3.0.0-aarch64-unknown-linux-musl.drv' failed
-```
+###### Motivation for this change
+
+Bump terraform-ls to `0.18.1`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/127232
+GitHub: https://github.com/NixOS/nixpkgs/pull/127233
+base-commit: 6f910f41f4fcf1f038bbcae221bff9f6c9820b2d
