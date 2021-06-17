@@ -1,19 +1,15 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] doc: development/running-nixos-tests* to CommonMark
-Date: Thu, 17 Jun 2021 15:16:20 +0000
-Message-ID: <127121.rc653664128@nixpkgs.nixlore.dev>
-In-Reply-To: <127121.rc652952233@nixpkgs.nixlore.dev>
-References: <127121@nixpkgs.nixlore.dev> <127121.rc652952233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python38: 3.8.9 -> 3.8.10; python39: 3.9.4 -> 3.9.5; python310: 3.10.0a5 -> 3.10.0b2
+Date: Thu, 17 Jun 2021 15:17:06 +0000
+Message-ID: <127171.c863328499@nixpkgs.nixlore.dev>
+In-Reply-To: <127171@nixpkgs.nixlore.dev>
+References: <127171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127121#discussion_r653664128
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127171#issuecomment-863328499
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.xml b/nixos/doc/manual/development/running-nixos-tests-interactively.xml
-> @@ -10,7 +10,7 @@
->    developing or debugging a test:
-
-Ooops, foce pushed. :smile:
+@GrahamcOfBorg build python38.tests python39.tests pyton310.tests
