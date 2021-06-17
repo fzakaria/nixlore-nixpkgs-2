@@ -1,68 +1,45 @@
-From: "Kid" <kidonng@gmail.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] file: 5.39 -> 5.40
-Date: Thu, 17 Jun 2021 17:30:06 +0000
-Message-ID: <127244.patch.47d0895068b8@nixpkgs.nixlore.dev>
-In-Reply-To: <127244@nixpkgs.nixlore.dev>
-References: <127244@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/snapraid: init
+Date: Thu, 17 Jun 2021 17:38:24 +0000
+Message-ID: <127245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127244/commits/47d0895068b888ea411d82d26e9bb2feb5ec2a40
-X-GitHub-Login: kidonng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127245
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/file/default.nix                  | 10 ++--------
- pkgs/tools/misc/file/webassembly-format-fix.patch | 13 -------------
- 2 files changed, 2 insertions(+), 21 deletions(-)
- delete mode 100644 pkgs/tools/misc/file/webassembly-format-fix.patch
+Hello maintainers, you can just skip to [this comment](https://github.com/NixOS/nixpkgs/pull/127245#issuecomment-864556034) for a more refined description and summary.
 
-diff --git a/pkgs/tools/misc/file/default.nix b/pkgs/tools/misc/file/default.nix
-index 4a9dc7ee774e..cc56205243d5 100644
---- a/pkgs/tools/misc/file/default.nix
-+++ b/pkgs/tools/misc/file/default.nix
-@@ -2,22 +2,16 @@
- 
- stdenv.mkDerivation rec {
-   pname = "file";
--  version = "5.39";
-+  version = "5.40";
- 
-   src = fetchurl {
-     urls = [
-       "ftp://ftp.astron.com/pub/file/${pname}-${version}.tar.gz"
-       "https://distfiles.macports.org/file/${pname}-${version}.tar.gz"
-     ];
--    sha256 = "1lgs2w2sgamzf27kz5h7pajz7v62554q21fbs11n4mfrfrm2hpgh";
-+    sha256 = "0myxlpj9gy2diqavx33vq88kpvr1k1bpzsm0d0zmb2hl7ks22wqn";
-   };
- 
--  patches = [
--    # https://github.com/file/file/commit/85b7ab83257b3191a1a7ca044589a092bcef2bb3
--    # Without the RCS id change to avoid conflicts. Remove on next bump.
--    ./webassembly-format-fix.patch
--  ];
--
-   nativeBuildInputs = lib.optional (stdenv.hostPlatform != stdenv.buildPlatform) file;
-   buildInputs = [ zlib ]
-               ++ lib.optional stdenv.hostPlatform.isWindows libgnurx;
-diff --git a/pkgs/tools/misc/file/webassembly-format-fix.patch b/pkgs/tools/misc/file/webassembly-format-fix.patch
-deleted file mode 100644
-index 5eca833e4d71..000000000000
---- a/pkgs/tools/misc/file/webassembly-format-fix.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/funcs.c b/src/funcs.c
--index 299b8f022..ecbfa28c5 100644
----- a/src/funcs.c
--+++ b/src/funcs.c
--@@ -93,7 +93,7 @@ file_checkfmt(char *msg, size_t mlen, const char *fmt)
-- 		if (*++p == '%')
-- 			continue;
-- 		// Skip uninteresting.
---		while (strchr("0.'+- ", *p) != NULL)
--+		while (strchr("#0.'+- ", *p) != NULL)
-- 			p++;
-- 		if (*p == '*') {
-- 			if (msg)
+###### Motivation for this change
+
+Adds a snapraid module to NixOS
+
+A draft for now since there a few things I'm not happy with:
+- [ ] It might be in the wrong directory
+- [x] I haven't tested it
+- [x] Snapraid can only perform one operation at a time but this isn't enforced by this module. This might require some clever (impossible?) systemd tricks to make e.g. sync wait for scrub to finish
+- [ ] The config generation is a little arcane
+- [ ] The choice of IO priority is a bit arbitrary - maybe it should be configurable?
+- [ ] No drive pooling support outside of extraConfig, but most users (including myself) will use mergerfs amyway
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127245
+base-commit: d75b67bfa4bb2dd7abad55a79426788ba2628f9f
