@@ -1,17 +1,19 @@
-From: "dmivankov" <dmivankov@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: size_ < capacity_' failed. error trying to install chromium package
-Date: Thu, 17 Jun 2021 09:29:34 +0000
-Message-ID: <122504.c863085338@nixpkgs.nixlore.dev>
-In-Reply-To: <122504@nixpkgs.nixlore.dev>
-References: <122504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/34] tcl: add Tcl packaging support
+Date: Thu, 17 Jun 2021 18:21:52 +0000
+Message-ID: <122472.c863461788@nixpkgs.nixlore.dev>
+In-Reply-To: <122472@nixpkgs.nixlore.dev>
+References: <122472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/122504#issuecomment-863085338
-X-GitHub-Login: dmivankov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/122472#issuecomment-863461788
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nix-env update helped though :thinking: 
-> replacing old 'nix-2.3.6'
-installing 'nix-2.3.12'
+btw this broke except because now tcl is missing in PATH.
+
+---
+
+will be fixed with https://github.com/NixOS/nixpkgs/pull/127252
