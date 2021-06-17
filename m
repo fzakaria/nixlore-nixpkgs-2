@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.cabal2nix: wrap with runtime dependencies
-Date: Thu, 17 Jun 2021 11:32:38 +0000
-Message-ID: <127107.c863162617@nixpkgs.nixlore.dev>
-In-Reply-To: <127107@nixpkgs.nixlore.dev>
-References: <127107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] charge-lnd: 0.1.2 -> 0.1.3
+Date: Thu, 17 Jun 2021 11:34:37 +0000
+Message-ID: <127170.merged.1623929677@nixpkgs.nixlore.dev>
+In-Reply-To: <127170@nixpkgs.nixlore.dev>
+References: <127170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127107#issuecomment-863162617
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127170
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am slightly confused. I don‘t think this does any harm, but in which scenario would this be needed?
+Merged into master as a229bea4b503825a0cd3b71463cb81a897c466fc.
