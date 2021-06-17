@@ -1,33 +1,46 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "Victor Freire" <victor@freire.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.svsool.markdown-memo: init at 0.3.8
-Date: Thu, 17 Jun 2021 17:06:53 +0000
-Message-ID: <127241@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.svsool.markdown-memo: init at 0.3.8
+Date: Thu, 17 Jun 2021 17:06:54 +0000
+Message-ID: <127241.patch.b53bf31f2117@nixpkgs.nixlore.dev>
+In-Reply-To: <127241@nixpkgs.nixlore.dev>
+References: <127241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127241/commits/b53bf31f2117b27070db9b883d8609ac6727c393
 X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127241
-base-commit: 9f7651db00d8233dfd05204fa02ae438afaf47e4
+ pkgs/misc/vscode-extensions/default.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 1c54a455f7a3..b94d4b700bec 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -1152,6 +1152,23 @@ let
+         };
+       };
+ 
++      svsool.markdown-memo = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "markdown-memo";
++          publisher = "svsool";
++          version = "0.3.8";
++          sha256 = "eFiCCXxrOnXwJK1AOMfIDsPGsFG3ArLD1X/uAEH5lRY=";
++        };
++        meta = with lib; {
++          changelog = "https://marketplace.visualstudio.com/items/svsool.markdown-memo/changelog";
++          description = "Markdown knowledge base with bidirectional [[link]]s built on top of VSCode";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=svsool.markdown-memo";
++          homepage = "https://github.com/svsool/vscode-memo";
++          license = licenses.mit;
++          maintainers = with maintainers; [ ratsclub ];
++        };
++      };
++
+       tamasfe.even-better-toml = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "even-better-toml";
