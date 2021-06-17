@@ -1,64 +1,69 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/12] kodi.packages.websocket: init at 0.58.0+matrix.2
-Date: Thu, 17 Jun 2021 03:10:30 +0000
-Message-ID: <127173.patch.85d36c3cb2a2@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/12] kodi.packages.jellyfin: 0.7.1 -> 0.7.4
+Date: Thu, 17 Jun 2021 03:10:31 +0000
+Message-ID: <127173.patch.ade0431ba6ce@nixpkgs.nixlore.dev>
 In-Reply-To: <127173@nixpkgs.nixlore.dev>
 References: <127173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127173/commits/85d36c3cb2a28713edd9ea26f68bb87148112293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127173/commits/ade0431ba6ce03ad673554dbcb1f533f6425be42
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/kodi-packages/websocket/default.nix | 27 +++++++++++++++++++
- pkgs/top-level/kodi-packages.nix              |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/applications/video/kodi-packages/websocket/default.nix
+ .../video/kodi-packages/jellyfin/default.nix      | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/video/kodi-packages/websocket/default.nix b/pkgs/applications/video/kodi-packages/websocket/default.nix
-new file mode 100644
-index 000000000000..3c83e1f9b000
---- /dev/null
-+++ b/pkgs/applications/video/kodi-packages/websocket/default.nix
-@@ -0,0 +1,27 @@
-+{ lib, buildKodiAddon, fetchzip, addonUpdateScript, six, addonDir }:
-+
-+buildKodiAddon rec {
-+  pname = "websocket";
-+  namespace = "script.module.websocket";
-+  version = "0.58.0+matrix.2";
-+
-+  src = fetchzip {
-+    url = "https://mirrors.kodi.tv/addons/matrix/${namespace}/${namespace}-${version}.zip";
-+    sha256 = "0j2fcrn3hc6207g0k0gx5ypj4j3ww9pd7rnlzq1fgdig00laa8y7";
-+  };
-+
-+  propagatedBuildInputs = [
-+    six
-+  ];
-+
-+  passthru.updateScript = addonUpdateScript {
-+    attrPath = "kodi.packages.websocket";
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/websocket-client/websocket-client";
-+    description = "A WebSocket client for Python";
-+    license = licenses.lgpl2Only;
-+    maintainers = teams.kodi.members;
-+  };
-+}
-diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
-index f9bf8dc87061..b0e9e8c0a1e1 100644
---- a/pkgs/top-level/kodi-packages.nix
-+++ b/pkgs/top-level/kodi-packages.nix
-@@ -126,4 +126,6 @@ let self = rec {
+diff --git a/pkgs/applications/video/kodi-packages/jellyfin/default.nix b/pkgs/applications/video/kodi-packages/jellyfin/default.nix
+index 03a037ce5387..b162ca11fa8c 100644
+--- a/pkgs/applications/video/kodi-packages/jellyfin/default.nix
++++ b/pkgs/applications/video/kodi-packages/jellyfin/default.nix
+@@ -1,17 +1,17 @@
+-{ lib, addonDir, buildKodiAddon, fetchFromGitHub, kodi, requests, dateutil, six, kodi-six, signals }:
++{ lib, addonDir, buildKodiAddon, fetchFromGitHub, kodi, requests, dateutil, six, kodi-six, signals, websocket }:
+ let
+   python = kodi.pythonPackages.python.withPackages (p: with p; [ pyyaml ]);
+ in
+ buildKodiAddon rec {
+   pname = "jellyfin";
+   namespace = "plugin.video.jellyfin";
+-  version = "0.7.1";
++  version = "0.7.4";
  
-   urllib3 = callPackage ../applications/video/kodi-packages/urllib3 { };
+   src = fetchFromGitHub {
+     owner = "jellyfin";
+     repo = "jellyfin-kodi";
+     rev = "v${version}";
+-    sha256 = "0fx20gmd5xlg59ks4433qh2b3jhbs5qrnc49zi4rkqqr4jr4nhnn";
++    sha256 = "1ykgz1l2gmpdlsp3fbm31q8757879i9dd13svslqykvxadg69x03";
+   };
  
-+  websocket = callPackage ../applications/video/kodi-packages/websocket { };
-+
- }; in self
+   nativeBuildInputs = [
+@@ -19,13 +19,13 @@ buildKodiAddon rec {
+   ];
+ 
+   prePatch = ''
+-    substituteInPlace .config/generate_xml.py \
+-      --replace "'jellyfin-kodi/release.yaml'" "'release.yaml'" \
+-      --replace "'jellyfin-kodi/addon.xml'" "'addon.xml'"
++    # ZIP does not support timestamps before 1980 - https://bugs.python.org/issue34097
++    substituteInPlace build.py \
++      --replace "with zipfile.ZipFile('{}/{}'.format(target, archive_name), 'w') as z:" "with zipfile.ZipFile('{}/{}'.format(target, archive_name), 'w', strict_timestamps=False) as z:"
+   '';
+ 
+   buildPhase = ''
+-    ${python}/bin/python3 .config/generate_xml.py py3
++    ${python}/bin/python3 build.py --version=py3
+   '';
+ 
+   postInstall = ''
+@@ -38,6 +38,7 @@ buildKodiAddon rec {
+     six
+     kodi-six
+     signals
++    websocket
+   ];
+ 
+   meta = with lib; {
