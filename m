@@ -1,33 +1,46 @@
-From: "ratsclub" <ratsclub@users.noreply.github.com>
+From: "Victor Freire" <victor@freire.dev.br>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.Ionide.Ionide-fsharp: init at 5.5.5
-Date: Thu, 17 Jun 2021 03:27:35 +0000
-Message-ID: <127174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.Ionide.Ionide-fsharp: init at 5.5.5
+Date: Thu, 17 Jun 2021 03:27:36 +0000
+Message-ID: <127174.patch.5a3bffb7058a@nixpkgs.nixlore.dev>
+In-Reply-To: <127174@nixpkgs.nixlore.dev>
+References: <127174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127174/commits/5a3bffb7058af8aa89c9c3292e7e25a573739268
 X-GitHub-Login: ratsclub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127174
-base-commit: 403c81b92ce621be6d0a81d9cad77f6cb33d344b
+ pkgs/misc/vscode-extensions/default.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
+
+diff --git a/pkgs/misc/vscode-extensions/default.nix b/pkgs/misc/vscode-extensions/default.nix
+index 13665b3531f4..5fb8ae9cf65d 100644
+--- a/pkgs/misc/vscode-extensions/default.nix
++++ b/pkgs/misc/vscode-extensions/default.nix
+@@ -653,6 +653,23 @@ let
+         };
+       };
+ 
++      ionide.ionide-fsharp = buildVscodeMarketplaceExtension {
++        mktplcRef = {
++          name = "Ionide-fsharp";
++          publisher = "Ionide";
++          version = "5.5.5";
++          sha256 = "xrBNiIbZVJ0sGUk/4PudD8kSyX94QkrFtf7Ho/sB0Vs=";
++        };
++        meta = with lib; {
++          changelog = "https://marketplace.visualstudio.com/items/Ionide.Ionide-fsharp/changelog";
++          description = "Enhanced F# Language Features for Visual Studio Code";
++          downloadPage = "https://marketplace.visualstudio.com/items?itemName=Ionide.Ionide-fsharp";
++          homepage = "https://ionide.io";
++          license = licenses.mit;
++          maintainers = with maintainers; [ ratsclub ];
++        };
++      };
++
+       jakebecker.elixir-ls = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           name = "elixir-ls";
