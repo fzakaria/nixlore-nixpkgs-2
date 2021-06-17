@@ -1,300 +1,85 @@
-From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pass: 1.7.3 -> 1.7.4
-Date: Thu, 17 Jun 2021 16:32:25 +0000
-Message-ID: <127238.patch.17c83897a5a4@nixpkgs.nixlore.dev>
-In-Reply-To: <127238@nixpkgs.nixlore.dev>
-References: <127238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] modemmanager: 1.14.2 -> 1.16.6
+Date: Thu, 17 Jun 2021 16:32:36 +0000
+Message-ID: <127235.c863388770@nixpkgs.nixlore.dev>
+In-Reply-To: <127235@nixpkgs.nixlore.dev>
+References: <127235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127238/commits/17c83897a5a42ad6ae2ee4ca3c51c7d7716b11ef
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127235#issuecomment-863388770
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mostly bug fixes, the following changes were required in the package:
+Result of `nixpkgs-review pr 127235` at 3c85df57 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-* set-correct-program-name-for-sleep.patch needed to be rebased,
-  b08781e2a6e183986eb1c24f51cdeff879b7a6af partially implemented
-  the changes done in this patch, so we don't need to touch
-  password-store.sh anymore.
+  2 packages marked as broken and skipped:
 
-* Remove wayland patch since it is part of the release now
+- spring
+- springLobby
 
-* Reworked assert logic wrt to x11-/wayland- and dmenuSupport:
-  passmenu now supports wayland as well via dmenu-wayland. Sadly
-  the choice of menu is not changeable, pending
-  https://lists.zx2c4.com/pipermail/password-store/2021-January/004363.html
+  45 packages failed to build:
 
-* Rebased no-darwin-getopt.patch
+- appgate-sdp <https://gist.github.com/bfdec977e16eda03caef298701ecd82c>
+- clight <https://gist.github.com/4dd2c25f763f7c3e5ac563fbd0fec7aa>
+- flatpak <https://gist.github.com/5e79a04897298489c343aaa91f799d6b>
+- gammastep <https://gist.github.com/baf27f22eb123ea53bb7d1bd88596ef2>
+- geoclue2 <https://gist.github.com/8dbddbeb687cac1dd05d1d94371f0b44>
+- glib-networking <https://gist.github.com/ba9115b8f97213b560705bf52638ff78> (gnome.glib-networking ,gnome.glib_networking)
+- gnome-network-displays <https://gist.github.com/c6b6970714fab9734a1ddd6435077ca4>
+- gnome.gnome-clocks <https://gist.github.com/4b6dae1d184e27f116473f92627ab7dc>
+- gnome.gnome-settings-daemon <https://gist.github.com/de460fbbd980fe805c90d912365bbaac> (gnome.gnome_settings_daemon)
+- gnome.gnome-weather <https://gist.github.com/698f2a0bd943bbdc162cd85011648ee7>
+- gnome.mutter334 <https://gist.github.com/bf0c2dbd331d27789fdc9a5bcbfe38c0> (pantheon.mutter)
+- networkmanager-fortisslvpn <https://gist.github.com/eff42b129af7e3fdab2e63eeb74735a5> (gnome.networkmanager-fortisslvpn)
+- networkmanager-iodine <https://gist.github.com/5cb03b7bf28195e85445f3fc14b84df2> (gnome.networkmanager-iodine)
+- networkmanager-openconnect <https://gist.github.com/84bf3a8e4e1fb89fec8a565291dd0258> (gnome.networkmanager-openconnect)
+- networkmanager-vpnc <https://gist.github.com/265c0223eba5a07720c4d394fba53a8a> (gnome.networkmanager-vpnc)
+- networkmanagerapplet <https://gist.github.com/27e9a272aa1c9471b57e902eeef31eac> (gnome.networkmanagerapplet)
+- libnma <https://gist.github.com/d03eec3cf958bc7b449c3050c193affc>
+- libproxy <https://gist.github.com/779cc810cd1cad294a33f113d4449a33>
+- libsForQt5.kdelibs4support <https://gist.github.com/893cbc01c9bf94c8b3f527ab46fee8cc> (libsForQt515.kdelibs4support ,plasma5Packages.kdelibs4support)
+- libsForQt5.networkmanager-qt <https://gist.github.com/1553e0b90abb29214df017f481c7df5e> (libsForQt515.networkmanager-qt ,plasma5Packages.networkmanager-qt)
+- libsForQt514.kdelibs4support <https://gist.github.com/3a507c6ea36bb01f9092b10f82a72b9e>
+- modemmanager <https://gist.github.com/c12464549af55dbb07644109e103c3ab>
+- networkmanager <https://gist.github.com/351bd6dca646eb06b2a2170492270ebe>
+- networkmanager_dmenu <https://gist.github.com/0afa64ff46f28e6d398ed18c110547e7>
+- ostree <https://gist.github.com/6c8191b99ae996608e59eda2fedaff83>
+- pantheon.elementary-dpms-helper <https://gist.github.com/3faee6d03dd0b32caa6c8e9a4965c354>
+- pantheon.elementary-settings-daemon <https://gist.github.com/27909757bb286975ab2b73337be3996f>
+- pantheon.gala <https://gist.github.com/95e9c5465e40dad72e9142fa8dcda95c>
+- pantheon.pantheon-agent-geoclue2 <https://gist.github.com/3f25abb7a5f83b70d5b0a25b932af7f3>
+- pantheon.switchboard-plug-mouse-touchpad <https://gist.github.com/8c9a7cf2ab9f5055c967f0d7422b9e4c>
+- pantheon.switchboard-plug-network <https://gist.github.com/b92e4c382bd317cbc1158b3d06c9b1db>
+- pantheon.switchboard-plug-pantheon-shell <https://gist.github.com/17bad5665b59f669563672d59447c28d>
+- pantheon.switchboard-plug-power <https://gist.github.com/aef3d98cb7c38d82486062aab68ae219>
+- pantheon.wingpanel <https://gist.github.com/98115562151c2bfa1f2eefb83f4cf7a6>
+- pantheon.wingpanel-indicator-bluetooth <https://gist.github.com/79c6b119261e3580c5af4156ac306a50>
+- pantheon.wingpanel-indicator-keyboard <https://gist.github.com/e4cd2910caf6a71ee7cd6f552836df37>
+- pantheon.wingpanel-indicator-network <https://gist.github.com/34be50be130ca9aaa003ad385fed1d2c>
+- pantheon.wingpanel-indicator-nightlight <https://gist.github.com/9d26824b6dbb96e6838d388128edf5dd>
+- pantheon.wingpanel-indicator-notifications <https://gist.github.com/5c7b6bafa4f6432b05cf7a0ae263fcf5>
+- pantheon.wingpanel-indicator-power <https://gist.github.com/92229f12874e76e5bebcc8dd0b3cf31e>
+- pantheon.wingpanel-indicator-session <https://gist.github.com/6e7ad0bc0e9c7620148f380b4147d3ea>
+- pantheon.wingpanel-indicator-sound <https://gist.github.com/a8615dbb45a1483a77d6218198c2f4b6>
+- python38Packages.python-dbusmock <https://gist.github.com/d0c9230ac10f8a33347218b0157f6a0a>
+- redshift <https://gist.github.com/57ca2c930357f6ca8bbeb47b76f8c4c2>
+- redshift-wlr <https://gist.github.com/bccc86a371cc9679221cce6169ddf4d8>
 
-* Note that f.el is no longer required
+  339 packages skipped due to time constraints:
 
-Reviews would be appreciated, I might've missed something.
+- adapta-gtk-theme
+- almanah
+- apostrophe
+- arc-theme
+- arx-libertatis
+- asciidoc-full
+- asciidoc-full-with-plugins
+- astroid
+- balsa
+- bibata-cursors
+- ...
 
-(cherry picked from commit 9b794eb21af842bda137bf9f1ecc95c2d2affc8c)
----
- .../security/pass/clip-wayland-support.patch  | 113 ------------------
- pkgs/tools/security/pass/default.nix          |  31 ++---
- .../security/pass/no-darwin-getopt.patch      |  14 ++-
- .../set-correct-program-name-for-sleep.patch  |  19 ---
- 4 files changed, 24 insertions(+), 153 deletions(-)
- delete mode 100644 pkgs/tools/security/pass/clip-wayland-support.patch
-
-diff --git a/pkgs/tools/security/pass/clip-wayland-support.patch b/pkgs/tools/security/pass/clip-wayland-support.patch
-deleted file mode 100644
-index 7b8d2eb010d2..000000000000
---- a/pkgs/tools/security/pass/clip-wayland-support.patch
-+++ /dev/null
-@@ -1,113 +0,0 @@
--From b0b784b1a57c0b06936e6f5d6560712b4b810cd3 Mon Sep 17 00:00:00 2001
--From: Brett Cornwall <brett@i--b.com>
--Date: Wed, 27 Feb 2019 00:08:33 -0700
--Subject: clip: Add support for wl-clipboard
--
--Edited to properly apply with
--`set-correct-program-name-for-sleep.patch`.
--
-----
-- README                |  4 +++-
-- man/pass.1            |  5 +++++
-- src/password-store.sh | 26 +++++++++++++++++++++-----
-- 3 files changed, 29 insertions(+), 6 deletions(-)
--
--diff --git a/README b/README
--index 6b59965..1a46242 100644
----- a/README
--+++ b/README
--@@ -19,8 +19,10 @@ Depends on:
--   http://www.gnupg.org/
-- - git
--   http://www.git-scm.com/
---- xclip
--+- xclip (for X11 environments)
--   http://sourceforge.net/projects/xclip/
--+- wl-clipboard (for wlroots Wayland-based environments)
--+  https://github.com/bugaevc/wl-clipboard
-- - tree >= 1.7.0
--   http://mama.indstate.edu/users/ice/tree/
-- - GNU getopt
--diff --git a/man/pass.1 b/man/pass.1
--index 01a3fbe..a555dcb 100644
----- a/man/pass.1
--+++ b/man/pass.1
--@@ -99,6 +99,8 @@ Decrypt and print a password named \fIpass-name\fP. If \fI--clip\fP or \fI-c\fP
-- is specified, do not print the password but instead copy the first (or otherwise specified)
-- line to the clipboard using
-- .BR xclip (1)
--+or
--+.BR wl-clipboard(1)
-- and then restore the clipboard after 45 (or \fIPASSWORD_STORE_CLIP_TIME\fP) seconds. If \fI--qrcode\fP
-- or \fI-q\fP is specified, do not print the password but instead display a QR code using
-- .BR qrencode (1)
--@@ -132,6 +134,8 @@ in generating passwords can be changed with the \fIPASSWORD_STORE_CHARACTER_SET\
-- If \fI--clip\fP or \fI-c\fP is specified, do not print the password but instead copy
-- it to the clipboard using
-- .BR xclip (1)
--+or
--+.BR wl-clipboard(1)
-- and then restore the clipboard after 45 (or \fIPASSWORD_STORE_CLIP_TIME\fP) seconds. If \fI--qrcode\fP
-- or \fI-q\fP is specified, do not print the password but instead display a QR code using
-- .BR qrencode (1)
--@@ -466,6 +470,7 @@ The location of the text editor used by \fBedit\fP.
-- .BR tr (1),
-- .BR git (1),
-- .BR xclip (1),
--+.BR wl-clipboard (1),
-- .BR qrencode (1).
-- 
-- .SH AUTHOR
--diff --git a/src/password-store.sh b/src/password-store.sh
--index d89d455..284eabf 100755
----- a/src/password-store.sh
--+++ b/src/password-store.sh
--@@ -152,16 +152,32 @@ check_sneaky_paths() {
-- #
-- 
-- clip() {
--+	if [[ -n $WAYLAND_DISPLAY ]]; then
--+		local copy_cmd=( wl-copy )
--+		local paste_cmd=( wl-paste -n )
--+		if [[ $X_SELECTION == primary ]]; then
--+			copy_cmd+=( --primary )
--+			paste_cmd+=( --primary )
--+		fi
--+		local display_name="$WAYLAND_DISPLAY"
--+	elif [[ -n $DISPLAY ]]; then
--+		local copy_cmd=( xclip -selection "$X_SELECTION" )
--+		local paste_cmd=( xclip -o -selection "$X_SELECTION" )
--+		local display_name="$DISPLAY"
--+	else
--+		die "Error: No X11 or Wayland display detected"
--+	fi
--+	local sleep_argv0="password store sleep on display $display_name"
--+
-- 	# This base64 business is because bash cannot store binary data in a shell
-- 	# variable. Specifically, it cannot store nulls nor (non-trivally) store
-- 	# trailing new lines.
---	local sleep_argv0="password store sleep on display $DISPLAY"
-- 	pkill -P $(pgrep -f "^$sleep_argv0") 2>/dev/null && sleep 0.5
---	local before="$(xclip -o -selection "$X_SELECTION" 2>/dev/null | $BASE64)"
---	echo -n "$1" | xclip -selection "$X_SELECTION" || die "Error: Could not copy data to the clipboard"
--+	local before="$("${paste_cmd[@]}" 2>/dev/null | $BASE64)"
--+	echo -n "$1" | "${copy_cmd[@]}" || die "Error: Could not copy data to the clipboard"
-- 	(
-- 		( exec -a "$sleep_argv0" bash <(echo trap 'kill %1' TERM\; sleep "$CLIP_TIME & wait") )
---		local now="$(xclip -o -selection "$X_SELECTION" | $BASE64)"
--+		local now="$("${paste_cmd[@]}" | $BASE64)"
-- 		[[ $now != $(echo -n "$1" | $BASE64) ]] && before="$now"
-- 
-- 		# It might be nice to programatically check to see if klipper exists,
--@@ -173,7 +189,7 @@ clip() {
-- 		# so we axe it here:
-- 		qdbus org.kde.klipper /klipper org.kde.klipper.klipper.clearClipboardHistory &>/dev/null
-- 
---		echo "$before" | $BASE64 -d | xclip -selection "$X_SELECTION"
--+		echo "$before" | $BASE64 -d | "${copy_cmd[@]}"
-- 	) >/dev/null 2>&1 & disown
-- 	echo "Copied $2 to clipboard. Will clear in $CLIP_TIME seconds."
-- }
---- 
--cgit v1.2.1-28-gf32c
--
-diff --git a/pkgs/tools/security/pass/default.nix b/pkgs/tools/security/pass/default.nix
-index a7872c50fb3b..7468b5dcc8d3 100644
---- a/pkgs/tools/security/pass/default.nix
-+++ b/pkgs/tools/security/pass/default.nix
-@@ -3,8 +3,9 @@
- , which, procps , qrencode , makeWrapper, pass, symlinkJoin
- 
- , xclip ? null, xdotool ? null, dmenu ? null
--, x11Support ? !stdenv.isDarwin , dmenuSupport ? x11Support
-+, x11Support ? !stdenv.isDarwin , dmenuSupport ? (x11Support || waylandSupport)
- , waylandSupport ? false, wl-clipboard ? null
-+, ydotool ? null, dmenu-wayland ? null
- 
- # For backwards-compatibility
- , tombPluginSupport ? false
-@@ -13,12 +14,14 @@
- with lib;
- 
- assert x11Support -> xclip != null;
-+assert waylandSupport -> wl-clipboard != null;
- 
--assert dmenuSupport -> dmenu != null
--                       && xdotool != null
--                       && x11Support;
-+assert dmenuSupport -> x11Support || waylandSupport;
-+assert dmenuSupport && x11Support
-+  -> dmenu != null && xdotool != null;
-+assert dmenuSupport && waylandSupport
-+  -> dmenu-wayland != null && ydotool != null;
- 
--assert waylandSupport -> wl-clipboard != null;
- 
- let
-   passExtensions = import ./extensions { inherit pkgs; };
-@@ -52,21 +55,18 @@ let
- in
- 
- stdenv.mkDerivation rec {
--  version = "1.7.3";
-+  version = "1.7.4";
-   pname = "password-store";
- 
-   src = fetchurl {
-     url    = "https://git.zx2c4.com/password-store/snapshot/${pname}-${version}.tar.xz";
--    sha256 = "1x53k5dn3cdmvy8m4fqdld4hji5n676ksl0ql4armkmsds26av1b";
-+    sha256 = "1h4k6w7g8pr169p5w9n6mkdhxl3pw51zphx7www6pvgjb7vgmafg";
-   };
- 
-   patches = [
-     ./set-correct-program-name-for-sleep.patch
-     ./extension-dir.patch
--  ] ++ lib.optional stdenv.isDarwin ./no-darwin-getopt.patch
--    # TODO (@Ma27) this patch adds support for wl-clipboard and can be removed during the next
--    # version bump.
--    ++ lib.optional waylandSupport ./clip-wayland-support.patch;
-+  ] ++ lib.optional stdenv.isDarwin ./no-darwin-getopt.patch;
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
-@@ -74,8 +74,7 @@ stdenv.mkDerivation rec {
- 
-   postInstall = ''
-     # Install Emacs Mode. NOTE: We can't install the necessary
--    # dependencies (s.el and f.el) here. The user has to do this
--    # himself.
-+    # dependencies (s.el) here. The user has to do this themselves.
-     mkdir -p "$out/share/emacs/site-lisp"
-     cp "contrib/emacs/password-store.el" "$out/share/emacs/site-lisp/"
-   '' + optionalString dmenuSupport ''
-@@ -96,8 +95,10 @@ stdenv.mkDerivation rec {
-     procps
-   ] ++ optional stdenv.isDarwin openssl
-     ++ optional x11Support xclip
--    ++ optionals dmenuSupport [ xdotool dmenu ]
--    ++ optional waylandSupport wl-clipboard);
-+    ++ optional waylandSupport wl-clipboard
-+    ++ optionals (waylandSupport && dmenuSupport) [ ydotool dmenu-wayland ]
-+    ++ optionals (x11Support && dmenuSupport) [ xdotool dmenu ]
-+  );
- 
-   postFixup = ''
-     # Fix program name in --help
-diff --git a/pkgs/tools/security/pass/no-darwin-getopt.patch b/pkgs/tools/security/pass/no-darwin-getopt.patch
-index e8f7e138ff02..7e8b66dd7f1a 100644
---- a/pkgs/tools/security/pass/no-darwin-getopt.patch
-+++ b/pkgs/tools/security/pass/no-darwin-getopt.patch
-@@ -1,9 +1,11 @@
--diff -Naur password-store-1.6.5-orig/src/platform/darwin.sh password-store-1.6.5/src/platform/darwin.sh
----- password-store-1.6.5-orig/src/platform/darwin.sh	2015-01-28 16:43:02.000000000 +0000
--+++ password-store-1.6.5/src/platform/darwin.sh	2015-02-15 16:09:02.000000000 +0000
--@@ -31,5 +31,4 @@
-- 	mount -t hfs -o noatime -o nobrowse "$DARWIN_RAMDISK_DEV" "$SECURE_TMPDIR" || die "Error: could not mount filesystem on ramdisk."
-+diff --git a/src/platform/darwin.sh b/src/platform/darwin.sh
-+index f6cc471..e2e8bba 100644
-+--- a/src/platform/darwin.sh
-++++ b/src/platform/darwin.sh
-+@@ -39,6 +39,5 @@ qrcode() {
-+ 	fi
-  }
-  
---GETOPT="$(brew --prefix gnu-getopt 2>/dev/null || { which port &>/dev/null && echo /opt/local; } || echo /usr/local)/bin/getopt"
-+-GETOPT="$({ test -x /usr/local/opt/gnu-getopt/bin/getopt && echo /usr/local/opt/gnu-getopt; } || brew --prefix gnu-getopt 2>/dev/null || { which port &>/dev/null && echo /opt/local; } || echo /usr/local)/bin/getopt"
-  SHRED="srm -f -z"
-+ BASE64="openssl base64"
-diff --git a/pkgs/tools/security/pass/set-correct-program-name-for-sleep.patch b/pkgs/tools/security/pass/set-correct-program-name-for-sleep.patch
-index f3a844ad2d6d..a71a279c1ef7 100644
---- a/pkgs/tools/security/pass/set-correct-program-name-for-sleep.patch
-+++ b/pkgs/tools/security/pass/set-correct-program-name-for-sleep.patch
-@@ -5,29 +5,10 @@ Subject: [PATCH] Patch the clip() function to work even when using
-  single-binary coreutils
- 
- ---
-- src/password-store.sh  | 4 ++--
-  src/platform/cygwin.sh | 4 ++--
-  src/platform/darwin.sh | 4 ++--
-  3 files changed, 6 insertions(+), 6 deletions(-)
- 
--diff --git a/src/password-store.sh b/src/password-store.sh
--index 7264ffc..68551a4 100755
----- a/src/password-store.sh
--+++ b/src/password-store.sh
--@@ -155,11 +155,11 @@ clip() {
-- 	# variable. Specifically, it cannot store nulls nor (non-trivally) store
-- 	# trailing new lines.
-- 	local sleep_argv0="password store sleep on display $DISPLAY"
---	pkill -f "^$sleep_argv0" 2>/dev/null && sleep 0.5
--+	pkill -P $(pgrep -f "^$sleep_argv0") 2>/dev/null && sleep 0.5
-- 	local before="$(xclip -o -selection "$X_SELECTION" 2>/dev/null | $BASE64)"
-- 	echo -n "$1" | xclip -selection "$X_SELECTION" || die "Error: Could not copy data to the clipboard"
-- 	(
---		( exec -a "$sleep_argv0" bash <<<"trap 'kill %1' TERM; sleep '$CLIP_TIME' & wait" )
--+		( exec -a "$sleep_argv0" bash <(echo trap 'kill %1' TERM\; sleep "$CLIP_TIME & wait") )
-- 		local now="$(xclip -o -selection "$X_SELECTION" | $BASE64)"
-- 		[[ $now != $(echo -n "$1" | $BASE64) ]] && before="$now"
-- 
- diff --git a/src/platform/cygwin.sh b/src/platform/cygwin.sh
- index 5a8d5ea..423e0ce 100644
- --- a/src/platform/cygwin.sh
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
