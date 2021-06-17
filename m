@@ -1,30 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mplayer: fix build with `x264Support = true;`
-Date: Thu, 17 Jun 2021 07:45:41 +0000
-Message-ID: <127189.patch.fbf72b279538@nixpkgs.nixlore.dev>
-In-Reply-To: <127189@nixpkgs.nixlore.dev>
-References: <127189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.cabal2nix: wrap with runtime dependencies
+Date: Thu, 17 Jun 2021 07:54:32 +0000
+Message-ID: <127107.c863017412@nixpkgs.nixlore.dev>
+In-Reply-To: <127107@nixpkgs.nixlore.dev>
+References: <127107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127189/commits/fbf72b2795389f49407cc6c58e6ac2dc396b938e
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127107#issuecomment-863017412
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/mplayer/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/applications/video/mplayer/default.nix b/pkgs/applications/video/mplayer/default.nix
-index bdcd3fbc8fd3..1e439f57ef7b 100644
---- a/pkgs/applications/video/mplayer/default.nix
-+++ b/pkgs/applications/video/mplayer/default.nix
-@@ -205,6 +205,7 @@ stdenv.mkDerivation rec {
-        optional  fontconfigSupport "-lfontconfig"
-     ++ optional  fribidiSupport "-lfribidi"
-     ++ optionals x11Support [ "-lX11" "-lXext" ]
-+    ++ optional  x264Support "-lx264"
-     ++ [ "-lfreetype" ]
-   );
- 
+I'm convinced now that the cabal2nix - cabal2nix-unwrapped distinction is good, so I've cut down this PR to only wrap `cabal2nix-unstable` which we don't use in a way yet where an unwrapped version would make sense.
