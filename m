@@ -1,17 +1,27 @@
-From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polkit: 0.118 -> 0.119
-Date: Thu, 17 Jun 2021 01:04:51 +0000
-Message-ID: <126688.c862834636@nixpkgs.nixlore.dev>
-In-Reply-To: <126688@nixpkgs.nixlore.dev>
-References: <126688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/hqplayerd: init
+Date: Thu, 17 Jun 2021 01:28:33 +0000
+Message-ID: <126798.rc653160712@nixpkgs.nixlore.dev>
+In-Reply-To: <126798.patch.05cba47810d3@nixpkgs.nixlore.dev>
+References: <126798@nixpkgs.nixlore.dev> <126798.patch.05cba47810d3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126688#issuecomment-862834636
-X-GitHub-Login: Binary-Eater
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126798#discussion_r653160712
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jonringer I opened an issue under the `polkit` repository with regards to their `meson` setup and vendored `mocklibc`. I would love to help contribute support for `meson` building with `polkit` in another PR potentially based on the response to the question I asked in the below issue.
+> diff --git a/nixos/modules/services/audio/hqplayerd.nix b/nixos/modules/services/audio/hqplayerd.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +    services.udev.packages = [ pkg ];
+> +
+> +    systemd = {
+> +      packages = [ pkg ];
+> +
+> +      services.hqplayerd = {
+> +        wantedBy = [ "multi-user.target" ];
+> +        preStart = pkgs.writeShellScript "hqplayerd-pre-start" ''
 
-https://gitlab.freedesktop.org/polkit/polkit/-/issues/144
+`preStart` is already wrapped in a script.
