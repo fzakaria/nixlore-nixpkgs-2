@@ -1,31 +1,15 @@
-From: "whentze" <whentze@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: lib.lists.groupBy docs are inaccurate
-Date: Thu, 17 Jun 2021 14:56:40 +0000
-Message-ID: <127227@nixpkgs.nixlore.dev>
+Subject: Re: Firefox: installing too many fonts crashes the content process
+Date: Thu, 17 Jun 2021 14:56:48 +0000
+Message-ID: <127224.c863311697@nixpkgs.nixlore.dev>
+In-Reply-To: <127224@nixpkgs.nixlore.dev>
+References: <127224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127227
-X-GitHub-Login: whentze
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127224#issuecomment-863311697
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-This line
-https://github.com/NixOS/nixpkgs/blob/5c770035c8fa1e84b1362dc2fe6da30be0eef363/lib/lists.nix#L321
-claims that `groupBy` returns a "list of lists", but it actually returns an attribute set whose values are lists.
-
-**To Reproduce**
-N/A, this is merely a doc bug.
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-- lib.lists
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/127227
+I have google-fonts installed and my content panes do not crash. I use fission and webrender, maybe that changes things? Also I've never witnessed this even with fresh profiles, which I regularly rely on to test updates.
