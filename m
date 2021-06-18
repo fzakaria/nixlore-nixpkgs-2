@@ -1,38 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] python3Packages.aio-geojson-client: 0.14 -> 0.15
-Date: Fri, 18 Jun 2021 22:00:51 +0000
-Message-ID: <127419.patch.c1598324127d@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.aio-geojson-geonetnz-volcano: 0.5 -> 0.6
+Date: Fri, 18 Jun 2021 22:00:52 +0000
+Message-ID: <127419.patch.98659a4cf196@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/c1598324127d6af5f5d3e69275b8bd5d72b86cda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/98659a4cf196d617f5f2cbf98642e8fbcaae2b4a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/aio-geojson-client/default.nix | 4 ++--
+ .../python-modules/aio-geojson-geonetnz-volcano/default.nix   | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aio-geojson-client/default.nix b/pkgs/development/python-modules/aio-geojson-client/default.nix
-index 2c64230db266..f347ed5cd1bf 100644
---- a/pkgs/development/python-modules/aio-geojson-client/default.nix
-+++ b/pkgs/development/python-modules/aio-geojson-client/default.nix
+diff --git a/pkgs/development/python-modules/aio-geojson-geonetnz-volcano/default.nix b/pkgs/development/python-modules/aio-geojson-geonetnz-volcano/default.nix
+index 97adb2f8fe07..3cc46ae3afb9 100644
+--- a/pkgs/development/python-modules/aio-geojson-geonetnz-volcano/default.nix
++++ b/pkgs/development/python-modules/aio-geojson-geonetnz-volcano/default.nix
 @@ -12,13 +12,13 @@
  
  buildPythonPackage rec {
-   pname = "aio-geojson-client";
--  version = "0.14";
-+  version = "0.15";
+   pname = "aio-geojson-geonetnz-volcano";
+-  version = "0.5";
++  version = "0.6";
  
    src = fetchFromGitHub {
      owner = "exxamalte";
-     repo = "python-aio-geojson-client";
+     repo = "python-aio-geojson-geonetnz-volcano";
      rev = "v${version}";
--    sha256 = "1nk0mas71n1bn4wc7pcv279i1b5mxy9phyc8ppxlb16kbjnjj0h8";
-+    sha256 = "0sbzrzmny7x4bkbg6z0cjn4d10r50nxdyaq7g6lagwd8ijpkg8l3";
+-    sha256 = "0x4i9gjwb2j788aw4j47bxin0d2ma3khssprq4ga3cjzx2qjwjvn";
++    sha256 = "0n97kij2fprzajh57sy1z57kaqiil7pd5y67lq2hqm2cnvkar5ci";
    };
  
    propagatedBuildInputs = [
