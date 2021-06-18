@@ -1,44 +1,72 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "jasoncarr0" <jasoncarr0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: add $SUBSTITUTE_ERROR to error on missing substitute
-Date: Fri, 18 Jun 2021 18:33:21 +0000
-Message-ID: <127385.patch.7d6507bbacfe@nixpkgs.nixlore.dev>
-In-Reply-To: <127385@nixpkgs.nixlore.dev>
-References: <127385@nixpkgs.nixlore.dev>
+Subject: unbound module: forward-zone generated incorrectly
+Date: Fri, 18 Jun 2021 18:34:07 +0000
+Message-ID: <127386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127385/commits/7d6507bbacfe08e42c4926e89e9ac1d7a528256b
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127386
+X-GitHub-Login: jasoncarr0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/stdenv/stdenv.chapter.md | 2 ++
- pkgs/stdenv/generic/setup.sh | 1 +
- 2 files changed, 3 insertions(+)
+**Describe the bug**
+When generating a forward-zone, the new unbound module in 21.05 doesn't seem to generate valid syntax when using the example format:
 
-diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
-index 4daeaf7c8c24..62929cf31d5e 100644
---- a/doc/stdenv/stdenv.chapter.md
-+++ b/doc/stdenv/stdenv.chapter.md
-@@ -817,6 +817,8 @@ substitute ./foo.in ./foo.out \
-     --subst-var someVar
- ```
- 
-+For debugging purposes the environment variable ``SUBSTITUTE_ERROR`` can be set to anything which aborts incase a none match was encountered.
-+
- ### `substituteInPlace` \<file\> \<subs\> {#fun-substituteInPlace}
- 
- Like `substitute`, but performs the substitutions in place on the file \<file\>.
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index a73474c952e5..bd341fe41a3b 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -672,6 +672,7 @@ substituteStream() {
-                 if [ "$pattern" != "$replacement" ]; then
-                     if [ "${!var}" == "$savedvar" ]; then
-                         echo "substituteStream(): WARNING: pattern '$pattern' doesn't match anything in $description" >&2
-+                        [[ -n ${SUBSTITUTE_ERROR:-} ]] && return 1
-                     fi
-                 fi
-                 ;;
+The docs give the example to use:
+```
+      services.unbound.settings.forward-zone = [{
+          name = ".";
+          forward-addr = [ # Your current services.unbound.forwardAddresses ];
+      }];
+```
+But doing this, with say `forward-addr = [ "1.1.1.1" ];`
+results in this block for the forward-zone:
+```
+      forward-zone:
+         forward-addr: 1.1.1.1
+         name: .
+```
+which results in a syntax error from unbound apparently due to the missed indentation
+
+A valid format would look like:
+```
+      forward-zone:
+         name: "."
+             forward-addr: 1.1.1.1
+```
+**To Reproduce**
+Steps to reproduce the behavior:
+1. Enable unbound and include the example forward-zone settings. Include some other settings which would appear after it (possibly unnecessary)
+2. Start the system
+3. Unbound.conf will fail to start, unbound-checkconf will report a syntax error on the next line after forward-zone
+
+**Expected behavior**
+The example code will produce a valid forward-zone block
+
+**Additional context**
+This build uses the fork from https://github.com/NixOS/nixpkgs/pull/124799/files because otherwise I couldn't even get to this point
+
+**Notify maintainers**
+
+@rissson
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.4.104, NixOS, 21.11pre-git (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.11`
+ - channels(root): `"nixos-21.05.906.cedcf2565c6"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: unbound
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/127386
