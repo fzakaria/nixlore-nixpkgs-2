@@ -1,49 +1,46 @@
-From: "AmineChikhaoui" <amine@chikhaoui.org>
+From: "FliegendeWurst" <2012gdwu+github@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] ec2-amis: add release 21.05
-Date: Fri, 18 Jun 2021 09:44:35 +0000
-Message-ID: <127330.patch.77e8ea81e3ce@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] tor-browser-bundle-bin: 10.0.16 -> 10.0.17
+Date: Fri, 18 Jun 2021 09:44:36 +0000
+Message-ID: <127330.patch.debf52168f6f@nixpkgs.nixlore.dev>
 In-Reply-To: <127330@nixpkgs.nixlore.dev>
 References: <127330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/77e8ea81e3ce0332804338fde2e6d52854a8bca8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/debf52168f6f839d386067805e940276a5c361d5
 X-GitHub-Login: jiphex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b7d74194b49c3b3f85d52e85054283211bce6c11)
+(cherry picked from commit 0fc1a3d0d89ce06992714c690449c45713af75a6)
 ---
- nixos/modules/virtualisation/ec2-amis.nix | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/ec2-amis.nix b/nixos/modules/virtualisation/ec2-amis.nix
-index 892af513b032..d38f41ab39d7 100644
---- a/nixos/modules/virtualisation/ec2-amis.nix
-+++ b/nixos/modules/virtualisation/ec2-amis.nix
-@@ -348,5 +348,24 @@ let self = {
-   "20.09".ap-east-1.hvm-ebs = "ami-0c42f97e5b1fda92f";
-   "20.09".sa-east-1.hvm-ebs = "ami-021637976b094959d";
+diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+index 72b17400df30..09128301d6c8 100644
+--- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
++++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
+@@ -88,19 +88,19 @@ let
+   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
  
--  latest = self."20.09";
-+  # 21.05.740.aa576357673
-+  "21.05".eu-west-1.hvm-ebs = "ami-048dbc738074a3083";
-+  "21.05".eu-west-2.hvm-ebs = "ami-0234cf81fec68315d";
-+  "21.05".eu-west-3.hvm-ebs = "ami-020e459baf709107d";
-+  "21.05".eu-central-1.hvm-ebs = "ami-0857d5d1309ab8b77";
-+  "21.05".eu-north-1.hvm-ebs = "ami-05403e3ae53d3716f";
-+  "21.05".us-east-1.hvm-ebs = "ami-0d3002ba40b5b9897";
-+  "21.05".us-east-2.hvm-ebs = "ami-069a0ca1bde6dea52";
-+  "21.05".us-west-1.hvm-ebs = "ami-0b415460a84bcf9bc";
-+  "21.05".us-west-2.hvm-ebs = "ami-093cba49754abd7f8";
-+  "21.05".ca-central-1.hvm-ebs = "ami-065c13e1d52d60b33";
-+  "21.05".ap-southeast-1.hvm-ebs = "ami-04f570c70ff9b665e";
-+  "21.05".ap-southeast-2.hvm-ebs = "ami-02a3d1df595df5ef6";
-+  "21.05".ap-northeast-1.hvm-ebs = "ami-027836fddb5c56012";
-+  "21.05".ap-northeast-2.hvm-ebs = "ami-0edacd41dc7700c39";
-+  "21.05".ap-south-1.hvm-ebs = "ami-0b279b5bb55288059";
-+  "21.05".ap-east-1.hvm-ebs = "ami-06dc98082bc55c1fc";
-+  "21.05".sa-east-1.hvm-ebs = "ami-04737dd49b98936c6";
-+
-+  latest = self."21.05";
- }; in self
+   # Upstream source
+-  version = "10.0.16";
++  version = "10.0.17";
+ 
+   lang = "en-US";
+ 
+   srcs = {
+     x86_64-linux = fetchurl {
+       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
+-      sha256 = "07h2gd6cwwq17lrwjpfah1xvr8ny8700qvi971qacrr7ssicw2pw";
++      sha256 = "13x38n1cvqmxjz0jf2fda8lx2k25szzmg7gvv08z3q5na7109m2m";
+     };
+ 
+     i686-linux = fetchurl {
+       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
+-      sha256 = "145kniiby5nnd0ll3v2gggzxz52bqbrdp72hvh96i8qnzi0fq25a";
++      sha256 = "0f0ndwmzh732svwbcf1lbxlvdxw4i4d56w9xdl5fxd4n7ivqml1q";
+     };
+   };
+ in
