@@ -1,31 +1,52 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/tools/graphics/maim/default.nix
-Date: Fri, 18 Jun 2021 21:27:29 +0000
-Message-ID: <127416.patch.910c060de8b5@nixpkgs.nixlore.dev>
-In-Reply-To: <127416@nixpkgs.nixlore.dev>
-References: <127416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xcfun: init at 2.1.1
+Date: Fri, 18 Jun 2021 21:28:29 +0000
+Message-ID: <127378.c864283736@nixpkgs.nixlore.dev>
+In-Reply-To: <127378@nixpkgs.nixlore.dev>
+References: <127378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127416/commits/910c060de8b562c597c5d5cc38b7b6583f52c875
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127378#issuecomment-864283736
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/maim/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 127378` at c0033749 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/graphics/maim/default.nix b/pkgs/tools/graphics/maim/default.nix
-index 61998369a9bb..f4851c6bcabf 100644
---- a/pkgs/tools/graphics/maim/default.nix
-+++ b/pkgs/tools/graphics/maim/default.nix
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   nativeBuildInputs = [ cmake pkg-config ];
--    buildInputs = [ zlib libpng libjpeg libwebp libGLU libGL glm
-+  buildInputs = [ zlib libpng libjpeg libwebp libGLU libGL glm
-       libX11 libXext libXfixes libXrandr libXcomposite slop icu ];
- 
-   doCheck = false;
+  1 package built successfully:
+
+- xcfun
+
+  1 suggestion:
+
+- warning: unnecessary-parallel-building <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unnecessary-parallel-building.md>
+
+Meson, CMake and qmake already set `enableParallelBuilding = true` by default so it is not necessary.
+
+Near pkgs/development/libraries/science/chemistry/xcfun/default.nix:19:3:
+```
+   |
+19 |   enableParallelBuilding = true;
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 127378` at c0033749 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- xcfun
+
+  1 suggestion:
+
+- warning: unnecessary-parallel-building <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unnecessary-parallel-building.md>
+
+Meson, CMake and qmake already set `enableParallelBuilding = true` by default so it is not necessary.
+
+Near pkgs/development/libraries/science/chemistry/xcfun/default.nix:19:3:
+```
+   |
+19 |   enableParallelBuilding = true;
+   |   ^
+```
