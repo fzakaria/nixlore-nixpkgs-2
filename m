@@ -1,15 +1,43 @@
-From: "jiphex" <jiphex@users.noreply.github.com>
+From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] Merge pull request #126120 from NixOS/backport-126115-to-release-21.05
-Date: Fri, 18 Jun 2021 09:44:46 +0000
-Message-ID: <127330.patch.ba13b8263fc5@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] nixos/gnome: fix option label
+Date: Fri, 18 Jun 2021 09:44:47 +0000
+Message-ID: <127330.patch.403fb2db479b@nixpkgs.nixlore.dev>
 In-Reply-To: <127330@nixpkgs.nixlore.dev>
 References: <127330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/ba13b8263fc511e1eaf57b50cc5a142de52907a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/403fb2db479bed6dc8028bca4580f6265ed05763
 X-GitHub-Login: jiphex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ba13b8263fc511e1eaf57b50cc5a142de52907a6 is a merge and has no patch of its own.]
+It is no longer GNOME 3.
+
+(cherry picked from commit 99fcca7b6bc850e1c1c47e9fbad41fc3264170f6)
+---
+ nixos/modules/services/x11/desktop-managers/gnome.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
+index bacada9cbe74..bf7fa08cea73 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
+@@ -174,7 +174,7 @@ in
+       enable = mkOption {
+         type = types.bool;
+         default = false;
+-        description = "Enable Gnome 3 desktop manager.";
++        description = "Enable GNOME desktop manager.";
+       };
+ 
+       sessionPath = mkOption {
+@@ -259,7 +259,7 @@ in
+     (mkIf (cfg.enable || flashbackEnabled) {
+       # Seed our configuration into nixos-generate-config
+       system.nixos-generate-config.desktopConfiguration = [''
+-        # Enable the GNOME 3 Desktop Environment.
++        # Enable the GNOME Desktop Environment.
+         services.xserver.displayManager.gdm.enable = true;
+         services.xserver.desktopManager.gnome.enable = true;
+       ''];
