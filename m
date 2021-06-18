@@ -1,56 +1,33 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "DearRude" <DearRude@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: amdgpu-pro fails to evaluate
-Date: Fri, 18 Jun 2021 00:08:51 +0000
-Message-ID: <127275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vazir-code-font: init at 1.1.2
+Date: Fri, 18 Jun 2021 00:10:48 +0000
+Message-ID: <127276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127275
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127276
+X-GitHub-Login: DearRude
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When adding `"amdgpu-pro"` to `services.xserver.videoDrivers`, the following error occurs:
-```
-~ > sudo nixos-rebuild switch
-building Nix...
-building the system configuration...
-error: The dpdk driver has been renamed to dpdk-mods.
-```
+###### Motivation for this change
 
-Log with [`--show-trace`](https://gist.github.com/IvarWithoutBones/aac50eefccf4af9c1ffff16aaa2a2abb).
+###### Things done
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Append `amdgpu-pro` to the `services.xserver.videoDrivers` array.
-2. Rebuild the system
-3. Notice it fail
-
-**Expected behavior**
-The system should rebuild.
-
-**Notify maintainers**
-@corngood 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.12.10, NixOS, 21.11pre295280.fa0326ce523 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(root): `"nixos-21.11pre295280.fa0326ce523"`
- - channels(ivv): `"home-manager, nixpkgs-21.11pre295670.189a1368878"`
- - channels(ivar): `"home-manager, nixpkgs-21.03pre250049.4b30d5601da, nixos-20.09pre231796.22a81aa5fc1"`
- - nixpkgs: `/home/ivv/.nix-defexpr/channels/nixpkgs`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: amdgpu-pro
-# a list of nixos modules affected by the problem
-module: services.xserver.videoDrivers
-```
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/127275
+GitHub: https://github.com/NixOS/nixpkgs/pull/127276
+base-commit: 6de87929cad667992e421d50fd90330b06c44b7c
