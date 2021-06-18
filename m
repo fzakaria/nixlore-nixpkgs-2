@@ -1,25 +1,35 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: fix APNG support
-Date: Fri, 18 Jun 2021 22:55:19 +0000
-Message-ID: <127426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: fix APNG support
+Date: Fri, 18 Jun 2021 22:55:20 +0000
+Message-ID: <127426.patch.52651ca62a9e@nixpkgs.nixlore.dev>
+In-Reply-To: <127426@nixpkgs.nixlore.dev>
+References: <127426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127426/commits/52651ca62a9e9bf5833ffda13baed4b96b766381
 X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 https://bugs.chromium.org/p/chromium/issues/detail?id=752403
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127426
-base-commit: 847fa4931bd699480ab7b901f92fb3a0696339d1
+ pkgs/applications/networking/browsers/chromium/common.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 156932aa13f1..18565f31a2fb 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -92,9 +92,10 @@ let
+   };
+ 
+   defaultDependencies = [
++    (libpng.override { apngSupport = false; }) # https://bugs.chromium.org/p/chromium/issues/detail?id=752403
+     bzip2 flac speex opusWithCustomModes
+     libevent expat libjpeg snappy
+-    libpng libcap
++    libcap
+     xdg-utils minizip libwebp
+     libusb1 re2
+     ffmpeg libxslt libxml2
