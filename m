@@ -1,15 +1,108 @@
 From: "afontaine" <afontaine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qmk: init at 0.0.45
-Date: Fri, 18 Jun 2021 04:28:10 +0000
-Message-ID: <118340.c863746465@nixpkgs.nixlore.dev>
+Date: Fri, 18 Jun 2021 04:30:59 +0000
+Message-ID: <118340.c863747378@nixpkgs.nixlore.dev>
 In-Reply-To: <118340@nixpkgs.nixlore.dev>
 References: <118340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118340#issuecomment-863746465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118340#issuecomment-863747378
 X-GitHub-Login: afontaine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@legendofmiracles @dotlambda  it seems the QMK [`shell.nix`](https://github.com/qmk/qmk_firmware/blob/master/shell.nix) needs an update as well, as it has a local copy ([`bin/qmk`](https://github.com/qmk/qmk_firmware/blob/master/bin/qmk)) that runs that is trying to import all these extra dependencies.
+An updated `shell.nix` file from @ralsei (thanks for this!)
+
+shell.nix
+```nix
+{ avr ? true, arm ? true, teensy ? true }:
+
+let
+  pkgs = import <nixos-unstable> { };
+
+  hjson = with pkgs.python3Packages; buildPythonPackage rec {
+    pname = "hjson";
+    version = "3.0.1";
+
+    src = fetchPypi {
+      inherit pname version;
+      sha256 = "1yaimcgz8w0ps1wk28wk9g9zdidp79d14xqqj9rjkvxalvx2f5qx";
+    };
+
+    doCheck = false;
+  };
+
+  milc = with pkgs.python3Packages; buildPythonPackage rec {
+    pname = "milc";
+    version = "1.0.10";
+
+    src = fetchPypi {
+      inherit pname version;
+      sha256 = "1q1p7qrqk78mw67nhv04zgxaq8himmdxmy2vp4fmi7chwgcbpi32";
+    };
+
+    propagatedBuildInputs = [
+      appdirs
+      argcomplete
+      colorama
+    ];
+
+    doCheck = false;
+  };
+
+  pythonEnv = pkgs.python3.withPackages (p: with p; [
+    # requirements.txt
+    appdirs
+    argcomplete
+    colorama
+    dotty-dict
+    hjson
+    jsonschema
+    milc
+    pygments
+    # requirements-dev.txt
+    nose2
+    flake8
+    pep8-naming
+    yapf
+  ]);
+in
+
+with pkgs;
+let
+  avrlibc = pkgsCross.avr.libcCross;
+
+  avr_incflags = [
+    "-isystem ${avrlibc}/avr/include"
+    "-B${avrlibc}/avr/lib/avr5"
+    "-L${avrlibc}/avr/lib/avr5"
+    "-B${avrlibc}/avr/lib/avr35"
+    "-L${avrlibc}/avr/lib/avr35"
+    "-B${avrlibc}/avr/lib/avr51"
+    "-L${avrlibc}/avr/lib/avr51"
+  ];
+in
+mkShell {
+  name = "qmk-firmware";
+
+  buildInputs = [ clang-tools dfu-programmer dfu-util diffutils git pythonEnv ]
+    ++ lib.optional avr [
+      pkgsCross.avr.buildPackages.binutils
+      pkgsCross.avr.buildPackages.gcc8
+      avrlibc
+      avrdude
+    ]
+    ++ lib.optional arm [ gcc-arm-embedded ]
+    ++ lib.optional teensy [ teensy-loader-cli ];
+
+  AVR_CFLAGS = lib.optional avr avr_incflags;
+  AVR_ASFLAGS = lib.optional avr avr_incflags;
+  shellHook = ''
+    # Prevent the avr-gcc wrapper from picking up host GCC flags
+    # like -iframework, which is problematic on Darwin
+    unset NIX_CFLAGS_COMPILE_FOR_TARGET
+    export PATH="<path to qmk_firmware>/bin:$PATH"
+  '';
+}
+```
