@@ -1,45 +1,37 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Xen does not build on EFI systems, deprecated checks being performed
-Date: Fri, 18 Jun 2021 20:00:58 +0000
-Message-ID: <127404@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rakudo: remove references to stdenv.cc.cc
+Date: Fri, 18 Jun 2021 20:07:01 +0000
+Message-ID: <127405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127404
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127405
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Xen package does not build on EFI systems even while support was added in **#60485 Add support for booting as Xen dom0 on EFI systems.**
+Rakudo depends on gcc noticeably increasing closure size, this commit removes the references.
 
-**To Reproduce**
-Enable Xen in `configuration.nix` on a system with EFI boot:
-```
-virtualisation.xen.enable = true;
-```
-**Expected behavior**
-Xen packages are built and enabled.
+Fixes #101097
 
-**Log**
-Error message is given to the user as nix configuration fails to build.
-```
-error:
-Failed assertions:
- - Xen currently does not support EFI boot
-```
-Related to #12225, failed assertion.
+Thx to @xfix for reporting
 
-**Notify maintainers**
+###### Things done
 
-Xen maintainers @eelco @tstrobel @oxij
-
-**Metadata**
-Using `nixos 21.05` with EFI boot
-
-Maintainer information:
-
-https://github.com/NixOS/nixpkgs/blob/78af98a068906cb88fa14c31bd703341562bf890/nixos/modules/virtualisation/xen-dom0.nix#L150-L157
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/127404
+GitHub: https://github.com/NixOS/nixpkgs/pull/127405
+base-commit: 7c2d15627a3012c5e5af1d1664a53599687cf1d1
