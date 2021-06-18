@@ -1,30 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "roedals" <roedals@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: test mhz19 component
-Date: Fri, 18 Jun 2021 14:17:44 +0000
-Message-ID: <127361.patch.0dd87d9024db@nixpkgs.nixlore.dev>
-In-Reply-To: <127361@nixpkgs.nixlore.dev>
-References: <127361@nixpkgs.nixlore.dev>
+Subject: Re: Should the `libvirtd` group actually be `libvirt` ?
+Date: Fri, 18 Jun 2021 14:31:37 +0000
+Message-ID: <127356.c864082139@nixpkgs.nixlore.dev>
+In-Reply-To: <127356@nixpkgs.nixlore.dev>
+References: <127356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127361/commits/0dd87d9024db5fb8ed1cfdde5f8c93523e4f8ea0
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127356#issuecomment-864082139
+X-GitHub-Login: roedals
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 04a2aed97de5..6f401323aa9f 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -501,6 +501,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "met"
-     "met_eireann"
-     "meteoclimatic"
-+    "mhz19"
-     "microsoft_face"
-     "microsoft_face_detect"
-     "microsoft_face_identify"
+I looked through the logs, and it looks like it was @bjornfor who added the `libvirtd` group all the way back in 2013 in commits f7d11af98a2a27db655aa2f368099ea34d91ecb7 and 7e7a153cd6d9685488b7a9ae33b8ee8e0a431e72. Ubuntu used to call the group "libvirtd" back then too, but they changed the name in 2016 to "libvirt" according to [this](https://askubuntu.com/a/1102164) StackExchange answer.
