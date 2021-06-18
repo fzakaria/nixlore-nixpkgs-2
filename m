@@ -1,15 +1,40 @@
-From: "jiphex" <jiphex@users.noreply.github.com>
+From: "Dominique Martinet" <asmadeus@codewreck.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] Merge #125624: thunderbird*: 78.10.2 -> 78.11.0
-Date: Fri, 18 Jun 2021 09:44:40 +0000
-Message-ID: <127330.patch.75029d2f14e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] isync: 1.4.1 -> 1.4.2
+Date: Fri, 18 Jun 2021 09:44:41 +0000
+Message-ID: <127330.patch.7f537766b35a@nixpkgs.nixlore.dev>
 In-Reply-To: <127330@nixpkgs.nixlore.dev>
 References: <127330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/75029d2f14e9be0fda712feb75ea56447fc1df3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/7f537766b35adc88f77f3979a033bdd48fde9c70
 X-GitHub-Login: jiphex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 75029d2f14e9be0fda712feb75ea56447fc1df3e is a merge and has no patch of its own.]
+Fixes CVE-2021-3578: possible remote code execution
+
+https://sourceforge.net/p/isync/mailman/message/37297759/
+(cherry picked from commit 254a89e7d54c51c6e8f82f449714b2cbadb54e75)
+---
+ pkgs/tools/networking/isync/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/networking/isync/default.nix b/pkgs/tools/networking/isync/default.nix
+index f6263f187bf5..666e19ca81ae 100644
+--- a/pkgs/tools/networking/isync/default.nix
++++ b/pkgs/tools/networking/isync/default.nix
+@@ -5,11 +5,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "isync";
+-  version = "1.4.1";
++  version = "1.4.2";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/isync/${pname}-${version}.tar.gz";
+-    sha256 = "0l01880fcyqn6xq9n8236ha5n2a3wl5g8rmv22z8nv5hgfsxndhd";
++    sha256 = "0hskfpj4r4q3959k3npyqli353daj3r5d9mfia9bbmig87nyfd8r";
+   };
+ 
+   nativeBuildInputs = [ pkg-config perl ];
