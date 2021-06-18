@@ -1,33 +1,73 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant: support mhz19 and serial_pm components
-Date: Fri, 18 Jun 2021 14:17:41 +0000
-Message-ID: <127361@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pmsensor: init at 0.4
+Date: Fri, 18 Jun 2021 14:17:42 +0000
+Message-ID: <127361.patch.a377e26ee0c6@nixpkgs.nixlore.dev>
+In-Reply-To: <127361@nixpkgs.nixlore.dev>
+References: <127361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127361
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127361/commits/a377e26ee0c63159c525966b4a7d4e483a68259d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127361
-base-commit: 33d42ad7cf2769ce6364ed4e52afa8e9d1439d58
+ .../python-modules/pmsensor/default.nix       | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pmsensor/default.nix
+
+diff --git a/pkgs/development/python-modules/pmsensor/default.nix b/pkgs/development/python-modules/pmsensor/default.nix
+new file mode 100644
+index 000000000000..1d64852f281e
+--- /dev/null
++++ b/pkgs/development/python-modules/pmsensor/default.nix
+@@ -0,0 +1,34 @@
++{ lib
++, buildPythonPackage
++, fetchPypi
++, pyserial
++}:
++
++buildPythonPackage rec {
++  pname = "pmsensor";
++  version = "0.4";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "7fc03aafb791ca70d847c9ab97cf181bc7d8f7345efb4b0c3f66c07b9c7dee69";
++  };
++
++  propagatedBuildInputs = [
++    pyserial
++  ];
++
++  # no tests implemented
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "pmsensor.co2sensor"
++    "pmsensor.serial_pm"
++  ];
++
++  meta = with lib; {
++    description = "Library to read data from environment sensors";
++    homepage = "https://github.com/open-homeautomation/pmsensor";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9d5f97f6def8..1610303e3890 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5242,6 +5242,8 @@ in {
+ 
+   pkuseg = callPackage ../development/python-modules/pkuseg { };
+ 
++  pmsensor = callPackage ../development/python-modules/pmsensor { };
++
+   ppdeep = callPackage ../development/python-modules/ppdeep { };
+ 
+   pyatag = callPackage ../development/python-modules/pyatag { };
