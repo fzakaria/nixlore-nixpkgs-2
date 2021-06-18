@@ -1,72 +1,39 @@
-From: "jasoncarr0" <jasoncarr0@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: unbound module: forward-zone generated incorrectly
-Date: Fri, 18 Jun 2021 18:34:07 +0000
-Message-ID: <127386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] connman: 1.39 -> 1.40
+Date: Fri, 18 Jun 2021 18:34:45 +0000
+Message-ID: <127387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127386
-X-GitHub-Login: jasoncarr0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127387
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-When generating a forward-zone, the new unbound module in 21.05 doesn't seem to generate valid syntax when using the example format:
+###### Motivation for this change
 
-The docs give the example to use:
-```
-      services.unbound.settings.forward-zone = [{
-          name = ".";
-          forward-addr = [ # Your current services.unbound.forwardAddresses ];
-      }];
-```
-But doing this, with say `forward-addr = [ "1.1.1.1" ];`
-results in this block for the forward-zone:
-```
-      forward-zone:
-         forward-addr: 1.1.1.1
-         name: .
-```
-which results in a syntax error from unbound apparently due to the missed indentation
+https://git.kernel.org/pub/scm/network/connman/connman.git/commit/?h=1.40&id=25479cf866e60b0101cda0d80e825cd8128bb4eb
 
-A valid format would look like:
-```
-      forward-zone:
-         name: "."
-             forward-addr: 1.1.1.1
-```
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Enable unbound and include the example forward-zone settings. Include some other settings which would appear after it (possibly unnecessary)
-2. Start the system
-3. Unbound.conf will fail to start, unbound-checkconf will report a syntax error on the next line after forward-zone
+There is a security issue in 1.39: https://www.openwall.com/lists/oss-security/2021/06/09/1
 
-**Expected behavior**
-The example code will produce a valid forward-zone block
+###### Things done
 
-**Additional context**
-This build uses the fork from https://github.com/NixOS/nixpkgs/pull/124799/files because otherwise I couldn't even get to this point
+I've updated it and it does build, but I have no idea if it actually works since I don't use it (and don't know how to). If someone were willing to test that this works, that would be great.
 
-**Notify maintainers**
-
-@rissson
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.4.104, NixOS, 21.11pre-git (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.11`
- - channels(root): `"nixos-21.05.906.cedcf2565c6"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module: unbound
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/127386
+GitHub: https://github.com/NixOS/nixpkgs/pull/127387
+base-commit: 28b1fb963080b12ecd6a067e6fba8c9bf8b01eb6
