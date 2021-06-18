@@ -1,36 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python3Packages.trimesh: 3.9.10 -> 3.9.20
-Date: Fri, 18 Jun 2021 22:00:06 +0000
-Message-ID: <127419.patch.9d16cd489caa@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python3Packages.trio: 0.18.0 -> 0.19.0
+Date: Fri, 18 Jun 2021 22:00:07 +0000
+Message-ID: <127419.patch.e369bcc75622@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/9d16cd489caae6dd3970913fddcb0ed66060099b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/e369bcc7562260006c39040b67182d16f721956f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/trimesh/default.nix | 4 ++--
+ pkgs/development/python-modules/trio/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/trimesh/default.nix b/pkgs/development/python-modules/trimesh/default.nix
-index aad81957d72d..e9b80d79794a 100644
---- a/pkgs/development/python-modules/trimesh/default.nix
-+++ b/pkgs/development/python-modules/trimesh/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/development/python-modules/trio/default.nix b/pkgs/development/python-modules/trio/default.nix
+index baaff068dbc3..acd7c7acfb47 100644
+--- a/pkgs/development/python-modules/trio/default.nix
++++ b/pkgs/development/python-modules/trio/default.nix
+@@ -18,12 +18,12 @@
  
  buildPythonPackage rec {
-   pname = "trimesh";
--  version = "3.9.10";
-+  version = "3.9.20";
+   pname = "trio";
+-  version = "0.18.0";
++  version = "0.19.0";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "7ed243bc818f7a9a021d8dd39f69ae7ed366dfd9582b13d686e1b1e8c8326bcf";
-+    sha256 = "476173507224bd07febc94070d30e5d704f541b48cd2db4c3bc2fe562498e22c";
+-    sha256 = "0xm0bd1rrlb4l9q0nf2n1wg7xh42ljdnm4i4j0651zi73zk6m9l7";
++    sha256 = "895e318e5ec5e8cea9f60b473b6edb95b215e82d99556a03eb2d20c5e027efe1";
    };
  
-   propagatedBuildInputs = [ numpy ];
+   checkInputs = [ astor pytestCheckHook pyopenssl trustme jedi pylint yapf ];
