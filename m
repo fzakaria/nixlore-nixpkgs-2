@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] Update python3Packages.{markupsafe,jinja2,itsdangerous,werkzeug,flask,click}
-Date: Fri, 18 Jun 2021 21:44:43 +0000
-Message-ID: <125414.c864289346@nixpkgs.nixlore.dev>
-In-Reply-To: <125414@nixpkgs.nixlore.dev>
-References: <125414@nixpkgs.nixlore.dev>
+Subject: Re: marvin: URL does not exist
+Date: Fri, 18 Jun 2021 22:53:55 +0000
+Message-ID: <125236.c864308747@nixpkgs.nixlore.dev>
+In-Reply-To: <125236@nixpkgs.nixlore.dev>
+References: <125236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125414#issuecomment-864289346
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/125236#issuecomment-864308747
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SFrijters Will start in an hour or so.
+Fixed in #125389.
