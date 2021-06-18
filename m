@@ -1,36 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.SQLAlchemy-i18n: 1.0.3 -> 1.1.0
-Date: Fri, 18 Jun 2021 21:59:43 +0000
-Message-ID: <127419.patch.02a62f8390bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python3Packages.sqlite-utils: 3.6 -> 3.9.1
+Date: Fri, 18 Jun 2021 21:59:44 +0000
+Message-ID: <127419.patch.1a33f9859336@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/02a62f8390bb8a329500801fb0728776d882da1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/1a33f985933669b7a48fddd92ced7e815c40bca5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sqlalchemy-i18n/default.nix | 4 ++--
+ pkgs/development/python-modules/sqlite-utils/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy-i18n/default.nix b/pkgs/development/python-modules/sqlalchemy-i18n/default.nix
-index 84be4587e66e..b3038c5d242e 100644
---- a/pkgs/development/python-modules/sqlalchemy-i18n/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy-i18n/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/sqlite-utils/default.nix b/pkgs/development/python-modules/sqlite-utils/default.nix
+index a6dd6e41dc57..67a6dba1a8ed 100644
+--- a/pkgs/development/python-modules/sqlite-utils/default.nix
++++ b/pkgs/development/python-modules/sqlite-utils/default.nix
+@@ -15,12 +15,12 @@
  
  buildPythonPackage rec {
-   pname = "SQLAlchemy-i18n";
--  version = "1.0.3";
-+  version = "1.1.0";
+   pname = "sqlite-utils";
+-  version = "3.6";
++  version = "3.9.1";
+   disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "15xah8643p29kciz365ixs9pbsflj92pzr2d9anbdh2biyf4cka8";
-+    sha256 = "de33376483a581ca14218d8f57a114466c5f72b674a95839b6c4564a6e67796f";
+-    sha256 = "sha256-WCqbz0tssy7i76Sg2PeexjDollypPGnOqqfUJOHAFWA=";
++    sha256 = "a08ed62eb269e26ae9c35b9be9cd3d395b0522157e6543128a40cc5302d8aa81";
    };
  
    propagatedBuildInputs = [
