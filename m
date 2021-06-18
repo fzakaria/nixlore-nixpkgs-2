@@ -1,36 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] python3Packages.wurlitzer: 2.0.1 -> 2.1.0
-Date: Fri, 18 Jun 2021 22:00:28 +0000
-Message-ID: <127419.patch.f3eafc122e05@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] python3Packages.xarray: 0.17.0 -> 0.18.2
+Date: Fri, 18 Jun 2021 22:00:29 +0000
+Message-ID: <127419.patch.4fb02613880a@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/f3eafc122e056885c548eb6e7c6a86e193fc1763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/4fb02613880ad8dabe0272ee837d278cc489baea
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/wurlitzer/default.nix | 4 ++--
+ pkgs/development/python-modules/xarray/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wurlitzer/default.nix b/pkgs/development/python-modules/wurlitzer/default.nix
-index e6897830fb7b..f37d6de13595 100644
---- a/pkgs/development/python-modules/wurlitzer/default.nix
-+++ b/pkgs/development/python-modules/wurlitzer/default.nix
-@@ -9,11 +9,11 @@
+diff --git a/pkgs/development/python-modules/xarray/default.nix b/pkgs/development/python-modules/xarray/default.nix
+index e69e144ccfe9..675461a63cc6 100644
+--- a/pkgs/development/python-modules/xarray/default.nix
++++ b/pkgs/development/python-modules/xarray/default.nix
+@@ -11,12 +11,12 @@
  
  buildPythonPackage rec {
-   pname = "wurlitzer";
--  version = "2.0.1";
-+  version = "2.1.0";
+   pname = "xarray";
+-  version = "0.17.0";
++  version = "0.18.2";
+   disabled = !isPy3k;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "0hvmbc41kdwrjns8z1s4a59a4azdvzb8q3vs7nn1li4qm4l0g3yh";
-+    sha256 = "0144228960a992ef46e339e8aa560600bd34cd64e018bfebad88c0dd61bd8ba5";
+-    sha256 = "9c2edad2a4e588f9117c666a4249920b9717fb75703b96998cf65fcd4f60551f";
++    sha256 = "5d2e72a228286fcf60f66e16876bd27629a1a70bf64822c565f16515c4d10284";
    };
  
-   propagatedBuildInputs = lib.optionals isPy27 [ selectors2 ];
+   nativeBuildInputs = [ setuptools-scm ];
