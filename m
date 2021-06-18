@@ -1,31 +1,27 @@
-From: "Thomas Tuegel" <ttuegel@mailbox.org>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/22] ksystemstats: Use getBin instead of hardcoding ouput name
-Date: Fri, 18 Jun 2021 18:43:48 +0000
-Message-ID: <127389.patch.dfb61172152f@nixpkgs.nixlore.dev>
-In-Reply-To: <127389@nixpkgs.nixlore.dev>
-References: <127389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] connman: 1.39 -> 1.40
+Date: Fri, 18 Jun 2021 18:46:06 +0000
+Message-ID: <127387.rc654621189@nixpkgs.nixlore.dev>
+In-Reply-To: <127387.patch.12bc6bff4011@nixpkgs.nixlore.dev>
+References: <127387@nixpkgs.nixlore.dev> <127387.patch.12bc6bff4011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127389/commits/dfb61172152f1a7577ff4e5eda8ad86cb17a889b
-X-GitHub-Login: CertainLach
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127387#discussion_r654621189
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/plasma-5/ksystemstats.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/tools/networking/connman/connman.nix b/pkgs/tools/networking/connman/connman.nix
+> @@ -67,7 +67,9 @@ stdenv.mkDerivation rec {
+>      libmnl
+>      gnutls
+>      readline
+> -  ];
+> +  ]
+> +    ++ optionals (enableOpenconnect) [ openconnect ]
+> +  ;
 
-diff --git a/pkgs/desktops/plasma-5/ksystemstats.nix b/pkgs/desktops/plasma-5/ksystemstats.nix
-index e41f56c764ef..f117872ce5c4 100644
---- a/pkgs/desktops/plasma-5/ksystemstats.nix
-+++ b/pkgs/desktops/plasma-5/ksystemstats.nix
-@@ -5,7 +5,7 @@
- 
- mkDerivation {
-   name = "ksystemstats";
--  NIX_CFLAGS_COMPILE = [ "-I${libksysguard.bin}/share" ];
-+  NIX_CFLAGS_COMPILE = [ "-I${lib.getBin libksysguard}/share" ];
-   nativeBuildInputs = [ extra-cmake-modules ];
-   buildInputs = [ libksysguard libnl lm_sensors networkmanager-qt ];
- }
+```suggestion
+  ] ++ optionals (enableOpenconnect) [ openconnect ];
+```
