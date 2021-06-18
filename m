@@ -1,15 +1,27 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vala: drop 0.36, 0.44
-Date: Fri, 18 Jun 2021 10:12:56 +0000
-Message-ID: <127243.c863927091@nixpkgs.nixlore.dev>
-In-Reply-To: <127243@nixpkgs.nixlore.dev>
-References: <127243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.thunar-media-tags-plugin: init at 0.3.0
+Date: Fri, 18 Jun 2021 10:13:10 +0000
+Message-ID: <127283.rc654313703@nixpkgs.nixlore.dev>
+In-Reply-To: <127283.patch.5f555f58c189@nixpkgs.nixlore.dev>
+References: <127283@nixpkgs.nixlore.dev> <127283.patch.5f555f58c189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127243#issuecomment-863927091
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127283#discussion_r654313703
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't do that when dropping old golang versions. I don't have any strong opinions either way here. It's probably fine to not do it, but also probably better practice to actually add them for versioned packages.
+> diff --git a/pkgs/desktops/xfce/thunar-plugins/media-tags/default.nix b/pkgs/desktops/xfce/thunar-plugins/media-tags/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    gtk3
+> +    libxfce4util
+> +    taglib
+> +  ];
+> +
+> +  preConfigure = ''
+> +    ./autogen.sh
+> +  '';
+
+This could be replaced with autoreconfHook.
