@@ -1,27 +1,15 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] drogon: init at 1.6.0
-Date: Fri, 18 Jun 2021 00:12:08 +0000
-Message-ID: <127117.rc654060690@nixpkgs.nixlore.dev>
-In-Reply-To: <127117.rc653166147@nixpkgs.nixlore.dev>
-References: <127117@nixpkgs.nixlore.dev> <127117.rc653166147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.python-ecobee-api: init at 0.2.13
+Date: Fri, 18 Jun 2021 00:16:09 +0000
+Message-ID: <127271.merged.1623975369@nixpkgs.nixlore.dev>
+In-Reply-To: <127271@nixpkgs.nixlore.dev>
+References: <127271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127117#discussion_r654060690
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127271
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/drogon/no_cmake_test.patch b/pkgs/development/libraries/drogon/no_cmake_test.patch
-> @@ -0,0 +1,42 @@
-> [...]
-> +-  if [ ! -f "Debug\drogon_test.exe" ]; then
-> +-      echo "Failed to build drogon_test"
-> +-      exit -1
-> +-  fi
-> +-fi
-> +-
-> + cd ../../
-> + rm -rf drogon_test
-
-do you mind commenting  (in the nix expression) the intent of the patch?
+Merged into master as 34d8d085cad24649e33bf0952d0af91213e32e9c.
