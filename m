@@ -1,39 +1,19 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python3Packages.georss-nrcan-earthquakes-client: 0.2 -> 0.3
-Date: Fri, 18 Jun 2021 22:01:18 +0000
-Message-ID: <127419.patch.c68753f70390@nixpkgs.nixlore.dev>
-In-Reply-To: <127419@nixpkgs.nixlore.dev>
-References: <127419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] connman: 1.39 -> 1.40
+Date: Fri, 18 Jun 2021 22:08:31 +0000
+Message-ID: <127387.c864296761@nixpkgs.nixlore.dev>
+In-Reply-To: <127387@nixpkgs.nixlore.dev>
+References: <127387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/c68753f7039046dfe197eb5c514e86715a44a93b
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127387#issuecomment-864296761
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../georss-nrcan-earthquakes-client/default.nix               | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for the update!
 
-diff --git a/pkgs/development/python-modules/georss-nrcan-earthquakes-client/default.nix b/pkgs/development/python-modules/georss-nrcan-earthquakes-client/default.nix
-index fc482e220c9b..089a72ef8112 100644
---- a/pkgs/development/python-modules/georss-nrcan-earthquakes-client/default.nix
-+++ b/pkgs/development/python-modules/georss-nrcan-earthquakes-client/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "georss-nrcan-earthquakes-client";
--  version = "0.2";
-+  version = "0.3";
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "exxamalte";
-     repo = "python-georss-nrcan-earthquakes-client";
-     rev = "v${version}";
--    sha256 = "0d5cdvi35wj30yvql1sr5n4vz0g4ydrslhql3bya1b7pndfs0h3y";
-+    sha256 = "1brn6ycsw3d3znbqi2w2cxjw8hyfb44p2lra18rx2gyvgnkxg19l";
-   };
- 
-   propagatedBuildInputs = [
+> If someone were willing to test that this works, that would be great.
+
+TBH I don't use it either nowadays, although I made contributions to the expression in the past. Let's cook this in unstable. Upstream maintainers are very responsible with their releases from my experience and I'd be surprised if it passes the tests at build time and not work for end users.
