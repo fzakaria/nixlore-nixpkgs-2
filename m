@@ -1,27 +1,33 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.thunar-media-tags-plugin: init at 0.3.0
-Date: Fri, 18 Jun 2021 10:27:55 +0000
-Message-ID: <127283.rc654322225@nixpkgs.nixlore.dev>
-In-Reply-To: <127283.rc654313703@nixpkgs.nixlore.dev>
-References: <127283@nixpkgs.nixlore.dev> <127283.rc654313703@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] testssl: 3.0.4 -> 3.0.5
+Date: Fri, 18 Jun 2021 10:30:38 +0000
+Message-ID: <127336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127283#discussion_r654322225
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127336
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/xfce/thunar-plugins/media-tags/default.nix b/pkgs/desktops/xfce/thunar-plugins/media-tags/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +    gtk3
-> +    libxfce4util
-> +    taglib
-> +  ];
-> +
-> +  preConfigure = ''
-> +    ./autogen.sh
-> +  '';
+###### Motivation for this change
 
-Ok so `mkXfceDerivation` pulls `xfce4-dev-tools` which pulls `autoreconfHook`.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127336
+base-commit: 3b6c3bee9174dfe56fd0e586449457467abe7116
