@@ -1,15 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.xtensor-python: init at 0.25.1
-Date: Fri, 18 Jun 2021 18:04:18 +0000
-Message-ID: <124278.merged.1624039458@nixpkgs.nixlore.dev>
-In-Reply-To: <124278@nixpkgs.nixlore.dev>
-References: <124278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cpython: enable conservative performance improvement that doesn't harm reproducibility
+Date: Fri, 18 Jun 2021 18:12:53 +0000
+Message-ID: <124416.rc654606198@nixpkgs.nixlore.dev>
+In-Reply-To: <124416.rc639285496@nixpkgs.nixlore.dev>
+References: <124416@nixpkgs.nixlore.dev> <124416.rc639285496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124416#discussion_r654606198
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6921dd89fcf21decd6de74c24e8fb5c29c579038.
+> diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+> @@ -323,6 +329,17 @@ in with passthru; stdenv.mkDerivation {
+>      export DETERMINISTIC_BUILD=1;
+>    '' + optionalString stdenv.hostPlatform.isMusl ''
+>      export NIX_CFLAGS_COMPILE+=" -DTHREAD_STACK_SIZE=0x100000"
+> +  '' +
+> +
+> +  # enableNoSemanticInterposition essentially sets that CFLAG -fno-semantic-interposition
+> +  # which changes how symbols are looked up. This essentiall means we can't override
+
+@mweinelt I think you missed this one.
