@@ -1,36 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] python3Packages.xlsx2csv: 0.7.7 -> 0.7.8
-Date: Fri, 18 Jun 2021 22:00:30 +0000
-Message-ID: <127419.patch.aec9b5c5288e@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] python3Packages.xml2rfc: 3.6.0 -> 3.8.0
+Date: Fri, 18 Jun 2021 22:00:31 +0000
+Message-ID: <127419.patch.8139ef8c7c94@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/aec9b5c5288e66560bbdfcad9f08ad0b18698f9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/8139ef8c7c9497edf44493e26150f8ea1c8cfc5c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xlsx2csv/default.nix | 4 ++--
+ pkgs/development/python-modules/xml2rfc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xlsx2csv/default.nix b/pkgs/development/python-modules/xlsx2csv/default.nix
-index 47576e6ee60a..e22c0d965919 100644
---- a/pkgs/development/python-modules/xlsx2csv/default.nix
-+++ b/pkgs/development/python-modules/xlsx2csv/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/xml2rfc/default.nix b/pkgs/development/python-modules/xml2rfc/default.nix
+index 5b50716f2f19..9837128a7fdc 100644
+--- a/pkgs/development/python-modules/xml2rfc/default.nix
++++ b/pkgs/development/python-modules/xml2rfc/default.nix
+@@ -4,12 +4,12 @@
  
  buildPythonPackage rec {
-   pname = "xlsx2csv";
--  version = "0.7.7";
-+  version = "0.7.8";
+   pname = "xml2rfc";
+-  version = "3.6.0";
++  version = "3.8.0";
+   disabled = pythonAtLeast "3.9";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "09vigknmz15izirfddkmb3a39h1rp2jmc00bnrff12i757n7jjl4";
-+    sha256 = "c3aaf0c5febd9c5e48488026e7a58af37a67bf3da5e221cc57d371328b3b7dd3";
+-    sha256 = "a9aa2e7c156a1acb0931086637d31efe9302a771641bc35938383cefbd27ba9d";
++    sha256 = "8e25a9d73acf57ade798fc67841277dbbdb81ced390e6f84362370305b127426";
    };
  
-   meta = with lib; {
+   propagatedBuildInputs = [
