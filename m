@@ -1,21 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.tensorflowWithCuda fails to detect GPU
-Date: Fri, 18 Jun 2021 10:07:02 +0000
-Message-ID: <127329.c863923061@nixpkgs.nixlore.dev>
-In-Reply-To: <127329@nixpkgs.nixlore.dev>
-References: <127329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pytorch: 1.8.1 -> 1.9.0
+Date: Fri, 18 Jun 2021 10:07:17 +0000
+Message-ID: <127094.merged.1624010837@nixpkgs.nixlore.dev>
+In-Reply-To: <127094@nixpkgs.nixlore.dev>
+References: <127094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127329#issuecomment-863923061
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127094
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-2021-06-18 17:29:25.294458: W tensorflow/stream_executor/platform/default/dso_loader.cc:60] Could not load dynamic library 'libcuda.so.1'; dlerror: libcuda.so.1: cannot open shared object file: No such file or directory
-```
-
-`libcuda.so.1` is part of the NVIDIA driver and is global state in NixOS through `/run/opengl` (by adding the `nvidia` driver to the NixOS configuration). I see that you are using CentOS 7 here, which (obviously) does not provide `/run/opengl`, so you need to make `libcuda.so.1` available through some other means (e.g. `LD_LIBRARY_PATH`, `LD_PRELOAD`, or nixGL).
-
-This is not a bug in the `tensorflow` derivation, but intended behavior. If we would add a dependency so that `libcuda.so.1` could be resolved, then the `tensorflow` derivation would become dependent on the NVIDIA driver package and updating the driver (or kernel) would require rebuilding `tensorflow`.
+Merged into master as cddff1d7a280a7d7feb27c722105f225eee90375.
