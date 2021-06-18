@@ -1,15 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mutt: 2.0.7 -> 2.1.0
-Date: Fri, 18 Jun 2021 16:47:25 +0000
-Message-ID: <127261.merged.1624034845@nixpkgs.nixlore.dev>
-In-Reply-To: <127261@nixpkgs.nixlore.dev>
-References: <127261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pecan: apply the patch for SQLAlchemy 1.4.x
+Date: Fri, 18 Jun 2021 16:49:23 +0000
+Message-ID: <127362.rc654565956@nixpkgs.nixlore.dev>
+In-Reply-To: <127362.rc654563142@nixpkgs.nixlore.dev>
+References: <127362@nixpkgs.nixlore.dev> <127362.rc654563142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127261
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127362#discussion_r654565956
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b4f4bf2845c6e2cc21cd30f2e297908c67d8611.
+> diff --git a/pkgs/development/python-modules/pecan/default.nix b/pkgs/development/python-modules/pecan/default.nix
+> @@ -52,7 +61,8 @@ buildPythonPackage rec {
+>  
+>    meta = with lib; {
+>      description = "Pecan";
+
+sounds good, changed it!
