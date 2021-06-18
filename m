@@ -1,21 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chicken: fix cross-compilation
-Date: Wed, 16 Jun 2021 20:05:21 +0000
-Message-ID: <104775.c862676358@nixpkgs.nixlore.dev>
-In-Reply-To: <104775@nixpkgs.nixlore.dev>
-References: <104775@nixpkgs.nixlore.dev>
+Subject: Re: systemd timers treat all timezones as UTC
+Date: Fri, 18 Jun 2021 21:44:21 +0000
+Message-ID: <105049.c864289213@nixpkgs.nixlore.dev>
+In-Reply-To: <105049@nixpkgs.nixlore.dev>
+References: <105049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/104775#issuecomment-862676358
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/105049#issuecomment-864289213
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running into this issue:
-
-https://github.com/NixOS/nixpkgs/issues/116207 / https://github.com/NixOS/nixpkgs/issues/116504.
-
-(oh, makeWrapper should be moved to nativeBuildInputs, good to know :+1: )
-
-Haven't looked into this much further yet, that's for another day :).
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
