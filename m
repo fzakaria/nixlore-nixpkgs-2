@@ -1,35 +1,31 @@
-From: "malbarbo" <malbarbo@users.noreply.github.com>
+From: "Marco A L Barbosa" <malbarbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audit: use hostPlatform.isStatic instead of targetPlatform.isStatic
-Date: Fri, 18 Jun 2021 21:48:08 +0000
-Message-ID: <127417@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audit: use hostPlatform.isStatic instead of targetPlatform.isStatic
+Date: Fri, 18 Jun 2021 21:48:09 +0000
+Message-ID: <127417.patch.0034539abab3@nixpkgs.nixlore.dev>
+In-Reply-To: <127417@nixpkgs.nixlore.dev>
+References: <127417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127417
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127417/commits/0034539abab37c4cfbc281a084cf111a16e8a21d
 X-GitHub-Login: malbarbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Using `targetPlatform.isStatic` is wrong here and can cause problems when cross compiling.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127417
-base-commit: e914a9aeb2ea8169b277c36326fecc3e2dd154c5
+ pkgs/os-specific/linux/audit/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/audit/default.nix b/pkgs/os-specific/linux/audit/default.nix
+index 84bc6086d122..30327fb1082e 100644
+--- a/pkgs/os-specific/linux/audit/default.nix
++++ b/pkgs/os-specific/linux/audit/default.nix
+@@ -61,7 +61,7 @@ stdenv.mkDerivation rec {
+   # --whole-archive linker flag is required to be sure that linker
+   # correctly chooses strong version of symbol regardless of order of
+   # object files at command line.
+-  + lib.optionalString stdenv.targetPlatform.isStatic ''
++  + lib.optionalString stdenv.hostPlatform.isStatic ''
+     export LDFLAGS=-Wl,--whole-archive
+   '';
+   meta = {
