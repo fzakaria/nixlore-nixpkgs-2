@@ -1,35 +1,59 @@
-From: "malbarbo" <malbarbo@users.noreply.github.com>
+From: "Marco A L Barbosa" <malbarbo@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] graphite2: enable static build and check phase
-Date: Fri, 18 Jun 2021 19:36:56 +0000
-Message-ID: <127399@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] graphite2: enable static build and check phase
+Date: Fri, 18 Jun 2021 19:36:57 +0000
+Message-ID: <127399.patch.5df7099df96b@nixpkgs.nixlore.dev>
+In-Reply-To: <127399@nixpkgs.nixlore.dev>
+References: <127399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127399/commits/5df7099df96bff4b0568a2c40137320cbade05ef
 X-GitHub-Login: malbarbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This allow building `pkgsStatic.graphite2`.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127399
-base-commit: 4c960dfc28bed5c1bfb03eb769108666697f4257
+ .../libraries/silgraphite/graphite2.nix       | 26 +++++++++++++++++--
+ 1 file changed, 24 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/silgraphite/graphite2.nix b/pkgs/development/libraries/silgraphite/graphite2.nix
+index cd737a82a293..25f4b5e13177 100644
+--- a/pkgs/development/libraries/silgraphite/graphite2.nix
++++ b/pkgs/development/libraries/silgraphite/graphite2.nix
+@@ -1,4 +1,11 @@
+-{ lib, stdenv, fetchurl, pkg-config, freetype, cmake }:
++{ lib
++, stdenv
++, fetchurl
++, pkg-config
++, freetype
++, cmake
++, static ? stdenv.hostPlatform.isStatic
++}:
+ 
+ stdenv.mkDerivation rec {
+   version = "1.3.14";
+@@ -15,7 +22,22 @@ stdenv.mkDerivation rec {
+ 
+   patches = lib.optionals stdenv.isDarwin [ ./macosx.patch ];
+ 
+-  doCheck = false; # fails, probably missing something
++  cmakeFlags = lib.optionals static [
++    "-DBUILD_SHARED_LIBS=OFF"
++  ];
++
++  # Remove a test that fails to statically link (undefined reference to png and
++  # freetype symbols)
++  postConfigure = lib.optionals static ''
++    sed -e '/freetype freetype.c/d' -i ../tests/examples/CMakeLists.txt
++  '';
++
++  preCheck = ''
++    export LD_LIBRARY_PATH=$LD_LIBRARY_PATH''${LD_LIBRARY_PATH:+:}$PWD/src/
++    export DYLD_LIBRARY_PATH=$DYLD_LIBRARY_PATH''${DYLD_LIBRARY_PATH:+:}$PWD/src/
++  '';
++
++  doCheck = true;
+ 
+   meta = with lib; {
+     description = "An advanced font engine";
