@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python3Packages.tvnamer: 3.0.2 -> 3.0.4
-Date: Fri, 18 Jun 2021 22:00:12 +0000
-Message-ID: <127419.patch.83fdfe468d0b@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python3Packages.Twiggy: 0.5.0 -> 0.5.1
+Date: Fri, 18 Jun 2021 22:00:13 +0000
+Message-ID: <127419.patch.02751a7ec28a@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/83fdfe468d0bf53b6ec01bb67663a4056fc8b5f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/02751a7ec28a35242af6d2d5bf0b6fc1962b2fa9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tvnamer/default.nix | 4 ++--
+ pkgs/development/python-modules/twiggy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tvnamer/default.nix b/pkgs/development/python-modules/tvnamer/default.nix
-index 6a720421c72f..a9439d3e8878 100644
---- a/pkgs/development/python-modules/tvnamer/default.nix
-+++ b/pkgs/development/python-modules/tvnamer/default.nix
-@@ -7,11 +7,11 @@
+diff --git a/pkgs/development/python-modules/twiggy/default.nix b/pkgs/development/python-modules/twiggy/default.nix
+index 45e59860227a..748d45176613 100644
+--- a/pkgs/development/python-modules/twiggy/default.nix
++++ b/pkgs/development/python-modules/twiggy/default.nix
+@@ -6,11 +6,11 @@
  
  buildPythonPackage rec {
-   pname = "tvnamer";
--  version = "3.0.2";
-+  version = "3.0.4";
+   pname = "Twiggy";
+-  version = "0.5.0";
++  version = "0.5.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "a5ff916e104b2c0b567c2c7f2d8ae15a66a7ac57d67390e7c67207a33b79022f";
-+    sha256 = "dc2ea8188df6ac56439343630466b874c57756dd0b2538dd8e7905048f425f04";
+-    sha256 = "259ae96cb22e80c49e75c37dc2f7497028c5dc19018958f05fa00ec08fc2569f";
++    sha256 = "7938840275972f6ce89994a5bdfb0b84f0386301a043a960af6364952e78ffe4";
    };
  
-   checkInputs = [ pytest ];
+   propagatedBuildInputs = [ six ];
