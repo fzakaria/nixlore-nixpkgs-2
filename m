@@ -1,70 +1,40 @@
-From: "lassulus" <lassulus@lassul.us>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] python3Packages.subliminal: readd again
-Date: Fri, 18 Jun 2021 09:43:59 +0000
-Message-ID: <127330.patch.f604d15d1546@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] gitAndTools.tig: 2.5.3 -> 2.5.4
+Date: Fri, 18 Jun 2021 09:44:00 +0000
+Message-ID: <127330.patch.6178c4009c3b@nixpkgs.nixlore.dev>
 In-Reply-To: <127330@nixpkgs.nixlore.dev>
 References: <127330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/f604d15d1546b86da0d5bf1c93583b562701d3f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/6178c4009c3b7e8d88e1d4b0225c3ec434ae9bd2
 X-GitHub-Login: jiphex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c78fe7aa78e7f562f6bd4a3f213236640f97448c)
+ChangeLog: https://github.com/jonas/tig/releases/tag/tig-2.5.4
+(cherry picked from commit cd7a26eb8c415e63f8333897db19d3b8697c6373)
 ---
- pkgs/development/python-modules/subliminal/default.nix | 5 ++---
- pkgs/top-level/python-packages.nix                     | 2 ++
- 2 files changed, 4 insertions(+), 3 deletions(-)
+ .../version-management/git-and-tools/tig/default.nix          | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/subliminal/default.nix b/pkgs/development/python-modules/subliminal/default.nix
-index 77ddb125a94b..cedbb7bcf786 100644
---- a/pkgs/development/python-modules/subliminal/default.nix
-+++ b/pkgs/development/python-modules/subliminal/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , fetchPypi
- , buildPythonPackage
--, isPy3k
- , guessit
- , babelfish
- , enzyme
-@@ -16,7 +15,6 @@
- , appdirs
- , rarfile
- , pytz
--, futures
- , sympy
- , vcrpy
- , pytest
-@@ -38,7 +36,7 @@ buildPythonPackage rec {
-     guessit babelfish enzyme beautifulsoup4 requests
-     click dogpile_cache stevedore chardet pysrt six
-     appdirs rarfile pytz
--  ] ++ lib.optional (!isPy3k) futures;
-+  ];
+diff --git a/pkgs/applications/version-management/git-and-tools/tig/default.nix b/pkgs/applications/version-management/git-and-tools/tig/default.nix
+index 753a3443c315..fd57eb22186f 100644
+--- a/pkgs/applications/version-management/git-and-tools/tig/default.nix
++++ b/pkgs/applications/version-management/git-and-tools/tig/default.nix
+@@ -4,13 +4,13 @@
  
-   checkInputs = [
-     sympy vcrpy pytest pytest-flakes
-@@ -47,6 +45,7 @@ buildPythonPackage rec {
+ stdenv.mkDerivation rec {
+   pname = "tig";
+-  version = "2.5.3";
++  version = "2.5.4";
  
-   # https://github.com/Diaoul/subliminal/pull/963
-   doCheck = false;
-+  pythonImportsCheck = [ "subliminal" ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/Diaoul/subliminal";
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 20a970ec6b47..181837dc9968 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8006,6 +8006,8 @@ in {
- 
-   subdownloader = callPackage ../development/python-modules/subdownloader { };
- 
-+  subliminal = callPackage ../development/python-modules/subliminal { };
-+
-   subunit = callPackage ../development/python-modules/subunit {
-     inherit (pkgs) subunit cppunit check;
+   src = fetchFromGitHub {
+     owner = "jonas";
+     repo = pname;
+     rev = "${pname}-${version}";
+-    sha256 = "sha256-BXs7aKUYiU5L2OjhhmJ+dkHvNcrnw5qREwOTB6npLnw=";
++    sha256 = "sha256-dZqqUydZ4q/mDEjtojpMGfzAmW3yCNDvT9oCEmhq1hg=";
    };
+ 
+   nativeBuildInputs = [ makeWrapper autoreconfHook asciidoc xmlto docbook_xsl docbook_xml_dtd_45 findXMLCatalogs pkg-config ];
