@@ -1,36 +1,50 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mcstatus: 6.0.0 -> 6.1.0
-Date: Fri, 18 Jun 2021 21:10:11 +0000
-Message-ID: <127414@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mcstatus: 6.0.0 -> 6.1.0
+Date: Fri, 18 Jun 2021 21:10:12 +0000
+Message-ID: <127414.patch.84e90cd11a5b@nixpkgs.nixlore.dev>
+In-Reply-To: <127414@nixpkgs.nixlore.dev>
+References: <127414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127414/commits/84e90cd11a5bcde330cfcca4e042b73655b796e0
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 6.1.0
-
-Change log: https://github.com/Dinnerbone/mcstatus/releases/tag/v6.1.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127414
-base-commit: 34e5bf44fb04c6bb524e1af77c190cd810afb1cf
+ pkgs/development/python-modules/mcstatus/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/mcstatus/default.nix b/pkgs/development/python-modules/mcstatus/default.nix
+index 6a39ff347cd5..221410fa3eae 100644
+--- a/pkgs/development/python-modules/mcstatus/default.nix
++++ b/pkgs/development/python-modules/mcstatus/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "mcstatus";
+-  version = "6.0.0";
++  version = "6.1.0";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "Dinnerbone";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-YBtVWcOZDt2jQB9bHDrSCP9f2OC+IHzJKlBBGorLnZU=";
++    sha256 = "sha256-ncw8ILOD+i5aW78opv62VRcV58MQb5IG33MGTqNgDRk=";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -36,10 +36,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace requirements.txt --replace "dnspython3" "dnspython"
+-  '';
+-
+   pythonImportsCheck = [ "mcstatus" ];
+ 
+   meta = with lib; {
