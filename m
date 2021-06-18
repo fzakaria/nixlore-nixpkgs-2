@@ -1,12 +1,12 @@
 From: "Yaroslav Bolyukin" <iam@lach.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/22] kscreenlocker: add layer-shell-qt dependency
-Date: Fri, 18 Jun 2021 18:43:36 +0000
-Message-ID: <127389.patch.5f5742018e28@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/22] libksysguard: add libnl dependency
+Date: Fri, 18 Jun 2021 18:43:37 +0000
+Message-ID: <127389.patch.83e21ae05126@nixpkgs.nixlore.dev>
 In-Reply-To: <127389@nixpkgs.nixlore.dev>
 References: <127389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127389/commits/5f5742018e28f635893bc6fc2a468361728bed59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127389/commits/83e21ae05126060e7b4bbafdb9a9abc6f9aa2861
 X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Yaroslav Bolyukin <iam@lach.pw>
 ---
- pkgs/desktops/plasma-5/kscreenlocker.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/desktops/plasma-5/libksysguard/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/plasma-5/kscreenlocker.nix b/pkgs/desktops/plasma-5/kscreenlocker.nix
-index f9b8bb5cfc1d..e6c70f8e8cc2 100644
---- a/pkgs/desktops/plasma-5/kscreenlocker.nix
-+++ b/pkgs/desktops/plasma-5/kscreenlocker.nix
+diff --git a/pkgs/desktops/plasma-5/libksysguard/default.nix b/pkgs/desktops/plasma-5/libksysguard/default.nix
+index e291bc5c4c40..ee9237a318c1 100644
+--- a/pkgs/desktops/plasma-5/libksysguard/default.nix
++++ b/pkgs/desktops/plasma-5/libksysguard/default.nix
 @@ -3,7 +3,7 @@
-   extra-cmake-modules, kdoctools,
-   kcmutils, kcrash, kdeclarative, kglobalaccel, kidletime,
-   kwayland, libXcursor, pam, plasma-framework, qtbase, qtdeclarative, qtx11extras,
--  wayland,
-+  wayland, layer-shell-qt,
+   extra-cmake-modules,
+   kauth, kcompletion, kconfig, kconfigwidgets, kcoreaddons, ki18n, kiconthemes,
+   knewstuff, kservice, kwidgetsaddons, kwindowsystem, plasma-framework,
+-  qtbase, qtscript, qtwebengine, qtx11extras
++  qtbase, qtscript, qtwebengine, qtx11extras, libnl
  }:
  
  mkDerivation {
-@@ -12,6 +12,7 @@ mkDerivation {
+@@ -15,7 +15,7 @@ mkDerivation {
    buildInputs = [
-     kcmutils kcrash kdeclarative kglobalaccel kidletime kwayland
-     libXcursor pam plasma-framework qtdeclarative qtx11extras wayland
-+    layer-shell-qt
+     kauth kconfig ki18n kiconthemes kwindowsystem kcompletion kconfigwidgets
+     kcoreaddons kservice kwidgetsaddons plasma-framework qtscript qtx11extras
+-    qtwebengine knewstuff
++    qtwebengine knewstuff libnl
    ];
-   outputs = [ "out" "dev" ];
+   outputs = [ "bin" "dev" "out" ];
  }
