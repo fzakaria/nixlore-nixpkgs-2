@@ -1,40 +1,39 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python3Packages.awslambdaric: 1.0.0 -> 1.1.1
-Date: Fri, 18 Jun 2021 22:01:00 +0000
-Message-ID: <127419.patch.6b03cd2c8647@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3Packages.batchspawner: 1.0.1 -> 1.1.0
+Date: Fri, 18 Jun 2021 22:01:01 +0000
+Message-ID: <127419.patch.e5e281d77646@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/6b03cd2c8647225916454038ee782235ca6c602e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/e5e281d776462307691da5999179d77607129a73
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/awslambdaric/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/batchspawner/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/awslambdaric/default.nix b/pkgs/development/python-modules/awslambdaric/default.nix
-index ff26bb6245d5..db55543ca5a3 100644
---- a/pkgs/development/python-modules/awslambdaric/default.nix
-+++ b/pkgs/development/python-modules/awslambdaric/default.nix
-@@ -3,14 +3,14 @@
+diff --git a/pkgs/development/python-modules/batchspawner/default.nix b/pkgs/development/python-modules/batchspawner/default.nix
+index 2acfa5ecd171..2b7cd1b21ecc 100644
+--- a/pkgs/development/python-modules/batchspawner/default.nix
++++ b/pkgs/development/python-modules/batchspawner/default.nix
+@@ -7,14 +7,14 @@
  
  buildPythonPackage rec {
-   pname = "awslambdaric";
--  version = "1.0.0";
-+  version = "1.1.1";
+   pname = "batchspawner";
+-  version = "1.0.1";
++  version = "1.1.0";
    disabled = isPy27;
  
    src = fetchFromGitHub {
-     owner = "aws";
-     repo = "aws-lambda-python-runtime-interface-client";
--    rev = "v${version}";
--    sha256 = "13v1lsp3lxbqknvlb3gvljjf3wyrx5jg8sf9yfiaj1sm8pb8pmrf";
-+    rev = version;
-+    sha256 = "1f8828y32yrf87bc933jhmjrvj746baibvpn0w21x3ji81vf6mri";
+     owner = "jupyterhub";
+     repo = "batchspawner";
+     rev = "v${version}";
+-    sha256 = "0vqf3qc2yp52441s6xwgixgl37976qqgpd9sshbgh924j314v1yv";
++    sha256 = "0zv485b7fk5zlwgp5fyibanqzbpisdl2a0gz70fwdj4kl462axnw";
    };
  
-   propagatedBuildInputs = [ simplejson ];
+   propagatedBuildInputs = [
