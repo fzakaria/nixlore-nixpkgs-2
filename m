@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chezmoi: 2.0.14 -> 2.0.15
-Date: Fri, 18 Jun 2021 06:16:55 +0000
-Message-ID: <127287.c863786427@nixpkgs.nixlore.dev>
-In-Reply-To: <127287@nixpkgs.nixlore.dev>
-References: <127287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs: remove myself as maintainer
+Date: Fri, 18 Jun 2021 06:17:18 +0000
+Message-ID: <127304.merged.1623997038@nixpkgs.nixlore.dev>
+In-Reply-To: <127304@nixpkgs.nixlore.dev>
+References: <127304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127287#issuecomment-863786427
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127304
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127287` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- chezmoi
+Merged into master as 02328ff69f02fc14827d20243898de4ca25cdadb.
