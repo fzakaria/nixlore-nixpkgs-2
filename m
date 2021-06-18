@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: 389-ds-base - upgrade
-Date: Wed, 16 Jun 2021 23:36:35 +0000
-Message-ID: <100098.closed.1623886595@nixpkgs.nixlore.dev>
-In-Reply-To: <100098@nixpkgs.nixlore.dev>
-References: <100098@nixpkgs.nixlore.dev>
+Subject: Re: Unlocking ZFS volume in a non-interactive SSH session in `initrd` doesn't work
+Date: Fri, 18 Jun 2021 21:44:22 +0000
+Message-ID: <100417.c864289220@nixpkgs.nixlore.dev>
+In-Reply-To: <100417@nixpkgs.nixlore.dev>
+References: <100417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100098
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/100417#issuecomment-864289220
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
