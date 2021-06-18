@@ -1,15 +1,15 @@
 From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] lldpd: add patch for CVE-2020-27827
-Date: Fri, 18 Jun 2021 21:29:41 +0000
-Message-ID: <127053.c864284157@nixpkgs.nixlore.dev>
-In-Reply-To: <127053@nixpkgs.nixlore.dev>
-References: <127053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] llvmPackages_12.compiler-rt: fix build on darwin
+Date: Fri, 18 Jun 2021 21:45:26 +0000
+Message-ID: <126613.merged.1624052726@nixpkgs.nixlore.dev>
+In-Reply-To: <126613@nixpkgs.nixlore.dev>
+References: <126613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127053#issuecomment-864284157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126613
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd be tempted to give it the bump to 1.0.9 in fear of accidentally adding an invalid `free()` aka (CWE-763 https://cwe.mitre.org/data/definitions/763.html)
+Merged into release-21.05 as d38e37ccf1a1bd552390165cb3a9c0e19b6fb219.
