@@ -1,28 +1,35 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: netdata: cloud connection issues
-Date: Fri, 18 Jun 2021 16:21:03 +0000
-Message-ID: <127375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grafana: 8.0.2 -> 8.0.3
+Date: Fri, 18 Jun 2021 16:33:02 +0000
+Message-ID: <127376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127375
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127376
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Notes on making netdata cloud work. /cc @leotaku @Izorkin (others?)
 
-- to register the node with the script, I had to run have the netdata package in my path. I suppose that's to be expected :)
-- the script didn't have access to `openssl` so I had to run it under a nix-shell that provided it
-- after claiming, the script tried to run netdatacli to restart it but it was looking for it under sbin
-- after restarting netdata, CPU spiked to 100%. After some searching, it turns out that netdata logs to /var/log/netdata and the permissions on the cloud private key were incorrect.
-- netdatacli can't connect to the service, it seems to not know where to connect
+###### Motivation for this change
 
-action items, I think:
-- [ ] patch claim script so that it finds openssl and netdatacli
-- [ ] patch netdatacli so it uses the right socket
-- [ ] make sure `/var/lib/netdata/cloud.d/private.pem` is readable by netdata
-- [ ] make netdata log to journalctl via stdout/stderr instead of /var/log
+ChangeLog: https://github.com/grafana/grafana/releases/tag/v8.0.3
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/127375
+GitHub: https://github.com/NixOS/nixpkgs/pull/127376
+base-commit: 1598bfdb4b7273d22d884b281cc3c4fd81643385
