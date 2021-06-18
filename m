@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ktlint: 0.40.0 -> 0.41.0
-Date: Fri, 18 Jun 2021 10:14:50 +0000
-Message-ID: <119877.merged.1624011290@nixpkgs.nixlore.dev>
-In-Reply-To: <119877@nixpkgs.nixlore.dev>
-References: <119877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c2ffi: init at 2021-06-16
+Date: Fri, 18 Jun 2021 21:11:16 +0000
+Message-ID: <119564.c864276047@nixpkgs.nixlore.dev>
+In-Reply-To: <119564@nixpkgs.nixlore.dev>
+References: <119564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119877
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119564#issuecomment-864276047
+X-GitHub-Login: attila-lendvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36387e364ffbbc6b5a77a8bf9f0da0c88cdc57c7.
+@fgaz thanks for the note, i'll consider backporting `c2ffi` and the `unstable-updater` change to the 21.05 release, but first i'd like to see this working here.
+
+i have added back the `unstableGitUpdater` to this PR.
+
+note that i don't know how to test the updater part, it's merely a best effort attempt from me.
