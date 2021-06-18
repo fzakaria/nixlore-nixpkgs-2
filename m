@@ -1,19 +1,21 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gosec: 2.8.0 -> 2.8.1
-Date: Fri, 18 Jun 2021 07:25:19 +0000
-Message-ID: <127308.c863821631@nixpkgs.nixlore.dev>
-In-Reply-To: <127308@nixpkgs.nixlore.dev>
-References: <127308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mkdocs: 1.0.4 -> 1.2.1
+Date: Fri, 18 Jun 2021 07:26:33 +0000
+Message-ID: <127314.c863822305@nixpkgs.nixlore.dev>
+In-Reply-To: <127314@nixpkgs.nixlore.dev>
+References: <127314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127308#issuecomment-863821631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127314#issuecomment-863822305
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127308` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 127314` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  3 packages built:
 
-- gosec
+- mkdocs
+- python38Packages.pyyaml-env-tag
+- python39Packages.pyyaml-env-tag
