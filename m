@@ -1,39 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.pytest-cov: fix build, add missing deps
-Date: Fri, 18 Jun 2021 22:00:44 +0000
-Message-ID: <127419.patch.62fafe2329b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.twitter: fix build, add missing deps
+Date: Fri, 18 Jun 2021 22:00:45 +0000
+Message-ID: <127419.patch.6b4e69a9f6fd@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/62fafe2329b07a000fcaac6f6be441fd27575b9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/6b4e69a9f6fd03d1a7d1a414b47477ef4f309164
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pytest-cov/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/twitter/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pytest-cov/default.nix b/pkgs/development/python-modules/pytest-cov/default.nix
-index 732b69ec67aa..87f5972a747d 100644
---- a/pkgs/development/python-modules/pytest-cov/default.nix
-+++ b/pkgs/development/python-modules/pytest-cov/default.nix
-@@ -3,6 +3,7 @@
+diff --git a/pkgs/development/python-modules/twitter/default.nix b/pkgs/development/python-modules/twitter/default.nix
+index 2434db6cd3d5..f8a5124f2df4 100644
+--- a/pkgs/development/python-modules/twitter/default.nix
++++ b/pkgs/development/python-modules/twitter/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
  , fetchPypi
- , pytest
- , coverage
-+, toml
++, setuptools-scm
  }:
  
  buildPythonPackage rec {
-@@ -16,7 +17,7 @@ buildPythonPackage rec {
+@@ -12,6 +13,7 @@ buildPythonPackage rec {
+     sha256 = "a56ff9575fbd50a51ce91107dcb5a4c3fd00c2ba1bcb172ce538b0948d3626e6";
+   };
  
-   buildInputs = [ pytest ];
++  nativeBuildInputs = [ setuptools-scm ];
+   doCheck = false;
  
--  propagatedBuildInputs = [ coverage ];
-+  propagatedBuildInputs = [ coverage toml ];
- 
-   # xdist related tests fail with the following error
-   # OSError: [Errno 13] Permission denied: 'py/_code'
+   meta = with lib; {
