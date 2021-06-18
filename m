@@ -1,15 +1,27 @@
-From: "AlexChalk" <AlexChalk@users.noreply.github.com>
+From: "lsix" <lsix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-unstable: console.font not applied; systemd-vconsole-setup fails
-Date: Fri, 18 Jun 2021 12:08:24 +0000
-Message-ID: <124170.c863990992@nixpkgs.nixlore.dev>
-In-Reply-To: <124170@nixpkgs.nixlore.dev>
-References: <124170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.xtensor-python: init at 0.25.1
+Date: Fri, 18 Jun 2021 12:37:44 +0000
+Message-ID: <124278.rc654394826@nixpkgs.nixlore.dev>
+In-Reply-To: <124278.rc642366274@nixpkgs.nixlore.dev>
+References: <124278@nixpkgs.nixlore.dev> <124278.rc642366274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124170#issuecomment-863990992
-X-GitHub-Login: AlexChalk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124278#discussion_r654394826
+X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @oxalica, your link says this is now available in `nixos-21.05`, but I'm still seeing the issue with my system after rebuilding. Does that make this worth reopening?
+> diff --git a/pkgs/development/python-modules/xtensor-python/default.nix b/pkgs/development/python-modules/xtensor-python/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    gtest
+> +  ];
+> +
+> +  meta = with lib; {
+> +    homepage = "https://github.com/xtensor-stack/xtensor-python";
+> +    description = "Python bindings for the xtensor C++ multi-dimensional array library";
+> +    license = licenses.bsd3;
+> +    maintainers = with maintainers;[ lsix ];
+
+Fixed.
