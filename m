@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkerd_edge: 21.6.2 -> 21.6.3
-Date: Fri, 18 Jun 2021 10:00:14 +0000
-Message-ID: <127268.merged.1624010414@nixpkgs.nixlore.dev>
-In-Reply-To: <127268@nixpkgs.nixlore.dev>
-References: <127268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-menu: init at unstable-2021-06-12
+Date: Fri, 18 Jun 2021 10:01:19 +0000
+Message-ID: <127164.merged.1624010479@nixpkgs.nixlore.dev>
+In-Reply-To: <127164@nixpkgs.nixlore.dev>
+References: <127164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127164
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0cf2fd204dcec92e47ee2dafdbad21f03238067f.
+Merged into master as 0def2bfbd16a0fef6d386ad23cde845378082a3a.
