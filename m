@@ -1,37 +1,15 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Bump from 4.25.2 to 4.25.4.
-Date: Fri, 18 Jun 2021 19:11:25 +0000
-Message-ID: <127393.patch.fc2b15a4f28d@nixpkgs.nixlore.dev>
-In-Reply-To: <127393@nixpkgs.nixlore.dev>
-References: <127393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc transition: add useful lua filter for pandoc
+Date: Fri, 18 Jun 2021 19:11:38 +0000
+Message-ID: <127394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127393/commits/fc2b15a4f28db9594b3d93e2b28124b5855b6cf1
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127394
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ad8bc531cca4305798bf5371509f4feaa7b134c1)
 ---
- pkgs/development/tools/symfony-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
-index eb12f9e1dcd7..6ff541b933c4 100644
---- a/pkgs/development/tools/symfony-cli/default.nix
-+++ b/pkgs/development/tools/symfony-cli/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "symfony-cli";
--  version = "4.25.2";
-+  version = "4.25.4";
- 
-   src = fetchurl {
-     url = "https://github.com/symfony/cli/releases/download/v${version}/symfony_linux_amd64.gz";
--    sha256 = "8bfa53c1479883e9b48d2e4e5d3f6f7a511df73d65fe5c7b07a4890ee2c75c7e";
-+    sha256 = "94ade97d79e6949022ac45e4f8f9c025a9e3efa54a1a891a086a24eb9a9765a7";
-   };
- 
-   dontBuild = true;
+GitHub: https://github.com/NixOS/nixpkgs/pull/127394
+base-commit: 28b1fb963080b12ecd6a067e6fba8c9bf8b01eb6
