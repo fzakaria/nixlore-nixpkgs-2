@@ -1,32 +1,41 @@
-From: "Cap Petschulat" <zfcd21@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Remove myself as maintainer
-Date: Fri, 18 Jun 2021 13:56:50 +0000
-Message-ID: <127353.patch.c7b0129b350b@nixpkgs.nixlore.dev>
-In-Reply-To: <127353@nixpkgs.nixlore.dev>
-References: <127353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rustc: 1.52.1 -> 1.53.0
+Date: Fri, 18 Jun 2021 13:57:26 +0000
+Message-ID: <127354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127353/commits/c7b0129b350bc3f232d11f53b15776778ba6124b
-X-GitHub-Login: cap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127354
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not a maintainer.
----
- .../networking/browsers/tor-browser-bundle-bin/default.nix      | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 09128301d6c8..7fbfccc38960 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -401,7 +401,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://www.torproject.org/";
-     changelog = "https://gitweb.torproject.org/builders/tor-browser-build.git/plain/projects/tor-browser/Bundle-Data/Docs/ChangeLog.txt?h=maint-${version}";
-     platforms = attrNames srcs;
--    maintainers = with maintainers; [ offline matejc thoughtpolice joachifm hax404 cap KarlJoad ];
-+    maintainers = with maintainers; [ offline matejc thoughtpolice joachifm hax404 KarlJoad ];
-     mainProgram = "tor-browser";
-     hydraPlatforms = [];
-     # MPL2.0+, GPL+, &c.  While it's not entirely clear whether
+All tests done, except building `fd` or x86_64-darwin and aarch64-linux.
+
+Could a Darwin user please help me out by doing
+
+    nix-build -A fd
+
+on this branch and letting me know if it builds?
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127354
+base-commit: ea28ef6cc7daa6eb4ddc454cdcd779558517ce3f
