@@ -1,40 +1,18 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] belle-sip: 4.5.14 -> 4.5.20
-Date: Fri, 18 Jun 2021 10:43:57 +0000
-Message-ID: <127337.patch.1ad243672215@nixpkgs.nixlore.dev>
-In-Reply-To: <127337@nixpkgs.nixlore.dev>
-References: <127337@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-20.09] chromium: 91.0.4472.106 -> 91.0.4472.114
+Date: Fri, 18 Jun 2021 10:48:19 +0000
+Message-ID: <127338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127337/commits/1ad2436722158dacc53b24af81f872f17c428c46
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127338
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/belle-sip/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+# Description
+Backport of #127334 to `release-20.09`.
 
-diff --git a/pkgs/development/libraries/belle-sip/default.nix b/pkgs/development/libraries/belle-sip/default.nix
-index 4032734416e4..9f93bff5213c 100644
---- a/pkgs/development/libraries/belle-sip/default.nix
-+++ b/pkgs/development/libraries/belle-sip/default.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "belle-sip";
--  version = "4.5.14";
-+  version = "4.5.20";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.linphone.org";
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     group = "BC";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256-L6dhgBJrzYgBuMNd2eMZJCqB/GIZjKipfn1SffxBFWw=";
-+    sha256 = "sha256-zp1UQXyc/nSUq4cHRwr9/zpsHAkMA+h4NwFJP1c75aM=";
-   };
- 
-   nativeBuildInputs = [ antlr3_4 cmake ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127338
+base-commit: dbec916819294d6252bf50dd2ddb0d6776ba9f0b
