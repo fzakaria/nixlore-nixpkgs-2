@@ -1,75 +1,42 @@
-From: =?utf-8?q?Na=C3=AFm_Favier?= <n@monade.li>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfce.thunar-media-tags-plugin: init at 0.3.0
-Date: Fri, 18 Jun 2021 00:52:59 +0000
-Message-ID: <127283.patch.5f555f58c189@nixpkgs.nixlore.dev>
-In-Reply-To: <127283@nixpkgs.nixlore.dev>
-References: <127283@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos-rebuild: fix --use-remote-sudo
+Date: Fri, 18 Jun 2021 00:55:13 +0000
+Message-ID: <127284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127283/commits/5f555f58c1896f4bad3306f8d44fea7373d1e377
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127284
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/xfce/default.nix                |  2 ++
- .../thunar-plugins/media-tags/default.nix     | 36 +++++++++++++++++++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/desktops/xfce/thunar-plugins/media-tags/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/desktops/xfce/default.nix b/pkgs/desktops/xfce/default.nix
-index 6ccd2a0c6124..c72d20b9d8f7 100644
---- a/pkgs/desktops/xfce/default.nix
-+++ b/pkgs/desktops/xfce/default.nix
-@@ -35,6 +35,8 @@ lib.makeScope pkgs.newScope (self: with self; {
- 
-   thunar-dropbox-plugin = callPackage ./thunar-plugins/dropbox { };
- 
-+  thunar-media-tags-plugin = callPackage ./thunar-plugins/media-tags { };
-+
-   tumbler = callPackage ./core/tumbler { };
- 
-   xfce4-panel = callPackage ./core/xfce4-panel { };
-diff --git a/pkgs/desktops/xfce/thunar-plugins/media-tags/default.nix b/pkgs/desktops/xfce/thunar-plugins/media-tags/default.nix
-new file mode 100644
-index 000000000000..0ae0c3523365
---- /dev/null
-+++ b/pkgs/desktops/xfce/thunar-plugins/media-tags/default.nix
-@@ -0,0 +1,36 @@
-+{ lib
-+, mkXfceDerivation
-+, gtk3
-+, thunar
-+, exo
-+, libxfce4util
-+, intltool
-+, gettext
-+, taglib
-+}:
-+
-+mkXfceDerivation {
-+  category = "thunar-plugins";
-+  pname = "thunar-media-tags-plugin";
-+  version = "0.3.0";
-+
-+  sha256 = "sha256-jtgcHH5U5GOvzDVUwPEreMtTdk5DT6sXvFPDbzbF684=";
-+
-+  nativeBuildInputs = [
-+    intltool
-+    gettext
-+  ];
-+
-+  buildInputs = [
-+    thunar
-+    exo
-+    gtk3
-+    libxfce4util
-+    taglib
-+  ];
-+
-+  meta = with lib; {
-+    description = "Thunar plugin providing tagging and renaming features for media files";
-+    maintainers = with maintainers; [ ncfavier ];
-+  };
-+}
+Currently fails with:
+
+  $ nixos-rebuild test --target-host myhost --use-remote-sudo
+  building Nix...
+  sudo: /run/current-system/sw/bin/sudo must be owned by uid 0 and have the setuid bit set
+
+It seems setting an explicit PATH in the ssh command overrides the
+remote setuid wrappers.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested `--use-remote-sudo` now works
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127284
+base-commit: 34d8d085cad24649e33bf0952d0af91213e32e9c
