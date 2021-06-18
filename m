@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] python3Packages.spyder-kernels: 1.10.2 -> 1.10.3
-Date: Fri, 18 Jun 2021 21:59:42 +0000
-Message-ID: <127419.patch.1bbfe52975ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] python3Packages.SQLAlchemy-i18n: 1.0.3 -> 1.1.0
+Date: Fri, 18 Jun 2021 21:59:43 +0000
+Message-ID: <127419.patch.02a62f8390bb@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/1bbfe52975edeb6e976e2456de72fca949af71b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/02a62f8390bb8a329500801fb0728776d882da1a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/spyder-kernels/default.nix | 4 ++--
+ pkgs/development/python-modules/sqlalchemy-i18n/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/spyder-kernels/default.nix b/pkgs/development/python-modules/spyder-kernels/default.nix
-index 410e1ad06163..fa29236563e4 100644
---- a/pkgs/development/python-modules/spyder-kernels/default.nix
-+++ b/pkgs/development/python-modules/spyder-kernels/default.nix
-@@ -3,11 +3,11 @@
+diff --git a/pkgs/development/python-modules/sqlalchemy-i18n/default.nix b/pkgs/development/python-modules/sqlalchemy-i18n/default.nix
+index 84be4587e66e..b3038c5d242e 100644
+--- a/pkgs/development/python-modules/sqlalchemy-i18n/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy-i18n/default.nix
+@@ -8,11 +8,11 @@
  
  buildPythonPackage rec {
-   pname = "spyder-kernels";
--  version = "1.10.2";
-+  version = "1.10.3";
+   pname = "SQLAlchemy-i18n";
+-  version = "1.0.3";
++  version = "1.1.0";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "a507397f5ff0426cff50f1b67996b191bdc8148583aa565f5dffd3d0111c0262";
-+    sha256 = "cecb0ca0115a42bab864c199a737c859a8534a510fc7edfa33dc42abcbb5287f";
+-    sha256 = "15xah8643p29kciz365ixs9pbsflj92pzr2d9anbdh2biyf4cka8";
++    sha256 = "de33376483a581ca14218d8f57a114466c5f72b674a95839b6c4564a6e67796f";
    };
  
    propagatedBuildInputs = [
