@@ -1,169 +1,36 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 21.1.2 -> 21.1.3
-Date: Fri, 18 Jun 2021 21:11:30 +0000
-Message-ID: <127407.c864276148@nixpkgs.nixlore.dev>
-In-Reply-To: <127407@nixpkgs.nixlore.dev>
-References: <127407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pydeconz: 79 -> 80
+Date: Fri, 18 Jun 2021 21:14:40 +0000
+Message-ID: <127415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127407#issuecomment-864276148
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127415
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127407` at 29fe5885 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 80
 
-  17 packages marked as broken and skipped:
+Change log: https://github.com/Kane610/deconz/releases/tag/v80
 
-- asymptote
-- electron_3
-- electron_4
-- electron_5
-- exodus
-- forge
-- gtkd
-- natron
-- plover.stable
-- qemu_xen
-- qemu_xen-light
-- qemu_xen_4_10
-- qemu_xen_4_10-light
-- rocm-opencl-icd
-- rocm-opencl-runtime
-- spotifywm
-- tilix
+###### Things done
 
-  768 packages skipped due to time constraints:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- adapta-gtk-theme
-- akira-unstable
-- almanah
-- alpine-make-vm-image
-- alttab
-- amtk
-- anbox
-- anki
-- ankisyncd
-- apostrophe
-- ...
-
-  17 packages built successfully:
-
-- blur-effect
-- egl-wayland
-- mesa
-- python38Packages.ewmh
-- python38Packages.xlib
-- python38Packages.xvfbwrapper
-- python39Packages.xlib
-- python39Packages.xvfbwrapper
-- virglrenderer
-- xf86_input_wacom
-- xorg.xf86inputevdev
-- xorg.xf86inputsynaptics
-- xorg.xf86videodummy
-- xorg.xinit
-- xorg.xorgserver
-- xvfb-run
-- xwayland
-
---------
-
-Result of `nixpkgs-review pr 127407` at ecbe6c12 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  9 packages marked as broken and skipped:
-
-- electron_3
-- electron_4
-- electron_5
-- linuxPackages_hardkernel_4_14.virtualbox
-- linuxPackages_hardkernel_latest.virtualbox
-- natron
-- obinskit
-- plover.stable
-- vdrPlugins.vaapidevice
-
-  950 packages skipped due to time constraints:
-
-- Sylk
-- _1password-gui
-- adapta-gtk-theme
-- akira-unstable
-- almanah
-- alpine-make-vm-image
-- altair
-- alttab
-- anbox
-- anki
-- ...
-
-  67 packages built successfully:
-
-- amtk
-- authy
-- azuredatastudio
-- bamf
-- blockbench-electron
-- blur-effect
-- clutter (gnome.clutter)
-- clutter-gst (gnome.clutter-gst)
-- clutter-gtk (gnome.clutter-gtk)
-- cogl (gnome.cogl)
-- egl-wayland
-- electron (electron_13)
-- electron_10
-- electron_11
-- electron_12
-- electron_6
-- electron_7
-- electron_8
-- electron_9
-- freetube
-- gjs (gnome.gjs)
-- gtksourceview (gnome.gtksourceview ,gtksourceview3 ,xfce.gtksourceview)
-- gtksourceview4 (gnome.gtksourceview4)
-- libchamplain (gnome.libchamplain)
-- libdazzle (gnome.libdazzle)
-- jitsi-meet-electron
-- libhandy
-- logseq
-- marp
-- mesa
-- nix-tour
-- pantheon.elementary-dock
-- pantheon.switchboard
-- pantheon.switchboard-plug-about
-- pantheon.switchboard-plug-applications
-- pantheon.switchboard-plug-bluetooth
-- pantheon.switchboard-plug-datetime
-- pantheon.switchboard-plug-display
-- pantheon.switchboard-plug-notifications
-- pantheon.switchboard-plug-printers
-- pantheon.switchboard-plug-sharing
-- postman
-- primusLib
-- python38Packages.ewmh
-- python38Packages.xlib
-- python38Packages.xvfbwrapper
-- python39Packages.xlib
-- python39Packages.xvfbwrapper
-- stretchly
-- super-productivity
-- sysprof
-- teleprompter
-- uivonim
-- vieb
-- virglrenderer
-- vscode
-- vscode-with-extensions
-- vscodium
-- xf86_input_wacom
-- xorg.xf86inputevdev
-- xorg.xf86inputlibinput
-- xorg.xf86inputsynaptics
-- xorg.xf86videodummy
-- xorg.xinit
-- xorg.xorgserver
-- xvfb-run
-- xwayland
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127415
+base-commit: e914a9aeb2ea8169b277c36326fecc3e2dd154c5
