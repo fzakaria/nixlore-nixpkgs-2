@@ -1,46 +1,61 @@
-From: "FliegendeWurst" <2012gdwu+github@posteo.de>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] tor-browser-bundle-bin: 10.0.16 -> 10.0.17
-Date: Fri, 18 Jun 2021 09:44:36 +0000
-Message-ID: <127330.patch.debf52168f6f@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] linuxPackages_4_4.v4l2loopback: fix build for 4.4 kernels
+Date: Fri, 18 Jun 2021 09:44:37 +0000
+Message-ID: <127330.patch.fe6ece008baa@nixpkgs.nixlore.dev>
 In-Reply-To: <127330@nixpkgs.nixlore.dev>
 References: <127330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/debf52168f6f839d386067805e940276a5c361d5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/fe6ece008baab21f10287a47d0b33feb35c8b32b
 X-GitHub-Login: jiphex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0fc1a3d0d89ce06992714c690449c45713af75a6)
+(cherry picked from commit 943d26cf3b3aa407c651395141b0a5bbf7043175)
 ---
- .../networking/browsers/tor-browser-bundle-bin/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/v4l2loopback/default.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-index 72b17400df30..09128301d6c8 100644
---- a/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-+++ b/pkgs/applications/networking/browsers/tor-browser-bundle-bin/default.nix
-@@ -88,19 +88,19 @@ let
-   fteLibPath = makeLibraryPath [ stdenv.cc.cc gmp ];
+diff --git a/pkgs/os-specific/linux/v4l2loopback/default.nix b/pkgs/os-specific/linux/v4l2loopback/default.nix
+index 73b2f5895115..53f37e805fa7 100644
+--- a/pkgs/os-specific/linux/v4l2loopback/default.nix
++++ b/pkgs/os-specific/linux/v4l2loopback/default.nix
+@@ -1,14 +1,14 @@
+ { lib, stdenv, fetchFromGitHub, kernel, kmod }:
  
-   # Upstream source
--  version = "10.0.16";
-+  version = "10.0.17";
+ stdenv.mkDerivation rec {
+-  name = "v4l2loopback-${version}-${kernel.version}";
+-  version = "0.12.5";
++  pname = "v4l2loopback";
++  version = "unstable-2020-04-22-${kernel.version}";
  
-   lang = "en-US";
- 
-   srcs = {
-     x86_64-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux64-${version}_${lang}.tar.xz";
--      sha256 = "07h2gd6cwwq17lrwjpfah1xvr8ny8700qvi971qacrr7ssicw2pw";
-+      sha256 = "13x38n1cvqmxjz0jf2fda8lx2k25szzmg7gvv08z3q5na7109m2m";
-     };
- 
-     i686-linux = fetchurl {
-       url = "https://dist.torproject.org/torbrowser/${version}/tor-browser-linux32-${version}_${lang}.tar.xz";
--      sha256 = "145kniiby5nnd0ll3v2gggzxz52bqbrdp72hvh96i8qnzi0fq25a";
-+      sha256 = "0f0ndwmzh732svwbcf1lbxlvdxw4i4d56w9xdl5fxd4n7ivqml1q";
-     };
+   src = fetchFromGitHub {
+     owner = "umlaeute";
+     repo = "v4l2loopback";
+-    rev = "v${version}";
+-    sha256 = "1qi4l6yam8nrlmc3zwkrz9vph0xsj1cgmkqci4652mbpbzigg7vn";
++    rev = "d26e624b4ead762d34152f9f825b3a51fb92fb9c";
++    sha256 = "sha256-OA45vmuVieoL7J83D3TD5qi3SBsiqi0kiQn4i1K6dVE=";
    };
- in
+ 
+   hardeningDisable = [ "format" "pic" ];
+@@ -20,6 +20,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   nativeBuildInputs = kernel.moduleBuildDependencies;
++
+   buildInputs = [ kmod ];
+ 
+   makeFlags = [
+@@ -30,8 +31,8 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "A kernel module to create V4L2 loopback devices";
+     homepage = "https://github.com/umlaeute/v4l2loopback";
+-    license = licenses.gpl2;
+-    maintainers = [ ];
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ fortuneteller2k ];
+     platforms = platforms.linux;
+   };
+ }
