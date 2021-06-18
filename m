@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bluez: 5.58 -> 5.59
-Date: Fri, 18 Jun 2021 16:50:25 +0000
-Message-ID: <127183.c864162506@nixpkgs.nixlore.dev>
-In-Reply-To: <127183@nixpkgs.nixlore.dev>
-References: <127183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] libvori: init at 210412
+Date: Fri, 18 Jun 2021 16:50:29 +0000
+Message-ID: <127373.rc654566450@nixpkgs.nixlore.dev>
+In-Reply-To: <127373.rc654563676@nixpkgs.nixlore.dev>
+References: <127373@nixpkgs.nixlore.dev> <127373.rc654563676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127183#issuecomment-864162506
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127373#discussion_r654566450
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry-picked, thank you!
+> diff --git a/pkgs/development/libraries/libvori/default.nix b/pkgs/development/libraries/libvori/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "libvori";
+> +  version = "210412";
+> +
+> +  nativeBuildInputs = [ cmake ];
+> +
+> +  # Original server is misconfigured and messes up the file compression.
+
+Nice, so this has been fixed recently. Changed it.
