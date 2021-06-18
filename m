@@ -1,91 +1,45 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pecan: apply the patch for SQLAlchemy 1.4.x
-Date: Fri, 18 Jun 2021 14:55:09 +0000
-Message-ID: <127362.c864097021@nixpkgs.nixlore.dev>
-In-Reply-To: <127362@nixpkgs.nixlore.dev>
-References: <127362@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/libvirtd: rename libvirtd group to libvirt
+Date: Fri, 18 Jun 2021 15:02:14 +0000
+Message-ID: <127364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127362#issuecomment-864097021
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127364
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127362` at 042e3ffd run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  5 packages skipped due to time constraints:
+Resolves #127356
 
-- bareos
-- ceph (ceph-dev)
-- ceph-client
-- libceph
-- qemu_full
+This change is in order to be consistent with the majority of other distros
 
-  3 packages built successfully:
+I haven't changed the `qemu-libvirtd` user & group yet as I wanted to check if we're going to rename it to `qemu-libvirt` or something else depending on what's more common in other distros.
 
-- python38Packages.WSME
-- python38Packages.pecan
-- python39Packages.pecan
+Also this the correct method for modifying groups? Can it keep the old ID or should it have a new one?
 
-  2 suggestions:
+I've put this against `staging-next-21.05` but LMK if that's the wrong branch.
 
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
+Also TODO: add release notes in `nixos/doc/manual/release-notes/rl-2111.section.md`
 
-Package is missing a license.
+###### Things done
 
-Near pkgs/development/python-modules/pecan/default.nix:62:3:
-```
-   |
-62 |   meta = with lib; {
-   |   ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/python-modules/pecan/default.nix:33:5:
-```
-   |
-33 |     (fetchpatch {
-   |     ^
-```
---------
-
-Result of `nixpkgs-review pr 127362` at 6bbf6571 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages skipped due to time constraints:
-
-- bareos
-- ceph (ceph-dev)
-- ceph-client
-- libceph
-- qemu_full
-- sambaFull (samba4Full)
-
-  3 packages built successfully:
-
-- python38Packages.WSME
-- python38Packages.pecan
-- python39Packages.pecan
-
-  2 suggestions:
-
-- warning: license-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/license-missing.md>
-
-Package is missing a license.
-
-Near pkgs/development/python-modules/pecan/default.nix:62:3:
-```
-   |
-62 |   meta = with lib; {
-   |   ^
-```
-- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
-
-Consider adding a comment explaining the purpose of this patch on the line preceeding.
-Near pkgs/development/python-modules/pecan/default.nix:33:5:
-```
-   |
-33 |     (fetchpatch {
-   |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127364
+base-commit: 181f012824881029e6eda521e7dbefb8f2071be4
