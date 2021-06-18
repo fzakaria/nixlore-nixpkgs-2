@@ -1,15 +1,42 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jasoncarr0" <jasoncarr0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-xdist: 2.2.1 -> 2.3.0
-Date: Fri, 18 Jun 2021 21:20:00 +0000
-Message-ID: <127247.closed.1624051200@nixpkgs.nixlore.dev>
-In-Reply-To: <127247@nixpkgs.nixlore.dev>
-References: <127247@nixpkgs.nixlore.dev>
+Subject: Re: unbound module: forward-zone generated incorrectly
+Date: Fri, 18 Jun 2021 21:24:16 +0000
+Message-ID: <127386.c864282413@nixpkgs.nixlore.dev>
+In-Reply-To: <127386@nixpkgs.nixlore.dev>
+References: <127386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127247
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127386#issuecomment-864282413
+X-GitHub-Login: jasoncarr0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ah, whoops that would have been a smart thing to share immediately :smile: 
+
+I've stripped out instead of commented some items which I ended up removing for debugging purposes. E.g. local-data is actually used for a pi-hole-esque blocklist
+```
+{
+  services.unbound = {
+    enable = true;
+    settings.server.access-control = [
+      "127.0.0.0/24 allow"
+      "192.168.0.0/24 allow"
+      "192.168.1.0/24 allow"
+    ];
+
+    settings.forward-zone = [{
+      name = ".";
+      forward-addr = [
+        "1.1.1.1@853#cloudflare-dns.com"
+      ];
+    }];
+    settings.domain-insecure = [ "\"lan\""];
+    settings.local-zone = [
+      "\"lan.\" static"
+    ];
+    settings.local-data = [
+    ];
+  };
+}
+```
