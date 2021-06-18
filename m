@@ -1,24 +1,15 @@
-From: "alsvartr" <alsvartr@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: plank: gsettings schema not installed
-Date: Fri, 18 Jun 2021 00:58:02 +0000
-Message-ID: <126212.c863654782@nixpkgs.nixlore.dev>
-In-Reply-To: <126212@nixpkgs.nixlore.dev>
-References: <126212@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [20.09] Staging
+Date: Fri, 18 Jun 2021 06:33:49 +0000
+Message-ID: <126555.merged.1623998029@nixpkgs.nixlore.dev>
+In-Reply-To: <126555@nixpkgs.nixlore.dev>
+References: <126555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126212#issuecomment-863654782
-X-GitHub-Login: alsvartr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126555
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another workaround:
-`services.xserver.desktopManager.gnome.sessionPath = [ pkgs.plank ];`
-But as stated in option description this is a last resort solution:
-
->  Note that this should be a last resort; patching the package is preferred
-
-So I think we need a patch for a derivation.
-
-And bamf service should be enabled for things like dash-to-plank extension:
-`services.bamf.enable = true;`
+Merged into release-20.09 as dbec916819294d6252bf50dd2ddb0d6776ba9f0b.
