@@ -1,15 +1,41 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bluejeans: Add update script and 2.21.3.2 -> 2.22.0.87
-Date: Fri, 18 Jun 2021 12:48:44 +0000
-Message-ID: <127335.c864013670@nixpkgs.nixlore.dev>
-In-Reply-To: <127335@nixpkgs.nixlore.dev>
-References: <127335@nixpkgs.nixlore.dev>
+Subject: gegl is broken on aarch64-linux
+Date: Fri, 18 Jun 2021 12:48:46 +0000
+Message-ID: <127347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127335#issuecomment-864013670
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127347
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I assume yes, it shows annoying popup on every app start 🤷🏻 Other than that it doesn't prevent people from using the app
+**Describe the bug**
+I get this:
+```
+/nix/store/ca148jcwpzjqyasyaqf9l81sndxwgbqn-binutils-2.35.1/bin/ld: gegl-path-smooth.o: undefined reference to symbol 'sqrt@@GLIBC_2.17'
+/nix/store/ca148jcwpzjqyasyaqf9l81sndxwgbqn-binutils-2.35.1/bin/ld: /nix/store/z34r7j0ni01ggc7y243114mdyag345xy-glibc-2.32-46/lib/libm.so.6: error adding symbols: DSO missing from command line
+```
+It can also be seen on hydra: <https://hydra.nixos.org/build/145681632>
+Last successful build: <https://hydra.nixos.org/build/86320261> (revision 0b0c67e5378ccc4f4eef3a7e88eb2acb1127d50f)
+First unsuccessful build: <https://hydra.nixos.org/build/86773566> (revision 5489e49ebb5cb9b973133fcd70d3196fb12acc0b)
+
+**To Reproduce**
+`nix-build '<nixpkgs>' -A gegl`
+
+**Expected behavior**
+It should build.
+
+**Notify maintainers**
+@jtojnar
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/127347
