@@ -1,37 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] python3Packages.xxhash: 2.0.0 -> 2.0.2
-Date: Fri, 18 Jun 2021 22:00:33 +0000
-Message-ID: <127419.patch.586a6633ad78@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] python3Packages.yq: 2.12.0 -> 2.12.2
+Date: Fri, 18 Jun 2021 22:00:34 +0000
+Message-ID: <127419.patch.418d7e6e2d80@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/586a6633ad788a3d2b8b35bc6e858ae4a2786cda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/418d7e6e2d800936dd93d897ada81737069acb26
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xxhash/default.nix | 4 ++--
+ pkgs/development/python-modules/yq/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xxhash/default.nix b/pkgs/development/python-modules/xxhash/default.nix
-index 08bcfcdacdee..df3c0c852696 100644
---- a/pkgs/development/python-modules/xxhash/default.nix
-+++ b/pkgs/development/python-modules/xxhash/default.nix
-@@ -4,12 +4,12 @@
- }:
+diff --git a/pkgs/development/python-modules/yq/default.nix b/pkgs/development/python-modules/yq/default.nix
+index 1dde1405bf6b..922276e38894 100644
+--- a/pkgs/development/python-modules/yq/default.nix
++++ b/pkgs/development/python-modules/yq/default.nix
+@@ -12,11 +12,11 @@
  
  buildPythonPackage rec {
--  version = "2.0.0";
-+  version = "2.0.2";
-   pname = "xxhash";
+   pname = "yq";
+-  version = "2.12.0";
++  version = "2.12.2";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "58ca818554c1476fa1456f6cd4b87002e2294f09baf0f81e5a2a4968e62c423c";
-+    sha256 = "b7bead8cf6210eadf9cecf356e17af794f57c0939a3d420a00d87ea652f87b49";
+-    sha256 = "sha256-HSrUA1BNMGtSWLhsaY+YVtetWLe7F6K4dWkaanuMTCA=";
++    sha256 = "2f156d0724b61487ac8752ed4eaa702a5737b804d5afa46fa55866951cd106d2";
    };
  
-   meta = with lib; {
+   patches = [
