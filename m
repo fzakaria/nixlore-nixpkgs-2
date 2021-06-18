@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "sugar700" <sugar700@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Hydra failure] attribute 'elkPackages' missing, at /build/source/pkgs/tools/misc/logstash/6.x.nix:58:30
-Date: Fri, 18 Jun 2021 12:06:38 +0000
-Message-ID: <127274.c863990001@nixpkgs.nixlore.dev>
-In-Reply-To: <127274@nixpkgs.nixlore.dev>
-References: <127274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] testssl: 3.0.4 -> 3.0.5
+Date: Fri, 18 Jun 2021 12:09:41 +0000
+Message-ID: <127336.c863991706@nixpkgs.nixlore.dev>
+In-Reply-To: <127336@nixpkgs.nixlore.dev>
+References: <127336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127274#issuecomment-863990001
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127336#issuecomment-863991706
+X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@blaggacao maybe you have some insight?
+> Could you please update to the license while you are on it? Thanks
+> 
+> Looks like `gpl2Only`.
+
+Done.
