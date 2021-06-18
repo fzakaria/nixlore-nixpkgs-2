@@ -1,15 +1,34 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "lrworth" <lrworth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Package.numpy: enable tests on pypy
-Date: Fri, 18 Jun 2021 22:57:16 +0000
-Message-ID: <127071.merged.1624057036@nixpkgs.nixlore.dev>
-In-Reply-To: <127071@nixpkgs.nixlore.dev>
-References: <127071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] programmer-calculator: init at 2.1
+Date: Fri, 18 Jun 2021 22:59:53 +0000
+Message-ID: <127355.c864310105@nixpkgs.nixlore.dev>
+In-Reply-To: <127355@nixpkgs.nixlore.dev>
+References: <127355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127071
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127355#issuecomment-864310105
+X-GitHub-Login: lrworth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-unstable as 4274fbc2930e8295384c651ff2cc1e1788c60e74.
+Build fails on macOS:
+
+```
+building '/nix/store/4ysqcig9hv69z232hslhw0cxjhsk4ljg-programmer-calculator-2.1.drv'...
+unpacking sources
+unpacking source archive /nix/store/wlwlah3xxfhwbm76sjzdm0r5hf29rk53-source
+source root is source
+patching sources
+configuring
+no configure script, doing nothing
+building
+build flags: SHELL=/nix/store/xxfxh4npdlp0w5winp2f17ji1yxdivn3-bash-4.4-p23/bin/bash
+gcc -Wall -Wextra -g -Werror=missing-declarations -Werror=redundant-decls -Iinclude -c src/draw.c -o src/draw.o
+/nix/store/xxfxh4npdlp0w5winp2f17ji1yxdivn3-bash-4.4-p23/bin/bash: gcc: command not found
+make: *** [Makefile:41: src/draw.o] Error 127
+builder for '/nix/store/4ysqcig9hv69z232hslhw0cxjhsk4ljg-programmer-calculator-2.1.drv' failed with exit code 2
+error: build of '/nix/store/4ysqcig9hv69z232hslhw0cxjhsk4ljg-programmer-calculator-2.1.drv' failed
+```
+
+Adding ~`ghc`~ `gcc` to the `buildInputs` fixes it for me.
