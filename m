@@ -1,27 +1,21 @@
-From: "cjab" <cjab@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] programmer-calculator: init at 2.1
-Date: Fri, 18 Jun 2021 18:59:20 +0000
-Message-ID: <127355.rc654627078@nixpkgs.nixlore.dev>
-In-Reply-To: <127355.rc654537325@nixpkgs.nixlore.dev>
-References: <127355@nixpkgs.nixlore.dev> <127355.rc654537325@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pandoc: add useful patch for nixos manual transformation to CommonMark
+Date: Fri, 18 Jun 2021 19:09:40 +0000
+Message-ID: <127391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127355#discussion_r654627078
-X-GitHub-Login: cjab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127391
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/science/math/programmer-calculator/default.nix b/pkgs/applications/science/math/programmer-calculator/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "A terminal calculator for programmers";
-> +    longDescription = ''
-> +      Terminal calculator made for programmers working with multiple number
-> +      representations, sizes, and overall close to the bits
-> +    '';
-> +    homepage = "http://alt-romes.github.io/programmer-calculator";
+see: https://github.com/jgm/pandoc/pull/7389
 
-Good catch, fixed. Thank you!
+for full details.
+
+@jtojnar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127391
+base-commit: 9398b5f08e6de26da44872c403ed0297f68dab15
