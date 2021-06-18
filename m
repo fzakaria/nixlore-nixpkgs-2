@@ -1,33 +1,27 @@
-From: "Ebrahim" <30749142+DearRude@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/data/fonts/vazir-code-font/default.nix
-Date: Fri, 18 Jun 2021 00:10:51 +0000
-Message-ID: <127276.patch.8e22d687292f@nixpkgs.nixlore.dev>
-In-Reply-To: <127276@nixpkgs.nixlore.dev>
-References: <127276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] drogon: init at 1.6.0
+Date: Fri, 18 Jun 2021 00:12:08 +0000
+Message-ID: <127117.rc654060690@nixpkgs.nixlore.dev>
+In-Reply-To: <127117.rc653166147@nixpkgs.nixlore.dev>
+References: <127117@nixpkgs.nixlore.dev> <127117.rc653166147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127276/commits/8e22d687292f7747410ae2a7eade590ba963e818
-X-GitHub-Login: DearRude
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127117#discussion_r654060690
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/data/fonts/vazir-code-font/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/drogon/no_cmake_test.patch b/pkgs/development/libraries/drogon/no_cmake_test.patch
+> @@ -0,0 +1,42 @@
+> [...]
+> +-  if [ ! -f "Debug\drogon_test.exe" ]; then
+> +-      echo "Failed to build drogon_test"
+> +-      exit -1
+> +-  fi
+> +-fi
+> +-
+> + cd ../../
+> + rm -rf drogon_test
 
-diff --git a/pkgs/data/fonts/vazir-code-font/default.nix b/pkgs/data/fonts/vazir-code-font/default.nix
-index d1a3e9b2159b..6702fd1b0220 100644
---- a/pkgs/data/fonts/vazir-code-font/default.nix
-+++ b/pkgs/data/fonts/vazir-code-font/default.nix
-@@ -18,8 +18,7 @@ in fetchFromGitHub {
- 
-   meta = with lib; {
-     homepage = "https://github.com/rastikerdar/vazir-code-font";
--    description =
--      "A Persian (farsi) Monospaced Font for coding - فونت (قلم) فارسی وزیرکد برای کد نویسی ";
-+    description = "A Persian (farsi) Monospaced Font for coding";
-     license = licenses.publicDomain;
-     platforms = platforms.all;
-     maintainers = [ maintainers.dearrude ];
+do you mind commenting  (in the nix expression) the intent of the patch?
