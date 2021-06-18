@@ -1,33 +1,36 @@
-From: "kidonng" <kidonng@users.noreply.github.com>
+From: "Kid" <kidonng@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] less: 563 -> 581.2
-Date: Fri, 18 Jun 2021 02:41:44 +0000
-Message-ID: <127289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] less: 563 -> 581.2
+Date: Fri, 18 Jun 2021 02:41:45 +0000
+Message-ID: <127289.patch.a44dc82008c5@nixpkgs.nixlore.dev>
+In-Reply-To: <127289@nixpkgs.nixlore.dev>
+References: <127289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127289/commits/a44dc82008c5b7d667e80fb412f448297045d73d
 X-GitHub-Login: kidonng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127289
-base-commit: ea12a8ea1742389348950c77e75097320bd9d2dd
+ pkgs/tools/misc/less/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/less/default.nix b/pkgs/tools/misc/less/default.nix
+index 157fc6607b07..a27a9892befc 100644
+--- a/pkgs/tools/misc/less/default.nix
++++ b/pkgs/tools/misc/less/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "less";
+-  version = "563";
++  version = "581.2";
+ 
+   src = fetchurl {
+     url = "http://www.greenwoodsoftware.com/${pname}/${pname}-${version}.tar.gz";
+-    sha256 = "16lsvk88vwjwp5ax1wnll44wxwnzs8lb2fn90xx2si64kwmnsnyf";
++    sha256 = "0fyqslvrasv19qjvqrwfwz2n7mnm93y61x9bcx09ga90mxyb8d6f";
+   };
+ 
+   configureFlags = [ "--sysconfdir=/etc" ] # Look for ‘sysless’ in /etc.
