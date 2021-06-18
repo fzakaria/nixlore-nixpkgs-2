@@ -1,36 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] python3Packages.tern: 2.5.0 -> 2.6.1
-Date: Fri, 18 Jun 2021 21:59:53 +0000
-Message-ID: <127419.patch.597f8ddfa363@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] python3Packages.testpath: 0.4.4 -> 0.5.0
+Date: Fri, 18 Jun 2021 21:59:54 +0000
+Message-ID: <127419.patch.f00f4ed64563@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/597f8ddfa363a13ea57e86a04779e2b1ebe3ed89
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/f00f4ed64563366b7060fccbb0454944fbba47d3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tern/default.nix | 4 ++--
+ pkgs/development/python-modules/testpath/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tern/default.nix b/pkgs/development/python-modules/tern/default.nix
-index 7eb889c873a8..e00e06561f02 100644
---- a/pkgs/development/python-modules/tern/default.nix
-+++ b/pkgs/development/python-modules/tern/default.nix
-@@ -15,11 +15,11 @@
- }:
+diff --git a/pkgs/development/python-modules/testpath/default.nix b/pkgs/development/python-modules/testpath/default.nix
+index c95bd0c78b66..14528f21edfe 100644
+--- a/pkgs/development/python-modules/testpath/default.nix
++++ b/pkgs/development/python-modules/testpath/default.nix
+@@ -5,12 +5,12 @@
+ 
  buildPythonPackage rec {
-   pname = "tern";
--  version = "2.5.0";
-+  version = "2.6.1";
+   pname = "testpath";
+-  version = "0.4.4";
++  version = "0.5.0";
+   format = "wheel";
  
    src = fetchPypi {
-     inherit pname version;
--    sha256 = "606c62944991b2cbcccf3f5353be693305d6d7d318c3865b9ecca49dbeab2727";
-+    sha256 = "749c18ef493ebe3ac28624b2b26c6e38f77de2afd6a6579d2c92393d8fbdbd46";
+     inherit pname version format;
+-    sha256 = "bfcf9411ef4bf3db7579063e0546938b1edda3d69f4e1fb8756991f5951f85d4";
++    sha256 = "8044f9a0bab6567fc644a3593164e872543bb44225b0e24846e2c89237937589";
    };
  
-   patches = [
+   meta = with lib; {
