@@ -1,34 +1,38 @@
-From: "jojosch" <jojosch@users.noreply.github.com>
+From: "Johannes Schleifenbaum" <johannes@js-webcoding.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] jellyfin: 10.7.5 -> 10.7.6
-Date: Fri, 18 Jun 2021 07:04:07 +0000
-Message-ID: <127312@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] jellyfin: 10.7.5 -> 10.7.6
+Date: Fri, 18 Jun 2021 07:04:08 +0000
+Message-ID: <127312.patch.a92543a4dc30@nixpkgs.nixlore.dev>
+In-Reply-To: <127312@nixpkgs.nixlore.dev>
+References: <127312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127312
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127312/commits/a92543a4dc30a205e173ef9acbfd6f5844d85b1a
 X-GitHub-Login: jojosch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest release https://github.com/jellyfin/jellyfin/releases/tag/v10.7.6
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127312
-base-commit: eea216fede56d1410a9f416afd4829216d9bed9f
+ pkgs/servers/jellyfin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/jellyfin/default.nix b/pkgs/servers/jellyfin/default.nix
+index 636a1b6d02a0..8164330c5566 100644
+--- a/pkgs/servers/jellyfin/default.nix
++++ b/pkgs/servers/jellyfin/default.nix
+@@ -41,13 +41,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "jellyfin";
+-  version = "10.7.5"; # ensure that jellyfin-web has matching version
++  version = "10.7.6"; # ensure that jellyfin-web has matching version
+ 
+   src = fetchFromGitHub {
+     owner = "jellyfin";
+     repo = "jellyfin";
+     rev = "v${version}";
+-    sha256 = "DlbNZpomNki9zrfG0C7He0Xrq79vx4Rn8ixpekvk34E=";
++    sha256 = "3wXB9HrOaLgHJjWpwPWVtcy8xcYBgZoE29hWqf1On2Q=";
+   };
+ 
+   nativeBuildInputs = [
