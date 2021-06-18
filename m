@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] Small port type changes
-Date: Fri, 18 Jun 2021 18:20:26 +0000
-Message-ID: <127370.merged.1624040426@nixpkgs.nixlore.dev>
-In-Reply-To: <127370@nixpkgs.nixlore.dev>
-References: <127370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana: 8.0.2 -> 8.0.3
+Date: Fri, 18 Jun 2021 18:21:45 +0000
+Message-ID: <127376.rc654610312@nixpkgs.nixlore.dev>
+In-Reply-To: <127376.rc654608341@nixpkgs.nixlore.dev>
+References: <127376@nixpkgs.nixlore.dev> <127376.rc654608341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127370
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127376#discussion_r654610312
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4c960dfc28bed5c1bfb03eb769108666697f4257.
+> diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
+> @@ -2,33 +2,24 @@
+> [...]
+> +    sha256 = "sha256-2x0FhKinrXAFenJcUDh4Q3RJNBrqixKBNZT7BZNNOj8=";
+>    };
+>  
+>    vendorSha256 = "sha256-x7sSVIim/TOhMTbnRK/fpgxiSRSO8KwGILTE2i1gU3U=";
+>  
+> -  patches = [
+> -    # https://github.com/grafana/grafana/pull/35635 (fixes declarative plugins for us)
+> -    (fetchpatch {
+
+@SuperSandro2000 done
