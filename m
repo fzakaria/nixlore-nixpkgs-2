@@ -1,37 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] python3Packages.vivisect: 0.1.0 -> 0.2.1
-Date: Fri, 18 Jun 2021 22:00:23 +0000
-Message-ID: <127419.patch.7fec53e6fa1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python3Packages.vowpalwabbit: 8.9.0 -> 8.10.2
+Date: Fri, 18 Jun 2021 22:00:24 +0000
+Message-ID: <127419.patch.aaae72bf6bec@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/7fec53e6fa1a1662cfe01bb32b93e02af8459007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/aaae72bf6becc2e5fb12794f3dd46829c2622afa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vivisect/default.nix | 4 ++--
+ pkgs/development/python-modules/vowpalwabbit/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vivisect/default.nix b/pkgs/development/python-modules/vivisect/default.nix
-index 0d86f2ffbd99..43e54bda9d6c 100644
---- a/pkgs/development/python-modules/vivisect/default.nix
-+++ b/pkgs/development/python-modules/vivisect/default.nix
-@@ -10,12 +10,12 @@
- }:
- buildPythonPackage rec {
-   pname = "vivisect";
--  version = "0.1.0";
-+  version = "0.2.1";
-   disabled = isPy3k;
+diff --git a/pkgs/development/python-modules/vowpalwabbit/default.nix b/pkgs/development/python-modules/vowpalwabbit/default.nix
+index c48221132043..0a75600bb0f0 100644
+--- a/pkgs/development/python-modules/vowpalwabbit/default.nix
++++ b/pkgs/development/python-modules/vowpalwabbit/default.nix
+@@ -15,11 +15,11 @@
  
-   src = fetchPypi {
+ buildPythonPackage rec {
+   pname = "vowpalwabbit";
+-  version = "8.9.0";
++  version = "8.10.2";
+ 
+   src = fetchPypi{
      inherit pname version;
--    sha256 = "ed5e8c24684841d30dc7b41f2bee87c0198816a453417ae2e130b7845ccb2629";
-+    sha256 = "8fc4d2097a1d0d8d97aa8c540984cb52432df759f04f2281a21a4e1b7d1a95a7";
+-    sha256 = "37fb7a400f3a7923a04df9921b3eef1bbe96117424ef083dcfed0e4eea77fa08";
++    sha256 = "e9f7d525a6e88ebff41406409a5c31f79bb008f524fc63a61dc74bac6a1ac887";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
