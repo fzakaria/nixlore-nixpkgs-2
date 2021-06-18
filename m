@@ -1,15 +1,17 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Zimmi48" <Zimmi48@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lnd: 0.12.1-beta -> 0.13.0-beta
-Date: Fri, 18 Jun 2021 08:23:58 +0000
-Message-ID: <127269.merged.1624004638@nixpkgs.nixlore.dev>
-In-Reply-To: <127269@nixpkgs.nixlore.dev>
-References: <127269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.VST: 2.7.1 -> 2.8
+Date: Fri, 18 Jun 2021 08:24:00 +0000
+Message-ID: <127079.r687157101@nixpkgs.nixlore.dev>
+In-Reply-To: <127079@nixpkgs.nixlore.dev>
+References: <127079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127269
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127079#pullrequestreview-687157101
+X-GitHub-Login: Zimmi48
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5738cb7b5f9fda1f906eda8a1f601a1a3c9c38ca.
+Approved.
+
+Reviewed-by: Zimmi48 <Zimmi48@users.noreply.github.com>
