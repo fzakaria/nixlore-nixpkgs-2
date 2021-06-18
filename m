@@ -1,34 +1,37 @@
-From: "lrworth" <lrworth@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] programmer-calculator: init at 2.1
-Date: Fri, 18 Jun 2021 22:59:53 +0000
-Message-ID: <127355.c864310105@nixpkgs.nixlore.dev>
-In-Reply-To: <127355@nixpkgs.nixlore.dev>
-References: <127355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] doc/python: explain bulk package set updates
+Date: Fri, 18 Jun 2021 23:17:29 +0000
+Message-ID: <127427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127355#issuecomment-864310105
-X-GitHub-Login: lrworth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127427
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build fails on macOS:
+###### Motivation for this change
 
-```
-building '/nix/store/4ysqcig9hv69z232hslhw0cxjhsk4ljg-programmer-calculator-2.1.drv'...
-unpacking sources
-unpacking source archive /nix/store/wlwlah3xxfhwbm76sjzdm0r5hf29rk53-source
-source root is source
-patching sources
-configuring
-no configure script, doing nothing
-building
-build flags: SHELL=/nix/store/xxfxh4npdlp0w5winp2f17ji1yxdivn3-bash-4.4-p23/bin/bash
-gcc -Wall -Wextra -g -Werror=missing-declarations -Werror=redundant-decls -Iinclude -c src/draw.c -o src/draw.o
-/nix/store/xxfxh4npdlp0w5winp2f17ji1yxdivn3-bash-4.4-p23/bin/bash: gcc: command not found
-make: *** [Makefile:41: src/draw.o] Error 127
-builder for '/nix/store/4ysqcig9hv69z232hslhw0cxjhsk4ljg-programmer-calculator-2.1.drv' failed with exit code 2
-error: build of '/nix/store/4ysqcig9hv69z232hslhw0cxjhsk4ljg-programmer-calculator-2.1.drv' failed
-```
+Doing #127419 and we tought documentation it would be good.
 
-Adding ~`ghc`~ `gcc` to the `buildInputs` fixes it for me.
+In addition to broken english I bring you: uninspired english. Bite me!
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127427
+base-commit: 01c81e1a3bc16874f3d121b108cc1a998efb5831
