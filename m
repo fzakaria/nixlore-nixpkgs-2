@@ -1,36 +1,72 @@
-From: "LeUlukai" <le.ulukai@protonmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] super-productivity: 7.0.3 -> 7.2.1
-Date: Fri, 18 Jun 2021 09:14:50 +0000
-Message-ID: <127327.patch.95697c60dd5c@nixpkgs.nixlore.dev>
-In-Reply-To: <127327@nixpkgs.nixlore.dev>
-References: <127327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.21.1 -> 1.21.2
+Date: Fri, 18 Jun 2021 09:22:25 +0000
+Message-ID: <127321.c863895533@nixpkgs.nixlore.dev>
+In-Reply-To: <127321@nixpkgs.nixlore.dev>
+References: <127321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127327/commits/95697c60dd5c9a977f86dda8e6610b79a08eefb7
-X-GitHub-Login: LeUlukai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127321#issuecomment-863895533
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/super-productivity/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 127321` at 9fb4ba96 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/office/super-productivity/default.nix b/pkgs/applications/office/super-productivity/default.nix
-index fda81a0357c3..7cb9a9b7e992 100644
---- a/pkgs/applications/office/super-productivity/default.nix
-+++ b/pkgs/applications/office/super-productivity/default.nix
-@@ -5,11 +5,11 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "super-productivity";
--  version = "7.0.3";
-+  version = "7.2.1";
- 
-   src = fetchurl {
-     url = "https://github.com/johannesjo/super-productivity/releases/download/v${version}/superProductivity-${version}.AppImage";
--    sha256 = "d1f75060afa6acc4e095dd2b62ae554b896b5d041ac483bd4c4525e14cfd9fff";
-+    sha256 = "93eeb56fe923c48a9384cde0633e98a9d9dc5c0869fce63b9724ff74bb400049";
-     name = "${pname}-${version}.AppImage";
-   };
- 
+  2 packages built successfully:
+
+- kubectl
+- kubernetes
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/cluster/kubernetes/default.nix:36:15:
+```
+   |
+36 |   patches = [ ./fixup-addonmanager-lib-path.patch ];
+   |               ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/networking/cluster/kubernetes/default.nix:61:3:
+```
+   |
+61 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 127321` at 9fb4ba96 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- kubectl
+- kubernetes
+
+  2 suggestions:
+
+- warning: missing-patch-comment <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-patch-comment.md>
+
+Consider adding a comment explaining the purpose of this patch on the line preceeding.
+Near pkgs/applications/networking/cluster/kubernetes/default.nix:36:15:
+```
+   |
+36 |   patches = [ ./fixup-addonmanager-lib-path.patch ];
+   |               ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/applications/networking/cluster/kubernetes/default.nix:61:3:
+```
+   |
+61 |   installPhase = ''
+   |   ^
+```
