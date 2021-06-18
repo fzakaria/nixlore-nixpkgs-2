@@ -1,17 +1,17 @@
-From: "bolasblack" <bolasblack@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asdf-vm: init at 0.8.1
-Date: Fri, 18 Jun 2021 14:44:35 +0000
-Message-ID: <124495.c864090427@nixpkgs.nixlore.dev>
-In-Reply-To: <124495@nixpkgs.nixlore.dev>
-References: <124495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cpython: enable conservative performance improvement that doesn't harm reproducibility
+Date: Fri, 18 Jun 2021 16:35:01 +0000
+Message-ID: <124416.c864155354@nixpkgs.nixlore.dev>
+In-Reply-To: <124416@nixpkgs.nixlore.dev>
+References: <124416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124495#issuecomment-864090427
-X-GitHub-Login: bolasblack
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124416#issuecomment-864155354
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @SuperSandro2000, it's still not out-of-the-box in nix-shell (need `source $out/etc/profile.d/asdf-prepare.sh`), I really have no way :(
+That produces /nix/store/pd1r11g83h8axp7fkv6yhbq1m9ibs1dh-python3-3.8.9 everytime for me.
 
-But I think it's ok now in normal install process
+So I those options are reproducible on at least those two platforms.
