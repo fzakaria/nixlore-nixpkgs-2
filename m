@@ -1,38 +1,40 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python3Packages.dash: 1.19.0 -> 1.20.0
-Date: Fri, 18 Jun 2021 22:01:08 +0000
-Message-ID: <127419.patch.549c56aceb3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] python3Packages.deezer-python: 2.2.2 -> 2.2.4
+Date: Fri, 18 Jun 2021 22:01:09 +0000
+Message-ID: <127419.patch.09db11d70663@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/549c56aceb3d0a5551a5f7f59ef728fa592a9d8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/09db11d7066318ed3e8a7768a27e7824264f5c65
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/dash/default.nix | 4 ++--
+ pkgs/development/python-modules/deezer-python/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dash/default.nix b/pkgs/development/python-modules/dash/default.nix
-index 89ff61f6c5e9..c9b259b0732b 100644
---- a/pkgs/development/python-modules/dash/default.nix
-+++ b/pkgs/development/python-modules/dash/default.nix
-@@ -16,13 +16,13 @@
+diff --git a/pkgs/development/python-modules/deezer-python/default.nix b/pkgs/development/python-modules/deezer-python/default.nix
+index cff9a666691d..cd24ae0fd3e9 100644
+--- a/pkgs/development/python-modules/deezer-python/default.nix
++++ b/pkgs/development/python-modules/deezer-python/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "dash";
--  version = "1.19.0";
-+  version = "1.20.0";
+   pname = "deezer-python";
+-  version = "2.2.2";
++  version = "2.2.4";
+   disabled = pythonOlder "3.6";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "plotly";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+     owner = "browniebroke";
      repo = pname;
      rev = "v${version}";
--    sha256 = "067ipkp186h26j7whfid8hjf6cwjmw2b5jp6fvvg280j7q9bjsa9";
-+    sha256 = "1205xwi0w33g3c8gcba50fjj38dzgn7nhfk5w186kd6dwmvz02yg";
+-    sha256 = "1l8l4lxlqsj921gk1mxcilp11jx31addiyd9pk604aldgqma709y";
++    sha256 = "11gqmyf350256gbppak2qv20lg2bmszand4kmks93wphq5yp2iiy";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
