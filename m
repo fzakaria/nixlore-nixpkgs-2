@@ -1,15 +1,15 @@
-From: "NeQuissimus" <NeQuissimus@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jenkins: Create the `jenkins-cli` command
-Date: Tue, 15 Jun 2021 17:05:42 +0000
-Message-ID: <121841.c861673838@nixpkgs.nixlore.dev>
-In-Reply-To: <121841@nixpkgs.nixlore.dev>
-References: <121841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonRemoveTestsDirHook: also remove /test
+Date: Fri, 18 Jun 2021 21:19:29 +0000
+Message-ID: <121858.c864280734@nixpkgs.nixlore.dev>
+In-Reply-To: <121858@nixpkgs.nixlore.dev>
+References: <121858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121841#issuecomment-861673838
-X-GitHub-Login: NeQuissimus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121858#issuecomment-864280734
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you add a CLI interaction to the NixOS test?
+Merged into my local working tree for python-unstable. Thank you.
