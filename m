@@ -1,30 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: test epson component
-Date: Fri, 18 Jun 2021 14:06:07 +0000
-Message-ID: <127358.patch.e60c5875ed72@nixpkgs.nixlore.dev>
-In-Reply-To: <127358@nixpkgs.nixlore.dev>
-References: <127358@nixpkgs.nixlore.dev>
+Subject: Re: Should the `libvirtd` group actually be `libvirt` ?
+Date: Fri, 18 Jun 2021 14:06:33 +0000
+Message-ID: <127356.c864064644@nixpkgs.nixlore.dev>
+In-Reply-To: <127356@nixpkgs.nixlore.dev>
+References: <127356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127358/commits/e60c5875ed721324e63f812029baaaa507d3a0e7
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127356#issuecomment-864064644
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+I just pinged some people who've made a couple commits to the libvirt module "recently"
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 04a2aed97de5..9ca3919fb3b9 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -372,6 +372,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "emonitor"
-     "emulated_hue"
-     "enphase_envoy"
-+    "epson"
-     "esphome"
-     "everlights"
-     "ezviz"
+If you know of someone better to ping I'm all ears :slightly_smiling_face:
