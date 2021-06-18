@@ -1,21 +1,24 @@
-From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
+From: "alsvartr" <alsvartr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/btrfs: handle new checksum types in initrd
-Date: Thu, 17 Jun 2021 23:59:01 +0000
-Message-ID: <126158.c863634038@nixpkgs.nixlore.dev>
-In-Reply-To: <126158@nixpkgs.nixlore.dev>
-References: <126158@nixpkgs.nixlore.dev>
+Subject: Re: plank: gsettings schema not installed
+Date: Fri, 18 Jun 2021 00:58:02 +0000
+Message-ID: <126212.c863654782@nixpkgs.nixlore.dev>
+In-Reply-To: <126212@nixpkgs.nixlore.dev>
+References: <126212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126158#issuecomment-863634038
-X-GitHub-Login: marvin-mk2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126212#issuecomment-863654782
+X-GitHub-Login: alsvartr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Reminder: Please review!**
+Another workaround:
+`services.xserver.desktopManager.gnome.sessionPath = [ pkgs.plank ];`
+But as stated in option description this is a last resort solution:
 
-This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+>  Note that this should be a last resort; patching the package is preferred
 
----
+So I think we need a patch for a derivation.
 
-Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
+And bamf service should be enabled for things like dash-to-plank extension:
+`services.bamf.enable = true;`
