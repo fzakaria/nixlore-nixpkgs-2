@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fileSystems: strip trailing slash of mountPoints
-Date: Wed, 16 Jun 2021 01:35:28 +0000
-Message-ID: <95308.c861942345@nixpkgs.nixlore.dev>
-In-Reply-To: <95308@nixpkgs.nixlore.dev>
-References: <95308@nixpkgs.nixlore.dev>
+Subject: Re: Remove broken python packages
+Date: Fri, 18 Jun 2021 21:44:23 +0000
+Message-ID: <95265.c864289225@nixpkgs.nixlore.dev>
+In-Reply-To: <95265@nixpkgs.nixlore.dev>
+References: <95265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/95308#issuecomment-861942345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/95265#issuecomment-864289225
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
