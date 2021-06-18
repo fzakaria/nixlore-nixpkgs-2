@@ -1,37 +1,41 @@
-From: "eduardosm" <eduardosm@users.noreply.github.com>
+From: =?utf-8?q?Eduardo_S=C3=A1nchez_Mu=C3=B1oz?= <esm@eduardosm.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] gnomeExtensions.dash-to-panel: 40 -> 43
-Date: Fri, 18 Jun 2021 18:35:54 +0000
-Message-ID: <127388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions.dash-to-panel: 40 -> 43
+Date: Fri, 18 Jun 2021 18:35:55 +0000
+Message-ID: <127388.patch.e9194c796f03@nixpkgs.nixlore.dev>
+In-Reply-To: <127388@nixpkgs.nixlore.dev>
+References: <127388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127388/commits/e9194c796f033626fa9ae43c2d2d66768f20186b
 X-GitHub-Login: eduardosm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Backport of https://github.com/NixOS/nixpkgs/pull/127350.
-
 Supports GNOME 40
 
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+(cherry picked from commit 49ad3f7a530cdc30c16cd85e02874c00a0876fe5)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127388
-base-commit: c40c611ff9e58a73c2cc277a047117d84082ec8d
+ pkgs/desktops/gnome/extensions/dash-to-panel/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/gnome/extensions/dash-to-panel/default.nix b/pkgs/desktops/gnome/extensions/dash-to-panel/default.nix
+index 440b8d76b171..728f341589d8 100644
+--- a/pkgs/desktops/gnome/extensions/dash-to-panel/default.nix
++++ b/pkgs/desktops/gnome/extensions/dash-to-panel/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnome-shell-extension-dash-to-panel";
+-  version = "40";
++  version = "43";
+ 
+   src = fetchFromGitHub {
+     owner = "home-sweet-gnome";
+     repo = "dash-to-panel";
+     rev = "v${version}";
+-    sha256 = "07jq8d16nn62ikis896nyfn3q02f5srj754fmiblhz472q4ljc3p";
++    sha256 = "08n6lwcj943p0vzi2vif7j3nza6xg5z1yka68vwc34ia9ys352m7";
+   };
+ 
+   buildInputs = [
