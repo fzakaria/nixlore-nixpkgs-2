@@ -1,73 +1,67 @@
-From: "Chad Jablonski" <chad@jablonski.xyz>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] programmer-calculator: init at 2.1
-Date: Fri, 18 Jun 2021 14:01:31 +0000
-Message-ID: <127355.patch.11b44aaa1153@nixpkgs.nixlore.dev>
-In-Reply-To: <127355@nixpkgs.nixlore.dev>
-References: <127355@nixpkgs.nixlore.dev>
+Subject: Should the `libvirtd` group actually be `libvirt` ?
+Date: Fri, 18 Jun 2021 14:01:54 +0000
+Message-ID: <127356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127355/commits/11b44aaa1153222200cce4b4f1e053bee11f9c9a
-X-GitHub-Login: cjab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127356
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../math/programmer-calculator/default.nix    | 34 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/applications/science/math/programmer-calculator/default.nix
+**Describe the bug**
+A clear and concise description of what the bug is.
 
-diff --git a/pkgs/applications/science/math/programmer-calculator/default.nix b/pkgs/applications/science/math/programmer-calculator/default.nix
-new file mode 100644
-index 000000000000..0238e5333577
---- /dev/null
-+++ b/pkgs/applications/science/math/programmer-calculator/default.nix
-@@ -0,0 +1,34 @@
-+{ lib, gccStdenv, fetchFromGitHub, ncurses }:
-+
-+gccStdenv.mkDerivation rec {
-+  pname = "programmer-calculator";
-+  version = "2.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "alt-romes";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1vvpbj24ijl9ma0h669n9x0z1im3vqdf8zf2li0xf5h97b14gmv0";
-+  };
-+
-+  buildInputs = [ ncurses ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm 555 pcalc -t "$out/bin"
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "A terminal calculator for programmers";
-+    longDescription = ''
-+      Terminal calculator made for programmers working with multiple number
-+      representations, sizes, and overall close to the bits
-+    '';
-+    homepage = "https://alt-romes.github.io/programmer-calculator";
-+    changelog = "https://github.com/alt-romes/programmer-calculator/releases/tag/v${version}";
-+    license = licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ cjab ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fdc6db56bff9..085fc5d8826d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -30173,6 +30173,8 @@ in
- 
-   pcalc = callPackage ../applications/science/math/pcalc { };
- 
-+  programmer-calculator = callPackage ../applications/science/math/programmer-calculator { };
-+
-   bcal = callPackage ../applications/science/math/bcal { };
- 
-   pspp = callPackage ../applications/science/math/pspp { };
+Every piece of documentation I find online about adding groups for access to libvirtd says to add the `libvirt` group but nixos uses the group name `libvirtd`
+
+https://libvirt.org/git/?p=libvirt.git;a=commit;h=e94979e901517af9fdde358d7b7c92cc055dd50c
+
+**To Reproduce**
+Steps to reproduce the behavior:
+1. `crc setup`
+2. `INFO Checking if user is part of libvirt group`
+
+**Expected behavior**
+A clear and concise description of what you expected to happen.
+
+There are tools that check you're in the `libvirt` group which in the case of nixos is `libvirtd`
+
+If libvirt fully supports different group names then these tools should be fixed to account for that, however if it's only documented upstream with the group `libvirt` and 99.99% of distros go with `libvirt` I think it should match on nixos.
+
+As a note I've found a mention of groups for libvirt/libvirtd on their wiki where it says ubuntu server uses `libvirtd`, however ubuntu server now seems to use `libvirt` for it's group since around release 16.10 (according to a StackOverflow user https://askubuntu.com/a/1102164) https://ubuntu.com/server/docs/virtualization-libvirt
+
+https://wiki.libvirt.org/page/Failed_to_connect_to_the_hypervisor#Other_errors
+
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+@dasJ @jakobrs
+
+**Metadata**
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.12.9, NixOS, 21.11.20210610.432fc2d (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210601_5985b8b`
+ - channels(root): `"home-manager, nixos-21.05pre282015.a73020b2a15, nixos-hardware"`
+ - channels(jk): `""`
+ - nixpkgs: `/nix/store/v13yb14bkddyc1rxlrna5j3441pyh0r8-source`
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module: libvirtd
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/127356
