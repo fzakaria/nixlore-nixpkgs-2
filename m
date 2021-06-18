@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "avdv" <avdv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] stdenv: add uutils-coreutils stdenv
-Date: Fri, 18 Jun 2021 14:14:56 +0000
-Message-ID: <116274.c864070484@nixpkgs.nixlore.dev>
-In-Reply-To: <116274@nixpkgs.nixlore.dev>
-References: <116274@nixpkgs.nixlore.dev>
+Subject: Re: Emacs lsp-mode broken on nixos-unstable
+Date: Fri, 18 Jun 2021 19:34:51 +0000
+Message-ID: <116354.c864236453@nixpkgs.nixlore.dev>
+In-Reply-To: <116354@nixpkgs.nixlore.dev>
+References: <116354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/116274#issuecomment-864070484
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/116354#issuecomment-864236453
+X-GitHub-Login: avdv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Dropped the gnu-coreutils rename because pkgsUutils no longer requires it.
+Hi @spacekookie ,
+
+could you provide more details how to reproduce this. Is it still the case for you?
