@@ -1,36 +1,39 @@
-From: "pacien" <pacien.trangirard@pacien.net>
+From: =?utf-8?q?Vojt=C4=9Bch_K=C3=A1n=C4=9B?= <vojtech.kane@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] matrix-appservice-discord: increase test timeout
-Date: Fri, 18 Jun 2021 09:44:28 +0000
-Message-ID: <127330.patch.1b06bcfeea9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] lightworks: fix audio playback
+Date: Fri, 18 Jun 2021 09:44:29 +0000
+Message-ID: <127330.patch.5da4cd9607e6@nixpkgs.nixlore.dev>
 In-Reply-To: <127330@nixpkgs.nixlore.dev>
 References: <127330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/1b06bcfeea9d16097f112fc4fd01fbaefa2a8967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/5da4cd9607e6497363f3f6471b0b8b16b3139572
 X-GitHub-Login: jiphex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra and my local machine are sometimes hitting the default timeout.
-See https://hydra.nixos.org/build/138032455/nixlog/8/tail
-
-(cherry picked from commit 92f62de6f1ee9c9e31a8432ad222e79deef2ad87)
+(cherry picked from commit 201cc75bcb41cde2581a994c3162014d85cead82)
 ---
- pkgs/servers/matrix-appservice-discord/default.nix | 3 ++-
+ pkgs/applications/video/lightworks/default.nix | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/matrix-appservice-discord/default.nix b/pkgs/servers/matrix-appservice-discord/default.nix
-index 4a41f019e179..7b7a67821f9e 100644
---- a/pkgs/servers/matrix-appservice-discord/default.nix
-+++ b/pkgs/servers/matrix-appservice-discord/default.nix
-@@ -43,7 +43,8 @@ in mkYarnPackage rec {
+diff --git a/pkgs/applications/video/lightworks/default.nix b/pkgs/applications/video/lightworks/default.nix
+index 9d940cd29b41..81b5be75f3bc 100644
+--- a/pkgs/applications/video/lightworks/default.nix
++++ b/pkgs/applications/video/lightworks/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, fetchurl, dpkg, makeWrapper, buildFHSUserEnv
+ , gtk3, gdk-pixbuf, cairo, libjpeg_original, glib, pango, libGLU
+-, libGL, nvidia_cg_toolkit, zlib, openssl, libuuid , alsaLib, udev
++, libGL, nvidia_cg_toolkit, zlib, openssl, libuuid , alsaLib, udev, libjack2
+ }:
+ let
+   fullPath = lib.makeLibraryPath [
+@@ -18,6 +18,7 @@ let
+     openssl
+     libuuid
+     alsaLib
++    libjack2
+     udev
+   ];
  
-   doCheck = true;
-   checkPhase = ''
--    yarn --offline test
-+    # the default 2000ms timeout is sometimes too short on our busy builders
-+    yarn --offline test --timeout 10000
-   '';
- 
-   postInstall = ''
