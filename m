@@ -1,35 +1,45 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] searx: patch to fix a crash
-Date: Fri, 18 Jun 2021 15:21:14 +0000
-Message-ID: <127368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] searx: patch to fix a crash
+Date: Fri, 18 Jun 2021 15:21:15 +0000
+Message-ID: <127368.patch.2a90b3329b18@nixpkgs.nixlore.dev>
+In-Reply-To: <127368@nixpkgs.nixlore.dev>
+References: <127368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127368/commits/2a90b3329b18fadf35bf79966cd2330d83547b7e
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Solve an annoying crash with a yet unreleased fix.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via `nixosTests.searx`
-- [x] Tested compilation of all pkgs that depend on this change (`searx`)
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+If the `default_doi_resolver` and `use_default_settings` are used
+together searx crashes.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127368
-base-commit: 410496d0f378b7510060cd8bff4f77bd101b4af8
+ pkgs/servers/web-apps/searx/default.nix | 10 +++++++++-
+ 1 file changed, 9 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/web-apps/searx/default.nix b/pkgs/servers/web-apps/searx/default.nix
+index 43fb374fe117..3ba6f3270425 100644
+--- a/pkgs/servers/web-apps/searx/default.nix
++++ b/pkgs/servers/web-apps/searx/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, nixosTests, python3, python3Packages, fetchFromGitHub }:
++{ lib, nixosTests, python3, python3Packages, fetchFromGitHub, fetchpatch }:
+ 
+ with python3Packages;
+ 
+@@ -14,6 +14,14 @@ toPythonModule (buildPythonApplication rec {
+     sha256 = "0ghkx8g8jnh8yd46p4mlbjn2zm12nx27v7qflr4c8xhlgi0px0mh";
+   };
+ 
++  patches = [
++    # Fix a crash, remove with the next update
++    (fetchpatch {
++      url = "https://github.com/searx/searx/commit/9c10b150963babb7f0b52081693a42b2e61eede9.patch";
++      sha256 = "0svp8799628wja2hq59da6rxqi99am8p6hb8y27ciwzsjz0wwba7";
++    })
++  ];
++
+   postPatch = ''
+     sed -i 's/==.*$//' requirements.txt
+   '';
