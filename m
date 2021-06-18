@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] gitea: 1.14.2 -> 1.14.3
-Date: Fri, 18 Jun 2021 22:25:10 +0000
-Message-ID: <127409.merged.1624055110@nixpkgs.nixlore.dev>
-In-Reply-To: <127409@nixpkgs.nixlore.dev>
-References: <127409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Package.numpy: enable tests on pypy
+Date: Fri, 18 Jun 2021 22:33:34 +0000
+Message-ID: <127071.c864303973@nixpkgs.nixlore.dev>
+In-Reply-To: <127071@nixpkgs.nixlore.dev>
+References: <127071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127409
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127071#issuecomment-864303973
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 8c642ae6db92d38a77f3be81fff73a7b134e5671.
+One fail on linux that doesn't cause the build to fail, that was also there with 1.20.2.
