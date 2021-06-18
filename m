@@ -1,64 +1,35 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: support ee_brightbox component
-Date: Fri, 18 Jun 2021 00:43:37 +0000
-Message-ID: <127281.patch.be2b5534e20f@nixpkgs.nixlore.dev>
-In-Reply-To: <127281@nixpkgs.nixlore.dev>
-References: <127281@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ccache: fix tests on darwin
+Date: Fri, 18 Jun 2021 00:48:40 +0000
+Message-ID: <127282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127281/commits/be2b5534e20faaef3fe5dc95542fd276db0cbe81
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127282
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix |  2 +-
- pkgs/servers/home-assistant/default.nix            | 14 ++++++++++++++
- 2 files changed, 15 insertions(+), 1 deletion(-)
+Resolves https://github.com/NixOS/nixpkgs/pull/119176#issuecomment-860983337
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 95a7ef3c606c..00ae505cbfbf 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -209,7 +209,7 @@
-     "eddystone_temperature" = ps: with ps; [ construct ]; # missing inputs: beacontools[scan]
-     "edimax" = ps: with ps; [ pyedimax ];
-     "edl21" = ps: with ps; [ ]; # missing inputs: pysml
--    "ee_brightbox" = ps: with ps; [ ]; # missing inputs: eebrightbox
-+    "ee_brightbox" = ps: with ps; [ eebrightbox ];
-     "efergy" = ps: with ps; [ ];
-     "egardia" = ps: with ps; [ pythonegardia ];
-     "eight_sleep" = ps: with ps; [ pyeight ];
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 004a65daee96..c17fe16dbf86 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -134,6 +134,19 @@ let
-       });
-     })
- 
-+    # Pinned due to API changes in eebrightbox>=0.0.5
-+    (self: super: {
-+      eebrightbox = super.eebrightbox.overridePythonAttrs (oldAttrs: rec {
-+        version = "0.0.4";
-+        src = fetchFromGitHub {
-+          owner = "krygal";
-+          repo = "eebrightbox";
-+          rev = version;
-+          sha256 = "0d8mmpwgrd7gymw5263r1v2wjv6dx6w6pq13d62fkfm4h2hya4a4";
-+        };
-+      });
-+    })
-+
-     # home-assistant-frontend does not exist in python3.pkgs
-     (self: super: {
-       home-assistant-frontend = self.callPackage ./frontend.nix { };
-@@ -352,6 +365,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "eafm"
-     "ecobee"
-     "econet"
-+    "ee_brightbox"
-     "efergy"
-     "emonitor"
-     "emulated_hue"
+###### Motivation for this change
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127282
+base-commit: 34d8d085cad24649e33bf0952d0af91213e32e9c
