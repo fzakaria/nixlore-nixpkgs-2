@@ -1,41 +1,33 @@
-From: "Casey Marshall" <git@cmars.tech>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xhyve: 20191001 -> 20210203
-Date: Fri, 18 Jun 2021 20:22:09 +0000
-Message-ID: <127406.patch.70ef0a4c5b13@nixpkgs.nixlore.dev>
-In-Reply-To: <127406@nixpkgs.nixlore.dev>
-References: <127406@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa: 21.1.2 -> 21.1.3
+Date: Fri, 18 Jun 2021 20:34:40 +0000
+Message-ID: <127407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127406/commits/70ef0a4c5b137cb175d6928b267b2b75e9b1a6a5
-X-GitHub-Login: cmars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127407
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updating fixes xhyve problems on Big Sur, see
-https://github.com/machyve/xhyve/pull/200 for example.
----
- pkgs/applications/virtualization/xhyve/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/virtualization/xhyve/default.nix b/pkgs/applications/virtualization/xhyve/default.nix
-index db9a7ef82577..f093e94696cf 100644
---- a/pkgs/applications/virtualization/xhyve/default.nix
-+++ b/pkgs/applications/virtualization/xhyve/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xhyve";
--  version = "20191001";
-+  version = "20210203";
- 
-   src = fetchFromGitHub {
-     owner = "machyve";
-     repo = "xhyve";
--    rev = "1f46a3d0bbeb6c90883f302425844fcc3800a776";
--    sha256 = "0mm9xa0v6n7xl2qypnppq5abdncd31vffiklrhcrlni5ymyh9ia5";
-+    rev = "83516a009c692ea5d2993d1071e68d05d359b11e";
-+    sha256 = "1pjdg4ppy6qh3vr1ls5zyw3jzcvwny9wydnmfpadwij1hvns7lj3";
-   };
- 
-   buildInputs = [ Hypervisor vmnet xpc libobjc zlib ];
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127407
+base-commit: 4ea74538cedf4df7dd6758f6b585cd103b6b5c62
