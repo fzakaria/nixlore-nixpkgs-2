@@ -1,36 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] python3Packages.sphinx_rtd_theme: 0.5.1 -> 0.5.2
-Date: Fri, 18 Jun 2021 21:59:40 +0000
-Message-ID: <127419.patch.6a10bd912897@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] python3Packages.spyder: 4.2.4 -> 4.2.5
+Date: Fri, 18 Jun 2021 21:59:41 +0000
+Message-ID: <127419.patch.9acbfd421d15@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/6a10bd91289799ba0b784454a40d5dfd99d9ff80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/9acbfd421d15873a2e8e1e8574c6e52ee3d974df
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/sphinx_rtd_theme/default.nix | 4 ++--
+ pkgs/development/python-modules/spyder/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sphinx_rtd_theme/default.nix b/pkgs/development/python-modules/sphinx_rtd_theme/default.nix
-index 06338ec118fb..ec03fb8d7ffb 100644
---- a/pkgs/development/python-modules/sphinx_rtd_theme/default.nix
-+++ b/pkgs/development/python-modules/sphinx_rtd_theme/default.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/development/python-modules/spyder/default.nix b/pkgs/development/python-modules/spyder/default.nix
+index 12dd743751f4..5aaf4cb4a757 100644
+--- a/pkgs/development/python-modules/spyder/default.nix
++++ b/pkgs/development/python-modules/spyder/default.nix
+@@ -8,13 +8,13 @@
  
  buildPythonPackage rec {
-   pname = "sphinx_rtd_theme";
--  version = "0.5.1";
-+  version = "0.5.2";
+   pname = "spyder";
+-  version = "4.2.4";
++  version = "4.2.5";
+ 
+   disabled = isPy27;
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "19c31qhfiqbm6y7mamglrc2mc7l6n4lasb8jry01lc67l3nqk9pd";
-+    sha256 = "32bd3b5d13dc8186d7a42fc816a23d32e83a4827d7d9882948e7b837c232da5a";
+-    sha256 = "ec3a6949a3210f7a35142ddd0e8ec529bdd382ae0cae9d1537f2009f557214c8";
++    sha256 = "03159003f6ea51458e10000091e65e77888b095dba48e64ca2b36c75a648580c";
    };
  
-   propagatedBuildInputs = [ sphinx ];
+   nativeBuildInputs = [ pyqtwebengine.wrapQtAppsHook ];
