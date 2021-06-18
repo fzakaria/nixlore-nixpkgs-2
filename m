@@ -1,46 +1,38 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] blender: add libharu as dependency
-Date: Fri, 18 Jun 2021 09:45:24 +0000
-Message-ID: <127330.patch.60cce7e5e1fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] nixos/tests/kernel-generic: fix evaluation
+Date: Fri, 18 Jun 2021 09:45:25 +0000
+Message-ID: <127330.patch.3993e891e481@nixpkgs.nixlore.dev>
 In-Reply-To: <127330@nixpkgs.nixlore.dev>
 References: <127330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/60cce7e5e1fdf62421ef6d4184ee399b46209366
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/3993e891e481e69f78f879a0c44456adda92f78c
 X-GitHub-Login: jiphex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows to export Grease Pencil drawings as pdfs. For more
-information, see:
+The test doesn't evaluate since #125469 because Linux 5.11 got removed
+as it's EOL.
 
-https://wiki.blender.org/wiki/Reference/Release_Notes/2.93/Grease_Pencil
+As this fixes the evaluation of the test and it only removes a
+declaration that was apparently forgotten, I figured that a push to
+unbreak the test is fine.
 
-https://developer.blender.org/rBa8a92cd15a52
-(cherry picked from commit d847851a3719ebc53c653250f808905d496aafc1)
+(cherry picked from commit 10eab5b6b3d1d38ffd3594fa6e4be13924dafd15)
 ---
- pkgs/applications/misc/blender/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ nixos/tests/kernel-generic.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
-diff --git a/pkgs/applications/misc/blender/default.nix b/pkgs/applications/misc/blender/default.nix
-index cf5ede1c7feb..305ab8917130 100644
---- a/pkgs/applications/misc/blender/default.nix
-+++ b/pkgs/applications/misc/blender/default.nix
-@@ -12,7 +12,7 @@
- , pugixml, llvmPackages, SDL, Cocoa, CoreGraphics, ForceFeedback, OpenAL, OpenGL
- , potrace
- , openxr-loader
--, embree, gmp
-+, embree, gmp, libharu
- }:
+diff --git a/nixos/tests/kernel-generic.nix b/nixos/tests/kernel-generic.nix
+index a300609cf2bf..cb23bb2fc2d4 100644
+--- a/nixos/tests/kernel-generic.nix
++++ b/nixos/tests/kernel-generic.nix
+@@ -31,7 +31,6 @@ with pkgs; {
+   linux_4_19 = makeKernelTest "4.19" linuxPackages_4_19;
+   linux_5_4 = makeKernelTest "5.4" linuxPackages_5_4;
+   linux_5_10 = makeKernelTest "5.10" linuxPackages_5_10;
+-  linux_5_11 = makeKernelTest "5.11" linuxPackages_5_11;
+   linux_5_12 = makeKernelTest "5.12" linuxPackages_5_12;
  
- with lib;
-@@ -48,6 +48,7 @@ stdenv.mkDerivation rec {
-       gmp
-       pugixml
-       potrace
-+      libharu
-     ]
-     ++ (if (!stdenv.isDarwin) then [
-       libXi libX11 libXext libXrender
+   linux_testing = makeKernelTest "testing" linuxPackages_testing;
