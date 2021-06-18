@@ -1,31 +1,30 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] home-assistant: update component-packages.nix
-Date: Fri, 18 Jun 2021 16:04:52 +0000
-Message-ID: <127374.patch.d7398d2c38c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: test enocean component
+Date: Fri, 18 Jun 2021 16:04:53 +0000
+Message-ID: <127374.patch.afbade0186ae@nixpkgs.nixlore.dev>
 In-Reply-To: <127374@nixpkgs.nixlore.dev>
 References: <127374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127374/commits/d7398d2c38c3d192f57f09a38cf1c8d65523758f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127374/commits/afbade0186aece50b961f41d41f026af0b6f4f49
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/servers/home-assistant/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 12b9b81a8bb9..1284cb3d8f4e 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -225,7 +225,7 @@
-     "emulated_kasa" = ps: with ps; [ sense-energy ];
-     "emulated_roku" = ps: with ps; [ ]; # missing inputs: emulated_roku
-     "enigma2" = ps: with ps; [ openwebifpy ];
--    "enocean" = ps: with ps; [ ]; # missing inputs: enocean
-+    "enocean" = ps: with ps; [ enocean ];
-     "enphase_envoy" = ps: with ps; [ envoy-reader ];
-     "entur_public_transport" = ps: with ps; [ ]; # missing inputs: enturclient
-     "environment_canada" = ps: with ps; [ ]; # missing inputs: env_canada
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 113a812f803c..08a4f5a48965 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -372,6 +372,7 @@ in with py.pkgs; buildPythonApplication rec {
+     "emonitor"
+     "emulated_hue"
+     "emulated_kasa"
++    "enocean"
+     "enphase_envoy"
+     "esphome"
+     "everlights"
