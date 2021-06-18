@@ -1,30 +1,39 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: test enocean component
-Date: Fri, 18 Jun 2021 16:04:53 +0000
-Message-ID: <127374.patch.afbade0186ae@nixpkgs.nixlore.dev>
-In-Reply-To: <127374@nixpkgs.nixlore.dev>
-References: <127374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] Small port type changes
+Date: Fri, 18 Jun 2021 16:06:35 +0000
+Message-ID: <127370.rc654543750@nixpkgs.nixlore.dev>
+In-Reply-To: <127370.rc654538277@nixpkgs.nixlore.dev>
+References: <127370@nixpkgs.nixlore.dev> <127370.rc654538277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127374/commits/afbade0186aece50b961f41d41f026af0b6f4f49
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127370#discussion_r654543750
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/nixos/modules/services/misc/subsonic.nix b/nixos/modules/services/misc/subsonic.nix
+> @@ -37,7 +37,7 @@ let cfg = config.services.subsonic; in {
+>        };
+>  
+>        httpsPort = mkOption {
+> -        type = types.int;
+> +        type = types.port;
+>          default = 0;
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 113a812f803c..08a4f5a48965 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -372,6 +372,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "emonitor"
-     "emulated_hue"
-     "emulated_kasa"
-+    "enocean"
-     "enphase_envoy"
-     "esphome"
-     "everlights"
+Why would it?
+
+from `lib/types.nix`:
+```nix
+port = ints.u16;
+```
+and
+```nix
+ints.u16 = unsign 16 65536;
+```
+
+This means that 0 is included. You can also see this under:
+https://search.nixos.org/options?channel=unstable&show=services.httpd.virtualHosts.%3Cname%3E.listen.*.port&from=0&size=50&sort=relevance&query=virtualhost+port
+
+where it says:
+> Type    16 bit unsigned integer; between 0 and 65535 (both inclusive)
