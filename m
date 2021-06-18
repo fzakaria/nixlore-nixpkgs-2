@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: The `tor-browser-bundle-bin-10.0.17` package fails to install with message: "Assertion failed: size_ < capacity_ (src/libexpr/attr-set.hh: push_back: 54)".
-Date: Fri, 18 Jun 2021 13:46:04 +0000
-Message-ID: <126669.closed.1624023964@nixpkgs.nixlore.dev>
-In-Reply-To: <126669@nixpkgs.nixlore.dev>
-References: <126669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] guile-gcrypt: init at 0.2.1
+Date: Fri, 18 Jun 2021 13:56:38 +0000
+Message-ID: <126645.merged.1624024598@nixpkgs.nixlore.dev>
+In-Reply-To: <126645@nixpkgs.nixlore.dev>
+References: <126645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126669
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126645
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 33d42ad7cf2769ce6364ed4e52afa8e9d1439d58.
