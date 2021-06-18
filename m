@@ -1,33 +1,90 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant: support enocean component
-Date: Fri, 18 Jun 2021 16:04:50 +0000
-Message-ID: <127374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.enocean: init at 0.60.1
+Date: Fri, 18 Jun 2021 16:04:51 +0000
+Message-ID: <127374.patch.215c16d88e62@nixpkgs.nixlore.dev>
+In-Reply-To: <127374@nixpkgs.nixlore.dev>
+References: <127374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127374/commits/215c16d88e620b997c482b05d610fe0f4e3371e3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127374
-base-commit: 1d9d0415bc1ae2d831c67c23d45612f1d8c91f26
+ .../python-modules/enocean/default.nix        | 51 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/enocean/default.nix
+
+diff --git a/pkgs/development/python-modules/enocean/default.nix b/pkgs/development/python-modules/enocean/default.nix
+new file mode 100644
+index 000000000000..365d6c94ef28
+--- /dev/null
++++ b/pkgs/development/python-modules/enocean/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, beautifulsoup4
++, enum-compat
++, pyserial
++, nose
++}:
++
++buildPythonPackage rec {
++  pname = "enocean";
++  version = "0.60.1";
++
++  src = fetchFromGitHub {
++    owner = "kipe";
++    repo = "enocean";
++    rev = version;
++    sha256 = "0cbcvvy3qaqv8925z608qmkc1l914crzw79krwrz2vpm2fyribab";
++  };
++
++  propagatedBuildInputs = [
++    beautifulsoup4
++    enum-compat
++    pyserial
++  ];
++
++  checkInputs = [
++    nose
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++
++    nosetests
++
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [
++    "enocean.communicators"
++    "enocean.protocol.packet"
++    "enocean.utils"
++  ];
++
++  meta = with lib; {
++    description = "EnOcean serial protocol implementation";
++    homepage = "https://github.com/kipe/enocean";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 11534d3970ec..c240371cb325 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2269,6 +2269,8 @@ in {
+ 
+   enamlx = callPackage ../development/python-modules/enamlx { };
+ 
++  enocean = callPackage ../development/python-modules/enocean { };
++
+   enrich = callPackage ../development/python-modules/enrich { };
+ 
+   entrance = callPackage ../development/python-modules/entrance {
