@@ -1,33 +1,49 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Nikolay Korotkiy" <sikmir@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/3]_maim:_5.6.3_=E2=86=92_5.7.4?=
-Date: Fri, 18 Jun 2021 21:27:26 +0000
-Message-ID: <127416@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/3]_maim:_5.6.3_=E2=86=92_5.7.4?=
+Date: Fri, 18 Jun 2021 21:27:27 +0000
+Message-ID: <127416.patch.b2f86eee7740@nixpkgs.nixlore.dev>
+In-Reply-To: <127416@nixpkgs.nixlore.dev>
+References: <127416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127416/commits/b2f86eee7740578bafbd8fe975cecc23dc882064
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-[Changelog](https://github.com/naelstrof/maim/releases)
-
-###### Things done
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127416
-base-commit: e914a9aeb2ea8169b277c36326fecc3e2dd154c5
+ pkgs/tools/graphics/maim/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/graphics/maim/default.nix b/pkgs/tools/graphics/maim/default.nix
+index 12db00af0dd9..553b2ab472bd 100644
+--- a/pkgs/tools/graphics/maim/default.nix
++++ b/pkgs/tools/graphics/maim/default.nix
+@@ -1,22 +1,22 @@
+ { lib, stdenv, fetchFromGitHub, cmake, pkg-config
+-, zlib, libpng, libjpeg, libGLU, libGL, glm
++, zlib, libpng, libjpeg, libwebp, libGLU, libGL, glm
+ , libX11, libXext, libXfixes, libXrandr, libXcomposite, slop, icu
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "maim";
+-  version = "5.6.3";
++  version = "5.7.4";
+ 
+   src = fetchFromGitHub {
+     owner = "naelstrof";
+     repo = "maim";
+     rev = "v${version}";
+-    sha256 = "181mjjrjb9fs1ficcv9miqbk94v95j1yli7fjp2dj514g7nj9l3x";
++    sha256 = "sha256-uFtiwaM3H09vfvz3wVvumbqkoZhLNJxONkMqqqrJBs4=";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+   buildInputs =
+-    [ zlib libpng libjpeg libGLU libGL glm
++    [ zlib libpng libjpeg libwebp libGLU libGL glm
+       libX11 libXext libXfixes libXrandr libXcomposite slop icu ];
+ 
+   doCheck = false;
