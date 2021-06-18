@@ -1,38 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] python3Packages.thespian: 3.10.3 -> 3.10.5
-Date: Fri, 18 Jun 2021 21:59:55 +0000
-Message-ID: <127419.patch.a0471b5f7f35@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] python3Packages.tifffile: 2021.3.17 -> 2021.6.14
+Date: Fri, 18 Jun 2021 21:59:56 +0000
+Message-ID: <127419.patch.39916dcd12b9@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/a0471b5f7f35b1369f0c3138991812ed45073978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/39916dcd12b9d2afae14e6fb9cb26efaabb6ca45
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/thespian/default.nix | 4 ++--
+ pkgs/development/python-modules/tifffile/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/thespian/default.nix b/pkgs/development/python-modules/thespian/default.nix
-index 589ff573ca54..7f353a19207d 100644
---- a/pkgs/development/python-modules/thespian/default.nix
-+++ b/pkgs/development/python-modules/thespian/default.nix
-@@ -1,13 +1,13 @@
- { fetchPypi, buildPythonPackage, lib }:
+diff --git a/pkgs/development/python-modules/tifffile/default.nix b/pkgs/development/python-modules/tifffile/default.nix
+index 70b815c4ec92..40654366ea21 100644
+--- a/pkgs/development/python-modules/tifffile/default.nix
++++ b/pkgs/development/python-modules/tifffile/default.nix
+@@ -13,11 +13,11 @@
  
  buildPythonPackage rec {
--  version = "3.10.3";
-+  version = "3.10.5";
-   pname = "thespian";
+   pname = "tifffile";
+-  version = "2021.3.17";
++  version = "2021.6.14";
  
    src = fetchPypi {
      inherit pname version;
-     extension = "zip";
--    sha256 = "d9152089f239c80339eb0431b9561966a841fb3ab0d043b36fa47934fc7956f2";
-+    sha256 = "17adad8afbc4779a01f34a6595c63fceccfd21f10556b85a261338eb99b5d306";
+-    sha256 = "1b72c92ecd2273e52686c0f8792d1d1c4da4109b241dd1723dfe56ef4d1ad612";
++    sha256 = "a2f83d82800a8d83cbd04340f9d65a6873a970874947a6b823b1b1238e84cba6";
    };
  
-   # Do not run the test suite: it takes a long time and uses
+   patches = lib.optional isPy27 ./python2-regex-compat.patch;
