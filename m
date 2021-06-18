@@ -1,15 +1,16 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Adopt two packages
-Date: Fri, 18 Jun 2021 09:12:40 +0000
-Message-ID: <127323.merged.1624007560@nixpkgs.nixlore.dev>
-In-Reply-To: <127323@nixpkgs.nixlore.dev>
-References: <127323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] esbuild: 0.12.7 -> 0.12.9
+Date: Fri, 18 Jun 2021 09:14:25 +0000
+Message-ID: <127291.c863890093@nixpkgs.nixlore.dev>
+In-Reply-To: <127291@nixpkgs.nixlore.dev>
+References: <127291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127323
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127291#issuecomment-863890093
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c45189e2384dfccc5f10af287a7ddbce0d46f99c.
+Failure is also on master. So merging this.
+It's probably just a case of updating esbuild version in node-packages/default.nix.
