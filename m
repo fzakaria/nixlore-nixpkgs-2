@@ -1,38 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python3Packages.PyVirtualDisplay: 2.1 -> 2.2
-Date: Fri, 18 Jun 2021 22:00:21 +0000
-Message-ID: <127419.patch.114ce8bd23dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python3Packages.virtualenv: 20.4.3 -> 20.4.7
+Date: Fri, 18 Jun 2021 22:00:22 +0000
+Message-ID: <127419.patch.9f51a9b96002@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/114ce8bd23dc8ea48cac851e08b072c5bc054b95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/9f51a9b960026e99271e73b9bb3f7439c5672757
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/virtual-display/default.nix | 4 ++--
+ pkgs/development/python-modules/virtualenv/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/virtual-display/default.nix b/pkgs/development/python-modules/virtual-display/default.nix
-index bf47297b1c54..f2f6dd31a504 100644
---- a/pkgs/development/python-modules/virtual-display/default.nix
-+++ b/pkgs/development/python-modules/virtual-display/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/development/python-modules/virtualenv/default.nix b/pkgs/development/python-modules/virtualenv/default.nix
+index b25f162baefb..2bcfa88b6ae4 100644
+--- a/pkgs/development/python-modules/virtualenv/default.nix
++++ b/pkgs/development/python-modules/virtualenv/default.nix
+@@ -23,11 +23,11 @@
  
  buildPythonPackage rec {
-   pname = "PyVirtualDisplay";
--  version = "2.1";
-+  version = "2.2";
- 
-   propagatedBuildInputs = [ EasyProcess ];
+   pname = "virtualenv";
+-  version = "20.4.3";
++  version = "20.4.7";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9d4c6957ec2c4753b5293fb6a60a90d7c27fc01bc5de9b5aa863f7c1e3fb4efc";
-+    sha256 = "3ecda6b183b03ba65dcfdf0019809722480d7b7e10eea6e3a40bf1ba3146bab7";
+-    sha256 = "49ec4eb4c224c6f7dd81bb6d0a28a09ecae5894f4e593c89b0db0885f565a107";
++    sha256 = "14fdf849f80dbb29a4eb6caa9875d476ee2a5cf76a5f5415fa2f1606010ab467";
    };
  
-   # requires X server
+   nativeBuildInputs = [
