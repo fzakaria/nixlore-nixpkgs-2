@@ -1,38 +1,94 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] youtube-dl: 2021.05.16 -> 2021.06.06
-Date: Fri, 18 Jun 2021 09:44:19 +0000
-Message-ID: <127330.patch.829e8217685c@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] nixos/wireless: make wireless.interfaces mandatory
+Date: Fri, 18 Jun 2021 09:44:20 +0000
+Message-ID: <127330.patch.662f2d19b3ae@nixpkgs.nixlore.dev>
 In-Reply-To: <127330@nixpkgs.nixlore.dev>
 References: <127330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/829e8217685cad6e9381727acd83487e878874ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/662f2d19b3ae49657b8c332981628f3e6f3237f3
 X-GitHub-Login: jiphex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ytdl-org/youtube-dl/releases/tag/2021.06.06
-(cherry picked from commit df82caf8df911674f65cf63f388b7820d410c334)
----
- pkgs/tools/misc/youtube-dl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This is the only way to solve issue #101963, for now.
 
-diff --git a/pkgs/tools/misc/youtube-dl/default.nix b/pkgs/tools/misc/youtube-dl/default.nix
-index e5b8d79eeb6d..7bf0c440a37a 100644
---- a/pkgs/tools/misc/youtube-dl/default.nix
-+++ b/pkgs/tools/misc/youtube-dl/default.nix
-@@ -18,11 +18,11 @@ buildPythonPackage rec {
-   # The websites youtube-dl deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2021.05.16";
-+  version = "2021.06.06";
+(cherry picked from commit 030a521adc9510207dd9f06b8d8b552ff7d999f9)
+---
+ nixos/doc/manual/release-notes/rl-2105.xml    |  9 +++++++
+ .../services/networking/wpa_supplicant.nix    | 27 +++++++------------
+ 2 files changed, 19 insertions(+), 17 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
+index 124ede127268..c6b1ce212def 100644
+--- a/nixos/doc/manual/release-notes/rl-2105.xml
++++ b/nixos/doc/manual/release-notes/rl-2105.xml
+@@ -181,6 +181,15 @@
+     <para>GNOME desktop environment was upgraded to 40, see the release notes for <link xlink:href="https://help.gnome.org/misc/release-notes/40.0/">40.0</link> and <link xlink:href="https://help.gnome.org/misc/release-notes/3.38/">3.38</link>. The <code>gnome3</code> attribute set has been renamed to <code>gnome</code> and so have been the NixOS options.</para>
+    </listitem>
  
-   src = fetchurl {
-     url = "https://yt-dl.org/downloads/${version}/${pname}-${version}.tar.gz";
--    sha256 = "1z8sdzvkxhscnzy7cnjag308glif0k8jylr11biqwzypm1f2l0fl";
-+    sha256 = "1hqan9h55x9gfdakw554vic68w9gpvhblchwxlw265zxp56hxjrw";
++   <listitem>
++    <para>
++     Enabling wireless networking now requires specifying at least one network
++     interface using <xref linkend="opt-networking.wireless.interfaces"/>.
++     This is to avoid a race condition with the card initialisation (see
++     <link xlink:href="https://github.com/NixOS/nixpkgs/issues/101963">issue
++     #101963</link> for more information).
++    </para>
++   </listitem>
+    <listitem>
+     <para>
+      If you are using <option>services.udev.extraRules</option> to assign
+diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
+index 8a0685c3d96b..d9308b37064a 100644
+--- a/nixos/modules/services/networking/wpa_supplicant.nix
++++ b/nixos/modules/services/networking/wpa_supplicant.nix
+@@ -40,8 +40,7 @@ in {
+         default = [];
+         example = [ "wlan0" "wlan1" ];
+         description = ''
+-          The interfaces <command>wpa_supplicant</command> will use. If empty, it will
+-          automatically use all wireless interfaces.
++          The interfaces <command>wpa_supplicant</command> will use.
+         '';
+       };
+ 
+@@ -220,7 +219,14 @@ in {
    };
  
-   nativeBuildInputs = [ installShellFiles makeWrapper ];
+   config = mkIf cfg.enable {
+-    assertions = flip mapAttrsToList cfg.networks (name: cfg: {
++    assertions = [
++      { assertion = cfg.interfaces != [];
++        message = ''
++          No network interfaces for wpa_supplicant have been configured.
++          Please, specify at least one using networking.wireless.interfaces.
++        '';
++      }
++    ] ++ flip mapAttrsToList cfg.networks (name: cfg: {
+       assertion = with cfg; count (x: x != null) [ psk pskRaw auth ] <= 1;
+       message = ''options networking.wireless."${name}".{psk,pskRaw,auth} are mutually exclusive'';
+     });
+@@ -255,20 +261,7 @@ in {
+         then echo >&2 "<3>/etc/wpa_supplicant.conf present but ignored. Generated ${configFile} is used instead."
+         fi
+         iface_args="-s -u -D${cfg.driver} ${configStr}"
+-        ${if ifaces == [] then ''
+-          for i in $(cd /sys/class/net && echo *); do
+-            DEVTYPE=
+-            UEVENT_PATH=/sys/class/net/$i/uevent
+-            if [ -e "$UEVENT_PATH" ]; then
+-              source "$UEVENT_PATH"
+-              if [ "$DEVTYPE" = "wlan" -o -e /sys/class/net/$i/wireless ]; then
+-                args+="''${args:+ -N} -i$i $iface_args"
+-              fi
+-            fi
+-          done
+-        '' else ''
+-          args="${concatMapStringsSep " -N " (i: "-i${i} $iface_args") ifaces}"
+-        ''}
++        args="${concatMapStringsSep " -N " (i: "-i${i} $iface_args") ifaces}"
+         exec wpa_supplicant $args
+       '';
+     };
