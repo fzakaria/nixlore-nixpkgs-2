@@ -1,17 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pandoc: add useful patch for nixos manual transformation to CommonMark
-Date: Fri, 18 Jun 2021 21:52:25 +0000
-Message-ID: <127391.c864291703@nixpkgs.nixlore.dev>
-In-Reply-To: <127391@nixpkgs.nixlore.dev>
-References: <127391@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Python package set minor updates
+Date: Fri, 18 Jun 2021 21:59:38 +0000
+Message-ID: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127391#issuecomment-864291703
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think it's a good idea applying a patch that hasn't even been reviewed yet by upstream that changes behavior. If it gets merged, I think fast tracking it from 2.15 (?) seems reasonable.
+Regular python-unstable run with minor updates to libraries.
 
-Also please target `haskell-updates` due to the amount of (haskell) rebuilds.
+https://hydra.nixos.org/jobset/nixpkgs/python-unstable
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127419
+base-commit: 6f3d57cba9bdb89bce98ac70101892e142935ce1
