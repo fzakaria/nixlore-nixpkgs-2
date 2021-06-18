@@ -1,36 +1,37 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] python3Packages.XStatic-Pygments: 2.7.2.1 -> 2.9.0.1
-Date: Fri, 18 Jun 2021 22:00:32 +0000
-Message-ID: <127419.patch.ebaf7bb7d294@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] python3Packages.xxhash: 2.0.0 -> 2.0.2
+Date: Fri, 18 Jun 2021 22:00:33 +0000
+Message-ID: <127419.patch.586a6633ad78@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/ebaf7bb7d29444eca9a017b047d9a722149e3bd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/586a6633ad788a3d2b8b35bc6e858ae4a2786cda
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/xstatic-pygments/default.nix | 4 ++--
+ pkgs/development/python-modules/xxhash/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xstatic-pygments/default.nix b/pkgs/development/python-modules/xstatic-pygments/default.nix
-index 8542747d2dd6..68fc2339f559 100644
---- a/pkgs/development/python-modules/xstatic-pygments/default.nix
-+++ b/pkgs/development/python-modules/xstatic-pygments/default.nix
-@@ -5,11 +5,11 @@
+diff --git a/pkgs/development/python-modules/xxhash/default.nix b/pkgs/development/python-modules/xxhash/default.nix
+index 08bcfcdacdee..df3c0c852696 100644
+--- a/pkgs/development/python-modules/xxhash/default.nix
++++ b/pkgs/development/python-modules/xxhash/default.nix
+@@ -4,12 +4,12 @@
+ }:
  
  buildPythonPackage rec {
-   pname = "XStatic-Pygments";
--  version = "2.7.2.1";
-+  version = "2.9.0.1";
+-  version = "2.0.0";
++  version = "2.0.2";
+   pname = "xxhash";
  
    src = fetchPypi {
-     inherit version pname;
--    sha256 = "b22b0a59ce17bf06e26508fdd264fff74409ebd9968af87a0a63402fce838dc2";
-+    sha256 = "082c1e9fe606fbbef474f78b6fdb19e9a2efcc7a9b7d94163cf66f7bfae75762";
+     inherit pname version;
+-    sha256 = "58ca818554c1476fa1456f6cd4b87002e2294f09baf0f81e5a2a4968e62c423c";
++    sha256 = "b7bead8cf6210eadf9cecf356e17af794f57c0939a3d420a00d87ea652f87b49";
    };
  
-   # no tests implemented
+   meta = with lib; {
