@@ -1,31 +1,41 @@
-From: "Jonathan Ringer" <jonringer117@gmail.com>
+From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] steam/fhsenv: add pipewire as hard requirement
-Date: Fri, 18 Jun 2021 09:45:02 +0000
-Message-ID: <127330.patch.a76d51dc52ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] linux: 5.10.40 -> 5.10.41
+Date: Fri, 18 Jun 2021 09:45:03 +0000
+Message-ID: <127330.patch.1e9c68521cb4@nixpkgs.nixlore.dev>
 In-Reply-To: <127330@nixpkgs.nixlore.dev>
 References: <127330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/a76d51dc52ed08f16f9747c4685ec78c1b9a5c4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/1e9c68521cb4206bc9334e3635bf707b8c6775ef
 X-GitHub-Login: jiphex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1817df0beb89a26050c5e1a7f9a12e4256cab427)
+(cherry picked from commit 78aaa23acecfbfd977d22bf3a7050c9a27c815fa)
 ---
- pkgs/games/steam/fhsenv.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/os-specific/linux/kernel/linux-5.10.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-index 44bee8ff11a1..fe3dde7167b5 100644
---- a/pkgs/games/steam/fhsenv.nix
-+++ b/pkgs/games/steam/fhsenv.nix
-@@ -98,6 +98,7 @@ in buildFHSUserEnv rec {
-     xorg.libXfixes
-     libGL
-     libva
-+    pipewire.lib
+diff --git a/pkgs/os-specific/linux/kernel/linux-5.10.nix b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+index ae8f50953070..7b4636f332dd 100644
+--- a/pkgs/os-specific/linux/kernel/linux-5.10.nix
++++ b/pkgs/os-specific/linux/kernel/linux-5.10.nix
+@@ -3,7 +3,7 @@
+ with lib;
  
-     # Not formally in runtime but needed by some games
-     at-spi2-atk
+ buildLinux (args // rec {
+-  version = "5.10.40";
++  version = "5.10.41";
+ 
+   # modDirVersion needs to be x.y.z, will automatically add .0 if needed
+   modDirVersion = if (modDirVersionArg == null) then concatStringsSep "." (take 3 (splitVersion "${version}.0")) else modDirVersionArg;
+@@ -13,7 +13,7 @@ buildLinux (args // rec {
+ 
+   src = fetchurl {
+     url = "mirror://kernel/linux/kernel/v5.x/linux-${version}.tar.xz";
+-    sha256 = "091g9g29m4vh66bxihiylyprb3cxr8cy4m494klb2lkirlx8103l";
++    sha256 = "0wb739q7dha8nxkd72x42k4in5nw633yw065ppwc8rq7x2fpa17n";
+   };
+ 
+   kernelTests = args.kernelTests or [ nixosTests.kernel-generic.linux_5_10 ];
