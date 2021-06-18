@@ -1,27 +1,68 @@
-From: "pmenke-de" <pmenke-de@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix_workspace: add 21.04.0.11
-Date: Fri, 18 Jun 2021 12:32:44 +0000
-Message-ID: <127254.r687356759@nixpkgs.nixlore.dev>
-In-Reply-To: <127254@nixpkgs.nixlore.dev>
-References: <127254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] less: 563 -> 581.2
+Date: Fri, 18 Jun 2021 12:39:02 +0000
+Message-ID: <127289.c864008444@nixpkgs.nixlore.dev>
+In-Reply-To: <127289@nixpkgs.nixlore.dev>
+References: <127289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127254#pullrequestreview-687356759
-X-GitHub-Login: pmenke-de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127289#issuecomment-864008444
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changes to the package look good to me.
-I though have some issues with the new version.
-When launching applications i get multiple UI error messages:
-![image](https://user-images.githubusercontent.com/898922/122560679-2b218200-d041-11eb-9940-97d2b16d0f07.png)
-![image](https://user-images.githubusercontent.com/898922/122560691-2f4d9f80-d041-11eb-9e52-5b72e2a27c4e.png)
+Result of `nixpkgs-review pr 127289` at a44dc820 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-After dismissing, the application starts normally.
-I've run into the same problem, when trying to update the package myself a couple of weeks ago, but didn't have the time to debug it yet.
+  2 packages marked as broken and skipped:
 
-Does this issue also happen in your environment?
-Would be good to known, if this is a general issue or only on my particular setup.
+- ovftool
+- spark
 
-Thank you and kind regards.
+  240 packages skipped due to time constraints:
+
+- R
+- Sylk
+- altair
+- android-studio (androidStudioPackages.stable)
+- androidStudioPackages.beta
+- androidStudioPackages.canary
+- androidStudioPackages.dev
+- anki-bin
+- appimage-run
+- apple-music-electron
+- ...
+
+  18 packages built successfully:
+
+- awscli
+- bash-my-aws
+- flutter (flutterPackages.stable)
+- git-recent
+- git-remote-codecommit
+- gitRepo
+- home-manager
+- iceshelf
+- less
+- nimbo
+- patroni
+- powershell
+- ydiff (python38Packages.ydiff)
+- python39Packages.ydiff
+- ranger
+- ssm-session-manager-plugin
+- steam
+- unison-ucm
+
+  1 suggestion:
+
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
+
+`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
+
+Near pkgs/tools/misc/less/default.nix:21:5:
+```
+   |
+21 |     license = licenses.gpl3;
+   |     ^
+```
