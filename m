@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Hydra failure] attribute 'elkPackages' missing, at /build/source/pkgs/tools/misc/logstash/6.x.nix:58:30
-Date: Fri, 18 Jun 2021 08:17:35 +0000
-Message-ID: <127274.c863853324@nixpkgs.nixlore.dev>
-In-Reply-To: <127274@nixpkgs.nixlore.dev>
-References: <127274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lnd: 0.12.1-beta -> 0.13.0-beta
+Date: Fri, 18 Jun 2021 08:23:58 +0000
+Message-ID: <127269.merged.1624004638@nixpkgs.nixlore.dev>
+In-Reply-To: <127269@nixpkgs.nixlore.dev>
+References: <127269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127274#issuecomment-863853324
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127269
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisected to PR #125973, though I'm not sure that really helps.
-
-_I misread your post and didn't think you were bisecting already._
+Merged into master as 5738cb7b5f9fda1f906eda8a1f601a1a3c9c38ca.
