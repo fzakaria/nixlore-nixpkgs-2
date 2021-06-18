@@ -1,53 +1,31 @@
-From: "rnhmjoj" <rnhmjoj@inventati.org>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] nixos/wireless: only warn for no interfaces
-Date: Fri, 18 Jun 2021 09:45:01 +0000
-Message-ID: <127330.patch.f2c9d568c8a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] steam/fhsenv: add pipewire as hard requirement
+Date: Fri, 18 Jun 2021 09:45:02 +0000
+Message-ID: <127330.patch.a76d51dc52ed@nixpkgs.nixlore.dev>
 In-Reply-To: <127330@nixpkgs.nixlore.dev>
 References: <127330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/f2c9d568c8a1e2d85362932b22eeb6d73e003f9f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/a76d51dc52ed08f16f9747c4685ec78c1b9a5c4c
 X-GitHub-Login: jiphex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A hard failure breaks the NixOS installer, which can't possibly
-know the interface names in advance.
-
-(cherry picked from commit be01320a6c39867eac0a20b4dfe04680d3b1ce26)
+(cherry picked from commit 1817df0beb89a26050c5e1a7f9a12e4256cab427)
 ---
- .../modules/services/networking/wpa_supplicant.nix  | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/games/steam/fhsenv.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index 8a0685c3d96b..c0a4ce40760a 100644
---- a/nixos/modules/services/networking/wpa_supplicant.nix
-+++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -42,6 +42,11 @@ in {
-         description = ''
-           The interfaces <command>wpa_supplicant</command> will use. If empty, it will
-           automatically use all wireless interfaces.
-+          <warning><para>
-+            The automatic discovery of interfaces does not work reliably on boot:
-+            it may fail and leave the system without network. When possible, specify
-+            a known interface name.
-+          </para></warning>
-         '';
-       };
+diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+index 44bee8ff11a1..fe3dde7167b5 100644
+--- a/pkgs/games/steam/fhsenv.nix
++++ b/pkgs/games/steam/fhsenv.nix
+@@ -98,6 +98,7 @@ in buildFHSUserEnv rec {
+     xorg.libXfixes
+     libGL
+     libva
++    pipewire.lib
  
-@@ -225,6 +230,14 @@ in {
-       message = ''options networking.wireless."${name}".{psk,pskRaw,auth} are mutually exclusive'';
-     });
- 
-+    warnings =
-+      optional (cfg.interfaces == [] && config.systemd.services.wpa_supplicant.wantedBy != [])
-+      ''
-+        No network interfaces for wpa_supplicant have been configured: the service
-+        may randomly fail to start at boot. You should specify at least one using the option
-+        networking.wireless.interfaces.
-+      '';
-+
-     environment.systemPackages = [ package ];
- 
-     services.dbus.packages = [ package ];
+     # Not formally in runtime but needed by some games
+     at-spi2-atk
