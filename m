@@ -1,39 +1,38 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] python3Packages.aiostream: 0.4.2 -> 0.4.3
-Date: Fri, 18 Jun 2021 22:00:55 +0000
-Message-ID: <127419.patch.64ff77d88931@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] python3Packages.amazon_kclpy: 2.0.1 -> 2.0.2
+Date: Fri, 18 Jun 2021 22:00:56 +0000
+Message-ID: <127419.patch.08a842f265cf@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/64ff77d889318fe0100c91f9fecbf896ecf53255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/08a842f265cfcd1f44ca76ab16053169951919cd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiostream/default.nix | 4 ++--
+ pkgs/development/python-modules/amazon_kclpy/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiostream/default.nix b/pkgs/development/python-modules/aiostream/default.nix
-index b51a71056992..0bdab3bb2833 100644
---- a/pkgs/development/python-modules/aiostream/default.nix
-+++ b/pkgs/development/python-modules/aiostream/default.nix
-@@ -9,14 +9,14 @@
+diff --git a/pkgs/development/python-modules/amazon_kclpy/default.nix b/pkgs/development/python-modules/amazon_kclpy/default.nix
+index 44dc739f1ca8..b39d3902740d 100644
+--- a/pkgs/development/python-modules/amazon_kclpy/default.nix
++++ b/pkgs/development/python-modules/amazon_kclpy/default.nix
+@@ -2,13 +2,13 @@
  
  buildPythonPackage rec {
-   pname = "aiostream";
--  version = "0.4.2";
-+  version = "0.4.3";
-   disabled = pythonOlder "3.6";
+   pname = "amazon_kclpy";
+-  version = "2.0.1";
++  version = "2.0.2";
  
    src = fetchFromGitHub {
-     owner = "vxgmichel";
-     repo = pname;
+     owner = "awslabs";
+     repo = "amazon-kinesis-client-python";
      rev = "v${version}";
--    sha256 = "0ss41hzvlnyll5xc5ddxqyqqw4gnd67yyhci25xnb1vpcz0jqsq8";
-+    sha256 = "1r3x9qwl08yscmzvhafc6gsmq84lr17s6p7a1qxr49cmdvjzsc13";
+-    sha256 = "13iq217fg0bxafp2rl684pg1rz4jbwid8cc8ip4rim07kzn65lbg";
++    sha256 = "12yxcwml6g86sv1pj3wc2k97md9szdj6xx07qwri1mr9bdkzw7rv";
    };
  
-   checkInputs = [ pytestCheckHook pytestcov pytest-asyncio ];
+   # argparse is just required for python2.6
