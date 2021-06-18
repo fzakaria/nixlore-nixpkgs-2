@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python3Packages.tempora: 4.0.1 -> 4.0.2
-Date: Fri, 18 Jun 2021 21:59:51 +0000
-Message-ID: <127419.patch.198278dc41f3@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python3Packages.terminado: 0.9.3 -> 0.10.1
+Date: Fri, 18 Jun 2021 21:59:52 +0000
+Message-ID: <127419.patch.4bb256c55654@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/198278dc41f323e789d6d4fc9e906ca582af3db6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/4bb256c55654542f7877ad20bc65e395a8b723e6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tempora/default.nix | 4 ++--
+ pkgs/development/python-modules/terminado/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tempora/default.nix b/pkgs/development/python-modules/tempora/default.nix
-index 734bfc645027..b06a53cb333c 100644
---- a/pkgs/development/python-modules/tempora/default.nix
-+++ b/pkgs/development/python-modules/tempora/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/terminado/default.nix b/pkgs/development/python-modules/terminado/default.nix
+index 846c8157b75f..27c159349b0a 100644
+--- a/pkgs/development/python-modules/terminado/default.nix
++++ b/pkgs/development/python-modules/terminado/default.nix
+@@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "tempora";
--  version = "4.0.1";
-+  version = "4.0.2";
+   pname = "terminado";
+-  version = "0.9.3";
++  version = "0.10.1";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "9af06854fafb26d3d40d3dd6402e8baefaf57f90e48fdc9a94f6b22827a60fb3";
-+    sha256 = "10fdc29bf85fa0df39a230a225bb6d093982fc0825b648a414bbc06bddd79909";
+-    sha256 = "261c0b7825fecf629666e1820b484a5380f7e54d6b8bd889fa482e99dcf9bde4";
++    sha256 = "89d5dac2f4e2b39758a0ff9a3b643707c95a020a6df36e70583b88297cd59cbe";
    };
  
-   disabled = pythonOlder "3.2";
+   propagatedBuildInputs = [ ptyprocess tornado ];
