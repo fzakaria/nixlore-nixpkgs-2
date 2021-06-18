@@ -1,27 +1,21 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ocamlPackages.tls: 0.13.1 -> 0.13.2
-Date: Fri, 18 Jun 2021 07:03:54 +0000
-Message-ID: <125882.rc654190628@nixpkgs.nixlore.dev>
-In-Reply-To: <125882.rc654187310@nixpkgs.nixlore.dev>
-References: <125882@nixpkgs.nixlore.dev> <125882.rc654187310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.elgato: init at 2.1.1
+Date: Fri, 18 Jun 2021 09:54:20 +0000
+Message-ID: <126047.c863914831@nixpkgs.nixlore.dev>
+In-Reply-To: <126047@nixpkgs.nixlore.dev>
+References: <126047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125882#discussion_r654190628
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126047#issuecomment-863914831
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/tls/default.nix b/pkgs/development/ocaml-modules/tls/default.nix
-> @@ -1,15 +1,17 @@
-> [...]
->  
->  buildDunePackage rec {
->    pname = "tls";
-> -  version = "0.13.1";
-> +  version = "0.13.2";
->  
-> -  src = fetchurl {
-> -    url = "https://github.com/mirleft/ocaml-tls/releases/download/v${version}/tls-v${version}.tbz";
+> As the author of the upstream package, I do not agree with this package being added.
+> 
+> While licensing wise I cannot stop you at this point, I think the way it is used and packaged in this project harms the user experience and thus the upstream project.
+> 
+> Thank you for considering.
 
-Done
+We know this. Please stop posting this under new packages or updates here. Thank you.
