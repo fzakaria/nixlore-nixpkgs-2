@@ -1,36 +1,19 @@
-From: "06kellyjac" <06kellyjac@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rekor-cli, rekor-server: 0.1.1 -> 0.2.0
-Date: Fri, 18 Jun 2021 08:58:31 +0000
-Message-ID: <127191.rc654264244@nixpkgs.nixlore.dev>
-In-Reply-To: <127191.rc654244425@nixpkgs.nixlore.dev>
-References: <127191@nixpkgs.nixlore.dev> <127191.rc654244425@nixpkgs.nixlore.dev>
+Subject: Re: [Hydra failure] attribute 'elkPackages' missing, at /build/source/pkgs/tools/misc/logstash/6.x.nix:58:30
+Date: Fri, 18 Jun 2021 08:59:35 +0000
+Message-ID: <127274.c863880073@nixpkgs.nixlore.dev>
+In-Reply-To: <127274@nixpkgs.nixlore.dev>
+References: <127274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127191#discussion_r654264244
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127274#issuecomment-863880073
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/rekor/default.nix b/pkgs/tools/security/rekor/default.nix
-> @@ -1,21 +1,25 @@
-> [...]
-> +      vendorSha256 = "1wlh505ypwyr91wi80fpbap3far3fljwjd4mql2qcqgg0b1yay9s";
->  
-> -      inherit subPackages postInstall;
-> +      subPackages = [ packageToBuild ];
-> +
-> +      preBuild = ''
-> +        buildFlagsArray+=("-ldflags" "-s -w -X github.com/sigstore/rekor/${packageToBuild}/app.gitVersion=v${version}")
-> +      '';
-
-you want it moved back to this format??
-
+The commit you found shows a different error for me:
 ```
-buildFlagsArray = [
-  "-ldflags="
-  "-s"
-  "-w"
-  "-X github.com/sigstore/rekor/${packageToBuild}/app.gitVersion=v${version}"
-];
+$ nix build -f pkgs/top-level/release.nix tarball
+error: syntax error, unexpected OR, at $nixpkgs/pkgs/servers/x11/xorg/default.nix:3135:1
 ```
