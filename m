@@ -1,35 +1,45 @@
-From: "leotaku" <leotaku@users.noreply.github.com>
+From: "Leo Gaskin" <leo.gaskin@le0.gs>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] netdata: Fix netdata-claim.sh
-Date: Fri, 18 Jun 2021 17:22:35 +0000
-Message-ID: <127381@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] netdata: Ensure netdata-claim.sh can find the openssl binary
+Date: Fri, 18 Jun 2021 17:22:36 +0000
+Message-ID: <127381.patch.3d6470d3450c@nixpkgs.nixlore.dev>
+In-Reply-To: <127381@nixpkgs.nixlore.dev>
+References: <127381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127381
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127381/commits/3d6470d3450c6af34ccafe92c7e8ad31c6c1e343
 X-GitHub-Login: leotaku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-This should fix the first issue listed in  #127375, namely that the `netdata-claim.sh` script is unable to find both `openssl` and `sbin/netdatacli`.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127381
-base-commit: 4b4f4bf2845c6e2cc21cd30f2e297908c67d8611
+ pkgs/tools/system/netdata/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
+index e00c2bfafb31..e1694989c4a7 100644
+--- a/pkgs/tools/system/netdata/default.nix
++++ b/pkgs/tools/system/netdata/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, callPackage, fetchFromGitHub, autoreconfHook, pkg-config
++{ lib, stdenv, callPackage, fetchFromGitHub, autoreconfHook, pkg-config, makeWrapper
+ , CoreFoundation, IOKit, libossp_uuid
+ , nixosTests
+ , curl, libcap, libuuid, lm_sensors, zlib
+@@ -27,7 +27,7 @@ in stdenv.mkDerivation rec {
+     fetchSubmodules = true;
+   };
+ 
+-  nativeBuildInputs = [ autoreconfHook pkg-config ];
++  nativeBuildInputs = [ autoreconfHook pkg-config makeWrapper ];
+   buildInputs = [ curl.dev zlib.dev ]
+     ++ optionals stdenv.isDarwin [ CoreFoundation IOKit libossp_uuid ]
+     ++ optionals (!stdenv.isDarwin) [ libcap.dev libuuid.dev ]
+@@ -80,6 +80,7 @@ in stdenv.mkDerivation rec {
+ 
+   postFixup = ''
+     rm -r $out/sbin
++    wrapProgram $out/bin/netdata-claim.sh --prefix PATH : ${openssl}/bin
+   '';
+ 
+   passthru.tests.netdata = nixosTests.netdata;
