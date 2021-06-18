@@ -1,37 +1,56 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/python: explain bulk package set updates
-Date: Fri, 18 Jun 2021 23:17:29 +0000
-Message-ID: <127427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/python: explain bulk package set updates
+Date: Fri, 18 Jun 2021 23:17:30 +0000
+Message-ID: <127427.patch.7ea416c94bc6@nixpkgs.nixlore.dev>
+In-Reply-To: <127427@nixpkgs.nixlore.dev>
+References: <127427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127427/commits/7ea416c94bc6107e6c2c09c4ab90a87fa07ccd19
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Doing #127419 and we tought documentation it would be good.
-
-In addition to broken english I bring you: uninspired english. Bite me!
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127427
-base-commit: 01c81e1a3bc16874f3d121b108cc1a998efb5831
+ doc/languages-frameworks/python.section.md | 30 ++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 53df328f8d48..987ea1af9daa 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -1602,3 +1602,33 @@ The following rules are desired to be respected:
+   If necessary, `pname` has to be given a different value within `fetchPypi`.
+ * Attribute names in `python-packages.nix` should be sorted alphanumerically to
+   avoid merge conflicts and ease locating attributes.
++
++## Package set maintenance
++
++The whole Python package set has a lot of packages that do not see regular
++updates, because they either are a very fragile component in the Python
++ecosystem, like for example the `hypothesis` package, or packages that have
++no maintainer, so maintenance falls back to the package set maintainers.
++
++### Updating packages in bulk
++
++There is a tool to update alot of python libraries in bulk, it exists at
++`maintainers/scripts/update-python-libraries` with this repository.
++
++It can quickly update minor or major versions for all packages selected
++and create update commits, and supports the `fetchPypi`, `fetchurl` and
++`fetchFromGitHub` fetchers. When updating lots of packages that are
++hosted on GitHub, exporting a `GITHUB_API_TOKEN` is highly recommended.
++
++Updating packages in bulk leads to lots of breakages, which is why a
++stabilization period on the `python-unstable` branch is required.
++
++Once the branch is sufficiently stable it should normally be merged
++into the `staging` branch.
++
++An exemplary call to update all python libraries between minor versions
++would be:
++
++```ShellSession
++$ maintainers/scripts/update-python-libraries --target minor --commit --use-pkgs-prefix pkgs/development/python-modules/**/default.nix
++```
