@@ -1,32 +1,35 @@
-From: "Leo Gaskin" <34915973+leotaku@users.noreply.github.com>
+From: "leotaku" <leotaku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] netdata: Use makeBinPath for adding OpenSSL to PATH
-Date: Fri, 18 Jun 2021 17:22:38 +0000
-Message-ID: <127381.patch.24d5b0504616@nixpkgs.nixlore.dev>
-In-Reply-To: <127381@nixpkgs.nixlore.dev>
-References: <127381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/netdata: Disable PrivateTmp setting for Netdata service
+Date: Fri, 18 Jun 2021 17:28:24 +0000
+Message-ID: <127382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127381/commits/24d5b0504616a6e1534eadc069a14f118506cb28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127382
 X-GitHub-Login: leotaku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
----
- pkgs/tools/system/netdata/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index 75eef09f3ba1..673d29d61aa1 100644
---- a/pkgs/tools/system/netdata/default.nix
-+++ b/pkgs/tools/system/netdata/default.nix
-@@ -79,7 +79,7 @@ in stdenv.mkDerivation rec {
-   ];
- 
-   postFixup = ''
--    wrapProgram $out/bin/netdata-claim.sh --prefix PATH : ${openssl}/bin
-+    wrapProgram $out/bin/netdata-claim.sh --prefix PATH : ${lib.makeBinPath [ openssl ]}
-   '';
- 
-   passthru.tests.netdata = nixosTests.netdata;
+This should fix the second issue listed in  #127375, namely that the `netdata-claim.sh` script is unable to find and open the Netdata socket.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127382
+base-commit: cc9e99b9d925630a71b82154c883428a463610f4
