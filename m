@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ajs124" <ajs124@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Fix nixUnstable cross compilation
-Date: Wed, 16 Jun 2021 13:44:17 +0000
-Message-ID: <107909.closed.1623851057@nixpkgs.nixlore.dev>
-In-Reply-To: <107909@nixpkgs.nixlore.dev>
-References: <107909@nixpkgs.nixlore.dev>
+Subject: Re: yed: cannot build derivation "cannot find zipfile directory"
+Date: Fri, 18 Jun 2021 22:18:52 +0000
+Message-ID: <107756.closed.1624054732@nixpkgs.nixlore.dev>
+In-Reply-To: <107756@nixpkgs.nixlore.dev>
+References: <107756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/107909
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107756
+X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.
