@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: don't install uninstall.sh
-Date: Fri, 18 Jun 2021 11:46:45 +0000
-Message-ID: <127328.r687321433@nixpkgs.nixlore.dev>
-In-Reply-To: <127328@nixpkgs.nixlore.dev>
-References: <127328@nixpkgs.nixlore.dev>
+Subject: Re: [Hydra failure] attribute 'elkPackages' missing, at /build/source/pkgs/tools/misc/logstash/6.x.nix:58:30
+Date: Fri, 18 Jun 2021 11:48:29 +0000
+Message-ID: <127274.c863980112@nixpkgs.nixlore.dev>
+In-Reply-To: <127274@nixpkgs.nixlore.dev>
+References: <127274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127328#pullrequestreview-687321433
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127274#issuecomment-863980112
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+As you say, it would be easy enough way to work around this particular issue (I verified that) and down-sides seem very low, so perhaps 🤷🏽
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+BTW, even if a couple tarballs would get missed, we apparently had much larger issues unnoticed: https://discourse.nixos.org/t/is-tarballs-nixos-org-stuck-at-19-09/13647
