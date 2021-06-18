@@ -1,16 +1,16 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos-rebuild: fix --use-remote-sudo
-Date: Fri, 18 Jun 2021 00:55:13 +0000
-Message-ID: <127284@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos-rebuild: fix --use-remote-sudo
+Date: Fri, 18 Jun 2021 00:55:14 +0000
+Message-ID: <127284.patch.35a8d78e44d5@nixpkgs.nixlore.dev>
+In-Reply-To: <127284@nixpkgs.nixlore.dev>
+References: <127284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127284
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127284/commits/35a8d78e44d566d6d2ddba42ae5137f7a511a090
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-###### Motivation for this change
 
 Currently fails with:
 
@@ -20,23 +20,20 @@ Currently fails with:
 
 It seems setting an explicit PATH in the ssh command overrides the
 remote setuid wrappers.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested `--use-remote-sudo` now works
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127284
-base-commit: 34d8d085cad24649e33bf0952d0af91213e32e9c
+ pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+index d6853bf47299..69e0dee1d20c 100755
+--- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
++++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+@@ -139,7 +139,7 @@ buildHostCmd() {
+     if [ -z "$buildHost" ]; then
+         "$@"
+     elif [ -n "$remoteNix" ]; then
+-        ssh $SSHOPTS "$buildHost" env PATH="$remoteNix":'$PATH' "${maybeSudo[@]}" "$@"
++        ssh $SSHOPTS "$buildHost" "${maybeSudo[@]}" env PATH="$remoteNix":'$PATH' "$@"
+     else
+         ssh $SSHOPTS "$buildHost" "${maybeSudo[@]}" "$@"
+     fi
