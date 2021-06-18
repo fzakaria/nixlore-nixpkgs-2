@@ -1,10 +1,12 @@
-From: "cmars" <cmars@users.noreply.github.com>
+From: "Casey Marshall" <git@cmars.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xhyve: 20191001 -> 20210203
-Date: Fri, 18 Jun 2021 20:22:08 +0000
-Message-ID: <127406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xhyve: 20191001 -> 20210203
+Date: Fri, 18 Jun 2021 20:22:09 +0000
+Message-ID: <127406.patch.70ef0a4c5b13@nixpkgs.nixlore.dev>
+In-Reply-To: <127406@nixpkgs.nixlore.dev>
+References: <127406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127406/commits/70ef0a4c5b137cb175d6928b267b2b75e9b1a6a5
 X-GitHub-Login: cmars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,36 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Updating fixes xhyve problems on Big Sur, see
 https://github.com/machyve/xhyve/pull/200 for example.
-
-###### Motivation for this change
-
-Recently got my hands on a mbp and of course I had to set up Nix :)
-
-Found that xhyve wasn't working (tried 21.05 and unstable darwin channels), for example:
-```
-[nix-shell:~/Projects/xhyve]$ ./xhyverun-tinycorelinux.sh
-vmx_set_ctlreg: cap_field: 2 bit: 20 unspecified don't care
-vmx_init: processor does not support desired secondary processor-based controls
-Unable to create VM (22)
-```
-Updated the git commit hash to latest xhyve master and it starting working.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [X] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [X] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127406
-base-commit: 78ca8a52b52d6c9fccbcf17a11a36552791c58a2
+ pkgs/applications/virtualization/xhyve/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/virtualization/xhyve/default.nix b/pkgs/applications/virtualization/xhyve/default.nix
+index db9a7ef82577..f093e94696cf 100644
+--- a/pkgs/applications/virtualization/xhyve/default.nix
++++ b/pkgs/applications/virtualization/xhyve/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "xhyve";
+-  version = "20191001";
++  version = "20210203";
+ 
+   src = fetchFromGitHub {
+     owner = "machyve";
+     repo = "xhyve";
+-    rev = "1f46a3d0bbeb6c90883f302425844fcc3800a776";
+-    sha256 = "0mm9xa0v6n7xl2qypnppq5abdncd31vffiklrhcrlni5ymyh9ia5";
++    rev = "83516a009c692ea5d2993d1071e68d05d359b11e";
++    sha256 = "1pjdg4ppy6qh3vr1ls5zyw3jzcvwny9wydnmfpadwij1hvns7lj3";
+   };
+ 
+   buildInputs = [ Hypervisor vmnet xpc libobjc zlib ];
