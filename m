@@ -1,28 +1,33 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Update pkgs/development/libraries/libvori/default.nix
-Date: Fri, 18 Jun 2021 16:03:35 +0000
-Message-ID: <127373.patch.4ba0878b3cb4@nixpkgs.nixlore.dev>
-In-Reply-To: <127373@nixpkgs.nixlore.dev>
-References: <127373@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] home-assistant: support enocean component
+Date: Fri, 18 Jun 2021 16:04:50 +0000
+Message-ID: <127374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127373/commits/4ba0878b3cb44cc5b3bb6f537c6cbf1d52b10761
-X-GitHub-Login: sheepforce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127374
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libvori/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/libvori/default.nix b/pkgs/development/libraries/libvori/default.nix
-index 242b2ec9dcfe..2eb7bffbdf12 100644
---- a/pkgs/development/libraries/libvori/default.nix
-+++ b/pkgs/development/libraries/libvori/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchurl, cmake } :
-+{ stdenv, lib, fetchurl, cmake }:
- 
- stdenv.mkDerivation rec {
-   pname = "libvori";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127374
+base-commit: 1d9d0415bc1ae2d831c67c23d45612f1d8c91f26
