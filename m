@@ -1,17 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xdg-desktop-portal-wlr: 0.3.0 -> 0.4.0 and module
-Date: Fri, 18 Jun 2021 08:38:55 +0000
-Message-ID: <127085.c863866863@nixpkgs.nixlore.dev>
-In-Reply-To: <127085@nixpkgs.nixlore.dev>
-References: <127085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.VST: 2.7.1 -> 2.8
+Date: Fri, 18 Jun 2021 08:39:33 +0000
+Message-ID: <127079.merged.1624005573@nixpkgs.nixlore.dev>
+In-Reply-To: <127079@nixpkgs.nixlore.dev>
+References: <127079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127085#issuecomment-863866863
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127079
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@minijackson Yeah, that would be good.
-
-PipeWire should not conflict with PulseAudio unless you also enable the Pulse server. For example, GNOME Shell also depends on PipeWire for screen sharing but still uses PulseAudio by default.
+Merged into master as c1cb31af6bcc552c6d4fbdb0afc341d35a528279.
