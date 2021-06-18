@@ -1,37 +1,15 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "jiphex" <jiphex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] steamPackages.steam-runtime: 0.20210317.0 -> 0.20210527.0
-Date: Fri, 18 Jun 2021 09:44:48 +0000
-Message-ID: <127330.patch.a29ce4a574d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] Merge pull request #126144 from NixOS/backport-126138-to-release-21.05
+Date: Fri, 18 Jun 2021 09:44:49 +0000
+Message-ID: <127330.patch.0507e901b325@nixpkgs.nixlore.dev>
 In-Reply-To: <127330@nixpkgs.nixlore.dev>
 References: <127330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/a29ce4a574d3bf2e8a97ab09d12c218cee5c8023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/0507e901b325e9487e971d9918cba5aa9c54aace
 X-GitHub-Login: jiphex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2033f37fb284bd55159ea1650aa93a635caaffb3)
----
- pkgs/games/steam/runtime.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/steam/runtime.nix b/pkgs/games/steam/runtime.nix
-index b501df598ef6..ab2c19249aa2 100644
---- a/pkgs/games/steam/runtime.nix
-+++ b/pkgs/games/steam/runtime.nix
-@@ -8,11 +8,11 @@ stdenv.mkDerivation rec {
- 
-   pname = "steam-runtime";
-   # from https://repo.steampowered.com/steamrt-images-scout/snapshots/
--  version = "0.20210317.0";
-+  version = "0.20210527.0";
- 
-   src = fetchurl {
-     url = "https://repo.steampowered.com/steamrt-images-scout/snapshots/${version}/steam-runtime.tar.xz";
--    sha256 = "061z2r33n2017prmhdxm82cly3qp3bma2q70pqs57adl65yvg7vw";
-+    sha256 = "1880d1byn265w0vy5p98d8w8virnbywj707ydybj7rixhid2gzdc";
-     name = "scout-runtime-${version}.tar.gz";
-   };
- 
+[nixlore: commit 0507e901b325e9487e971d9918cba5aa9c54aace is a merge and has no patch of its own.]
