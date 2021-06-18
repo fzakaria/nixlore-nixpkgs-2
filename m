@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python3Packages.tvdb_api: 3.0.2 -> 3.1.0
-Date: Fri, 18 Jun 2021 22:00:11 +0000
-Message-ID: <127419.patch.6a41f87ebf39@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python3Packages.tvnamer: 3.0.2 -> 3.0.4
+Date: Fri, 18 Jun 2021 22:00:12 +0000
+Message-ID: <127419.patch.83fdfe468d0b@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/6a41f87ebf392f80b306ebc758d8b59461de4011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/83fdfe468d0bf53b6ec01bb67663a4056fc8b5f3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tvdb_api/default.nix | 4 ++--
+ pkgs/development/python-modules/tvnamer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tvdb_api/default.nix b/pkgs/development/python-modules/tvdb_api/default.nix
-index 845aff673b76..2af25abf3ed7 100644
---- a/pkgs/development/python-modules/tvdb_api/default.nix
-+++ b/pkgs/development/python-modules/tvdb_api/default.nix
+diff --git a/pkgs/development/python-modules/tvnamer/default.nix b/pkgs/development/python-modules/tvnamer/default.nix
+index 6a720421c72f..a9439d3e8878 100644
+--- a/pkgs/development/python-modules/tvnamer/default.nix
++++ b/pkgs/development/python-modules/tvnamer/default.nix
 @@ -7,11 +7,11 @@
  
  buildPythonPackage rec {
-   pname = "tvdb_api";
+   pname = "tvnamer";
 -  version = "3.0.2";
-+  version = "3.1.0";
++  version = "3.0.4";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "6a0135815cb680da38d78121d4d659d8e54a25f4db2816cd86d62916b92f23b2";
-+    sha256 = "f63f6db99441bb202368d44aaabc956acc4202b18fc343a66bf724383ee1f563";
+-    sha256 = "a5ff916e104b2c0b567c2c7f2d8ae15a66a7ac57d67390e7c67207a33b79022f";
++    sha256 = "dc2ea8188df6ac56439343630466b874c57756dd0b2538dd8e7905048f425f04";
    };
  
-   propagatedBuildInputs = [ requests-cache ];
+   checkInputs = [ pytest ];
