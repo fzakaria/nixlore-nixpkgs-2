@@ -1,40 +1,30 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] home-assistant: update component-packages.nix
-Date: Fri, 18 Jun 2021 14:17:43 +0000
-Message-ID: <127361.patch.ab8d6df7fa40@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: test mhz19 component
+Date: Fri, 18 Jun 2021 14:17:44 +0000
+Message-ID: <127361.patch.0dd87d9024db@nixpkgs.nixlore.dev>
 In-Reply-To: <127361@nixpkgs.nixlore.dev>
 References: <127361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127361/commits/ab8d6df7fa40aaab84e10c425ffa3199ffe74b73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127361/commits/0dd87d9024db5fb8ed1cfdde5f8c93523e4f8ea0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/home-assistant/component-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 4a60fcf0c9d3..372f0cf6ad18 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -503,7 +503,7 @@
-     "meteoclimatic" = ps: with ps; [ pymeteoclimatic ];
-     "metoffice" = ps: with ps; [ ]; # missing inputs: datapoint
-     "mfi" = ps: with ps; [ ]; # missing inputs: mficlient
--    "mhz19" = ps: with ps; [ ]; # missing inputs: pmsensor
-+    "mhz19" = ps: with ps; [ pmsensor ];
-     "microsoft" = ps: with ps; [ ]; # missing inputs: pycsspeechtts
-     "microsoft_face" = ps: with ps; [ aiohttp-cors ];
-     "microsoft_face_detect" = ps: with ps; [ aiohttp-cors ];
-@@ -739,7 +739,7 @@
-     "sensor" = ps: with ps; [ sqlalchemy ];
-     "sentry" = ps: with ps; [ sentry-sdk ];
-     "serial" = ps: with ps; [ pyserial-asyncio ];
--    "serial_pm" = ps: with ps; [ ]; # missing inputs: pmsensor
-+    "serial_pm" = ps: with ps; [ pmsensor ];
-     "sesame" = ps: with ps; [ ]; # missing inputs: pysesame2
-     "seven_segments" = ps: with ps; [ pillow ];
-     "seventeentrack" = ps: with ps; [ ]; # missing inputs: py17track
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 04a2aed97de5..6f401323aa9f 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -501,6 +501,7 @@ in with py.pkgs; buildPythonApplication rec {
+     "met"
+     "met_eireann"
+     "meteoclimatic"
++    "mhz19"
+     "microsoft_face"
+     "microsoft_face_detect"
+     "microsoft_face_identify"
