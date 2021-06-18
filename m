@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytorch: 1.8.1 -> 1.9.0
-Date: Fri, 18 Jun 2021 10:07:17 +0000
-Message-ID: <127094.merged.1624010837@nixpkgs.nixlore.dev>
-In-Reply-To: <127094@nixpkgs.nixlore.dev>
-References: <127094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exiv2: 0.27.3 -> 0.27.4
+Date: Fri, 18 Jun 2021 10:07:31 +0000
+Message-ID: <127172.merged.1624010851@nixpkgs.nixlore.dev>
+In-Reply-To: <127172@nixpkgs.nixlore.dev>
+References: <127172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127172
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cddff1d7a280a7d7feb27c722105f225eee90375.
+Merged into master as f6f0b937b3fbb685d676a903af8c61a12b699516.
