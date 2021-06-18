@@ -1,27 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana: 8.0.2 -> 8.0.3
-Date: Fri, 18 Jun 2021 18:21:45 +0000
-Message-ID: <127376.rc654610312@nixpkgs.nixlore.dev>
-In-Reply-To: <127376.rc654608341@nixpkgs.nixlore.dev>
-References: <127376@nixpkgs.nixlore.dev> <127376.rc654608341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.25.72 -> 1.25.73
+Date: Fri, 18 Jun 2021 18:23:00 +0000
+Message-ID: <127162.c864205431@nixpkgs.nixlore.dev>
+In-Reply-To: <127162@nixpkgs.nixlore.dev>
+References: <127162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127376#discussion_r654610312
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127162#issuecomment-864205431
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/monitoring/grafana/default.nix b/pkgs/servers/monitoring/grafana/default.nix
-> @@ -2,33 +2,24 @@
-> [...]
-> +    sha256 = "sha256-2x0FhKinrXAFenJcUDh4Q3RJNBrqixKBNZT7BZNNOj8=";
->    };
->  
->    vendorSha256 = "sha256-x7sSVIim/TOhMTbnRK/fpgxiSRSO8KwGILTE2i1gU3U=";
->  
-> -  patches = [
-> -    # https://github.com/grafana/grafana/pull/35635 (fixes declarative plugins for us)
-> -    (fetchpatch {
+Result of `nixpkgs-review pr 127162` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@SuperSandro2000 done
+  1 package built:
+
+- brave
