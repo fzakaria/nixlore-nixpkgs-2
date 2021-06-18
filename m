@@ -1,39 +1,40 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python3Packages.batchspawner: 1.0.1 -> 1.1.0
-Date: Fri, 18 Jun 2021 22:01:01 +0000
-Message-ID: <127419.patch.e5e281d77646@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python3Packages.bip_utils: 1.9.0 -> 1.11.1
+Date: Fri, 18 Jun 2021 22:01:02 +0000
+Message-ID: <127419.patch.a37f4d84ce98@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/e5e281d776462307691da5999179d77607129a73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/a37f4d84ce987d2588497a8c351303ba140e9e15
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/batchspawner/default.nix | 4 ++--
+ pkgs/development/python-modules/bip_utils/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/batchspawner/default.nix b/pkgs/development/python-modules/batchspawner/default.nix
-index 2acfa5ecd171..2b7cd1b21ecc 100644
---- a/pkgs/development/python-modules/batchspawner/default.nix
-+++ b/pkgs/development/python-modules/batchspawner/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/bip_utils/default.nix b/pkgs/development/python-modules/bip_utils/default.nix
+index 94f6e3df8f2e..3d3c85eea3b4 100644
+--- a/pkgs/development/python-modules/bip_utils/default.nix
++++ b/pkgs/development/python-modules/bip_utils/default.nix
+@@ -8,7 +8,7 @@
  
  buildPythonPackage rec {
-   pname = "batchspawner";
--  version = "1.0.1";
-+  version = "1.1.0";
-   disabled = isPy27;
+   pname = "bip_utils";
+-  version = "1.9.0";
++  version = "1.11.1";
  
-   src = fetchFromGitHub {
-     owner = "jupyterhub";
-     repo = "batchspawner";
+   disabled = pythonOlder "3.6";
+ 
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+     owner = "ebellocchia";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "0vqf3qc2yp52441s6xwgixgl37976qqgpd9sshbgh924j314v1yv";
-+    sha256 = "0zv485b7fk5zlwgp5fyibanqzbpisdl2a0gz70fwdj4kl462axnw";
+-    sha256 = "0i1jdpdsrc8cal5x0b1am9mgbca69ymxlaqpkw0y4d0m3m6vs33k";
++    sha256 = "0r8h979rklq7cvl0b449mfrx62dv367s31zgwfqn81kj72i3ndg4";
    };
  
-   propagatedBuildInputs = [
+   propagatedBuildInputs = [ ecdsa pysha3 ];
