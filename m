@@ -1,12 +1,12 @@
 From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: deluge: add back GeoIP support
-Date: Fri, 18 Jun 2021 02:44:27 +0000
-Message-ID: <107217.c863712799@nixpkgs.nixlore.dev>
-In-Reply-To: <107217@nixpkgs.nixlore.dev>
-References: <107217@nixpkgs.nixlore.dev>
+Subject: Re: deluge: enable tests
+Date: Fri, 18 Jun 2021 02:44:29 +0000
+Message-ID: <107201.c863712813@nixpkgs.nixlore.dev>
+In-Reply-To: <107201@nixpkgs.nixlore.dev>
+References: <107201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107217#issuecomment-863712799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/107201#issuecomment-863712813
 X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
