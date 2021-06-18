@@ -1,36 +1,29 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Bump from 4.25.2 to 4.25.4.
-Date: Fri, 18 Jun 2021 19:10:32 +0000
-Message-ID: <127392.patch.ad8bc531cca4@nixpkgs.nixlore.dev>
-In-Reply-To: <127392@nixpkgs.nixlore.dev>
-References: <127392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] symfony-cli: 4.25.2 -> 4.25.4
+Date: Fri, 18 Jun 2021 19:11:24 +0000
+Message-ID: <127393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127392/commits/ad8bc531cca4305798bf5371509f4feaa7b134c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127393
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/symfony-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-diff --git a/pkgs/development/tools/symfony-cli/default.nix b/pkgs/development/tools/symfony-cli/default.nix
-index eb12f9e1dcd7..6ff541b933c4 100644
---- a/pkgs/development/tools/symfony-cli/default.nix
-+++ b/pkgs/development/tools/symfony-cli/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "symfony-cli";
--  version = "4.25.2";
-+  version = "4.25.4";
- 
-   src = fetchurl {
-     url = "https://github.com/symfony/cli/releases/download/v${version}/symfony_linux_amd64.gz";
--    sha256 = "8bfa53c1479883e9b48d2e4e5d3f6f7a511df73d65fe5c7b07a4890ee2c75c7e";
-+    sha256 = "94ade97d79e6949022ac45e4f8f9c025a9e3efa54a1a891a086a24eb9a9765a7";
-   };
- 
-   dontBuild = true;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127393
+base-commit: bad3ccd099ebe9a8aa017bda8500ab02787d90aa
