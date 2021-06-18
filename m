@@ -1,12 +1,12 @@
 From: "jnetod" <jnetod@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] zfs: patch client path used in smb share
-Date: Fri, 18 Jun 2021 17:39:10 +0000
-Message-ID: <92378.rc654590449@nixpkgs.nixlore.dev>
-In-Reply-To: <92378.patch.a4cb90bdbd57@nixpkgs.nixlore.dev>
-References: <92378@nixpkgs.nixlore.dev> <92378.patch.a4cb90bdbd57@nixpkgs.nixlore.dev>
+Date: Fri, 18 Jun 2021 17:53:21 +0000
+Message-ID: <92378.rc654596793@nixpkgs.nixlore.dev>
+In-Reply-To: <92378.rc649721677@nixpkgs.nixlore.dev>
+References: <92378@nixpkgs.nixlore.dev> <92378.rc649721677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92378#discussion_r654590449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/92378#discussion_r654596793
 X-GitHub-Login: jnetod
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,15 +20,8 @@ Content-Transfer-Encoding: 8bit
 > +            "zfs set sharesmb=on rpool/root",
 > +            "smbclient -NL localhost",
 
-```suggestion
-            "zfs create -o mountpoint=legacy rpool/root",
-            # shared datasets cannot have legacy mountpoint
-            "zfs create rpool/shared_smb",
-            "mount -t zfs rpool/root /tmp/mnt",
-            "udevadm settle",
-            # wait for samba services
-            "systemctl is-system-running --wait",
-            "zfs set sharesmb=on rpool/shared_smb",
-            "zfs share rpool/shared_smb",
-            "smbclient -gNL localhost | grep rpool_shared_smb",
-```
+> If I add `net usershare info` it says https://discourse.nixos.org/t/help-with-samba-usershares-are-currently-disabled/4817
+
+Probably because samba was not started yet. I've added a command to wait for all services to start (or fail).
+
+But `net usershare` and `smbclient` are somewhat redundant for our purpose. Would you like to keep both checks?
