@@ -1,27 +1,17 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rekor-cli, rekor-server: 0.1.1 -> 0.2.0
-Date: Fri, 18 Jun 2021 17:06:51 +0000
-Message-ID: <127191.rc654574615@nixpkgs.nixlore.dev>
-In-Reply-To: <127191.rc654244425@nixpkgs.nixlore.dev>
-References: <127191@nixpkgs.nixlore.dev> <127191.rc654244425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crate2nix: 0.9.0 -> 0.10.0
+Date: Fri, 18 Jun 2021 17:07:36 +0000
+Message-ID: <127288.r687599152@nixpkgs.nixlore.dev>
+In-Reply-To: <127288@nixpkgs.nixlore.dev>
+References: <127288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127191#discussion_r654574615
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127288#pullrequestreview-687599152
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/rekor/default.nix b/pkgs/tools/security/rekor/default.nix
-> @@ -1,21 +1,25 @@
-> [...]
-> +      vendorSha256 = "1wlh505ypwyr91wi80fpbap3far3fljwjd4mql2qcqgg0b1yay9s";
->  
-> -      inherit subPackages postInstall;
-> +      subPackages = [ packageToBuild ];
-> +
-> +      preBuild = ''
-> +        buildFlagsArray+=("-ldflags" "-s -w -X github.com/sigstore/rekor/${packageToBuild}/app.gitVersion=v${version}")
-> +      '';
+Changes requested.
 
-Thanks for the info :+1: . I will take care of it next time.
+The release notes say "Warning: This release does not work on Mac OS with a recent nixpkgs. Help wanted.", so I don't think this should be merged... Or, at the very least, it should be marked broken on darwin (`broken = stdenv.isDarwin;`) before it is.
