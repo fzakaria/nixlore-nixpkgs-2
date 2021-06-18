@@ -1,36 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python3Packages.Twiggy: 0.5.0 -> 0.5.1
-Date: Fri, 18 Jun 2021 22:00:13 +0000
-Message-ID: <127419.patch.02751a7ec28a@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] python3Packages.twitter: 1.18.0 -> 1.19.3
+Date: Fri, 18 Jun 2021 22:00:14 +0000
+Message-ID: <127419.patch.ca50e23870b4@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/02751a7ec28a35242af6d2d5bf0b6fc1962b2fa9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/ca50e23870b42f33cb947eb9559a2d538947b536
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/twiggy/default.nix | 4 ++--
+ pkgs/development/python-modules/twitter/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/twiggy/default.nix b/pkgs/development/python-modules/twiggy/default.nix
-index 45e59860227a..748d45176613 100644
---- a/pkgs/development/python-modules/twiggy/default.nix
-+++ b/pkgs/development/python-modules/twiggy/default.nix
-@@ -6,11 +6,11 @@
+diff --git a/pkgs/development/python-modules/twitter/default.nix b/pkgs/development/python-modules/twitter/default.nix
+index 7114dc661f42..2434db6cd3d5 100644
+--- a/pkgs/development/python-modules/twitter/default.nix
++++ b/pkgs/development/python-modules/twitter/default.nix
+@@ -5,11 +5,11 @@
  
  buildPythonPackage rec {
-   pname = "Twiggy";
--  version = "0.5.0";
-+  version = "0.5.1";
+   pname = "twitter";
+-  version = "1.18.0";
++  version = "1.19.3";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "259ae96cb22e80c49e75c37dc2f7497028c5dc19018958f05fa00ec08fc2569f";
-+    sha256 = "7938840275972f6ce89994a5bdfb0b84f0386301a043a960af6364952e78ffe4";
+-    sha256 = "acdc85e5beea752967bb64c63bde8b915c49a31a01db1b2fecccf9f2c1d5c44d";
++    sha256 = "a56ff9575fbd50a51ce91107dcb5a4c3fd00c2ba1bcb172ce538b0948d3626e6";
    };
  
-   propagatedBuildInputs = [ six ];
+   doCheck = false;
