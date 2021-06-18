@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cannot build python3Packages.pecan
-Date: Fri, 18 Jun 2021 11:44:56 +0000
-Message-ID: <127290.c863978376@nixpkgs.nixlore.dev>
-In-Reply-To: <127290@nixpkgs.nixlore.dev>
-References: <127290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.thunar-media-tags-plugin: init at 0.3.0
+Date: Fri, 18 Jun 2021 11:45:28 +0000
+Message-ID: <127283.c863978644@nixpkgs.nixlore.dev>
+In-Reply-To: <127283@nixpkgs.nixlore.dev>
+References: <127283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127290#issuecomment-863978376
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127283#issuecomment-863978644
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You should make a PR applying https://github.com/pecan/pecan/commit/a520bd544c0b02a02dbf692b8d6e2f7a503ee6d4 using `fetchpatch` and consider making yourself a maintainer.
+can you ping me in a couple of days if no one merged this?
