@@ -1,27 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pydaikin: 2.4.2 -> 2.4.3
-Date: Fri, 18 Jun 2021 01:03:52 +0000
-Message-ID: <127267.c863656785@nixpkgs.nixlore.dev>
-In-Reply-To: <127267@nixpkgs.nixlore.dev>
-References: <127267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 1.4.0 -> 1.6.0
+Date: Fri, 18 Jun 2021 01:15:17 +0000
+Message-ID: <127202.c863660942@nixpkgs.nixlore.dev>
+In-Reply-To: <127202@nixpkgs.nixlore.dev>
+References: <127202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127267#issuecomment-863656785
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127202#issuecomment-863660942
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127267` at 6afc384f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 127202` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package failed to build:
+  1 package built:
 
-- home-assistant
-
-  2 packages built successfully:
-
-- python38Packages.pydaikin
-- python39Packages.pydaikin
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+- broot
