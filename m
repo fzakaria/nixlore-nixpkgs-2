@@ -1,29 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xdg-desktop-portal-wlr: 0.3.0 -> 0.4.0 and module
-Date: Fri, 18 Jun 2021 10:22:24 +0000
-Message-ID: <127085.rc654319112@nixpkgs.nixlore.dev>
-In-Reply-To: <127085.rc652869810@nixpkgs.nixlore.dev>
-References: <127085@nixpkgs.nixlore.dev> <127085.rc652869810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xfce.thunar-media-tags-plugin: init at 0.3.0
+Date: Fri, 18 Jun 2021 10:25:01 +0000
+Message-ID: <127283.rc654320631@nixpkgs.nixlore.dev>
+In-Reply-To: <127283.rc654313703@nixpkgs.nixlore.dev>
+References: <127283@nixpkgs.nixlore.dev> <127283.rc654313703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127085#discussion_r654319112
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127283#discussion_r654320631
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/config/xdg/portals/wlr.nix b/nixos/modules/config/xdg/portals/wlr.nix
-> @@ -0,0 +1,69 @@
+> diff --git a/pkgs/desktops/xfce/thunar-plugins/media-tags/default.nix b/pkgs/desktops/xfce/thunar-plugins/media-tags/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +        {
-> +          screencast = {
-> +            output_name = "HDMI-A-1";
-> +            max_fps = 30;
-> +            exec_before = "disable_notifications.sh";
-> +            exec_after = "enable_notifications.sh";
-> +            chooser_type = "simple";
-> +            chooser_cmd = "${pkgs.slurp}/bin/slurp -f %o -or";
+> +    gtk3
+> +    libxfce4util
+> +    taglib
+> +  ];
+> +
+> +  preConfigure = ''
+> +    ./autogen.sh
+> +  '';
 
-Turns out it is being scrubbed here: https://github.com/NixOS/nixpkgs/blob/17bcbee9fa5aabb3e0b4015b71eb6578da2d6fe3/nixos/modules/misc/documentation.nix#L21-L40
-
-Escaping it would be still preferable since the scrubbing does not happen when browsing options in `nix repl`.
+Right, it seems to just work if I remove the `preConfigure` hook, do you know why? Should I still include `autoreconfHook` explicitly?
