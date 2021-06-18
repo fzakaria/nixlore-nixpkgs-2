@@ -1,41 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python3Packages.testpath: enable tests
-Date: Fri, 18 Jun 2021 22:00:49 +0000
-Message-ID: <127419.patch.d0e776436eb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] update-python-libraries: handle github branches and tags with same name
+Date: Fri, 18 Jun 2021 22:00:50 +0000
+Message-ID: <127419.patch.48d0ca0c0592@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/d0e776436eb1a0767edba09b41002bc68ceab5ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/48d0ca0c05925741e698fb55dc6459c11f77962f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/testpath/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../update-python-libraries.py                        | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/testpath/default.nix b/pkgs/development/python-modules/testpath/default.nix
-index 8d46a1e297c4..be332ac791a2 100644
---- a/pkgs/development/python-modules/testpath/default.nix
-+++ b/pkgs/development/python-modules/testpath/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, pytestCheckHook
- }:
+diff --git a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
+index 9054195ab7e6..d3642592ae43 100755
+--- a/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
++++ b/pkgs/development/interpreters/python/update-python-libraries/update-python-libraries.py
+@@ -217,8 +217,15 @@ def _get_latest_version_github(package, extension, current_version, target):
  
- buildPythonPackage rec {
-@@ -12,6 +13,10 @@ buildPythonPackage rec {
-     sha256 = "05z4s4d5i1ja16hiv4jhqv63fvg1a4vw77s0ay1sw11hrl5pmkqs";
-   };
- 
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
+     release = next(filter(lambda x: strip_prefix(x['tag_name']) == version, releases))
+     prefix = get_prefix(release['tag_name'])
+-    sha256 = subprocess.check_output(["nix-prefetch-url", "--type", "sha256", "--unpack", f"{release['tarball_url']}"], stderr=subprocess.DEVNULL)\
+-        .decode('utf-8').strip()
++    try:
++        sha256 = subprocess.check_output(["nix-prefetch-url", "--type", "sha256", "--unpack", f"{release['tarball_url']}"], stderr=subprocess.DEVNULL)\
++            .decode('utf-8').strip()
++    except:
++        # this may fail if they have both a branch and a tag of the same name, attempt tag name
++        tag_url = str(release['tarball_url']).replace("tarball","tarball/refs/tags")
++        sha256 = subprocess.check_output(["nix-prefetch-url", "--type", "sha256", "--unpack", tag_url], stderr=subprocess.DEVNULL)\
++            .decode('utf-8').strip()
 +
-   meta = with lib; {
-     description = "Test utilities for code working with files and commands";
-     license = licenses.mit;
+ 
+     return version, sha256, prefix
+ 
