@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove myself as maintainer
-Date: Fri, 18 Jun 2021 14:34:11 +0000
-Message-ID: <127353.merged.1624026851@nixpkgs.nixlore.dev>
-In-Reply-To: <127353@nixpkgs.nixlore.dev>
-References: <127353@nixpkgs.nixlore.dev>
+Subject: Re: Should the `libvirtd` group actually be `libvirt` ?
+Date: Fri, 18 Jun 2021 14:36:57 +0000
+Message-ID: <127356.c864085452@nixpkgs.nixlore.dev>
+In-Reply-To: <127356@nixpkgs.nixlore.dev>
+References: <127356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127353
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127356#issuecomment-864085452
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af0dc887b7a3dd352153f9f1c44a03b39e6baabb.
+Okiedokie, if we're happy to move `libvirtd` -> `libvirt` I can pop a PR in. Probably to staging as it could well be breaking for users.
