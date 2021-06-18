@@ -1,38 +1,36 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python3Packages.twitter: fix build, add missing deps
-Date: Fri, 18 Jun 2021 22:00:45 +0000
-Message-ID: <127419.patch.6b4e69a9f6fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python3Packages.testpath: fix source
+Date: Fri, 18 Jun 2021 22:00:46 +0000
+Message-ID: <127419.patch.b213244df945@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/6b4e69a9f6fd03d1a7d1a414b47477ef4f309164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/b213244df94553c9bb9ccc7fba63ee9ade194250
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/twitter/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/testpath/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/twitter/default.nix b/pkgs/development/python-modules/twitter/default.nix
-index 2434db6cd3d5..f8a5124f2df4 100644
---- a/pkgs/development/python-modules/twitter/default.nix
-+++ b/pkgs/development/python-modules/twitter/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchPypi
-+, setuptools-scm
- }:
- 
+diff --git a/pkgs/development/python-modules/testpath/default.nix b/pkgs/development/python-modules/testpath/default.nix
+index 14528f21edfe..8d46a1e297c4 100644
+--- a/pkgs/development/python-modules/testpath/default.nix
++++ b/pkgs/development/python-modules/testpath/default.nix
+@@ -6,11 +6,10 @@
  buildPythonPackage rec {
-@@ -12,6 +13,7 @@ buildPythonPackage rec {
-     sha256 = "a56ff9575fbd50a51ce91107dcb5a4c3fd00c2ba1bcb172ce538b0948d3626e6";
-   };
+   pname = "testpath";
+   version = "0.5.0";
+-  format = "wheel";
  
-+  nativeBuildInputs = [ setuptools-scm ];
-   doCheck = false;
+   src = fetchPypi {
+-    inherit pname version format;
+-    sha256 = "8044f9a0bab6567fc644a3593164e872543bb44225b0e24846e2c89237937589";
++    inherit pname version;
++    sha256 = "05z4s4d5i1ja16hiv4jhqv63fvg1a4vw77s0ay1sw11hrl5pmkqs";
+   };
  
    meta = with lib; {
