@@ -1,33 +1,27 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sysctl: dynamic inotify watches or higher defaults
-Date: Fri, 18 Jun 2021 16:25:08 +0000
-Message-ID: <126777.c864150492@nixpkgs.nixlore.dev>
-In-Reply-To: <126777@nixpkgs.nixlore.dev>
-References: <126777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] Add option to notify users about channel updates
+Date: Fri, 18 Jun 2021 16:25:17 +0000
+Message-ID: <126987.rc654553686@nixpkgs.nixlore.dev>
+In-Reply-To: <126987.patch.dcbaa2087017@nixpkgs.nixlore.dev>
+References: <126987@nixpkgs.nixlore.dev> <126987.patch.dcbaa2087017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126777#issuecomment-864150492
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126987#discussion_r654553686
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg test bittorrent
-@GrahamcOfBorg test boot.biosCdrom
-@GrahamcOfBorg test boot.biosNetboot
-@GrahamcOfBorg test boot.biosUsb
-@GrahamcOfBorg test boot.uefiCdrom
-@GrahamcOfBorg test boot.uefiNetboot
-@GrahamcOfBorg test boot.uefiUsb
-@GrahamcOfBorg test installer.bcache
-@GrahamcOfBorg test installer.btrfsSimple
-@GrahamcOfBorg test installer.btrfsSubvolDefault
-@GrahamcOfBorg test installer.btrfsSubvols
-@GrahamcOfBorg test installer.encryptedFSWithKeyfile
-@GrahamcOfBorg test installer.grub1
-@GrahamcOfBorg test installer.luksroot
-@GrahamcOfBorg test installer.lvm
-@GrahamcOfBorg test installer.separateBoot
-@GrahamcOfBorg test installer.simple
-@GrahamcOfBorg test installer.swraid
-@GrahamcOfBorg test installer.fsroot
+> diff --git a/nixos/modules/services/system/notify-updates.nix b/nixos/modules/services/system/notify-updates.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +
+> +      enable = mkOption {
+> +        type = types.bool;
+> +        default = false;
+> +        description = ''
+> +          Whether to notify the user when there are NixOS updates available.
+> +          If enabled, the user service is made available and can be manually
+> +          enabled to activated with a user timer.
+
+This sentence doesn't feel right, but I'm not a native English speaker.
