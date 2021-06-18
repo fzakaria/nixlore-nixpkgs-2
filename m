@@ -1,21 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pecan: apply the patch for SQLAlchemy 1.4.x
-Date: Fri, 18 Jun 2021 16:49:23 +0000
-Message-ID: <127362.rc654565956@nixpkgs.nixlore.dev>
-In-Reply-To: <127362.rc654563142@nixpkgs.nixlore.dev>
-References: <127362@nixpkgs.nixlore.dev> <127362.rc654563142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bluez: 5.58 -> 5.59
+Date: Fri, 18 Jun 2021 16:50:25 +0000
+Message-ID: <127183.c864162506@nixpkgs.nixlore.dev>
+In-Reply-To: <127183@nixpkgs.nixlore.dev>
+References: <127183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127362#discussion_r654565956
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127183#issuecomment-864162506
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pecan/default.nix b/pkgs/development/python-modules/pecan/default.nix
-> @@ -52,7 +61,8 @@ buildPythonPackage rec {
->  
->    meta = with lib; {
->      description = "Pecan";
-
-sounds good, changed it!
+Cherry-picked, thank you!
