@@ -1,43 +1,37 @@
-From: "Jan Tojnar" <jtojnar@gmail.com>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] nixos/gnome: fix option label
-Date: Fri, 18 Jun 2021 09:44:47 +0000
-Message-ID: <127330.patch.403fb2db479b@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] steamPackages.steam-runtime: 0.20210317.0 -> 0.20210527.0
+Date: Fri, 18 Jun 2021 09:44:48 +0000
+Message-ID: <127330.patch.a29ce4a574d3@nixpkgs.nixlore.dev>
 In-Reply-To: <127330@nixpkgs.nixlore.dev>
 References: <127330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/403fb2db479bed6dc8028bca4580f6265ed05763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/a29ce4a574d3bf2e8a97ab09d12c218cee5c8023
 X-GitHub-Login: jiphex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is no longer GNOME 3.
-
-(cherry picked from commit 99fcca7b6bc850e1c1c47e9fbad41fc3264170f6)
+(cherry picked from commit 2033f37fb284bd55159ea1650aa93a635caaffb3)
 ---
- nixos/modules/services/x11/desktop-managers/gnome.nix | 4 ++--
+ pkgs/games/steam/runtime.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
-index bacada9cbe74..bf7fa08cea73 100644
---- a/nixos/modules/services/x11/desktop-managers/gnome.nix
-+++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
-@@ -174,7 +174,7 @@ in
-       enable = mkOption {
-         type = types.bool;
-         default = false;
--        description = "Enable Gnome 3 desktop manager.";
-+        description = "Enable GNOME desktop manager.";
-       };
+diff --git a/pkgs/games/steam/runtime.nix b/pkgs/games/steam/runtime.nix
+index b501df598ef6..ab2c19249aa2 100644
+--- a/pkgs/games/steam/runtime.nix
++++ b/pkgs/games/steam/runtime.nix
+@@ -8,11 +8,11 @@ stdenv.mkDerivation rec {
  
-       sessionPath = mkOption {
-@@ -259,7 +259,7 @@ in
-     (mkIf (cfg.enable || flashbackEnabled) {
-       # Seed our configuration into nixos-generate-config
-       system.nixos-generate-config.desktopConfiguration = [''
--        # Enable the GNOME 3 Desktop Environment.
-+        # Enable the GNOME Desktop Environment.
-         services.xserver.displayManager.gdm.enable = true;
-         services.xserver.desktopManager.gnome.enable = true;
-       ''];
+   pname = "steam-runtime";
+   # from https://repo.steampowered.com/steamrt-images-scout/snapshots/
+-  version = "0.20210317.0";
++  version = "0.20210527.0";
+ 
+   src = fetchurl {
+     url = "https://repo.steampowered.com/steamrt-images-scout/snapshots/${version}/steam-runtime.tar.xz";
+-    sha256 = "061z2r33n2017prmhdxm82cly3qp3bma2q70pqs57adl65yvg7vw";
++    sha256 = "1880d1byn265w0vy5p98d8w8virnbywj707ydybj7rixhid2gzdc";
+     name = "scout-runtime-${version}.tar.gz";
+   };
+ 
