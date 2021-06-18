@@ -1,39 +1,40 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] python3Packages.aio-georss-client: 0.7 -> 0.8
-Date: Fri, 18 Jun 2021 22:00:53 +0000
-Message-ID: <127419.patch.92bd51f82e75@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] python3Packages.aiopvpc: 2.1.2 -> 2.2.0
+Date: Fri, 18 Jun 2021 22:00:54 +0000
+Message-ID: <127419.patch.6ac07645ff2e@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/92bd51f82e7567725f597be43b82b2d12a797c03
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/6ac07645ff2e6c25a0d455c42464fa1ebfb5e735
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aio-georss-client/default.nix | 4 ++--
+ pkgs/development/python-modules/aiopvpc/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aio-georss-client/default.nix b/pkgs/development/python-modules/aio-georss-client/default.nix
-index 1ac37e8b602a..2b40028721a7 100644
---- a/pkgs/development/python-modules/aio-georss-client/default.nix
-+++ b/pkgs/development/python-modules/aio-georss-client/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/development/python-modules/aiopvpc/default.nix b/pkgs/development/python-modules/aiopvpc/default.nix
+index 0b079e0d1a59..bfb473ef67e5 100644
+--- a/pkgs/development/python-modules/aiopvpc/default.nix
++++ b/pkgs/development/python-modules/aiopvpc/default.nix
+@@ -14,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "aio-georss-client";
--  version = "0.7";
-+  version = "0.8";
-   disabled = pythonOlder "3.7";
+   pname = "aiopvpc";
+-  version = "2.1.2";
++  version = "2.2.0";
+   disabled = pythonOlder "3.8";
+   format = "pyproject";
  
-   src = fetchFromGitHub {
-     owner = "exxamalte";
-     repo = "python-aio-georss-client";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "azogue";
+     repo = pname;
      rev = "v${version}";
--    sha256 = "1nhw2sf92dbizxdcil1wdmbaa3hbmsiriy8jfzpqxsliw5dc0kmh";
-+    sha256 = "0447scp5n906p8kfzy0lwdq06f6hkq71r2zala6g3vr6b3kla6h8";
+-    sha256 = "0s8ki46dh39kw6qvsjcfcxa0gblyi33m3hry137kbi4lw5ws6qhr";
++    sha256 = "1hk3giwzzlcqnpw9kx3zrr808nmdb7qwac60fki5395qffd2fpqw";
    };
  
-   propagatedBuildInputs = [
+   nativeBuildInputs = [
