@@ -1,40 +1,40 @@
 From: "Jonathan Ringer" <jonringer117@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.chainer: 7.7.0 -> 7.8.0
-Date: Fri, 18 Jun 2021 22:01:06 +0000
-Message-ID: <127419.patch.b17d6947cf18@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python3Packages.construct: 2.10.63 -> 2.10.67
+Date: Fri, 18 Jun 2021 22:01:07 +0000
+Message-ID: <127419.patch.d425fd54ed4d@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/b17d6947cf18ef21b2e6cadacfaf7b826c061007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/d425fd54ed4d6484c4f6b024ba6209e557031a90
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chainer/default.nix | 4 ++--
+ pkgs/development/python-modules/construct/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/chainer/default.nix b/pkgs/development/python-modules/chainer/default.nix
-index 9dd656efa88b..1ccce2caeeb9 100644
---- a/pkgs/development/python-modules/chainer/default.nix
-+++ b/pkgs/development/python-modules/chainer/default.nix
+diff --git a/pkgs/development/python-modules/construct/default.nix b/pkgs/development/python-modules/construct/default.nix
+index 3a3a3d327189..4ad78ddad3b6 100644
+--- a/pkgs/development/python-modules/construct/default.nix
++++ b/pkgs/development/python-modules/construct/default.nix
 @@ -5,7 +5,7 @@
  
  buildPythonPackage rec {
-   pname = "chainer";
--  version = "7.7.0";
-+  version = "7.8.0";
-   disabled = !isPy3k; # python2.7 abandoned upstream
+   pname   = "construct";
+-  version = "2.10.63";
++  version = "2.10.67";
  
-   # no tests in Pypi tarball
-@@ -13,7 +13,7 @@ buildPythonPackage rec {
-     owner = "chainer";
-     repo = "chainer";
-     rev = "v${version}";
--    sha256 = "0m97k5bv4pcp5rvbczvrr2vxddwzw2h42cm021f5y779jx5ghclh";
-+    sha256 = "1zfj3pk54gzxd4nid0qjx4kw1wdngwscvn4hk4cijxvwqi4a5zxj";
+   disabled = pythonOlder "3.6";
+ 
+@@ -14,7 +14,7 @@ buildPythonPackage rec {
+     owner  = pname;
+     repo   = pname;
+     rev    = "v${version}";
+-    sha256 = "0dnj815qdxrn0q6bpwsmkca2jy02gjy6d3amqg4y6gha1kc1mymv";
++    sha256 = "1nciwim745qk41l1ck4chx3vxpfr6cq4k3a4i7vfnnrd3s6szzsw";
    };
  
-   checkInputs = [
+   # not an explicit dependency, but it's imported by an entrypoint
