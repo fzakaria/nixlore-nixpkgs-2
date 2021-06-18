@@ -1,15 +1,15 @@
-From: "alsvartr" <alsvartr@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remmina won't start
-Date: Fri, 18 Jun 2021 00:48:19 +0000
-Message-ID: <126964.closed.1623977299@nixpkgs.nixlore.dev>
-In-Reply-To: <126964@nixpkgs.nixlore.dev>
-References: <126964@nixpkgs.nixlore.dev>
+Subject: Re: Kernel modules vanished after updating to 21.05?
+Date: Fri, 18 Jun 2021 05:39:24 +0000
+Message-ID: <126967.c863771057@nixpkgs.nixlore.dev>
+In-Reply-To: <126967@nixpkgs.nixlore.dev>
+References: <126967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126964
-X-GitHub-Login: alsvartr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126967#issuecomment-863771057
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+How did you determine they are missing ( will test 5.4 when im on pc )
