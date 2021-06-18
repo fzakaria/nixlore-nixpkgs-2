@@ -1,38 +1,19 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitea: 1.14.2 -> 1.14.3
-Date: Fri, 18 Jun 2021 17:12:40 +0000
-Message-ID: <127380.patch.d5edee8113b7@nixpkgs.nixlore.dev>
-In-Reply-To: <127380@nixpkgs.nixlore.dev>
-References: <127380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix_workspace: add 21.04.0.11
+Date: Fri, 18 Jun 2021 17:18:25 +0000
+Message-ID: <127254.c864176309@nixpkgs.nixlore.dev>
+In-Reply-To: <127254@nixpkgs.nixlore.dev>
+References: <127254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127380/commits/d5edee8113b7b0567492568e1c0552b4c7d22771
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127254#issuecomment-864176309
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/go-gitea/gitea/releases/tag/v1.14.3
----
- pkgs/applications/version-management/gitea/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Just a wild guess, perhaps it's related to
 
-diff --git a/pkgs/applications/version-management/gitea/default.nix b/pkgs/applications/version-management/gitea/default.nix
-index e92a5a38a280..96f3af51620b 100644
---- a/pkgs/applications/version-management/gitea/default.nix
-+++ b/pkgs/applications/version-management/gitea/default.nix
-@@ -16,12 +16,12 @@ with lib;
- 
- buildGoPackage rec {
-   pname = "gitea";
--  version = "1.14.2";
-+  version = "1.14.3";
- 
-   # not fetching directly from the git repo, because that lacks several vendor files for the web UI
-   src = fetchurl {
-     url = "https://github.com/go-gitea/gitea/releases/download/v${version}/gitea-src-${version}.tar.gz";
--    sha256 = "sha256-0EvKk0/ro1YAqvc5yCt8vn2LkRoIbXrFTwcQtomoWsM=";
-+    sha256 = "sha256-ieQxqZO84sYBcCzWYn40tRGLgSs2PpLlcNkI4vFq+wE=";
-   };
- 
-   unpackPhase = ''
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/remote/citrix-workspace/generic.nix#L119-L121
+
+Haven't read through the changelog, but back when I wrote this, you had to use `-icaroot` for `wfica` and maybe that has changed now?
