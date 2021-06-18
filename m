@@ -1,35 +1,83 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "jasoncarr0" <jasoncarr0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnome.gnome-shell: 40.1 -> 40.2
-Date: Fri, 18 Jun 2021 20:14:47 +0000
-Message-ID: <127398.c864253088@nixpkgs.nixlore.dev>
-In-Reply-To: <127398@nixpkgs.nixlore.dev>
-References: <127398@nixpkgs.nixlore.dev>
+Subject: Re: unbound module: forward-zone generated incorrectly
+Date: Fri, 18 Jun 2021 20:17:08 +0000
+Message-ID: <127386.c864254063@nixpkgs.nixlore.dev>
+In-Reply-To: <127386@nixpkgs.nixlore.dev>
+References: <127386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127398#issuecomment-864253088
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127386#issuecomment-864254063
+X-GitHub-Login: jasoncarr0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://ftp.fau.de/gnome/sources/gnome-shell/40/gnome-shell-40.2.news
+Hmm,
+
+I used your nixos fork so I have the exact same version.
+
+Here's my unbound.conf with forward-zone. unbound-checkconf/unbound report a syntax error on line 21, on local-zone. This error doesn't seem to depend at all on which line is after forward-zone. It always reports the line after even if I have something else between it and local-zone
 ```
-40.2
-====
-* Unbreak Xwayland apps when not using systemd in user session [Olivier; !1850]
-* Fix distributed man pages [Florian; !1859]
-* Avoid unnecessary icon shadow changes [Daniel; !1869]
-* Immediately start app grid drags for non-touch devices [Georges; !1872]
-* Handle screencast failures more gracefully [Florian; !1878]
-* Fixed crashes [Gustavo; !1848]
-* Misc. bug fixes [Georges, Florian, Daniel; !1867, !1854, !1860, !1876]
+server:
 
-Contributors:
-  Olivier Fourdan, Florian MÃ¼llner, Georges Basile Stavracas Neto,
-  Gustavo Noronha Silva, Daniel van Vugt
+  access-control: 127.0.0.0/24 allow
+  access-control: 192.168.0.0/24 allow
+  access-control: 192.168.1.0/24 allow
+  auto-trust-anchor-file: /var/lib/unbound/root.key
+  chroot: ""
+  directory: /var/lib/unbound
+  do-daemonize: no
+  interface: 127.0.0.1
+  interface: ::1
+  ip-freebind: yes
+  pidfile: ""
+  tls-cert-bundle: /etc/ssl/certs/ca-certificates.crt
+  username: unbound
+domain-insecure: "lan"
+forward-zone:
+  forward-addr: 1.1.1.1
+  name: .
 
-Translators:
-  Quentin PAGÃˆS [oc], Cheng-Chia Tseng [zh_TW], Hugo Carvalho [pt]
+local-zone: "lan." static
+remote-control:
+  control-cert-file: /var/lib/unbound/unbound_control.pem
+  control-enable: no
+  control-interface: 127.0.0.1
+  control-interface: ::1
+  control-key-file: /var/lib/unbound/unbound_control.key
+  server-cert-file: /var/lib/unbound/unbound_server.pem
+  server-key-file: /var/lib/unbound/unbound_server.key
 ```
 
-IMO all looks safe.
+When I remove the forward-zone directive from nixpkgs i get:
+```
+server:
+
+  access-control: 127.0.0.0/24 allow
+  access-control: 192.168.0.0/24 allow
+  access-control: 192.168.1.0/24 allow
+  auto-trust-anchor-file: /var/lib/unbound/root.key
+  chroot: ""
+  directory: /var/lib/unbound
+  do-daemonize: no
+  interface: 127.0.0.1
+  interface: ::1
+  ip-freebind: yes
+  pidfile: ""
+  tls-cert-bundle: /etc/ssl/certs/ca-certificates.crt
+  username: unbound
+domain-insecure: "lan"
+
+local-zone: "lan." static
+remote-control:
+  control-cert-file: /var/lib/unbound/unbound_control.pem
+  control-enable: no
+  control-interface: 127.0.0.1
+  control-interface: ::1
+  control-key-file: /var/lib/unbound/unbound_control.key
+  server-cert-file: /var/lib/unbound/unbound_server.pem
+  server-key-file: /var/lib/unbound/unbound_server.key
+```
+which is accepted by unbound
+
+Although I notice 1.1.1.1 is different  from your entries, I see the same syntax error if replaced with 1.1.1.1@853#cloudflare-dns.com as you have it
