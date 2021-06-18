@@ -1,38 +1,52 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitstatus: 1.5.1 -> 1.5.2
-Date: Fri, 18 Jun 2021 05:45:09 +0000
-Message-ID: <127301.patch.08aaf6851111@nixpkgs.nixlore.dev>
-In-Reply-To: <127301@nixpkgs.nixlore.dev>
-References: <127301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh-ost: 1.1.1 -> 1.1.2
+Date: Fri, 18 Jun 2021 05:45:33 +0000
+Message-ID: <127299.c863773237@nixpkgs.nixlore.dev>
+In-Reply-To: <127299@nixpkgs.nixlore.dev>
+References: <127299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127301/commits/08aaf6851111d19b1d031b5c81462be79f17513f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127299#issuecomment-863773237
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/git-and-tools/gitstatus/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 127299` at 4e594ca9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-index 3817ce7fa4fa..ab0ce9c7cd0f 100644
---- a/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-+++ b/pkgs/applications/version-management/git-and-tools/gitstatus/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gitstatus";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "romkatv";
-     repo = "gitstatus";
-     rev = "v${version}";
--    sha256 = "1ffgh5826985phc8amvzl9iydvsnij5brh4gczfh201vfmw9d4hh";
-+    sha256 = "sha256-MQG4thW73gDqY68bKP2FO8z5uc2R/tED+/X9qas/GOA=";
-   };
- 
-   buildInputs = [ (callPackage ./romkatv_libgit2.nix {}) ];
+  1 package built successfully:
+
+- gh-ost
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/go-packages/generic/default.nix:250:5:
+```
+    |
+250 |     meta = {
+    |     ^
+```
+--------
+
+Result of `nixpkgs-review pr 127299` at 4e594ca9 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built successfully:
+
+- gh-ost
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/go-packages/generic/default.nix:250:5:
+```
+    |
+250 |     meta = {
+    |     ^
+```
