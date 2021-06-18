@@ -1,36 +1,77 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.praw: 7.2.0 -> 7.3.0
-Date: Fri, 18 Jun 2021 21:01:07 +0000
-Message-ID: <127411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.prawcore: 2.0.0 -> 2.2.0
+Date: Fri, 18 Jun 2021 21:01:08 +0000
+Message-ID: <127411.patch.ea250dfce428@nixpkgs.nixlore.dev>
+In-Reply-To: <127411@nixpkgs.nixlore.dev>
+References: <127411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127411/commits/ea250dfce428f0c60f07ff18b31841567a9a3ee3
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 7.3.0
-
-Change log: https://github.com/praw-dev/praw/releases/tag/v7.3.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127411
-base-commit: e914a9aeb2ea8169b277c36326fecc3e2dd154c5
+ .../python-modules/prawcore/default.nix       | 30 +++++++++++--------
+ 1 file changed, 18 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/prawcore/default.nix b/pkgs/development/python-modules/prawcore/default.nix
+index 1e38f401a43d..129275b2987f 100644
+--- a/pkgs/development/python-modules/prawcore/default.nix
++++ b/pkgs/development/python-modules/prawcore/default.nix
+@@ -1,17 +1,25 @@
+-{ lib, buildPythonPackage, fetchPypi, isPy27
++{ lib
++, buildPythonPackage
++, fetchPypi
+ , requests
+-, testfixtures, mock, requests_toolbelt
+-, betamax, betamax-serializers, betamax-matchers, pytest
++, testfixtures
++, mock
++, requests_toolbelt
++, betamax
++, betamax-serializers
++, betamax-matchers
++, pytestCheckHook
++, pythonOlder
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "prawcore";
+-  version = "2.0.0";
+-  disabled = isPy27; # see https://github.com/praw-dev/prawcore/pull/101
++  version = "2.2.0";
++  disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "sha256-tJjZtvVJkQBecn1SNcj0nqW6DJpteT+3Q7QPoInNNtE=";
++    sha256 = "08wiij1r3flpnqzdx8bf536yf7lqyhg9461aybhcykcw8nnjzr5x";
+   };
+ 
+   propagatedBuildInputs = [
+@@ -25,18 +33,16 @@ buildPythonPackage rec {
+     betamax-serializers
+     betamax-matchers
+     requests_toolbelt
+-    pytest
++    pytestCheckHook
+   ];
+ 
+-  checkPhase = ''
+-    pytest
+-  '';
++  pythonImportsCheck = [ "prawcore" ];
+ 
+   meta = with lib; {
+     description = "Low-level communication layer for PRAW";
+     homepage = "https://praw.readthedocs.org/";
+-    license = licenses.gpl3;
++    license = licenses.bsd2;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ ];
++    maintainers = with maintainers; [ fab ];
+   };
+ }
