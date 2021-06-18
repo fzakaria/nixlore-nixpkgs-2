@@ -1,27 +1,23 @@
-From: "urlordjames" <urlordjames@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] drogon: init at 1.6.0
-Date: Fri, 18 Jun 2021 01:26:11 +0000
-Message-ID: <127117.rc654081776@nixpkgs.nixlore.dev>
-In-Reply-To: <127117.rc653166147@nixpkgs.nixlore.dev>
-References: <127117@nixpkgs.nixlore.dev> <127117.rc653166147@nixpkgs.nixlore.dev>
+Subject: Re: [Hydra failure] attribute 'elkPackages' missing, at /build/source/pkgs/tools/misc/logstash/6.x.nix:58:30
+Date: Fri, 18 Jun 2021 01:28:00 +0000
+Message-ID: <127274.c863664807@nixpkgs.nixlore.dev>
+In-Reply-To: <127274@nixpkgs.nixlore.dev>
+References: <127274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127117#discussion_r654081776
-X-GitHub-Login: urlordjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127274#issuecomment-863664807
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/drogon/no_cmake_test.patch b/pkgs/development/libraries/drogon/no_cmake_test.patch
-> @@ -0,0 +1,42 @@
-> [...]
-> +-  if [ ! -f "Debug\drogon_test.exe" ]; then
-> +-      echo "Failed to build drogon_test"
-> +-      exit -1
-> +-  fi
-> +-fi
-> +-
-> + cd ../../
-> + rm -rf drogon_test
+`nixosTests.elk` is only non-`{}` for `x86_64-linux`...
 
-No problem, do you find these more helpful?
+https://github.com/NixOS/nixpkgs/blob/master/nixos/tests/all-tests.nix#L115
+
+...while logstash supports all Unix platforms:
+
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/tools/misc/logstash/6.x.nix#L53
+
+But if that's the cause, why would `find-tarballs.nix` suddenly start caring about other platforms?
