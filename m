@@ -1,97 +1,64 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.eebrightbox: init at 0.0.6
-Date: Fri, 18 Jun 2021 00:43:36 +0000
-Message-ID: <127281.patch.3945bf16f14e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] home-assistant: support ee_brightbox component
+Date: Fri, 18 Jun 2021 00:43:37 +0000
+Message-ID: <127281.patch.be2b5534e20f@nixpkgs.nixlore.dev>
 In-Reply-To: <127281@nixpkgs.nixlore.dev>
 References: <127281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127281/commits/3945bf16f14e3a2c402225b3811c3709373b4207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127281/commits/be2b5534e20faaef3fe5dc95542fd276db0cbe81
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/eebrightbox/default.nix    | 58 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/eebrightbox/default.nix
+ pkgs/servers/home-assistant/component-packages.nix |  2 +-
+ pkgs/servers/home-assistant/default.nix            | 14 ++++++++++++++
+ 2 files changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/eebrightbox/default.nix b/pkgs/development/python-modules/eebrightbox/default.nix
-new file mode 100644
-index 000000000000..d8050b9bf5e3
---- /dev/null
-+++ b/pkgs/development/python-modules/eebrightbox/default.nix
-@@ -0,0 +1,58 @@
-+{ lib
-+, buildPythonPackage
-+, fetchFromGitHub
-+, pbr
-+, calmjs-parse
-+, certifi
-+, chardet
-+, idna
-+, ply
-+, requests
-+, urllib3
-+, httpretty
-+, pytestCheckHook
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "eebrightbox";
-+  version = "0.0.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "krygal";
-+    repo = "eebrightbox";
-+    rev = version;
-+    sha256 = "1kms240g01871qbvyc5rzf86yxsrlnfvp323jh4k35fpf45z44rr";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace requirements.txt --replace "==" ">="
-+  '';
-+
-+  nativeBuildInputs = [
-+    pbr
-+  ];
-+
-+  PBR_VERSION = version;
-+
-+  propagatedBuildInputs = [
-+    calmjs-parse
-+    certifi
-+    chardet
-+    idna
-+    ply
-+    requests
-+    urllib3
-+  ];
-+
-+  checkInputs = [
-+    httpretty
-+    pytestCheckHook
-+  ];
-+
-+  meta = with lib; {
-+    description = "Connector for EE BrightBox routers";
-+    homepage = "https://github.com/krygal/eebrightbox";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1dce3c52dbba..c52c1b8ad038 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2231,6 +2231,8 @@ in {
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 95a7ef3c606c..00ae505cbfbf 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -209,7 +209,7 @@
+     "eddystone_temperature" = ps: with ps; [ construct ]; # missing inputs: beacontools[scan]
+     "edimax" = ps: with ps; [ pyedimax ];
+     "edl21" = ps: with ps; [ ]; # missing inputs: pysml
+-    "ee_brightbox" = ps: with ps; [ ]; # missing inputs: eebrightbox
++    "ee_brightbox" = ps: with ps; [ eebrightbox ];
+     "efergy" = ps: with ps; [ ];
+     "egardia" = ps: with ps; [ pythonegardia ];
+     "eight_sleep" = ps: with ps; [ pyeight ];
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 004a65daee96..c17fe16dbf86 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -134,6 +134,19 @@ let
+       });
+     })
  
-   edward = callPackage ../development/python-modules/edward { };
- 
-+  eebrightbox = callPackage ../development/python-modules/eebrightbox { };
++    # Pinned due to API changes in eebrightbox>=0.0.5
++    (self: super: {
++      eebrightbox = super.eebrightbox.overridePythonAttrs (oldAttrs: rec {
++        version = "0.0.4";
++        src = fetchFromGitHub {
++          owner = "krygal";
++          repo = "eebrightbox";
++          rev = version;
++          sha256 = "0d8mmpwgrd7gymw5263r1v2wjv6dx6w6pq13d62fkfm4h2hya4a4";
++        };
++      });
++    })
 +
-   effect = callPackage ../development/python-modules/effect { };
- 
-   eggdeps = callPackage ../development/python-modules/eggdeps { };
+     # home-assistant-frontend does not exist in python3.pkgs
+     (self: super: {
+       home-assistant-frontend = self.callPackage ./frontend.nix { };
+@@ -352,6 +365,7 @@ in with py.pkgs; buildPythonApplication rec {
+     "eafm"
+     "ecobee"
+     "econet"
++    "ee_brightbox"
+     "efergy"
+     "emonitor"
+     "emulated_hue"
