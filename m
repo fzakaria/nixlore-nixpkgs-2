@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonRemoveTestsDirHook: also remove /test
-Date: Fri, 18 Jun 2021 21:19:29 +0000
-Message-ID: <121858.closed.1624051169@nixpkgs.nixlore.dev>
-In-Reply-To: <121858@nixpkgs.nixlore.dev>
-References: <121858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/mosquitto: fix escaping, types, allow multiple listeners
+Date: Fri, 18 Jun 2021 23:06:45 +0000
+Message-ID: <121888.c864312142@nixpkgs.nixlore.dev>
+In-Reply-To: <121888@nixpkgs.nixlore.dev>
+References: <121888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121858
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121888#issuecomment-864312142
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/548
