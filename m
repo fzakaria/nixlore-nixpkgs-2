@@ -1,22 +1,15 @@
-From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bee: make it able to start n instances
-Date: Wed, 16 Jun 2021 08:51:33 +0000
-Message-ID: <113940.rc652486786@nixpkgs.nixlore.dev>
-In-Reply-To: <113940.rc650425078@nixpkgs.nixlore.dev>
-References: <113940@nixpkgs.nixlore.dev> <113940.rc650425078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypothesis: 5.30.0 -> 6.3.0
+Date: Fri, 18 Jun 2021 21:33:03 +0000
+Message-ID: <113867.c864285384@nixpkgs.nixlore.dev>
+In-Reply-To: <113867@nixpkgs.nixlore.dev>
+References: <113867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113940#discussion_r652486786
-X-GitHub-Login: attila-lendvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/113867#issuecomment-864285384
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/go-ethereum.nix b/pkgs/applications/blockchains/go-ethereum.nix
-> @@ -1,9 +1,10 @@
-> -{ lib, stdenv, buildGoModule, fetchFromGitHub, libobjc, IOKit }:
-> +{ lib, stdenv, buildGoModule, fetchFromGitHub, libobjc ? null, IOKit ? null }:
-
-@SuperSandro2000 do i get it right: to use the git HEAD version of `go-ethereum` on my linux install, i need to mess with darwin stuff? that's rather unfortunate.
-
-isn't there a way to get darwin completely out of the picture when we are not on darwin?
+We are on 5.49 currently and instead of 6.3.0 we can try out 6.14.0 and since that means this change doesn't apply anymore, I'm going to close. Thank you.
