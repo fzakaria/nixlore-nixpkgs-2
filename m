@@ -1,37 +1,38 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python3Packages.vega: 3.4.0 -> 3.5.0
-Date: Fri, 18 Jun 2021 22:00:20 +0000
-Message-ID: <127419.patch.68b80afb9cfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python3Packages.PyVirtualDisplay: 2.1 -> 2.2
+Date: Fri, 18 Jun 2021 22:00:21 +0000
+Message-ID: <127419.patch.114ce8bd23dc@nixpkgs.nixlore.dev>
 In-Reply-To: <127419@nixpkgs.nixlore.dev>
 References: <127419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/68b80afb9cfda9805a30bef59d358f0cae69fc8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419/commits/114ce8bd23dc8ea48cac851e08b072c5bc054b95
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/vega/default.nix | 4 ++--
+ pkgs/development/python-modules/virtual-display/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/vega/default.nix b/pkgs/development/python-modules/vega/default.nix
-index 04c38838a433..50fc4275c9be 100644
---- a/pkgs/development/python-modules/vega/default.nix
-+++ b/pkgs/development/python-modules/vega/default.nix
-@@ -3,12 +3,12 @@
+diff --git a/pkgs/development/python-modules/virtual-display/default.nix b/pkgs/development/python-modules/virtual-display/default.nix
+index bf47297b1c54..f2f6dd31a504 100644
+--- a/pkgs/development/python-modules/virtual-display/default.nix
++++ b/pkgs/development/python-modules/virtual-display/default.nix
+@@ -2,13 +2,13 @@
  
  buildPythonPackage rec {
-   pname = "vega";
--  version = "3.4.0";
-+  version = "3.5.0";
-   disabled = pythonOlder "3.6";
+   pname = "PyVirtualDisplay";
+-  version = "2.1";
++  version = "2.2";
+ 
+   propagatedBuildInputs = [ EasyProcess ];
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "f343ceb11add58d24cd320d69e410b111a56c98c9069ebb4ef89c608c4c1950d";
-+    sha256 = "1c22877758cef97e81dbb665c83d31f7427bbc804a01503fa2845a35403c54ad";
+-    sha256 = "9d4c6957ec2c4753b5293fb6a60a90d7c27fc01bc5de9b5aa863f7c1e3fb4efc";
++    sha256 = "3ecda6b183b03ba65dcfdf0019809722480d7b7e10eea6e3a40bf1ba3146bab7";
    };
  
-   propagatedBuildInputs = [ jupyter jupyter_core pandas ipywidgets ];
+   # requires X server
