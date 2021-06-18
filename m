@@ -1,44 +1,70 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "lassulus" <lassulus@lassul.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] evcxr: 0.9.0 -> 0.10.0
-Date: Fri, 18 Jun 2021 09:43:58 +0000
-Message-ID: <127330.patch.4ce72a0473be@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] python3Packages.subliminal: readd again
+Date: Fri, 18 Jun 2021 09:43:59 +0000
+Message-ID: <127330.patch.f604d15d1546@nixpkgs.nixlore.dev>
 In-Reply-To: <127330@nixpkgs.nixlore.dev>
 References: <127330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/4ce72a0473be4596da9459fce1b93a31292c1f18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127330/commits/f604d15d1546b86da0d5bf1c93583b562701d3f7
 X-GitHub-Login: jiphex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/google/evcxr/blob/v0.10.0/RELEASE_NOTES.md#version-0100
-(cherry picked from commit 2d2c58970ad4b04011c23b02be42380e111e4d2e)
+(cherry picked from commit c78fe7aa78e7f562f6bd4a3f213236640f97448c)
 ---
- pkgs/development/interpreters/evcxr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/subliminal/default.nix | 5 ++---
+ pkgs/top-level/python-packages.nix                     | 2 ++
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/interpreters/evcxr/default.nix b/pkgs/development/interpreters/evcxr/default.nix
-index a6e995c9bcc4..7dabff3d2e5e 100644
---- a/pkgs/development/interpreters/evcxr/default.nix
-+++ b/pkgs/development/interpreters/evcxr/default.nix
-@@ -3,16 +3,16 @@
+diff --git a/pkgs/development/python-modules/subliminal/default.nix b/pkgs/development/python-modules/subliminal/default.nix
+index 77ddb125a94b..cedbb7bcf786 100644
+--- a/pkgs/development/python-modules/subliminal/default.nix
++++ b/pkgs/development/python-modules/subliminal/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , fetchPypi
+ , buildPythonPackage
+-, isPy3k
+ , guessit
+ , babelfish
+ , enzyme
+@@ -16,7 +15,6 @@
+ , appdirs
+ , rarfile
+ , pytz
+-, futures
+ , sympy
+ , vcrpy
+ , pytest
+@@ -38,7 +36,7 @@ buildPythonPackage rec {
+     guessit babelfish enzyme beautifulsoup4 requests
+     click dogpile_cache stevedore chardet pysrt six
+     appdirs rarfile pytz
+-  ] ++ lib.optional (!isPy3k) futures;
++  ];
  
- rustPlatform.buildRustPackage rec {
-   pname = "evcxr";
--  version = "0.9.0";
-+  version = "0.10.0";
+   checkInputs = [
+     sympy vcrpy pytest pytest-flakes
+@@ -47,6 +45,7 @@ buildPythonPackage rec {
  
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "evcxr";
-     rev = "v${version}";
--    sha256 = "sha256-89+RZrG/QUo3JY9N5eTiMigUnlUP+wZWRW8PSnCcsrY=";
-+    sha256 = "sha256-EPxWLPw+V5eIm+eL8m8Xw14adgshthJSDRyWohsJH88=";
+   # https://github.com/Diaoul/subliminal/pull/963
+   doCheck = false;
++  pythonImportsCheck = [ "subliminal" ];
+ 
+   meta = with lib; {
+     homepage = "https://github.com/Diaoul/subliminal";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 20a970ec6b47..181837dc9968 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8006,6 +8006,8 @@ in {
+ 
+   subdownloader = callPackage ../development/python-modules/subdownloader { };
+ 
++  subliminal = callPackage ../development/python-modules/subliminal { };
++
+   subunit = callPackage ../development/python-modules/subunit {
+     inherit (pkgs) subunit cppunit check;
    };
- 
--  cargoSha256 = "sha256-gZLSTWS5cLfJvk4/tv8FG2I2vH3PKljWbJDOflNDmTQ=";
-+  cargoSha256 = "sha256-5jGrv0YRVMo2X9p/WPgjYV3z193hl2+NiFTZr3v0Iik=";
- 
-   RUST_SRC_PATH = "${rustPlatform.rustLibSrc}";
- 
