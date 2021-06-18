@@ -1,21 +1,35 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mkdocs: 1.0.4 -> 1.2.1
-Date: Fri, 18 Jun 2021 07:26:33 +0000
-Message-ID: <127314.c863822305@nixpkgs.nixlore.dev>
-In-Reply-To: <127314@nixpkgs.nixlore.dev>
-References: <127314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gosec: 2.8.0 -> 2.8.1
+Date: Fri, 18 Jun 2021 07:26:43 +0000
+Message-ID: <127308.r687109085@nixpkgs.nixlore.dev>
+In-Reply-To: <127308@nixpkgs.nixlore.dev>
+References: <127308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127314#issuecomment-863822305
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127308#pullrequestreview-687109085
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127314` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+- [x] package builds (see https://github.com/NixOS/nixpkgs/pull/127308#issuecomment-863821631)
+- [ ] all depending packages build
+- [x] tested on x86_64
 
-- mkdocs
-- python38Packages.pyyaml-env-tag
-- python39Packages.pyyaml-env-tag
+```bash
+...ew/pr-127308]$ ./results/gosec/bin/gosec -h
+
+gosec - Golang security checker
+
+gosec analyzes Go source code to look for common programming mistakes that
+can lead to security problems.
+
+VERSION: 2.8.1
+[...]
+```
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>
