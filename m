@@ -1,36 +1,39 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.minio: 7.0.3 -> 7.0.4
-Date: Fri, 18 Jun 2021 21:05:42 +0000
-Message-ID: <127412@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.minio: 7.0.3 -> 7.0.4
+Date: Fri, 18 Jun 2021 21:05:43 +0000
+Message-ID: <127412.patch.05d18bb384e9@nixpkgs.nixlore.dev>
+In-Reply-To: <127412@nixpkgs.nixlore.dev>
+References: <127412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127412/commits/05d18bb384e9fbce3f6e2880b3114a90213a7dad
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 7.0.4
-
-Change log: https://github.com/minio/minio-py/releases/tag/7.0.4
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127412
-base-commit: e914a9aeb2ea8169b277c36326fecc3e2dd154c5
+ pkgs/development/python-modules/minio/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/minio/default.nix b/pkgs/development/python-modules/minio/default.nix
+index fdbcf09534b2..eb543a63133a 100644
+--- a/pkgs/development/python-modules/minio/default.nix
++++ b/pkgs/development/python-modules/minio/default.nix
+@@ -16,14 +16,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "minio";
+-  version = "7.0.3";
++  version = "7.0.4";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "minio";
+     repo = "minio-py";
+     rev = version;
+-    sha256 = "14symk7b3i9xzfc2wkcnqmfsvh9j3jx2ijz7dgy1xyrbjwb7yzhc";
++    sha256 = "sha256-4O6WhBoMNpqv1OEewkbA5a8hYH56liF7GrfxkooQ6Fo=";
+   };
+ 
+   propagatedBuildInputs = [
