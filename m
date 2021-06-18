@@ -1,15 +1,26 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ony" <ony@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ppsspp: fix build against ffmpeg 4.4
-Date: Wed, 16 Jun 2021 18:50:07 +0000
-Message-ID: <123843.c862626737@nixpkgs.nixlore.dev>
-In-Reply-To: <123843@nixpkgs.nixlore.dev>
-References: <123843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild: fix creating ./result symlink for flakes
+Date: Fri, 18 Jun 2021 06:19:01 +0000
+Message-ID: <123720.rc654169220@nixpkgs.nixlore.dev>
+In-Reply-To: <123720.patch.531dc2e0f126@nixpkgs.nixlore.dev>
+References: <123720@nixpkgs.nixlore.dev> <123720.patch.531dc2e0f126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123843#issuecomment-862626737
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123720#discussion_r654169220
+X-GitHub-Login: ony
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #127122 for `release-21.05`.
+> diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
+> @@ -214,7 +214,12 @@ nixBuild() {
+>  }
+>  
+>  nixFlakeBuild() {
+> -    if [ -z "$buildHost" ]; then
+> +    if [[ -z "$buildHost" && -z "$targetHost" ]] &&
+> +       ! [ "$action" = switch -o "$action" = boot ]
+
+Should this set of actions also include `test` which changes current system but doesn't update next boot as `switch` do?
+
+Or maybe `./result` should be produced only from `build*` actions. At least man-page in 21.05 indicates symlinks being produced for those and silent about others.
