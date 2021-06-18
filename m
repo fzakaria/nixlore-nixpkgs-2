@@ -1,35 +1,50 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] faraday: 0.2.3-alpha -> 0.2.5-alpha
-Date: Fri, 18 Jun 2021 09:56:39 +0000
-Message-ID: <127333@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] faraday: 0.2.3-alpha -> 0.2.5-alpha
+Date: Fri, 18 Jun 2021 09:56:40 +0000
+Message-ID: <127333.patch.93ff75e9f48b@nixpkgs.nixlore.dev>
+In-Reply-To: <127333@nixpkgs.nixlore.dev>
+References: <127333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127333
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127333/commits/93ff75e9f48b0438836e77104ef8357f38728990
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-- version update
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127333
-base-commit: 108e2f26a68321bbd029b10135a45dfe6eb76fbe
+ pkgs/applications/blockchains/faraday/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/blockchains/faraday/default.nix b/pkgs/applications/blockchains/faraday/default.nix
+index 90d76e29b6b6..76e91f2bbe55 100644
+--- a/pkgs/applications/blockchains/faraday/default.nix
++++ b/pkgs/applications/blockchains/faraday/default.nix
+@@ -5,16 +5,16 @@
+ 
+ buildGoModule rec {
+   pname = "faraday";
+-  version = "0.2.3-alpha";
++  version = "0.2.5-alpha";
+ 
+   src = fetchFromGitHub {
+     owner = "lightninglabs";
+     repo = "faraday";
+     rev = "v${version}";
+-    sha256 = "16cqaslsbwda23b5n0sfppybd3ma4ch545100ydxrwac4zhrq4kq";
++    sha256 = "16mz333a6awii6g46gr597j31jmgws4285s693q0b87fl1ggj2zz";
+   };
+ 
+-  vendorSha256 = "1hh99nfprlmhkc36arg3w1kxby59i2l7n258cp40niv7bjn37hrq";
++  vendorSha256 = "1nclmvypxp5436q6qaagp1k5bfmaia7hsykw47va0pijlsvsbmck";
+ 
+   subPackages = [ "cmd/frcli" "cmd/faraday" ];
+ 
+@@ -22,6 +22,6 @@ buildGoModule rec {
+     description = "LND Channel Management Tools";
+     homepage = "https://github.com/lightninglabs/faraday";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ proofofkeags ];
++    maintainers = with maintainers; [ proofofkeags prusnak ];
+   };
+ }
