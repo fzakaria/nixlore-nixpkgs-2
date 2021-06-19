@@ -1,36 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.aioesphomeapi: 2.8.0 -> 2.9.0
-Date: Sat, 19 Jun 2021 22:41:10 +0000
-Message-ID: <127513@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.aioesphomeapi: 2.8.0 -> 2.9.0
+Date: Sat, 19 Jun 2021 22:41:11 +0000
+Message-ID: <127513.patch.dfef9664f13b@nixpkgs.nixlore.dev>
+In-Reply-To: <127513@nixpkgs.nixlore.dev>
+References: <127513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127513/commits/dfef9664f13bd57f0e46691f72041eb56a5ba022
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 2.9.0
-
-Change log: https://github.com/esphome/aioesphomeapi/releases/tag/v2.9.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127513
-base-commit: 08d2408cc0631a93a9f4fe054ffcdf84c65b1a49
+ pkgs/development/python-modules/aioesphomeapi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
+index 795657262f43..ffb876e2143e 100644
+--- a/pkgs/development/python-modules/aioesphomeapi/default.nix
++++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioesphomeapi";
+-  version = "2.8.0";
++  version = "2.9.0";
+ 
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "1j25i7vh4fg56rzhzxlaj4ys1rvswld15ia44mwwzxfggw8w3rbk";
++    sha256 = "10psq70zgv68bf0010a08zbxwgc1z9wrf81aa68iplqmy78rq98i";
+   };
+ 
+   propagatedBuildInputs = [ attrs protobuf zeroconf ];
