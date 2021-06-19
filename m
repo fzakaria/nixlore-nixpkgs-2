@@ -1,15 +1,21 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.requests: patch in CA bundles
-Date: Fri, 18 Jun 2021 22:59:11 +0000
-Message-ID: <123318.c864309965@nixpkgs.nixlore.dev>
-In-Reply-To: <123318@nixpkgs.nixlore.dev>
-References: <123318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cloudflared: init
+Date: Sat, 19 Jun 2021 05:59:30 +0000
+Message-ID: <123432.c864361454@nixpkgs.nixlore.dev>
+In-Reply-To: <123432@nixpkgs.nixlore.dev>
+References: <123432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123318#issuecomment-864309965
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123432#issuecomment-864361454
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed, thanks for the feedback.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
