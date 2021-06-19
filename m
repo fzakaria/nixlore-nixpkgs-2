@@ -1,15 +1,19 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_mangohud:_0.6.1_=E2=86=92_0.6.3?=
-Date: Sat, 19 Jun 2021 20:51:56 +0000
-Message-ID: <127469.r687850038@nixpkgs.nixlore.dev>
-In-Reply-To: <127469@nixpkgs.nixlore.dev>
-References: <127469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] texlive.combine: improve creation of language files
+Date: Sat, 19 Jun 2021 20:54:59 +0000
+Message-ID: <127489.c864462570@nixpkgs.nixlore.dev>
+In-Reply-To: <127489@nixpkgs.nixlore.dev>
+References: <127489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127469#pullrequestreview-687850038
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127489#issuecomment-864462570
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the force-pushes. I noticed some runtime dependencies have changed.
+Result of `nixpkgs-review pr 127489` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- texlive.combined.scheme-full
