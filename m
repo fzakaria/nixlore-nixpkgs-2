@@ -1,37 +1,36 @@
-From: "zeratax" <zeratax@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_mangohud:_0.6.1_=E2=86=92_0.6.3?=
-Date: Sat, 19 Jun 2021 22:48:15 +0000
-Message-ID: <127469.r687854694@nixpkgs.nixlore.dev>
-In-Reply-To: <127469@nixpkgs.nixlore.dev>
-References: <127469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.feedparser: 6.0.2 -> 6.0.6
+Date: Sat, 19 Jun 2021 22:48:52 +0000
+Message-ID: <127515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127469#pullrequestreview-687854694
-X-GitHub-Login: zeratax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127515
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+###### Motivation for this change
+Update to latest upstream release 6.0.6
 
-took me a second to get wayland running, but yeah works with wayland yay!
+Change log: https://github.com/kurtmckee/feedparser/blob/develop/CHANGELOG.rst#606---2021-06-15
 
-I think my wattage isn't being displayed correctly ^^ but since mangohud doesnt complain I assume the issue is elsewhere.
+###### Things done
 
-Switched to nvidia, so just now noticing that gpu utilization isn't being displayed, see also
-https://github.com/NixOS/nixpkgs/pull/95225#pullrequestreview-468429627
-```
-...
-MANGOHUD: Failed to open 64bit libnvidia-ml.so.1: libnvidia-ml.so.1: cannot open shared object file: No such file or directory
-MANGOHUD: Failed to load NVML
-MANGOHUD: Failed to open 64bit libXNVCtrl.so.0: libXNVCtrl.so.0: cannot open shared object file: No such file or directory
-MANGOHUD: XNVCtrl loader failed to load
-MANGOHUD: Uploading is disabled (permit_upload = 0)
-MANGOHUD: No battery found
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-but I guess that's stuff for another PR ^^
-
-![mangohud](https://user-images.githubusercontent.com/5024958/122657148-2653ef80-d161-11eb-8316-c48253e6697d.png)
-
-Reviewed-by: zeratax <zeratax@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127515
+base-commit: 08d2408cc0631a93a9f4fe054ffcdf84c65b1a49
