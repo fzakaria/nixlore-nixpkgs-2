@@ -1,15 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.impacket: 0.9.22 -> 0.9.23
-Date: Sat, 19 Jun 2021 17:12:43 +0000
-Message-ID: <127449.c864437808@nixpkgs.nixlore.dev>
-In-Reply-To: <127449@nixpkgs.nixlore.dev>
-References: <127449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Link to Libera instead of Freenode
+Date: Sat, 19 Jun 2021 17:13:00 +0000
+Message-ID: <127476.rc654818840@nixpkgs.nixlore.dev>
+In-Reply-To: <127476.patch.2c529c3cb877@nixpkgs.nixlore.dev>
+References: <127476@nixpkgs.nixlore.dev> <127476.patch.2c529c3cb877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127449#issuecomment-864437808
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127476#discussion_r654818840
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #127482 for `release-21.05`.
+> diff --git a/.github/STALE-BOT.md b/.github/STALE-BOT.md
+> @@ -3,7 +3,7 @@
+>  - Thanks for your contribution!
+>  - To remove the stale label, just leave a new comment.
+>  - _How to find the right people to ping?_ &rarr; [`git blame`](https://git-scm.com/docs/git-blame) to the rescue! (or GitHub's history and blame buttons.)
+> -- You can always ask for help on [our Discourse Forum](https://discourse.nixos.org/) or on the [#nixos IRC channel](https://webchat.freenode.net/#nixos).
+> +- You can always ask for help on [our Discourse Forum](https://discourse.nixos.org/) or on the [#nixos IRC channel](https://web.libera.chat/#nixos).
+
+This should probably mention Matrix.
