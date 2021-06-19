@@ -1,20 +1,17 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Kernels 2021-06-18
-Date: Sat, 19 Jun 2021 01:17:11 +0000
-Message-ID: <127428.c864335843@nixpkgs.nixlore.dev>
-In-Reply-To: <127428@nixpkgs.nixlore.dev>
-References: <127428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crate2nix: 0.9.0 -> 0.10.0
+Date: Sat, 19 Jun 2021 01:21:29 +0000
+Message-ID: <127288.c864336332@nixpkgs.nixlore.dev>
+In-Reply-To: <127288@nixpkgs.nixlore.dev>
+References: <127288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127428#issuecomment-864335843
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127288#issuecomment-864336332
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-avahi-daemon[2090]: netlink.c: recvmsg() failed: Invalid argument
-NetworkManager[2086]: <error> [1624064978.5210] platform-linux: netlink: read: failed to retrieve incoming events: Invalid argument (-22)
-systemd-resolved[2082]: Failed to synthesize system hostname PTR RR: Invalid argument
-systemd-resolved[2082]: Failed to synthesize system hostname PTR RR: Device or resource busy
-```
+Hmm, I was looking through the relevant issues, and I couldn't find a macos related issue.
+There does seem to be someone with a problem, even though the issue is not labeled macos.
+I'm having a look.
