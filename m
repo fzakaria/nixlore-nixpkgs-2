@@ -1,56 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] getmail6: 6.16 -> 6.17
-Date: Sat, 19 Jun 2021 16:39:01 +0000
-Message-ID: <127478.patch.fbf187aafe8c@nixpkgs.nixlore.dev>
-In-Reply-To: <127478@nixpkgs.nixlore.dev>
-References: <127478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rust: 1.52.1 -> 1.53.0
+Date: Sat, 19 Jun 2021 16:40:45 +0000
+Message-ID: <127473.c864430679@nixpkgs.nixlore.dev>
+In-Reply-To: <127473@nixpkgs.nixlore.dev>
+References: <127473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127478/commits/fbf187aafe8c330f6986a182d171c17a4947d168
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127473#issuecomment-864430679
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/getmail6/getmail6/releases/tag/v6.17
----
- pkgs/tools/networking/getmail6/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+Result of `nixpkgs-review pr 127473` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/networking/getmail6/default.nix b/pkgs/tools/networking/getmail6/default.nix
-index 673ff7f83a3f..ceec2bab490e 100644
---- a/pkgs/tools/networking/getmail6/default.nix
-+++ b/pkgs/tools/networking/getmail6/default.nix
-@@ -1,16 +1,20 @@
--{ fetchFromGitHub, python3Packages, lib }:
-+{ lib
-+, python3
-+, fetchFromGitHub
-+}:
- 
--python3Packages.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication rec {
-   pname = "getmail6";
--  version = "6.16";
-+  version = "6.17";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "1y373nzbffjjjs43441cn3wrb0yq1mw2vqixhizbzdacrs45xbfa";
-+    sha256 = "sha256-pPf+98zoS1t59RoqbmS4V0OsTLMR37Wcsl9BSWuvc0k=";
-   };
- 
-+  # needs a Docker setup
-   doCheck = false;
- 
-   pythonImportsCheck = [ "getmailcore" ];
-@@ -26,6 +30,6 @@ python3Packages.buildPythonApplication rec {
-     homepage = "https://getmail6.org";
-     updateWalker = true;
-     license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ abbe ];
-+    maintainers = with maintainers; [ abbe dotlambda ];
-   };
- }
+  1 package built:
+
+- rustc
