@@ -1,24 +1,15 @@
-From: "malbarbo" <malbarbo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua: support static only builds
-Date: Sat, 19 Jun 2021 18:03:40 +0000
-Message-ID: <127425.rc654823499@nixpkgs.nixlore.dev>
-In-Reply-To: <127425.rc654809380@nixpkgs.nixlore.dev>
-References: <127425@nixpkgs.nixlore.dev> <127425.rc654809380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] home-assistant: support hive component
+Date: Sat, 19 Jun 2021 18:04:39 +0000
+Message-ID: <127474.merged.1624125879@nixpkgs.nixlore.dev>
+In-Reply-To: <127474@nixpkgs.nixlore.dev>
+References: <127474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127425#discussion_r654823499
-X-GitHub-Login: malbarbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127474
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
-> @@ -66,7 +74,8 @@ self = stdenv.mkDerivation rec {
->      makeFlagsArray+=(${lib.optionalString stdenv.isDarwin "CC=\"$CC\""}${lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) " 'AR=${stdenv.cc.targetPrefix}ar rcu'"})
->  
->      installFlagsArray=( TO_BIN="lua luac" INSTALL_DATA='cp -d' \
-> -      TO_LIB="${if stdenv.isDarwin then "liblua.${version}.dylib" else "liblua.a liblua.so liblua.so.${luaversion} liblua.so.${version}"}" )
-> +      TO_LIB="${if stdenv.isDarwin then "liblua.${version}.dylib"
-> +                else "liblua.a" + (if (!staticOnly) then " liblua.so liblua.so.${luaversion} liblua.so.${version}" else "")}" )
-
-Only to liblua.a. I added parentheses to make it clean.
+Merged into master as 824cadb6074b41c2cc59ff213abf30dbc7afc455.
