@@ -1,35 +1,35 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex M" <alexmgit@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] idasen: init at 0.7.1
-Date: Sat, 19 Jun 2021 20:41:45 +0000
-Message-ID: <127495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add newam
+Date: Sat, 19 Jun 2021 20:41:46 +0000
+Message-ID: <127495.patch.196dd6a2a782@nixpkgs.nixlore.dev>
+In-Reply-To: <127495@nixpkgs.nixlore.dev>
+References: <127495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127495/commits/196dd6a2a782fc4ccae3b41dae0211daffc2f771
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Add [idasen](https://github.com/newAM/idasen)
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127495
-base-commit: 98ab358556cf1654fea9076fc7209b27406ebf58
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8e18d02698e9..6877ac22f60d 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -7324,6 +7324,12 @@
+     githubId = 17120571;
+     name = "Xinhao Luo";
+   };
++  newam = {
++    email = "alexmgit@protonmail.com";
++    github = "newAM";
++    githubId = 7845120;
++    name = "Alex M.";
++  };
+   nikitavoloboev = {
+     email = "nikita.voloboev@gmail.com";
+     github = "nikitavoloboev";
