@@ -1,15 +1,15 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] direct-push action: delay to workaround eventually consistent DB
-Date: Sat, 19 Jun 2021 13:52:13 +0000
-Message-ID: <126826.merged.1624110733@nixpkgs.nixlore.dev>
-In-Reply-To: <126826@nixpkgs.nixlore.dev>
-References: <126826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [20.09] lldpd: add patch for CVE-2020-27827
+Date: Sat, 19 Jun 2021 14:01:28 +0000
+Message-ID: <127053.c864410441@nixpkgs.nixlore.dev>
+In-Reply-To: <127053@nixpkgs.nixlore.dev>
+References: <127053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126826
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127053#issuecomment-864410441
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49bbb40680c505d5536d4eab3a05c7822593abac.
+Oh and all of the files in the second patch follow the same pattern really. Ok then.
