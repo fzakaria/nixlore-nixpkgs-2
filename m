@@ -1,52 +1,38 @@
 From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/btrbk: add release notes
-Date: Sat, 19 Jun 2021 16:49:10 +0000
-Message-ID: <127479.patch.8b9d56a19ada@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] btrbk: add nixos test to passthru.tests
+Date: Sat, 19 Jun 2021 16:49:11 +0000
+Message-ID: <127479.patch.c6ba881c8d4d@nixpkgs.nixlore.dev>
 In-Reply-To: <127479@nixpkgs.nixlore.dev>
 References: <127479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127479/commits/8b9d56a19ada3094bb107c558b02f62f7b13ac53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127479/commits/c6ba881c8d4db240defc00eb6a3705ba3f75a170
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../doc/manual/from_md/release-notes/rl-2111.section.xml | 9 +++++++++
- nixos/doc/manual/release-notes/rl-2111.section.md        | 2 ++
- 2 files changed, 11 insertions(+)
+ pkgs/tools/backup/btrbk/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-index abd10a6f9a73..cc4ae7d1d79d 100644
---- a/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-+++ b/nixos/doc/manual/from_md/release-notes/rl-2111.section.xml
-@@ -25,6 +25,15 @@
-   <section xml:id="sec-release-21.11-new-services">
-     <title>New Services</title>
-     <itemizedlist>
-+      <listitem>
-+        <para>
-+          <link xlink:href="https://digint.ch/btrbk/index.html">btrbk</link>,
-+          a backup tool for btrfs subvolumes, taking advantage of btrfs
-+          specific capabilities to create atomic snapshots and transfer
-+          them incrementally to your backup locations. Available as
-+          <link xlink:href="options.html#opt-services.brtbk.instances">services.btrbk</link>.
-+        </para>
-+      </listitem>
-       <listitem>
-         <para>
-           <link xlink:href="https://github.com/maxmind/geoipupdate">geoipupdate</link>,
-diff --git a/nixos/doc/manual/release-notes/rl-2111.section.md b/nixos/doc/manual/release-notes/rl-2111.section.md
-index 1b7250a18156..7281bfc00510 100644
---- a/nixos/doc/manual/release-notes/rl-2111.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2111.section.md
-@@ -10,6 +10,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+diff --git a/pkgs/tools/backup/btrbk/default.nix b/pkgs/tools/backup/btrbk/default.nix
+index c619a69c1118..4b4dadd4faff 100644
+--- a/pkgs/tools/backup/btrbk/default.nix
++++ b/pkgs/tools/backup/btrbk/default.nix
+@@ -1,5 +1,5 @@
+ { lib, stdenv, fetchurl, bash, btrfs-progs, openssh, perl, perlPackages
+-, util-linux, asciidoc, asciidoctor, mbuffer, makeWrapper }:
++, util-linux, asciidoc, asciidoctor, mbuffer, makeWrapper, nixosTests }:
  
- ## New Services {#sec-release-21.11-new-services}
+ stdenv.mkDerivation rec {
+   pname = "btrbk";
+@@ -35,6 +35,8 @@ stdenv.mkDerivation rec {
+       --prefix PATH ':' "${lib.makeBinPath [ btrfs-progs bash mbuffer openssh ]}"
+   '';
  
-+- [btrbk](https://digint.ch/btrbk/index.html), a backup tool for btrfs subvolumes, taking advantage of btrfs specific capabilities to create atomic snapshots and transfer them incrementally to your backup locations. Available as [services.btrbk](options.html#opt-services.brtbk.instances).
++  passthru.tests.btrbk = nixosTests.btrbk;
 +
- - [geoipupdate](https://github.com/maxmind/geoipupdate), a GeoIP database updater from MaxMind. Available as [services.geoipupdate](options.html#opt-services.geoipupdate.enable).
- 
- - [sourcehut](https://sr.ht), a collection of tools useful for software development. Available as [services.sourcehut](options.html#opt-services.sourcehut.enable).
+   meta = with lib; {
+     description = "A backup tool for btrfs subvolumes";
+     homepage = "https://digint.ch/btrbk";
