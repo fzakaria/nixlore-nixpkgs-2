@@ -1,15 +1,27 @@
-From: "zeratax" <zeratax@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gnome crashes instantly using wayland
-Date: Sat, 19 Jun 2021 22:12:41 +0000
-Message-ID: <127501.closed.1624140761@nixpkgs.nixlore.dev>
-In-Reply-To: <127501@nixpkgs.nixlore.dev>
-References: <127501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] texlive.combine: improve creation of language files
+Date: Sat, 19 Jun 2021 22:18:58 +0000
+Message-ID: <127489.rc654846452@nixpkgs.nixlore.dev>
+In-Reply-To: <127489.rc654840063@nixpkgs.nixlore.dev>
+References: <127489@nixpkgs.nixlore.dev> <127489.rc654840063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127501
-X-GitHub-Login: zeratax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127489#discussion_r654846452
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+> @@ -122,22 +122,21 @@ in (buildEnv {
+> [...]
+>      (
+>        cd ./share/texmf/tex/generic/config/
+>        for fname in language.dat language.def; do
+>          [ -e $fname ] || continue;
+>          cnfOrig="$(realpath ./$fname)"
+>          rm ./$fname
+> -        cat "$cnfOrig" | sed -n -f '${script}' > ./$fname
+> +        cat "$cnfOrig" | sed -n ${sedExprs} > ./$fname
+
+I will change it to `passAsFile`.
