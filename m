@@ -1,17 +1,23 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rust: 1.52.1 -> 1.53.0
-Date: Sat, 19 Jun 2021 21:50:00 +0000
-Message-ID: <127473.c864467936@nixpkgs.nixlore.dev>
-In-Reply-To: <127473@nixpkgs.nixlore.dev>
-References: <127473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Link to Libera instead of Freenode
+Date: Sat, 19 Jun 2021 21:50:56 +0000
+Message-ID: <127476.rc654844112@nixpkgs.nixlore.dev>
+In-Reply-To: <127476.rc654829832@nixpkgs.nixlore.dev>
+References: <127476@nixpkgs.nixlore.dev> <127476.rc654829832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127473#issuecomment-864467936
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127476#discussion_r654844112
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-:heavy_check_mark:  Built fd, spidermonkey, firefox-esr, firefox on x86_64-linux.
+> diff --git a/.github/STALE-BOT.md b/.github/STALE-BOT.md
+> @@ -3,7 +3,7 @@
+>  - Thanks for your contribution!
+>  - To remove the stale label, just leave a new comment.
+>  - _How to find the right people to ping?_ &rarr; [`git blame`](https://git-scm.com/docs/git-blame) to the rescue! (or GitHub's history and blame buttons.)
+> -- You can always ask for help on [our Discourse Forum](https://discourse.nixos.org/) or on the [#nixos IRC channel](https://webchat.freenode.net/#nixos).
+> +- You can always ask for help on [our Discourse Forum](https://discourse.nixos.org/), [our Matrix space](https://matrix.to/#/!MKvhXlSTLGJUXpYuWF:nixos.org), or on the [#nixos IRC channel](https://web.libera.chat/#nixos).
 
-Please rebase/cherry-pick this on top of staging, and then force-push to get rid of the merge commit.
+Oops, should be `#nix:nixos.org`.
