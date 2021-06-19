@@ -1,17 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [20.09] lldpd: add patch for CVE-2020-27827
-Date: Sat, 19 Jun 2021 13:48:32 +0000
-Message-ID: <127053.c864408850@nixpkgs.nixlore.dev>
-In-Reply-To: <127053@nixpkgs.nixlore.dev>
-References: <127053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] backport action: run only when the label starts with 'backport'
+Date: Sat, 19 Jun 2021 13:51:37 +0000
+Message-ID: <126825.merged.1624110697@nixpkgs.nixlore.dev>
+In-Reply-To: <126825@nixpkgs.nixlore.dev>
+References: <126825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127053#issuecomment-864408850
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126825
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, agreed for the first patch - `port`/`chassis` only gets allocated in that function, the pointer to `port`/`chassis` doesn't leave the function until it's about to return and `p_descr`/`c_name`/`c_descr` are only assigned-to in-function. None of the intervening commits touch that function.
-
-Looking at second patch now...
+Merged into master as e3858348c432192341d8f2c55a50528f2b0c7424.
