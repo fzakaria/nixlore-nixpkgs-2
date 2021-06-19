@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua: support static only builds
-Date: Sat, 19 Jun 2021 21:03:32 +0000
-Message-ID: <127425.r687850647@nixpkgs.nixlore.dev>
-In-Reply-To: <127425@nixpkgs.nixlore.dev>
-References: <127425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] texlive.combine: improve creation of language files
+Date: Sat, 19 Jun 2021 21:04:27 +0000
+Message-ID: <127489.rc654840063@nixpkgs.nixlore.dev>
+In-Reply-To: <127489.patch.6603342bb620@nixpkgs.nixlore.dev>
+References: <127489@nixpkgs.nixlore.dev> <127489.patch.6603342bb620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127425#pullrequestreview-687850647
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127489#discussion_r654840063
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+> @@ -122,22 +122,21 @@ in (buildEnv {
+> [...]
+>      (
+>        cd ./share/texmf/tex/generic/config/
+>        for fname in language.dat language.def; do
+>          [ -e $fname ] || continue;
+>          cnfOrig="$(realpath ./$fname)"
+>          rm ./$fname
+> -        cat "$cnfOrig" | sed -n -f '${script}' > ./$fname
+> +        cat "$cnfOrig" | sed -n ${sedExprs} > ./$fname
+
+Files are better than than arguments because they don't have size limits
