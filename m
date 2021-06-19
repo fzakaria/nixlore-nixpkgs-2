@@ -1,24 +1,21 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lua: support static only builds
-Date: Sat, 19 Jun 2021 15:33:33 +0000
-Message-ID: <127425.rc654809380@nixpkgs.nixlore.dev>
-In-Reply-To: <127425.patch.8f8b8d5000e3@nixpkgs.nixlore.dev>
-References: <127425@nixpkgs.nixlore.dev> <127425.patch.8f8b8d5000e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buf: 0.41.0 -> 0.43.2
+Date: Sat, 19 Jun 2021 15:34:40 +0000
+Message-ID: <127448.r687832634@nixpkgs.nixlore.dev>
+In-Reply-To: <127448@nixpkgs.nixlore.dev>
+References: <127448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127425#discussion_r654809380
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127448#pullrequestreview-687832634
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
-> @@ -66,7 +74,8 @@ self = stdenv.mkDerivation rec {
->      makeFlagsArray+=(${lib.optionalString stdenv.isDarwin "CC=\"$CC\""}${lib.optionalString (stdenv.buildPlatform != stdenv.hostPlatform) " 'AR=${stdenv.cc.targetPrefix}ar rcu'"})
->  
->      installFlagsArray=( TO_BIN="lua luac" INSTALL_DATA='cp -d' \
-> -      TO_LIB="${if stdenv.isDarwin then "liblua.${version}.dylib" else "liblua.a liblua.so liblua.so.${luaversion} liblua.so.${version}"}" )
-> +      TO_LIB="${if stdenv.isDarwin then "liblua.${version}.dylib"
-> +                else "liblua.a" + (if (!staticOnly) then " liblua.so liblua.so.${luaversion} liblua.so.${version}" else "")}" )
+Approved.
 
-hum does the + apply to just liblua.a or the whole if then else ?
+Nice improvements, thanks!
+
+Checked that git is indeed required to run some of the tests, and that using buf to check/lint protobuf files still works
+
+Reviewed-by: raboof <raboof@users.noreply.github.com>
