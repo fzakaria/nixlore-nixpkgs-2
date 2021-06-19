@@ -1,35 +1,128 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] noisetorch: 0.10.1 -> 0.11.3
-Date: Sat, 19 Jun 2021 11:11:12 +0000
-Message-ID: <127457@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] noisetorch: 0.10.1 -> 0.11.3
+Date: Sat, 19 Jun 2021 11:11:13 +0000
+Message-ID: <127457.patch.507d17e2c801@nixpkgs.nixlore.dev>
+In-Reply-To: <127457@nixpkgs.nixlore.dev>
+References: <127457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127457/commits/507d17e2c801d1ce66bddc2c9cfc01670a3176cb
 X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-This program only works in combination of the nixos/noisetorch module (and as such only works on nixos), since file capabilities aren't set otherwise - because the newest version hard depends on them.
-Can I make the user aware of that, or set them in the build process?
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127457
-base-commit: f2122ea5815648effdd97157c7bf4e9a1a6dbb34
+ .../applications/audio/noisetorch/default.nix | 29 ++++++---------
+ .../audio/noisetorch/version.patch            | 37 -------------------
+ 2 files changed, 11 insertions(+), 55 deletions(-)
+ delete mode 100644 pkgs/applications/audio/noisetorch/version.patch
+
+diff --git a/pkgs/applications/audio/noisetorch/default.nix b/pkgs/applications/audio/noisetorch/default.nix
+index 6f63bf542f41..05e17bf7c98a 100644
+--- a/pkgs/applications/audio/noisetorch/default.nix
++++ b/pkgs/applications/audio/noisetorch/default.nix
+@@ -1,42 +1,35 @@
+-{ lib, buildGoModule, fetchFromGitHub, rnnoise-plugin }:
++{ lib, buildGoModule, fetchFromGitHub, copyDesktopItems }:
+ 
+ buildGoModule rec {
+   pname = "NoiseTorch";
+-  version = "0.10.1";
++  version = "0.11.3";
+ 
+   src = fetchFromGitHub {
+     owner = "lawl";
+     repo = "NoiseTorch";
+     rev = version;
+-    sha256 = "1a4g112h83m55pga8kq2a1wzxpycj59v4bygyjfyi1s09q1y97qg";
++    sha256 = "0rjs6hbi7dvd179lzjmvqy4rv4pbc9amgzb8jfky4yc0zh8xf5z5";
+   };
+ 
+-  patches = [
+-    # Get version from environment instead of git tags
+-    ./version.patch
+-  ];
+-
+   vendorSha256 = null;
+ 
+   doCheck = false;
+ 
+-  subPackages = [ "." ];
++  ldflags = [ "-X main.version=${version}"  "-X main.distribution=nix" ];
+ 
+-  buildInputs = [ rnnoise-plugin ];
++  subPackages = [ "." ];
+ 
+-  postPatch = "substituteInPlace main.go --replace 'librnnoise_ladspa/bin/ladspa/librnnoise_ladspa.so' '$RNNOISE_LADSPA_PLUGIN'";
++  nativeBuildInputs = [ copyDesktopItems ];
+ 
+   preBuild = ''
+-    export RNNOISE_LADSPA_PLUGIN="${rnnoise-plugin}/lib/ladspa/librnnoise_ladspa.so";
+-    go generate;
++    make -C c/ladspa/
++    go generate
+     rm  ./scripts/*
+   '';
+ 
+   postInstall = ''
+-    mkdir -p $out/share/icons/hicolor/256x256/apps/
+-    cp assets/icon/noisetorch.png $out/share/icons/hicolor/256x256/apps/
+-    mkdir -p $out/share/applications/
+-    cp assets/noisetorch.desktop $out/share/applications/
++    install -D ./assets/icon/noisetorch.png $out/share/icons/hicolor/256x256/apps/noisetorch.png
++    copyDesktopItems assets/noisetorch.desktop $out/share/applications/
+   '';
+ 
+   meta = with lib; {
+@@ -44,6 +37,6 @@ buildGoModule rec {
+     homepage = "https://github.com/lawl/NoiseTorch";
+     license = licenses.gpl3Plus;
+     platforms = platforms.linux;
+-    maintainers = with maintainers; [ panaeon ];
++    maintainers = with maintainers; [ panaeon legendofmiracles ];
+   };
+ }
+diff --git a/pkgs/applications/audio/noisetorch/version.patch b/pkgs/applications/audio/noisetorch/version.patch
+deleted file mode 100644
+index 20c51863744a..000000000000
+--- a/pkgs/applications/audio/noisetorch/version.patch
++++ /dev/null
+@@ -1,37 +0,0 @@
+-diff --git a/scripts/embedversion.go b/scripts/embedversion.go
+-index ce0a756..60e7a5e 100644
+---- a/scripts/embedversion.go
+-+++ b/scripts/embedversion.go
+-@@ -1,24 +1,18 @@
+- package main
+- 
+- import (
+--	"os"
+--	"os/exec"
+--	"strings"
+-+        "os"
+-+        "strings"
+- )
+- 
+- func main() {
+--	cmd := exec.Command("git", "describe", "--tags")
+--	ret, err := cmd.Output()
+- 
+--	if err != nil {
+--		panic("Couldn't read git tags to embed version number")
+--	}
+--	version := strings.TrimSpace(string(ret))
+-+        version := strings.TrimSpace(string(os.Getenv("version")))
+- 
+--	out, _ := os.Create("version.go")
+--	defer out.Close()
+-+        out, _ := os.Create("version.go")
+-+        defer out.Close()
+- 
+--	out.Write([]byte("package main\n\n//THIS FILE IS AUTOMATICALLY GENERATED BY `go generate` DO NOT EDIT!\n\nvar version=\""))
+--	out.Write([]byte(version))
+--	out.Write([]byte("\"\n"))
+-+        out.Write([]byte("package main\n\n//THIS FILE IS AUTOMATICALLY GENERATED BY `go generate` DO NOT EDIT!\n\nvar version=\""))
+-+        out.Write([]byte(version))
+-+        out.Write([]byte("\"\n"))
+- }
