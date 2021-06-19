@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pythonPackages.arrow: 1.0.3 -> 1.1.0
-Date: Fri, 18 Jun 2021 21:18:30 +0000
-Message-ID: <121481.closed.1624051110@nixpkgs.nixlore.dev>
-In-Reply-To: <121481@nixpkgs.nixlore.dev>
-References: <121481@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goverlay: init at 0.5.1
+Date: Sat, 19 Jun 2021 15:28:02 +0000
+Message-ID: <121422.c864420653@nixpkgs.nixlore.dev>
+In-Reply-To: <121422@nixpkgs.nixlore.dev>
+References: <121422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121481
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121422#issuecomment-864420653
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Most of the patches have now been upstreamed in 0.5.1  :tada:, so I've force-pushed the update.
+
+@davidak Do you think this would be ok to merge now?
