@@ -1,19 +1,29 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] haskellPackages: update stackage and hackage
-Date: Sat, 19 Jun 2021 12:29:20 +0000
-Message-ID: <127438.c864400062@nixpkgs.nixlore.dev>
-In-Reply-To: <127438@nixpkgs.nixlore.dev>
-References: <127438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noisetorch: 0.10.1 -> 0.11.3
+Date: Sat, 19 Jun 2021 12:29:55 +0000
+Message-ID: <127457.c864400122@nixpkgs.nixlore.dev>
+In-Reply-To: <127457@nixpkgs.nixlore.dev>
+References: <127457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127438#issuecomment-864400062
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127457#issuecomment-864400122
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey everyone.
+Result of `nixpkgs-review pr 127457` at dd97a2f3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-stackage nightly switched to ghc 9. Something we don‘t feel quite ready for. So I force pushed to switch to stackage LTS.
+  2 packages built successfully:
 
-I am sorry for the fixes that had already happened. I have them saved locally so I can cherry-pick them, when they are necessary.
+- nixos-install-tools
+- noisetorch
+
+--------
+
+Result of `nixpkgs-review pr 127457` at dd97a2f3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- nixos-install-tools
+- noisetorch
