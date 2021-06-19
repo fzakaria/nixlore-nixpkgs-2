@@ -1,35 +1,38 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "Robert Helgesson" <robert@rycee.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trash-cli: 0.21.5.22 -> 0.21.6.10.1
-Date: Sat, 19 Jun 2021 21:17:42 +0000
-Message-ID: <127497@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trash-cli: 0.21.5.22 -> 0.21.6.10.1
+Date: Sat, 19 Jun 2021 21:17:43 +0000
+Message-ID: <127497.patch.0a3498e939b2@nixpkgs.nixlore.dev>
+In-Reply-To: <127497@nixpkgs.nixlore.dev>
+References: <127497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127497
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127497/commits/0a3498e939b2b3b02bd9383eab3904cd6c0aaf24
 X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Bump trash-cli
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127497
-base-commit: 24413a5d3a09904549b093e56dc3372d73daa88a
+ pkgs/tools/misc/trash-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/misc/trash-cli/default.nix b/pkgs/tools/misc/trash-cli/default.nix
+index 3a525ac94972..ff218eb10844 100644
+--- a/pkgs/tools/misc/trash-cli/default.nix
++++ b/pkgs/tools/misc/trash-cli/default.nix
+@@ -2,13 +2,13 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "trash-cli";
+-  version = "0.21.5.22";
++  version = "0.21.6.10.1";
+ 
+   src = fetchFromGitHub {
+     owner = "andreafrancia";
+     repo = "trash-cli";
+     rev = version;
+-    sha256 = "0c1q13fyh9gi9gbxc55n772xlgjjr1ysnlxl41vifdcd4q8fhil8";
++    sha256 = "0mhpzf3vmd876aldl5gazmk4si0zvrh0v1rwsz2hbrn0571zmzy9";
+   };
+ 
+   propagatedBuildInputs = [ python3Packages.psutil ];
