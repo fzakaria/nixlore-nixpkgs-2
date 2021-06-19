@@ -1,45 +1,35 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-prefetch: apply 'Fix input_type regex for macOS systems' patch
-Date: Sat, 19 Jun 2021 22:56:48 +0000
-Message-ID: <127516.patch.47ddcc21b3e3@nixpkgs.nixlore.dev>
-In-Reply-To: <127516@nixpkgs.nixlore.dev>
-References: <127516@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libslirp: 4.6.0 -> 4.6.1
+Date: Sat, 19 Jun 2021 22:56:50 +0000
+Message-ID: <127517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127516/commits/47ddcc21b3e348fcb91bb402a9b9f592ff929cf6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127517
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/package-management/nix-prefetch/default.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+https://gitlab.freedesktop.org/slirp/libslirp/-/releases/v4.6.1
 
-diff --git a/pkgs/tools/package-management/nix-prefetch/default.nix b/pkgs/tools/package-management/nix-prefetch/default.nix
-index 320d41068ccb..b9ae0b5b4b0b 100644
---- a/pkgs/tools/package-management/nix-prefetch/default.nix
-+++ b/pkgs/tools/package-management/nix-prefetch/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, fetchFromGitHub, installShellFiles, makeWrapper, asciidoc
- , docbook_xml_dtd_45, git, docbook_xsl, libxml2, libxslt, coreutils, gawk
--, gnugrep, gnused, jq, nix }:
-+, gnugrep, gnused, jq, nix, fetchpatch }:
- 
- let
-   binPath = lib.makeBinPath [ coreutils gawk git gnugrep gnused jq nix ];
-@@ -20,6 +20,14 @@ in stdenv.mkDerivation rec {
-     '';
-   };
- 
-+  patches = [
-+    # Fix input_type regex for macOS systems: https://github.com/msteen/nix-prefetch/pull/24
-+    (fetchpatch {
-+      url = "https://github.com/msteen/nix-prefetch/commit/08282891bdb108e886eaf39be2030ba1feda1cb1.patch";
-+      sha256 = "1v6ask54ind6f3784pbncv0dfg6draaaicg0q46jfvp0lafms70x";
-+    })
-+  ];
-+
-   postPatch = ''
-     lib=$out/lib/${pname}
- 
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127517
+base-commit: 2892b7f640fbc222654fcf2b02886c9ab3bb3e7b
