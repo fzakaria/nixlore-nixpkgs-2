@@ -1,33 +1,36 @@
-From: "V" <v@anomalous.eu>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vsce/MS-vsliveshare.vsliveshare: 1.0.4360 -> 1.0.4419
-Date: Sat, 19 Jun 2021 22:27:25 +0000
-Message-ID: <127510.patch.6b2b08b789b9@nixpkgs.nixlore.dev>
-In-Reply-To: <127510@nixpkgs.nixlore.dev>
-References: <127510@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.influxdb-client: 1.17.0 -> 1.18.0
+Date: Sat, 19 Jun 2021 22:28:33 +0000
+Message-ID: <127511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127510/commits/6b2b08b789b971a2dad5f3d6e0eb16e6bbf17b79
-X-GitHub-Login: deviant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127511
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode-extensions/ms-vsliveshare-vsliveshare/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 1.18.0
 
-diff --git a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
-index 4ba984e102c9..8ccf18171c77 100644
---- a/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
-+++ b/pkgs/misc/vscode-extensions/ms-vsliveshare-vsliveshare/default.nix
-@@ -38,8 +38,8 @@ in ((vscode-utils.override { stdenv = gccStdenv; }).buildVscodeMarketplaceExtens
-   mktplcRef = {
-     name = "vsliveshare";
-     publisher = "ms-vsliveshare";
--    version = "1.0.4360";
--    sha256 = "0d39b94nxp5brr8ljb5flfn49zms083vp5i7xlrqhz7pskb9dpz8";
-+    version = "1.0.4419";
-+    sha256 = "1r2xp8ggcrfsf4yzxjiss3hprk4dw7nchwxy920yn2iglvkaalsh";
-   };
- }).overrideAttrs({ nativeBuildInputs ? [], buildInputs ? [], ... }: {
-   nativeBuildInputs = nativeBuildInputs ++ [
+Change log: https://github.com/influxdata/influxdb-client-python/releases/tag/v1.18.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127511
+base-commit: 023a4f2253ebbea24a8fb8f1e4f3c090bb22dd07
