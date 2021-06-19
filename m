@@ -1,27 +1,29 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] jitsi-meet: stable/jitsi-meet_5390 -> stable/jitsi-meet_5963
-Date: Sat, 19 Jun 2021 03:25:06 +0000
-Message-ID: <127236.rc654740755@nixpkgs.nixlore.dev>
-In-Reply-To: <127236.rc654539479@nixpkgs.nixlore.dev>
-References: <127236@nixpkgs.nixlore.dev> <127236.rc654539479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rakudo: remove references to stdenv.cc.cc
+Date: Sat, 19 Jun 2021 03:25:35 +0000
+Message-ID: <127405.c864348177@nixpkgs.nixlore.dev>
+In-Reply-To: <127405@nixpkgs.nixlore.dev>
+References: <127405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127236#discussion_r654740755
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127405#issuecomment-864348177
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/misc/jitsi-meet-prosody/default.nix b/pkgs/misc/jitsi-meet-prosody/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  version = "1.0.5056";
-> +  src = fetchurl {
-> +    url = "https://download.jitsi.org/stable/${pname}_${version}-1_all.deb";
-> +    sha256 = "06qxa9h2ry92xrk2jklp76nv3sl8nvykdvsqmhn33lz6q6vmw2xr";
-> +  };
-> +in
-> +stdenv.mkDerivation {
-> +  inherit pname version src;
+Result of `nixpkgs-review pr 127405` at b9bf3f55 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I keep forgetting this is a thing... Updated
+  2 packages built successfully:
+
+- rakudo
+- zef
+
+--------
+
+Result of `nixpkgs-review pr 127405` at b9bf3f55 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- rakudo
+- zef
