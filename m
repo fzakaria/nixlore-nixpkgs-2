@@ -1,29 +1,32 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jrsonnet: init at 0.3.8
-Date: Sat, 19 Jun 2021 06:18:12 +0000
-Message-ID: <127401.rc654755702@nixpkgs.nixlore.dev>
-In-Reply-To: <127401.patch.be9ef6c5480a@nixpkgs.nixlore.dev>
-References: <127401@nixpkgs.nixlore.dev> <127401.patch.be9ef6c5480a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-21.05] Bluejeans: Add update script and 2.21.3.2 -> 2.22.0.87
+Date: Sat, 19 Jun 2021 06:23:03 +0000
+Message-ID: <127360.c864363471@nixpkgs.nixlore.dev>
+In-Reply-To: <127360@nixpkgs.nixlore.dev>
+References: <127360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127401#discussion_r654755702
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127360#issuecomment-864363471
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/jrsonnet/default.nix b/pkgs/development/compilers/jrsonnet/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  cargoSha256 = "sha256-KGQ3n3BBgLCT3ITIM8p9AxNa62ek4GHymqoD0eQSVKQ=";
-> +
-> +  meta = {
-> +    description = "Purely-functional configuration language that helps you define JSON data";
-> +    maintainers = with lib.maintainers; [ lach ];
-> +    license = lib.licenses.mit;
-> +    homepage = "https://github.com/CertainLach/jrsonnet";
-> +    platforms = lib.platforms.all;
+Result of `nixpkgs-review pr 127360` at b587c988 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
+  1 package built successfully:
+
+- bluejeans-gui
+
+  1 suggestion:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/applications/networking/instant-messengers/bluejeans/default.nix:131:5:
 ```
-set by rust
+    |
+131 |     maintainers = with maintainers; [ ];
+    |     ^
+```
