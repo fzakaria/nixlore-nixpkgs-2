@@ -1,36 +1,32 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] thunderbird: pass gnupg to passthru.updateScript
-Date: Sat, 19 Jun 2021 21:53:17 +0000
-Message-ID: <127504@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] thunderbird: pass gnupg to passthru.updateScript
+Date: Sat, 19 Jun 2021 21:53:18 +0000
+Message-ID: <127504.patch.4e6e9adcd474@nixpkgs.nixlore.dev>
+In-Reply-To: <127504@nixpkgs.nixlore.dev>
+References: <127504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127504
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127504/commits/4e6e9adcd4746534b2cbc40ecde6db016607ebd4
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 this fixes the tarball job
-
-I have **not** verified that the update script actually works for thunderbird, since I don't use it
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127504
-base-commit: 24413a5d3a09904549b093e56dc3372d73daa88a
+ .../applications/networking/mailreaders/thunderbird/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+index 8e28190fea4c..00c6b5cbf27a 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+@@ -335,7 +335,7 @@ stdenv.mkDerivation rec {
+     attrPath = "thunderbird-78";
+     baseUrl = "http://archive.mozilla.org/pub/thunderbird/releases/";
+     inherit writeScript lib common-updater-scripts xidel coreutils gnused
+-      gnugrep curl runtimeShell;
++      gnugrep gnupg curl runtimeShell;
+   };
+ 
+   requiredSystemFeatures = [ "big-parallel" ];
