@@ -1,33 +1,39 @@
 From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/45] haskell.packages.ghc901.cryptonite: remove unnecessary override
-Date: Sat, 19 Jun 2021 04:16:13 +0000
-Message-ID: <127438.patch.6f64adbf7699@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/45] haskellPackages.composite-{base,aeson}: assert indicating removal
+Date: Sat, 19 Jun 2021 04:16:14 +0000
+Message-ID: <127438.patch.22af79ab45da@nixpkgs.nixlore.dev>
 In-Reply-To: <127438@nixpkgs.nixlore.dev>
 References: <127438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127438/commits/6f64adbf76994dfa5e4dd0f82a0f5168d9a9c9cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127438/commits/22af79ab45da54e70457a261156eabe34efb4969
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stackage LTS 18 has brought cryptonite 0.29, so this override breaks evaluation.
+Add assert which will fail when the overrides can be removed. Upstream
+has patched the bounds, but hasn't made a new release nor a hackage
+revision so far.
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix | 3 ---
- 1 file changed, 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-index cfef0f14ea81..bc268f5f22c0 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.0.x.nix
-@@ -101,9 +101,6 @@ self: super: {
-   # 0.16.0 introduced support for GHC 9.0.x, stackage has 0.15.0
-   memory = super.memory_0_16_0;
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 0d9d65af01c1..99d6bc173a32 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -1958,8 +1958,11 @@ EOT
  
--  # 0.29 introduced support for GHC 9.0.x, stackage has 0.28
--  cryptonite = super.cryptonite_0_29;
--
-   # GHC 9.0.x doesn't like `import Spec (main)` in Main.hs
-   # https://github.com/snoyberg/mono-traversable/issues/192
-   mono-traversable = dontCheck super.mono-traversable;
+   # Bounds on profunctors are too strict
+   # https://github.com/ConferOpenSource/composite/issues/50
+-  composite-base = doJailbreak super.composite-base;
+-  composite-aeson = doJailbreak super.composite-aeson;
++  # Remove overrides when assert fails.
++  composite-base = assert super.composite-base.version == "0.7.5.0";
++    doJailbreak super.composite-base;
++  composite-aeson = assert super.composite-aeson.version == "0.7.5.0";
++    doJailbreak super.composite-aeson;
+ 
+   # Too strict bounds on profunctors
+   # https://github.com/google/proto-lens/issues/413
