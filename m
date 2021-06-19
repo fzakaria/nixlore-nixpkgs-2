@@ -1,19 +1,19 @@
-From: "dramaturg" <dramaturg@users.noreply.github.com>
+From: "TomSmeets" <TomSmeets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exoscale-cli: 1.32.1 -> 1.32.2
-Date: Sat, 19 Jun 2021 12:08:28 +0000
-Message-ID: <127441.r687819648@nixpkgs.nixlore.dev>
-In-Reply-To: <127441@nixpkgs.nixlore.dev>
-References: <127441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gamecube-tools: 1.0.2 -> 1.0.4
+Date: Sat, 19 Jun 2021 12:10:47 +0000
+Message-ID: <127298.r687819794@nixpkgs.nixlore.dev>
+In-Reply-To: <127298@nixpkgs.nixlore.dev>
+References: <127298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127441#pullrequestreview-687819648
-X-GitHub-Login: dramaturg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127298#pullrequestreview-687819794
+X-GitHub-Login: TomSmeets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-builds and runs fine
+Looks good, The executables work on x86_64 NixOS
 
-Reviewed-by: dramaturg <dramaturg@users.noreply.github.com>
+Reviewed-by: TomSmeets <TomSmeets@users.noreply.github.com>
