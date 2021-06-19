@@ -1,39 +1,17 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgvector: 0.1.6 -> 0.1.7
-Date: Sat, 19 Jun 2021 09:15:45 +0000
-Message-ID: <127429.c864380496@nixpkgs.nixlore.dev>
-In-Reply-To: <127429@nixpkgs.nixlore.dev>
-References: <127429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python2Packages.certifi: init at 2019.11.28
+Date: Sat, 19 Jun 2021 09:18:26 +0000
+Message-ID: <127453.c864380734@nixpkgs.nixlore.dev>
+In-Reply-To: <127453@nixpkgs.nixlore.dev>
+References: <127453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127429#issuecomment-864380496
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127453#issuecomment-864380734
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127429` at 8af39ed0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- postgresqlPackages.pgvector (postgresql11Packages.pgvector)
-
-  1 suggestion:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
-
-Near pkgs/servers/sql/postgresql/ext/pgvector.nix:16:3:
-```
-   |
-16 |   installPhase = ''
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 127429` at 8af39ed0 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built successfully:
-
-- postgresqlPackages.pgvector (postgresql11Packages.pgvector)
+To be honest, I don't like providing an outdated version of certifi for Python 2 because we shouldn't ship outdated security-related stuff. Maybe it's better not to fix this and mark NixOps 1.7 as broken.
+Also, I will unsubscribe from this pull request. Any necessary modifications can be force-pushed to my branch by @NixOS/nixops-committers who should also merge this pull request if they think it's the best solution or create a new one otherwise.
+This has been the very last time I put any work into fixing some Python 2 package required by NixOps!
