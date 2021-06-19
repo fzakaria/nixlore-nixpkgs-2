@@ -1,32 +1,32 @@
-From: "ajs124" <git@ajs124.de>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] thunderbird: pass gnupg to passthru.updateScript
-Date: Sat, 19 Jun 2021 05:12:57 +0000
-Message-ID: <127439.patch.0787d3d0ebc9@nixpkgs.nixlore.dev>
-In-Reply-To: <127439@nixpkgs.nixlore.dev>
-References: <127439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-06-12 -> 2021-06-18
+Date: Sat, 19 Jun 2021 05:43:48 +0000
+Message-ID: <127395.c864360075@nixpkgs.nixlore.dev>
+In-Reply-To: <127395@nixpkgs.nixlore.dev>
+References: <127395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127439/commits/0787d3d0ebc9673af58c2d92a982b259efc7025f
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127395#issuecomment-864360075
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4e6e9adcd4746534b2cb / PR #127504)
----
- .../applications/networking/mailreaders/thunderbird/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 127395` at 8b6de797 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-index e7f8994da9f6..a0174673ca24 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
-@@ -331,7 +331,7 @@ stdenv.mkDerivation rec {
-     attrPath = "thunderbird-78";
-     baseUrl = "http://archive.mozilla.org/pub/thunderbird/releases/";
-     inherit writeScript lib common-updater-scripts xidel coreutils gnused
--      gnugrep curl runtimeShell;
-+      gnugrep gnupg curl runtimeShell;
-   };
- 
-   requiredSystemFeatures = [ "big-parallel" ];
+  1 package built successfully:
+
+- exploitdb
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/security/exploitdb/default.nix:14:3:
+```
+   |
+14 |   installPhase = ''
+   |   ^
+```
