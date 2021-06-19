@@ -1,84 +1,47 @@
-From: "06kellyjac" <dev@j-k.io>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buf: 0.41.0 -> 0.43.2
-Date: Sat, 19 Jun 2021 08:13:39 +0000
-Message-ID: <127448.patch.a178aba8cab6@nixpkgs.nixlore.dev>
-In-Reply-To: <127448@nixpkgs.nixlore.dev>
-References: <127448@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.impacket: 0.9.22 -> 0.9.23
+Date: Sat, 19 Jun 2021 08:35:14 +0000
+Message-ID: <127449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127448/commits/a178aba8cab65dfba5eee23b6ef69c24f74328a5
-X-GitHub-Login: 06kellyjac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127449
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix new git tests
-Add ldflags to slightly reduce binary size
-Only install required binaries
----
- pkgs/development/tools/buf/default.nix | 32 ++++++++++++++++++++++----
- 1 file changed, 28 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/tools/buf/default.nix b/pkgs/development/tools/buf/default.nix
-index 8d76b8925dc7..c1060744f449 100644
---- a/pkgs/development/tools/buf/default.nix
-+++ b/pkgs/development/tools/buf/default.nix
-@@ -2,30 +2,54 @@
- , buildGoModule
- , fetchFromGitHub
- , protobuf
-+, git
- }:
- 
- buildGoModule rec {
-   pname = "buf";
--  version = "0.41.0";
-+  version = "0.43.2";
- 
-   src = fetchFromGitHub {
-     owner = "bufbuild";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-f1UcvsXWW+fMAgTRtHkEXmUN/DTrJ/Xd+9HbR2FjFog=";
-+    sha256 = "sha256-Go0wLcJrxMgB67WlAI7TwX2UU2sQ/yfmC0h2igOkjc4=";
-+    leaveDotGit = true; # Required by TestWorkspaceGit
-   };
-+  vendorSha256 = "sha256-HT0dsGniBoQW2Y7MhahDeFvE0nCASoPdzHETju0JuRY=";
- 
-   patches = [
-     ./skip_test_requiring_network.patch
-   ];
- 
-+  nativeBuildInputs = [ protobuf ];
-+  checkInputs = [ git ];
-+
-+  ldflags = [ "-s" "-w" ];
-+
-   preCheck = ''
-     export PATH=$PATH:$GOPATH/bin
-+    # To skip TestCloneBranchAndRefToBucket
-+    export CI=true
-   '';
- 
--  nativeBuildInputs = [ protobuf ];
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p "$out/bin"
-+    dir="$GOPATH/bin"
-+    # Only install required binaries, don't install testing binaries
-+    for file in \
-+      "buf" \
-+      "protoc-gen-buf-breaking" \
-+      "protoc-gen-buf-lint" \
-+      "protoc-gen-buf-check-breaking" \
-+      "protoc-gen-buf-check-lint"; do
-+      cp "$dir/$file" "$out/bin/"
-+    done
- 
--  vendorSha256 = "sha256-XMGXVsSLEzuzujX5Fg3LLkgzyJY+nIBJEO9iI2t9eGc=";
-+    runHook postInstall
-+  '';
- 
-   meta = with lib; {
-     description = "Create consistent Protobuf APIs that preserve compatibility and comply with design best-practices";
+Fixes CVE-2021-31800.
+https://github.com/SecureAuthCorp/impacket/releases/tag/impacket_0_9_23
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [x] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- enum4linux-ng
+- python38Packages.impacket
+- python38Packages.lsassy
+- python38Packages.patator
+- python39Packages.impacket
+- python39Packages.lsassy
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127449
+base-commit: 353c081de2fc7193afb9cc176e3e36b66400e93a
