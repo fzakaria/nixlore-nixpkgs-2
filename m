@@ -1,125 +1,203 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] networkmanager: 1.30.4 -> 1.32.4
-Date: Sat, 19 Jun 2021 12:41:38 +0000
-Message-ID: <127461@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] networkmanager: nixpkgs-fmt, reorder flags
+Date: Sat, 19 Jun 2021 12:41:39 +0000
+Message-ID: <127461.patch.56bef7d298bf@nixpkgs.nixlore.dev>
+In-Reply-To: <127461@nixpkgs.nixlore.dev>
+References: <127461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127461/commits/56bef7d298bf86987d6ac2fd12ed53a132f95265
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/blob/1.32.4/NEWS
-```markdown
-===============================================
-NetworkManager-1.32.4
-Overview of changes since NetworkManager-1.32.2
-===============================================
-
-* core: remove stale entries from "seen-bssids" and "timestamp"
-  files in "/var/lib/NetworkManager".
-* bond: support the peer_notif_delay option.
-* core: add ipv[46].required-timeout option to wait for IP
-  configuration while activating.
-* core: send ARP announcements when there is carrier.
-* core: start DHCPv6 when a prefix delegation is needed for shared
-  mode.
-* firewall: fix nftables backend to create "ip" table for
-  IPv4 only.
-* initrd: set required-timeout of 20 seconds for default IPv4 configuration
-  to opportunistically wait for IPv4.
-* ifcfg: log warning about invalid keys in ifcfg files.
-* ifcfg: reject non-UTF-8 from ifcfg files.
-* nmcli: show DNS SEARCH field in device information.
-* cloud-setup: add support for Aliyun cloud.
-
-
-=============================================
-NetworkManager-1.32.2
-Overview of changes since NetworkManager-1.32
-=============================================
-
-* hostname: prefer IPv4 addresses for reverse DNS lookup.
-* dhcp: ignore unauthenticated FORCERENEW messages with
-  internal, systemd-based DHCPv4 plugin (CVE-2020-13529).
-  This plugin is not used, unless the undocumented dhcp=systemd
-  option was set.
-* cloud-setup: preserve IP addresses, routes and rules from
-  currently active connection profile.
-* Various bugfixes and performance improvements.
-
-=============================================
-NetworkManager-1.32
-Overview of changes since NetworkManager-1.30
-=============================================
-
-* Add an 'accept-all-mac-addresses' property to the ethernet setting
-  to accept frames with any MAC address (also known as promiscuous
-  mode).
-* nmcli: fix setting property aliases to empty value to reset the
-  default value.
-* BEHAVIOR CHANGE: Enforce valid lower case UUID format for the "connection.uuid"
-  by normalizing the value. This changes the UUID of existing profiles with an
-  invalid or non-normalized value. Also normalize "connection.secondaries" to only
-  contain valid and distinct UUIDs. Profiles that set "connection.master" or the
-  "parent" properties to a non-normalized UUID need adjustment. Using such
-  non-normalized UUIDs should be rare and affect few users.
-* API CHANGE: D-Bus: remove long deprecated "PropertiesChanged" signal from D-Bus
-  API. They are replaced by standard "PropertiesChanged" signal on the
-  "org.freedesktop.DBus.Properties" interface. It is not expected that anybody
-  is still using this API.
-* Now NetworkManager uses systemd-resolved API to lookup the system
-  hostname via reverse DNS. If systemd-resolved is not available, a
-  'nm-daemon-helper' binary is spawned to perform the lookup using
-  the 'dns' NSS module.
-* dhcp: honor "ID_NET_DHCP_BROADCAST" udev attribute to set the broadcast flag.
-  This allows to configure devices in udev for which DHCPOFFER messages are to be
-  broadcast.
-* firewall: add nftables firewall backend for configuring IPv4 NAT with shared
-  mode. Now two backends are supported, "iptables" and "nftables". The default
-  gets detected based on whether /usr/sbin/nft or /usr/sbin/iptables is installed,
-  with nftables preferred.
-  Please note that SELinux might prevent NetworkManager from communicating with nft.
-* ethtool: add support for pause settings.
-* Support "prohibit"/"blackhole"/"unreachable" type routing rules.
-* Now NetworkManager preserves by default the existing traffic control
-  configuration (qdiscs and filters) when activating a connection.
-* wifi/iwd: mirror NetworkManager connection profiles to iwd config files.
-* API CHANGE: vala: fix wrongly generated vapi for WireGuard API.
-* wifi: fix parsing of Microsoft Network Cost information element for
-  detecting metered networks.
-* dhcp: support option 249 (Microsoft Classless Static Route) with nettools
-  internal DHCP plugin.
-* initrd: support the "rd.net.dhcp.retry" kernel argument for controlling retry
-  and timeout to get a DHCP lease.
-* API CHANGE: hide definitions of structs for NMSetting and NMSimpleConnection from
-  public headers.
-* Major restructuring of the source code.
-* Many bugfixes and minor improvements.
-```
-~~Switched from iptables to nftables as it's upstream's preference. The paths patch needed rebasing again due to major restructuring.~~ When `nftables` is enabled, the NetworkManager module will now set the backend appropriately, additionally exposing the ability to disable this completely.
-
-~~The `nss` dependency is from building `libnm-crypto-nss`, which after the restructuring gets built regardless of us using `gnutls`.~~ This is now resolved, with a patch already merged upstream.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+flag ordering is now based on how the build system presents them
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127461
-base-commit: 3087a2d2e96ab840a907dc62b84366e50a9a5ab6
+ .../networking/networkmanager/default.nix     | 143 ++++++++++++++----
+ 1 file changed, 112 insertions(+), 31 deletions(-)
+
+diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
+index 4f3b7a3204d8..a61c819a7c4b 100644
+--- a/pkgs/tools/networking/networkmanager/default.nix
++++ b/pkgs/tools/networking/networkmanager/default.nix
+@@ -1,14 +1,57 @@
+-{ lib, stdenv, fetchurl, substituteAll, intltool, pkg-config, fetchpatch, dbus
+-, gnome, systemd, libuuid, polkit, gnutls, ppp, dhcp, iptables, python3, vala
+-, libgcrypt, dnsmasq, bluez5, readline, libselinux, audit
+-, gobject-introspection, modemmanager, openresolv, libndp, newt, libsoup
+-, ethtool, gnused, iputils, kmod, jansson, gtk-doc, libxslt
+-, docbook_xsl, docbook_xml_dtd_412, docbook_xml_dtd_42, docbook_xml_dtd_43
+-, openconnect, curl, meson, ninja, libpsl, mobile-broadband-provider-info, runtimeShell }:
++{ lib
++, stdenv
++, fetchurl
++, substituteAll
++, intltool
++, pkg-config
++, fetchpatch
++, dbus
++, gnome
++, systemd
++, libuuid
++, polkit
++, gnutls
++, ppp
++, dhcp
++, iptables
++, python3
++, vala
++, libgcrypt
++, dnsmasq
++, bluez5
++, readline
++, libselinux
++, audit
++, gobject-introspection
++, modemmanager
++, openresolv
++, libndp
++, newt
++, libsoup
++, ethtool
++, gnused
++, iputils
++, kmod
++, jansson
++, gtk-doc
++, libxslt
++, docbook_xsl
++, docbook_xml_dtd_412
++, docbook_xml_dtd_42
++, docbook_xml_dtd_43
++, openconnect
++, curl
++, meson
++, ninja
++, libpsl
++, mobile-broadband-provider-info
++, runtimeShell
++}:
+ 
+ let
+   pythonForDocs = python3.withPackages (pkgs: with pkgs; [ pygobject3 ]);
+-in stdenv.mkDerivation rec {
++in
++stdenv.mkDerivation rec {
+   pname = "networkmanager";
+   version = "1.30.4";
+ 
+@@ -23,34 +66,45 @@ in stdenv.mkDerivation rec {
+   # patch networkmanager to allow passing these path in config file. This will
+   # remove unneeded build-time dependencies.
+   mesonFlags = [
+-    "-Ddhclient=${dhcp}/bin/dhclient"
+-    "-Ddnsmasq=${dnsmasq}/bin/dnsmasq"
+-    # Upstream prefers dhclient, so don't add dhcpcd to the closure
+-    "-Ddhcpcd=no"
+-    "-Ddhcpcanon=no"
+-    "-Dpppd=${ppp}/bin/pppd"
+-    "-Diptables=${iptables}/bin/iptables"
++    # System paths
++    "--sysconfdir=/etc"
++    "--localstatedir=/var"
++    "-Dsystemdsystemunitdir=${placeholder "out"}/etc/systemd/system"
+     # to enable link-local connections
+     "-Dudev_dir=${placeholder "out"}/lib/udev"
+-    "-Dresolvconf=${openresolv}/bin/resolvconf"
+     "-Ddbus_conf_dir=${placeholder "out"}/share/dbus-1/system.d"
+-    "-Dsystemdsystemunitdir=${placeholder "out"}/etc/systemd/system"
+     "-Dkernel_firmware_dir=/run/current-system/firmware"
+-    "--sysconfdir=/etc"
+-    "--localstatedir=/var"
+-    "-Dcrypto=gnutls"
++
++    # Platform
+     "-Dsession_tracking=systemd"
+-    "-Dmodem_manager=true"
+-    "-Dnmtui=true"
+-    "-Ddocs=true"
+-    "-Dtests=no"
+-    "-Dqt=false"
++    "-Dlibaudit=yes-disabled-by-default"
+     "-Dpolkit_agent_helper_1=/run/wrappers/bin/polkit-agent-helper-1"
++
++    # Features
+     # Allow using iwd when configured to do so
+     "-Diwd=true"
+-    "-Dlibaudit=yes-disabled-by-default"
++    "-Dpppd=${ppp}/bin/pppd"
++    "-Diptables=${iptables}/bin/iptables"
++    "-Dmodem_manager=true"
++    "-Dnmtui=true"
++    "-Ddnsmasq=${dnsmasq}/bin/dnsmasq"
++    "-Dqt=false"
++
++    # Handlers
++    "-Dresolvconf=${openresolv}/bin/resolvconf"
++
++    # DHCP clients
++    "-Ddhclient=${dhcp}/bin/dhclient"
++    # Upstream prefers dhclient, so don't add dhcpcd to the closure
++    "-Ddhcpcd=no"
++    "-Ddhcpcanon=no"
++
++    # Miscellaneous
++    "-Ddocs=true"
+     # We don't use firewalld in NixOS
+     "-Dfirewalld_zone=false"
++    "-Dtests=no"
++    "-Dcrypto=gnutls"
+   ];
+ 
+   patches = [
+@@ -66,17 +120,44 @@ in stdenv.mkDerivation rec {
+   ];
+ 
+   buildInputs = [
+-    systemd libselinux audit libpsl libuuid polkit ppp libndp curl mobile-broadband-provider-info
+-    bluez5 dnsmasq gobject-introspection modemmanager readline newt libsoup jansson
++    systemd
++    libselinux
++    audit
++    libpsl
++    libuuid
++    polkit
++    ppp
++    libndp
++    curl
++    mobile-broadband-provider-info
++    bluez5
++    dnsmasq
++    gobject-introspection
++    modemmanager
++    readline
++    newt
++    libsoup
++    jansson
+   ];
+ 
+   propagatedBuildInputs = [ gnutls libgcrypt ];
+ 
+   nativeBuildInputs = [
+-    meson ninja intltool pkg-config
+-    vala gobject-introspection dbus
++    meson
++    ninja
++    intltool
++    pkg-config
++    vala
++    gobject-introspection
++    dbus
+     # Docs
+-    gtk-doc libxslt docbook_xsl docbook_xml_dtd_412 docbook_xml_dtd_42 docbook_xml_dtd_43 pythonForDocs
++    gtk-doc
++    libxslt
++    docbook_xsl
++    docbook_xml_dtd_412
++    docbook_xml_dtd_42
++    docbook_xml_dtd_43
++    pythonForDocs
+   ];
+ 
+   doCheck = false; # requires /sys, the net
