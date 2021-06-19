@@ -1,19 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hash-identifier: init at 1.2
-Date: Sat, 19 Jun 2021 19:23:01 +0000
-Message-ID: <127490.c864452762@nixpkgs.nixlore.dev>
-In-Reply-To: <127490@nixpkgs.nixlore.dev>
-References: <127490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grapejuice: init at 3.11.4
+Date: Sat, 19 Jun 2021 19:33:13 +0000
+Message-ID: <127397.c864453823@nixpkgs.nixlore.dev>
+In-Reply-To: <127397@nixpkgs.nixlore.dev>
+References: <127397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127490#issuecomment-864452762
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127397#issuecomment-864453823
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127490` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+https://bugs.winehq.org/show_bug.cgi?id=39142
 
-  1 package built:
-
-- hash-identifier
+the patch is in 6.11
