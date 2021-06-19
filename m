@@ -1,21 +1,23 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/45] haskellPackages: update stackage and hackage
-Date: Sat, 19 Jun 2021 13:07:40 +0000
-Message-ID: <127438.c864404131@nixpkgs.nixlore.dev>
-In-Reply-To: <127438@nixpkgs.nixlore.dev>
-References: <127438@nixpkgs.nixlore.dev>
+Subject: Security backports should be marked as such
+Date: Sat, 19 Jun 2021 13:08:52 +0000
+Message-ID: <127463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127438#issuecomment-864404131
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127463
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+**Describe the bug**
 
+If a security fix gets backported by our new GH action, I'd expect the bot to add the [`1. severity: security`](https://github.com/NixOS/nixpkgs/labels/1.severity%3A%20security)-label to the backport PR automatically.
 
-> On 19. Jun 2021, at 14:29, maralorn ***@***.***> wrote:
-> stackage nightly switched to ghc 9. Something we don‘t feel quite ready for. So I force pushed to switch to stackage LTS.
-> 
+Currently this has to be done manually (see for instance https://github.com/NixOS/nixpkgs/pull/127131), but it would IMHO be a nice addition to let the backport-action do this.
 
-Is LTS on 8.10.5?
+**Notify maintainers**
+@domenkozar
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/127463
