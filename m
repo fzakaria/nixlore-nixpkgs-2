@@ -1,22 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] home-assistant: support hive component
-Date: Sat, 19 Jun 2021 18:48:39 +0000
-Message-ID: <127474.c864448782@nixpkgs.nixlore.dev>
-In-Reply-To: <127474@nixpkgs.nixlore.dev>
-References: <127474@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ocamlPackages.reason-native: refactor into individual packages
+Date: Sat, 19 Jun 2021 18:53:04 +0000
+Message-ID: <127488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127474#issuecomment-864448782
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127488
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127474` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+* Refactor away from NewScope to individual packages.
+* Package `reason-native-qcheck-rely` renamed to `reason-native-rely-qcheck`.
 
-  4 packages built:
+Sorry about the rework. [Fixes overriding.](https://github.com/NixOS/nixpkgs/pull/125427#discussion_r652821826)
+I've tried using these packages and was very annoying the extra scope. I guess it is for the better.
 
-- home-assistant
-- python38Packages.pyhiveapi
-- python38Packages.unasync
-- python39Packages.unasync
+--
+
+To build all packages, run:
+
+> nix build .#ocamlPackages.reason-native-console .#ocamlPackages.reason-native-dir .#ocamlPackages.reason-native-file-context-printer .#ocamlPackages.reason-native-fp .#ocamlPackages.reason-native-pastel .#ocamlPackages.reason-native-pastel-console .#ocamlPackages.reason-native-rely-qcheck .#ocamlPackages.reason-native-refmterr .#ocamlPackages.reason-native-rely .#ocamlPackages.reason-native-rely-junit-reporter .#ocamlPackages.reason-native-console.passthru.tests.console
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127488
+base-commit: 917be311c63107d5208c72e14c2da5ada48ae06b
