@@ -1,36 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pymfy: 0.10.1 -> 0.11.0
-Date: Sat, 19 Jun 2021 13:44:40 +0000
-Message-ID: <127465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pymfy: 0.10.1 -> 0.11.0
+Date: Sat, 19 Jun 2021 13:44:41 +0000
+Message-ID: <127465.patch.812ab39e8532@nixpkgs.nixlore.dev>
+In-Reply-To: <127465@nixpkgs.nixlore.dev>
+References: <127465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127465/commits/812ab39e853248a1895559452ebfadd9febcf3ff
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 0.11.0
-
-Change log: https://github.com/tetienne/somfy-open-api/releases/tag/v0.11.0
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127465
-base-commit: a37bc5fdbf65004fd02d6d61a17a16a29ec84e64
+ pkgs/development/python-modules/pymfy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pymfy/default.nix b/pkgs/development/python-modules/pymfy/default.nix
+index 2c17c0a085d9..ab5b21e8881d 100644
+--- a/pkgs/development/python-modules/pymfy/default.nix
++++ b/pkgs/development/python-modules/pymfy/default.nix
+@@ -11,7 +11,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pymfy";
+-  version = "0.10.1";
++  version = "0.11.0";
+   format = "pyproject";
+   disabled = pythonOlder "3.7";
+ 
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "tetienne";
+     repo = "somfy-open-api";
+     rev = "v${version}";
+-    sha256 = "sha256-xX7vNBQaYPdnsukFcQyEa2G1XIvf9ehADNXbLUUCRoU=";
++    sha256 = "0wpjwjmywfyqgwvfa5kwcjpaljc32qa088kk88nl9nqdvc31mzhv";
+   };
+ 
+   nativeBuildInputs = [ poetry-core ];
