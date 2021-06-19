@@ -1,33 +1,19 @@
-From: "Rick van Schijndel" <rol3517@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] a52dec: support cross-compilation
-Date: Sat, 19 Jun 2021 21:39:10 +0000
-Message-ID: <127502.patch.ad0e87518d84@nixpkgs.nixlore.dev>
-In-Reply-To: <127502@nixpkgs.nixlore.dev>
-References: <127502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snallygaster: 0.0.9 -> 0.0.10
+Date: Sat, 19 Jun 2021 21:39:44 +0000
+Message-ID: <127500.c864467033@nixpkgs.nixlore.dev>
+In-Reply-To: <127500@nixpkgs.nixlore.dev>
+References: <127500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127502/commits/ad0e87518d842200a581b38cecb284cfe67152dc
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127500#issuecomment-864467033
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/a52dec/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Result of `nixpkgs-review pr 127500` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/a52dec/default.nix b/pkgs/development/libraries/a52dec/default.nix
-index faa819ec5615..cce911f0d804 100644
---- a/pkgs/development/libraries/a52dec/default.nix
-+++ b/pkgs/development/libraries/a52dec/default.nix
-@@ -13,6 +13,10 @@ stdenv.mkDerivation rec {
-     "--enable-shared"
-   ];
- 
-+  makeFlags = [
-+    "AR=${stdenv.cc.targetPrefix}ar"
-+  ];
-+
-   # fails 1 out of 1 tests with "BAD GLOBAL SYMBOLS" on i686
-   # which can also be fixed with
-   # hardeningDisable = lib.optional stdenv.isi686 "pic";
+  1 package built:
+
+- snallygaster
