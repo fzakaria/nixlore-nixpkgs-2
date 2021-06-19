@@ -1,27 +1,20 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hash-identifier: init at 1.2
-Date: Sat, 19 Jun 2021 23:20:08 +0000
-Message-ID: <127490.rc654851716@nixpkgs.nixlore.dev>
-In-Reply-To: <127490.rc654851197@nixpkgs.nixlore.dev>
-References: <127490@nixpkgs.nixlore.dev> <127490.rc654851197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trash-cli: 0.21.5.22 -> 0.21.6.10.1
+Date: Sat, 19 Jun 2021 23:20:22 +0000
+Message-ID: <127497.c864475147@nixpkgs.nixlore.dev>
+In-Reply-To: <127497@nixpkgs.nixlore.dev>
+References: <127497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127490#discussion_r654851716
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127497#issuecomment-864475147
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/hash-identifier/default.nix b/pkgs/tools/security/hash-identifier/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  dontBuild = true;
-> +  doCheck = false;
-> +
-> +  installPhase = ''
-> +    mkdir -p ${placeholder "out"}/bin
-> +    cp hash-id.py ${placeholder "out"}/bin/hash-identifier
-> +    chmod +x ${placeholder "out"}/bin/hash-identifier
-> +  '';
+Result of `nixpkgs-review pr 127497` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-judging from https://gitlab.com/kalilinux/packages/hash-identifier/-/blob/kali/master/hash-id.py yes
+  2 packages built:
+
+- rmtrash
+- trash-cli
