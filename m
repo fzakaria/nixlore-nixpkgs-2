@@ -1,34 +1,56 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] getmail6: 6.16 -> 6.17
-Date: Sat, 19 Jun 2021 16:39:00 +0000
-Message-ID: <127478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] getmail6: 6.16 -> 6.17
+Date: Sat, 19 Jun 2021 16:39:01 +0000
+Message-ID: <127478.patch.fbf187aafe8c@nixpkgs.nixlore.dev>
+In-Reply-To: <127478@nixpkgs.nixlore.dev>
+References: <127478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127478/commits/fbf187aafe8c330f6986a182d171c17a4947d168
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-There's currently a hash mismatch cause the tag 6.16 was moved. The changelog looks innocuous, so this should be backported.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://github.com/getmail6/getmail6/releases/tag/v6.17
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127478
-base-commit: 04d71a1dc075b776f2a09fa1e709e9ff0f36c860
+ pkgs/tools/networking/getmail6/default.nix | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/networking/getmail6/default.nix b/pkgs/tools/networking/getmail6/default.nix
+index 673ff7f83a3f..ceec2bab490e 100644
+--- a/pkgs/tools/networking/getmail6/default.nix
++++ b/pkgs/tools/networking/getmail6/default.nix
+@@ -1,16 +1,20 @@
+-{ fetchFromGitHub, python3Packages, lib }:
++{ lib
++, python3
++, fetchFromGitHub
++}:
+ 
+-python3Packages.buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "getmail6";
+-  version = "6.16";
++  version = "6.17";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1y373nzbffjjjs43441cn3wrb0yq1mw2vqixhizbzdacrs45xbfa";
++    sha256 = "sha256-pPf+98zoS1t59RoqbmS4V0OsTLMR37Wcsl9BSWuvc0k=";
+   };
+ 
++  # needs a Docker setup
+   doCheck = false;
+ 
+   pythonImportsCheck = [ "getmailcore" ];
+@@ -26,6 +30,6 @@ python3Packages.buildPythonApplication rec {
+     homepage = "https://getmail6.org";
+     updateWalker = true;
+     license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ abbe ];
++    maintainers = with maintainers; [ abbe dotlambda ];
+   };
+ }
