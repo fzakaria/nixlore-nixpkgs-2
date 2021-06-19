@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dramaturg" <dramaturg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] home-assistant: support hangouts component
-Date: Sat, 19 Jun 2021 12:01:11 +0000
-Message-ID: <127460.merged.1624104071@nixpkgs.nixlore.dev>
-In-Reply-To: <127460@nixpkgs.nixlore.dev>
-References: <127460@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exoscale-cli: 1.32.1 -> 1.32.2
+Date: Sat, 19 Jun 2021 12:08:28 +0000
+Message-ID: <127441.r687819648@nixpkgs.nixlore.dev>
+In-Reply-To: <127441@nixpkgs.nixlore.dev>
+References: <127441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127460
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127441#pullrequestreview-687819648
+X-GitHub-Login: dramaturg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2a44b3e8722bf00098bd08999cd03da59af5d64.
+Approved.
+
+builds and runs fine
+
+Reviewed-by: dramaturg <dramaturg@users.noreply.github.com>
