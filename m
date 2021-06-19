@@ -1,49 +1,33 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_mangohud:_0.6.1_=E2=86=92_0.6.3?=
-Date: Sat, 19 Jun 2021 22:56:10 +0000
-Message-ID: <127469.c864473422@nixpkgs.nixlore.dev>
-In-Reply-To: <127469@nixpkgs.nixlore.dev>
-References: <127469@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-prefetch: apply 'Fix input_type regex for macOS systems' patch
+Date: Sat, 19 Jun 2021 22:56:47 +0000
+Message-ID: <127516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127469#issuecomment-864473422
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127516
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Switched to nvidia, so just now noticing that gpu utilization isn't being displayed, see also
+###### Motivation for this change
 
-I think that should be fixed by using `addOpenGLRunpath` (see [nvtop](https://github.com/NixOS/nixpkgs/blob/2892b7f640fbc222654fcf2b02886c9ab3bb3e7b/pkgs/tools/system/nvtop/default.nix#L24)). I don't have a Nvidia card to test this with though. Could you confirm if this works?
+###### Things done
 
-```patch
-diff --git a/pkgs/tools/graphics/mangohud/default.nix b/pkgs/tools/graphics/mangohud/default.nix
-index 1015b4cd1bd..66e1dbbc6e8 100644
---- a/pkgs/tools/graphics/mangohud/default.nix
-+++ b/pkgs/tools/graphics/mangohud/default.nix
-@@ -16,6 +16,7 @@
- , libX11
- , mangohud32
- , vulkan-headers
-+, addOpenGLRunpath
- , glslang
- , makeWrapper
- , meson
-@@ -105,6 +106,7 @@ in stdenv.mkDerivation rec {
-   ];
- 
-   nativeBuildInputs = [
-+    addOpenGLRunpath
-     glslang
-     makeWrapper
-     meson
-@@ -132,6 +134,7 @@ in stdenv.mkDerivation rec {
- 
-   # Support overlaying Vulkan applications without requiring mangohud to be installed
-   postFixup = ''
-+    addOpenGLRunpath "$out/bin/mangohud"
-     wrapProgram "$out/bin/mangohud" \
-       --prefix XDG_DATA_DIRS : "$out/share"
-   '';
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127516
+base-commit: 2892b7f640fbc222654fcf2b02886c9ab3bb3e7b
