@@ -1,31 +1,15 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/nftables: set nm's firewallBackend when on
-Date: Sat, 19 Jun 2021 12:41:42 +0000
-Message-ID: <127461.patch.ea125a5fd91a@nixpkgs.nixlore.dev>
-In-Reply-To: <127461@nixpkgs.nixlore.dev>
-References: <127461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphite2: enable static build and check phase
+Date: Sat, 19 Jun 2021 12:44:09 +0000
+Message-ID: <127399.merged.1624106649@nixpkgs.nixlore.dev>
+In-Reply-To: <127399@nixpkgs.nixlore.dev>
+References: <127399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127461/commits/ea125a5fd91af24c4405725c9c048f788bd70d12
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127399
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-when enabled, switch networkmanager's firewallBackend option to nftables
----
- nixos/modules/services/networking/nftables.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/nixos/modules/services/networking/nftables.nix b/nixos/modules/services/networking/nftables.nix
-index cb75142965ea..72f37c32253e 100644
---- a/nixos/modules/services/networking/nftables.nix
-+++ b/nixos/modules/services/networking/nftables.nix
-@@ -103,6 +103,7 @@ in
-     }];
-     boot.blacklistedKernelModules = [ "ip_tables" ];
-     environment.systemPackages = [ pkgs.nftables ];
-+    networking.networkmanager.firewallBackend = mkDefault "nftables";
-     systemd.services.nftables = {
-       description = "nftables firewall";
-       before = [ "network-pre.target" ];
+Merged into staging as 83d07836543d6a68f84c17d75b664d624d1b7aac.
