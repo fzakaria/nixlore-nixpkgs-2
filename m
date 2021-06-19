@@ -1,36 +1,38 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] haskellPackages: fix some instances of packages not taken from buildPackages
-Date: Sat, 19 Jun 2021 20:23:26 +0000
-Message-ID: <127494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] haskellPackages.tasty-discover: simplify override
+Date: Sat, 19 Jun 2021 20:23:27 +0000
+Message-ID: <127494.patch.669ec14a5610@nixpkgs.nixlore.dev>
+In-Reply-To: <127494@nixpkgs.nixlore.dev>
+References: <127494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127494/commits/669ec14a5610718862363435cea023ff0b7a8305
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* Formatting is probably horrible in the spirit of reducing the diff
-* Should probably also find its way into our documentation / our reviewing habits: since we don't use `callPackage` when overriding, we need to *think* about the cross case actively and take dependencies from `buildPackages` and `pkgs` appropriately.
+If we are cross compiling we can't and don't run the tests since they
+wouldn't be able to be executed on the host platform.
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+While native compiling, we need to avoid an infinite recursion.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127494
-base-commit: 29229016f92a23391f71d9f4c4dab82cfcb8ebac
+ pkgs/development/haskell-modules/configuration-common.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 38f3e8b50c3c..2b8ae91ad06f 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -478,10 +478,7 @@ self: super: {
+   doctest-discover = dontCheck super.doctest-discover;
+ 
+   # Depends on itself for testing
+-  tasty-discover = addBuildTool super.tasty-discover
+-    (if pkgs.buildPlatform != pkgs.hostPlatform
+-     then self.buildHaskellPackages.tasty-discover
+-     else dontCheck super.tasty-discover);
++  tasty-discover = dontCheck super.tasty-discover;
+ 
+   # Known issue with nondeterministic test suite failure
+   # https://github.com/nomeata/tasty-expected-failure/issues/21
