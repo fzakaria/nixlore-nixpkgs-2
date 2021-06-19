@@ -1,10 +1,12 @@
-From: "lsix" <lsix@users.noreply.github.com>
+From: "Lancelot SIX" <lsix@lancelotsix.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mtools: 4.0.27 -> 4.0.31
-Date: Sat, 19 Jun 2021 21:44:44 +0000
-Message-ID: <127503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mtools: 4.0.27 -> 4.0.31
+Date: Sat, 19 Jun 2021 21:44:45 +0000
+Message-ID: <127503.patch.51a7c58219ba@nixpkgs.nixlore.dev>
+In-Reply-To: <127503@nixpkgs.nixlore.dev>
+References: <127503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127503/commits/51a7c58219ba3a07281ee8f9720e14f0e8a7bd00
 X-GitHub-Login: lsix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,25 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 See https://lists.gnu.org/archive/html/info-gnu/2021-06/msg00011.html
 for release information
-
-###### Motivation for this change
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127503
-base-commit: 24413a5d3a09904549b093e56dc3372d73daa88a
+ pkgs/tools/filesystems/mtools/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/mtools/default.nix b/pkgs/tools/filesystems/mtools/default.nix
+index 8f83f800b671..4618a9b3b79a 100644
+--- a/pkgs/tools/filesystems/mtools/default.nix
++++ b/pkgs/tools/filesystems/mtools/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mtools";
+-  version = "4.0.27";
++  version = "4.0.31";
+ 
+   src = fetchurl {
+     url = "mirror://gnu/mtools/${pname}-${version}.tar.bz2";
+-    sha256 = "1crqi10adwfahj8xyw60lx70hkpcc5g00b5r8277cm2f4kcwi24w";
++    sha256 = "11nm5mhsq700f3dzvzjpcik89cfcn38mb249yc0sjbwggwkrk2ak";
+   };
+ 
+   patches = lib.optional stdenv.isDarwin ./UNUSED-darwin.patch;
