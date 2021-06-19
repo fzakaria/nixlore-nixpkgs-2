@@ -1,32 +1,32 @@
-From: "taku0" <mxxouy6x3m_github@tatapa.org>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] firefox/update.nix: Use fingerprint instead of keyid
-Date: Sat, 19 Jun 2021 05:12:56 +0000
-Message-ID: <127439.patch.0530cbdf2cf2@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] thunderbird: pass gnupg to passthru.updateScript
+Date: Sat, 19 Jun 2021 05:12:57 +0000
+Message-ID: <127439.patch.0787d3d0ebc9@nixpkgs.nixlore.dev>
 In-Reply-To: <127439@nixpkgs.nixlore.dev>
 References: <127439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127439/commits/0530cbdf2cf21933d37c4af1a21bef50bc5fbcfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127439/commits/0787d3d0ebc9673af58c2d92a982b259efc7025f
 X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit eaef28d6c42f01f459ef16c52d017ca8665fe70b)
+(cherry picked from commit 4e6e9adcd4746534b2cb / PR #127504)
 ---
- pkgs/applications/networking/browsers/firefox/update.nix | 2 +-
+ .../applications/networking/mailreaders/thunderbird/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/update.nix b/pkgs/applications/networking/browsers/firefox/update.nix
-index 5bcfe3c84770..bbfd17d1fea8 100644
---- a/pkgs/applications/networking/browsers/firefox/update.nix
-+++ b/pkgs/applications/networking/browsers/firefox/update.nix
-@@ -21,7 +21,7 @@ writeScript "update-${attrPath}" ''
-   set -eux
-   HOME=`mktemp -d`
-   export GNUPGHOME=`mktemp -d`
--  gpg --receive-keys 61B7B526D98F0353
-+  gpg --receive-keys 14F26682D0916CDD81E37B6D61B7B526D98F0353
+diff --git a/pkgs/applications/networking/mailreaders/thunderbird/default.nix b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+index e7f8994da9f6..a0174673ca24 100644
+--- a/pkgs/applications/networking/mailreaders/thunderbird/default.nix
++++ b/pkgs/applications/networking/mailreaders/thunderbird/default.nix
+@@ -331,7 +331,7 @@ stdenv.mkDerivation rec {
+     attrPath = "thunderbird-78";
+     baseUrl = "http://archive.mozilla.org/pub/thunderbird/releases/";
+     inherit writeScript lib common-updater-scripts xidel coreutils gnused
+-      gnugrep curl runtimeShell;
++      gnugrep gnupg curl runtimeShell;
+   };
  
-   url=${baseUrl}
- 
+   requiredSystemFeatures = [ "big-parallel" ];
