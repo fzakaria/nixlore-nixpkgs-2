@@ -1,17 +1,15 @@
-From: "zeratax" <zeratax@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_mangohud:_0.6.1_=E2=86=92_0.6.3?=
-Date: Sat, 19 Jun 2021 20:25:13 +0000
-Message-ID: <127469.c864459472@nixpkgs.nixlore.dev>
-In-Reply-To: <127469@nixpkgs.nixlore.dev>
-References: <127469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages: fix some instances of packages not taken from buildPackages
+Date: Sat, 19 Jun 2021 20:26:31 +0000
+Message-ID: <127494.c864459614@nixpkgs.nixlore.dev>
+In-Reply-To: <127494@nixpkgs.nixlore.dev>
+References: <127494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127469#issuecomment-864459472
-X-GitHub-Login: zeratax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127494#issuecomment-864459614
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll check in a bit ^^
-btw added a home-manager module
-https://github.com/nix-community/home-manager/commit/fb50102daf904c4ced33374816f9ee2cfde24c01
+Disclaimer: This is largely untested; we should wait with merging until `haskell-updates` evaluates cleanly and we can get CI on that front.
