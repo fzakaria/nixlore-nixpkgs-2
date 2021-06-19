@@ -1,29 +1,15 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noisetorch: 0.10.1 -> 0.11.3
-Date: Sat, 19 Jun 2021 12:29:55 +0000
-Message-ID: <127457.c864400122@nixpkgs.nixlore.dev>
-In-Reply-To: <127457@nixpkgs.nixlore.dev>
-References: <127457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] maintainers/scripts/haskell/update-stackage.sh: Clean up script
+Date: Sat, 19 Jun 2021 12:31:35 +0000
+Message-ID: <127459.c864400289@nixpkgs.nixlore.dev>
+In-Reply-To: <127459@nixpkgs.nixlore.dev>
+References: <127459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127457#issuecomment-864400122
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127459#issuecomment-864400289
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127457` at dd97a2f3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- nixos-install-tools
-- noisetorch
-
---------
-
-Result of `nixpkgs-review pr 127457` at dd97a2f3 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- nixos-install-tools
-- noisetorch
+Oh, wow. @dalpd thank you for that contribution! Incidentally I had to touch that file anyways just now and I did nearly exactly the same that you did, sorry that I didn‘t see yours before.
