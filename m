@@ -1,44 +1,35 @@
-From: "Malte Brandy" <malte.brandy@maralorn.de>
+From: "taku0" <taku0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/45] haskellPackages.stripeapi: Mark broken because of consistent build timeout
-Date: Sat, 19 Jun 2021 04:16:54 +0000
-Message-ID: <127438.patch.37919f9f1edb@nixpkgs.nixlore.dev>
-In-Reply-To: <127438@nixpkgs.nixlore.dev>
-References: <127438@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] [20.09] firefox, firefox-bin: 89.0 -> 89.0.1 [Moderate security fix]
+Date: Sat, 19 Jun 2021 05:12:49 +0000
+Message-ID: <127439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127438/commits/37919f9f1edb97404493da158c8ed0edb2b39c5f
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127439
+X-GitHub-Login: taku0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 +
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 ++
- 2 files changed, 3 insertions(+)
+###### Motivation for this change
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 78601e87a668..d960d4ed8f07 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -4519,6 +4519,7 @@ broken-packages:
-   - string-quote
-   - stringtable-atom
-   - stripe
-+  - stripeapi
-   - stripe-hs
-   - stripe-http-streams
-   - stripe-signature
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index 12bb26a00af6..87864a11e56a 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -250082,6 +250082,8 @@ self: {
-        ];
-        description = "Stripe-Library";
-        license = lib.licenses.mit;
-+       hydraPlatforms = lib.platforms.none;
-+       broken = true;
-      }) {};
- 
-   "strips" = callPackage
+#127067 for 20.09.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127439
+base-commit: dbec916819294d6252bf50dd2ddb0d6776ba9f0b
