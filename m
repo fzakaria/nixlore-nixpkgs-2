@@ -1,20 +1,34 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "dalpd" <dalpd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: sway: regular segfaults
-Date: Sat, 19 Jun 2021 11:35:41 +0000
-Message-ID: <127413.c864394465@nixpkgs.nixlore.dev>
-In-Reply-To: <127413@nixpkgs.nixlore.dev>
-References: <127413@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] maintainers/scripts/haskell/update-stackage.sh: Clean up script
+Date: Sat, 19 Jun 2021 11:38:17 +0000
+Message-ID: <127459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127413#issuecomment-864394465
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127459
+X-GitHub-Login: dalpd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange :o IIRC I didn't experience a single Sway 1.6 crash on nixos-unstable (only a few other bugs and many `swaylock` crashes) and all of the major dependencies (wayland, libdrm, mesa, glibc, etc.) should still match (although that'll change soon with the recent merge of `staging`).
+###### Motivation for this change
+> Ignoring the package versions from Stackage for a given set of packages was useful when Nixpkgs used to track Stackage LTS, but no longer necessary since we now track Stackage Nightly.
 
-Has it maybe something to do with the way you start `swaylock` (because that one unfortunately tends to crash lately)?
-Or are you e.g. using a customized/hardened Linux kernel, `environment.memoryAllocator.provider`, mixing Nixpkgs revisions, etc.?
+###### Things done
 
-Sway crashes might also be driver related (not necessarily in this case but in general).
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127459
+base-commit: 9398b5f08e6de26da44872c403ed0297f68dab15
