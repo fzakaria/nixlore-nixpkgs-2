@@ -1,33 +1,76 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant: support heos component
-Date: Sat, 19 Jun 2021 15:39:23 +0000
-Message-ID: <127471@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pyheos: init at 0.7.2
+Date: Sat, 19 Jun 2021 15:39:24 +0000
+Message-ID: <127471.patch.37c5ca7b5755@nixpkgs.nixlore.dev>
+In-Reply-To: <127471@nixpkgs.nixlore.dev>
+References: <127471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127471
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127471/commits/37c5ca7b57559c15023affdac187c421b5fa245d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127471
-base-commit: 49bbb40680c505d5536d4eab3a05c7822593abac
+ .../python-modules/pyheos/default.nix         | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyheos/default.nix
+
+diff --git a/pkgs/development/python-modules/pyheos/default.nix b/pkgs/development/python-modules/pyheos/default.nix
+new file mode 100644
+index 000000000000..715c609875e6
+--- /dev/null
++++ b/pkgs/development/python-modules/pyheos/default.nix
+@@ -0,0 +1,37 @@
++{ lib
++, buildPythonPackage
++, fetchFromGitHub
++, pytest-asyncio
++, pytestCheckHook
++}:
++
++buildPythonPackage rec {
++  pname = "pyheos";
++  version = "0.7.2";
++
++  src = fetchFromGitHub {
++    owner = "andrewsayre";
++    repo = "pyheos";
++    rev = version;
++    sha256 = "0rgzg7lnqzzqrjp73c1hj1hq8p0j0msyih3yr4wa2rj81s8ihmby";
++  };
++
++  checkInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
++
++  disabledTests = [
++    # accesses network
++    "test_connect_timeout"
++  ];
++
++  pythonImportsCheck = [ "pyheos" ];
++
++  meta = with lib; {
++    description = "Async python library for controlling HEOS devices through the HEOS CLI Protocol";
++    homepage = "https://github.com/andrewsayre/pyheos";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 58f9c3d0e023..0d2ec9d00a32 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5266,6 +5266,8 @@ in {
+ 
+   pyflick = callPackage ../development/python-modules/pyflick { };
+ 
++  pyheos = callPackage ../development/python-modules/pyheos { };
++
+   pynndescent = callPackage ../development/python-modules/pynndescent { };
+ 
+   pynobo = callPackage ../development/python-modules/pynobo { };
