@@ -1,17 +1,19 @@
-From: "zeratax" <zeratax@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/5]_mangohud:_0.6.1_=E2=86=92_0.6.3?=
-Date: Sat, 19 Jun 2021 23:42:13 +0000
-Message-ID: <127469.r687856456@nixpkgs.nixlore.dev>
-In-Reply-To: <127469@nixpkgs.nixlore.dev>
-References: <127469@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] truecrack: init at 3.6
+Date: Sat, 19 Jun 2021 23:46:33 +0000
+Message-ID: <127518.c864476835@nixpkgs.nixlore.dev>
+In-Reply-To: <127518@nixpkgs.nixlore.dev>
+References: <127518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127469#pullrequestreview-687856456
-X-GitHub-Login: zeratax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127518#issuecomment-864476835
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 127518` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: zeratax <zeratax@users.noreply.github.com>
+  1 package built:
+
+- truecrack
