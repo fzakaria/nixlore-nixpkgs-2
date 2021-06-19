@@ -1,46 +1,34 @@
 From: "(cdep)illabout" <cdep.illabout@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] haskellPackages.hashable: remove patch in order to unbreak
-Date: Sat, 19 Jun 2021 11:38:21 +0000
-Message-ID: <127459.patch.b59b06f6638e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] hackagePackages.lens: remove assert and unbreak
+Date: Sat, 19 Jun 2021 11:38:22 +0000
+Message-ID: <127459.patch.985f9a7f5caf@nixpkgs.nixlore.dev>
 In-Reply-To: <127459@nixpkgs.nixlore.dev>
 References: <127459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127459/commits/b59b06f6638e9678e95ceed1ddd1d09344427aec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127459/commits/985f9a7f5cafe20ee6e089b8aa38053884c12ce6
 X-GitHub-Login: dalpd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Remove patch for haskellPacakges.hashable that was for compatibility
-with random-1.2.0.  No longer needed with new version of hashable.
 ---
- .../haskell-modules/configuration-common.nix      | 15 ---------------
- 1 file changed, 15 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 0d9d65af01c1..75b8aa58484d 100644
+index 75b8aa58484d..f1765d4a8aff 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1910,21 +1910,6 @@ EOT
-   # https://github.com/kcsongor/generic-lens/issues/133
-   generic-optics = dontCheck super.generic-optics;
+@@ -1590,11 +1590,6 @@ self: super: {
+   # Allow building with older versions of http-client.
+   http-client-restricted = doJailbreak super.http-client-restricted;
  
--  # 2021-05-19: Allow random 1.2.0
--  # Remove at (presumably next release) which is > 1.3.1.0
--  hashable = overrideCabal super.hashable (drv: {
--    patches = [
--      (pkgs.fetchpatch {
--        url = "https://github.com/haskell-unordered-containers/hashable/commit/78fa8fdb4f8bec5d221f34110d6afa0d0a00b5f9.patch";
--        sha256 = "0bzgp9qf53zk4rzk73x5cf2kfqncvlmihcallpplaibpslzalyi4";
--      })
--    ] ++ (drv.patches or []);
--    # fix line endings preventing patch from applying
--    prePatch = ''
--      ${pkgs.dos2unix}/bin/dos2unix hashable.cabal
--    '' + (drv.prePatch or "");
--  });
+-  # 2020-02-11: https://github.com/ekmett/lens/issues/969
+-  # A change in vector 0.2.12 broke the lens doctests.
+-  # This is fixed on lens master. Remove this override on assert fail.
+-  lens = assert super.lens.version == "4.19.2"; doJailbreak (dontCheck super.lens);
 -
-   # Too strict bound on random
-   # https://github.com/haskell-hvr/missingh/issues/56
-   MissingH = doJailbreak super.MissingH;
+   # Test suite fails, upstream not reachable for simple fix (not responsive on github)
+   vivid-osc = dontCheck super.vivid-osc;
+   vivid-supercollider = dontCheck super.vivid-supercollider;
