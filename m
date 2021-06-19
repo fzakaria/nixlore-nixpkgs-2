@@ -1,15 +1,27 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "illustris" <illustris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/netdata: Disable PrivateTmp setting for Netdata service
-Date: Sat, 19 Jun 2021 03:24:32 +0000
-Message-ID: <127382.c864348085@nixpkgs.nixlore.dev>
-In-Reply-To: <127382@nixpkgs.nixlore.dev>
-References: <127382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] jitsi-meet: stable/jitsi-meet_5390 -> stable/jitsi-meet_5963
+Date: Sat, 19 Jun 2021 03:25:06 +0000
+Message-ID: <127236.rc654740755@nixpkgs.nixlore.dev>
+In-Reply-To: <127236.rc654539479@nixpkgs.nixlore.dev>
+References: <127236@nixpkgs.nixlore.dev> <127236.rc654539479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127382#issuecomment-864348085
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127236#discussion_r654740755
+X-GitHub-Login: illustris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is the socket supposed to go under `/run` instead?
+> diff --git a/pkgs/misc/jitsi-meet-prosody/default.nix b/pkgs/misc/jitsi-meet-prosody/default.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +  version = "1.0.5056";
+> +  src = fetchurl {
+> +    url = "https://download.jitsi.org/stable/${pname}_${version}-1_all.deb";
+> +    sha256 = "06qxa9h2ry92xrk2jklp76nv3sl8nvykdvsqmhn33lz6q6vmw2xr";
+> +  };
+> +in
+> +stdenv.mkDerivation {
+> +  inherit pname version src;
+
+I keep forgetting this is a thing... Updated
