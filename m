@@ -1,39 +1,48 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] diff-so-fancy: 1.4.0 -> 1.4.1
-Date: Sat, 19 Jun 2021 13:16:03 +0000
-Message-ID: <127464.patch.73167dd57510@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gitAndTools.diff-so-fancy: 1.4.1 -> 1.4.2
+Date: Sat, 19 Jun 2021 13:16:04 +0000
+Message-ID: <127464.patch.2a27281bc166@nixpkgs.nixlore.dev>
 In-Reply-To: <127464@nixpkgs.nixlore.dev>
 References: <127464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127464/commits/73167dd57510d073c1e8658b2a47455b2f7be4f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127464/commits/2a27281bc1661483200c3566756d1098367978c9
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 15eb917faf7ddab6d7ab8a17cf72a425eff898e5)
+ChangeLog: https://github.com/so-fancy/diff-so-fancy/releases/tag/v1.4.2
+(cherry picked from commit d387353590e9a1c6c7206ee6a64551570769b03d)
 ---
- .../git-and-tools/diff-so-fancy/default.nix                   | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../git-and-tools/diff-so-fancy/default.nix                 | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/version-management/git-and-tools/diff-so-fancy/default.nix b/pkgs/applications/version-management/git-and-tools/diff-so-fancy/default.nix
-index a1daf3db4487..77ad7d8658d1 100644
+index 77ad7d8658d1..95060714c24e 100644
 --- a/pkgs/applications/version-management/git-and-tools/diff-so-fancy/default.nix
 +++ b/pkgs/applications/version-management/git-and-tools/diff-so-fancy/default.nix
 @@ -2,13 +2,13 @@
  
  stdenv.mkDerivation rec {
    pname = "diff-so-fancy";
--  version = "1.4.0";
-+  version = "1.4.1";
+-  version = "1.4.1";
++  version = "1.4.2";
  
    src = fetchFromGitHub {
      owner = "so-fancy";
      repo = "diff-so-fancy";
      rev = "v${version}";
--    sha256 = "sha256-//n7kOANVHRSjxclxDcMnpMVzUcd/U6fFsP8acRjVWA=";
-+    sha256 = "sha256-bV22x459QerWg4MVLWsXPDhM38QWG6BE+dVmKIFfDiE=";
+-    sha256 = "sha256-bV22x459QerWg4MVLWsXPDhM38QWG6BE+dVmKIFfDiE=";
++    sha256 = "sha256-1kBarsRiuB8fv7VLlWfpotPfHeMrfmIXHXTFu8TzC2A=";
    };
  
    nativeBuildInputs = [
+@@ -52,6 +52,6 @@ stdenv.mkDerivation rec {
+       diff-so-fancy builds on the good-lookin' output of git contrib's
+       diff-highlight to upgrade your diffs' appearances.
+     '';
+-    maintainers = with maintainers; [ fpletz globin ];
++    maintainers = with maintainers; [ fpletz globin ma27 ];
+   };
+ }
