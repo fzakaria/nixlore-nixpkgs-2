@@ -1,36 +1,80 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] truecrack: init at 3.6
-Date: Sat, 19 Jun 2021 23:06:20 +0000
-Message-ID: <127518@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] truecrack: init at 3.6
+Date: Sat, 19 Jun 2021 23:06:21 +0000
+Message-ID: <127518.patch.6a8342b2a4d2@nixpkgs.nixlore.dev>
+In-Reply-To: <127518@nixpkgs.nixlore.dev>
+References: <127518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127518
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127518/commits/6a8342b2a4d294082d8918de4308c2035b56a3fe
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://gitlab.com/kalilinux/packages/truecrack
-
-Related to #81418
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127518
-base-commit: d8a76e3dc16ba60f1e0ac0250a860f7a41ce0588
+ pkgs/tools/security/truecrack/default.nix | 40 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  3 ++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/tools/security/truecrack/default.nix
+
+diff --git a/pkgs/tools/security/truecrack/default.nix b/pkgs/tools/security/truecrack/default.nix
+new file mode 100644
+index 000000000000..cf64b234c66f
+--- /dev/null
++++ b/pkgs/tools/security/truecrack/default.nix
+@@ -0,0 +1,40 @@
++{ lib, gccStdenv, fetchFromGitLab, cudatoolkit
++, cudaSupport ? false
++, pkg-config }:
++
++gccStdenv.mkDerivation rec {
++  pname = "truecrack";
++  version = "3.6";
++
++  src = fetchFromGitLab {
++    owner = "kalilinux";
++    repo = "packages/truecrack";
++    rev = "debian/${version}+git20150326-0kali1";
++    sha256 = "+Rw9SfaQtO1AJO6UVVDMCo8DT0dYEbv7zX8SI+pHCRQ=";
++  };
++
++  configureFlags = (if cudaSupport then [
++    "--with-cuda=${cudatoolkit}"
++  ] else [
++    "--enable-cpu"
++  ]);
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
++  buildInputs = lib.optionals cudaSupport [
++    cudatoolkit
++  ];
++
++  installFlags = [ "prefix=$(out)" ];
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    description = "TrueCrack is a brute-force password cracker for TrueCrypt volumes. It works on Linux and it is optimized for Nvidia Cuda technology.";
++    homepage = "https://gitlab.com/kalilinux/packages/truecrack";
++    license = licenses.gpl3Plus;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [ ethancedwards8 ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 40be91d9a71a..b321ff912ae9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9758,6 +9758,9 @@ in
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 
++  truecrack = callPackage ../tools/security/truecrack { };
++  truecrack-cuda = truecrack.override { cudaSupport = true; };
++
+   ts = callPackage ../tools/system/ts { };
+ 
+   transfig = callPackage ../tools/graphics/transfig {
