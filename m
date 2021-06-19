@@ -1,18 +1,15 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel rfkill interface changes in 5.11 requiring userspace fixes
-Date: Sat, 19 Jun 2021 10:44:16 +0000
-Message-ID: <126486.c864389104@nixpkgs.nixlore.dev>
-In-Reply-To: <126486@nixpkgs.nixlore.dev>
-References: <126486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpdk-kmods: init at 2021-04-21
+Date: Sat, 19 Jun 2021 14:42:27 +0000
+Message-ID: <126060.c864415234@nixpkgs.nixlore.dev>
+In-Reply-To: <126060@nixpkgs.nixlore.dev>
+References: <126060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126486#issuecomment-864389104
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126060#issuecomment-864415234
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-At least for g-s-d we're already on 40.0.1, which seems to have the fix? Both commits referenced (!232, !234) are there, but maybe I'm misreading.
-
-Not sure if we want to address bluetoothd with #127183, but regardless I have a commit ready.
-dd168f3e848aec3fb5f02194efade1be23654561
+This currently breaks the `amdgpu-pro` video driver, would love to have that be fixed before merging the backport. (See #127275)
