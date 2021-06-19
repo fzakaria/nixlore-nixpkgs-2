@@ -1,15 +1,17 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "suryasr007" <suryasr007@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] chromium: 91.0.4472.106 -> 91.0.4472.114
-Date: Sat, 19 Jun 2021 10:17:53 +0000
-Message-ID: <127339.merged.1624097873@nixpkgs.nixlore.dev>
-In-Reply-To: <127339@nixpkgs.nixlore.dev>
-References: <127339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xplr: 0.14.1 -> 0.14.2
+Date: Sat, 19 Jun 2021 10:17:59 +0000
+Message-ID: <127437.r687813306@nixpkgs.nixlore.dev>
+In-Reply-To: <127437@nixpkgs.nixlore.dev>
+References: <127437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127339
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127437#pullrequestreview-687813306
+X-GitHub-Login: suryasr007
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 3f6b386e547524e497334427929b3d7319d689a7.
+Approved.
+
+Reviewed-by: suryasr007 <suryasr007@users.noreply.github.com>
