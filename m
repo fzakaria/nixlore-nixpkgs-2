@@ -1,53 +1,35 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.impacket: 0.9.22 -> 0.9.23
-Date: Sat, 19 Jun 2021 08:35:15 +0000
-Message-ID: <127449.patch.31c39c11ca19@nixpkgs.nixlore.dev>
-In-Reply-To: <127449@nixpkgs.nixlore.dev>
-References: <127449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] terragrunt: 0.30.6 -> 0.30.7
+Date: Sat, 19 Jun 2021 08:37:58 +0000
+Message-ID: <127450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127449/commits/31c39c11ca197f2e64ca90dcb329ff052d9bde68
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127450
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2021-31800.
-https://github.com/SecureAuthCorp/impacket/releases/tag/impacket_0_9_23
----
- pkgs/development/python-modules/impacket/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/python-modules/impacket/default.nix b/pkgs/development/python-modules/impacket/default.nix
-index 15d148f168f1..43fdfb6a9cee 100644
---- a/pkgs/development/python-modules/impacket/default.nix
-+++ b/pkgs/development/python-modules/impacket/default.nix
-@@ -1,15 +1,15 @@
--{ lib, buildPythonPackage, fetchPypi, flask, ldapdomaindump, pycryptodomex, pyasn1, pyopenssl }:
-+{ lib, buildPythonPackage, fetchPypi, flask, ldapdomaindump, pycryptodomex, pyasn1, pyopenssl, chardet }:
- 
- buildPythonPackage rec {
-   pname = "impacket";
--  version = "0.9.22";
-+  version = "0.9.23";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "4bf7e7b595356585599b4b2773b8a463d7b9765c97012dcd5a44eb6d547f6a1d";
-+    sha256 = "113isxb9rd2n761nnh3skg3vqa0v5dalz9kbavyczqyv1jjyh6qw";
-   };
- 
--  propagatedBuildInputs = [ flask ldapdomaindump pycryptodomex pyasn1 pyopenssl ];
-+  propagatedBuildInputs = [ flask ldapdomaindump pycryptodomex pyasn1 pyopenssl chardet ];
- 
-   # fail with:
-   # RecursionError: maximum recursion depth exceeded
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Network protocols Constructors and Dissectors";
--    homepage = "https://github.com/CoreSecurity/impacket";
-+    homepage = "https://github.com/SecureAuthCorp/impacket";
-     # Modified Apache Software License, Version 1.1
-     license = licenses.free;
-     maintainers = with maintainers; [ SuperSandro2000 ];
+Bump terragrunt to `0.30.7`
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127450
+base-commit: 353c081de2fc7193afb9cc176e3e36b66400e93a
