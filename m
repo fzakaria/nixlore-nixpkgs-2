@@ -1,50 +1,36 @@
-From: "Lorenzo Manacorda" <lorenzo@mailbox.org>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.google, google-beta: v3.62.0 -> v3.76.0
-Date: Sat, 19 Jun 2021 18:16:40 +0000
-Message-ID: <127485.patch.1154036a2626@nixpkgs.nixlore.dev>
-In-Reply-To: <127485@nixpkgs.nixlore.dev>
-References: <127485@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] use sqlalchemy 1.3.x for mautrix-telegram
+Date: Sat, 19 Jun 2021 18:17:27 +0000
+Message-ID: <127486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127485/commits/1154036a26266ac4df5887681edcd6560265eaca
-X-GitHub-Login: asymmetric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127486
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cluster/terraform-providers/providers.json   | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 3afce9ce1ab0..3a8e02b27156 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -373,19 +373,19 @@
-     "owner": "hashicorp",
-     "provider-source-address": "registry.terraform.io/hashicorp/google",
-     "repo": "terraform-provider-google",
--    "rev": "v3.62.0",
--    "sha256": "0x0qp8nk88667hvlpgxrdjsgirw8iwv85gn3k9xb37a3lw7xs4qz",
--    "vendorSha256": "0w6aavj1c4blpvsy00vz4dcj8rnxx6a586b16lqp6s1flqmlqrbi",
--    "version": "3.62.0"
-+    "rev": "v3.76.0",
-+    "sha256": "1j3q07v4r0a3mlkmpqw8nav5z09fwyms9xmlyk6k6xkkzr520xcp",
-+    "vendorSha256": "1ffxfracj4545fzh6p6b0wal0j07807qc2q83qzchbalqvi7yhky",
-+    "version": "3.76.0"
-   },
-   "google-beta": {
-     "owner": "hashicorp",
-     "provider-source-address": "registry.terraform.io/hashicorp/google-beta",
-     "repo": "terraform-provider-google-beta",
--    "rev": "v3.47.0",
--    "sha256": "1nk0bg2q7dg65rn3j5pkdjv07x0gs7bkv1bpfvlhi9p4fzx9g4by",
--    "vendorSha256": "0c2q4d2khsi3v9b659q1kmncnlshv4px6ch99jpcymwqg3xrxda2",
--    "version": "3.47.0"
-+    "rev": "v3.76.0",
-+    "sha256": "1bdhk4vfn8pn7ql5q8m4r8js8d73zyp3dbhrmh4p07g7i5z57pjq",
-+    "vendorSha256": "0cwvkzw45b057gwbj24z9gyldjpyfgv3fyr5x160spj0ksfn0ki0",
-+    "version": "3.76.0"
-   },
-   "grafana": {
-     "owner": "grafana",
+The author seems to have no intentions of upgrading (source: https://github.com/tulir/mautrix-python/issues/46).
+If they remove the feature that needs sqlalchemy, we can remove the 1.3.x version.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127486
+base-commit: 3b8bbacf815a28abcf95482308ade6d22b7ee80d
