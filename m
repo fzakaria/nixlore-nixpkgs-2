@@ -1,23 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Link to Libera instead of Freenode
-Date: Sat, 19 Jun 2021 17:13:00 +0000
-Message-ID: <127476.rc654818840@nixpkgs.nixlore.dev>
-In-Reply-To: <127476.patch.2c529c3cb877@nixpkgs.nixlore.dev>
-References: <127476@nixpkgs.nixlore.dev> <127476.patch.2c529c3cb877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] getmail6: 6.16 -> 6.17
+Date: Sat, 19 Jun 2021 17:14:41 +0000
+Message-ID: <127478.merged.1624122881@nixpkgs.nixlore.dev>
+In-Reply-To: <127478@nixpkgs.nixlore.dev>
+References: <127478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127476#discussion_r654818840
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127478
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/STALE-BOT.md b/.github/STALE-BOT.md
-> @@ -3,7 +3,7 @@
->  - Thanks for your contribution!
->  - To remove the stale label, just leave a new comment.
->  - _How to find the right people to ping?_ &rarr; [`git blame`](https://git-scm.com/docs/git-blame) to the rescue! (or GitHub's history and blame buttons.)
-> -- You can always ask for help on [our Discourse Forum](https://discourse.nixos.org/) or on the [#nixos IRC channel](https://webchat.freenode.net/#nixos).
-> +- You can always ask for help on [our Discourse Forum](https://discourse.nixos.org/) or on the [#nixos IRC channel](https://web.libera.chat/#nixos).
-
-This should probably mention Matrix.
+Merged into master as 9c882a27bfdf741d89181b21184bf4703674f30d.
