@@ -1,32 +1,15 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "JOOpdenhoevel" <JOOpdenhoevel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel modules vanished after updating to 21.05?
-Date: Sat, 19 Jun 2021 03:15:14 +0000
-Message-ID: <126967.c864347393@nixpkgs.nixlore.dev>
-In-Reply-To: <126967@nixpkgs.nixlore.dev>
-References: <126967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgbackup: add extraPackages option
+Date: Sat, 19 Jun 2021 07:26:16 +0000
+Message-ID: <126759.c864369417@nixpkgs.nixlore.dev>
+In-Reply-To: <126759@nixpkgs.nixlore.dev>
+References: <126759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126967#issuecomment-864347393
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126759#issuecomment-864369417
+X-GitHub-Login: JOOpdenhoevel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i cannot reproduce 
-```
-    kernelPackages = pkgs.linuxPackages_5_4;
-    initrd.availableKernelModules = [ "crc32c" ];
-```
-
-
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.42, NixOS, 21.11pre295280.fa0326ce523 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(root): `"nixos-21.11pre295280.fa0326ce523, nixos-hardware"`
- - channels(user): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-
-your host os and channel are outdated, update them.
+I withdraw my PR as I have found other problems with the borg backup module that I want to address properly.
