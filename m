@@ -1,526 +1,576 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.reason-native: refactor into individual packages
-Date: Sat, 19 Jun 2021 18:53:05 +0000
-Message-ID: <127488.patch.99d242c52258@nixpkgs.nixlore.dev>
-In-Reply-To: <127488@nixpkgs.nixlore.dev>
-References: <127488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-langservers-extracted: init at 2.4.0
+Date: Sat, 19 Jun 2021 19:00:56 +0000
+Message-ID: <127480.c864450248@nixpkgs.nixlore.dev>
+In-Reply-To: <127480@nixpkgs.nixlore.dev>
+References: <127480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127488/commits/99d242c52258aeca0853955c9469b51f72f67dd5
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127480#issuecomment-864450248
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ocaml-modules/reason-native/cli.nix       | 11 -----
- .../ocaml-modules/reason-native/console.nix   | 12 +++--
- .../ocaml-modules/reason-native/default.nix   | 43 -----------------
- .../ocaml-modules/reason-native/dir.nix       | 12 +++--
- .../reason-native/file-context-printer.nix    | 12 +++--
- .../ocaml-modules/reason-native/fp.nix        | 10 ++--
- .../reason-native/pastel-console.nix          | 14 +++---
- .../ocaml-modules/reason-native/pastel.nix    | 10 ++--
- .../reason-native/qcheck-rely.nix             | 20 --------
- .../ocaml-modules/reason-native/refmterr.nix  | 12 +++--
- .../reason-native/rely-junit-reporter.nix     | 14 +++---
- .../reason-native/rely-qcheck.nix             | 22 +++++++++
- .../ocaml-modules/reason-native/rely.nix      | 48 ++++++++++++-------
- .../ocaml-modules/reason-native/shared.nix    | 22 +++++++++
- .../reason-native/tests/console/default.nix   |  4 +-
- pkgs/top-level/ocaml-packages.nix             | 11 ++++-
- 16 files changed, 142 insertions(+), 135 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/reason-native/cli.nix
- delete mode 100644 pkgs/development/ocaml-modules/reason-native/default.nix
- delete mode 100644 pkgs/development/ocaml-modules/reason-native/qcheck-rely.nix
- create mode 100644 pkgs/development/ocaml-modules/reason-native/rely-qcheck.nix
- create mode 100644 pkgs/development/ocaml-modules/reason-native/shared.nix
+Result of `nixpkgs-review pr 127480` at feadfeff run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/ocaml-modules/reason-native/cli.nix b/pkgs/development/ocaml-modules/reason-native/cli.nix
-deleted file mode 100644
-index 1a4c020dc352..000000000000
---- a/pkgs/development/ocaml-modules/reason-native/cli.nix
-+++ /dev/null
-@@ -1,11 +0,0 @@
--{ re, reason, pastel, ... }:
--
--{
--  pname = "cli";
--
--  buildInputs = [
--    re
--    reason
--    pastel
--  ];
--}
-diff --git a/pkgs/development/ocaml-modules/reason-native/console.nix b/pkgs/development/ocaml-modules/reason-native/console.nix
-index c11c12b46730..c8c22eec94c7 100644
---- a/pkgs/development/ocaml-modules/reason-native/console.nix
-+++ b/pkgs/development/ocaml-modules/reason-native/console.nix
-@@ -1,6 +1,8 @@
--{ buildDunePackage, callPackage, reason, console, ... }:
-+{ lib, fetchFromGitHub, buildDunePackage, callPackage, reason, reason-native-console, ... }:
- 
--{
-+let shared = import ./shared.nix { inherit lib fetchFromGitHub; }; in
-+
-+buildDunePackage (shared // {
-   pname = "console";
- 
-   buildInputs = [
-@@ -9,13 +11,13 @@
- 
-   passthru.tests = {
-     console = callPackage ./tests/console {
--      inherit buildDunePackage reason console;
-+      inherit buildDunePackage reason reason-native-console;
-     };
-   };
- 
--  meta = {
-+  meta = shared.meta // {
-     description = "A library providing a web-influenced polymorphic console API for native Console.log(anything) with runtime printing";
-     downloadPage = "https://github.com/reasonml/reason-native/tree/master/src/console";
-     homepage = "https://reason-native.com/docs/console/";
-   };
--}
-+})
-diff --git a/pkgs/development/ocaml-modules/reason-native/default.nix b/pkgs/development/ocaml-modules/reason-native/default.nix
-deleted file mode 100644
-index f65aa5159b9d..000000000000
---- a/pkgs/development/ocaml-modules/reason-native/default.nix
-+++ /dev/null
-@@ -1,43 +0,0 @@
--{ newScope, lib, fetchFromGitHub, callPackage, buildDunePackage, atdgen, junit, qcheck-core, re, reason, reason-native }:
--
--let
--  generic = (somePath:
--    let
--      prepkg = import somePath {
--        inherit callPackage cli buildDunePackage atdgen junit qcheck-core re reason;
--        inherit (reason-native) console file-context-printer fp pastel rely;
--      };
--    in
--      buildDunePackage
--        ({
--          version = "2021-16-16-aec0ac6";
--          src = fetchFromGitHub {
--            owner = "reasonml";
--            repo = "reason-native";
--            rev = "aec0ac681be7211b4d092262281689c46deb63e1";
--            sha256 = "sha256-QoyI50MBY3RJBmM1y90n7oXrLmHe0CQxKojv+7YbegE=";
--          };
--          useDune2 = true;
--          meta = with lib; {
--            description = "Libraries for building and testing native Reason programs";
--            downloadPage = "https://github.com/reasonml/reason-native";
--            homepage = "https://reason-native.com/";
--            license = licenses.mit;
--            maintainers = with maintainers; [ superherointj ];
--          } // (prepkg.meta or {});
--        } // prepkg)
--  );
--  cli = generic ./cli.nix; # Used only by Rely.
--in
--  lib.makeScope newScope (self: with self; {
--    console = generic ./console.nix;
--    dir = generic ./dir.nix;
--    file-context-printer = generic ./file-context-printer.nix;
--    fp = generic ./fp.nix;
--    pastel = generic ./pastel.nix;
--    pastel-console = generic ./pastel-console.nix;
--    qcheck-rely = generic ./qcheck-rely.nix;
--    refmterr = generic ./refmterr.nix;
--    rely = generic ./rely.nix;
--    rely-junit-reporter = generic ./rely-junit-reporter.nix;
--  })
-diff --git a/pkgs/development/ocaml-modules/reason-native/dir.nix b/pkgs/development/ocaml-modules/reason-native/dir.nix
-index e6eb9c0c403f..3033e29aba4b 100644
---- a/pkgs/development/ocaml-modules/reason-native/dir.nix
-+++ b/pkgs/development/ocaml-modules/reason-native/dir.nix
-@@ -1,6 +1,8 @@
--{ reason, fp, ... }:
-+{ lib, fetchFromGitHub, buildDunePackage, reason, reason-native-fp, ... }:
- 
--{
-+let shared = import ./shared.nix { inherit lib fetchFromGitHub; }; in
-+
-+buildDunePackage (shared // {
-   pname = "dir";
- 
-   buildInputs = [
-@@ -8,11 +10,11 @@
-   ];
- 
-   propagatedBuildInputs = [
--    fp
-+    reason-native-fp
-   ];
- 
--  meta = {
-+  meta = shared.meta // {
-     description = "A library that provides a consistent API for common system, user and application directories consistently on all platforms";
-     downloadPage = "https://github.com/reasonml/reason-native/tree/master/src/dir";
-   };
--}
-+})
-diff --git a/pkgs/development/ocaml-modules/reason-native/file-context-printer.nix b/pkgs/development/ocaml-modules/reason-native/file-context-printer.nix
-index 749e727feeca..ee29d84ed066 100644
---- a/pkgs/development/ocaml-modules/reason-native/file-context-printer.nix
-+++ b/pkgs/development/ocaml-modules/reason-native/file-context-printer.nix
-@@ -1,6 +1,8 @@
--{ reason, re, pastel, ... }:
-+{ lib, fetchFromGitHub, buildDunePackage, reason, re, reason-native-pastel, ... }:
- 
--{
-+let shared = import ./shared.nix { inherit lib fetchFromGitHub; }; in
-+
-+buildDunePackage (shared // {
-   pname = "file-context-printer";
- 
-   buildInputs = [
-@@ -9,12 +11,12 @@
- 
-   propagatedBuildInputs = [
-     re
--    pastel
-+    reason-native-pastel
-   ];
- 
--  meta = {
-+  meta = shared.meta //{
-     description = "Utility for displaying snippets of files on the command line";
-     downloadPage = "https://github.com/reasonml/reason-native/tree/master/src/file-context-printer";
-     homepage = "https://reason-native.com/docs/file-context-printer/";
-   };
--}
-+})
-diff --git a/pkgs/development/ocaml-modules/reason-native/fp.nix b/pkgs/development/ocaml-modules/reason-native/fp.nix
-index ae6ae50705d5..c20571f3be5d 100644
---- a/pkgs/development/ocaml-modules/reason-native/fp.nix
-+++ b/pkgs/development/ocaml-modules/reason-native/fp.nix
-@@ -1,14 +1,16 @@
--{ reason, ... }:
-+{ lib, fetchFromGitHub, buildDunePackage, reason, ... }:
- 
--{
-+let shared = import ./shared.nix { inherit lib fetchFromGitHub; }; in
-+
-+buildDunePackage (shared // {
-   pname = "fp";
- 
-   buildInputs = [
-     reason
-   ];
- 
--  meta = {
-+  meta = shared.meta // {
-     description = "A library for creating and operating on file paths consistently on multiple platforms";
-     downloadPage = "https://github.com/reasonml/reason-native/tree/master/src/fp";
-   };
--}
-+})
-diff --git a/pkgs/development/ocaml-modules/reason-native/pastel-console.nix b/pkgs/development/ocaml-modules/reason-native/pastel-console.nix
-index f1d2c7cc7264..5d5b77a76d20 100644
---- a/pkgs/development/ocaml-modules/reason-native/pastel-console.nix
-+++ b/pkgs/development/ocaml-modules/reason-native/pastel-console.nix
-@@ -1,6 +1,8 @@
--{ reason, console, pastel, ... }:
-+{ lib, fetchFromGitHub, buildDunePackage, reason, reason-native-console, reason-native-pastel, ... }:
- 
--{
-+let shared = import ./shared.nix { inherit lib fetchFromGitHub; }; in
-+
-+buildDunePackage (shared // {
-   pname = "pastel-console";
- 
-   buildInputs = [
-@@ -8,13 +10,13 @@
-   ];
- 
-   propagatedBuildInputs = [
--    console
--    pastel
-+    reason-native-console
-+    reason-native-pastel
-   ];
- 
--  meta = {
-+  meta = shared.meta // {
-     description = "Small library for pretty coloring to Console output";
-     downloadPage = "https://github.com/reasonml/reason-native/tree/master/src/pastel-console";
-     homepage = "https://reason-native.com/docs/pastel/console";
-   };
--}
-+})
-diff --git a/pkgs/development/ocaml-modules/reason-native/pastel.nix b/pkgs/development/ocaml-modules/reason-native/pastel.nix
-index a5abc4e219c5..32ddbbf6106a 100644
---- a/pkgs/development/ocaml-modules/reason-native/pastel.nix
-+++ b/pkgs/development/ocaml-modules/reason-native/pastel.nix
-@@ -1,6 +1,8 @@
--{ reason, re, ... }:
-+{ lib, fetchFromGitHub, buildDunePackage, reason, re, ... }:
- 
--{
-+let shared = import ./shared.nix { inherit lib fetchFromGitHub; }; in
-+
-+buildDunePackage (shared // {
-   pname = "pastel";
- 
-   minimalOCamlVersion = "4.05";
-@@ -12,9 +14,9 @@
-     re
-   ];
- 
--  meta = {
-+  meta = shared.meta // {
-     description = "A text formatting library that harnesses Reason JSX to provide intuitive terminal output. Like React but for CLI";
-     downloadPage = "https://github.com/reasonml/reason-native/tree/master/src/pastel";
-     homepage = "https://reason-native.com/docs/pastel/";
-   };
--}
-+})
-diff --git a/pkgs/development/ocaml-modules/reason-native/qcheck-rely.nix b/pkgs/development/ocaml-modules/reason-native/qcheck-rely.nix
-deleted file mode 100644
-index a3d297b4f5a5..000000000000
---- a/pkgs/development/ocaml-modules/reason-native/qcheck-rely.nix
-+++ /dev/null
-@@ -1,20 +0,0 @@
--{ qcheck-core, reason, console, rely, ... }:
--
--{
--  pname = "qcheck-rely";
--
--  buildInputs = [
--    reason
--  ];
--
--  propagatedBuildInputs = [
--    qcheck-core
--    console
--    rely
--  ];
--
--  meta = {
--    description = "A library containing custom Rely matchers allowing for easily using QCheck with Rely. QCheck is a 'QuickCheck inspired property-based testing for OCaml, and combinators to generate random values to run tests on'";
--    downloadPage = "https://github.com/reasonml/reason-native/tree/master/src/qcheck-rely";
--  };
--}
-diff --git a/pkgs/development/ocaml-modules/reason-native/refmterr.nix b/pkgs/development/ocaml-modules/reason-native/refmterr.nix
-index 9b14d4a8ba31..f477b014f44c 100644
---- a/pkgs/development/ocaml-modules/reason-native/refmterr.nix
-+++ b/pkgs/development/ocaml-modules/reason-native/refmterr.nix
-@@ -1,6 +1,8 @@
--{ atdgen, re, reason, pastel, ... }:
-+{ lib, fetchFromGitHub, buildDunePackage, atdgen, re, reason, reason-native-pastel, ... }:
- 
--{
-+let shared = import ./shared.nix { inherit lib fetchFromGitHub; }; in
-+
-+buildDunePackage (shared // {
-   pname = "refmterr";
- 
-   buildInputs = [
-@@ -10,12 +12,12 @@
-   propagatedBuildInputs = [
-     atdgen
-     re
--    pastel
-+    reason-native-pastel
-   ];
- 
--  meta = {
-+  meta = shared.meta // {
-     description = "An error formatter tool for Reason and OCaml. Takes raw error output from compiler and converts to pretty output";
-     downloadPage = "https://github.com/reasonml/reason-native/tree/master/src/refmterr";
-     homepage = "https://reason-native.com/docs/refmterr/";
-   };
--}
-+})
-diff --git a/pkgs/development/ocaml-modules/reason-native/rely-junit-reporter.nix b/pkgs/development/ocaml-modules/reason-native/rely-junit-reporter.nix
-index 6e8b41bbd1c4..0e8edcf00f33 100644
---- a/pkgs/development/ocaml-modules/reason-native/rely-junit-reporter.nix
-+++ b/pkgs/development/ocaml-modules/reason-native/rely-junit-reporter.nix
-@@ -1,6 +1,8 @@
--{ atdgen, junit, re, reason, pastel, rely, ... }:
-+{ lib, fetchFromGitHub, buildDunePackage, atdgen, junit, re, reason, reason-native-pastel, reason-native-rely, ... }:
- 
--{
-+let shared = import ./shared.nix { inherit lib fetchFromGitHub; }; in
-+
-+buildDunePackage (shared // {
-   pname = "rely-junit-reporter";
- 
-   buildInputs = [
-@@ -11,13 +13,13 @@
-   propagatedBuildInputs = [
-     junit
-     re
--    pastel
--    rely
-+    reason-native-pastel
-+    reason-native-rely
-   ];
- 
--  meta = {
-+  meta = shared.meta //{
-     description = "A tool providing JUnit Reporter for Rely Testing Framework";
-     downloadPage = "https://github.com/reasonml/reason-native/tree/master/src/rely-junit-reporter";
-     homepage = "https://reason-native.com/docs/rely/";
-   };
--}
-+})
-diff --git a/pkgs/development/ocaml-modules/reason-native/rely-qcheck.nix b/pkgs/development/ocaml-modules/reason-native/rely-qcheck.nix
-new file mode 100644
-index 000000000000..d08ebe81432f
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/reason-native/rely-qcheck.nix
-@@ -0,0 +1,22 @@
-+{ lib, fetchFromGitHub, buildDunePackage, qcheck-core, reason, reason-native-console,   reason-native-rely, ... }:
-+
-+let shared = import ./shared.nix { inherit lib fetchFromGitHub; }; in
-+
-+buildDunePackage (shared // {
-+  pname = "qcheck-rely";
-+
-+  buildInputs = [
-+    reason
-+  ];
-+
-+  propagatedBuildInputs = [
-+    qcheck-core
-+    reason-native-console
-+    reason-native-rely
-+  ];
-+
-+  meta = shared.meta // {
-+    description = "A library containing custom Rely matchers allowing for easily using QCheck with Rely. QCheck is a 'QuickCheck inspired property-based testing for OCaml, and combinators to generate random values to run tests on'";
-+    downloadPage = "https://github.com/reasonml/reason-native/tree/master/src/qcheck-rely";
-+  };
-+})
-diff --git a/pkgs/development/ocaml-modules/reason-native/rely.nix b/pkgs/development/ocaml-modules/reason-native/rely.nix
-index a2230426bec1..07f484566400 100644
---- a/pkgs/development/ocaml-modules/reason-native/rely.nix
-+++ b/pkgs/development/ocaml-modules/reason-native/rely.nix
-@@ -1,22 +1,34 @@
--{ re, reason, cli, file-context-printer, pastel, ... }:
-+{ lib, fetchFromGitHub, buildDunePackage, re, reason, reason-native-file-context-printer, reason-native-pastel, ... }:
- 
--{
--  pname = "rely";
-+let
-+  shared = import ./shared.nix { inherit lib fetchFromGitHub; };
-+  cli = buildDunePackage (shared // {
-+    pname = "cli";
- 
--  buildInputs = [
--    reason
--  ];
-+    buildInputs = [
-+      re
-+      reason
-+      reason-native-pastel
-+    ];
-+  });
-+in
-+  buildDunePackage (shared // {
-+    pname = "rely";
- 
--  propagatedBuildInputs = [
--    re
--    cli
--    file-context-printer
--    pastel
--  ];
-+    buildInputs = [
-+      reason
-+    ];
- 
--  meta = {
--    description = "A Jest-inspired testing framework for native OCaml/Reason";
--    downloadPage = "https://github.com/reasonml/reason-native/tree/master/src/rely";
--    homepage = "https://reason-native.com/docs/rely/";
--  };
--}
-+    propagatedBuildInputs = [
-+      re
-+      cli
-+      reason-native-file-context-printer
-+      reason-native-pastel
-+    ];
-+
-+    meta = shared.meta //{
-+      description = "A Jest-inspired testing framework for native OCaml/Reason";
-+      downloadPage = "https://github.com/reasonml/reason-native/tree/master/src/rely";
-+      homepage = "https://reason-native.com/docs/rely/";
-+    };
-+  })
-diff --git a/pkgs/development/ocaml-modules/reason-native/shared.nix b/pkgs/development/ocaml-modules/reason-native/shared.nix
-new file mode 100644
-index 000000000000..5c5facea4163
---- /dev/null
-+++ b/pkgs/development/ocaml-modules/reason-native/shared.nix
-@@ -0,0 +1,22 @@
-+{ lib, fetchFromGitHub }:
-+
-+{
-+  version = "2021-16-16-aec0ac6";
-+
-+  src = fetchFromGitHub {
-+    owner = "reasonml";
-+    repo = "reason-native";
-+    rev = "aec0ac681be7211b4d092262281689c46deb63e1";
-+    sha256 = "sha256-QoyI50MBY3RJBmM1y90n7oXrLmHe0CQxKojv+7YbegE=";
-+  };
-+
-+  useDune2 = true;
-+
-+  meta = with lib; {
-+    description = "Libraries for building and testing native Reason programs";
-+    downloadPage = "https://github.com/reasonml/reason-native";
-+    homepage = "https://reason-native.com/";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ superherointj ];
-+  };
-+}
-diff --git a/pkgs/development/ocaml-modules/reason-native/tests/console/default.nix b/pkgs/development/ocaml-modules/reason-native/tests/console/default.nix
-index e1a995d33c5c..3359d6ea787f 100644
---- a/pkgs/development/ocaml-modules/reason-native/tests/console/default.nix
-+++ b/pkgs/development/ocaml-modules/reason-native/tests/console/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildDunePackage, reason, console }:
-+{ lib, buildDunePackage, reason, reason-native-console }:
- 
- buildDunePackage rec {
-   pname = "console-test";
-@@ -10,7 +10,7 @@ buildDunePackage rec {
- 
-   buildInputs = [
-     reason
--    console
-+    reason-native-console
-   ];
- 
-   doInstallCheck = true;
-diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index 5a6f426b8361..84eb2c411c5e 100644
---- a/pkgs/top-level/ocaml-packages.nix
-+++ b/pkgs/top-level/ocaml-packages.nix
-@@ -1148,7 +1148,16 @@ let
- 
-     reason = callPackage ../development/compilers/reason { };
- 
--    reason-native = lib.recurseIntoAttrs (callPackage ../development/ocaml-modules/reason-native { });
-+    reason-native-console = callPackage ../development/ocaml-modules/reason-native/console.nix { };
-+    reason-native-dir = callPackage ../development/ocaml-modules/reason-native/dir.nix { };
-+    reason-native-file-context-printer = callPackage ../development/ocaml-modules/reason-native/file-context-printer.nix { };
-+    reason-native-fp = callPackage ../development/ocaml-modules/reason-native/fp.nix { };
-+    reason-native-pastel = callPackage ../development/ocaml-modules/reason-native/pastel.nix { };
-+    reason-native-pastel-console = callPackage ../development/ocaml-modules/reason-native/pastel-console.nix { };
-+    reason-native-refmterr = callPackage ../development/ocaml-modules/reason-native/refmterr.nix { };
-+    reason-native-rely = callPackage ../development/ocaml-modules/reason-native/rely.nix { };
-+    reason-native-rely-junit-reporter = callPackage ../development/ocaml-modules/reason-native/rely-junit-reporter.nix { };
-+    reason-native-rely-qcheck = callPackage ../development/ocaml-modules/reason-native/rely-qcheck.nix { };
- 
-     rope = callPackage ../development/ocaml-modules/rope { };
- 
+  1 package failed to build:
+
+- netlify-cli <https://gist.github.com/82fd114f4c96048a3bee6c715b5528ef>
+
+  3 packages skipped due to time constraints:
+
+- lumo
+- sage
+- sageWithDoc
+
+  38 packages built successfully:
+
+- antora
+- balanceofsatoshis
+- castnow
+- create-cycle-app
+- epgstation
+- gtop
+- imgbrd-grabber
+- joplin
+- mirakurun
+- nixos-install-tools
+- parity-ui
+- pm2
+- postcss-cli
+- pyright
+- redoc-cli
+- slack
+- teleprompter
+- thelounge
+- vimPlugins.YouCompleteMe
+- vimPlugins.coc-explorer
+- vimPlugins.coc-git
+- vimPlugins.coc-html
+- vimPlugins.coc-json
+- vimPlugins.coc-lists
+- vimPlugins.coc-prettier
+- vimPlugins.coc-pyright
+- vimPlugins.coc-solargraph
+- vimPlugins.coc-stylelint
+- vimPlugins.coc-texlab
+- vimPlugins.coc-tslint
+- vimPlugins.coc-tsserver
+- vimPlugins.coc-vetur
+- vscode-extensions.matklad.rust-analyzer
+- vscode-extensions.ms-python.vscode-pylance
+- vscode-extensions.vadimcn.vscode-lldb
+- wasm-text-gen
+- yaml-language-server
+- ycmd
+
+  40 suggestions:
+
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/node-packages/node-packages.nix:94008:5:
+```
+      |
+94008 |     meta = {
+      |     ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/node-packages/node-env.nix:400:7:
+```
+    |
+400 |       name = "node_${name}-${version}";
+    |       ^
+```
+Near pkgs/development/node-packages/node-packages.nix:64845:5:
+```
+      |
+64845 |     version = "2.3.4";
+      |     ^
+```
+- warning: unused-argument
+
+Unused argument: `lib`.
+Near pkgs/development/node-packages/node-packages.nix:3:54:
+```
+  |
+3 | {nodeEnv, fetchurl, fetchgit, nix-gitignore, stdenv, lib, globalBuildInputs ? []}:
+  |                                                      ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/node-packages/node-packages.nix:96242:5:
+```
+      |
+96242 |     meta = {
+      |     ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/node-packages/node-env.nix:400:7:
+```
+    |
+400 |       name = "node_${name}-${version}";
+    |       ^
+```
+Near pkgs/development/node-packages/node-packages.nix:87941:5:
+```
+      |
+87941 |     version = "2.0.1";
+      |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/node-packages/node-packages.nix:101028:5:
+```
+       |
+101028 |     meta = {
+       |     ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/node-packages/node-env.nix:400:7:
+```
+    |
+400 |       name = "node_${name}-${version}";
+    |       ^
+```
+Near pkgs/development/node-packages/node-packages.nix:100810:5:
+```
+       |
+100810 |     version = "5.1.0";
+       |     ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/node-packages/node-env.nix:400:7:
+```
+    |
+400 |       name = "node_${name}-${version}";
+    |       ^
+```
+Near pkgs/development/node-packages/node-packages.nix:117289:5:
+```
+       |
+117289 |     version = "0.20.0";
+       |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/node-packages/node-packages.nix:64870:5:
+```
+      |
+64870 |     meta = {
+      |     ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/node-packages/node-env.nix:400:7:
+```
+    |
+400 |       name = "node_${name}-${version}";
+    |       ^
+```
+Near pkgs/development/node-packages/node-packages.nix:73917:5:
+```
+      |
+73917 |     version = "5.0.0";
+      |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/node-packages/node-packages.nix:67068:5:
+```
+      |
+67068 |     meta = {
+      |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/node-packages/node-packages.nix:69584:5:
+```
+      |
+69584 |     meta = {
+      |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/development/node-packages/node-env.nix:409:14:
+```
+    |
+409 |       inherit dontNpmInstall preRebuild unpackPhase buildPhase;
+    |              ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/node-packages/node-env.nix:400:7:
+```
+    |
+400 |       name = "node_${name}-${version}";
+    |       ^
+```
+Near pkgs/development/node-packages/node-packages.nix:94274:5:
+```
+      |
+94274 |     version = "3.37.37";
+      |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/node-packages/node-packages.nix:85635:5:
+```
+      |
+85635 |     meta = {
+      |     ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/node-packages/node-env.nix:400:7:
+```
+    |
+400 |       name = "node_${name}-${version}";
+    |       ^
+```
+Near pkgs/development/node-packages/node-packages.nix:67494:5:
+```
+      |
+67494 |     version = "9.4.1";
+      |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/node-packages/node-packages.nix:101571:5:
+```
+       |
+101571 |     meta = {
+       |     ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+nodePackages.node-pre-gyp is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/node-packages/node-env.nix:401:7:
+```
+    |
+401 |       buildInputs = [ tarWrapper python nodejs ]
+    |       ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/node-packages/node-packages.nix:74072:5:
+```
+      |
+74072 |     meta = {
+      |     ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/node-packages/node-env.nix:400:7:
+```
+    |
+400 |       name = "node_${name}-${version}";
+    |       ^
+```
+Near pkgs/development/node-packages/node-packages.nix:67030:5:
+```
+      |
+67030 |     version = "1.11.0";
+      |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/node-packages/node-env.nix:400:7:
+```
+    |
+400 |       name = "node_${name}-${version}";
+    |       ^
+```
+Near pkgs/development/node-packages/node-packages.nix:69173:5:
+```
+      |
+69173 |     version = "0.6.0";
+      |     ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/node-packages/node-env.nix:400:7:
+```
+    |
+400 |       name = "node_${name}-${version}";
+    |       ^
+```
+Near pkgs/development/node-packages/node-packages.nix:93748:5:
+```
+      |
+93748 |     version = "3.5.0";
+      |     ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/node-packages/node-env.nix:400:7:
+```
+    |
+400 |       name = "node_${name}-${version}";
+    |       ^
+```
+Near pkgs/development/node-packages/node-packages.nix:111838:5:
+```
+       |
+111838 |     version = "4.2.0";
+       |     ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/node-packages/node-env.nix:400:7:
+```
+    |
+400 |       name = "node_${name}-${version}";
+    |       ^
+```
+Near pkgs/development/node-packages/node-packages.nix:85557:5:
+```
+      |
+85557 |     version = "1.1.1";
+      |     ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+util-linux is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/node-packages/node-env.nix:401:7:
+```
+    |
+401 |       buildInputs = [ tarWrapper python nodejs ]
+    |       ^
+```
+- warning: unused-argument
+
+Unused argument: `stdenv`.
+Near pkgs/development/node-packages/node-packages.nix:3:46:
+```
+  |
+3 | {nodeEnv, fetchurl, fetchgit, nix-gitignore, stdenv, lib, globalBuildInputs ? []}:
+  |                                              ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/node-packages/node-packages.nix:68188:5:
+```
+      |
+68188 |     meta = {
+      |     ^
+```
+- warning: unused-argument
+
+Unused argument: `nix-gitignore`.
+Near pkgs/development/node-packages/node-packages.nix:3:31:
+```
+  |
+3 | {nodeEnv, fetchurl, fetchgit, nix-gitignore, stdenv, lib, globalBuildInputs ? []}:
+  |                               ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/node-packages/node-env.nix:400:7:
+```
+    |
+400 |       name = "node_${name}-${version}";
+    |       ^
+```
+Near pkgs/development/node-packages/node-packages.nix:101565:5:
+```
+       |
+101565 |     version = "1.1.150";
+       |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
+
+Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
+```
+   |
+28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
+   |              ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/node-packages/node-packages.nix:112274:5:
+```
+       |
+112274 |     meta = {
+       |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/node-packages/node-packages.nix:104142:5:
+```
+       |
+104142 |     meta = {
+       |     ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/node-packages/node-env.nix:400:7:
+```
+    |
+400 |       name = "node_${name}-${version}";
+    |       ^
+```
+Near pkgs/development/node-packages/node-packages.nix:101086:5:
+```
+       |
+101086 |     version = "8.3.1";
+       |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/node-packages/node-packages.nix:101167:5:
+```
+       |
+101167 |     meta = {
+       |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/node-packages/node-packages.nix:117327:5:
+```
+       |
+117327 |     meta = {
+       |     ^
+```
+- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
+
+Package does not have a maintainer. Consider adding yourself?
+
+Near pkgs/development/node-packages/node-packages.nix:88668:5:
+```
+      |
+88668 |     meta = {
+      |     ^
+```
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall`.
+
+Near pkgs/development/node-packages/node-env.nix:416:7:
+```
+    |
+416 |       installPhase = ''
+    |       ^
+```
+- warning: name-and-version <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/name-and-version.md>
+
+Did you mean to pass `pname` instead of `name` to `mkDerivation`?
+
+Near pkgs/development/node-packages/node-env.nix:400:7:
+```
+    |
+400 |       name = "node_${name}-${version}";
+    |       ^
+```
+Near pkgs/development/node-packages/node-packages.nix:103824:5:
+```
+       |
+103824 |     version = "0.12.1";
+       |     ^
+```
+- warning: build-tools-in-build-inputs <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/build-tools-in-build-inputs.md>
+
+nodePackages.node-gyp-build is a build tool so it likely goes to `nativeBuildInputs`, not `buildInputs`.
+
+Near pkgs/development/node-packages/node-env.nix:401:7:
+```
+    |
+401 |       buildInputs = [ tarWrapper python nodejs ]
+    |       ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 127480` at feadfeff run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package skipped due to time constraints:
+
+- lumo
+
+  7 packages built successfully:
+
+- nixos-install-tools
+- parity-ui
+- teleprompter
+- vimPlugins.YouCompleteMe
+- vscode-extensions.matklad.rust-analyzer
+- vscode-extensions.vadimcn.vscode-lldb
+- ycmd
