@@ -1,38 +1,23 @@
-From: "Robert Helgesson" <robert@rycee.net>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trash-cli: 0.21.5.22 -> 0.21.6.10.1
-Date: Sat, 19 Jun 2021 21:17:43 +0000
-Message-ID: <127497.patch.0a3498e939b2@nixpkgs.nixlore.dev>
-In-Reply-To: <127497@nixpkgs.nixlore.dev>
-References: <127497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Link to Libera instead of Freenode
+Date: Sat, 19 Jun 2021 21:18:19 +0000
+Message-ID: <127476.rc654841290@nixpkgs.nixlore.dev>
+In-Reply-To: <127476.rc654829832@nixpkgs.nixlore.dev>
+References: <127476@nixpkgs.nixlore.dev> <127476.rc654829832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127497/commits/0a3498e939b2b3b02bd9383eab3904cd6c0aaf24
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127476#discussion_r654841290
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/trash-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/STALE-BOT.md b/.github/STALE-BOT.md
+> @@ -3,7 +3,7 @@
+>  - Thanks for your contribution!
+>  - To remove the stale label, just leave a new comment.
+>  - _How to find the right people to ping?_ &rarr; [`git blame`](https://git-scm.com/docs/git-blame) to the rescue! (or GitHub's history and blame buttons.)
+> -- You can always ask for help on [our Discourse Forum](https://discourse.nixos.org/) or on the [#nixos IRC channel](https://webchat.freenode.net/#nixos).
+> +- You can always ask for help on [our Discourse Forum](https://discourse.nixos.org/), [our Matrix space](https://matrix.to/#/!MKvhXlSTLGJUXpYuWF:nixos.org), or on the [#nixos IRC channel](https://web.libera.chat/#nixos).
 
-diff --git a/pkgs/tools/misc/trash-cli/default.nix b/pkgs/tools/misc/trash-cli/default.nix
-index 3a525ac94972..ff218eb10844 100644
---- a/pkgs/tools/misc/trash-cli/default.nix
-+++ b/pkgs/tools/misc/trash-cli/default.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "trash-cli";
--  version = "0.21.5.22";
-+  version = "0.21.6.10.1";
- 
-   src = fetchFromGitHub {
-     owner = "andreafrancia";
-     repo = "trash-cli";
-     rev = version;
--    sha256 = "0c1q13fyh9gi9gbxc55n772xlgjjr1ysnlxl41vifdcd4q8fhil8";
-+    sha256 = "0mhpzf3vmd876aldl5gazmk4si0zvrh0v1rwsz2hbrn0571zmzy9";
-   };
- 
-   propagatedBuildInputs = [ python3Packages.psutil ];
+Actually #community:nixos.org is the space.
