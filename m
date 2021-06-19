@@ -1,51 +1,19 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnomeExtensions.system-monitor: 2021-05-04 -> 2021-06-19
-Date: Sat, 19 Jun 2021 17:26:07 +0000
-Message-ID: <127484.patch.7073a3722fc0@nixpkgs.nixlore.dev>
-In-Reply-To: <127484@nixpkgs.nixlore.dev>
-References: <127484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unused: 2.1 -> 2.2
+Date: Sat, 19 Jun 2021 17:28:32 +0000
+Message-ID: <127420.c864439709@nixpkgs.nixlore.dev>
+In-Reply-To: <127420@nixpkgs.nixlore.dev>
+References: <127420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127484/commits/7073a3722fc0173da59012f751ea7192be03aa4f
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127420#issuecomment-864439709
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes crash when opening "Preferences" in NixOS with GNOME 40.
+Result of `nixpkgs-review pr 127420` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Closes #123260.
----
- pkgs/desktops/gnome/extensions/system-monitor/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+  1 package built:
 
-diff --git a/pkgs/desktops/gnome/extensions/system-monitor/default.nix b/pkgs/desktops/gnome/extensions/system-monitor/default.nix
-index d141ab9dcaa4..0a959de26819 100644
---- a/pkgs/desktops/gnome/extensions/system-monitor/default.nix
-+++ b/pkgs/desktops/gnome/extensions/system-monitor/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnome-shell-extension-system-monitor";
--  version = "unstable-2021-05-04";
-+  version = "unstable-2021-06-19";
- 
-   src = fetchFromGitHub {
-     owner = "paradoxxxzero";
-     repo = "gnome-shell-system-monitor-applet";
--    rev = "bc38ccf49ac0ffae0fc0436f3c2579fc86949f10";
--    sha256 = "0yb5sb2xv4m18a24h4daahnxgnlmbfa0rfzic0zs082qv1kfi5h8";
-+    rev = "bece7be22352b81d3d81e64e18a385812851b8de";
-+    sha256 = "08nnsg7z3cqk25hfgy4wm02hd2wpz13kig498kn4mf5f1q4hslmx";
-   };
- 
-   buildInputs = [
-@@ -20,7 +20,7 @@ stdenv.mkDerivation rec {
-   patches = [
-     (substituteAll {
-       src = ./paths_and_nonexisting_dirs.patch;
--      clutter_path = gnome.mutter.libdir; # this should not be used in settings but 🤷‍♀️
-+      clutter_path = gnome.mutter.libdir; # only needed for GNOME < 40.
-       gtop_path = "${libgtop}/lib/girepository-1.0";
-       glib_net_path = "${glib-networking}/lib/girepository-1.0";
-     })
+- unused
