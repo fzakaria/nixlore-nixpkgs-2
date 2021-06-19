@@ -1,62 +1,34 @@
-From: "zeratax" <zeratax@users.noreply.github.com>
+From: "deviant" <deviant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sddm doesn't check if options make sense
-Date: Sat, 19 Jun 2021 22:24:08 +0000
-Message-ID: <127509@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vsce/MS-vsliveshare.vsliveshare: 1.0.4360 -> 1.0.4419
+Date: Sat, 19 Jun 2021 22:27:24 +0000
+Message-ID: <127510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127509
-X-GitHub-Login: zeratax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127510
+X-GitHub-Login: deviant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-afaik wayland doesn't currently work with nvidia's propiertary drivers, yet when those are selected sddm still lets me create a gnome session with wayland, which then crashes, see https://github.com/NixOS/nixpkgs/issues/127501#issuecomment-864469906
+###### Motivation for this change
 
-Futhermore sddm doesn't seem to check if `services.xserver.displayManager.defaultSession` is correct, e.g. doesn't complain when the option is set to  `plasma` instead of `plasma5`
 
-is this an issue with sddm or just the display-manager module, since the assert is there? https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/services/x11/display-managers/default.nix#L271
-gdm does complain about this
+###### Things done
 
-**To Reproduce**
-
-1. configuration with:
-```nix
-services.xserver.displayManager.sddm.enable = true;
-services.xserver.desktopManager.gnome.enable = true;
-services.xserver.displayManager.defaultSession = "plasma";
-services.xserver.videoDrivers = [ "nvidia" ]
-```
-2. rebuild system
-
-**Expected behavior**
-rebuild gets cancelled and complains about "plasma" not being a proper value, instead showing which values are applicable.
-And sddm should not show Gnome (Wayland) as an option.
-
-**Additional context**
-
-**Notify maintainers**
-not sure?
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.43, NixOS, 21.05.1076.bad3ccd099e (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(root): `"nixos-21.05.1076.bad3ccd099e, nixos-hardware, nixos-unstable-21.11p.fa0326ce523"`
- - channels(kaine): `"home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-  - services.sddm
-  - services.xserver.displayManager
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/127509
+GitHub: https://github.com/NixOS/nixpkgs/pull/127510
+base-commit: 023a4f2253ebbea24a8fb8f1e4f3c090bb22dd07
