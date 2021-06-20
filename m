@@ -1,74 +1,33 @@
-From: "Wout Mertens" <Wout.Mertens@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netdata: backport cloud support from unstable
-Date: Sun, 20 Jun 2021 20:32:12 +0000
-Message-ID: <127597.patch.2758d67d804a@nixpkgs.nixlore.dev>
-In-Reply-To: <127597@nixpkgs.nixlore.dev>
-References: <127597@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] a52dec: don't use meta.homepage in src
+Date: Sun, 20 Jun 2021 20:34:31 +0000
+Message-ID: <127598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127597/commits/2758d67d804af2f29952c805ccaa52034b10ff96
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127598
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/netdata/default.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/system/netdata/default.nix b/pkgs/tools/system/netdata/default.nix
-index d1fa401d4e06..673d29d61aa1 100644
---- a/pkgs/tools/system/netdata/default.nix
-+++ b/pkgs/tools/system/netdata/default.nix
-@@ -1,11 +1,12 @@
--{ lib, stdenv, callPackage, fetchFromGitHub, autoreconfHook, pkg-config
-+{ lib, stdenv, callPackage, fetchFromGitHub, autoreconfHook, pkg-config, makeWrapper
- , CoreFoundation, IOKit, libossp_uuid
--, curl, libcap,  libuuid, lm_sensors, zlib
- , nixosTests
-+, curl, libcap, libuuid, lm_sensors, zlib
- , withCups ? false, cups
- , withDBengine ? true, libuv, lz4, judy
- , withIpmi ? (!stdenv.isDarwin), freeipmi
- , withNetfilter ? (!stdenv.isDarwin), libmnl, libnetfilter_acct
-+, withCloud ? (!stdenv.isDarwin), json_c
- , withSsl ? true, openssl
- , withDebug ? false
- }:
-@@ -22,10 +23,11 @@ in stdenv.mkDerivation rec {
-     owner = "netdata";
-     repo = "netdata";
-     rev = "v${version}";
--    sha256 = "0x6vg2z7x83b127flbfqkgpakd5md7n2w39dvs8s16facdy2lvry";
-+    sha256 = "0735cxmljrp8zlkcq7hcxizy4j4xiv7vf782zkz5chn06n38mcik";
-+    fetchSubmodules = true;
-   };
- 
--  nativeBuildInputs = [ autoreconfHook pkg-config ];
-+  nativeBuildInputs = [ autoreconfHook pkg-config makeWrapper ];
-   buildInputs = [ curl.dev zlib.dev ]
-     ++ optionals stdenv.isDarwin [ CoreFoundation IOKit libossp_uuid ]
-     ++ optionals (!stdenv.isDarwin) [ libcap.dev libuuid.dev ]
-@@ -33,6 +35,7 @@ in stdenv.mkDerivation rec {
-     ++ optionals withDBengine [ libuv lz4.dev judy ]
-     ++ optionals withIpmi [ freeipmi ]
-     ++ optionals withNetfilter [ libmnl libnetfilter_acct ]
-+    ++ optionals withCloud [ json_c ]
-     ++ optionals withSsl [ openssl.dev ];
- 
-   patches = [
-@@ -70,10 +73,13 @@ in stdenv.mkDerivation rec {
-   configureFlags = [
-     "--localstatedir=/var"
-     "--sysconfdir=/etc"
-+  ] ++ optionals withCloud [
-+    "--enable-cloud"
-+    "--with-aclk-ng"
-   ];
- 
-   postFixup = ''
--    rm -r $out/sbin
-+    wrapProgram $out/bin/netdata-claim.sh --prefix PATH : ${lib.makeBinPath [ openssl ]}
-   '';
- 
-   passthru.tests.netdata = nixosTests.netdata;
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127598
+base-commit: 23c5d04f5673785a0d2c3c8a5737eeea871873ee
