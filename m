@@ -1,27 +1,25 @@
 From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] blender: Switch to OpenColorIO 2.x
-Date: Sun, 20 Jun 2021 07:22:17 +0000
-Message-ID: <127522.rc654890522@nixpkgs.nixlore.dev>
-In-Reply-To: <127522.patch.455689301962@nixpkgs.nixlore.dev>
-References: <127522@nixpkgs.nixlore.dev> <127522.patch.455689301962@nixpkgs.nixlore.dev>
+Date: Sun, 20 Jun 2021 07:36:31 +0000
+Message-ID: <127522.rc654892085@nixpkgs.nixlore.dev>
+In-Reply-To: <127522.patch.de8a4f1741bb@nixpkgs.nixlore.dev>
+References: <127522@nixpkgs.nixlore.dev> <127522.patch.de8a4f1741bb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127522#discussion_r654890522
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127522#discussion_r654892085
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pystring/default.nix b/pkgs/development/libraries/pystring/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +    repo = "pystring";
-> +    rev = "v${version}";
-> +    sha256 = "1w31pjiyshqgk6zd6m3ab3xfgb0ribi77r6fwrry2aw8w1adjknf";
-> +  };
-> +
-> +  nativeBuildInputs = [ libtool ];
-> +
-> +  patches = [ ./makefile.patch ];
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -17511,7 +17513,9 @@ in
+>  
+>    openldap = callPackage ../development/libraries/openldap { };
+>  
+> -  opencolorio = callPackage ../development/libraries/opencolorio { };
+> +  opencolorio1 = callPackage ../development/libraries/opencolorio/1.x.nix { };
+> +  opencolorio2 = callPackage ../development/libraries/opencolorio { };
+> +  opencolorio = opencolorio1;
 
-Is this patch upstreamable?
+Would it make sense to make 2.x the default and pin everything that needs 1.x to `opencolorio1`?
