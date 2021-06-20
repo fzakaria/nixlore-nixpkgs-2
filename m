@@ -1,19 +1,17 @@
-From: "attila-lendvai" <attila-lendvai@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c2ffi: init at 2021-06-16
-Date: Fri, 18 Jun 2021 21:11:16 +0000
-Message-ID: <119564.c864276047@nixpkgs.nixlore.dev>
-In-Reply-To: <119564@nixpkgs.nixlore.dev>
-References: <119564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python310: fix build on darwin
+Date: Sun, 20 Jun 2021 00:09:54 +0000
+Message-ID: <119921.r687857371@nixpkgs.nixlore.dev>
+In-Reply-To: <119921@nixpkgs.nixlore.dev>
+References: <119921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119564#issuecomment-864276047
-X-GitHub-Login: attila-lendvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119921#pullrequestreview-687857371
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fgaz thanks for the note, i'll consider backporting `c2ffi` and the `unstable-updater` change to the 21.05 release, but first i'd like to see this working here.
+Approved.
 
-i have added back the `unstableGitUpdater` to this PR.
-
-note that i don't know how to test the updater part, it's merely a best effort attempt from me.
+Reviewed-by: lukegb <lukegb@users.noreply.github.com>
