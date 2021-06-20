@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] development: /s/name/pname&version/
-Date: Sun, 20 Jun 2021 16:25:45 +0000
-Message-ID: <127003.c864578974@nixpkgs.nixlore.dev>
-In-Reply-To: <127003@nixpkgs.nixlore.dev>
-References: <127003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] applications/development: /s/name/pname&version/
+Date: Sun, 20 Jun 2021 16:30:36 +0000
+Message-ID: <126894.rc654958961@nixpkgs.nixlore.dev>
+In-Reply-To: <126894.rc652275703@nixpkgs.nixlore.dev>
+References: <126894@nixpkgs.nixlore.dev> <126894.rc652275703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127003#issuecomment-864578974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126894#discussion_r654958961
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to create a todo issue for any of the fetchFromGitHub converts if it gets to much for you.
+> diff --git a/pkgs/development/tools/neoload/default.nix b/pkgs/development/tools/neoload/default.nix
+> @@ -30,15 +30,16 @@ let dotInstall4j = path: writeTextFile { name = "dot-install4j"; text = ''
+> [...]
+> +in stdenv.mkDerivation rec {
+> +  pname = "neoload";
+> +  version = "4.1.4";
+>  
+>    src = fetchurl (
+>      if stdenv.hostPlatform.system == "x86_64-linux" then
+> -      { url = "http://neoload.installers.neotys.com/documents/download/neoload/v4.1/neoload_4_1_4_linux_x64.sh";
+> +      { url = "http://neoload.installers.neotys.com/documents/download/${pname}/v${lib.versions.majorMinor version}/${pname}_4_1_4_linux_x64.sh";
+
+I think you accidentally reverted this.
