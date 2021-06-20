@@ -1,15 +1,35 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.semantics: init
-Date: Sun, 20 Jun 2021 10:39:12 +0000
-Message-ID: <127537.c864533559@nixpkgs.nixlore.dev>
-In-Reply-To: <127537@nixpkgs.nixlore.dev>
-References: <127537@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] librealsense: enable build on aarch64-darwin and aarch64-linux
+Date: Sun, 20 Jun 2021 10:43:00 +0000
+Message-ID: <127547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127537#issuecomment-864533559
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127547
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build coqPackages_8_5.semantics coqPackages_8_6.semantics coqPackages_8_7.semantics coqPackages_8_8.semantics coqPackages_8_9.semantics coqPackages_8_11.semantics coqPackages_8_13.semantics
+###### Motivation for this change
+
+- fix and enable build on aarch64-darwin and aarch64-linux
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127547
+base-commit: 85aa4bf92b34a4774f7443a87ab3524bfd152002
