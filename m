@@ -1,16 +1,33 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "ryuheechul" <ryuheechul@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] jitsi-meet: stable/jitsi-meet_5390 -> stable/jitsi-meet_5963
-Date: Sun, 20 Jun 2021 10:28:53 +0000
-Message-ID: <127236.c864532336@nixpkgs.nixlore.dev>
-In-Reply-To: <127236@nixpkgs.nixlore.dev>
-References: <127236@nixpkgs.nixlore.dev>
+Subject: Wasmer 2.0.0
+Date: Sun, 20 Jun 2021 10:30:17 +0000
+Message-ID: <127546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127236#issuecomment-864532336
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127546
+X-GitHub-Login: ryuheechul
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add a `nixos/jitsi-meet: ` prefix to the commit message of 0d245614871bec72af16239464cff622671d73fc
-Also use `nixos/jitsi-meet: ` instead of just `jitsi-meet: ` for those commits, which modify only the contents of the `nixos/` subdir.
+###### Checklist
+
+- [x] Checked the [nixpkgs master branch](https://github.com/NixOS/nixpkgs)
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+###### Project name
+
+`nix search` name: wasmer
+current version: 1.0.2
+desired version: 2.0.0
+
+###### Notify maintainers
+
+maintainers: @Br1ght0ne 
+
+###### Note for maintainers
+
+Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/127546
