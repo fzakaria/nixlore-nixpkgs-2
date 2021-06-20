@@ -1,38 +1,37 @@
-From: "Eduardo Quiros" <eduardo@eduardoquiros.com>
+From: "rastertail" <rastertail@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lf: 23 -> 24
-Date: Sun, 20 Jun 2021 03:27:47 +0000
-Message-ID: <127521.patch.eea1f9c48eb1@nixpkgs.nixlore.dev>
-In-Reply-To: <127521@nixpkgs.nixlore.dev>
-References: <127521@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] blender: Switch to OpenColorIO 2.x
+Date: Sun, 20 Jun 2021 03:37:53 +0000
+Message-ID: <127522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127521/commits/eea1f9c48eb1a5a86ce855b2ebc33001671e63d9
-X-GitHub-Login: equirosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127522
+X-GitHub-Login: rastertail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/lf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Adds derivations for pystring and opencolorio2. Right now, OCIO2 is compiled without GPU rendering support, but it should be possible to expose it as an optional feature if we want to.
 
-diff --git a/pkgs/tools/misc/lf/default.nix b/pkgs/tools/misc/lf/default.nix
-index b268b170ebbf..8aa8e9a663b7 100644
---- a/pkgs/tools/misc/lf/default.nix
-+++ b/pkgs/tools/misc/lf/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "lf";
--  version = "23";
-+  version = "24";
- 
-   src = fetchFromGitHub {
-     owner = "gokcehan";
-     repo = "lf";
-     rev = "r${version}";
--    sha256 = "sha256-rwKTumletIN4OzvA2VzYh++vioUftvtKYAZoaEL5P7U=";
-+    sha256 = "0nc7vfkaxxl2a201wnbz74an3siz8cjwrfylx17v6al5n93vxip0";
-   };
- 
-   vendorSha256 = "sha256-ujQh4aE++K/fn3PJqkAbTtwRyJPSI9TJQ1DvwLF9etU=";
+###### Motivation for this change
+
+Fixes color management in Blender 2.93 / #126726. Should probably be backported to 21.05.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127522
+base-commit: f2122ea5815648effdd97157c7bf4e9a1a6dbb34
