@@ -1,22 +1,19 @@
-From: "athas" <athas@users.noreply.github.com>
+From: "RaghavSood" <RaghavSood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mosml: dontPatchElf = true
-Date: Sun, 20 Jun 2021 14:42:18 +0000
-Message-ID: <127565.rc654945646@nixpkgs.nixlore.dev>
-In-Reply-To: <127565.rc654944263@nixpkgs.nixlore.dev>
-References: <127565@nixpkgs.nixlore.dev> <127565.rc654944263@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkadot: 0.9.3 -> 0.9.5
+Date: Sun, 20 Jun 2021 14:43:36 +0000
+Message-ID: <127558.c864565323@nixpkgs.nixlore.dev>
+In-Reply-To: <127558@nixpkgs.nixlore.dev>
+References: <127558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127565#discussion_r654945646
-X-GitHub-Login: athas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127558#issuecomment-864565323
+X-GitHub-Login: RaghavSood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/mosml/default.nix b/pkgs/development/compilers/mosml/default.nix
-> @@ -15,6 +15,8 @@ stdenv.mkDerivation rec {
->  
->    setSourceRoot = ''export sourceRoot="$(echo */src)"'';
->  
-> +  dontPatchELF = true;
+Result of `nixpkgs-review pr 127558` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Comment added.
+  1 package built:
+
+- polkadot
