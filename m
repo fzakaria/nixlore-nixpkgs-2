@@ -1,33 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sandro" <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.wasmer: remove let in
-Date: Sun, 20 Jun 2021 15:34:38 +0000
-Message-ID: <127572@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.wasmer: remove let in
+Date: Sun, 20 Jun 2021 15:34:39 +0000
+Message-ID: <127572.patch.267f14bdb4da@nixpkgs.nixlore.dev>
+In-Reply-To: <127572@nixpkgs.nixlore.dev>
+References: <127572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127572/commits/267f14bdb4da5ce6b976e89dd2b501ed31b7d42c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127572
-base-commit: c481994ff521d62952cc36a146ad00abb51ef05d
+ pkgs/development/python-modules/wasmer/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/python-modules/wasmer/default.nix b/pkgs/development/python-modules/wasmer/default.nix
+index 14cac4998831..d3881032af13 100644
+--- a/pkgs/development/python-modules/wasmer/default.nix
++++ b/pkgs/development/python-modules/wasmer/default.nix
+@@ -5,11 +5,10 @@
+ , buildPythonPackage
+ , libiconv
+ }:
+-let
++
++buildPythonPackage rec {
+   pname = "wasmer";
+   version = "1.0.0";
+-in buildPythonPackage rec {
+-  inherit pname version;
+ 
+   src = fetchFromGitHub {
+     owner = "wasmerio";
