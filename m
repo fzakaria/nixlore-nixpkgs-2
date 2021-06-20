@@ -1,15 +1,23 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protobuf: 3.16.0 -> 3.17.3
-Date: Sun, 20 Jun 2021 00:23:11 +0000
-Message-ID: <125446.merged.1624148591@nixpkgs.nixlore.dev>
-In-Reply-To: <125446@nixpkgs.nixlore.dev>
-References: <125446@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-providers.acme: 1.5.0-patched -> 2.5.2
+Date: Sun, 20 Jun 2021 01:05:46 +0000
+Message-ID: <125467.c864483471@nixpkgs.nixlore.dev>
+In-Reply-To: <125467@nixpkgs.nixlore.dev>
+References: <125467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125446
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125467#issuecomment-864483471
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d2875aa3f5faed0361d1b884086d61c2c2d2131e.
+Result of `nixpkgs-review pr 125467` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- terraform-full
+
+  1 package built:
+
+- terraform-providers.acme
