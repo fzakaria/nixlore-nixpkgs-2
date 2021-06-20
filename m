@@ -1,30 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: enable ipma tests
-Date: Sun, 20 Jun 2021 09:34:45 +0000
-Message-ID: <127541.patch.5988bc29b304@nixpkgs.nixlore.dev>
-In-Reply-To: <127541@nixpkgs.nixlore.dev>
-References: <127541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] texlive.combine: improve creation of language files
+Date: Sun, 20 Jun 2021 09:37:26 +0000
+Message-ID: <127489.rc654907234@nixpkgs.nixlore.dev>
+In-Reply-To: <127489.rc654840063@nixpkgs.nixlore.dev>
+References: <127489@nixpkgs.nixlore.dev> <127489.rc654840063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127541/commits/5988bc29b304c54b7d30547057d7c0f90b3bd0af
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127489#discussion_r654907234
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+> @@ -122,22 +122,21 @@ in (buildEnv {
+> [...]
+>      (
+>        cd ./share/texmf/tex/generic/config/
+>        for fname in language.dat language.def; do
+>          [ -e $fname ] || continue;
+>          cnfOrig="$(realpath ./$fname)"
+>          rm ./$fname
+> -        cat "$cnfOrig" | sed -n -f '${script}' > ./$fname
+> +        cat "$cnfOrig" | sed -n ${sedExprs} > ./$fname
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 53cb0cac8430..3fa5d86f264d 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -474,6 +474,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "intent"
-     "intent_script"
-     "ios"
-+    "ipma"
-     "ipp"
-     "iqvia"
-     "islamic_prayer_times"
+I have got an idea. Why don't we make the output files `language.{dat,def,def.lua}` into their own derivation and we pass them to `buildEnv` together with `pkgList.nonbin`? ~It sounds cleaner.~ Ugh, we would also need to set high priority to prevent the conflict with `kpathsea`. So not *that* cleaner.
