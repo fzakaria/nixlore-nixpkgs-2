@@ -1,18 +1,15 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-21.05] gnuradio.pkgs.ais: 2015-12-20 -> 2020-08-13
-Date: Sun, 20 Jun 2021 16:55:12 +0000
-Message-ID: <127582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnuradio.pkgs.ais: 2015-12-20 -> 2020-08-13
+Date: Sun, 20 Jun 2021 16:55:13 +0000
+Message-ID: <127568.c864582560@nixpkgs.nixlore.dev>
+In-Reply-To: <127568@nixpkgs.nixlore.dev>
+References: <127568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127568#issuecomment-864582560
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# Description
-Backport of #127568 to `release-21.05`.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/127582
-base-commit: e46a54b0580d317381df0a2ac17b29d656a5ee8d
+Successfully created backport PR #127582 for `release-21.05`.
