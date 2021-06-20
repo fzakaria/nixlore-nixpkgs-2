@@ -1,50 +1,37 @@
-From: "urlordjames" <urlordjames@gmail.com>
+From: "j0hax" <j0hax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] drogon: add options for optional dependencies
-Date: Sun, 20 Jun 2021 22:13:14 +0000
-Message-ID: <127604.patch.6e44a6772645@nixpkgs.nixlore.dev>
-In-Reply-To: <127604@nixpkgs.nixlore.dev>
-References: <127604@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] element: init at 1.0.0
+Date: Sun, 20 Jun 2021 22:28:29 +0000
+Message-ID: <127605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127604/commits/6e44a67726450fceb43281536cab27b7f3f93b22
-X-GitHub-Login: urlordjames
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127605
+X-GitHub-Login: j0hax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/drogon/default.nix | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/libraries/drogon/default.nix b/pkgs/development/libraries/drogon/default.nix
-index ebb989c94035..1b27c7a2b074 100644
---- a/pkgs/development/libraries/drogon/default.nix
-+++ b/pkgs/development/libraries/drogon/default.nix
-@@ -1,4 +1,11 @@
--{ stdenv, fetchFromGitHub, cmake, jsoncpp, libossp_uuid, zlib, openssl, lib }:
-+{ stdenv, fetchFromGitHub, cmake, jsoncpp, libossp_uuid, zlib, openssl, lib
-+# miscellaneous
-+, brotli, c-ares
-+# databases
-+, sqliteSupport ? true, sqlite
-+, postgresSupport ? false, postgresql
-+, redisSupport ? false, hiredis
-+, mysqlSupport ? false, libmysqlclient, mariadb }:
- 
- stdenv.mkDerivation rec {
-   pname = "drogon";
-@@ -24,7 +31,13 @@ stdenv.mkDerivation rec {
-     libossp_uuid
-     zlib
-     openssl
--  ];
-+    brotli
-+    c-ares
-+  ] ++ lib.optional sqliteSupport sqlite
-+    ++ lib.optional postgresSupport postgresql
-+    ++ lib.optional redisSupport hiredis
-+    # drogon uses mariadb for mysql (see https://github.com/an-tao/drogon/wiki/ENG-02-Installation#Library-Dependencies)
-+    ++ lib.optional mysqlSupport [ libmysqlclient mariadb ];
- 
-   patches = [
-     # this part of the test would normally fail because it attempts to configure a CMake project that uses find_package on itself
+Package a periodic table of elements for the command line, written in Go.
+
+![demo](https://user-images.githubusercontent.com/15387611/115306527-46b6fc00-a168-11eb-9b20-9fd437a7870b.gif)
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127605
+base-commit: b83d45c2d24fcc8a77493a0a69803ad3de2d1c60
