@@ -1,75 +1,35 @@
-From: "tcmal" <tcmal@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscode-extensions.matklad.rust-analyzer broken
-Date: Sun, 20 Jun 2021 16:12:23 +0000
-Message-ID: <127577@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [python-unstable] Extra maestral updates
+Date: Sun, 20 Jun 2021 16:12:27 +0000
+Message-ID: <127578@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127577
-X-GitHub-Login: tcmal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127578
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
+###### Motivation for this change
 
-rust-analyzer extension will not load, due to folder(s) missing from recent builds
+Override is redundant now, homepage has been updated, and `maestral` and `maestral-gui` should ideally be in-sync.
 
-**To Reproduce**
-Steps to reproduce the behavior:
+###### Things done
 
-1. Install VSCode with above extension
-2. Start VSCode
-3. Dev console shows:
-
-```
-Activating extension 'matklad.rust-analyzer' failed: Cannot find module '/nix/store/b005fza53z2qapyjdxgzbn5kgcivk6rd-vscode-extensions/share/vscode/extensions/matklad.rust-analyzer/out/src/main'
-Require stack:
-- /nix/store/gdzyg1lc5rxvm3rghnc3anjip5h5bn2q-vscode-1.57.1/lib/vscode/resources/app/out/vs/loader.js
-- /nix/store/gdzyg1lc5rxvm3rghnc3anjip5h5bn2q-vscode-1.57.1/lib/vscode/resources/app/out/bootstrap-amd.js
-- /nix/store/gdzyg1lc5rxvm3rghnc3anjip5h5bn2q-vscode-1.57.1/lib/vscode/resources/app/out/bootstrap-fork.js.
-$onExtensionActivationError @ mainThreadExtensionService.ts:95
-```
-
-4. Commands, autocomplete, etc, not available
-
-**Expected behavior**
-
-Extension loads and functions normally
-
-**Additional context**
-
-The `out` folder & `src` folder are missing from the package:
-
-```
-$ ls /nix/store/jnd0px3hv51k07w5hr2jz35s1sf1fb0f-vscode-extension-rust-analyzer-2021-06-07/share/vscode/extensions/matklad.rust-analyzer
-icon.png  language-configuration.json  package.json  package-lock.json  ra_syntax_tree.tmGrammar.json  README.md
-```
-
-[Relevant package build](https://hydra.nixos.org/build/145467738). It seems like this is a problem from 2021-06-07 onwards.
-
-**Notify maintainers**
-
-@oxalica
-
-**Metadata**
-
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.43, NixOS, 21.11pre296557.33d42ad7cf2 (Porcupine)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - channels(root): `"nixos-21.11pre296557.33d42ad7cf2, home-manager"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: vscode-extensions.matklad.rust-analyzer
-# a list of nixos modules affected by the problem
-module:
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/127577
+GitHub: https://github.com/NixOS/nixpkgs/pull/127578
+base-commit: 2cf461603881cc240644afec20c5f15e0b0df35a
