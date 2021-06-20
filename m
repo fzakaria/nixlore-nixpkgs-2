@@ -1,15 +1,55 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] idasen: init at 0.7.1
-Date: Sun, 20 Jun 2021 18:02:49 +0000
-Message-ID: <127495.merged.1624212169@nixpkgs.nixlore.dev>
-In-Reply-To: <127495@nixpkgs.nixlore.dev>
-References: <127495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.feedparser: 6.0.2 -> 6.0.6
+Date: Sun, 20 Jun 2021 18:04:07 +0000
+Message-ID: <127515.c864590920@nixpkgs.nixlore.dev>
+In-Reply-To: <127515@nixpkgs.nixlore.dev>
+References: <127515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127515#issuecomment-864590920
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8609cb97bdae4d57a207ba92f44454476b1e062a.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 127515` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package marked as broken and skipped:
+
+- tribler
+
+  1 package failed to build and already failed to build on hydra master:
+
+- home-assistant: log was empty
+
+27 packages built:
+
+- appdaemon
+- calibre
+- canto-curses
+- canto-daemon
+- flexget
+- foxtrotgps
+- gnome-feeds
+- gpodder
+- greg
+- kmymoney
+- octoprint
+- pubs
+- python38Packages.feedparser
+- python38Packages.weboob
+- python38Packages.woob
+- python39Packages.feedparser
+- python39Packages.weboob
+- python39Packages.woob
+- quodlibet
+- quodlibet-full
+- quodlibet-without-gst-plugins
+- quodlibet-xine
+- quodlibet-xine-full
+- rss2email
+- sabnzbd
+- tartube
+- ytcc
