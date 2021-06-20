@@ -1,15 +1,19 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [Backport release-21.05] firefox, firefox-bin: 89.0 -> 89.0.1 [Moderate security fix]
-Date: Sun, 20 Jun 2021 20:15:19 +0000
-Message-ID: <127383.c864606089@nixpkgs.nixlore.dev>
-In-Reply-To: <127383@nixpkgs.nixlore.dev>
-References: <127383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] noisetorch: 0.10.1 -> 0.11.3
+Date: Sun, 20 Jun 2021 20:31:17 +0000
+Message-ID: <127457.c864607980@nixpkgs.nixlore.dev>
+In-Reply-To: <127457@nixpkgs.nixlore.dev>
+References: <127457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127383#issuecomment-864606089
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127457#issuecomment-864607980
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the security fix is for Windows I suggest we wait a couple days to let this hit unstable before merging. Just in case there are any issues.
+@SuperSandro2000 i think the package is broken on non-nixos, since the capabilities aren't set - as i pointed out in the PR description.
+
+Is there are way to set the capabilities at buildtime? Or just set the package for nixos only?
+
+(I probably should have made the PR a draft, but i thought whoever merged the PR would read the comment and then give feedback)
