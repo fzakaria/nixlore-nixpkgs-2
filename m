@@ -1,33 +1,38 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rakudo: 2021.05 -> 2021.06
-Date: Sun, 20 Jun 2021 09:28:46 +0000
-Message-ID: <127525.c864525508@nixpkgs.nixlore.dev>
-In-Reply-To: <127525@nixpkgs.nixlore.dev>
-References: <127525@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python3Packages.pyipma: init at 2.1.5
+Date: Sun, 20 Jun 2021 09:34:42 +0000
+Message-ID: <127541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127525#issuecomment-864525508
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127541
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127525` at c4b95abc run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Python library to retrieve information from Instituto Português do Mar e Atmosfera
 
-  4 packages built successfully:
+https://github.com/dgomes/pyipma
 
-- moarvm
-- nqp
-- rakudo
-- zef
+This is a Home Assistant dependency.
 
---------
+###### Things done
 
-Result of `nixpkgs-review pr 127525` at c4b95abc run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-  4 packages built successfully:
-
-- moarvm
-- nqp
-- rakudo
-- zef
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127541
+base-commit: 3b8bbacf815a28abcf95482308ade6d22b7ee80d
