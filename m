@@ -1,15 +1,27 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.ocamlgraph: 1.8.8 -> 2.0.0
-Date: Sun, 20 Jun 2021 11:13:04 +0000
-Message-ID: <126703.c864537644@nixpkgs.nixlore.dev>
-In-Reply-To: <126703@nixpkgs.nixlore.dev>
-References: <126703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] applications/development: /s/name/pname&version/
+Date: Sun, 20 Jun 2021 12:31:05 +0000
+Message-ID: <126894.rc654928482@nixpkgs.nixlore.dev>
+In-Reply-To: <126894.rc652275454@nixpkgs.nixlore.dev>
+References: <126894@nixpkgs.nixlore.dev> <126894.rc652275454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126703#issuecomment-864537644
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126894#discussion_r654928482
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks Frama-C. Please add `stdlib-shims` to its run-time dependencies.
+> diff --git a/pkgs/development/tools/misc/drush/default.nix b/pkgs/development/tools/misc/drush/default.nix
+> @@ -11,8 +12,10 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  src = fetchurl {
+> -    url    = "https://github.com/drush-ops/drush/archive/6.1.0.tar.gz";
+> +  src = fetchFromGitHub {
+> +    owner = "drush-ops";
+> +    repo  = pname;
+> +    rev = version;
+>      sha256 = "1jgnc4jjyapyn04iczvcz92ic0vq8d1w8xi55ismqyy5cxhqj6bp";
+
+i compiled it successfully with the given sha256sum
