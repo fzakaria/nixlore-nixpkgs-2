@@ -1,15 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] doc: fix link to kodi-19.0 announcement
-Date: Sun, 20 Jun 2021 18:10:30 +0000
-Message-ID: <127587.merged.1624212630@nixpkgs.nixlore.dev>
-In-Reply-To: <127587@nixpkgs.nixlore.dev>
-References: <127587@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_newsflash:_1.4.1_=E2=86=92_1.4.2?=
+Date: Sun, 20 Jun 2021 18:10:47 +0000
+Message-ID: <127557.merged.1624212647@nixpkgs.nixlore.dev>
+In-Reply-To: <127557@nixpkgs.nixlore.dev>
+References: <127557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127587
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127557
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as c40c611ff9e58a73c2cc277a047117d84082ec8d.
+Merged into master as dc54724bd66bacbc0b050b316e9aed6bcec2e43d.
