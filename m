@@ -1,52 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "equirosa" <equirosa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] connman: 1.39 -> 1.40
-Date: Sun, 20 Jun 2021 03:15:23 +0000
-Message-ID: <127422.c864493312@nixpkgs.nixlore.dev>
-In-Reply-To: <127422@nixpkgs.nixlore.dev>
-References: <127422@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lf: 23 -> 24
+Date: Sun, 20 Jun 2021 03:27:46 +0000
+Message-ID: <127521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127422#issuecomment-864493312
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127521
+X-GitHub-Login: equirosa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127422` at 55c5775d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
 
-  7 packages built successfully:
+New release: https://github.com/gokcehan/lf/releases/tag/r24
 
-- connman
-- connman-gtk
-- connman-ncurses
-- connmanFull
-- connmanMinimal
-- connman_dmenu
-- nixos-install-tools
+###### Things done
 
---------
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Result of `nixpkgs-review pr 127422` at 55c5775d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  7 packages built successfully:
-
-- connman
-- connman-gtk
-- connman-ncurses
-- connmanFull
-- connmanMinimal
-- connman_dmenu
-- nixos-install-tools
-
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/networking/connman/connman.nix:169:5:
-```
-    |
-169 |     license = licenses.gpl2;
-    |     ^
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127521
+base-commit: f2122ea5815648effdd97157c7bf4e9a1a6dbb34
