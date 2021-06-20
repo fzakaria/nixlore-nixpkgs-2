@@ -1,33 +1,42 @@
-From: "figsoda" <figsoda@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stylua: 0.9.1 -> 0.9.2
-Date: Sun, 20 Jun 2021 15:09:34 +0000
-Message-ID: <127570@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stylua: 0.9.1 -> 0.9.2
+Date: Sun, 20 Jun 2021 15:09:35 +0000
+Message-ID: <127570.patch.6af79e120e4e@nixpkgs.nixlore.dev>
+In-Reply-To: <127570@nixpkgs.nixlore.dev>
+References: <127570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127570/commits/6af79e120e4e135c1919e2ab54fa89e68cf0a1d5
 X-GitHub-Login: figsoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127570
-base-commit: 3860c2aab1c522755796ddef36befef61f305e34
+ pkgs/development/tools/stylua/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/stylua/default.nix b/pkgs/development/tools/stylua/default.nix
+index 117ac7ba00a3..48250297e496 100644
+--- a/pkgs/development/tools/stylua/default.nix
++++ b/pkgs/development/tools/stylua/default.nix
+@@ -8,16 +8,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "stylua";
+-  version = "0.9.1";
++  version = "0.9.2";
+ 
+   src = fetchFromGitHub {
+     owner = "johnnymorganz";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "1p6k5al8vvafz2w4z27jnyw8w2cp316h70dlx40ir4c3lk511n2j";
++    sha256 = "0idx4664p9ggv8p2pwgpch42li9ksiilszpwva19y4fa5xrmcyr2";
+   };
+ 
+-  cargoSha256 = "0ssfny11pv2b4zz7lh28cv603slp54pbcgj18y9k7b6jjajrz67q";
++  cargoSha256 = "1hc7zvrfiiijk4wr6i5jk6k32nz0lf64gqin3n8b8x5pp9d8fcfk";
+ 
+   cargoBuildFlags = lib.optionals lua52Support [ "--features" "lua52" ]
+     ++ lib.optionals luauSupport [ "--features" "luau" ];
