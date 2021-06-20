@@ -1,61 +1,38 @@
-From: "Johannes Arnold" <johannes.arnold@stud.uni-hannover.de>
+From: "vincentbernat" <vincentbernat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element: init at 1.0.0
-Date: Sun, 20 Jun 2021 22:28:30 +0000
-Message-ID: <127605.patch.0d635e26463c@nixpkgs.nixlore.dev>
-In-Reply-To: <127605@nixpkgs.nixlore.dev>
-References: <127605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nginx: allow overriding SSL trusted certificates when using ACME
+Date: Sun, 20 Jun 2021 22:33:47 +0000
+Message-ID: <127606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127605/commits/0d635e26463ce795df179a0c835ff86e410599d4
-X-GitHub-Login: j0hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127606
+X-GitHub-Login: vincentbernat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/chemistry/element/default.nix     | 22 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 24 insertions(+)
- create mode 100644 pkgs/applications/science/chemistry/element/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/science/chemistry/element/default.nix b/pkgs/applications/science/chemistry/element/default.nix
-new file mode 100644
-index 000000000000..812272e2fb9b
---- /dev/null
-+++ b/pkgs/applications/science/chemistry/element/default.nix
-@@ -0,0 +1,22 @@
-+{ lib, buildGoModule, fetchFromGitHub }:
-+
-+buildGoModule rec {
-+  pname = "element";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "gennaro-tedesco";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "gjdcNvYNnxb6hOE/MQjTezZeYGBWTr4E8/Pt8YQv3lY=";
-+  };
-+
-+  vendorSha256 = "A4g2rQTaYrA4/0rqldUv7iuibzNINEvx9StUnaN2/Yg=";
-+
-+  meta = with lib; {
-+    description = "The periodic table on the command line";
-+    homepage = "https://github.com/gennaro-tedesco/element";
-+    license = licenses.asl20;
-+    maintainers = [ maintainers.j0hax ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1213a05d66c1..28ea920346f5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2562,6 +2562,8 @@ in
- 
-   electron-mail = callPackage ../applications/networking/mailreaders/electron-mail { };
- 
-+  element = callPackage ../applications/science/chemistry/element { };
-+
-   element-desktop = callPackage ../applications/networking/instant-messengers/element/element-desktop.nix { };
- 
-   element-web = callPackage ../applications/networking/instant-messengers/element/element-web.nix {
+Some ACME providers (like Buypass) are using a different certificate
+to sign OCSP responses than for server certificates. Therefore,
+sslTrustedCertificate should be provided by the user and we need to
+allow that.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127606
+base-commit: dc650b1baeba683b741e913348cda507241eab2f
