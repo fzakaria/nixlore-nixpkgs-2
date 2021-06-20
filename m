@@ -1,20 +1,27 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "yisraeldov" <yisraeldov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/snapraid: init
-Date: Sun, 20 Jun 2021 15:02:20 +0000
-Message-ID: <127245.c864567746@nixpkgs.nixlore.dev>
-In-Reply-To: <127245@nixpkgs.nixlore.dev>
-References: <127245@nixpkgs.nixlore.dev>
+Subject: Re: activitywatch
+Date: Sun, 20 Jun 2021 15:14:48 +0000
+Message-ID: <127533.c864569546@nixpkgs.nixlore.dev>
+In-Reply-To: <127533@nixpkgs.nixlore.dev>
+References: <127533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127245#issuecomment-864567746
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127533#issuecomment-864569546
+X-GitHub-Login: yisraeldov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @lunik1 first of all, thanks for your effort brining this module upstream! I will try to look into your module this evening but it sure looks promising!
+Thanks, Why wouldn't it be allowed into nxpkgs ?
 
-Regarding Parity and Content Files, Snapraid gives some insight in the FAQ (https://www.snapraid.it/faq#fcontent), it might be a good idea to reflect this info in the module description (e.g. that the parity file will be as big as the largest disk in your array and that the content files can reside on multiple places (not only the parity disk) to provide redundancy of the information.
-We could even think of setting the contentFiles by default to reside on all raid disks plus /var/ or something, just like you write in the example.
 
-Anyway this is not mandatory for this PR to be merged, just would be a cool addition
+
+On Sun, 2021-06-20 at 07:12 -0700, legendofmiracles wrote:
+> Jtojnar has written a aw derivation before, you can find it here:
+> https://github.com/jtojnar/nixfiles/blob/master/pkgs/activitywatch/default.nix
+> .
+> This should only serve as a reference point for others, since it
+> wouldn't be allowed in nixpkgs and I don't want to put any pressure
+> on jtojnar to submit a aw package.
+> 
+>
