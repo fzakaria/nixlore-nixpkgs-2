@@ -1,25 +1,17 @@
-From: "anderslundstedt" <anderslundstedt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spotifyd: generate TOML config via formats
-Date: Sun, 20 Jun 2021 10:23:29 +0000
-Message-ID: <126247.c864531782@nixpkgs.nixlore.dev>
-In-Reply-To: <126247@nixpkgs.nixlore.dev>
-References: <126247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/security/wrappers: make well-typed
+Date: Sun, 20 Jun 2021 10:25:56 +0000
+Message-ID: <126289.c864532035@nixpkgs.nixlore.dev>
+In-Reply-To: <126289@nixpkgs.nixlore.dev>
+References: <126289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126247#issuecomment-864531782
-X-GitHub-Login: anderslundstedt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126289#issuecomment-864532035
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With nothing but `services.spotifyd.enable = true`, I get:
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```
-...
-building Nix...
-building the system configuration...
-error:
-Failed assertions:
-- Using the stringly typed .config attribute is discouraged. Use the TOML typed .settings attribute instead.
-(use '--show-trace' to show detailed location information)
-```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/550
