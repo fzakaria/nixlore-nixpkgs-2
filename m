@@ -1,20 +1,27 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/desktop-manager/none: add option to run XDG autostart files
-Date: Sun, 20 Jun 2021 12:45:21 +0000
-Message-ID: <127367.c864548957@nixpkgs.nixlore.dev>
-In-Reply-To: <127367@nixpkgs.nixlore.dev>
-References: <127367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] texlive.combine: improve creation of language files
+Date: Sun, 20 Jun 2021 12:47:52 +0000
+Message-ID: <127489.rc654930624@nixpkgs.nixlore.dev>
+In-Reply-To: <127489.rc654840063@nixpkgs.nixlore.dev>
+References: <127489@nixpkgs.nixlore.dev> <127489.rc654840063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127367#issuecomment-864548957
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127489#discussion_r654930624
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127367` at abcf5bf5 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
+> @@ -122,22 +122,21 @@ in (buildEnv {
+> [...]
+>      (
+>        cd ./share/texmf/tex/generic/config/
+>        for fname in language.dat language.def; do
+>          [ -e $fname ] || continue;
+>          cnfOrig="$(realpath ./$fname)"
+>          rm ./$fname
+> -        cat "$cnfOrig" | sed -n -f '${script}' > ./$fname
+> +        cat "$cnfOrig" | sed -n ${sedExprs} > ./$fname
 
-  2 packages built successfully:
-
-- nixos-install-tools
-- tests.trivial
+I rewrote the entire PR to use `hyphens{.lua}.sed`. It's a smaller change now.
