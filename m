@@ -1,15 +1,15 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "stale" <stale@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-slicer: 2.2.54.2 -> 2.3.55.2
-Date: Sat, 12 Jun 2021 14:31:18 +0000
-Message-ID: <103769.c860061381@nixpkgs.nixlore.dev>
-In-Reply-To: <103769@nixpkgs.nixlore.dev>
-References: <103769@nixpkgs.nixlore.dev>
+Subject: Re: Fingerprint support for Lenovo P50 was reverted
+Date: Sun, 20 Jun 2021 12:15:38 +0000
+Message-ID: <103739.c864545121@nixpkgs.nixlore.dev>
+In-Reply-To: <103739@nixpkgs.nixlore.dev>
+References: <103739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103769#issuecomment-860061381
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103739#issuecomment-864545121
+X-GitHub-Login: stale
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@baracoder @lovesegfault rejoice! https://github.com/NixOS/nixpkgs/pull/126671/files
+I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
