@@ -1,15 +1,18 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "kfl" <kfl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ticker: 4.0.3 -> 4.2.0
-Date: Sun, 20 Jun 2021 14:53:22 +0000
-Message-ID: <127567.merged.1624200802@nixpkgs.nixlore.dev>
-In-Reply-To: <127567@nixpkgs.nixlore.dev>
-References: <127567@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosml: dontPatchElf = true
+Date: Sun, 20 Jun 2021 15:00:23 +0000
+Message-ID: <127565.c864567478@nixpkgs.nixlore.dev>
+In-Reply-To: <127565@nixpkgs.nixlore.dev>
+References: <127565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127567
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127565#issuecomment-864567478
+X-GitHub-Login: kfl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3860c2aab1c522755796ddef36befef61f305e34.
+A small clarification to the "Without this fix, MosML cannot dynamically load its own libraries
+(most notably the "Unix" module)." part.
+
+Moscow ML uses `RPATH`/`RUNPATH` to find the dynamically loaded C extensions. For the Basic Library modules this is the `IntInf`, `Socket` and `Unix` modules.
