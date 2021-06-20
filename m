@@ -1,27 +1,27 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] texlive.combine: improve creation of language files
-Date: Sun, 20 Jun 2021 09:59:59 +0000
-Message-ID: <127489.rc654909795@nixpkgs.nixlore.dev>
-In-Reply-To: <127489.rc654840063@nixpkgs.nixlore.dev>
-References: <127489@nixpkgs.nixlore.dev> <127489.rc654840063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] blender: Switch to OpenColorIO 2.x
+Date: Sun, 20 Jun 2021 10:00:07 +0000
+Message-ID: <127522.rc654909830@nixpkgs.nixlore.dev>
+In-Reply-To: <127522.rc654890522@nixpkgs.nixlore.dev>
+References: <127522@nixpkgs.nixlore.dev> <127522.rc654890522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127489#discussion_r654909795
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127522#discussion_r654909830
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-> @@ -122,22 +122,21 @@ in (buildEnv {
+> diff --git a/pkgs/development/libraries/pystring/default.nix b/pkgs/development/libraries/pystring/default.nix
+> @@ -0,0 +1,30 @@
 > [...]
->      (
->        cd ./share/texmf/tex/generic/config/
->        for fname in language.dat language.def; do
->          [ -e $fname ] || continue;
->          cnfOrig="$(realpath ./$fname)"
->          rm ./$fname
-> -        cat "$cnfOrig" | sed -n -f '${script}' > ./$fname
-> +        cat "$cnfOrig" | sed -n ${sedExprs} > ./$fname
+> +    repo = "pystring";
+> +    rev = "v${version}";
+> +    sha256 = "1w31pjiyshqgk6zd6m3ab3xfgb0ribi77r6fwrry2aw8w1adjknf";
+> +  };
+> +
+> +  nativeBuildInputs = [ libtool ];
+> +
+> +  patches = [ ./makefile.patch ];
 
-...and `buildEnv` does not take `passAsFile` as argument. So we *must* use an extra derivation, containing either `hyphens{.lua}.sed` or the actual config files. I am partial to the latter (and `runCommand` does support `passAsFile`, so no issues there). In fact, it even generalises better if we also create `fmtutil.cnf`.
+Dated 2020-11-20, where does it come from? Please use `fetchpatch` where possible
