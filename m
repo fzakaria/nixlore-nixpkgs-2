@@ -1,20 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.enturclient: init at 0.2.1
-Date: Sun, 20 Jun 2021 09:22:07 +0000
-Message-ID: <127539.c864524755@nixpkgs.nixlore.dev>
-In-Reply-To: <127539@nixpkgs.nixlore.dev>
-References: <127539@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] nixos-rebuild: fix --use-remote-sudo
+Date: Sun, 20 Jun 2021 09:23:25 +0000
+Message-ID: <127540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127539#issuecomment-864524755
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127540
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127539` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+# Description
+Backport of #127284 to `release-21.05`.
 
-  2 packages built:
-
-- python38Packages.enturclient
-- python39Packages.enturclient
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127540
+base-commit: e3c88e2a946e1807da6be9086ab2b23bf79ddc74
