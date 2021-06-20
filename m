@@ -1,15 +1,20 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: fix --use-remote-sudo
-Date: Sun, 20 Jun 2021 09:19:29 +0000
-Message-ID: <127284.merged.1624180769@nixpkgs.nixlore.dev>
-In-Reply-To: <127284@nixpkgs.nixlore.dev>
-References: <127284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.enturclient: init at 0.2.1
+Date: Sun, 20 Jun 2021 09:22:07 +0000
+Message-ID: <127539.c864524755@nixpkgs.nixlore.dev>
+In-Reply-To: <127539@nixpkgs.nixlore.dev>
+References: <127539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127284
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127539#issuecomment-864524755
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3b8bbacf815a28abcf95482308ade6d22b7ee80d.
+Result of `nixpkgs-review pr 127539` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- python38Packages.enturclient
+- python39Packages.enturclient
