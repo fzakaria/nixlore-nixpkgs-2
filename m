@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pingiun" <pingiun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/security/wrappers: make well-typed
-Date: Sun, 20 Jun 2021 10:25:56 +0000
-Message-ID: <126289.c864532035@nixpkgs.nixlore.dev>
-In-Reply-To: <126289@nixpkgs.nixlore.dev>
-References: <126289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.python-telegram-bot: 13.5 -> 13.6
+Date: Sun, 20 Jun 2021 13:10:44 +0000
+Message-ID: <126258.c864552701@nixpkgs.nixlore.dev>
+In-Reply-To: <126258@nixpkgs.nixlore.dev>
+References: <126258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126289#issuecomment-864532035
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126258#issuecomment-864552701
+X-GitHub-Login: pingiun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/550
+Why was this closed? I would like to see this change in master
