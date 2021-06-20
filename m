@@ -1,21 +1,33 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] pythonPackages.certifi: does not support python2
-Date: Sun, 20 Jun 2021 16:40:27 +0000
-Message-ID: <127563.c864580750@nixpkgs.nixlore.dev>
-In-Reply-To: <127563@nixpkgs.nixlore.dev>
-References: <127563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tuigreet: 0.2.0 -> 0.4.0
+Date: Sun, 20 Jun 2021 16:47:46 +0000
+Message-ID: <127581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127563#issuecomment-864580750
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127581
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixops-committers This effectively prevents nixops from being built on 21.05.
+###### Motivation for this change
 
-```
-❯ nom-build -A nixops
-error: certifi-2021.05.30 not supported for interpreter python2.7
-(use '--show-trace' to show detailed location information)
-```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127581
+base-commit: 7a7020442ca0fe48d30e91a4d55a7ed6ffa197e7
