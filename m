@@ -1,36 +1,25 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hash-identifier: init at 1.2
-Date: Sun, 20 Jun 2021 17:14:01 +0000
-Message-ID: <127490.rc654963819@nixpkgs.nixlore.dev>
-In-Reply-To: <127490.rc654851197@nixpkgs.nixlore.dev>
-References: <127490@nixpkgs.nixlore.dev> <127490.rc654851197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] use sqlalchemy 1.3.x for mautrix-telegram
+Date: Sun, 20 Jun 2021 17:16:28 +0000
+Message-ID: <127486.rc654964090@nixpkgs.nixlore.dev>
+In-Reply-To: <127486.rc654958566@nixpkgs.nixlore.dev>
+References: <127486@nixpkgs.nixlore.dev> <127486.rc654958566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127490#discussion_r654963819
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127486#discussion_r654964090
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/hash-identifier/default.nix b/pkgs/tools/security/hash-identifier/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  dontBuild = true;
-> +  doCheck = false;
-> +
-> +  installPhase = ''
-> +    mkdir -p ${placeholder "out"}/bin
-> +    cp hash-id.py ${placeholder "out"}/bin/hash-identifier
-> +    chmod +x ${placeholder "out"}/bin/hash-identifier
-> +  '';
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -8121,7 +8121,9 @@ in {
+>  
+>    spyder-kernels_0_5 = callPackage ../development/python-modules/spyder-kernels/0.x.nix { };
+>  
+> -  sqlalchemy = callPackage ../development/python-modules/sqlalchemy { };
+> +  sqlalchemy_1_3 = callPackage ../development/python-modules/sqlalchemy/1.3.nix { };
+> +  sqlalchemy_1_4 = callPackage ../development/python-modules/sqlalchemy/1.4.nix { };
+> +  sqlalchemy = self.sqlalchemy_1_4;
 
-probably want :
-
-```
-installPhase = ''
-  patchShebangs --host ./hash-id.py
-  mv ./hash-id.py hash-identifier
-  install -m755 -t $out/bin hash-identifier
-```
-
-One concern I have though about renaming the script is, is that expected behavior?
+`sqlalchemy/default.nix` doesn't exist anymore, so this would break evaluation.
