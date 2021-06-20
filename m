@@ -1,27 +1,24 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocamlPackages.ocamlgraph: 1.8.8 -> 2.0.0
-Date: Sat, 19 Jun 2021 21:16:37 +0000
-Message-ID: <126703.rc654841155@nixpkgs.nixlore.dev>
-In-Reply-To: <126703.rc654837185@nixpkgs.nixlore.dev>
-References: <126703@nixpkgs.nixlore.dev> <126703.rc654837185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.skytemple-dtef: 1.1.3 -> 1.1.4
+Date: Sun, 20 Jun 2021 00:29:07 +0000
+Message-ID: <126649.c864480758@nixpkgs.nixlore.dev>
+In-Reply-To: <126649@nixpkgs.nixlore.dev>
+References: <126649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126703#discussion_r654841155
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126649#issuecomment-864480758
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ocaml-modules/ocamlgraph/default.nix b/pkgs/development/ocaml-modules/ocamlgraph/default.nix
-> @@ -1,39 +1,25 @@
-> [...]
-> -}:
-> +{ lib, fetchurl, buildDunePackage, stdlib-shims }:
->  
-> -stdenv.mkDerivation rec {
-> +buildDunePackage rec {
->    pname = "ocamlgraph";
-> -  version = "1.8.8";
-> +  version = "2.0.0";
+Result of `nixpkgs-review pr 126649` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Done
+  1 package marked as broken and skipped:
+
+- skytemple
+
+  2 packages failed to build:
+
+- python38Packages.skytemple-dtef
+- python39Packages.skytemple-dtef
