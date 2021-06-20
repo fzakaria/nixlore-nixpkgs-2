@@ -1,34 +1,31 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: fix link to kodi-19.0 announcement
-Date: Sun, 20 Jun 2021 17:41:48 +0000
-Message-ID: <127585@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: fix link to kodi-19.0 announcement
+Date: Sun, 20 Jun 2021 17:41:49 +0000
+Message-ID: <127585.patch.14c8246c0c69@nixpkgs.nixlore.dev>
+In-Reply-To: <127585@nixpkgs.nixlore.dev>
+References: <127585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127585/commits/14c8246c0c69e3cf48d332ede319238ec36247ed
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Broken links are bad.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127585
-base-commit: d3142ac05d072e3d8265d68507b129997ba46c53
+ nixos/doc/manual/release-notes/rl-2105.xml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
+index 54abbb6e38e4..a93fdd67fe9a 100644
+--- a/nixos/doc/manual/release-notes/rl-2105.xml
++++ b/nixos/doc/manual/release-notes/rl-2105.xml
+@@ -853,7 +853,7 @@ environment.systemPackages = [
+    <listitem>
+     <para>
+      <link xlink:href="https://kodi.tv/">Kodi</link> has been updated to version 19.1 "Matrix". See
+-     the <link xlink:href="https://kodi.tv/article/kodi-190-matrix-release">announcement</link> for
++     the <link xlink:href="https://kodi.tv/article/kodi-19-0-matrix-release">announcement</link> for
+      further details.
+     </para>
+    </listitem>
