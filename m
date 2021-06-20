@@ -1,51 +1,34 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "beezow" <beezow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: npmPackage.graphql-request
-Date: Sun, 20 Jun 2021 04:04:32 +0000
-Message-ID: <127523@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] emuflight-configurator: init at 0.3.5
+Date: Sun, 20 Jun 2021 04:22:01 +0000
+Message-ID: <127524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127523
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127524
+X-GitHub-Login: beezow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-[`graphql-request`](https://github.com/prisma-labs/graphql-request) is a "minimal GraphQL client supporting Node and browsers for scripts or simple apps". More and more services are offering GraphQL in tandem or replacing REST. Escaping characters and variable interpolation for Bash+cURL+JSON+GraphQL can be unintuitive, and I think `node` scripts could be a lot easier.
+###### Motivation for this change
+Added new package, emuflight configurator. https://github.com/emuflight/EmuConfigurator.
 
-An example from their docs (including hypothetical shebang and minor modifications)
+###### Things done
 
-```javascript
-#! /usr/bin/env nix-shell
-/*
-#! nix-shell -i node -p nodejs npmPackage.graphql-request
-*/
-
-const { request, gql } = require("graphql-request")
-
-const query = gql`
-  {
-    Movie(title: "Inception") {
-      releaseDate
-      actors {
-        name
-      }
-    }
-  }
-`
-
-request("https://api.graph.cool/simple/v1/movies", query)
-  .then((data) => console.log(data))
-```
-
-This could just be ran in scripts which I would find helpful. Currently, it seems the easiest way for me to do this involves actually running `npm install` with a full `package.json` with a single dependency.
-
-**Metadata**
-
-* homepage URL: https://github.com/prisma-labs/graphql-request
-* source URL: https://github.com/prisma-labs/graphql-request
-* license: MIT
-* platforms: Any that are Node-compatible (mostly only supports LTS)
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/127523
+GitHub: https://github.com/NixOS/nixpkgs/pull/127524
+base-commit: e85693afde878bb440fb11d4d9b145f7d93e29f1
