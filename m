@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exoscale-cli: 1.32.1 -> 1.32.2
-Date: Sun, 20 Jun 2021 19:19:31 +0000
-Message-ID: <127441.merged.1624216771@nixpkgs.nixlore.dev>
-In-Reply-To: <127441@nixpkgs.nixlore.dev>
-References: <127441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapraid: init
+Date: Sun, 20 Jun 2021 19:23:18 +0000
+Message-ID: <127245.c864600369@nixpkgs.nixlore.dev>
+In-Reply-To: <127245@nixpkgs.nixlore.dev>
+References: <127245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127441
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127245#issuecomment-864600369
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 10ae47c37984393353c478d95f4796e30888ba22.
+I tried to describe options in a way that would make sense if you were already familiar with SnapRAID and were just looking for the equivalent Nix option. I can see how it would make sense to at least point in the direction of the relevant parts of the SnapRAID docs, though.
