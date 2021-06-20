@@ -1,21 +1,15 @@
-From: "ThibautMarty" <ThibautMarty@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/matomo: point path.geoip2 outside of the nix store.
-Date: Wed, 16 Jun 2021 17:50:18 +0000
-Message-ID: <100617.r685474579@nixpkgs.nixlore.dev>
-In-Reply-To: <100617@nixpkgs.nixlore.dev>
-References: <100617@nixpkgs.nixlore.dev>
+Subject: Re: broadcom-wl-dkms: Doesn't compile with kernel >= 5.9
+Date: Sun, 20 Jun 2021 22:29:50 +0000
+Message-ID: <101040.closed.1624228190@nixpkgs.nixlore.dev>
+In-Reply-To: <101040@nixpkgs.nixlore.dev>
+References: <101040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/100617#pullrequestreview-685474579
-X-GitHub-Login: ThibautMarty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/101040
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-This is needed when setting up geolocation from the UI, but also if one downloads GeoIP2 databases in `/var/lib/matomo/misc` (I do that with a custom systemd service but #121145 can certainly work too now).
-
-Reviewed-by: ThibautMarty <ThibautMarty@users.noreply.github.com>
+Closed.
