@@ -1,34 +1,35 @@
-From: "beezow" <beezow@users.noreply.github.com>
+From: "beezow" <zbeezow@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] emuflight-configurator: init at 0.3.5
-Date: Sun, 20 Jun 2021 04:22:01 +0000
-Message-ID: <127524@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] maintainers: add beezow
+Date: Sun, 20 Jun 2021 04:22:02 +0000
+Message-ID: <127524.patch.cf1088a14783@nixpkgs.nixlore.dev>
+In-Reply-To: <127524@nixpkgs.nixlore.dev>
+References: <127524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127524
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127524/commits/cf1088a147833501c2e274b39fdbaa8dd6d4de88
 X-GitHub-Login: beezow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Added new package, emuflight configurator. https://github.com/emuflight/EmuConfigurator.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127524
-base-commit: e85693afde878bb440fb11d4d9b145f7d93e29f1
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 8e18d02698e9..96ba6e303287 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1202,6 +1202,12 @@
+     github = "beardhatcode";
+     githubId = 662538;
+   };
++  beezow = {
++    name = "beezow";
++    email = "zbeezow@gmail.com";
++    github = "beezow";
++    githubId = 42082156;
++  };
+   bendlas = {
+     email = "herwig@bendlas.net";
+     github = "bendlas";
