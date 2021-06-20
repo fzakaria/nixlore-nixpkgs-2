@@ -1,126 +1,69 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "[Backport release-21.05] linkerd: 2020-05-01 -> edge-21.6.2 (#127154)"
-Date: Sun, 20 Jun 2021 11:53:28 +0000
-Message-ID: <127553.patch.08dfd67b79da@nixpkgs.nixlore.dev>
-In-Reply-To: <127553@nixpkgs.nixlore.dev>
-References: <127553@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/babeld: update hardening
+Date: Sun, 20 Jun 2021 11:54:42 +0000
+Message-ID: <127554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127553/commits/08dfd67b79da1ad18817fe3713d6cdd3c3b2f682
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127554
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 60e4d510c23802bfb85bbbcdb132676b336a6303.
----
- .../networking/cluster/linkerd/default.nix    | 79 +++++--------------
- pkgs/top-level/all-packages.nix               |  4 +-
- 2 files changed, 21 insertions(+), 62 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/cluster/linkerd/default.nix b/pkgs/applications/networking/cluster/linkerd/default.nix
-index 07c042bc9c0c..0dd6363d07e3 100644
---- a/pkgs/applications/networking/cluster/linkerd/default.nix
-+++ b/pkgs/applications/networking/cluster/linkerd/default.nix
-@@ -1,66 +1,27 @@
--{ lib, fetchFromGitHub, buildGoModule, installShellFiles }:
-+{ lib, fetchFromGitHub, buildGoModule }:
- 
--let generic = { channel, version, sha256, vendorSha256 }:
--  buildGoModule rec {
--    pname = "linkerd-${channel}";
--    inherit version vendorSha256;
-+buildGoModule {
-+  pname = "linkerd-unstable";
-+  version = "2020-05-01";
- 
--    src = fetchFromGitHub {
--      owner = "linkerd";
--      repo = "linkerd2";
--      rev = "${channel}-${version}";
--      inherit sha256;
--    };
--
--    subPackages = [ "cli" ];
--    runVend = true;
--
--    preBuild = ''
--      buildFlagsArray+=(
--        "-tags=prod"
--        "-ldflags=-s -w -X github.com/linkerd/linkerd2/pkg/version.Version=${src.rev}"
--      )
--      env GOFLAGS="" go generate ./pkg/charts/static
--      env GOFLAGS="" go generate ./jaeger/static
--      env GOFLAGS="" go generate ./multicluster/static
--      env GOFLAGS="" go generate ./viz/static
--    '';
-+  src = fetchFromGitHub {
-+    owner = "linkerd";
-+    repo = "linkerd2";
-+    rev = "9e9f3bb1e2aeab8cf20f98f5cad159bbb6f24883";
-+    sha256 = "1pvj31wz1klwhcqga1m8kixdqsxwmppp9ix6r3wpp4dwfig45fm0";
-+  };
- 
--    nativeBuildInputs = [ installShellFiles ];
-+  vendorSha256 = "0vls58ld50jca5yn73kvg3lx4z83cc7skky54a90pkbj737y58pz";
- 
--    postInstall = ''
--      mv $out/bin/cli $out/bin/linkerd
--      installShellCompletion --cmd linkerd \
--        --bash <($out/bin/linkerd completion bash) \
--        --zsh <($out/bin/linkerd completion zsh) \
--        --fish <($out/bin/linkerd completion fish)
--    '';
-+  doCheck = false;
- 
--    doInstallCheck = true;
--    installCheckPhase = ''
--      $out/bin/linkerd version --client | grep ${src.rev} > /dev/null
--    '';
-+  subPackages = [ "cli/cmd" ];
- 
--    meta = with lib; {
--      description = "A simple Kubernetes service mesh that improves security, observability and reliability";
--      downloadPage = "https://github.com/linkerd/linkerd2/";
--      homepage = "https://linkerd.io/";
--      license = licenses.asl20;
--      maintainers = with maintainers; [ Gonzih bryanasdev000 superherointj ];
--    };
-+  meta = with lib; {
-+    description = "A service mesh for Kubernetes and beyond";
-+    homepage = "https://linkerd.io/";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ Gonzih ];
-+    broken = true;
-   };
--in
--  {
--    stable = generic {
--      channel = "stable";
--      version = "2.10.2";
--      sha256 = "sha256-dOD0S4FJ2lXE+1VZooi8tKvC8ndGEHAxmAvSqoWI/m0=";
--      vendorSha256 = "sha256-Qb0FZOvKL9GgncfUl538PynkYbm3V8Q6lUpApUoIp5s=";
--    };
--    edge = generic {
--      channel = "edge";
--      version = "21.6.2";
--      sha256 = "sha256-kgdKH+cIYRg5A3+wrJJ7jcY6Xl206EwBYa37PT3xn1k";
--      vendorSha256 = "sha256-QVLg1ZRsNQPM4lERVHpZLbd+I32JZ1pbGNSGIVTbseg=";
--    };
--  }
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index db116204e9e9..0f3071146111 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24633,9 +24633,7 @@ in
- 
-   fluxcd = callPackage ../applications/networking/cluster/fluxcd { };
- 
--  linkerd_stable = (callPackage ../applications/networking/cluster/linkerd { }).stable;
--  linkerd_edge = (callPackage ../applications/networking/cluster/linkerd { }).edge;
--  linkerd = linkerd_edge;
-+  linkerd = callPackage ../applications/networking/cluster/linkerd { };
- 
-   kile-wl = callPackage ../applications/misc/kile-wl { };
- 
+Update the hardening of babeld.
+
+### Before
+```
+  NAME                                                        DESCRIPTION                                                                                         EXPOSURE
+✗ PrivateNetwork=                                             Service has access to the host's network                                                                 0.5
+✗ RestrictAddressFamilies=~AF_(INET|INET6)                    Service may allocate Internet sockets                                                                    0.3
+✗ CapabilityBoundingSet=~CAP_NET_ADMIN                        Service has network configuration privileges                                                             0.2
+✗ DeviceAllow=                                                Service has a device ACL with some special devices                                                       0.1
+✗ IPAddressDeny=                                              Service defines IP address allow list with non-localhost entries                                         0.1
+✗ PrivateUsers=                                               Service has access to other users                                                                        0.2
+✗ ProtectProc=                                                Service has full access to process tree (/proc hidepid=)                                                 0.2
+✗ SystemCallFilter=~@privileged                               System call allow list defined for service, and @privileged is included (e.g. chown is allowed)          0.2
+✗ SystemCallFilter=~@resources                                System call allow list defined for service, and @resources is included (e.g. ioprio_set is allowed)      0.2
+✗ AmbientCapabilities=                                        Service process receives ambient capabilities                                                            0.1
+✗ RestrictAddressFamilies=~AF_NETLINK                         Service may allocate netlink sockets                                                                     0.1
+✗ RootDirectory=/RootImage=                                   Service runs within the host's root directory                                                            0.1
+✗ ProcSubset=                                                 Service has full access to non-process /proc files (/proc subset=)                                       0.1
+
+→ Overall exposure level for babeld.service: 1.9 OK :-)
+```
+### After
+```
+  NAME                                                        DESCRIPTION                                                                    EXPOSURE
+✗ PrivateNetwork=                                             Service has access to the host's network                                            0.5
+✗ RestrictAddressFamilies=~AF_(INET|INET6)                    Service may allocate Internet sockets                                               0.3
+✗ CapabilityBoundingSet=~CAP_NET_ADMIN                        Service has network configuration privileges                                        0.2
+✗ DeviceAllow=                                                Service has a device ACL with some special devices                                  0.1
+✗ IPAddressDeny=                                              Service defines IP address allow list with non-localhost entries                    0.1
+✗ PrivateUsers=                                               Service has access to other users                                                   0.2
+✗ AmbientCapabilities=                                        Service process receives ambient capabilities                                       0.1
+✗ RestrictAddressFamilies=~AF_NETLINK                         Service may allocate netlink sockets                                                0.1
+✗ RootDirectory=/RootImage=                                   Service runs within the host's root directory                                       0.1
+
+→ Overall exposure level for babeld.service: 1.4 OK :-)
+```
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127554
+base-commit: 34e5bf44fb04c6bb524e1af77c190cd810afb1cf
