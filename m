@@ -1,31 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sun, 20 Jun 2021 12:42:37 +0000
-Message-ID: <127559.patch.d01388bf40d8@nixpkgs.nixlore.dev>
-In-Reply-To: <127559@nixpkgs.nixlore.dev>
-References: <127559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.pybind11: improve expression
+Date: Sun, 20 Jun 2021 13:16:34 +0000
+Message-ID: <127560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127559/commits/d01388bf40d81f037236ed423e0f35b5f05880de
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127560
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 62684b3c0ba3..509bb5343fca 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -202,7 +202,7 @@
-     "eafm" = ps: with ps; [ aioeafm ];
-     "ebox" = ps: with ps; [ ]; # missing inputs: pyebox
-     "ebusd" = ps: with ps; [ ]; # missing inputs: ebusdpy
--    "ecoal_boiler" = ps: with ps; [ ]; # missing inputs: ecoaliface
-+    "ecoal_boiler" = ps: with ps; [ ecoaliface ];
-     "ecobee" = ps: with ps; [ python-ecobee-api ];
-     "econet" = ps: with ps; [ pyeconet ];
-     "ecovacs" = ps: with ps; [ ]; # missing inputs: sucks
+###### Motivation for this change
+We shouldn't build and install the package in preFixup.
+And the tests weren't actually running before this I think.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127560
+base-commit: ddf599f143902b3554ecade4ad7507af394abc4f
