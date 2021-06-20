@@ -1,23 +1,19 @@
-From: "juliosueiras" <juliosueiras@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: UE5 (Unreal Engine 5 Game Engine)
-Date: Sat, 19 Jun 2021 18:48:42 +0000
-Message-ID: <124963.c864448789@nixpkgs.nixlore.dev>
-In-Reply-To: <124963@nixpkgs.nixlore.dev>
-References: <124963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mediawiki: 1.35.2 -> 1.36.0
+Date: Sun, 20 Jun 2021 01:32:33 +0000
+Message-ID: <124910.c864485807@nixpkgs.nixlore.dev>
+In-Reply-To: <124910@nixpkgs.nixlore.dev>
+References: <124910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124963#issuecomment-864448789
-X-GitHub-Login: juliosueiras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124910#issuecomment-864485807
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-initial basic check list:
+Result of `nixpkgs-review pr 124910` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-* Compiling C++ or modifying the engine etc
-* Plugins
-* Exporting a game to linux , and possible mobile/other
-* Some new UE5 features like world partitioning
-* Simple multiplayer (PIE and standalone)
-* Importing models and textures etc
-* Controller support
+  1 package built:
+
+- mediawiki
