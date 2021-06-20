@@ -1,46 +1,17 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ungoogled-chromium: 91.0.4472.101 -> 91.0.4472.114
-Date: Sun, 20 Jun 2021 11:03:45 +0000
-Message-ID: <127549.patch.4e201c1c3ca9@nixpkgs.nixlore.dev>
-In-Reply-To: <127549@nixpkgs.nixlore.dev>
-References: <127549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] antlr: make 4.8 default
+Date: Sun, 20 Jun 2021 11:08:31 +0000
+Message-ID: <127545.c864537152@nixpkgs.nixlore.dev>
+In-Reply-To: <127545@nixpkgs.nixlore.dev>
+References: <127545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127549/commits/4e201c1c3ca99e9067e64802a877eda1e17e8f58
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127545#issuecomment-864537152
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/upstream-info.json    | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+sqlitebrowser doesn’t actually use ANTLR anymore [it looks like](https://github.com/sqlitebrowser/sqlitebrowser/commit/ce66c1da20d15e8211a14db13f63cd42c2ede770) so I removed it.
 
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index 377dd17afaa5..e904409a1783 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -44,9 +44,9 @@
-     }
-   },
-   "ungoogled-chromium": {
--    "version": "91.0.4472.101",
--    "sha256": "1d3y621iclkq6nvxrapk5aihv50x13hjha0c2gcp2xxfma96253q",
--    "sha256bin64": "12j5q5b9v0jpiznjnh89831w8lv399vd1z4ljhbsnsidbsygrbr1",
-+    "version": "91.0.4472.114",
-+    "sha256": "0wbyiwbdazgjjgj9vs56x26q3g9r80a57gfl0f2rfl1j7xwgxiy1",
-+    "sha256bin64": "00ac1dyqxpxy1j11jvc5j35bgc629n2f2pll3912gzih4ir0vrys",
-     "deps": {
-       "gn": {
-         "version": "2021-04-06",
-@@ -55,8 +55,8 @@
-         "sha256": "199xkks67qrn0xa5fhp24waq2vk8qb78a96cb3kdd8v1hgacgb8x"
-       },
-       "ungoogled-patches": {
--        "rev": "91.0.4472.101-1",
--        "sha256": "1ca8gjxz3w730446qns253ibs9lx22iysxq5sphb3pw2w0069q8r"
-+        "rev": "91.0.4472.114-1",
-+        "sha256": "1xb5g3hybaiwn3y1zw1fxd3g0zwmvplrs06sdqnxzsr1qm8b874h"
-       }
-     }
-   }
+cc @peterhoeg
