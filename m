@@ -1,15 +1,27 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel modules vanished after updating to 21.05?
-Date: Sun, 20 Jun 2021 14:19:44 +0000
-Message-ID: <126967.closed.1624198784@nixpkgs.nixlore.dev>
-In-Reply-To: <126967@nixpkgs.nixlore.dev>
-References: <126967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] development: /s/name/pname&version/
+Date: Sun, 20 Jun 2021 14:23:05 +0000
+Message-ID: <126993.rc654943032@nixpkgs.nixlore.dev>
+In-Reply-To: <126993.rc652837651@nixpkgs.nixlore.dev>
+References: <126993@nixpkgs.nixlore.dev> <126993.rc652837651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126967
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126993#discussion_r654943032
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/libraries/tidyp/default.nix b/pkgs/development/libraries/tidyp/default.nix
+> @@ -1,10 +1,11 @@
+>  { lib, stdenv, fetchurl }:
+>  
+>  stdenv.mkDerivation rec {
+> -  name = "tidyp-1.04";
+> +  pname = "tidyp";
+> +  version = "1.04";
+>  
+>    src = fetchurl {
+
+not sure if we really want to keep this: https://github.com/petdance/tidyp
+it is a fork of: https://github.com/htacg/tidy-html5
