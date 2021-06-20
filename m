@@ -1,34 +1,70 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clipbuzz: init at 2.0.0
-Date: Sun, 20 Jun 2021 09:00:55 +0000
-Message-ID: <127536@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clipbuzz: init at 2.0.0
+Date: Sun, 20 Jun 2021 09:00:56 +0000
+Message-ID: <127536.patch.ad0d8bbe7784@nixpkgs.nixlore.dev>
+In-Reply-To: <127536@nixpkgs.nixlore.dev>
+References: <127536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127536/commits/ad0d8bbe7784542e8a742e6ea4e427382e4a7594
 X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-clipbuzz is a fork of clipnotify to be used with my clipboard manager.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127536
-base-commit: 57ac5534e2ee904e7469d9a4fe43eba1a019b658
+ pkgs/tools/misc/clipbuzz/default.nix | 31 ++++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/tools/misc/clipbuzz/default.nix
+
+diff --git a/pkgs/tools/misc/clipbuzz/default.nix b/pkgs/tools/misc/clipbuzz/default.nix
+new file mode 100644
+index 000000000000..aaa37ad7c18f
+--- /dev/null
++++ b/pkgs/tools/misc/clipbuzz/default.nix
+@@ -0,0 +1,31 @@
++{ stdenv, lib, fetchFromSourcehut, zig, libX11, libXfixes }:
++
++stdenv.mkDerivation rec {
++  pname = "clipbuzz";
++  version = "2.0.0";
++
++  src = fetchFromSourcehut {
++    owner = "~cnx";
++    repo = pname;
++    rev = version;
++    sha256 = "1qn98bwp7v7blw4v0g4pckgxrky5ggvq9m0kck2kqw8jg9jc15jp";
++  };
++
++  nativeBuildInputs = [ zig ];
++  buildInputs = [ libX11 libXfixes ];
++
++  preBuild = ''
++    export HOME=$TMPDIR
++  '';
++
++  installPhase = ''
++    zig build -Drelease-safe -Dcpu=baseline --prefix $out install
++  '';
++
++  meta = with lib; {
++    description = "Buzz on new X11 clipboard events";
++    homepage = "https://git.sr.ht/~cnx/clipbuzz";
++    license = licenses.unlicense;
++    maintainers = [ maintainers.McSinyx ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 40be91d9a71a..f4ccb9af605b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10008,6 +10008,8 @@ in
+ 
+   clipnotify = callPackage ../tools/misc/clipnotify { };
+ 
++  clipbuzz = callPackage ../tools/misc/clipbuzz { };
++
+   xclip = callPackage ../tools/misc/xclip { };
+ 
+   xcur2png = callPackage ../tools/graphics/xcur2png { };
