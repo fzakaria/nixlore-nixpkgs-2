@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] WIP: python wasmer-compiler
-Date: Sun, 20 Jun 2021 15:33:41 +0000
-Message-ID: <127440.c864572020@nixpkgs.nixlore.dev>
-In-Reply-To: <127440@nixpkgs.nixlore.dev>
-References: <127440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-06-18 -> 2021-06-19
+Date: Sun, 20 Jun 2021 15:37:19 +0000
+Message-ID: <127548.r687918558@nixpkgs.nixlore.dev>
+In-Reply-To: <127548@nixpkgs.nixlore.dev>
+References: <127548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127440#issuecomment-864572020
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127548#pullrequestreview-687918558
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Approved.
+
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
