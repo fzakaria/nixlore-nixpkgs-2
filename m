@@ -1,12 +1,12 @@
 From: "maaslalani" <maaslalani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] slides: init at 0.2.0
-Date: Sun, 20 Jun 2021 03:05:56 +0000
-Message-ID: <126299.rc654868292@nixpkgs.nixlore.dev>
+Date: Sun, 20 Jun 2021 03:06:38 +0000
+Message-ID: <126299.rc654868343@nixpkgs.nixlore.dev>
 In-Reply-To: <126299.rc648297431@nixpkgs.nixlore.dev>
 References: <126299@nixpkgs.nixlore.dev> <126299.rc648297431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126299#discussion_r654868292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126299#discussion_r654868343
 X-GitHub-Login: maaslalani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  doCheck = false;
 
-Sorry about the late response, yes the programs are in `nixpkgs` my tests use bash, go, ruby, and python to verify that the different languages code can be executed if they are code blocks on the slides (I will probably remove these tests in a later version however, I can update this package when I remove those tests).
+I updated the `checkInputs` to match what is expected on the tests for now and turned the checks back on.
