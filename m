@@ -1,31 +1,35 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: update component-packages
-Date: Sun, 20 Jun 2021 08:56:13 +0000
-Message-ID: <127534.patch.831f12fe6ec3@nixpkgs.nixlore.dev>
-In-Reply-To: <127534@nixpkgs.nixlore.dev>
-References: <127534@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kafkacat: enable Avro message deserialization
+Date: Sun, 20 Jun 2021 08:59:12 +0000
+Message-ID: <127535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127534/commits/831f12fe6ec3795fcf7c2d6e01ca6bbe16d3e9ff
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127535
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 62684b3c0ba3..a2bade359c47 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -208,7 +208,7 @@
-     "ecovacs" = ps: with ps; [ ]; # missing inputs: sucks
-     "eddystone_temperature" = ps: with ps; [ construct ]; # missing inputs: beacontools[scan]
-     "edimax" = ps: with ps; [ pyedimax ];
--    "edl21" = ps: with ps; [ ]; # missing inputs: pysml
-+    "edl21" = ps: with ps; [ pysml ];
-     "ee_brightbox" = ps: with ps; [ eebrightbox ];
-     "efergy" = ps: with ps; [ ];
-     "egardia" = ps: with ps; [ pythonegardia ];
+kafkacat supports Avro message deserialization using the Confluent Schema-Registry if libavro-c and libserdes are available.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127535
+base-commit: 97704396894211590615909cb796d726692c87f7
