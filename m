@@ -1,121 +1,41 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.pybind11: improve expression
-Date: Sun, 20 Jun 2021 13:16:35 +0000
-Message-ID: <127560.patch.09e1ccf45b61@nixpkgs.nixlore.dev>
-In-Reply-To: <127560@nixpkgs.nixlore.dev>
-References: <127560@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pythonPackages.certifi: does not support python2
+Date: Sun, 20 Jun 2021 13:26:09 +0000
+Message-ID: <127561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127560/commits/09e1ccf45b616d9e1c9d21514e7e668737139748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127561
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We shouldn't build and install the package in preFixup.
----
- .../python-modules/pybind11/default.nix       | 41 ++++++++++---------
- .../python-modules/scipy/default.nix          |  4 +-
- 2 files changed, 24 insertions(+), 21 deletions(-)
+###### Motivation for this change
+Support was officially dropped in https://github.com/certifi/python-certifi/commit/5efdd48f719d9c3c7c8f9a812da2256d088eab78.
 
-diff --git a/pkgs/development/python-modules/pybind11/default.nix b/pkgs/development/python-modules/pybind11/default.nix
-index 3bd88368e753..e852279d23d5 100644
---- a/pkgs/development/python-modules/pybind11/default.nix
-+++ b/pkgs/development/python-modules/pybind11/default.nix
-@@ -3,12 +3,12 @@
- , buildPythonPackage
- , fetchFromGitHub
- , fetchpatch
--, python
--, pytest
- , cmake
-+, eigen
-+, python
- , catch
- , numpy
--, eigen
-+, pytest
- , scipy
- }:
- 
-@@ -33,38 +33,41 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [ cmake ];
- 
--  buildInputs = [ catch ];
-+  dontUseCmakeBuildDir = true;
- 
-   cmakeFlags = [
-     "-DEIGEN3_INCLUDE_DIR=${eigen}/include/eigen3"
-+    "-DBUILD_TESTING=on"
-   ] ++ lib.optionals (python.isPy3k && !stdenv.cc.isClang) [
--  # Enable some tests only on Python 3. The "test_string_view" test
--  # 'testTypeError: string_view16_chars(): incompatible function arguments'
--  # fails on Python 2.
--    "-DPYBIND11_CPP_STANDARD=-std=c++17"
-+    "-DPYBIND11_CXX_STANDARD=-std=c++17"
-   ];
- 
--  dontUseSetuptoolsBuild = true;
--  dontUsePipInstall = true;
--  dontUseSetuptoolsCheck = true;
-+  postBuild = ''
-+    # build tests
-+    make
-+  '';
- 
--  preFixup = ''
--    pushd ..
--    export PYBIND11_USE_CMAKE=1
--    setuptoolsBuildPhase
--    pipInstallPhase
-+  postInstall = ''
-     # Symlink the CMake-installed headers to the location expected by setuptools
-     mkdir -p $out/include/${python.libPrefix}
-     ln -sf $out/include/pybind11 $out/include/${python.libPrefix}/pybind11
--    popd
-   '';
- 
-   checkInputs = [
--    pytest
-+    catch
-     numpy
-+    pytest
-     scipy
-   ];
- 
-+  checkPhase = ''
-+    runHook preCheck
-+
-+    make check
-+
-+    runHook postCheck
-+  '';
-+
-   meta = with lib; {
-     homepage = "https://github.com/pybind/pybind11";
-     description = "Seamless operability between C++11 and Python";
-@@ -74,6 +77,6 @@ buildPythonPackage rec {
-       bindings of existing C++ code.
-     '';
-     license = licenses.bsd3;
--    maintainers = with maintainers;[ yuriaisaka ];
-+    maintainers = with maintainers; [ yuriaisaka dotlambda ];
-   };
- }
-diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
-index 0bc8499a373b..f169c1ca43dc 100644
---- a/pkgs/development/python-modules/scipy/default.nix
-+++ b/pkgs/development/python-modules/scipy/default.nix
-@@ -1,9 +1,9 @@
- {lib, fetchPypi, python, buildPythonPackage, gfortran, nose, pytest, numpy, pybind11}:
- 
- let
--  pybind = pybind11.overridePythonAttrs(oldAttrs: {
-+  pybind = pybind11.overridePythonAttrs (oldAttrs: {
-     cmakeFlags = oldAttrs.cmakeFlags ++ [
--      "-DPYBIND11_TEST=off"
-+      "-DBUILD_TESTING=off"
-     ];
-     doCheck = false; # Circular test dependency
-   });
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+Effect of this PR:
+```
+15 packages removed:
+buttersink (†0.6.9) cloudmonkey (†5.3.3) datadog-agent (†6.11.2) euca2ools (†2.1.4) fast-export (†200213) fMBT (†0.42) graal (†19.2.1) jvmci (†19.3-b05) mercurial (†4.9.1) mx (†5.247.1) nixops (†1.7) opae (†1.0.0) python2.7-bitbucket-cli (†0.5.1) tsung (†1.7.0) zabbix-cli (†2.2.1)
+```
+@NixOS/nixops-committers Merge https://github.com/NixOS/nixpkgs/pull/127453 if you care about NixOps 1.7.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127561
+base-commit: 34e5bf44fb04c6bb524e1af77c190cd810afb1cf
