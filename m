@@ -1,38 +1,27 @@
-From: "Vladyslav M" <dywedir@gra.red>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tiled: 1.5.0 -> 1.7.0
-Date: Sun, 20 Jun 2021 07:07:57 +0000
-Message-ID: <127528.patch.06224c480ae3@nixpkgs.nixlore.dev>
-In-Reply-To: <127528@nixpkgs.nixlore.dev>
-References: <127528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] blender: Switch to OpenColorIO 2.x
+Date: Sun, 20 Jun 2021 07:10:10 +0000
+Message-ID: <127522.rc654889104@nixpkgs.nixlore.dev>
+In-Reply-To: <127522.patch.4d367a278361@nixpkgs.nixlore.dev>
+References: <127522@nixpkgs.nixlore.dev> <127522.patch.4d367a278361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127528/commits/06224c480ae3d7f631b07d162b707ce3f881a77c
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127522#discussion_r654889104
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/tiled/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/opencolorio/default.nix b/pkgs/development/libraries/opencolorio/default.nix
+> @@ -1,47 +1,28 @@
+> [...]
+> +  cmakeFlags = [ "-DOCIO_INSTALL_EXT_PACKAGES=NONE" ];
+>  
+>    meta = with lib; {
+>      homepage = "https://opencolorio.org";
+>      description = "A color management framework for visual effects and animation";
+>      license = licenses.bsd3;
+> -    maintainers = [ maintainers.goibhniu ];
+> +    maintainers = [ maintainers.rytone ];
 
-diff --git a/pkgs/applications/editors/tiled/default.nix b/pkgs/applications/editors/tiled/default.nix
-index 4fbbacf8f1eb..fe32da4a42fa 100644
---- a/pkgs/applications/editors/tiled/default.nix
-+++ b/pkgs/applications/editors/tiled/default.nix
-@@ -3,13 +3,13 @@
- 
- mkDerivation rec {
-   pname = "tiled";
--  version = "1.5.0";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "bjorn";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-Pf9nA5DUAJ+PPNG+oP7RO4/TD8fy4ADsyq625a6cbFk=";
-+    sha256 = "sha256-XVIkyf9cQZXjFuGGCliCSY22X8EkoPEl1EpGCrMTsgY=";
-   };
- 
-   nativeBuildInputs = [ pkg-config qmake ];
+@cillianderoiste, do you want to maintain the 2.x version of this derivation as well?
