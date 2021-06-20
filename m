@@ -1,17 +1,15 @@
-From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: activitywatch
-Date: Sun, 20 Jun 2021 15:21:57 +0000
-Message-ID: <127533.c864570492@nixpkgs.nixlore.dev>
-In-Reply-To: <127533@nixpkgs.nixlore.dev>
-References: <127533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fission: 1.12.0 -> 1.13.0
+Date: Sun, 20 Jun 2021 15:22:48 +0000
+Message-ID: <127293.merged.1624202568@nixpkgs.nixlore.dev>
+In-Reply-To: <127293@nixpkgs.nixlore.dev>
+References: <127293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127533#issuecomment-864570492
-X-GitHub-Login: legendofmiracles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127293
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It uses generators (like naersk and npmlock2nix), which aren't allowed in nixpkgs.
-
-Furthermore, I tried to get it to run, but the web ui always had an error. I didn't try to debug it tho
+Merged into master as 60d4270e1dccdd003d301b1346705f76211d680e.
