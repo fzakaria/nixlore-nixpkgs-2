@@ -1,27 +1,29 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] development: /s/name/pname&version/
-Date: Sun, 20 Jun 2021 19:44:09 +0000
-Message-ID: <127003.rc654980120@nixpkgs.nixlore.dev>
-In-Reply-To: <127003.rc652832867@nixpkgs.nixlore.dev>
-References: <127003@nixpkgs.nixlore.dev> <127003.rc652832867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sysctl: dynamic inotify watches or higher defaults
+Date: Sun, 20 Jun 2021 20:03:54 +0000
+Message-ID: <126777.rc654982338@nixpkgs.nixlore.dev>
+In-Reply-To: <126777.rc652794140@nixpkgs.nixlore.dev>
+References: <126777@nixpkgs.nixlore.dev> <126777.rc652794140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127003#discussion_r654980120
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126777#discussion_r654982338
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gtkimageview/default.nix b/pkgs/development/libraries/gtkimageview/default.nix
-> @@ -1,10 +1,11 @@
+> diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
+> @@ -59,5 +59,19 @@ in
 > [...]
->  stdenv.mkDerivation rec {
-> -  name = "gtkimageview-1.6.4";
-> +  pname = "gtkimageview";
-> +  version = "1.6.4";
->  
->    src = fetchurl {
-> -    url = "http://trac.bjourne.webfactional.com/chrome/common/releases/${name}.tar.gz";
-> +    url = "http://trac.bjourne.webfactional.com/chrome/common/releases/${pname}-${version}.tar.gz";
+> +      else mkDefault 8192; # instead of 128
+> +
+> +    # Dynamic since kernel v5.11
+> +    # https://github.com/torvalds/linux/commit/92890123749bafc317bbfacbe0a62ce08d78efb7
+> +    boot.kernel.sysctl."fs.inotify.max_user_watches" =
+> +      mkIf
+> +        (config.boot.kernelPackages.kernel.kernelAtLeast "5.11")
+> +        (mkDefault 1048576); # instead of 8192
 
-maybe we could use the link from [arch-linux](https://github.com/archlinux/svntogit-community/blob/packages/gtkimageview/trunk/PKGBUILD#L14)?
+Finally it clicked, thanks @sternenseemann !
+
+Resolved in : https://github.com/NixOS/nixpkgs/compare/8c967c1942645b739d472f8b1a495c1aae462719..0e8af3ed9687017ba06735c9220b280793b14d06
