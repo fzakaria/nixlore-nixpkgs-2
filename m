@@ -1,38 +1,75 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "tcmal" <tcmal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sweet: add gtk-engine-murrine
-Date: Sun, 20 Jun 2021 16:03:58 +0000
-Message-ID: <127576.patch.38a141da1c94@nixpkgs.nixlore.dev>
-In-Reply-To: <127576@nixpkgs.nixlore.dev>
-References: <127576@nixpkgs.nixlore.dev>
+Subject: vscode-extensions.matklad.rust-analyzer broken
+Date: Sun, 20 Jun 2021 16:12:23 +0000
+Message-ID: <127577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127576/commits/38a141da1c94c4022a07741cd2ed8d96fc63326a
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127577
+X-GitHub-Login: tcmal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3ff86ab57602d71361b011f2bc5b4cfe01d926ef)
----
- pkgs/data/themes/sweet/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+**Describe the bug**
 
-diff --git a/pkgs/data/themes/sweet/default.nix b/pkgs/data/themes/sweet/default.nix
-index 8a62735d2e52..bd1df3277c91 100644
---- a/pkgs/data/themes/sweet/default.nix
-+++ b/pkgs/data/themes/sweet/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl }:
-+{ lib, stdenv, fetchurl, gtk-engine-murrine }:
- 
- stdenv.mkDerivation rec {
-   pname = "sweet";
-@@ -27,6 +27,8 @@ stdenv.mkDerivation rec {
-     })
-   ];
- 
-+  propagatedUserEnvPkgs = [ gtk-engine-murrine ];
-+
-   sourceRoot = ".";
- 
-   installPhase = ''
+rust-analyzer extension will not load, due to folder(s) missing from recent builds
+
+**To Reproduce**
+Steps to reproduce the behavior:
+
+1. Install VSCode with above extension
+2. Start VSCode
+3. Dev console shows:
+
+```
+Activating extension 'matklad.rust-analyzer' failed: Cannot find module '/nix/store/b005fza53z2qapyjdxgzbn5kgcivk6rd-vscode-extensions/share/vscode/extensions/matklad.rust-analyzer/out/src/main'
+Require stack:
+- /nix/store/gdzyg1lc5rxvm3rghnc3anjip5h5bn2q-vscode-1.57.1/lib/vscode/resources/app/out/vs/loader.js
+- /nix/store/gdzyg1lc5rxvm3rghnc3anjip5h5bn2q-vscode-1.57.1/lib/vscode/resources/app/out/bootstrap-amd.js
+- /nix/store/gdzyg1lc5rxvm3rghnc3anjip5h5bn2q-vscode-1.57.1/lib/vscode/resources/app/out/bootstrap-fork.js.
+$onExtensionActivationError @ mainThreadExtensionService.ts:95
+```
+
+4. Commands, autocomplete, etc, not available
+
+**Expected behavior**
+
+Extension loads and functions normally
+
+**Additional context**
+
+The `out` folder & `src` folder are missing from the package:
+
+```
+$ ls /nix/store/jnd0px3hv51k07w5hr2jz35s1sf1fb0f-vscode-extension-rust-analyzer-2021-06-07/share/vscode/extensions/matklad.rust-analyzer
+icon.png  language-configuration.json  package.json  package-lock.json  ra_syntax_tree.tmGrammar.json  README.md
+```
+
+[Relevant package build](https://hydra.nixos.org/build/145467738). It seems like this is a problem from 2021-06-07 onwards.
+
+**Notify maintainers**
+
+@oxalica
+
+**Metadata**
+
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.43, NixOS, 21.11pre296557.33d42ad7cf2 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.12`
+ - channels(root): `"nixos-21.11pre296557.33d42ad7cf2, home-manager"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute: vscode-extensions.matklad.rust-analyzer
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/127577
