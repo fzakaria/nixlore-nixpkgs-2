@@ -1,17 +1,15 @@
-From: "jeremyschlatter" <jeremyschlatter@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin.apple_sdk.frameworks: cleanup, add missing frameworks, fix dependency structure
-Date: Sun, 20 Jun 2021 06:33:41 +0000
-Message-ID: <118906.c864507102@nixpkgs.nixlore.dev>
-In-Reply-To: <118906@nixpkgs.nixlore.dev>
-References: <118906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] perlPackages.LaTeXML: make into a texlive package
+Date: Sun, 20 Jun 2021 19:29:36 +0000
+Message-ID: <118743.c864601042@nixpkgs.nixlore.dev>
+In-Reply-To: <118743@nixpkgs.nixlore.dev>
+References: <118743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118906#issuecomment-864507102
-X-GitHub-Login: jeremyschlatter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/118743#issuecomment-864601042
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gentle bump.
-
-(Rooting for progress on this so I can fix the iterm2 python package, which needs pyobjc.)
+Doing some spring cleaning of my PRs, this is ready as far as I am concerned. Note that I am also adding myself as LaTeXML maintainer.
