@@ -1,15 +1,15 @@
 From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_factorio:_1.1.34_=E2=86=92_1.1.35?=
-Date: Sun, 20 Jun 2021 00:18:36 +0000
-Message-ID: <127491.c864479918@nixpkgs.nixlore.dev>
+Date: Sun, 20 Jun 2021 00:18:51 +0000
+Message-ID: <127491.merged.1624148331@nixpkgs.nixlore.dev>
 In-Reply-To: <127491@nixpkgs.nixlore.dev>
 References: <127491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127491#issuecomment-864479918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127491
 X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yup, LG! Thanks :)
+Merged into master as 756233bf00ef6a2ad3a1fbad35e39bf45d358f95.
