@@ -1,35 +1,39 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "Olli Helenius" <liff@iki.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kafkacat: enable Avro message deserialization
-Date: Sun, 20 Jun 2021 08:59:12 +0000
-Message-ID: <127535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kafkacat: enable Avro message deserialization
+Date: Sun, 20 Jun 2021 08:59:13 +0000
+Message-ID: <127535.patch.cc604f2d90f8@nixpkgs.nixlore.dev>
+In-Reply-To: <127535@nixpkgs.nixlore.dev>
+References: <127535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127535/commits/cc604f2d90f8206acfd1cee9de16328d3b6eb7d9
 X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-kafkacat supports Avro message deserialization using the Confluent Schema-Registry if libavro-c and libserdes are available.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+kafkacat supports Avro message deserialization using the
+Confluent Schema-Registry if libavro-c and libserdes are available.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127535
-base-commit: 97704396894211590615909cb796d726692c87f7
+ pkgs/development/tools/kafkacat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/tools/kafkacat/default.nix b/pkgs/development/tools/kafkacat/default.nix
+index e297de7a0db0..5493bf24428d 100644
+--- a/pkgs/development/tools/kafkacat/default.nix
++++ b/pkgs/development/tools/kafkacat/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, pkg-config, zlib, rdkafka, yajl }:
++{ lib, stdenv, fetchFromGitHub, pkg-config, zlib, rdkafka, yajl, avro-c, libserdes }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "kafkacat";
+@@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ zlib rdkafka yajl ];
++  buildInputs = [ zlib rdkafka yajl avro-c libserdes ];
+ 
+   preConfigure = ''
+     patchShebangs ./configure
