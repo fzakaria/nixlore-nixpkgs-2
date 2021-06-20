@@ -1,22 +1,27 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/btrbk: add module and test
-Date: Sun, 20 Jun 2021 19:57:48 +0000
-Message-ID: <127479.rc654981688@nixpkgs.nixlore.dev>
-In-Reply-To: <127479.patch.72894352b89a@nixpkgs.nixlore.dev>
-References: <127479@nixpkgs.nixlore.dev> <127479.patch.72894352b89a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clipbuzz: init at 2.0.0
+Date: Sun, 20 Jun 2021 19:58:04 +0000
+Message-ID: <127536.rc654981704@nixpkgs.nixlore.dev>
+In-Reply-To: <127536.patch.ad0d8bbe7784@nixpkgs.nixlore.dev>
+References: <127536@nixpkgs.nixlore.dev> <127536.patch.ad0d8bbe7784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127479#discussion_r654981688
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127536#discussion_r654981704
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -48,6 +48,7 @@ in
->    boot-stage1 = handleTest ./boot-stage1.nix {};
->    borgbackup = handleTest ./borgbackup.nix {};
->    botamusique = handleTest ./botamusique.nix {};
-> +  btrbk = handleTest ./btrbk.nix {};
+> diff --git a/pkgs/tools/misc/clipbuzz/default.nix b/pkgs/tools/misc/clipbuzz/default.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  preBuild = "export HOME=$TMPDIR";
+> +  installPhase = ''
+> +    zig build -Drelease-safe -Dcpu=baseline --prefix $out install
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Buzz on new X11 clipboard events";
+> +    inherit (src.meta) homepage;
 
-Can you add this test to the btrbk package's `passthru.tests`?
+Please set the homepage explicitly. I am not going to copy the url together from multiple variables.
