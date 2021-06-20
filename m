@@ -1,33 +1,38 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tmuxPlugins.dracula: unstable-2021-02-18 -> unstable-2021-06-20
-Date: Sun, 20 Jun 2021 18:43:06 +0000
-Message-ID: <127591@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tmuxPlugins.dracula: unstable-2021-02-18 -> unstable-2021-06-20
+Date: Sun, 20 Jun 2021 18:43:07 +0000
+Message-ID: <127591.patch.b9798c4fee0e@nixpkgs.nixlore.dev>
+In-Reply-To: <127591@nixpkgs.nixlore.dev>
+References: <127591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127591
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127591/commits/b9798c4fee0efc93f594d18df297ea48cfca2b0d
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127591
-base-commit: 23c5d04f5673785a0d2c3c8a5737eeea871873ee
+ pkgs/misc/tmux-plugins/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/misc/tmux-plugins/default.nix b/pkgs/misc/tmux-plugins/default.nix
+index d8ab3dcc5c6f..acad28a0a74c 100644
+--- a/pkgs/misc/tmux-plugins/default.nix
++++ b/pkgs/misc/tmux-plugins/default.nix
+@@ -127,12 +127,12 @@ in rec {
+ 
+   dracula = mkTmuxPlugin rec {
+     pluginName = "dracula";
+-    version = "unstable-2021-02-18";
++    version = "unstable-2021-06-20";
+     src = fetchFromGitHub {
+       owner = "dracula";
+       repo = "tmux";
+-      rev = "8d1a7fa41b773d4f7b53dfff2d9fc5166d34f104";
+-      sha256 = "DG+oKbTkYO4hwoOlOqW5IuCLdVEttlvLM2en4DUHyMY=";
++      rev = "e25e7a315787f310c2e95098cd8c735693998f89";
++      sha256 = "n8LFRbljlFzb72ZsUM1Zbz6C99g5/GjMoNyADlEEVAg=";
+     };
+     meta = with lib; {
+       homepage = "https://draculatheme.com/tmux";
