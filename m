@@ -1,15 +1,16 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "legendofmiracles" <legendofmiracles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: remove haskell-gi overrides obsolete due to lts
-Date: Sun, 20 Jun 2021 13:58:26 +0000
-Message-ID: <127552.merged.1624197506@nixpkgs.nixlore.dev>
-In-Reply-To: <127552@nixpkgs.nixlore.dev>
-References: <127552@nixpkgs.nixlore.dev>
+Subject: Re: activitywatch
+Date: Sun, 20 Jun 2021 14:12:13 +0000
+Message-ID: <127533.c864561229@nixpkgs.nixlore.dev>
+In-Reply-To: <127533@nixpkgs.nixlore.dev>
+References: <127533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127552
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127533#issuecomment-864561229
+X-GitHub-Login: legendofmiracles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as 863f7dec5d050d46040af45af62d5f854445ee53.
+Jtojnar has written a aw derivation before, you can find it here: https://github.com/jtojnar/nixfiles/blob/master/pkgs/activitywatch/default.nix.
+This should only serve as a reference point for others, since it wouldn't be allowed in nixpkgs and I don't want to put any pressure on jtojnar to submit a aw package.
