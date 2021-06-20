@@ -1,15 +1,38 @@
-From: "alpberkman" <alpberkman@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Inferno OS
-Date: Sun, 20 Jun 2021 09:07:58 +0000
-Message-ID: <127538.c864523101@nixpkgs.nixlore.dev>
-In-Reply-To: <127538@nixpkgs.nixlore.dev>
-References: <127538@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.enturclient: init at 0.2.1
+Date: Sun, 20 Jun 2021 09:16:48 +0000
+Message-ID: <127539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127538#issuecomment-864523101
-X-GitHub-Login: alpberkman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127539
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have found a package that was made in the past but it doesn't work right now. It may be helpful https://git.dsg.is/david/nixpkgs/-/tree/2d71df18d3dcb1e70552308af781b8e7b5c0bb37/pkgs/applications/inferno
+###### Motivation for this change
+Python library for interacting with the Entur.org API
+
+https://github.com/hfurubotten/enturclient
+
+This is a Home Assistant dependency. Integration has no tests.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127539
+base-commit: 97704396894211590615909cb796d726692c87f7
