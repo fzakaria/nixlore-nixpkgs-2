@@ -1,27 +1,38 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] texlive.combine: improve creation of language files
-Date: Sun, 20 Jun 2021 11:39:39 +0000
-Message-ID: <127489.rc654921879@nixpkgs.nixlore.dev>
-In-Reply-To: <127489.rc654840063@nixpkgs.nixlore.dev>
-References: <127489@nixpkgs.nixlore.dev> <127489.rc654840063@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.aladdin-connect: init at 0.3
+Date: Sun, 20 Jun 2021 11:39:43 +0000
+Message-ID: <127551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127489#discussion_r654921879
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127551
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/combine.nix b/pkgs/tools/typesetting/tex/texlive/combine.nix
-> @@ -122,22 +122,21 @@ in (buildEnv {
-> [...]
->      (
->        cd ./share/texmf/tex/generic/config/
->        for fname in language.dat language.def; do
->          [ -e $fname ] || continue;
->          cnfOrig="$(realpath ./$fname)"
->          rm ./$fname
-> -        cat "$cnfOrig" | sed -n -f '${script}' > ./$fname
-> +        cat "$cnfOrig" | sed -n ${sedExprs} > ./$fname
+###### Motivation for this change
+Python library for interacting with Genie Aladdin Connect devices
 
-You don't need to invent anything new here, it is already writing a file right now
+https://github.com/shoejosh/aladdin-connect
+
+This is a Home Assistant dependency.
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127551
+base-commit: 34e5bf44fb04c6bb524e1af77c190cd810afb1cf
