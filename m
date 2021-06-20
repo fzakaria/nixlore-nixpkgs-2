@@ -1,38 +1,34 @@
-From: "edef" <edef@edef.eu>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libfx2: fix git ref
-Date: Sun, 20 Jun 2021 21:56:24 +0000
-Message-ID: <127602.patch.6f9e8ba1e4fb@nixpkgs.nixlore.dev>
-In-Reply-To: <127602@nixpkgs.nixlore.dev>
-References: <127602@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagelol: 0.2 -> unstable-2021-03-27
+Date: Sun, 20 Jun 2021 22:01:09 +0000
+Message-ID: <127603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127602/commits/6f9e8ba1e4fb692c99458057d720776dd28f66bb
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127603
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cache.nixos.org has the actual source cached, so this didn't impact
-builds for anyone using that cache.
 
-    edef@jaguar ~/s/nixpkgs> nix eval -I nixpkgs=. nixpkgs.pythonPackages.fx2.src.urls
-    [ "https://github.com/whitequark/libfx2/archive/0.9.tar.gz" ]
-    edef@jaguar ~/s/nixpkgs> curl -L https://github.com/whitequark/libfx2/archive/0.9.tar.gz
-    404: Not Found
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/fx2/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/python-modules/fx2/default.nix b/pkgs/development/python-modules/fx2/default.nix
-index bcc7a4b5c988..e82679443562 100644
---- a/pkgs/development/python-modules/fx2/default.nix
-+++ b/pkgs/development/python-modules/fx2/default.nix
-@@ -14,7 +14,7 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "whitequark";
-     repo = "libfx2";
--    rev = version;
-+    rev = "v${version}";
-     sha256 = "sha256-Uk+K7ym92JX4fC3PyTNxd0UvBzoNZmtbscBYjSWChuk=";
-   };
- 
+GitHub: https://github.com/NixOS/nixpkgs/pull/127603
+base-commit: b83d45c2d24fcc8a77493a0a69803ad3de2d1c60
