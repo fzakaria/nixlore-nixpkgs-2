@@ -1,26 +1,38 @@
-From: "yisraeldov" <yisraeldov@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: activitywatch
-Date: Sun, 20 Jun 2021 08:49:35 +0000
-Message-ID: <127533@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.pysml: init at 0.0.5
+Date: Sun, 20 Jun 2021 08:56:11 +0000
+Message-ID: <127534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127533
-X-GitHub-Login: yisraeldov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127534
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-ActivityWatch is a bundle of software that tracks your computer activity. You are, by default, the sole owner of your data.
+###### Motivation for this change
+Python library for EDL21 smart meters using Smart Message Language (SML)
 
-It also offers an ecosystem of software to work around it, including ways to collect more data and do different kinds of analysis,
+https://github.com/mtdcr/pysml
 
-**Metadata**
+This is a Home Assistant dependency. Integration has no tests.
 
-* homepage URL: https://activitywatch.net/
-* source URL: https://github.com/ActivityWatch/activitywatch
-* license: Mozilla Public License Version 2.0
-* platforms: unix, linux, darwin
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/127533
+GitHub: https://github.com/NixOS/nixpkgs/pull/127534
+base-commit: 97704396894211590615909cb796d726692c87f7
