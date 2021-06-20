@@ -1,87 +1,79 @@
 From: "Maxwell Beck" <max@ryt.one>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] pystring: Use CMake build
-Date: Sun, 20 Jun 2021 03:37:58 +0000
-Message-ID: <127522.patch.455689301962@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] opencolorio2: Refactor dependencies
+Date: Sun, 20 Jun 2021 03:37:59 +0000
+Message-ID: <127522.patch.4d367a278361@nixpkgs.nixlore.dev>
 In-Reply-To: <127522@nixpkgs.nixlore.dev>
 References: <127522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127522/commits/455689301962fc8a02c298ba67a4e56a102c1948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127522/commits/4d367a278361dcc9e09c473ac3b141ed58ac05cb
 X-GitHub-Login: rastertail
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has a pull request open on the upstream repo, thus may be upstreamed in
-the future as opposed to the previous makefile patch.
+Python bindings and utility applications can now be disabled if desired.
+GPU rendering is always enabled.
 ---
- .../libraries/pystring/default.nix            | 15 ++++++-----
- .../libraries/pystring/makefile.patch         | 26 -------------------
- 2 files changed, 9 insertions(+), 32 deletions(-)
- delete mode 100644 pkgs/development/libraries/pystring/makefile.patch
+ .../libraries/opencolorio/default.nix         | 27 ++++++++++++++++---
+ pkgs/top-level/all-packages.nix               |  4 ++-
+ 2 files changed, 27 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/pystring/default.nix b/pkgs/development/libraries/pystring/default.nix
-index df80bb773e30..3a1e64c0b000 100644
---- a/pkgs/development/libraries/pystring/default.nix
-+++ b/pkgs/development/libraries/pystring/default.nix
-@@ -1,4 +1,4 @@
--{ stdenv, lib, fetchFromGitHub, libtool }:
-+{ stdenv, lib, fetchFromGitHub, fetchpatch, cmake }:
+diff --git a/pkgs/development/libraries/opencolorio/default.nix b/pkgs/development/libraries/opencolorio/default.nix
+index d9de24b7fa04..522c8cfa4a13 100644
+--- a/pkgs/development/libraries/opencolorio/default.nix
++++ b/pkgs/development/libraries/opencolorio/default.nix
+@@ -1,4 +1,16 @@
+-{ stdenv, lib, fetchFromGitHub, cmake, expat, libyamlcpp, ilmbase, pystring, lcms2, python3Packages }:
++{
++  stdenv, lib, fetchFromGitHub,
++  cmake, expat, libyamlcpp, ilmbase, pystring, # Base dependencies
++
++  glew, freeglut, # Only required on Linux
++  Carbon, GLUT, Cocoa, # Only required on Darwin
++
++  pythonBindings ? true, # Python bindings
++  python3Packages,
++
++  buildApps ? true, # Utility applications
++  lcms2, openimageio2, openexr,
++}:
  
- stdenv.mkDerivation rec {
-   pname = "pystring";
-@@ -11,14 +11,17 @@ stdenv.mkDerivation rec {
-     sha256 = "1w31pjiyshqgk6zd6m3ab3xfgb0ribi77r6fwrry2aw8w1adjknf";
+ with lib;
+ 
+@@ -14,9 +26,18 @@ stdenv.mkDerivation rec {
    };
  
--  nativeBuildInputs = [ libtool ];
-+  patches = [
-+    (fetchpatch {
-+      name = "pystring-cmake-configuration.patch";
-+      url = "https://github.com/imageworks/pystring/commit/4f653fc35421129eae8a2c424901ca7170059370.patch";
-+      sha256 = "1hynzz76ff4vvmi6kwixsmjswkpyj6s4vv05d7nw0zscj4cdp8k3";
-+    })
-+  ];
+   nativeBuildInputs = [ cmake ];
+-  buildInputs = [ expat libyamlcpp ilmbase pystring lcms2 python3Packages.pybind11 ];
++  buildInputs = [ expat libyamlcpp ilmbase pystring ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [ glew freeglut ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [ Carbon GLUT Cocoa ]
++    ++ lib.optionals pythonBindings [ python3Packages.python python3Packages.pybind11 ]
++    ++ lib.optionals buildApps [ lcms2 openimageio2 openexr ];
++
++    cmakeFlags = [ "-DOCIO_INSTALL_EXT_PACKAGES=NONE" ]
++    ++ lib.optional (!pythonBindings) "-DOCIO_BUILD_PYTHON=OFF"
++    ++ lib.optional (!buildApps) "-DOCIO_BUILD_APPS=OFF";
  
--  patches = [ ./makefile.patch ];
-+  nativeBuildInputs = [ cmake ];
- 
-   doCheck = true;
--  checkTarget = "test";
--
--  makeFlags = [ "PREFIX=$(out)" ];
+-  cmakeFlags = [ "-DOCIO_INSTALL_EXT_PACKAGES=NONE" ];
++  # TODO Investigate this: Python and GPU tests fail to load libOpenColorIO.so.2.0
++  # doCheck = true;
  
    meta = with lib; {
-     homepage = "https://github.com/imageworks/pystring/";
-diff --git a/pkgs/development/libraries/pystring/makefile.patch b/pkgs/development/libraries/pystring/makefile.patch
-deleted file mode 100644
-index 0bbd6522d39d..000000000000
---- a/pkgs/development/libraries/pystring/makefile.patch
-+++ /dev/null
-@@ -1,26 +0,0 @@
----- pystring/Makefile.orig	2020-02-04 03:24:44.000000000 -0300
--+++ pystring/Makefile	2020-11-20 20:23:07.314247959 -0300
--@@ -1,7 +1,9 @@
---LIBTOOL = libtool
---LIBDIR = /usr/lib
---CXX = g++
---CXXFLAGS = -g -O3 -Wall -Wextra -Wshadow -Wconversion -Wcast-qual -Wformat=2
--+LIBTOOL ?= libtool
--+PREFIX ?= /usr
--+INCLUDEDIR = ${PREFIX}/include/pystring
--+LIBDIR = ${PREFIX}/lib
--+CXX ?= g++
--+CXXFLAGS ?= -g -O3 -Wall -Wextra -Wshadow -Wconversion -Wcast-qual -Wformat=2 -fPIC
-- 
-- all: libpystring.la
-- 
--@@ -12,7 +14,8 @@
-- 	$(LIBTOOL) --mode=link --tag=CXX $(CXX) -o $@ $< -rpath $(LIBDIR)
-- 
-- install: libpystring.la
---	$(LIBTOOL) --mode=install install -c $< $(LIBDIR)/$<
--+	$(LIBTOOL) --mode=install install -Dm755 $< $(DESTDIR)$(LIBDIR)/$<
--+	$(LIBTOOL) --mode=install install -Dm644 pystring.h $(DESTDIR)$(INCLUDEDIR)/pystring.h
-- 
-- clean:
-- 	$(RM) -fr pystring.lo pystring.o libpystring.la .libs
+     homepage = "https://opencolorio.org";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 42306cf5b27b..2877c8da84d2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17514,7 +17514,9 @@ in
+   openldap = callPackage ../development/libraries/openldap { };
+ 
+   opencolorio1 = callPackage ../development/libraries/opencolorio/1.x.nix { };
+-  opencolorio2 = callPackage ../development/libraries/opencolorio { };
++  opencolorio2 = callPackage ../development/libraries/opencolorio {
++    inherit (darwin.apple_sdk.frameworks) Carbon GLUT Cocoa;
++  };
+   opencolorio = opencolorio1;
+ 
+   opendmarc = callPackage ../development/libraries/opendmarc { };
