@@ -1,35 +1,38 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc: point out that nixos-21.05 has gnuradio 3.9
-Date: Sun, 20 Jun 2021 17:47:41 +0000
-Message-ID: <127586@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc: point out that nixos-21.05 has gnuradio 3.9
+Date: Sun, 20 Jun 2021 17:47:42 +0000
+Message-ID: <127586.patch.c789c53ce55d@nixpkgs.nixlore.dev>
+In-Reply-To: <127586@nixpkgs.nixlore.dev>
+References: <127586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127586
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127586/commits/c789c53ce55d26d4963b48cb109fd3f02838fa11
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
 Reading the release notes I got the impression that the latest (and
 default) was GR3.8, but it is in fact 3.9. Make that more obvioius.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127586
-base-commit: 7c2d15627a3012c5e5af1d1664a53599687cf1d1
+ nixos/doc/manual/release-notes/rl-2105.xml | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
+index 54abbb6e38e4..834e0d8006f0 100644
+--- a/nixos/doc/manual/release-notes/rl-2105.xml
++++ b/nixos/doc/manual/release-notes/rl-2105.xml
+@@ -113,11 +113,11 @@
+   <itemizedlist>
+    <listitem>
+     <para>
+-     <link xlink:href="https://www.gnuradio.org/">GNURadio</link> 3.8 was
++     <link xlink:href="https://www.gnuradio.org/">GNURadio</link> 3.8 and 3.9 were
+      <link xlink:href="https://github.com/NixOS/nixpkgs/issues/82263">finally</link>
+      packaged, along with a rewrite to the Nix expressions, allowing users to
+      override the features upstream supports selecting to compile or not to.
+-     Additionally, the attribute <code>gnuradio</code> and <code>gnuradio3_7</code>
++     Additionally, the attribute <code>gnuradio</code> (3.9), <code>gnuradio3_8</code> and <code>gnuradio3_7</code>
+      now point to an externally wrapped by default derivations, that allow you to
+      also add `extraPythonPackages` to the Python interpreter used by GNURadio.
+      Missing environmental variables needed for operational GUI were also added
