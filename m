@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fioctl: 0.17 -> 0.18
-Date: Sun, 20 Jun 2021 22:56:39 +0000
-Message-ID: <127442.merged.1624229799@nixpkgs.nixlore.dev>
-In-Reply-To: <127442@nixpkgs.nixlore.dev>
-References: <127442@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch: apply 'Fix input_type regex for macOS systems' patch
+Date: Sun, 20 Jun 2021 23:04:16 +0000
+Message-ID: <127516.c864623714@nixpkgs.nixlore.dev>
+In-Reply-To: <127516@nixpkgs.nixlore.dev>
+References: <127516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127442
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127516#issuecomment-864623714
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a9d265cd39c37a47d3e4209c39437bf62bef7d71.
+> We also want to probably fetch [msteen/nix-prefetch#19](https://github.com/msteen/nix-prefetch/pull/19)
+
+ How is that patch relevant?
