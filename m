@@ -1,34 +1,46 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] rakudo: 2021.05 -> 2021.06
-Date: Sun, 20 Jun 2021 05:18:55 +0000
-Message-ID: <127525@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] moarvm: 2021.05 -> 2021.06
+Date: Sun, 20 Jun 2021 05:18:56 +0000
+Message-ID: <127525.patch.24c69ece8ed0@nixpkgs.nixlore.dev>
+In-Reply-To: <127525@nixpkgs.nixlore.dev>
+References: <127525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127525/commits/24c69ece8ed04b4877e5dc12b2782f8e693d5254
 X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Rakudo 2021.06 has just been released.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127525
-base-commit: f2122ea5815648effdd97157c7bf4e9a1a6dbb34
+ pkgs/development/interpreters/rakudo/moarvm.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/development/interpreters/rakudo/moarvm.nix b/pkgs/development/interpreters/rakudo/moarvm.nix
+index 0dbe0f5d97e3..60a5e071545e 100644
+--- a/pkgs/development/interpreters/rakudo/moarvm.nix
++++ b/pkgs/development/interpreters/rakudo/moarvm.nix
+@@ -3,11 +3,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "moarvm";
+-  version = "2021.05";
++  version = "2021.06";
+ 
+   src = fetchurl {
+-    url = "https://www.moarvm.org/releases/MoarVM-${version}.tar.gz";
+-    sha256 = "15x8lra3k7lpcisfxvrrz3jqp2dilfrwgqzxkknwlfsfcrw8fk5i";
++    url = "https://moarvm.org/releases/MoarVM-${version}.tar.gz";
++    sha256 = "19vjcyb9fg9msjw1ih00c2qby480gl4highw24zx7j84slhsj013";
+    };
+ 
+   buildInputs = [ perl ] ++ lib.optionals stdenv.isDarwin [ CoreServices ApplicationServices ];
+@@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
+ 
+   meta = with lib; {
+     description = "VM with adaptive optimization and JIT compilation, built for Rakudo";
+-    homepage    = "https://www.moarvm.org/";
++    homepage    = "https://moarvm.org";
+     license     = licenses.artistic2;
+     platforms   = platforms.unix;
+     maintainers = with maintainers; [ thoughtpolice vrthra sgo ];
