@@ -1,15 +1,15 @@
-From: "florianjacob" <florianjacob@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: tsm-client package: broken on 20.09 due to "patchelf: unsupported overlap of SHT_NOTE and PT_NOTE"
-Date: Sun, 20 Jun 2021 07:34:04 +0000
-Message-ID: <106257.c864512583@nixpkgs.nixlore.dev>
-In-Reply-To: <106257@nixpkgs.nixlore.dev>
-References: <106257@nixpkgs.nixlore.dev>
+Subject: Re: nixos.tests.installer.lvm stuck
+Date: Sun, 20 Jun 2021 13:08:44 +0000
+Message-ID: <106116.c864552383@nixpkgs.nixlore.dev>
+In-Reply-To: <106116@nixpkgs.nixlore.dev>
+References: <106116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106257#issuecomment-864512583
-X-GitHub-Login: florianjacob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/106116#issuecomment-864552383
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I really have to test this again with NixOS 21.05
+Closing since it's not been stuck for a while now
