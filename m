@@ -1,19 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "thefloweringash" <thefloweringash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ethash: 0.6.0 -> 0.7.0
-Date: Sun, 20 Jun 2021 01:55:44 +0000
-Message-ID: <124724.c864487692@nixpkgs.nixlore.dev>
-In-Reply-To: <124724@nixpkgs.nixlore.dev>
-References: <124724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] (darwin) openjdk: update to latest versions, add aarch64-darwin
+Date: Sun, 20 Jun 2021 03:16:37 +0000
+Message-ID: <124576.c864493423@nixpkgs.nixlore.dev>
+In-Reply-To: <124576@nixpkgs.nixlore.dev>
+References: <124576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124724#issuecomment-864487692
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124576#issuecomment-864493423
+X-GitHub-Login: thefloweringash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 124724` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> I believe this should be closed then?
 
-  1 package built:
-
-- ethash
+Yeah. I forgot about this, thanks for the reminder. 👍
