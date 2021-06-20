@@ -1,33 +1,79 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant: support here_travel_time component
-Date: Sun, 20 Jun 2021 16:20:42 +0000
-Message-ID: <127580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.herepy: init at 3.5.2
+Date: Sun, 20 Jun 2021 16:20:43 +0000
+Message-ID: <127580.patch.568f801bc822@nixpkgs.nixlore.dev>
+In-Reply-To: <127580@nixpkgs.nixlore.dev>
+References: <127580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127580/commits/568f801bc822f9eb679af9024a4eec1ac8e8f7c5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127580
-base-commit: 2f44c029ec9ede31602f34c8068737184e4c2a35
+ .../python-modules/herepy/default.nix         | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/herepy/default.nix
+
+diff --git a/pkgs/development/python-modules/herepy/default.nix b/pkgs/development/python-modules/herepy/default.nix
+new file mode 100644
+index 000000000000..6081f914c646
+--- /dev/null
++++ b/pkgs/development/python-modules/herepy/default.nix
+@@ -0,0 +1,40 @@
++{ lib
++, buildPythonPackage
++, pythonOlder
++, fetchFromGitHub
++, requests
++, pytestCheckHook
++, responses
++}:
++
++buildPythonPackage rec {
++  pname = "herepy";
++  version = "3.5.2";
++
++  disabled = pythonOlder "3.5";
++
++  src = fetchFromGitHub {
++    owner = "abdullahselek";
++    repo = "HerePy";
++    rev = version;
++    sha256 = "0z1brgnrzdzfmnydipja4hhrhnz4fwdjy3xa05mz28bwi6z52bcj";
++  };
++
++  propagatedBuildInputs = [
++    requests
++  ];
++
++  checkInputs = [
++    pytestCheckHook
++    responses
++  ];
++
++  pythonImportsCheck = [ "herepy" ];
++
++  meta = with lib; {
++    description = "Library that provides a Python interface to the HERE APIs";
++    homepage = "https://github.com/abdullahselek/HerePy";
++    license = licenses.mit;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7d212cb5ea0e..7706c5031915 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3208,6 +3208,8 @@ in {
+     inherit python;
+   });
+ 
++  herepy = callPackage ../development/python-modules/herepy { };
++
+   hetzner = callPackage ../development/python-modules/hetzner { };
+ 
+   heudiconv = callPackage ../development/python-modules/heudiconv { };
