@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Refresh the Ocaml package examples; document `useDune2`
-Date: Sun, 20 Jun 2021 00:18:35 +0000
-Message-ID: <127520.c864479914@nixpkgs.nixlore.dev>
-In-Reply-To: <127520@nixpkgs.nixlore.dev>
-References: <127520@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_factorio:_1.1.34_=E2=86=92_1.1.35?=
+Date: Sun, 20 Jun 2021 00:18:36 +0000
+Message-ID: <127491.c864479918@nixpkgs.nixlore.dev>
+In-Reply-To: <127491@nixpkgs.nixlore.dev>
+References: <127491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127520#issuecomment-864479914
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127491#issuecomment-864479918
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/ocaml-builddunepackage-not-working-in-21-05/13700/8
+Yup, LG! Thanks :)
