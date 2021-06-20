@@ -1,43 +1,52 @@
-From: "cdepillabout" <cdepillabout@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskellPackages: fix some instances of packages not taken from buildPackages
-Date: Sun, 20 Jun 2021 02:59:42 +0000
-Message-ID: <127494.rc654867812@nixpkgs.nixlore.dev>
-In-Reply-To: <127494.patch.d12ed89bda17@nixpkgs.nixlore.dev>
-References: <127494@nixpkgs.nixlore.dev> <127494.patch.d12ed89bda17@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] connman: 1.39 -> 1.40
+Date: Sun, 20 Jun 2021 03:15:23 +0000
+Message-ID: <127422.c864493312@nixpkgs.nixlore.dev>
+In-Reply-To: <127422@nixpkgs.nixlore.dev>
+References: <127422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127494#discussion_r654867812
-X-GitHub-Login: cdepillabout
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127422#issuecomment-864493312
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-> @@ -680,7 +680,7 @@ self: super: builtins.intersectAttrs super {
->    postgresql-pure = dontCheck super.postgresql-pure;
->  
->    retrie = overrideCabal super.retrie (drv: {
-> -    testToolDepends = [ pkgs.git pkgs.mercurial ];
-> +    testToolDepends = [ pkgs.buildPackages.git pkgs.buildPackages.mercurial ];
+Result of `nixpkgs-review pr 127422` at 55c5775d run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I'm not very familiar with cross compilation stuff.
+  7 packages built successfully:
 
-My understanding is that you want to get tools/libraries from `buildPackages` when they are used at build time on the build platform.  And you should get stuff from `pkgs` (or some variant of hostPkgsDrv or whatever) when you want to get tools/libraries that are used during runtime on the host platform.
+- connman
+- connman-gtk
+- connman-ncurses
+- connmanFull
+- connmanMinimal
+- connman_dmenu
+- nixos-install-tools
 
-In the case of cross-compilation, the build platform and the host platform will be different, so you have to be careful whether you get tools from `buildPackages` or `pkgs`.  But in the case of non-cross-compilation, you don't have to be careful whether you get things from `buildPackages` or `pkgs`, because they are the same.
+--------
 
-------------------------------------------
+Result of `nixpkgs-review pr 127422` at 55c5775d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Assuming the above is correct, my question here is as follows:
+  7 packages built successfully:
 
-Aren't `testToolDepends` mostly binaries that are needed while running the tests?  Shouldn't they be binaries that match the host platform, since the test binaries are all going to be run on the host platform?
+- connman
+- connman-gtk
+- connman-ncurses
+- connmanFull
+- connmanMinimal
+- connman_dmenu
+- nixos-install-tools
 
-------------------------------------------
+  1 suggestion:
 
-_edit_: Although now that I think about it, maybe you're goal is for static compilation to work well.  In the cross-compilation here, I think the build platform will be normal dynamically-linked glibc, and the host platform will be statically-linked musl.
+- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
 
-In this case, I imagine that the test tool depends _should_ be taken from the dynamically-linked glibc build platform, since that is bound to have more packages working (and a lot of these packages will probably already be in /nix/store).
+`gpl2` is a deprecated license, please check if project uses `gpl2Plus` or `gpl2Only` and change `meta.license` accordingly.
 
-I guess it is generally not easy to run the tests anyway if you are actually cross compiling for a completely different architecture, so maybe the above point doesn't matter.
-
-If this PR is actually to help with static linking, then maybe you can ping nh2 for a review?  I'd be surprised if he didn't have an opinion on this.
+Near pkgs/tools/networking/connman/connman.nix:169:5:
+```
+    |
+169 |     license = licenses.gpl2;
+    |     ^
+```
