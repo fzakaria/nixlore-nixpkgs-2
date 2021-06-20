@@ -1,48 +1,34 @@
-From: "IvarWithoutBones" <ivar.scholten@protonmail.com>
+From: "urlordjames" <urlordjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagelol: 0.2 -> unstable-2021-03-27
-Date: Sun, 20 Jun 2021 22:01:10 +0000
-Message-ID: <127603.patch.0980037db767@nixpkgs.nixlore.dev>
-In-Reply-To: <127603@nixpkgs.nixlore.dev>
-References: <127603@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] drogon: add options for optional dependencies
+Date: Sun, 20 Jun 2021 22:13:13 +0000
+Message-ID: <127604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127603/commits/0980037db76783c6f45a41d7d4b40136e57a64e6
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127604
+X-GitHub-Login: urlordjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/compression/imagelol/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/tools/compression/imagelol/default.nix b/pkgs/tools/compression/imagelol/default.nix
-index d54d2da2f90e..23afa223db50 100644
---- a/pkgs/tools/compression/imagelol/default.nix
-+++ b/pkgs/tools/compression/imagelol/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "imagelol";
--  version = "0.2";
-+  version = "unstable-2021-03-27";
- 
-   src = fetchFromGitHub {
-     owner = "MCRedstoner2004";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "0978zdrfj41jsqm78afyyd1l64iki9nwjvhd8ynii1b553nn4dmd";
-+    rev = "9be8791554d5090e1eb36af8ecb34fb711480ef1";
-+    sha256 = "0843aqx42rsh99m23qjp8lwavydh49d113ih1x3b6yy22ax9asnx";
-     fetchSubmodules = true;
-   };
- 
-@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
- 
-   installPhase = ''
-     mkdir -p $out/bin
--    cp ./ImageLOL $out/bin
-+    cp ./imagelol $out/bin
-   '';
- 
-   meta = with lib; {
+###### Things done
+- add options for including brotli, c-ares, sqlite, postgres, redis, and mysql
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127604
+base-commit: 5fa785a60a3377681d92e7e0436d93cf5b7d20d2
