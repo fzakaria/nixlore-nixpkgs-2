@@ -1,17 +1,25 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "gregkh" <gregkh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] soundtracker: 1.0.1 -> 1.0.2.1
-Date: Mon, 21 Jun 2021 16:47:00 +0000
-Message-ID: <127251.r688660227@nixpkgs.nixlore.dev>
-In-Reply-To: <127251@nixpkgs.nixlore.dev>
-References: <127251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Kernels 2021-06-18
+Date: Mon, 21 Jun 2021 16:48:14 +0000
+Message-ID: <127428.c865188713@nixpkgs.nixlore.dev>
+In-Reply-To: <127428@nixpkgs.nixlore.dev>
+References: <127428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127251#pullrequestreview-688660227
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127428#issuecomment-865188713
+X-GitHub-Login: gregkh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+On Mon, Jun 21, 2021 at 09:19:14AM -0700, TredwellGit wrote:
+> @gregkh please backport https://github.com/torvalds/linux/commit/d2e381c4963663bca6f30c3b996fa4dbafe8fcb5 to stable.
 
-Reviewed-by: OPNA2608 <OPNA2608@users.noreply.github.com>
+<formletter>
+
+This is not the correct way to submit patches for inclusion in the
+stable kernel tree.  Please read:
+    https://www.kernel.org/doc/html/latest/process/stable-kernel-rules.html
+for how to do this properly.
+
+</formletter>
