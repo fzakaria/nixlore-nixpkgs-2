@@ -1,43 +1,41 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [python-unstable] home-assistant-cli: 0.9.3 -> 0.9.4
-Date: Mon, 21 Jun 2021 12:22:16 +0000
-Message-ID: <127634.c864989862@nixpkgs.nixlore.dev>
-In-Reply-To: <127634@nixpkgs.nixlore.dev>
-References: <127634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libdecsync: init at 1.7.1
+Date: Mon, 21 Jun 2021 12:24:02 +0000
+Message-ID: <127632.c864990993@nixpkgs.nixlore.dev>
+In-Reply-To: <127632@nixpkgs.nixlore.dev>
+References: <127632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127634#issuecomment-864989862
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127632#issuecomment-864990993
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested on master … so it is incompatible with older click versions now FWIW. This is mildly incompatible with the tesla component, which transitively depends on `typer` through `authcaptureproxy`. Typer isn't yet compatible with click 8.x.
-```pytb
-_____________________ test_commands_not_loads[completion] ______________________
+Result of `nixpkgs-review pr 127632` at 6f98f05c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-plugin = 'completion'
+  1 package built successfully:
 
-    @pytest.mark.parametrize(
-        "plugin",
-        [
-            'completion',
-        ],
-    )
-    def test_commands_not_loads(plugin) -> None:
-        """Test loading of command."""
-        hac = HomeAssistantCli()
-    
-        ctx = cli.make_context('hass-cli', ['info'])
-    
-        cmd = hac.get_command(ctx, plugin)
-    
->       assert not cmd
-E       assert not <Group completion>
+- python38Packages.libdecsync (python39Packages.libdecsync)
 
-tests/test_plugins.py:85: AssertionError
-=========================== short test summary info ============================
-FAILED tests/test_plugins.py::test_commands_not_loads[completion] - assert no...
-========================= 1 failed, 52 passed in 6.76s =========================
-builder for '/nix/store/1idbbwx47azpbxdhswrsjxlya61krx76-homeassistant-cli-0.9.4.drv' failed with exit code 1
+  1 suggestion:
+
+- warning: no-python-tests <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-python-tests.md>
+
+Test runner could not discover any test cases: ‘Ran 0 tests in 0.000s’
+Near pkgs/development/python-modules/libdecsync/default.nix:13:0:
 ```
+   |
+13 |     description = "libdecsync is a Python3 wrapper around libdecsync for synchronizing using DecSync";
+   | ^
+```
+--------
+
+Result of `nixpkgs-review pr 127632` at 6f98f05c run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- python38Packages.libdecsync <https://gist.github.com/64f6dac13f2f605f258b593c725f7b81> (python39Packages.libdecsync)
+
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
