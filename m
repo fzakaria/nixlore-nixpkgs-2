@@ -1,43 +1,39 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghc884: patch for sphinx >= 4.0
-Date: Mon, 21 Jun 2021 14:12:42 +0000
-Message-ID: <127680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.ghc884: patch for sphinx >= 4.0
+Date: Mon, 21 Jun 2021 14:12:43 +0000
+Message-ID: <127680.patch.217973c0f433@nixpkgs.nixlore.dev>
+In-Reply-To: <127680@nixpkgs.nixlore.dev>
+References: <127680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127680/commits/217973c0f43340f6921ca166003c08fb98702bcd
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-    haskell.compiler.ghc884: patch for sphinx >= 4.0
+With sphinx 4, interpreting the conf.py fails due to a decode
+error: https://gitlab.haskell.org/ghc/ghc/-/issues/19962
+The fix is an one line change which we have to backport from GHC
+master.
 
-    With sphinx 4, interpreting the conf.py fails due to a decode
-    error: https://gitlab.haskell.org/ghc/ghc/-/issues/19962
-    The fix is an one line change which we have to backport from GHC
-    master.
-
-    9.2 and 8.10.6 will have a fix for this, GHC 9.0.1 and ghcHEAD
-    already have and GHC 8.10.4 has been patched in nixpkgs already.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+9.2 and 8.10.6 will have a fix for this, GHC 9.0.1 and ghcHEAD
+already have and GHC 8.10.4 has been patched in nixpkgs already.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127680
-base-commit: f61d6361673505e21f917613cd271a07eca97a99
+ pkgs/development/compilers/ghc/8.8.4.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/compilers/ghc/8.8.4.nix b/pkgs/development/compilers/ghc/8.8.4.nix
+index 002d83ef6be1..544b96f5e4f0 100644
+--- a/pkgs/development/compilers/ghc/8.8.4.nix
++++ b/pkgs/development/compilers/ghc/8.8.4.nix
+@@ -134,6 +134,9 @@ stdenv.mkDerivation (rec {
+     # upstream patch. Don't forget to check backport status of the upstream patch
+     # when adding new GHC releases in nixpkgs.
+     ./respect-ar-path.patch
++    # Fix documentation configuration which causes a syntax error with sphinx 4.*
++    # See also https://gitlab.haskell.org/ghc/ghc/-/issues/19962
++    ./sphinx-4-configuration.patch
+   ];
+ 
+   postPatch = "patchShebangs .";
