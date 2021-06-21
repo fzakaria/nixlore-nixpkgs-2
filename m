@@ -1,26 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "use sqlalchemy 1.3.x for mautrix-telegram"
-Date: Mon, 21 Jun 2021 21:55:08 +0000
-Message-ID: <127707.rc655729936@nixpkgs.nixlore.dev>
-In-Reply-To: <127707.rc655726122@nixpkgs.nixlore.dev>
-References: <127707@nixpkgs.nixlore.dev> <127707.rc655726122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: make fortran support optional, disable fortran on aarch64-darwin
+Date: Mon, 21 Jun 2021 22:01:20 +0000
+Message-ID: <127694.c865372866@nixpkgs.nixlore.dev>
+In-Reply-To: <127694@nixpkgs.nixlore.dev>
+References: <127694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127707#discussion_r655729936
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127694#issuecomment-865372866
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
-> @@ -1,18 +1,28 @@
->  { lib, python3, mautrix-telegram, fetchFromGitHub }:
->  
-> -with python3.pkgs;
-> -
->  let
-> +  python = python3.override {
-> +    packageOverrides = self: super: {
-> +      sqlalchemy = super.sqlalchemy.overridePythonAttrs (oldAttrs: rec {
-
-Come on, the other one is way more common.
+macos 10.15 successfully builds `openmpi` and a small selection of depending packages (probably because nothing's truly changed). Looks useful to me.
