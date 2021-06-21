@@ -1,24 +1,33 @@
-From: "shaunsingh" <shaunsingh@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Basictex
-Date: Mon, 21 Jun 2021 13:50:27 +0000
-Message-ID: <127673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] qbe: unstable-2020-10-05 -> unstable-2021-06-17, enable tests, add passthru.tests
+Date: Mon, 21 Jun 2021 13:56:28 +0000
+Message-ID: <127674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127673
-X-GitHub-Login: shaunsingh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127674
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-BasicTeX is a much smaller alternate TeX Distribution for users who do not want to download the full TeX Live, or have unreliable internet connections. BasicTeX is a subset of TeX Live of size 110 megabytes instead of 2 gigabytes. BasicTeX does not overwrite the full distribution; it is installed in /usr/local/texlive/2021basic.
+###### Motivation for this change
 
-**Metadata**
+###### Things done
 
-* homepage URL: https://tug.org/mactex/morepackages.html
-* source URL: https://github.com/TeX-Live/texlive-source (not sure)
-* license: Mixed free licenses
-* platforms: darwin
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/127673
+GitHub: https://github.com/NixOS/nixpkgs/pull/127674
+base-commit: 14afd6e5f98a105ba9c5ce66186564d908c56ee1
