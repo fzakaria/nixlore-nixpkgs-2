@@ -1,42 +1,25 @@
-From: "David Arnold" <dgx.arnold@gmail.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTest: Force system.nixos.revision constant
-Date: Mon, 21 Jun 2021 04:30:45 +0000
-Message-ID: <127628.patch.8bbdff45816c@nixpkgs.nixlore.dev>
-In-Reply-To: <127628@nixpkgs.nixlore.dev>
-References: <127628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: point out that nixos-21.05 has gnuradio 3.9
+Date: Mon, 21 Jun 2021 04:51:28 +0000
+Message-ID: <127586.rc655072446@nixpkgs.nixlore.dev>
+In-Reply-To: <127586.patch.c789c53ce55d@nixpkgs.nixlore.dev>
+References: <127586@nixpkgs.nixlore.dev> <127586.patch.c789c53ce55d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127628/commits/8bbdff45816c657f679cd77c0a0dbca534a85bf3
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127586#discussion_r655072446
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nixos tests are blended with other system configurations, hence
-their settings must be either enforced or defaulted.
+> diff --git a/nixos/doc/manual/release-notes/rl-2105.xml b/nixos/doc/manual/release-notes/rl-2105.xml
+> @@ -113,11 +113,11 @@
+>    <itemizedlist>
+>     <listitem>
+>      <para>
+> -     <link xlink:href="https://www.gnuradio.org/">GNURadio</link> 3.8 was
+> +     <link xlink:href="https://www.gnuradio.org/">GNURadio</link> 3.8 and 3.9 was
 
-This particular setting is set via lib.nixosSystem as
-`system.nixos.revision = final.mkIf (self ? rev) self.rev;` which would
-mean that without this change no flake generated nixos could be blended
-with nixos testing.
-
-This setting was made previously constant in
-169c6b4b1478a3a0c823c99ea39d4082f76a2708 in order to avoid pointless
-rebuilds of the testing VMs, but was set without enforcing it.
----
- nixos/lib/build-vms.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/lib/build-vms.nix b/nixos/lib/build-vms.nix
-index 064e44f643b2..f0a58628c68a 100644
---- a/nixos/lib/build-vms.nix
-+++ b/nixos/lib/build-vms.nix
-@@ -41,7 +41,7 @@ rec {
-             # The human version (e.g. 21.05-pre) is left as is, because it is useful
-             # for external modules that test with e.g. nixosTest and rely on that
-             # version number.
--            config.system.nixos.revision = "constant-nixos-revision";
-+            config.system.nixos.revision = mkForce "constant-nixos-revision";
-           }
-           { key = "nodes"; _module.args.nodes = nodes; }
-         ] ++ optional minimal ../modules/testing/minimal-kernel.nix;
+```suggestion
+     <link xlink:href="https://www.gnuradio.org/">GNURadio</link> 3.8 and 3.9 were
+```
