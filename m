@@ -1,15 +1,15 @@
-From: "stale" <stale@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fingerprint support for Lenovo P50 was reverted
-Date: Sun, 20 Jun 2021 12:15:38 +0000
-Message-ID: <103739.c864545121@nixpkgs.nixlore.dev>
-In-Reply-To: <103739@nixpkgs.nixlore.dev>
-References: <103739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs-lib: allow paths in TOML, YAML and JSON
+Date: Mon, 21 Jun 2021 01:11:21 +0000
+Message-ID: <103920.c864654161@nixpkgs.nixlore.dev>
+In-Reply-To: <103920@nixpkgs.nixlore.dev>
+References: <103920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103739#issuecomment-864545121
-X-GitHub-Login: stale
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103920#issuecomment-864654161
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I marked this as stale due to inactivity. &rarr; [More info](https://github.com/NixOS/nixpkgs/blob/master/.github/STALE-BOT.md)
+I'm still using this patch to make my config work.
