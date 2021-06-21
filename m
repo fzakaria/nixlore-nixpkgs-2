@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "rb2k" <rb2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Cobalt
-Date: Mon, 21 Jun 2021 14:51:41 +0000
-Message-ID: <127574.closed.1624287101@nixpkgs.nixlore.dev>
-In-Reply-To: <127574@nixpkgs.nixlore.dev>
-References: <127574@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdnf: 0.63.0 -> 0.63.1
+Date: Mon, 21 Jun 2021 14:53:26 +0000
+Message-ID: <127636.r688524900@nixpkgs.nixlore.dev>
+In-Reply-To: <127636@nixpkgs.nixlore.dev>
+References: <127636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127574
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127636#pullrequestreview-688524900
+X-GitHub-Login: rb2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: rb2k <rb2k@users.noreply.github.com>
