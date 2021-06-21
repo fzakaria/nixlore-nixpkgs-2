@@ -1,40 +1,19 @@
-From: "dan4ik" <6057430gu@gmail.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] fixed tonelib-gfx
-Date: Mon, 21 Jun 2021 18:49:08 +0000
-Message-ID: <127712.patch.082131efbf8e@nixpkgs.nixlore.dev>
-In-Reply-To: <127712@nixpkgs.nixlore.dev>
-References: <127712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "use sqlalchemy 1.3.x for mautrix-telegram"
+Date: Mon, 21 Jun 2021 18:49:43 +0000
+Message-ID: <127707.c865264426@nixpkgs.nixlore.dev>
+In-Reply-To: <127707@nixpkgs.nixlore.dev>
+References: <127707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127712/commits/082131efbf8e7d3dc475ca16dd7dfd7838bf1145
-X-GitHub-Login: dan4ik605743
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127707#issuecomment-865264426
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/tonelib-gfx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This should not be merged as-is, otherwise we'd break mautrix-telegram again. Also we have several versioned packages already and can catch potential conflicts using `pythonCatchConflictsHook`, so one would find problems during the derivation's build.
 
-diff --git a/pkgs/applications/audio/tonelib-gfx/default.nix b/pkgs/applications/audio/tonelib-gfx/default.nix
-index cb29e494d241..137014508a3c 100644
---- a/pkgs/applications/audio/tonelib-gfx/default.nix
-+++ b/pkgs/applications/audio/tonelib-gfx/default.nix
-@@ -6,7 +6,7 @@
- , gtk3
- , glib
- , desktop-file-utils
--, alsaLib
-+, alsa-lib
- , libjack2
- , harfbuzz
- , fribidi
-@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
-     gtk3
-     glib
-     desktop-file-utils
--    alsaLib
-+    alsa-lib
-     libjack2
-     harfbuzz
-     fribidi
+I don't have a strong opinion about whether to instantiate a new python package-set or do overrides manually.
+
+Also (slightly) related: #127599.
