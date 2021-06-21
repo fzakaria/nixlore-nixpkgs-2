@@ -1,38 +1,121 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pantheon.elementary-mail: init at unstable-2021-06-21
-Date: Mon, 21 Jun 2021 16:49:54 +0000
-Message-ID: <127696@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pantheon.elementary-mail: init at unstable-2021-06-21
+Date: Mon, 21 Jun 2021 16:49:55 +0000
+Message-ID: <127696.patch.246ae1de110e@nixpkgs.nixlore.dev>
+In-Reply-To: <127696@nixpkgs.nixlore.dev>
+References: <127696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127696
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127696/commits/246ae1de110ea1fc2644dbd6888da16b943c1dd6
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Closes https://github.com/NixOS/nixpkgs/issues/83252
-Aids in https://github.com/NixOS/nixpkgs/issues/58161
-
-The reasoning for choosing an unstable version is that there hasn't been a release in ***3 years***. My hope is they'll "release" soon (the project is still seeing very active development) and we can move to it.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127696
-base-commit: 3be5e9248e23f5dbf0863c9fc6a0f2cbe1ef3484
+ .../pantheon/apps/elementary-mail/default.nix | 82 +++++++++++++++++++
+ pkgs/desktops/pantheon/default.nix            |  2 +
+ 2 files changed, 84 insertions(+)
+ create mode 100644 pkgs/desktops/pantheon/apps/elementary-mail/default.nix
+
+diff --git a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
+new file mode 100644
+index 000000000000..b909f2472ad0
+--- /dev/null
++++ b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
+@@ -0,0 +1,82 @@
++{ lib, stdenv
++, fetchFromGitHub
++, nix-update-script
++, pantheon
++, pkg-config
++, meson
++, ninja
++, python3
++, vala
++, desktop-file-utils
++, gtk3
++, libxml2
++, libhandy
++, webkitgtk
++, folks
++, libgdata
++, sqlite
++, granite
++, elementary-icon-theme
++, evolution-data-server
++, appstream
++, wrapGAppsHook
++, libgee
++}:
++
++stdenv.mkDerivation rec {
++  pname = "elementary-mail";
++  version = "unstable-2021-06-21";
++
++  repoName = "mail";
++
++  src = fetchFromGitHub {
++    owner = "elementary";
++    repo = repoName;
++    rev = "c64c87fabb31dea8dc388152d5a835401993acf4";
++    sha256 = "yEUg1IbYbzOJiklnqR23X+aGVE9j4F9iH8FkmlB15x4=";
++  };
++
++  passthru = {
++    updateScript = nix-update-script {
++      attrPath = "pantheon.${pname}";
++    };
++  };
++
++  nativeBuildInputs = [
++    appstream
++    desktop-file-utils
++    libxml2
++    meson
++    ninja
++    pkg-config
++    python3
++    vala
++    wrapGAppsHook
++  ];
++
++  buildInputs = [
++    elementary-icon-theme
++    evolution-data-server
++    folks
++    granite
++    gtk3
++    libgdata
++    libgee
++    libhandy
++    sqlite
++    webkitgtk
++  ];
++
++  postPatch = ''
++    chmod +x meson/post_install.py
++    patchShebangs meson/post_install.py
++  '';
++
++  meta = with lib; {
++    description = "Mail app designed for elementary OS";
++    homepage = "https://github.com/elementary/mail";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = pantheon.maintainers ++ [ maintainers.ethancedwards8 ];
++  };
++}
+diff --git a/pkgs/desktops/pantheon/default.nix b/pkgs/desktops/pantheon/default.nix
+index 82d6a87b1090..5ff368a642ed 100644
+--- a/pkgs/desktops/pantheon/default.nix
++++ b/pkgs/desktops/pantheon/default.nix
+@@ -49,6 +49,8 @@ lib.makeScope pkgs.newScope (self: with self; {
+ 
+   elementary-feedback = callPackage ./apps/elementary-feedback { };
+ 
++  elementary-mail = callPackage ./apps/elementary-mail { };
++
+   elementary-music = callPackage ./apps/elementary-music { };
+ 
+   elementary-photos = callPackage ./apps/elementary-photos { };
