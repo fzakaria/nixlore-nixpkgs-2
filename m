@@ -1,42 +1,36 @@
-From: "devhell" <devhell@mailfresser.de>
+From: "eadwu" <eadwu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wlgreet: 2020-10-20 -> 0.3
-Date: Mon, 21 Jun 2021 18:44:04 +0000
-Message-ID: <127710.patch.99e1093e758c@nixpkgs.nixlore.dev>
-In-Reply-To: <127710@nixpkgs.nixlore.dev>
-References: <127710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nvidia_x11: #127693
+Date: Mon, 21 Jun 2021 18:46:32 +0000
+Message-ID: <127711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127710/commits/99e1093e758cad44831e1c51cf891136d0ae4190
-X-GitHub-Login: devhell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127711
+X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/wlgreet/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Tested build of `linuxPackages.nvidia_x11_beta`
 
-diff --git a/pkgs/os-specific/linux/wlgreet/default.nix b/pkgs/os-specific/linux/wlgreet/default.nix
-index 2bbf01b01c5e..4758945e41ab 100644
---- a/pkgs/os-specific/linux/wlgreet/default.nix
-+++ b/pkgs/os-specific/linux/wlgreet/default.nix
-@@ -5,16 +5,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wlgreet";
--  version = "2020-10-20";
-+  version = "0.3";
- 
-   src = fetchFromSourcehut {
-     owner = "~kennylevinsen";
-     repo = pname;
--    rev = "4425d296b81550cce01f044fbd7ff083e37550f4";
-+    rev = version;
-     sha256 = "0n0lzg3y1z5s9s6kfkdj5q8w67bqpw08hqfccc5kz0ninzy9j0cc";
-   };
- 
--  cargoSha256 = "08m8r8wy7yg5lhmyfx4n0vaf99xv97vzrs774apyxxx2wkhbyjhg";
-+  cargoSha256 = "1lwy8xmkl9n3fj3wlf80wp728nn9p5rjnbgmm2cbpqxklcgbmxhm";
- 
-   meta = with lib; {
-     description = "Raw wayland greeter for greetd, to be run under sway or similar";
+Fixes: #127693
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127711
+base-commit: d6732c5f6a90f8edfbc5304053c2e31cf73589f4
