@@ -1,41 +1,43 @@
-From: "Kim Lindberger" <kim.lindberger@gmail.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "[21.05] php/generic: Allow to extend PHP_INI_SCAN_DIR"
-Date: Mon, 21 Jun 2021 14:09:10 +0000
-Message-ID: <127679.patch.65a1707f2585@nixpkgs.nixlore.dev>
-In-Reply-To: <127679@nixpkgs.nixlore.dev>
-References: <127679@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskell.compiler.ghc884: patch for sphinx >= 4.0
+Date: Mon, 21 Jun 2021 14:12:42 +0000
+Message-ID: <127680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127679/commits/65a1707f258595bf0b64e06be87b551b1af8d9c3
-X-GitHub-Login: talyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127680
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/generic.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+    haskell.compiler.ghc884: patch for sphinx >= 4.0
 
-diff --git a/pkgs/development/interpreters/php/generic.nix b/pkgs/development/interpreters/php/generic.nix
-index 46ca2e6ebdaf..13fd811c4ea8 100644
---- a/pkgs/development/interpreters/php/generic.nix
-+++ b/pkgs/development/interpreters/php/generic.nix
-@@ -125,15 +125,15 @@ let
-                   ln -s ${extraInit} $out/lib/php.ini
- 
-                   if test -e $out/bin/php; then
--                    wrapProgram $out/bin/php --prefix PHP_INI_SCAN_DIR : $out/lib
-+                    wrapProgram $out/bin/php --set PHP_INI_SCAN_DIR $out/lib
-                   fi
- 
-                   if test -e $out/bin/php-fpm; then
--                    wrapProgram $out/bin/php-fpm --prefix PHP_INI_SCAN_DIR : $out/lib
-+                    wrapProgram $out/bin/php-fpm --set PHP_INI_SCAN_DIR $out/lib
-                   fi
- 
-                   if test -e $out/bin/phpdbg; then
--                    wrapProgram $out/bin/phpdbg --prefix PHP_INI_SCAN_DIR : $out/lib
-+                    wrapProgram $out/bin/phpdbg --set PHP_INI_SCAN_DIR $out/lib
-                   fi
-                 '';
-               };
+    With sphinx 4, interpreting the conf.py fails due to a decode
+    error: https://gitlab.haskell.org/ghc/ghc/-/issues/19962
+    The fix is an one line change which we have to backport from GHC
+    master.
+
+    9.2 and 8.10.6 will have a fix for this, GHC 9.0.1 and ghcHEAD
+    already have and GHC 8.10.4 has been patched in nixpkgs already.
+
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127680
+base-commit: f61d6361673505e21f917613cd271a07eca97a99
