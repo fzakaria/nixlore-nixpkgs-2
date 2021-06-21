@@ -1,17 +1,17 @@
-From: "slotThe" <slotThe@users.noreply.github.com>
+From: "domenkozar" <domenkozar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Link to Libera instead of Freenode
-Date: Mon, 21 Jun 2021 18:02:25 +0000
-Message-ID: <127476.c865235680@nixpkgs.nixlore.dev>
-In-Reply-To: <127476@nixpkgs.nixlore.dev>
-References: <127476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/45] haskellPackages: update stackage and hackage
+Date: Mon, 21 Jun 2021 18:06:53 +0000
+Message-ID: <127438.c865238807@nixpkgs.nixlore.dev>
+In-Reply-To: <127438@nixpkgs.nixlore.dev>
+References: <127438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127476#issuecomment-865235680
-X-GitHub-Login: slotThe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127438#issuecomment-865238807
+X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay, I have squashed the commits and adjusted the commit message to also mention Matrix.
+> I hope to have release out in the next hour (running functional tests).
 
-EDIT: I'm not sure what's up with the CI failure, as I did not touch that part of the manual.
+0.6.1 is on hackage.
