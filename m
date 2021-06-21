@@ -1,39 +1,29 @@
-From: "Philipp Bartsch" <phil@grmr.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnome-feeds: 0.16.1 -> 0.16.2
-Date: Mon, 21 Jun 2021 22:39:35 +0000
-Message-ID: <127726.patch.8eb36583e39d@nixpkgs.nixlore.dev>
-In-Reply-To: <127726@nixpkgs.nixlore.dev>
-References: <127726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wikidpad: init wikidpad-master-2019-07-31
+Date: Mon, 21 Jun 2021 22:42:02 +0000
+Message-ID: <127724.rc655750398@nixpkgs.nixlore.dev>
+In-Reply-To: <127724.patch.f33d2a56923c@nixpkgs.nixlore.dev>
+References: <127724@nixpkgs.nixlore.dev> <127724.patch.f33d2a56923c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127726/commits/8eb36583e39dd4830ee37211cb193c577038f5ed
-X-GitHub-Login: tnias
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127724#discussion_r655750398
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/feedreaders/gnome-feeds/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/misc/wikidpad/default.nix b/pkgs/applications/misc/wikidpad/default.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +  python = python.withPackages (p: with p; [ setuptools wxPython_4_1 six]);
+> +  src = fetchFromGitHub { inherit (lib.importJSON ./master.json) owner repo rev sha256; };
+> +
+> +  mainProgram = "WikidPad";
+> +  launcher = writeShellScript mainProgram ''
+> +    #https://stackoverflow.com/questions/59895/how-can-i-get-the-source-directory-of-a-bash-script-from-within-the-script-itsel
+> +    DIR="$( cd "$( dirname "''${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
+> +    cd -- "$DIR/.." || { echo cd failed; exit; }
 
-diff --git a/pkgs/applications/networking/feedreaders/gnome-feeds/default.nix b/pkgs/applications/networking/feedreaders/gnome-feeds/default.nix
-index a80d0aa28d0d..62ffe15e6183 100644
---- a/pkgs/applications/networking/feedreaders/gnome-feeds/default.nix
-+++ b/pkgs/applications/networking/feedreaders/gnome-feeds/default.nix
-@@ -20,14 +20,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "gnome-feeds";
--  version = "0.16.1";
-+  version = "0.16.2";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "gfeeds";
-     rev = version;
--    sha256 = "10hq06nx7lcm3dqq34qkxc6k6383mvjs7pxii9y9995d9kk5a49k";
-+    sha256 = "sha256-66dwVR9owg050aHCHJek7jYnT+/yyCKo4AaUE0hCqBA=";
-   };
- 
-   format = "other";
+```suggestion
+    cd "${placeholder "out"}/.."
+```
