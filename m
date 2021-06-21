@@ -1,15 +1,15 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Fingerprint support for Lenovo P50 was reverted
-Date: Mon, 21 Jun 2021 07:40:15 +0000
-Message-ID: <103739.closed.1624261215@nixpkgs.nixlore.dev>
-In-Reply-To: <103739@nixpkgs.nixlore.dev>
-References: <103739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs-lib: allow paths in TOML, YAML and JSON
+Date: Mon, 21 Jun 2021 11:46:45 +0000
+Message-ID: <103920.c864968605@nixpkgs.nixlore.dev>
+In-Reply-To: <103920@nixpkgs.nixlore.dev>
+References: <103920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/103739
-X-GitHub-Login: Valodim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103920#issuecomment-864968605
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Looking good, but can you extend the test cases in pkgs/pkgs-lib/tests/formats.nix with this?
