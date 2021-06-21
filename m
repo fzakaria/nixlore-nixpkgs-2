@@ -1,20 +1,22 @@
-From: "hrhino" <hrhino@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hobbes: unstable-2020-05-19 -> unstable-2021-04-28 with LLVM 11 support
-Date: Mon, 21 Jun 2021 16:29:44 +0000
-Message-ID: <124490.rc655536015@nixpkgs.nixlore.dev>
-In-Reply-To: <124490.rc639827717@nixpkgs.nixlore.dev>
-References: <124490@nixpkgs.nixlore.dev> <124490.rc639827717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] plocate: init at 1.1.7
+Date: Mon, 21 Jun 2021 22:52:15 +0000
+Message-ID: <124259.rc655754255@nixpkgs.nixlore.dev>
+In-Reply-To: <124259.rc638043415@nixpkgs.nixlore.dev>
+References: <124259@nixpkgs.nixlore.dev> <124259.rc638043415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124490#discussion_r655536015
-X-GitHub-Login: hrhino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124259#discussion_r655754255
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/hobbes/default.nix b/pkgs/development/tools/hobbes/default.nix
-> @@ -1,29 +1,30 @@
-> -{ lib, stdenv, fetchFromGitHub, cmake, llvm_6, ncurses, readline, zlib, libxml2 }:
-> +{ lib, stdenv, fetchFromGitHub, cmake, llvm_12, ncurses, python27, readline, zlib, libxml2 }:
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -25356,6 +25356,8 @@ in
+>  
+>    mlocate = callPackage ../tools/misc/mlocate { };
+>  
+> +  plocate = callPackage ../tools/misc/plocate { };
 
-ack; will do
+`plocate` is a different software; there is no reason to put them without whitespace.
