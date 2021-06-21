@@ -1,35 +1,47 @@
-From: "turion" <turion@users.noreply.github.com>
+From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] agdaPackages.standard-library: 1.6 -> 1.7
-Date: Mon, 21 Jun 2021 08:00:28 +0000
-Message-ID: <127639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] agdaPackages.standard-library: 1.6 -> 1.7
+Date: Mon, 21 Jun 2021 08:00:29 +0000
+Message-ID: <127639.patch.027d839725b6@nixpkgs.nixlore.dev>
+In-Reply-To: <127639@nixpkgs.nixlore.dev>
+References: <127639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127639/commits/027d839725b687f35999382d40c0d6e8046d9280
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Needs to wait until `haskellPackages.Agda` has updated to 2.6.2.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127639
-base-commit: 873ebe97858b0483ca51ef0fcd7d34c813c1e0c2
+ .../development/libraries/agda/standard-library/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/libraries/agda/standard-library/default.nix b/pkgs/development/libraries/agda/standard-library/default.nix
+index b77c9044834f..99cb863a598d 100644
+--- a/pkgs/development/libraries/agda/standard-library/default.nix
++++ b/pkgs/development/libraries/agda/standard-library/default.nix
+@@ -2,13 +2,13 @@
+ 
+ mkDerivation rec {
+   pname = "standard-library";
+-  version = "1.6";
++  version = "1.7";
+ 
+   src = fetchFromGitHub {
+     repo = "agda-stdlib";
+     owner = "agda";
+     rev = "v${version}";
+-    sha256 = "1smvnid7r1mc4lp34pfrbzgzrcl0gmw0dlkga8z0r3g2zhj98lz1";
++    sha256 = "14h3jprm6924g9576v25axn9v6xnip354hvpzlcqsc5qqyj7zzjs";
+   };
+ 
+   nativeBuildInputs = [ (ghcWithPackages (self : [ self.filemanip ])) ];
+@@ -16,7 +16,7 @@ mkDerivation rec {
+     runhaskell GenerateEverything.hs
+     # We will only build/consider Everything.agda, in particular we don't want Everything*.agda
+     # do be copied to the store.
+-    rm EverythingSafe.agda EverythingSafeGuardedness.agda EverythingSafeSizedTypes.agda
++    rm EverythingSafe.agda
+   '';
+ 
+   passthru.tests = { inherit (nixosTests) agda; };
