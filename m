@@ -1,15 +1,32 @@
-From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: AMD random video crash
-Date: Mon, 21 Jun 2021 20:56:03 +0000
-Message-ID: <126771.c865337991@nixpkgs.nixlore.dev>
-In-Reply-To: <126771@nixpkgs.nixlore.dev>
-References: <126771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] open-fonts: init at 0.7.0
+Date: Mon, 21 Jun 2021 21:59:06 +0000
+Message-ID: <126657.rc655731895@nixpkgs.nixlore.dev>
+In-Reply-To: <126657.patch.80565f5b5ed0@nixpkgs.nixlore.dev>
+References: <126657@nixpkgs.nixlore.dev> <126657.patch.80565f5b5ed0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126771#issuecomment-865337991
-X-GitHub-Login: IvarWithoutBones
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126657#discussion_r655731895
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We might want to consider temporarily reverting this, as it currently breaks more machines than it adds support for.
+> diff --git a/pkgs/data/fonts/open-fonts/default.nix b/pkgs/data/fonts/open-fonts/default.nix
+> @@ -0,0 +1,30 @@
+> +{ lib, fetchurl }:
+> +
+> +let
+> +  version = "0.7.0";
+> +in
+> +fetchurl {
+> +  name = "open-fonts-${version}";
+
+```suggestion
+let
+  pname = "open-fonts";
+  version = "0.7.0";
+in
+fetchurl {
+  name = "${pname}-${version}";
+```
