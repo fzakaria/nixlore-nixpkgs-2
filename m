@@ -1,33 +1,27 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: version in /etc/os-release is verbose
-Date: Mon, 21 Jun 2021 15:29:52 +0000
-Message-ID: <127654.c865127551@nixpkgs.nixlore.dev>
-In-Reply-To: <127654@nixpkgs.nixlore.dev>
-References: <127654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libdecsync: init at 1.7.1
+Date: Mon, 21 Jun 2021 15:34:48 +0000
+Message-ID: <127632.rc655490499@nixpkgs.nixlore.dev>
+In-Reply-To: <127632.rc655247785@nixpkgs.nixlore.dev>
+References: <127632@nixpkgs.nixlore.dev> <127632.rc655247785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127654#issuecomment-865127551
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127632#discussion_r655490499
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is probably the fix:
+> diff --git a/pkgs/development/python-modules/libdecsync/default.nix b/pkgs/development/python-modules/libdecsync/default.nix
+> @@ -0,0 +1,18 @@
+> [...]
+> +
+> +  src = python3Packages.fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "IcdOOgkj3sfLuP+pkSEaHmqot+km3wLJNx+H/4ONz+g=";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "libdecsync is a Python3 wrapper around libdecsync for synchronizing using DecSync";
 
-``` patch
---- a/nixos/modules/misc/version.nix
-+++ b/nixos/modules/misc/version.nix
-@@ -103,9 +103,10 @@ in
-       ''
-         NAME=NixOS
-         ID=nixos
--        VERSION="${cfg.version} (${cfg.codeName})"
-+        VERSION="${cfg.release} (${cfg.codeName})"
-         VERSION_CODENAME=${toLower cfg.codeName}
--        VERSION_ID="${cfg.version}"
-+        VERSION_ID="${cfg.release}"
-+        BUILD_ID="${cfg.version}"
-         PRETTY_NAME="NixOS ${cfg.release} (${cfg.codeName})"
-         LOGO="nix-snowflake"
-         HOME_URL="https://nixos.org/"
-```
+Yes, propogatedBuildInputs would be correct right?
