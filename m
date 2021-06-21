@@ -1,34 +1,38 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "Ilan Joselevich" <personal@ilanjoselevich.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solaar: 1.0.5 -> 1.0.6
-Date: Mon, 21 Jun 2021 12:36:12 +0000
-Message-ID: <127660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solaar: 1.0.5 -> 1.0.6
+Date: Mon, 21 Jun 2021 12:36:13 +0000
+Message-ID: <127660.patch.02acc0af3ae3@nixpkgs.nixlore.dev>
+In-Reply-To: <127660@nixpkgs.nixlore.dev>
+References: <127660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127660/commits/02acc0af3ae33ba6464072717719131d39b61194
 X-GitHub-Login: Kranzes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Simple version bump.
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x]  Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127660
-base-commit: 4d66930f13656cada9f326299ed45c5df3522d28
+ pkgs/applications/misc/solaar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/misc/solaar/default.nix b/pkgs/applications/misc/solaar/default.nix
+index bb1573f74c54..b6059ac1a71b 100644
+--- a/pkgs/applications/misc/solaar/default.nix
++++ b/pkgs/applications/misc/solaar/default.nix
+@@ -4,13 +4,13 @@
+ # logitech-udev-rules instead of adding this to services.udev.packages on NixOS
+ python3Packages.buildPythonApplication rec {
+   pname = "solaar";
+-  version = "1.0.5";
++  version = "1.0.6";
+ 
+   src = fetchFromGitHub {
+     owner = "pwr-Solaar";
+     repo = "Solaar";
+     rev = version;
+-    sha256 = "sha256-k87DqIkvy5CVEsHT82ZArSM2JBi5sYdSCPfP4KjI850=";
++    sha256 = "sha256-Ys0005hIQ+fT4oMeU5iFtbLNqn1WM6iLdIKGwdyn7BM=";
+   };
+ 
+   propagatedBuildInputs = with python3Packages; [
