@@ -1,15 +1,15 @@
-From: "wmertens" <wmertens@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libdvdnav: 6.1.0 -> 6.1.1
-Date: Mon, 21 Jun 2021 05:01:25 +0000
-Message-ID: <121175.merged.1624251685@nixpkgs.nixlore.dev>
-In-Reply-To: <121175@nixpkgs.nixlore.dev>
-References: <121175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] why3: 1.3.3 -> 1.4.0
+Date: Mon, 21 Jun 2021 13:39:27 +0000
+Message-ID: <121231.c865041435@nixpkgs.nixlore.dev>
+In-Reply-To: <121231@nixpkgs.nixlore.dev>
+References: <121231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121175
-X-GitHub-Login: wmertens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121231#issuecomment-865041435
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 9ecfa7c422619279bfdac724cba25aea3c9dd1ca.
+Frama-C Vanadium is out (rc1). I guess it can be updated in `nixpkgs` as part of this PR.
