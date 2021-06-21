@@ -1,18 +1,29 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] services.xorg.config: Extend docs
-Date: Mon, 21 Jun 2021 08:15:16 +0000
-Message-ID: <127166.c864828352@nixpkgs.nixlore.dev>
-In-Reply-To: <127166@nixpkgs.nixlore.dev>
-References: <127166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/python: explain bulk package set updates
+Date: Mon, 21 Jun 2021 08:16:24 +0000
+Message-ID: <127427.rc655168051@nixpkgs.nixlore.dev>
+In-Reply-To: <127427.patch.7ea416c94bc6@nixpkgs.nixlore.dev>
+References: <127427@nixpkgs.nixlore.dev> <127427.patch.7ea416c94bc6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127166#issuecomment-864828352
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127427#discussion_r655168051
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While I approve of the documentation improvement, can't we change NixOS definitions to come before user definitions?
-We could have `mkBefore < definitions from NixOS with mkOrder  < definitions with default order < mkAfter`.
+> diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+> @@ -1602,3 +1602,29 @@ The following rules are desired to be respected:
+> [...]
+> +
+> +### Updating packages in bulk
+> +
+> +There is a tool to update alot of python libraries in bulk, it exists at
+> +`./maintainers/scripts/update-python-libraries` with this repository.
+> +
+> +It can quickly update minor or major versions for all packages selected
+> +and create update commits, and supports the `fetchPypi`, `fetchUrl` and
 
-"All configuration is error"
+```suggestion
+and create update commits, and supports the `fetchPypi`, `fetchurl` and
+```
