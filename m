@@ -1,27 +1,15 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive.texdoc: build Data.tlpdb.lua
-Date: Mon, 21 Jun 2021 09:57:03 +0000
-Message-ID: <127492.rc655239424@nixpkgs.nixlore.dev>
-In-Reply-To: <127492.patch.6d56f9542473@nixpkgs.nixlore.dev>
-References: <127492@nixpkgs.nixlore.dev> <127492.patch.6d56f9542473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak: 13.0.1 -> 14.0.0
+Date: Mon, 21 Jun 2021 09:59:08 +0000
+Message-ID: <127454.c864902803@nixpkgs.nixlore.dev>
+In-Reply-To: <127454@nixpkgs.nixlore.dev>
+References: <127454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127492#discussion_r655239424
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127454#issuecomment-864902803
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-> @@ -56,6 +57,33 @@ let
-> [...]
-> +          if [[ -f "$out"/scripts/texdoc/texdoc.tlu ]]; then
-> +            patch -p1 -d "$out" < "${reproPatch}"
-> +
-> +            unxz --stdout "${tlpdb}" > texlive.tlpdb
-> +
-> +            TEXMFCNF="${bin.core}"/share/texmf-dist/web2c TEXMF="$out" TEXMFVAR=. \
-> +              "${bin.luatex}"/bin/texlua "$out"/scripts/texdoc/texdoc.tlu \
-> +              -c texlive_tlpdb=texlive.tlpdb -lM texdoc || :
-
-I got an idea to get rid of `|| :`, will send an update later.
+Successfully created backport PR #127652 for `release-21.05`.
