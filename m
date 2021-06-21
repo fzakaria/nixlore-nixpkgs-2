@@ -1,17 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagelol: 0.2 -> unstable-2021-03-27
-Date: Mon, 21 Jun 2021 10:32:34 +0000
-Message-ID: <127603.r688272796@nixpkgs.nixlore.dev>
-In-Reply-To: <127603@nixpkgs.nixlore.dev>
-References: <127603@nixpkgs.nixlore.dev>
+Subject: version in /etc/os-release is verbose
+Date: Mon, 21 Jun 2021 10:41:42 +0000
+Message-ID: <127654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127603#pullrequestreview-688272796
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127654
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+The NixOS version in `/etc/os-release` is way more verbose than [intended](https://www.freedesktop.org/software/systemd/man/os-release.html#Information%20about%20the%20version%20of%20the%20operating%20system) (and in other distros).  One likely consequence is #99677, but the issue is general (I encountered it elsewhere).
 
-Please devendor libpng, zlib and stb.
+We have e.g.:
+```ini
+VERSION="21.05.git.ad4079ba81d (Okapi)"
+VERSION_ID="21.05.git.ad4079ba81d"
+```
+Others have e.g.:
+```ini
+VERSION="18.04.5 LTS (Bionic Beaver)"
+VERSION_ID="18.04"
+```
+
+From a quick glance at [the docs](https://www.freedesktop.org/software/systemd/man/os-release.html#Information%20about%20the%20version%20of%20the%20operating%20system), I'd suggest to move the commit hash to other fields, probably `BUILD_ID`.
+
+_Source: `nixos/modules/misc/version.nix`_
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/127654
