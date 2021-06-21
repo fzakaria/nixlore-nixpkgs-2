@@ -1,33 +1,75 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sakura: 3.7.1 -> 3.8.2
-Date: Mon, 21 Jun 2021 03:28:18 +0000
-Message-ID: <127623@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sakura: 3.7.1 -> 3.8.2
+Date: Mon, 21 Jun 2021 03:28:19 +0000
+Message-ID: <127623.patch.58496df68047@nixpkgs.nixlore.dev>
+In-Reply-To: <127623@nixpkgs.nixlore.dev>
+References: <127623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127623/commits/58496df6804741c97f18d888abb48d905764e3ca
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127623
-base-commit: 57ac5534e2ee904e7469d9a4fe43eba1a019b658
+ .../terminal-emulators/sakura/default.nix     | 33 ++++++++++++-------
+ 1 file changed, 22 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/sakura/default.nix b/pkgs/applications/terminal-emulators/sakura/default.nix
+index af56f54a4149..fbebf6590d07 100644
+--- a/pkgs/applications/terminal-emulators/sakura/default.nix
++++ b/pkgs/applications/terminal-emulators/sakura/default.nix
+@@ -1,30 +1,41 @@
+-{ lib, stdenv
++{ lib
++, stdenv
+ , fetchurl
+ , cmake
+-, pkg-config
++, glib
+ , gtk3
++, makeWrapper
++, pcre2
+ , perl
++, pkg-config
+ , vte
+-, pcre2
+-, glib
+-, makeWrapper
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "sakura";
+-  version = "3.7.1";
++  version = "3.8.2";
+ 
+   src = fetchurl {
+     url = "https://launchpad.net/${pname}/trunk/${version}/+download/${pname}-${version}.tar.bz2";
+-    sha256 = "sha256-cppODnUKQpS9kFkkOqxU3yqAElAVn8VQtQsP4Carkos=";
++    sha256 = "sha256-nd/okZrg4RZzyiKHmuMkVl0Jh7FOlI4dK63/U4/htbk=";
+   };
+ 
+-  nativeBuildInputs = [ cmake perl pkg-config makeWrapper ];
++  nativeBuildInputs = [
++    cmake
++    makeWrapper
++    perl
++    pkg-config
++  ];
+ 
+-  buildInputs = [ gtk3 vte pcre2 glib ];
++  buildInputs = [
++    glib
++    gtk3
++    pcre2
++    vte
++  ];
+ 
+-  # Set path to gsettings-schemata so sakura knows
+-  # where to find colorchooser, fontchooser etc.
++  # Set path to gsettings-schemata so sakura knows where to find colorchooser,
++  # fontchooser etc.
+   postInstall = ''
+     wrapProgram $out/bin/sakura \
+       --suffix XDG_DATA_DIRS : ${gtk3}/share/gsettings-schemas/${gtk3.name}/
