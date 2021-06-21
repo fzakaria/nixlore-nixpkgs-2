@@ -1,38 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] analog: 6.0.16 -> 6.0.17
-Date: Mon, 21 Jun 2021 12:15:55 +0000
-Message-ID: <127659.patch.516a323a6b3e@nixpkgs.nixlore.dev>
-In-Reply-To: <127659@nixpkgs.nixlore.dev>
-References: <127659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] keycloak: 13.0.1 -> 14.0.0
+Date: Mon, 21 Jun 2021 12:20:29 +0000
+Message-ID: <127652.c864988798@nixpkgs.nixlore.dev>
+In-Reply-To: <127652@nixpkgs.nixlore.dev>
+References: <127652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127659/commits/516a323a6b3e043923769894cee931e4eb9a30be
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127652#issuecomment-864988798
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/analog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 127652` at 18420240 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/admin/analog/default.nix b/pkgs/tools/admin/analog/default.nix
-index d85e5365d63a..3d8556d81032 100644
---- a/pkgs/tools/admin/analog/default.nix
-+++ b/pkgs/tools/admin/analog/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "analog";
--  version = "6.0.16";
-+  version = "6.0.17";
- 
-   src = fetchFromGitHub {
-     owner = "c-amie";
-     repo = "analog-ce";
-     rev = version;
--    sha256 = "15hi8kfknldwpvm885r9s7zd5h7cirs7x0zazx2nnz62xvz3iymk";
-+    sha256 = "sha256-89nNkIUKzlcKKy0TfthA9T27A446Fqv9hYllGjYkDP4=";
-   };
- 
-   postPatch = ''
+  2 packages built successfully:
+
+- keycloak
+- nixos-install-tools
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/servers/keycloak/default.nix:30:3:
+```
+   |
+30 |   installPhase = ''
+   |   ^
+```
+--------
+
+Result of `nixpkgs-review pr 127652` at 18420240 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- keycloak
+- nixos-install-tools
