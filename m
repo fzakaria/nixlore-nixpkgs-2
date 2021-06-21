@@ -1,41 +1,34 @@
-From: "Alvar Penning" <post@0x21.biz>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginxModules.rtmp: 1.2.1 -> 1.2.2
-Date: Mon, 21 Jun 2021 18:03:23 +0000
-Message-ID: <127705.patch.3690ae13a4ff@nixpkgs.nixlore.dev>
-In-Reply-To: <127705@nixpkgs.nixlore.dev>
-References: <127705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.adb-shell: 0.3.3 -> 0.3.4
+Date: Mon, 21 Jun 2021 18:10:00 +0000
+Message-ID: <127706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127705/commits/3690ae13a4ff9bedf7f1d12a139b2ae308c8afd0
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127706
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This new release fixes segfaults,
-https://github.com/arut/nginx-rtmp-module/compare/v1.2.1...v1.2.2
----
- pkgs/servers/http/nginx/modules.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.3.4
 
-diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
-index 0725b674a391..e6cbff3316a7 100644
---- a/pkgs/servers/http/nginx/modules.nix
-+++ b/pkgs/servers/http/nginx/modules.nix
-@@ -321,13 +321,13 @@ in
-     };
-   };
- 
--  rtmp ={
-+  rtmp = {
-     src = fetchFromGitHub {
-       name = "rtmp";
-       owner = "arut";
-       repo = "nginx-rtmp-module";
--      rev = "v1.2.1";
--      sha256 = "0na1aam176irz6w148hnvamqy1ilbn4abhdzkva0yrm35a3ksbzn";
-+      rev = "v1.2.2";
-+      sha256 = "0y45bswk213yhkc2v1xca2rnsxrhx8v6azxz9pvi71vvxcggqv6h";
-     };
-   };
- 
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127706
+base-commit: 3be5e9248e23f5dbf0863c9fc6a0f2cbe1ef3484
