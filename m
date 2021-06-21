@@ -1,27 +1,36 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] duply: 2.3 -> 2.3.1
-Date: Mon, 21 Jun 2021 07:38:18 +0000
-Message-ID: <127635.rc655143431@nixpkgs.nixlore.dev>
-In-Reply-To: <127635.patch.468d68d180c9@nixpkgs.nixlore.dev>
-References: <127635@nixpkgs.nixlore.dev> <127635.patch.468d68d180c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vorta: 0.7.6 -> 0.7.7
+Date: Mon, 21 Jun 2021 07:45:20 +0000
+Message-ID: <127637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127635#discussion_r655143431
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127637
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/duply/default.nix b/pkgs/tools/backup/duply/default.nix
-> @@ -4,11 +4,11 @@
-> [...]
->    pname = "duply";
-> -  version = "2.3";
-> +  version = "2.3.1";
->  
->    src = fetchurl {
->      url = "mirror://sourceforge/project/ftplicity/duply%20%28simple%20duplicity%29/2.3.x/duply_${version}.tgz";
-> -    sha256 = "sha256-I1KkblFnZVOCvcWEarGsSXnzlod2+yZ4okaTpckLFbE=";
-> +    sha256 = "sha256:149hb9bk7hm5h3aqf19k37d0i2jf0viaqmpq2997i48qp3agji7h";
 
-I haven't seen this "sha256:" form before. I see a bit of it in nixpkgs, but not as much as "sha256-" form (SRI) or the non-prefixed hash format. Why did you decide to change the form? Where is it documented?
+###### Motivation for this change
+
+ChangeLog: https://github.com/borgbase/vorta/releases/tag/v0.7.7
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127637
+base-commit: 64c70a8c4c99aca38ad9aed3aacb769e9ac2a4c3
