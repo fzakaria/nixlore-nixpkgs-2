@@ -1,27 +1,35 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "malbarbo" <malbarbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libdecsync: init at 1.7.1
-Date: Mon, 21 Jun 2021 15:35:41 +0000
-Message-ID: <127632.rc655491522@nixpkgs.nixlore.dev>
-In-Reply-To: <127632.rc655247785@nixpkgs.nixlore.dev>
-References: <127632@nixpkgs.nixlore.dev> <127632.rc655247785@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasm3: init at 0.5.0
+Date: Mon, 21 Jun 2021 15:35:56 +0000
+Message-ID: <127687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127632#discussion_r655491522
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127687
+X-GitHub-Login: malbarbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libdecsync/default.nix b/pkgs/development/python-modules/libdecsync/default.nix
-> @@ -0,0 +1,18 @@
-> [...]
-> +
-> +  src = python3Packages.fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "IcdOOgkj3sfLuP+pkSEaHmqot+km3wLJNx+H/4ONz+g=";
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "libdecsync is a Python3 wrapper around libdecsync for synchronizing using DecSync";
+###### Motivation for this change
 
-It seems it includes the .so and .dll files in the repo https://github.com/39aldo39/libdecsync-bindings-python3/tree/master/libdecsync/libs , I assume that complicates things?
+A fast wasm interpreter.
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127687
+base-commit: d2b489b24ae30278ad31e06801c3853b0edbbd9d
