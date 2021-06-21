@@ -1,48 +1,37 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "samueldr" <samueldr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: boot.loader.efi.efiSysMountPoint doesn't work as expected
-Date: Mon, 21 Jun 2021 22:53:17 +0000
-Message-ID: <127727@nixpkgs.nixlore.dev>
+Subject: Re: boot.loader.efi.efiSysMountPoint doesn't work as expected
+Date: Mon, 21 Jun 2021 23:06:35 +0000
+Message-ID: <127727.c865401120@nixpkgs.nixlore.dev>
+In-Reply-To: <127727@nixpkgs.nixlore.dev>
+References: <127727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127727
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127727#issuecomment-865401120
+X-GitHub-Login: samueldr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+GRUB should be installing to the EFI mountpoint:
 
-GRUB says it installs into boot.loader.efi.efiSysMountPoint when the install script is run but actually installs itself into /boot which is no bueno because that's not my ESP.
+ - https://github.com/NixOS/nixpkgs/blob/9332bcad1813a87d7cd51e94dd9fd4a4aa11093c/nixos/modules/system/boot/loader/grub/install-grub.pl#L717
 
-systemd-boot installs itself into efiSysMountPoint as expected but also puts the kernels and initrds on it which is bad again because my ESP is only 100M (thanks M$).
+Maybe we should have a UEFI test that uses the efi system mount point feature to validate this. I have not verified whether it works or not.
 
-This leaves no way to have a separate ESP and boot partition which is essential for dual boot with Windows.
+I'm interested in hearing more details about your setup and what you are observing.
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+* * *
 
-Boot loaders should go into boot.loader.efi.efiSysMountPoint and the kernels etc. should go into /boot/ (or, even better, a user-specified location)
+I thought systemd-boot required boot entries to live on the ESP. 
 
-**Additional context**
-Add any other context about the problem here.
+> systemd-boot loads boot entry information from the EFI system partition (ESP), [...], as well as from the Extended Boot Loader partition if it exists (usually mounted to /boot/).
 
-While we're at it we might want to look into making systemd-boot and GRUB share the same initrds and kernels because activating both duplicates them currently.
+ - https://www.freedesktop.org/software/systemd/man/systemd-boot.html
 
-**Notify maintainers**
+Looks like it can do something else too.
 
-@nh2 @samueldr
+* * *
 
-**Metadata**
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+> Boot loaders should go into boot.loader.efi.efiSysMountPoint and the kernels etc. should go into /boot/ (or, even better, a user-specified location)
 
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute:
-# a list of nixos modules affected by the problem
-module:
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/127727
+User-specified would be helpful. Defaulting to `/boot` would probably keep the current behaviour, but such a change would need to be studied carefully, considering each bootloader config handles installing boot files independently.
