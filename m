@@ -1,44 +1,36 @@
-From: "ajs124" <git@ajs124.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] dovecout: fix systemd unit dir
-Date: Mon, 21 Jun 2021 13:24:00 +0000
-Message-ID: <127667.patch.5fa6e9c40394@nixpkgs.nixlore.dev>
-In-Reply-To: <127667@nixpkgs.nixlore.dev>
-References: <127667@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.abodepy: 1.2.1 -> 1.2.2
+Date: Mon, 21 Jun 2021 13:29:44 +0000
+Message-ID: <127668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127667/commits/5fa6e9c403940c7c641356daf9c7ac05e464f58f
-X-GitHub-Login: ajs124
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127668
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the configure flag we were using was dropped in
-https://github.com/dovecot/core/commit/a42bb363b4ab475ced72fada57cc3e1de8b05bca
----
- pkgs/servers/mail/dovecot/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 1.2.2
 
-diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-index f58d65d9f16e..d5fb9e7ed6ee 100644
---- a/pkgs/servers/mail/dovecot/default.nix
-+++ b/pkgs/servers/mail/dovecot/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
- 
-   preConfigure = ''
-     patchShebangs src/config/settings-get.pl
--  '';
-+  '' + lib.optionalString (stdenv.isLinux) "export systemdsystemunitdir=$out/etc/systemd/system";
- 
-   # We need this for sysconfdir, see remark below.
-   installFlags = [ "DESTDIR=$(out)" ];
-@@ -75,8 +75,8 @@ stdenv.mkDerivation rec {
-     "lib_cv_va_copy=yes"
-     "lib_cv___va_copy=yes"
-     "lib_cv_va_val_copy=yes"
--  ] ++ lib.optional (stdenv.isLinux) "--with-systemdsystemunitdir=$(out)/etc/systemd/system"
--    ++ lib.optional (stdenv.isDarwin) "--enable-static"
-+  ] ++ lib.optional stdenv.isLinux "--with-systemd"
-+    ++ lib.optional stdenv.isDarwin "--enable-static"
-     ++ lib.optional withMySQL "--with-mysql"
-     ++ lib.optional withPgSQL "--with-pgsql"
-     ++ lib.optional withSQLite "--with-sqlite";
+Change log: https://github.com/MisterWil/abodepy/releases/tag/v1.2.2
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127668
+base-commit: 14afd6e5f98a105ba9c5ce66186564d908c56ee1
