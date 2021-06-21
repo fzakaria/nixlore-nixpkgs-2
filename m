@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] eukleides: specify texlive dependencies instead of buildInputs
-Date: Mon, 21 Jun 2021 09:57:06 +0000
-Message-ID: <123242.merged.1624269426@nixpkgs.nixlore.dev>
-In-Reply-To: <123242@nixpkgs.nixlore.dev>
-References: <123242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Libwebsockets: add and use 4.2.0 as default
+Date: Mon, 21 Jun 2021 19:39:49 +0000
+Message-ID: <123137.c865294396@nixpkgs.nixlore.dev>
+In-Reply-To: <123137@nixpkgs.nixlore.dev>
+References: <123137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123242
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123137#issuecomment-865294396
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f3ebbc66108d23705a01659f55688d15d7d7428.
+@fabaff got some time to look at this? Should be good to go.
