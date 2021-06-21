@@ -1,15 +1,16 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "David Arnold" <dgx.arnold@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTest: Force system.nixos.revision constant
-Date: Mon, 21 Jun 2021 04:30:44 +0000
-Message-ID: <127628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTest: Force system.nixos.revision constant
+Date: Mon, 21 Jun 2021 04:30:45 +0000
+Message-ID: <127628.patch.8bbdff45816c@nixpkgs.nixlore.dev>
+In-Reply-To: <127628@nixpkgs.nixlore.dev>
+References: <127628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127628/commits/8bbdff45816c657f679cd77c0a0dbca534a85bf3
 X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
 
 nixos tests are blended with other system configurations, hence
 their settings must be either enforced or defaulted.
@@ -19,17 +20,23 @@ This particular setting is set via lib.nixosSystem as
 mean that without this change no flake generated nixos could be blended
 with nixos testing.
 
-This setting was made previously constant in 
+This setting was made previously constant in
 169c6b4b1478a3a0c823c99ea39d4082f76a2708 in order to avoid pointless
 rebuilds of the testing VMs, but was set without enforcing it.
-
 ---
+ nixos/lib/build-vms.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-//cc @roberth this is a fixup for 169c6b4b1478a3a0c823c99ea39d4082f76a2708
-
-
-See for example: https://github.com/divnix/digga/runs/2871922228#step:5:55
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/127628
-base-commit: 3be5e9248e23f5dbf0863c9fc6a0f2cbe1ef3484
+diff --git a/nixos/lib/build-vms.nix b/nixos/lib/build-vms.nix
+index 064e44f643b2..f0a58628c68a 100644
+--- a/nixos/lib/build-vms.nix
++++ b/nixos/lib/build-vms.nix
+@@ -41,7 +41,7 @@ rec {
+             # The human version (e.g. 21.05-pre) is left as is, because it is useful
+             # for external modules that test with e.g. nixosTest and rely on that
+             # version number.
+-            config.system.nixos.revision = "constant-nixos-revision";
++            config.system.nixos.revision = mkForce "constant-nixos-revision";
+           }
+           { key = "nodes"; _module.args.nodes = nodes; }
+         ] ++ optional minimal ../modules/testing/minimal-kernel.nix;
