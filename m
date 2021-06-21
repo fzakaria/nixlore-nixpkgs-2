@@ -1,15 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] probe-run: 0.2.2 -> 0.2.3
-Date: Mon, 21 Jun 2021 08:56:42 +0000
-Message-ID: <127594.merged.1624265802@nixpkgs.nixlore.dev>
-In-Reply-To: <127594@nixpkgs.nixlore.dev>
-References: <127594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mercurial: use working patch links
+Date: Mon, 21 Jun 2021 08:58:23 +0000
+Message-ID: <127620.rc655197794@nixpkgs.nixlore.dev>
+In-Reply-To: <127620.patch.f845709e9ee8@nixpkgs.nixlore.dev>
+References: <127620@nixpkgs.nixlore.dev> <127620.patch.f845709e9ee8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127620#discussion_r655197794
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c079b35498711aa7e7995d18261e84c8bbc51cf0.
+> diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
+> @@ -20,13 +20,13 @@ in python3Packages.buildPythonApplication rec {
+> [...]
+> +      sha256 = "07bhprh5zwl37snn59jsvx0mnp6s0n3hi0zl8zwbb20nlbvfbvfz";
+>      })
+>      # https://phab.mercurial-scm.org/D10639, fixes https://bz.mercurial-scm.org/show_bug.cgi?id=6514
+>      (fetchpatch {
+> -      url = "https://phab.mercurial-scm.org/file/data/re4uqdhtknjiacx2ogwu/PHID-FILE-4m26id65dno5gzix2ngh/D10639.diff";
+> -      sha256 = "0h5ilrd2x1789fr6sf4k1mcvxdh0xdyr94yawdacw87v3x12c8cb";
+> +      url = "https://phab.mercurial-scm.org/file/data/v53nhburhtkhpccyecei/PHID-FILE-6v34oll6r2gkqo4ng5nt/D10639.diff";
+> +      sha256 = "1azj90r4xc4ygdli0bv1d4yi0nl5dx0vbiri3ihlfzaykhqgl3w9";
+
+```suggestion
+      sha256 = "0h5ilrd2x1789fr6sf4k1mcvxdh0xdyr94yawdacw87v3x12c8cb";
+```
