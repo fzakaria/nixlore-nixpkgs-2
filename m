@@ -1,15 +1,21 @@
-From: "liamwhite" <liamwhite@users.noreply.github.com>
+From: "marvin-mk2" <marvin-mk2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-install fails with getting attributes of path /nix/store/...: No such file or directory
-Date: Sun, 20 Jun 2021 23:44:20 +0000
-Message-ID: <126141.c864629592@nixpkgs.nixlore.dev>
-In-Reply-To: <126141@nixpkgs.nixlore.dev>
-References: <126141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/btrfs: handle new checksum types in initrd
+Date: Mon, 21 Jun 2021 00:00:11 +0000
+Message-ID: <126158.c864631792@nixpkgs.nixlore.dev>
+In-Reply-To: <126158@nixpkgs.nixlore.dev>
+References: <126158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126141#issuecomment-864629592
-X-GitHub-Login: liamwhite
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126158#issuecomment-864631792
+X-GitHub-Login: marvin-mk2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The bug comes from nixos-install invoking nix-store with a --store path that is not /. I strongly believe that this is a nix bug and not a nixos-install bug.
+**Reminder: Please review!**
+
+This Pull Request is awaiting review. If you are the assigned reviewer, please have a look. Try to find another reviewer if necessary. If you can't, please say so. If the status is not accurate, please change it. If nothing happens, this PR ~will be~ should be put back in the `needs_reviewer` queue in one day.
+
+---
+
+Note: This feature is currently broken. The bot will not actually change the status. If you see this message multiple times, please request a status change manually.
