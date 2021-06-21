@@ -1,10 +1,12 @@
-From: "r-burns" <r-burns@users.noreply.github.com>
+From: "Ryan Burns" <rtburns@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [staging-next] zstd: fix darwin patch
-Date: Mon, 21 Jun 2021 01:16:59 +0000
-Message-ID: <127616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zstd: fix darwin patch
+Date: Mon, 21 Jun 2021 01:17:00 +0000
+Message-ID: <127616.patch.e5f563ef0391@nixpkgs.nixlore.dev>
+In-Reply-To: <127616@nixpkgs.nixlore.dev>
+References: <127616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127616/commits/e5f563ef0391bf7be52025ea79b35cde139fff09
 X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,27 +15,43 @@ Content-Transfer-Encoding: 8bit
 Since v1.4.9, another stat command has been added to playTests.sh.
 Similar to other uses in this file, it attempts to use BSD syntax on
 Darwin/BSD, and must be patched to unconditionally use GNU syntax.
-
-Intended for https://github.com/NixOS/nixpkgs/pull/127151
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127616
-base-commit: d90080e1f6282b3b7b5ed9ff0a5cd6f950655ba5
+ .../tools/compression/zstd/playtests-darwin.patch | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/tools/compression/zstd/playtests-darwin.patch b/pkgs/tools/compression/zstd/playtests-darwin.patch
+index f829c93c7059..bcb895a697ca 100644
+--- a/pkgs/tools/compression/zstd/playtests-darwin.patch
++++ b/pkgs/tools/compression/zstd/playtests-darwin.patch
+@@ -1,6 +1,6 @@
+ --- a/tests/playTests.sh
+ +++ b/tests/playTests.sh
+-@@ -112,17 +112,10 @@ case "$OS" in
++@@ -112,22 +112,12 @@ case "$OS" in
+  esac
+  
+  case "$UNAME" in
+@@ -16,13 +16,18 @@
+ -    Darwin | FreeBSD | OpenBSD | NetBSD) MTIME="stat -f %m" ;;
+ -esac
+  
+- DIFF="diff"
+- case "$UNAME" in
+-@@ -842,7 +835,6 @@ $MD5SUM dirTestDict/* > tmph1
++ GET_PERMS="stat -c %a"
++-case "$UNAME" in
++-    Darwin | FreeBSD | OpenBSD | NetBSD) GET_PERMS="stat -f %Lp" ;;
++-esac
++ 
++ assertFilePermissions() {
++     STAT1=$($GET_PERMS "$1")
++@@ -967,7 +957,6 @@ $MD5SUM dirTestDict/* > tmph1
+  zstd -f --rm dirTestDict/* -D tmpDictC
+  zstd -d --rm dirTestDict/*.zst -D tmpDictC  # note : use internal checksum by default
+  case "$UNAME" in
+ -  Darwin) println "md5sum -c not supported on OS-X : test skipped" ;;  # not compatible with OS-X's md5
+    *) $MD5SUM -c tmph1 ;;
+  esac
+- rm -rf dirTestDict
+\ No newline at end of file
++ rm -rf dirTestDict
