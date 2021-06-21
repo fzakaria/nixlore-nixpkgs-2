@@ -1,31 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: version in /etc/os-release is verbose
-Date: Mon, 21 Jun 2021 10:41:42 +0000
-Message-ID: <127654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemrb: 0.8.7 -> 0.9.0
+Date: Mon, 21 Jun 2021 10:43:24 +0000
+Message-ID: <127631.rc655269082@nixpkgs.nixlore.dev>
+In-Reply-To: <127631.rc655248398@nixpkgs.nixlore.dev>
+References: <127631@nixpkgs.nixlore.dev> <127631.rc655248398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127654
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127631#discussion_r655269082
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The NixOS version in `/etc/os-release` is way more verbose than [intended](https://www.freedesktop.org/software/systemd/man/os-release.html#Information%20about%20the%20version%20of%20the%20operating%20system) (and in other distros).  One likely consequence is #99677, but the issue is general (I encountered it elsewhere).
+> diff --git a/pkgs/games/gemrb/default.nix b/pkgs/games/gemrb/default.nix
+> @@ -1,32 +1,71 @@
+> [...]
+> +, freetype
+> +, libGL
+> +, libiconv
+> +, libpng
+> +, libvlc
+> +, libvorbis
+> +, openal
+> +, python2 # 0.9.0 crashes after character generation with py3, so stick to py2 for now
 
-We have e.g.:
-```ini
-VERSION="21.05.git.ad4079ba81d (Okapi)"
-VERSION_ID="21.05.git.ad4079ba81d"
-```
-Others have e.g.:
-```ini
-VERSION="18.04.5 LTS (Bionic Beaver)"
-VERSION_ID="18.04"
-```
-
-From a quick glance at [the docs](https://www.freedesktop.org/software/systemd/man/os-release.html#Information%20about%20the%20version%20of%20the%20operating%20system), I'd suggest to move the commit hash to other fields, probably `BUILD_ID`.
-
-_Source: `nixos/modules/misc/version.nix`_
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/127654
+There are several - it just looks like py3 support isn't quite ready yet. When the next version is released, I'll give it another go with py3.
