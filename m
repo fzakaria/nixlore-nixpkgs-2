@@ -1,10 +1,12 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghc8104: patch for sphinx >= 4.0
-Date: Mon, 21 Jun 2021 13:00:28 +0000
-Message-ID: <127661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.ghc8104: patch for sphinx >= 4.0
+Date: Mon, 21 Jun 2021 13:00:29 +0000
+Message-ID: <127661.patch.55deca5aad4c@nixpkgs.nixlore.dev>
+In-Reply-To: <127661@nixpkgs.nixlore.dev>
+References: <127661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127661/commits/55deca5aad4c88baa5be065aec680a8480af27f5
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,28 +20,41 @@ Thus ghcHEAD is not affected by this problem.
 
 9.2 and 8.10.6 will most likely have a fix for this.
 
-TODO: Patch 8.8.4 ~~and 9.0.1~~ (9.0.1 is already working)
-
-Tested `haskell.compiler.ghc8104` on `x86_64-linux`.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+TODO: Patch 8.8.4 and 9.0.1
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127661
-base-commit: 7d9db0318371adb4f9770f83802dc15b233b731e
+ pkgs/development/compilers/ghc/8.10.4.nix             |  3 +++
+ .../compilers/ghc/sphinx-4-configuration.patch        | 11 +++++++++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/development/compilers/ghc/sphinx-4-configuration.patch
+
+diff --git a/pkgs/development/compilers/ghc/8.10.4.nix b/pkgs/development/compilers/ghc/8.10.4.nix
+index fe42d0c1c6a3..f007dcf78987 100644
+--- a/pkgs/development/compilers/ghc/8.10.4.nix
++++ b/pkgs/development/compilers/ghc/8.10.4.nix
+@@ -125,6 +125,9 @@ stdenv.mkDerivation (rec {
+     # upstream patch. Don't forget to check backport status of the upstream patch
+     # when adding new GHC releases in nixpkgs.
+     ./respect-ar-path.patch
++    # Fix documentation configuration which causes a syntax error with sphinx 4.*
++    # See https://gitlab.haskell.org/ghc/ghc/-/issues/19962, remove at 8.10.6.
++    ./sphinx-4-configuration.patch
+   ] ++ lib.optionals stdenv.isDarwin [
+     # Make Block.h compile with c++ compilers. Remove with the next release
+     (fetchpatch {
+diff --git a/pkgs/development/compilers/ghc/sphinx-4-configuration.patch b/pkgs/development/compilers/ghc/sphinx-4-configuration.patch
+new file mode 100644
+index 000000000000..884a0bb39a5f
+--- /dev/null
++++ b/pkgs/development/compilers/ghc/sphinx-4-configuration.patch
+@@ -0,0 +1,11 @@
++--- ghc-8.10.4/docs/users_guide/conf.py.orig	2021-06-21 13:46:34.196383559 +0200
+++++ ghc-8.10.4/docs/users_guide/conf.py	2021-06-21 13:46:54.839349941 +0200
++@@ -100,7 +100,7 @@
++ latex_elements = {
++     'inputenc': '',
++     'utf8extra': '',
++-    'preamble': '''
+++    'preamble': r'''
++ \usepackage{fontspec}
++ \usepackage{makeidx}
++ \setsansfont{DejaVu Sans}
