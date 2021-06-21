@@ -1,15 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "samrose" <samrose@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.acoustics: fix tests on sandboxed darwin
-Date: Sun, 20 Jun 2021 22:27:39 +0000
-Message-ID: <124554.c864619936@nixpkgs.nixlore.dev>
-In-Reply-To: <124554@nixpkgs.nixlore.dev>
-References: <124554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluent-bit: 1.7.5 -> 1.7.6
+Date: Mon, 21 Jun 2021 01:15:32 +0000
+Message-ID: <124120.r687965819@nixpkgs.nixlore.dev>
+In-Reply-To: <124120@nixpkgs.nixlore.dev>
+References: <124120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124554#issuecomment-864619936
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124120#pullrequestreview-687965819
+X-GitHub-Login: samrose
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder actually if just including it in `pytestCheckHook`  would be a quick way of discovering how much trouble it caused.
+Approved.
+
+lgtm
+
+Reviewed-by: samrose <samrose@users.noreply.github.com>
