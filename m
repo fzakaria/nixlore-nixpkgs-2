@@ -1,29 +1,36 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "use sqlalchemy 1.3.x for mautrix-telegram"
-Date: Mon, 21 Jun 2021 21:47:25 +0000
-Message-ID: <127707.rc655726122@nixpkgs.nixlore.dev>
-In-Reply-To: <127707.patch.4454186865c7@nixpkgs.nixlore.dev>
-References: <127707@nixpkgs.nixlore.dev> <127707.patch.4454186865c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xterm: support cross-compilation
+Date: Mon, 21 Jun 2021 21:51:09 +0000
+Message-ID: <127722.c865368415@nixpkgs.nixlore.dev>
+In-Reply-To: <127722@nixpkgs.nixlore.dev>
+References: <127722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127707#discussion_r655726122
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127722#issuecomment-865368415
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
-> @@ -1,18 +1,28 @@
->  { lib, python3, mautrix-telegram, fetchFromGitHub }:
->  
-> -with python3.pkgs;
-> -
->  let
-> +  python = python3.override {
-> +    packageOverrides = self: super: {
-> +      sqlalchemy = super.sqlalchemy.overridePythonAttrs (oldAttrs: rec {
+Result of `nixpkgs-review pr 127722` at e5eff599 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    packageOverrides = final: prev: {
-      sqlalchemy = prev.sqlalchemy.overridePythonAttrs (oldAttrs: rec {
-```
+  5 packages built successfully:
+
+- crowbar
+- herbstluftwm
+- notion
+- tigervnc
+- xterm
+
+--------
+
+Result of `nixpkgs-review pr 127722` at e5eff599 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built successfully:
+
+- crowbar
+- herbstluftwm
+- notion
+- playonlinux
+- tigervnc
+- xterm
