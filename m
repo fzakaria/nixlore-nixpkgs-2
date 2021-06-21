@@ -1,47 +1,44 @@
 From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] agdaPackages.standard-library: 1.6 -> 1.7
-Date: Mon, 21 Jun 2021 08:00:29 +0000
-Message-ID: <127639.patch.027d839725b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixosTests.agda: Adapt to --guardedness requirements
+Date: Mon, 21 Jun 2021 08:00:30 +0000
+Message-ID: <127639.patch.4b97e92b6f7a@nixpkgs.nixlore.dev>
 In-Reply-To: <127639@nixpkgs.nixlore.dev>
 References: <127639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127639/commits/027d839725b687f35999382d40c0d6e8046d9280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127639/commits/4b97e92b6f7a5a4609832e443f95d1915e7ccf77
 X-GitHub-Login: turion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The one-line test is hard to fix in a readable manner
+and doesn't really add value above the hello-world test.
+So rather simplify to reduce maintenance.
 ---
- .../development/libraries/agda/standard-library/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/agda.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/agda/standard-library/default.nix b/pkgs/development/libraries/agda/standard-library/default.nix
-index b77c9044834f..99cb863a598d 100644
---- a/pkgs/development/libraries/agda/standard-library/default.nix
-+++ b/pkgs/development/libraries/agda/standard-library/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/nixos/tests/agda.nix b/nixos/tests/agda.nix
+index f282788519c8..ec61af2afe75 100644
+--- a/nixos/tests/agda.nix
++++ b/nixos/tests/agda.nix
+@@ -2,6 +2,7 @@ import ./make-test-python.nix ({ pkgs, ... }:
  
- mkDerivation rec {
-   pname = "standard-library";
--  version = "1.6";
-+  version = "1.7";
+ let
+   hello-world = pkgs.writeText "hello-world" ''
++    {-# OPTIONS --guardedness #-}
+     open import IO
+     open import Level
  
-   src = fetchFromGitHub {
-     repo = "agda-stdlib";
-     owner = "agda";
-     rev = "v${version}";
--    sha256 = "1smvnid7r1mc4lp34pfrbzgzrcl0gmw0dlkga8z0r3g2zhj98lz1";
-+    sha256 = "14h3jprm6924g9576v25axn9v6xnip354hvpzlcqsc5qqyj7zzjs";
-   };
+@@ -35,10 +36,6 @@ in
+     machine.succeed("touch TestEmpty.agda")
+     machine.succeed("agda TestEmpty.agda")
  
-   nativeBuildInputs = [ (ghcWithPackages (self : [ self.filemanip ])) ];
-@@ -16,7 +16,7 @@ mkDerivation rec {
-     runhaskell GenerateEverything.hs
-     # We will only build/consider Everything.agda, in particular we don't want Everything*.agda
-     # do be copied to the store.
--    rm EverythingSafe.agda EverythingSafeGuardedness.agda EverythingSafeSizedTypes.agda
-+    rm EverythingSafe.agda
-   '';
- 
-   passthru.tests = { inherit (nixosTests) agda; };
+-    # Minimal script that actually uses the standard library
+-    machine.succeed('echo "import IO" > TestIO.agda')
+-    machine.succeed("agda -l standard-library -i . TestIO.agda")
+-
+     # Hello world
+     machine.succeed(
+         "cp ${hello-world} HelloWorld.agda"
