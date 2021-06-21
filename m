@@ -1,27 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c2ffi: init at 2021-06-16
-Date: Sun, 20 Jun 2021 16:02:11 +0000
-Message-ID: <119564.rc654955667@nixpkgs.nixlore.dev>
-In-Reply-To: <119564.rc654954016@nixpkgs.nixlore.dev>
-References: <119564@nixpkgs.nixlore.dev> <119564.rc654954016@nixpkgs.nixlore.dev>
+Subject: Re: python310: build is broken on macOS
+Date: Mon, 21 Jun 2021 09:26:09 +0000
+Message-ID: <119772.closed.1624267569@nixpkgs.nixlore.dev>
+In-Reply-To: <119772@nixpkgs.nixlore.dev>
+References: <119772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119564#discussion_r654955667
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/119772
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/c2ffi/default.nix b/pkgs/development/tools/misc/c2ffi/default.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +let
-> +  c2ffiBranch = "llvm-11.0.0";
-> +  llvmPackages = llvmPackages_11;
-> +in
-> +
-> +llvmPackages.stdenv.mkDerivation {
-> +  pname = "c2ffi";
-> +  version = c2ffiBranch + "-unstable-2021-04-15";
-
-+1. The unstable updater won't work otherwise
+Closed.
