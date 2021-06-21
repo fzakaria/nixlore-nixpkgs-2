@@ -1,32 +1,27 @@
-From: =?utf-8?q?Stanis=C5=82aw_Barzowski?= <stanislaw.barzowski@gmail.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Fix
-Date: Mon, 21 Jun 2021 14:37:10 +0000
-Message-ID: <127683.patch.a22d1d02a20b@nixpkgs.nixlore.dev>
-In-Reply-To: <127683@nixpkgs.nixlore.dev>
-References: <127683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] guile-ssh: init at 0.13.1
+Date: Mon, 21 Jun 2021 14:40:46 +0000
+Message-ID: <127615.rc655437410@nixpkgs.nixlore.dev>
+In-Reply-To: <127615.rc655199031@nixpkgs.nixlore.dev>
+References: <127615@nixpkgs.nixlore.dev> <127615.rc655199031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127683/commits/a22d1d02a20b2d1a883b058df2d2401f712794af
-X-GitHub-Login: sbarzowski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127615#discussion_r655437410
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Lassulus <github@lassul.us>
----
- pkgs/applications/version-management/gitolite/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/development/guile-modules/guile-ssh/default.nix b/pkgs/development/guile-modules/guile-ssh/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    homepage = "https://github.com/artyom-poptsov/guile-ssh";
+> +    license = licenses.gpl3Plus;
+> +    maintainers = with maintainers; [ ethancedwards8 ];
+> +    platforms = platforms.linux;
+> +  };
+> +}
+> +
+> +
 
-diff --git a/pkgs/applications/version-management/gitolite/default.nix b/pkgs/applications/version-management/gitolite/default.nix
-index eef60b4a5655..e9712a859d74 100644
---- a/pkgs/applications/version-management/gitolite/default.nix
-+++ b/pkgs/applications/version-management/gitolite/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
- 
-   postFixup = ''
-     wrapProgram $out/bin/gitolite-shell \
--      --prefix PATH : ${lib.makeBinPath [ git perl.withPackages (p: [ p.JSON ])]}
-+      --prefix PATH : ${lib.makeBinPath [ git (perl.withPackages (p: [ p.JSON ])) ]}
-   '';
- 
-   installPhase = ''
+Smh, I do that every time.
