@@ -1,17 +1,27 @@
-From: "drewrisinger" <drewrisinger@users.noreply.github.com>
+From: "gmfawcett" <gmfawcett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PyQt5 fails in nix-shell ("Could not find the Qt platform plugin")
-Date: Mon, 21 Jun 2021 15:34:18 +0000
-Message-ID: <127277.c865130858@nixpkgs.nixlore.dev>
-In-Reply-To: <127277@nixpkgs.nixlore.dev>
-References: <127277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Refresh the Ocaml package examples; document `useDune2`
+Date: Mon, 21 Jun 2021 15:52:44 +0000
+Message-ID: <127520.rc655506503@nixpkgs.nixlore.dev>
+In-Reply-To: <127520.rc655025977@nixpkgs.nixlore.dev>
+References: <127520@nixpkgs.nixlore.dev> <127520.rc655025977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127277#issuecomment-865130858
-X-GitHub-Login: drewrisinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127520#discussion_r655506503
+X-GitHub-Login: gmfawcett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like a case of https://nixos.wiki/wiki/Qt#qt.qpa.plugin:_Could_not_find_the_Qt_platform_plugin_.22xcb.22_in_.22.22. (#65399).
+> diff --git a/doc/languages-frameworks/ocaml.section.md b/doc/languages-frameworks/ocaml.section.md
+> @@ -4,60 +4,83 @@ OCaml libraries should be installed in `$(out)/lib/ocaml/${ocaml.version}/site-l
+> [...]
+> +  checkInputs = [ alcotest ppx_let ];
+> +  buildInputs = [ ocaml-syntax-shims ];
+>    propagatedBuildInputs = [ bigstringaf result ];
+> -  doCheck = true;
+> +  doCheck = lib.versionAtLeast ocaml.version "4.05";
+>  
+> -  meta = with lib; {
+> +  meta = {
 
-Basically, the problem is that the QT5 applications require certain environment variables to be set. If you are just running pyqt5 through CLI, those env vars are not set, and I've not found a good way to do that. The best workaround I've found is packaging whatever pyqt5 application into a python-installed GUI script (i.e. https://setuptools.readthedocs.io/en/latest/userguide/entry_point.html), and then wrapping that with ``wrapQtAppsHook``). This path doesn't work from the CLI, though I guess you could probably figure out some way to create a shell that sets the same env vars that ``wrapQtAppsHook`` does.
+If we're going to use these two packages as examples, I'm thinking we should make the actual packages use `with lib` and the other changes recommended by @vbgl.  Then in future, it will always be a copy/paste from the `angstrom/default.nix` into the manual (and could possibly be automated). What do you think?
