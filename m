@@ -1,23 +1,45 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "kevincox" <kevincox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cherrytree: 0.39.4 -> 0.99.37
-Date: Mon, 21 Jun 2021 10:55:20 +0000
-Message-ID: <126490.rc655276098@nixpkgs.nixlore.dev>
-In-Reply-To: <126490.rc650610621@nixpkgs.nixlore.dev>
-References: <126490@nixpkgs.nixlore.dev> <126490.rc650610621@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_teleport:_6.1.3_=E2=86=92_6.2.3?=
+Date: Mon, 21 Jun 2021 12:44:45 +0000
+Message-ID: <126294.c865003069@nixpkgs.nixlore.dev>
+In-Reply-To: <126294@nixpkgs.nixlore.dev>
+References: <126294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126490#discussion_r655276098
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126294#issuecomment-865003069
+X-GitHub-Login: kevincox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gspell/default.nix b/pkgs/development/libraries/gspell/default.nix
-> @@ -23,18 +26,24 @@ stdenv.mkDerivation rec {
->      sha256 = "1pdb4gbjrs8mk6r0ipw5vxyvzav1wvkjq46kiq53r3nyznfpdfyw";
->    };
->  
-> +  patches = [
-> +    ./0001-Darwin-build-fix.patch
+This is failing to build because the tests fail: https://hydra.nixos.org/build/145771855/nixlog/1
 
-Done.
+```
+--- FAIL: TestResolveDefaultAddrTimeoutBeforeAllRacersLaunched (0.26s)
+panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: socket: too many open files [recovered]
+        panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: socket: too many open files
+
+goroutine 188 [running]:
+testing.tRunner.func1.2(0x28196c0, 0xc001b4a710)
+        testing/testing.go:1143 +0x332
+testing.tRunner.func1(0xc00047fb00)
+        testing/testing.go:1146 +0x4b6
+panic(0x28196c0, 0xc001b4a710)
+        runtime/panic.go:965 +0x1b9
+net/http/httptest.newLocalListener(0x4, 0xc000c46540)
+        net/http/httptest/server.go:71 +0x23f
+net/http/httptest.NewUnstartedServer(...)
+        net/http/httptest/server.go:117
+net/http/httptest.NewTLSServer(0x313a5c0, 0xc00073e070, 0xc001e97f10)
+        net/http/httptest/server.go:189 +0x27
+github.com/gravitational/teleport/tool/tsh.makeTestServer(0xc00047fb00, 0x313a5c0, 0xc00073e070, 0xc001e97f10)
+        github.com/gravitational/teleport/tool/tsh/resolve_default_addr_test.go:78 +0x39
+github.com/gravitational/teleport/tool/tsh.TestResolveDefaultAddrTimeoutBeforeAllRacersLaunched(0xc00047fb00)
+        github.com/gravitational/teleport/tool/tsh/resolve_default_addr_test.go:244 +0xd8
+testing.tRunner(0xc00047fb00, 0x2e2d708)
+        testing/testing.go:1193 +0xef
+created by testing.(*T).Run
+        testing/testing.go:1238 +0x2b3
+FAIL    github.com/gravitational/teleport/tool/tsh      13.604s
+FAIL
+```
