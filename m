@@ -1,35 +1,38 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "toastal" <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] julia-mono: 0.039 -> 0.040
-Date: Mon, 21 Jun 2021 08:32:56 +0000
-Message-ID: <127645@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] julia-mono: 0.039 -> 0.040
+Date: Mon, 21 Jun 2021 08:32:57 +0000
+Message-ID: <127645.patch.fe11ffda48a5@nixpkgs.nixlore.dev>
+In-Reply-To: <127645@nixpkgs.nixlore.dev>
+References: <127645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127645
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127645/commits/fe11ffda48a5caa1ec74b6203136ef2f22b5b8e6
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-update to latest @suhr
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127645
-base-commit: 44b5c7496099b9b310c15ff194e556c082f9246c
+ pkgs/data/fonts/julia-mono/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/data/fonts/julia-mono/default.nix b/pkgs/data/fonts/julia-mono/default.nix
+index ba9ad48e3917..014d6bd6f853 100644
+--- a/pkgs/data/fonts/julia-mono/default.nix
++++ b/pkgs/data/fonts/julia-mono/default.nix
+@@ -1,13 +1,13 @@
+ { lib, fetchzip }:
+ 
+ let
+-  version = "0.039";
++  version = "0.040";
+ 
+ in
+ fetchzip {
+   name = "JuliaMono-ttf-${version}";
+   url = "https://github.com/cormullion/juliamono/releases/download/v${version}/JuliaMono-ttf.tar.gz";
+-  sha256 = "sha256-M9T78xnSN1hcHLXkut09eD2IFrgCRTG9fAPqMv4MXWY=";
++  sha256 = "sha256-Rrsvs682aWXZqydnOifXTJMa4uPl/aCGbVNRPGxkZng=";
+ 
+   postFetch = ''
+     mkdir -p $out/share/fonts/truetype
