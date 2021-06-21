@@ -1,34 +1,62 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cobalt: init at 0.16.5
-Date: Mon, 21 Jun 2021 03:30:05 +0000
-Message-ID: <127624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cobalt: init at 0.16.5
+Date: Mon, 21 Jun 2021 03:30:06 +0000
+Message-ID: <127624.patch.a4ca1667f697@nixpkgs.nixlore.dev>
+In-Reply-To: <127624@nixpkgs.nixlore.dev>
+References: <127624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127624/commits/a4ca1667f6973bd8158839cdf8f016f518cbc55b
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Solves: https://github.com/NixOS/nixpkgs/issues/127574
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127624
-base-commit: 57ac5534e2ee904e7469d9a4fe43eba1a019b658
+ pkgs/applications/misc/cobalt/default.nix | 23 +++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix           |  2 ++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 pkgs/applications/misc/cobalt/default.nix
+
+diff --git a/pkgs/applications/misc/cobalt/default.nix b/pkgs/applications/misc/cobalt/default.nix
+new file mode 100644
+index 000000000000..8d04da6f8f84
+--- /dev/null
++++ b/pkgs/applications/misc/cobalt/default.nix
+@@ -0,0 +1,23 @@
++{ lib, stdenv, fetchFromGitHub, rustPlatform }:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cobalt";
++  version = "0.16.5";
++
++  src = fetchFromGitHub {
++    owner = "cobalt-org";
++    repo = "cobalt.rs";
++    rev = "v${version}";
++    sha256 = "wSvjPifnA8oc0vVmHBMdsMKzX7Gg6TdbPzIXl/SHqn8=";
++  };
++
++  cargoSha256 = "27LcoGBI4elt80uQkTwvToOyEmd2+/3ma5Y32OFrJaw=";
++
++  meta = with lib; {
++    description = "Static site generator written in Rust";
++    homepage = "https://github.com/cobalt-org/cobalt.rs/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ ethancedwards8 ];
++  };
++
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1213a05d66c1..e74ba6a347fb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3840,6 +3840,8 @@ in
+ 
+   cloud-utils = callPackage ../tools/misc/cloud-utils { };
+ 
++  cobalt = callPackage ../applications/misc/cobalt { };
++
+   cocoapods = callPackage ../development/mobile/cocoapods { };
+ 
+   cocoapods-beta = lowPrio (callPackage ../development/mobile/cocoapods { beta = true; });
