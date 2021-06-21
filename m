@@ -1,41 +1,39 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] dovecot: 2.3.14 -> 2.3.15
-Date: Mon, 21 Jun 2021 20:23:36 +0000
-Message-ID: <127719.patch.588eb83ca751@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] dovecot: add licenses
+Date: Mon, 21 Jun 2021 20:23:37 +0000
+Message-ID: <127719.patch.0761599dd178@nixpkgs.nixlore.dev>
 In-Reply-To: <127719@nixpkgs.nixlore.dev>
 References: <127719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127719/commits/588eb83ca7516e209567a3ad432690b35c76e861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127719/commits/0761599dd1781990e4920c4092612d89b3cd781f
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 075fb19d81f4da81943f4127eba632b46368022f)
+(cherry picked from commit 0fb5b6c648e14b61c3304266561c366f869af836)
 ---
- pkgs/servers/mail/dovecot/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/mail/dovecot/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/servers/mail/dovecot/default.nix b/pkgs/servers/mail/dovecot/default.nix
-index 337405ff6729..26290368e15e 100644
+index 26290368e15e..f58d65d9f16e 100644
 --- a/pkgs/servers/mail/dovecot/default.nix
 +++ b/pkgs/servers/mail/dovecot/default.nix
-@@ -10,7 +10,7 @@
+@@ -81,11 +81,12 @@ stdenv.mkDerivation rec {
+     ++ lib.optional withPgSQL "--with-pgsql"
+     ++ lib.optional withSQLite "--with-sqlite";
  
- stdenv.mkDerivation rec {
-   pname = "dovecot";
--  version = "2.3.14";
-+  version = "2.3.15";
- 
-   nativeBuildInputs = [ perl pkg-config ];
-   buildInputs =
-@@ -22,7 +22,7 @@ stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://dovecot.org/releases/${lib.versions.majorMinor version}/${pname}-${version}.tar.gz";
--    sha256 = "0jm3p52z619v7ajh533g2g7d790k82fk0w7ry0zqlm8ymzrxgcy8";
-+    sha256 = "141manrh54cy8xizr7f8fsa3vdzc2ccfgdz87l9rjylm8mfxvfr1";
+-  meta = {
++  meta = with lib; {
+     homepage = "https://dovecot.org/";
+     description = "Open source IMAP and POP3 email server written with security primarily in mind";
+-    maintainers = with lib.maintainers; [ peti fpletz globin ajs124 ];
+-    platforms = lib.platforms.unix;
++    license = with licenses; [ mit publicDomain lgpl21Only bsd3 bsdOriginal ];
++    maintainers = with maintainers; [ peti fpletz globin ajs124 ];
++    platforms = platforms.unix;
    };
- 
-   enableParallelBuilding = true;
+   passthru.tests = {
+     opensmtpd-interaction = nixosTests.opensmtpd;
