@@ -1,36 +1,49 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Rick van Schijndel" <rol3517@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xterm: support cross-compilation
-Date: Mon, 21 Jun 2021 21:09:26 +0000
-Message-ID: <127722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xterm: support cross-compilation
+Date: Mon, 21 Jun 2021 21:09:27 +0000
+Message-ID: <127722.patch.c800214a2df9@nixpkgs.nixlore.dev>
+In-Reply-To: <127722@nixpkgs.nixlore.dev>
+References: <127722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127722/commits/c800214a2df9fcbaf71ae9a937931c088d002caf
 X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Support cross-compilation
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-  - [x] `qemu-aarch64 ./result/bin/.xterm-wrapped` works fine
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127722
-base-commit: 920113a6e5e34e317c910b8477dd6cde88fcd202
+ .../applications/terminal-emulators/xterm/default.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/terminal-emulators/xterm/default.nix b/pkgs/applications/terminal-emulators/xterm/default.nix
+index a5db50657077..eafa8930371c 100644
+--- a/pkgs/applications/terminal-emulators/xterm/default.nix
++++ b/pkgs/applications/terminal-emulators/xterm/default.nix
+@@ -14,6 +14,14 @@ stdenv.mkDerivation rec {
+     sha256 = "07y51l06n344pjyxdddq6sdvxw25nl10irl4avynkqjnqyqsiw97";
+   };
+ 
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    makeWrapper
++    pkg-config
++    fontconfig
++  ];
++
+   buildInputs = [
+     xorg.libXaw
+     xorg.xorgproto
+@@ -24,11 +32,8 @@ stdenv.mkDerivation rec {
+     xorg.libICE
+     ncurses
+     freetype
+-    fontconfig
+-    pkg-config
+     xorg.libXft
+     xorg.luit
+-    makeWrapper
+   ];
+ 
+   patches = [ ./sixel-256.support.patch ]
