@@ -1,33 +1,90 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guile-ssh: init at 0.13.1
-Date: Mon, 21 Jun 2021 01:16:16 +0000
-Message-ID: <127615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guile-ssh: init at 0.13.1
+Date: Mon, 21 Jun 2021 01:16:17 +0000
+Message-ID: <127615.patch.5d497fd7dde3@nixpkgs.nixlore.dev>
+In-Reply-To: <127615@nixpkgs.nixlore.dev>
+References: <127615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127615/commits/5d497fd7dde31053e6dcbb1288063e4307ab009c
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127615
-base-commit: 14afd6e5f98a105ba9c5ce66186564d908c56ee1
+ .../guile-modules/guile-ssh/default.nix       | 51 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/guile-modules/guile-ssh/default.nix
+
+diff --git a/pkgs/development/guile-modules/guile-ssh/default.nix b/pkgs/development/guile-modules/guile-ssh/default.nix
+new file mode 100644
+index 000000000000..b7e742384df6
+--- /dev/null
++++ b/pkgs/development/guile-modules/guile-ssh/default.nix
+@@ -0,0 +1,51 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, guile
++, libssh
++, autoreconfHook
++, pkg-config
++, texinfo
++, which
++}:
++
++stdenv.mkDerivation rec {
++  pname = "guile-ssh";
++  version = "0.13.1";
++
++  src = fetchFromGitHub {
++    owner = "artyom-poptsov";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "LzTR1QuK3mle0Q6a4YRn9ZTkcs1sygYKoezxI9+e/fY=";
++  };
++
++  configureFlags = [ "--with-guilesitedir=\${out}/share/guile/site" ];
++
++  postFixup = ''
++    for f in $out/share/guile/site/ssh/**.scm; do \
++      substituteInPlace $f \
++        --replace "libguile-ssh" "$out/lib/libguile-ssh"; \
++    done
++  '';
++
++  nativeBuildInputs = [
++    autoreconfHook pkg-config texinfo which
++  ];
++  buildInputs = [
++    guile
++  ];
++  propagatedBuildInputs = [
++    libssh
++  ];
++
++  enableParallelBuilding = true;
++
++  meta = with lib; {
++    description = "Bindings to Libssh for GNU Guile";
++    homepage = "https://github.com/artyom-poptsov/guile-ssh";
++    license = licenses.gpl3Plus;
++    maintainers = with maintainers; [ ethancedwards8 ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1213a05d66c1..04a5ebedd7e8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12712,6 +12712,8 @@ in
+ 
+   guile-sdl2 = callPackage ../development/guile-modules/guile-sdl2 { };
+ 
++  guile-ssh = callPackage ../development/guile-modules/guile-ssh { };
++
+   guile-xcb = callPackage ../development/guile-modules/guile-xcb {
+     guile = guile_2_0;
+   };
