@@ -1,49 +1,57 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NVIDIA 465 beta driver breaks suspend, due to lacking `nvidia-sleep.sh` script
-Date: Mon, 21 Jun 2021 16:24:41 +0000
-Message-ID: <127693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm3: init at 0.5.0
+Date: Mon, 21 Jun 2021 16:24:44 +0000
+Message-ID: <127687.c865174095@nixpkgs.nixlore.dev>
+In-Reply-To: <127687@nixpkgs.nixlore.dev>
+References: <127687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127693
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127687#issuecomment-865174095
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In
+Result of `nixpkgs-review pr 127687` at efb3794a run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/pull/73530/files#diff-98b29c6e49617265eccb2562afa3a70ba277e6af9508d908c001a4ed398b5e48R49
+  1 package failed to build:
 
-`nvidia-sleep.sh` is installed if it exists, and the install siliently continues if it doesn't exist.
+- wasm3 <https://gist.github.com/ca39de663090d6be6b4c125dd535b808>
 
-```sh
-    # Install systemd power management executables
-    if [ -e nvidia-sleep.sh ]; then
-        sed -E 's#(PATH=).*#\1"$PATH"#' nvidia-sleep.sh > nvidia-sleep.sh.fixed
-        install -Dm755 nvidia-sleep.sh.fixed $out/bin/nvidia-sleep.sh
-    fi
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/interpreters/wasm3/default.nix:19:3:
 ```
-
-In the service
-
-https://github.com/NixOS/nixpkgs/pull/73530/files#diff-28ea4da3a9a595f8bd1a37a555c229f998f3a11b0715ebc5842ba266384eba73R247
-
+   |
+19 |   installPhase = "mkdir -p $out/bin/; cp -a wasm3 $out/bin/";
+   |   ^
 ```
-          ExecStart = "${nvidia_x11.out}/bin/nvidia-sleep.sh '${state}'";
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+
+--------
+
+Result of `nixpkgs-review pr 127687` at efb3794a run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- wasm3 <https://gist.github.com/a87a0ba400c84ca48daed703c8c34b5e>
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/development/interpreters/wasm3/default.nix:19:3:
 ```
-
-the script is executed unconditionally, even if the script doesn't exist.
-
-That breaks suspend with the 465 beta driver, because there the script does not exist.
-
-I think we should
-
-* [ ] fail loudly if it doesn't exist (so that if you close the laptop and put it in a bag, it doesn't catch fire)
-* [ ] figure out where the script went / what the replacement is.
-
----
-
-CC @lovesegfault @eadwu
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/127693
+   |
+19 |   installPhase = "mkdir -p $out/bin/; cp -a wasm3 $out/bin/";
+   |   ^
+```
+Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
+Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
