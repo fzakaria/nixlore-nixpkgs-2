@@ -1,17 +1,19 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "eliasp" <eliasp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kmail: fix calling ext. applications
-Date: Mon, 21 Jun 2021 10:39:51 +0000
-Message-ID: <108824.c864929307@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jun 2021 12:10:38 +0000
+Message-ID: <108824.c864982525@nixpkgs.nixlore.dev>
 In-Reply-To: <108824@nixpkgs.nixlore.dev>
 References: <108824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108824#issuecomment-864929307
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/108824#issuecomment-864982525
+X-GitHub-Login: eliasp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even if the patches proposed by @eliasp work, we need to weigh the effort of maintaining them with the drawbacks of the simple wrapper solution and wrapping both kmail and kontact separately.
+No, those patches are quite NixOS-specific (hardcoding the binary path for external applications called via `QStandardPaths::findExecutable()` to their store path), as on all other distros, said external applications should be located dynamically based on the runtime environment's `$PATH`.
 
-Do you think your patches also work on other distros and are thus upstreamable? Because then this might be a clear reason to adopt that approach.
+Auto-patching all usages of `QStandardPaths::findExecutable()` during buildtime (even for all other Qt applications) won't work as well, as there's no proper way to always determine the application to be executed.
+
+So wrapping `kmail` + `kontact` seperately seems to be most reasonable approach IMHO.
