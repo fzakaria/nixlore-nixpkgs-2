@@ -1,63 +1,35 @@
-From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <mcsinyx@disroot.org>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pn: init at unstable-2021-01-28
-Date: Mon, 21 Jun 2021 05:10:21 +0000
-Message-ID: <127629.patch.155284f40e8e@nixpkgs.nixlore.dev>
-In-Reply-To: <127629@nixpkgs.nixlore.dev>
-References: <127629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vieb: 5.1.0 -> 5.2.0
+Date: Mon, 21 Jun 2021 05:22:33 +0000
+Message-ID: <127630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127629/commits/155284f40e8e0dcf518d33d4998f633ee33d251a
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127630
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/pn/default.nix  | 24 ++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix |  2 ++
- 2 files changed, 26 insertions(+)
- create mode 100644 pkgs/tools/text/pn/default.nix
+###### Motivation for this change
+tested execution
+![image](https://user-images.githubusercontent.com/20619776/122710818-a8443580-d293-11eb-8fb2-f96e73c36570.png)
 
-diff --git a/pkgs/tools/text/pn/default.nix b/pkgs/tools/text/pn/default.nix
-new file mode 100644
-index 000000000000..81e4c1eb358a
---- /dev/null
-+++ b/pkgs/tools/text/pn/default.nix
-@@ -0,0 +1,24 @@
-+{ lib, stdenv, fetchFromGitHub, cmake, libphonenumber, icu, protobuf }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "pn";
-+  version = "unstable-2021-01-28";
-+
-+  src = fetchFromGitHub {
-+    owner = "Orange-OpenSource";
-+    repo = pname;
-+    rev = "41e1215397129ed0d42b5f137fb35b5e0648edda";
-+    sha256 = "1g8r7y230k01ghraa55g1bhz3fiz6bjdgcsddy2dfa5ih8c4s3jm";
-+  };
-+
-+  nativeBuildInputs = [ cmake ];
-+  buildInputs = [ libphonenumber icu protobuf ];
-+
-+  meta = with lib; {
-+    description = "A libphonenumber command-line wrapper";
-+    homepage = "https://github.com/Orange-OpenSource/pn";
-+    license = licenses.asl20;
-+    platforms = platforms.unix;
-+    maintainers = [ maintainers.McSinyx ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 40be91d9a71a..d5548e9812f1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3117,6 +3117,8 @@ in
- 
-   playerctl = callPackage ../tools/audio/playerctl { };
- 
-+  pn = callPackage ../tools/text/pn { };
-+
-   poweralertd = callPackage ../tools/misc/poweralertd { };
- 
-   ps_mem = callPackage ../tools/system/ps_mem { };
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127630
+base-commit: 7c2d15627a3012c5e5af1d1664a53599687cf1d1
