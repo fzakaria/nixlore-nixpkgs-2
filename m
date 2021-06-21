@@ -1,36 +1,36 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libconfig: 1.7.2 -> 1.7.3
-Date: Mon, 21 Jun 2021 05:38:31 +0000
-Message-ID: <127633.patch.2d599ce52360@nixpkgs.nixlore.dev>
-In-Reply-To: <127633@nixpkgs.nixlore.dev>
-References: <127633@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [python-unstable] home-assistant-cli: 0.9.3 -> 0.9.4
+Date: Mon, 21 Jun 2021 05:55:27 +0000
+Message-ID: <127634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127633/commits/2d599ce52360a8dca3c81b856996f78f5b3d13b9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127634
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libconfig/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Update to latest upstream release 0.9.4
 
-diff --git a/pkgs/development/libraries/libconfig/default.nix b/pkgs/development/libraries/libconfig/default.nix
-index 7387e9edc5b5..10d688d89b6c 100644
---- a/pkgs/development/libraries/libconfig/default.nix
-+++ b/pkgs/development/libraries/libconfig/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libconfig";
--  version = "1.7.2";
-+  version = "1.7.3";
- 
-   src = fetchurl {
-     url = "https://hyperrealm.github.io/${pname}/dist/${pname}-${version}.tar.gz";
--    sha256 = "1ngs2qx3cx5cbwinc5mvadly0b5n7s86zsc68c404czzfff7lg3w";
-+    sha256 = "sha256-VFFm1srAN3RDgdHpzFpUBQlOe/rRakEWmbz/QLuzHuc=";
-   };
- 
-   doCheck = true;
+This fixes the test failure but also disable the completion which needs to be ported to work with `click` > 8.0
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127634
+base-commit: 7edb9225ee306c0c6f8d141508be64c97cb06180
