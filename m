@@ -1,23 +1,29 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] go_1_17: init at 1.17.1
-Date: Mon, 21 Jun 2021 10:34:30 +0000
-Message-ID: <127519.c864926149@nixpkgs.nixlore.dev>
-In-Reply-To: <127519@nixpkgs.nixlore.dev>
-References: <127519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nwg-panel: init at 0.3.2
+Date: Mon, 21 Jun 2021 10:38:18 +0000
+Message-ID: <127163.rc655266008@nixpkgs.nixlore.dev>
+In-Reply-To: <127163.rc654980967@nixpkgs.nixlore.dev>
+References: <127163@nixpkgs.nixlore.dev> <127163.rc654980967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127519#issuecomment-864926149
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127163#discussion_r655266008
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, this release isn't going to be easy ...
+> diff --git a/pkgs/applications/misc/nwg-panel/default.nix b/pkgs/applications/misc/nwg-panel/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +# Extra packages called by various internal nwg-panel modules
+> +, sway             # swaylock, swaymsg
+> +, systemd          # systemctl
+> +, wlr-randr        # wlr-randr
+> +, nwg-menu
+> +, withBluetoothControl ? true
+> +, withBrightnessControl ? true, light
+> +, withAudioControl ? true, pamixer, pulseaudio
 
-> Go 1.17 requires macOS 10.13 High Sierra or later
+> Options for a smaller closure size is always good in my book.
 
-`aarch64-darwin` is `11.0.0` but `x86_64-darwin` is `10.12`.
-
-> If the main module specifies go 1.17 or higher
-
-Updating to 1.17 and pinning `darwin` or even just `x86_64-darwin` to 1.16 seems like it's going to end up causing problems.
+Depends. For packages like diffoscope with lots of very big dependencies this makes sense but that does not really apply here. Who will be using this package without the tiny light package? The difference in closure size is negligible and having those options just makes the package unnecessary complex. Having less obscure options no one is really using makes nixpkgs easier to maintain.
