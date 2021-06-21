@@ -1,36 +1,34 @@
 From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] dovecot_pigeonhole: 0.5.14 -> 0.5.15
-Date: Mon, 21 Jun 2021 13:23:58 +0000
-Message-ID: <127667.patch.0187e72b571e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] dovecot_pigeonhole: add myself as maintainer
+Date: Mon, 21 Jun 2021 13:23:59 +0000
+Message-ID: <127667.patch.fd83b193ac34@nixpkgs.nixlore.dev>
 In-Reply-To: <127667@nixpkgs.nixlore.dev>
 References: <127667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127667/commits/0187e72b571e3afc3e761d101deadf15b6c5b760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127667/commits/fd83b193ac343e69980978a1e4abb7a0f1a8ff5a
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+and fix licensing information
 ---
  pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-index 6cdb2ee06f20..d86eee5a9c01 100644
+index d86eee5a9c01..33c66a46bb72 100644
 --- a/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
 +++ b/pkgs/servers/mail/dovecot/plugins/pigeonhole/default.nix
-@@ -3,11 +3,11 @@ let
-   dovecotMajorMinor = lib.versions.majorMinor dovecot.version;
- in stdenv.mkDerivation rec {
-   pname = "dovecot-pigeonhole";
--  version = "0.5.14";
-+  version = "0.5.15";
- 
-   src = fetchurl {
-     url = "https://pigeonhole.dovecot.org/releases/${dovecotMajorMinor}/dovecot-${dovecotMajorMinor}-pigeonhole-${version}.tar.gz";
--    sha256 = "1lmjzz4kd90wbdslacybizd1dks4bhwmrx39lj8b19naldw0zjk8";
-+    sha256 = "1l2h0p8ddsl3ja2lnwk0mfqplqh8n0iw8k27awd3ak7prr88yjg1";
+@@ -32,8 +32,8 @@ in stdenv.mkDerivation rec {
+   meta = with lib; {
+     homepage = "http://pigeonhole.dovecot.org/";
+     description = "A sieve plugin for the Dovecot IMAP server";
+-    license = licenses.lgpl21;
+-    maintainers = with maintainers; [ globin ];
++    license = licenses.lgpl21Only;
++    maintainers = with maintainers; [ globin ajs124 ];
+     platforms = platforms.unix;
    };
- 
-   buildInputs = [ dovecot openssl ];
+ }
