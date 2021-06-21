@@ -1,33 +1,58 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.libdecsync: init at 1.7.1
-Date: Mon, 21 Jun 2021 05:28:55 +0000
-Message-ID: <127632@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.libdecsync: init at 1.7.1
+Date: Mon, 21 Jun 2021 05:28:56 +0000
+Message-ID: <127632.patch.850a7fb1c4ea@nixpkgs.nixlore.dev>
+In-Reply-To: <127632@nixpkgs.nixlore.dev>
+References: <127632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127632/commits/850a7fb1c4eac9861ff0869127123204fdb12857
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127632
-base-commit: 14afd6e5f98a105ba9c5ce66186564d908c56ee1
+ .../python-modules/libdecsync/default.nix     | 19 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 21 insertions(+)
+ create mode 100644 pkgs/development/python-modules/libdecsync/default.nix
+
+diff --git a/pkgs/development/python-modules/libdecsync/default.nix b/pkgs/development/python-modules/libdecsync/default.nix
+new file mode 100644
+index 000000000000..e01ada6e9265
+--- /dev/null
++++ b/pkgs/development/python-modules/libdecsync/default.nix
+@@ -0,0 +1,19 @@
++{ lib, buildPythonPackage, fetchPypi }:
++
++buildPythonPackage rec {
++  pname = "libdecsync";
++  version = "1.7.1";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "IcdOOgkj3sfLuP+pkSEaHmqot+km3wLJNx+H/4ONz+g=";
++  };
++
++  meta = with lib; {
++    description = "libdecsync is a Python3 wrapper around libdecsync for synchronizing using DecSync";
++    homepage = "https://github.com/39aldo39/libdecsync-bindings-python3";
++    license = licenses.gpl2Only;
++    maintainers = with maintainers; [ ethancedwards8 ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 8a5e0e98f2a5..c72acb263fc6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3959,6 +3959,8 @@ in {
+ 
+   libcst = callPackage ../development/python-modules/libcst { };
+ 
++  libdecsync = callPackage ../development/python-modules/libdecsync { };
++
+   libevdev = callPackage ../development/python-modules/libevdev { };
+ 
+   libfdt = toPythonModule (pkgs.dtc.override {
