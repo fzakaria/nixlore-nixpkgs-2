@@ -1,23 +1,26 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "TredwellGit" <TredwellGit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openmpi: build fails on aarch64-darwin
-Date: Mon, 21 Jun 2021 17:36:25 +0000
-Message-ID: <127608.c865220282@nixpkgs.nixlore.dev>
-In-Reply-To: <127608@nixpkgs.nixlore.dev>
-References: <127608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] element-{desktop,web}: 1.7.30 -> 1.7.31
+Date: Mon, 21 Jun 2021 17:37:21 +0000
+Message-ID: <127699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127608#issuecomment-865220282
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127699
+X-GitHub-Login: TredwellGit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be the build failure:
+###### Motivation for this change
+https://github.com/vector-im/element-web/blob/v1.7.31/CHANGELOG.md
+https://github.com/vector-im/element-desktop/blob/v1.7.31/CHANGELOG.md
 
-```
-10775 /private/tmp/nix-build-openmpi-4.1.1.drv-0/ccg7QqR8.s:13:15: error: index must be an integer in range [-256, 255].
-10776         ldr     x2, [x2, ___stack_chk_guard];momd
-10777                          ^
-10778 /private/tmp/nix-build-openmpi-4.1.1.drv-0/ccg7QqR8.s:28:15: error: index must be an integer in range [-256, 255].
-10779         ldr     x0, [x0, ___stack_chk_guard];momd
-```
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127699
+base-commit: 3be5e9248e23f5dbf0863c9fc6a0f2cbe1ef3484
