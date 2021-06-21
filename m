@@ -1,34 +1,27 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] [staging] makeWrapper: Add a test and support for deduplicated vars
-Date: Mon, 21 Jun 2021 19:16:53 +0000
-Message-ID: <127678.c865282025@nixpkgs.nixlore.dev>
-In-Reply-To: <127678@nixpkgs.nixlore.dev>
-References: <127678@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jun 2021 19:19:07 +0000
+Message-ID: <127678.rc655642972@nixpkgs.nixlore.dev>
+In-Reply-To: <127678.patch.494d2ddf1472@nixpkgs.nixlore.dev>
+References: <127678@nixpkgs.nixlore.dev> <127678.patch.494d2ddf1472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127678#issuecomment-865282025
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127678#discussion_r655642972
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also this does not deal with prepending multiple values:
+> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
+> @@ -61,13 +63,30 @@ makeWrapper() {
+> [...]
+>              separator="${params[$((n + 2))]}"
+>              value="${params[$((n + 3))]}"
+>              n=$((n + 3))
+>              if test -n "$value"; then
+> -                if test "$p" = "--suffix"; then
+> +                if [[ "$p" == *'-dedup' ]]; then
+> +                    {
+> +                        # We need extended globbing for ?()
 
-```
-{
-  pkgs ? import ./. {},
-}:
-
-pkgs.runCommand "test" {
-  nativeBuildInputs = [ pkgs.makeWrapper ];
-} ''
-  makeWrapper ${pkgs.coreutils}/bin/env $out/bin/env_test --prefix-dedup VAR : abc:def
-''
-
-```
-```
-$  VAR=abc:ghi:def:sdf result/bin/env_test | grep VAR
-VAR=abc:def:abc:ghi:def:sdf
-```
-
-Just adding one variable is enough for the php use case, but not for PATH or XDG_DATA_DIRS for example. If we go this way it should be named `--prefix-single-dedup` or something explicit instead, and fail if the prepended value contains the separator.
+Instead of changing `extglob`, what about copying `${separator}\${$varName}${separator}` (please add correct quoting) into a temporary unexported variable? Then you can write the second line without `?()`, so you can drop `shopt`, and presumably solve @talyz's second issue.
