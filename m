@@ -1,17 +1,17 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] texlive.texdoc: build Data.tlpdb.lua
-Date: Mon, 21 Jun 2021 07:24:00 +0000
-Message-ID: <127492.c864795413@nixpkgs.nixlore.dev>
-In-Reply-To: <127492@nixpkgs.nixlore.dev>
-References: <127492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rakudo: remove references to stdenv.cc.cc
+Date: Mon, 21 Jun 2021 07:31:42 +0000
+Message-ID: <127405.c864799608@nixpkgs.nixlore.dev>
+In-Reply-To: <127405@nixpkgs.nixlore.dev>
+References: <127405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127492#issuecomment-864795413
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127405#issuecomment-864799608
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What do I need to do to properly test this?
+> ping @stigtsp merge conflict
 
-Right, I haven't mentioned this. I have added an example in the text of the PR.
+Thx for checking, fixed.
