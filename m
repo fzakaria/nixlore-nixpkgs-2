@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [python-unstable] home-assistant-cli: 0.9.3 -> 0.9.4
-Date: Mon, 21 Jun 2021 12:36:39 +0000
-Message-ID: <127634.merged.1624278999@nixpkgs.nixlore.dev>
-In-Reply-To: <127634@nixpkgs.nixlore.dev>
-References: <127634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vul: init at unstable-2020-02-15
+Date: Mon, 21 Jun 2021 12:41:39 +0000
+Message-ID: <127600.merged.1624279299@nixpkgs.nixlore.dev>
+In-Reply-To: <127600@nixpkgs.nixlore.dev>
+References: <127600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127634
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127600
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-unstable as c3b586ee942c0d3df238ec77b016ce4068ef5f31.
+Merged into master as c0ae80cd610193cc5045f7588a800e9faaea7408.
