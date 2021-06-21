@@ -1,35 +1,36 @@
-From: "zgrannan" <zgrannan@users.noreply.github.com>
+From: "Zack Grannan" <zgrannan@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] duply: 2.3 -> 2.3.1
-Date: Mon, 21 Jun 2021 06:14:03 +0000
-Message-ID: <127635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] duply: 2.3 -> 2.3.1
+Date: Mon, 21 Jun 2021 06:14:04 +0000
+Message-ID: <127635.patch.09e339aade2d@nixpkgs.nixlore.dev>
+In-Reply-To: <127635@nixpkgs.nixlore.dev>
+References: <127635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127635/commits/09e339aade2d52dcf1222f6a4946f0f51a4ee79a
 X-GitHub-Login: zgrannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-Fix bug with symmetric encryption.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127635
-base-commit: 7c2d15627a3012c5e5af1d1664a53599687cf1d1
+ pkgs/tools/backup/duply/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/backup/duply/default.nix b/pkgs/tools/backup/duply/default.nix
+index 82d6bd5c601f..e6e23bb76fb2 100644
+--- a/pkgs/tools/backup/duply/default.nix
++++ b/pkgs/tools/backup/duply/default.nix
+@@ -4,11 +4,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "duply";
+-  version = "2.3";
++  version = "2.3.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/project/ftplicity/duply%20%28simple%20duplicity%29/2.3.x/duply_${version}.tgz";
+-    sha256 = "sha256-I1KkblFnZVOCvcWEarGsSXnzlod2+yZ4okaTpckLFbE=";
++    sha256 = "sha256:149hb9bk7hm5h3aqf19k37d0i2jf0viaqmpq2997i48qp3agji7h";
+   };
+ 
+   nativeBuildInputs = [ makeWrapper ];
