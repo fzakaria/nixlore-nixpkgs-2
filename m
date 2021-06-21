@@ -1,15 +1,20 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "makefu" <makefu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grapejuice: init at 3.11.4
-Date: Mon, 21 Jun 2021 20:50:06 +0000
-Message-ID: <127397.c865334789@nixpkgs.nixlore.dev>
-In-Reply-To: <127397@nixpkgs.nixlore.dev>
-References: <127397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/snapraid: init
+Date: Mon, 21 Jun 2021 20:55:37 +0000
+Message-ID: <127245.r688853602@nixpkgs.nixlore.dev>
+In-Reply-To: <127245@nixpkgs.nixlore.dev>
+References: <127245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127397#issuecomment-865334789
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127245#pullrequestreview-688853602
+X-GitHub-Login: makefu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i had the wrong wineserver running....
+Approved.
+
+PR looks good to me now! I managed to get everything running successfully with the configuration in the thread.
+thanks for the efforts!
+
+Reviewed-by: makefu <makefu@users.noreply.github.com>
