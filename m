@@ -1,27 +1,29 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.libdecsync: init at 1.7.1
-Date: Mon, 21 Jun 2021 10:09:55 +0000
-Message-ID: <127632.rc655247785@nixpkgs.nixlore.dev>
-In-Reply-To: <127632.patch.850a7fb1c4ea@nixpkgs.nixlore.dev>
-References: <127632@nixpkgs.nixlore.dev> <127632.patch.850a7fb1c4ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gemrb: 0.8.7 -> 0.9.0
+Date: Mon, 21 Jun 2021 10:10:18 +0000
+Message-ID: <127631.rc655248013@nixpkgs.nixlore.dev>
+In-Reply-To: <127631.patch.3265a683afa2@nixpkgs.nixlore.dev>
+References: <127631@nixpkgs.nixlore.dev> <127631.patch.3265a683afa2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127632#discussion_r655247785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127631#discussion_r655248013
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/libdecsync/default.nix b/pkgs/development/python-modules/libdecsync/default.nix
-> @@ -0,0 +1,18 @@
+> diff --git a/pkgs/games/gemrb/default.nix b/pkgs/games/gemrb/default.nix
+> @@ -1,43 +1,82 @@
 > [...]
+> +    done
+> +    install -Dm444 ../artwork/gemrb-logo.png $out/share/icons/gemrb.png
+> +  '';
 > +
-> +  src = python3Packages.fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "IcdOOgkj3sfLuP+pkSEaHmqot+km3wLJNx+H/4ONz+g=";
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "libdecsync is a Python3 wrapper around libdecsync for synchronizing using DecSync";
+>    meta = with lib; {
+> -    description = "A reimplementation of the Infinity Engine, used by games such as Baldur's Gate";
+> +    description =
+> +      "A reimplementation of the Infinity Engine, used by games such as Baldur's Gate";
 
-We probably need to include libdecsync somewhere, right?
+```suggestion
+    description = "A reimplementation of the Infinity Engine, used by games such as Baldur's Gate";
+```
