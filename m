@@ -1,27 +1,33 @@
-From: "xworld21" <xworld21@users.noreply.github.com>
+From: "devhell" <devhell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging] makeWrapper: Add a test and support for deduplicated vars
-Date: Mon, 21 Jun 2021 19:19:07 +0000
-Message-ID: <127678.rc655642972@nixpkgs.nixlore.dev>
-In-Reply-To: <127678.patch.494d2ddf1472@nixpkgs.nixlore.dev>
-References: <127678@nixpkgs.nixlore.dev> <127678.patch.494d2ddf1472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] multilockscreen: 1.1.0 -> 1.2.0
+Date: Mon, 21 Jun 2021 19:19:32 +0000
+Message-ID: <127715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127678#discussion_r655642972
-X-GitHub-Login: xworld21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127715
+X-GitHub-Login: devhell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/make-wrapper.sh b/pkgs/build-support/setup-hooks/make-wrapper.sh
-> @@ -61,13 +63,30 @@ makeWrapper() {
-> [...]
->              separator="${params[$((n + 2))]}"
->              value="${params[$((n + 3))]}"
->              n=$((n + 3))
->              if test -n "$value"; then
-> -                if test "$p" = "--suffix"; then
-> +                if [[ "$p" == *'-dedup' ]]; then
-> +                    {
-> +                        # We need extended globbing for ?()
+###### Motivation for this change
 
-Instead of changing `extglob`, what about copying `${separator}\${$varName}${separator}` (please add correct quoting) into a temporary unexported variable? Then you can write the second line without `?()`, so you can drop `shopt`, and presumably solve @talyz's second issue.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127715
+base-commit: 38d369643e49043923a6d0e66e60b7fe54291d69
