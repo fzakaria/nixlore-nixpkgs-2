@@ -1,36 +1,64 @@
-From: "eadwu" <eadwu@users.noreply.github.com>
+From: "Edmund Wu" <fangkazuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nvidia_x11: #127693
-Date: Mon, 21 Jun 2021 18:46:32 +0000
-Message-ID: <127711@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/modules: assertion for required PM files
+Date: Mon, 21 Jun 2021 18:46:33 +0000
+Message-ID: <127711.patch.573aae39e2d6@nixpkgs.nixlore.dev>
+In-Reply-To: <127711@nixpkgs.nixlore.dev>
+References: <127711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127711/commits/573aae39e2d6e88da47778ff323b3471b3549d6d
 X-GitHub-Login: eadwu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Tested build of `linuxPackages.nvidia_x11_beta`
-
-Fixes: #127693
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127711
-base-commit: d6732c5f6a90f8edfbc5304053c2e31cf73589f4
+ nixos/modules/hardware/video/nvidia.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
+index 2be9da8f42a1..1e125eced2cb 100644
+--- a/nixos/modules/hardware/video/nvidia.nix
++++ b/nixos/modules/hardware/video/nvidia.nix
+@@ -179,28 +179,41 @@ in
+           You cannot configure both an Intel iGPU and an AMD APU. Pick the one corresponding to your processor.
+         '';
+       }
++
+       {
+         assertion = primeEnabled -> pCfg.nvidiaBusId != "" && (pCfg.intelBusId != "" || pCfg.amdgpuBusId != "");
+         message = ''
+           When NVIDIA PRIME is enabled, the GPU bus IDs must configured.
+         '';
+       }
++
+       {
+         assertion = offloadCfg.enable -> versionAtLeast nvidia_x11.version "435.21";
+         message = "NVIDIA PRIME render offload is currently only supported on versions >= 435.21.";
+       }
++
+       {
+         assertion = !(syncCfg.enable && offloadCfg.enable);
+         message = "Only one NVIDIA PRIME solution may be used at a time.";
+       }
++
+       {
+         assertion = !(syncCfg.enable && cfg.powerManagement.finegrained);
+         message = "Sync precludes powering down the NVIDIA GPU.";
+       }
++
+       {
+         assertion = cfg.powerManagement.enable -> offloadCfg.enable;
+         message = "Fine-grained power management requires offload to be enabled.";
+       }
++
++      {
++        assertion = cfg.powerManagement.enable -> (
++          builtins.pathExists (cfg.package.out + "/bin/nvidia-sleep.sh") &&
++          builtins.pathExists (cfg.package.out + "/lib/systemd/system-sleep/nvidia")
++        );
++        message = "Required files for driver based power management don't exist.";
++      }
+     ];
+ 
+     # If Optimus/PRIME is enabled, we:
