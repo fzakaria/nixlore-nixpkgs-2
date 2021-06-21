@@ -1,54 +1,22 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] byacc: 20210520 -> 20210619
-Date: Mon, 21 Jun 2021 06:20:12 +0000
-Message-ID: <127571.c864760725@nixpkgs.nixlore.dev>
-In-Reply-To: <127571@nixpkgs.nixlore.dev>
-References: <127571@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlint: init at 0.15.1
+Date: Mon, 21 Jun 2021 06:20:13 +0000
+Message-ID: <127625.rc655102556@nixpkgs.nixlore.dev>
+In-Reply-To: <127625.patch.1c2b098fa4d9@nixpkgs.nixlore.dev>
+References: <127625@nixpkgs.nixlore.dev> <127625.patch.1c2b098fa4d9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127571#issuecomment-864760725
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127625#discussion_r655102556
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127571` at bc69b16f run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1535,6 +1535,8 @@ in
+>  
+>    gitless = callPackage ../applications/version-management/gitless { python = python3; };
+>  
+> +  gitlint = python3Packages.callPackage ../tools/misc/gitlint { };
 
-  2 packages built successfully:
-
-- byacc
-- zmap
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/tools/parsing/byacc/default.nix:25:3:
-```
-   |
-25 |   meta = with lib; {
-   |   ^
-```
---------
-
-Result of `nixpkgs-review pr 127571` at bc69b16f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- byacc
-- zmap
-
-  1 suggestion:
-
-- warning: maintainers-missing <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/maintainers-missing.md>
-
-Package does not have a maintainer. Consider adding yourself?
-
-Near pkgs/development/tools/parsing/byacc/default.nix:25:3:
-```
-   |
-25 |   meta = with lib; {
-   |   ^
-```
+This should go into `pkgs/top-level/python-packages.nix`
