@@ -1,27 +1,21 @@
 From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/btrbk: add module and test
-Date: Mon, 21 Jun 2021 22:06:00 +0000
-Message-ID: <127479.rc655734858@nixpkgs.nixlore.dev>
-In-Reply-To: <127479.rc654981351@nixpkgs.nixlore.dev>
-References: <127479@nixpkgs.nixlore.dev> <127479.rc654981351@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jun 2021 22:08:20 +0000
+Message-ID: <127479.r688899543@nixpkgs.nixlore.dev>
+In-Reply-To: <127479@nixpkgs.nixlore.dev>
+References: <127479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127479#discussion_r655734858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127479#pullrequestreview-688899543
 X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/btrbk.nix b/nixos/modules/services/backup/btrbk.nix
-> @@ -0,0 +1,221 @@
-> [...]
-> +            description = "Takes BTRFS snapshots and maintains retention policies.";
-> +            unitConfig.Documentation = "man:btrbk(1)";
-> +            path = [ "/run/wrappers" ] ++ cfg.extraPackages;
-> +            serviceConfig = {
-> +              User = "btrbk";
-> +              Group = "btrbk";
-> +              Type = "oneshot";
-> +              ExecStart = "${pkgs.btrbk}/bin/btrbk -c /etc/btrbk/${name}.conf run";
+Approved.
 
-Makes sense :)
+Awesome, thank you! :D 
+
+As for the relationship with #118629… I also don't really like RFC 42, but OTOH RFCs are made to be respected and should be until another RFC overturns it, so IMO it's better to land this :)
+
+Reviewed-by: Ekleog <Ekleog@users.noreply.github.com>
