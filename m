@@ -1,33 +1,36 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Ethan Edwards" <ethan@ethancedwards.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] guile-json: 4.4.1 -> 4.5.2
-Date: Mon, 21 Jun 2021 00:16:01 +0000
-Message-ID: <127611@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] guile-json: 4.4.1 -> 4.5.2
+Date: Mon, 21 Jun 2021 00:16:02 +0000
+Message-ID: <127611.patch.2fe32ff49535@nixpkgs.nixlore.dev>
+In-Reply-To: <127611@nixpkgs.nixlore.dev>
+References: <127611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127611
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127611/commits/2fe32ff495354bf2272fc0e33529b01933e04795
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [x] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127611
-base-commit: a9d265cd39c37a47d3e4209c39437bf62bef7d71
+ pkgs/development/guile-modules/guile-json/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/guile-modules/guile-json/default.nix b/pkgs/development/guile-modules/guile-json/default.nix
+index 1d84bf37ce58..5433bbb1aa64 100644
+--- a/pkgs/development/guile-modules/guile-json/default.nix
++++ b/pkgs/development/guile-modules/guile-json/default.nix
+@@ -8,11 +8,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "guile-json";
+-  version = "4.4.1";
++  version = "4.5.2";
+ 
+   src = fetchurl {
+     url = "mirror://savannah/guile-json/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-UqZt3pqXQzeHpzEiMvOMKSh1gK/K2KaJ70jMllNxBPc=";
++    sha256 = "GrBG7DaxxEwEGsJ1Vo2Bh4TXH6uaXZX5Eoz+iiUFGTM=";
+   };
+ 
+   postConfigure = ''
