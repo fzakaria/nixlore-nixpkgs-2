@@ -1,19 +1,34 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "musfay" <musfay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Revert "use sqlalchemy 1.3.x for mautrix-telegram"
-Date: Mon, 21 Jun 2021 18:49:43 +0000
-Message-ID: <127707.c865264426@nixpkgs.nixlore.dev>
-In-Reply-To: <127707@nixpkgs.nixlore.dev>
-References: <127707@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] qbs: 1.18.0 -> 1.19.1
+Date: Mon, 21 Jun 2021 19:02:16 +0000
+Message-ID: <127713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127707#issuecomment-865264426
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127713
+X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should not be merged as-is, otherwise we'd break mautrix-telegram again. Also we have several versioned packages already and can catch potential conflicts using `pythonCatchConflictsHook`, so one would find problems during the derivation's build.
+###### Motivation for this change
+Version bump
 
-I don't have a strong opinion about whether to instantiate a new python package-set or do overrides manually.
+###### Things done
 
-Also (slightly) related: #127599.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127713
+base-commit: 38d369643e49043923a6d0e66e60b7fe54291d69
