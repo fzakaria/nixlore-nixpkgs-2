@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "IvarWithoutBones" <IvarWithoutBones@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmer interpreter: 1.0.2 -> 2.0.0
-Date: Mon, 21 Jun 2021 13:00:39 +0000
-Message-ID: <127657.merged.1624280439@nixpkgs.nixlore.dev>
-In-Reply-To: <127657@nixpkgs.nixlore.dev>
-References: <127657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagelol: 0.2 -> unstable-2021-03-27
+Date: Mon, 21 Jun 2021 13:01:49 +0000
+Message-ID: <127603.c865013556@nixpkgs.nixlore.dev>
+In-Reply-To: <127603@nixpkgs.nixlore.dev>
+References: <127603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127657
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127603#issuecomment-865013556
+X-GitHub-Login: IvarWithoutBones
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1b7aa26d42dc0dda71c33fce8a18f128941d94a7.
+Unfortunately, this is currently not supported upstream. The submodules are hardcoded in.
