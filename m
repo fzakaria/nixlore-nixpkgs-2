@@ -1,44 +1,37 @@
-From: =?utf-8?q?Manuel_B=C3=A4renz?= <programming@manuelbaerenz.de>
+From: "max-wittig" <max-wittig@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.agda: Adapt to --guardedness requirements
-Date: Mon, 21 Jun 2021 08:00:30 +0000
-Message-ID: <127639.patch.4b97e92b6f7a@nixpkgs.nixlore.dev>
-In-Reply-To: <127639@nixpkgs.nixlore.dev>
-References: <127639@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 13.12.0 -> 14.0.0
+Date: Mon, 21 Jun 2021 08:18:40 +0000
+Message-ID: <127640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127639/commits/4b97e92b6f7a5a4609832e443f95d1915e7ccf77
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127640
+X-GitHub-Login: max-wittig
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The one-line test is hard to fix in a readable manner
-and doesn't really add value above the hello-world test.
-So rather simplify to reduce maintenance.
----
- nixos/tests/agda.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+###### Motivation for this change
 
-diff --git a/nixos/tests/agda.nix b/nixos/tests/agda.nix
-index f282788519c8..ec61af2afe75 100644
---- a/nixos/tests/agda.nix
-+++ b/nixos/tests/agda.nix
-@@ -2,6 +2,7 @@ import ./make-test-python.nix ({ pkgs, ... }:
- 
- let
-   hello-world = pkgs.writeText "hello-world" ''
-+    {-# OPTIONS --guardedness #-}
-     open import IO
-     open import Level
- 
-@@ -35,10 +36,6 @@ in
-     machine.succeed("touch TestEmpty.agda")
-     machine.succeed("agda TestEmpty.agda")
- 
--    # Minimal script that actually uses the standard library
--    machine.succeed('echo "import IO" > TestIO.agda')
--    machine.succeed("agda -l standard-library -i . TestIO.agda")
--
-     # Hello world
-     machine.succeed(
-         "cp ${hello-world} HelloWorld.agda"
+https://gitlab.com/gitlab-org/gitlab-runner/blob/v14.0.0/CHANGELOG.md
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [ ] Determined the impact on package closure size (by running `nix path-info -S` before and after)
+- [x] Ensured that relevant documentation is up to date
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+They changed the URL of the helper images. See: https://gitlab-runner-downloads.s3.amazonaws.com/v14.0.0/index.html
+
+/cc @bachp @zimbatm @globin @dlouzan
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127640
+base-commit: 44b5c7496099b9b310c15ff194e556c082f9246c
