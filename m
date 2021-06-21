@@ -1,27 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] drogon: add options for optional dependencies
-Date: Mon, 21 Jun 2021 08:52:24 +0000
-Message-ID: <127604.rc655193214@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jun 2021 08:52:45 +0000
+Message-ID: <127604.rc655193475@nixpkgs.nixlore.dev>
 In-Reply-To: <127604.patch.6e44a6772645@nixpkgs.nixlore.dev>
 References: <127604@nixpkgs.nixlore.dev> <127604.patch.6e44a6772645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127604#discussion_r655193214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127604#discussion_r655193475
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/drogon/default.nix b/pkgs/development/libraries/drogon/default.nix
-> @@ -1,4 +1,12 @@
+> @@ -24,7 +32,14 @@ stdenv.mkDerivation rec {
 > [...]
-> +# miscellaneous
-> +brotliSupport ? false, brotli,
-> +c-aresSupport ? false, c-ares,
-> +# databases
-> +sqliteSupport ? false, sqlite,
-> +postgresSupport ? false, postgresql,
-> +redisSupport ? false, hiredis,
-> +mysqlSupport ? false, libmysqlclient, mariadb }:
+> +  ] ++ lib.optional brotliSupport brotli
+> +    ++ lib.optional c-aresSupport c-ares
+> +    ++ lib.optional sqliteSupport sqlite
+> +    ++ lib.optional postgresSupport postgresql
+> +    ++ lib.optional redisSupport hiredis
+> +    ++ lib.optional mysqlSupport libmysqlclient
+> +    # drogon uses mariadb for mysql (see https://github.com/an-tao/drogon/wiki/ENG-02-Installation#Library-Dependencies)
+> +    ++ lib.optional mysqlSupport mariadb;
 
-Which of those can we enable by default? I think brotli, c-are and squlite don't need a flag as they are very small.
+```suggestion
+    # drogon uses mariadb for mysql (see https://github.com/an-tao/drogon/wiki/ENG-02-Installation#Library-Dependencies)
+    ++ lib.optionals mysqlSupport [ libmysqlclient mariadb ];
+```
