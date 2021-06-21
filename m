@@ -1,35 +1,34 @@
-From: "Birdthatcantfly" <Birdthatcantfly@users.noreply.github.com>
+From: "Birdthatcantfly" <86254368+Birdthatcantfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] adom: fix download url
-Date: Mon, 21 Jun 2021 17:52:23 +0000
-Message-ID: <127702@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Update default.nix
+Date: Mon, 21 Jun 2021 17:52:24 +0000
+Message-ID: <127702.patch.40d74465ebf6@nixpkgs.nixlore.dev>
+In-Reply-To: <127702@nixpkgs.nixlore.dev>
+References: <127702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127702/commits/40d74465ebf6d98735c212f7fbebc8566ba30871
 X-GitHub-Login: Birdthatcantfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Replace new download server.
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127702
-base-commit: 33d42ad7cf2769ce6364ed4e52afa8e9d1439d58
+ pkgs/games/adom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/games/adom/default.nix b/pkgs/games/adom/default.nix
+index b40a608412ef..7f951e20fb2b 100644
+--- a/pkgs/games/adom/default.nix
++++ b/pkgs/games/adom/default.nix
+@@ -14,8 +14,8 @@ stdenv.mkDerivation rec {
+   version = "1.2.0_pre23";
+ 
+   src = fetchurl {
+-    url = "http://ancardia.uk.to/download/adom_noteye_linux_ubuntu_64_${version}.tar.gz";
+-    sha256 = "0sbn0csaqb9cqi0z5fdwvnymkf84g64csg0s9mm6fzh0sm2mi0hz";
++    url = "https://www.indiedb.com/downloads/mirror/173928/123/1ba83da5ddf924f71a65d30062611f0b";
++    sha256 = "11nlvx1cl2c5fbjxgs25lk921gsh3qwdrfzqq97mg6rpmmb180yg";
+   };
+ 
+   buildCommand = ''
