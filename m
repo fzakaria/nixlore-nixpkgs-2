@@ -1,39 +1,49 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beats: init at 1.0
-Date: Mon, 21 Jun 2021 16:24:21 +0000
-Message-ID: <127676.c865173858@nixpkgs.nixlore.dev>
-In-Reply-To: <127676@nixpkgs.nixlore.dev>
-References: <127676@nixpkgs.nixlore.dev>
+Subject: NVIDIA 465 beta driver breaks suspend, due to lacking `nvidia-sleep.sh` script
+Date: Mon, 21 Jun 2021 16:24:41 +0000
+Message-ID: <127693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127676#issuecomment-865173858
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127693
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127676` at 7a41e250 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+In
 
-  1 package built successfully:
+https://github.com/NixOS/nixpkgs/pull/73530/files#diff-98b29c6e49617265eccb2562afa3a70ba277e6af9508d908c001a4ed398b5e48R49
 
-- beats
+`nvidia-sleep.sh` is installed if it exists, and the install siliently continues if it doesn't exist.
 
-  1 suggestion:
-
-- warning: unclear-gpl <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/unclear-gpl.md>
-
-`gpl3` is a deprecated license, please check if project uses `gpl3Plus` or `gpl3Only` and change `meta.license` accordingly.
-
-Near pkgs/tools/misc/beats/default.nix:18:5:
+```sh
+    # Install systemd power management executables
+    if [ -e nvidia-sleep.sh ]; then
+        sed -E 's#(PATH=).*#\1"$PATH"#' nvidia-sleep.sh > nvidia-sleep.sh.fixed
+        install -Dm755 nvidia-sleep.sh.fixed $out/bin/nvidia-sleep.sh
+    fi
 ```
-   |
-18 |     license = licenses.gpl3;
-   |     ^
+
+In the service
+
+https://github.com/NixOS/nixpkgs/pull/73530/files#diff-28ea4da3a9a595f8bd1a37a555c229f998f3a11b0715ebc5842ba266384eba73R247
+
 ```
---------
+          ExecStart = "${nvidia_x11.out}/bin/nvidia-sleep.sh '${state}'";
+```
 
-Result of `nixpkgs-review pr 127676` at 00c18282 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+the script is executed unconditionally, even if the script doesn't exist.
 
-  1 package built successfully:
+That breaks suspend with the 465 beta driver, because there the script does not exist.
 
-- beats
+I think we should
+
+* [ ] fail loudly if it doesn't exist (so that if you close the laptop and put it in a bag, it doesn't catch fire)
+* [ ] figure out where the script went / what the replacement is.
+
+---
+
+CC @lovesegfault @eadwu
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/127693
