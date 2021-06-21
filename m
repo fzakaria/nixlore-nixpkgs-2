@@ -1,17 +1,15 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] development: /s/name/pname&version/
-Date: Sun, 20 Jun 2021 20:33:30 +0000
-Message-ID: <127003.c864608258@nixpkgs.nixlore.dev>
-In-Reply-To: <127003@nixpkgs.nixlore.dev>
-References: <127003@nixpkgs.nixlore.dev>
+Subject: Re: androidenv.composeAndroidPackages: failed to build ndk 23.0.7272597-rc3
+Date: Mon, 21 Jun 2021 02:47:20 +0000
+Message-ID: <126910.c864683604@nixpkgs.nixlore.dev>
+In-Reply-To: <126910@nixpkgs.nixlore.dev>
+References: <126910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127003#issuecomment-864608258
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126910#issuecomment-864683604
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Feel free to create a todo issue for any of the fetchFromGitHub converts if it gets to much for you.
-
-I think the next PRs will include no `fetchFromGitHub` changes. I will make those in seperate PRs to `master`.
+Good find. I don't check the RCs much, will fix this.
