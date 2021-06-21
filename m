@@ -1,102 +1,33 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] robomongo has been aliased to robo3t since 2017-09-28
-Date: Mon, 21 Jun 2021 00:43:13 +0000
-Message-ID: <127613.patch.19b8fd7321dd@nixpkgs.nixlore.dev>
-In-Reply-To: <127613@nixpkgs.nixlore.dev>
-References: <127613@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] piston-cli: 1.4.1 -> 1.4.3
+Date: Mon, 21 Jun 2021 00:51:29 +0000
+Message-ID: <127614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127613/commits/19b8fd7321dd90b236217a4c2738d4d6a848ad88
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127614
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/robomongo/default.nix | 77 --------------------
- 1 file changed, 77 deletions(-)
- delete mode 100644 pkgs/applications/misc/robomongo/default.nix
+###### Motivation for this change
 
-diff --git a/pkgs/applications/misc/robomongo/default.nix b/pkgs/applications/misc/robomongo/default.nix
-deleted file mode 100644
-index af5285909c6c..000000000000
---- a/pkgs/applications/misc/robomongo/default.nix
-+++ /dev/null
-@@ -1,77 +0,0 @@
--{ lib, stdenv, fetchurl, zlib, glib, xorg, dbus, fontconfig,
--  freetype, xkeyboard_config, makeDesktopItem, makeWrapper }:
--
--stdenv.mkDerivation rec {
--  pname = "robomongo";
--  version = "0.9.0";
--
--  src = fetchurl {
--    url = "https://download.robomongo.org/${version}/linux/robomongo-${version}-linux-x86_64-0786489.tar.gz";
--    sha256 = "1q8ahdz3afcw002p8dl2pybzkq4srk6bnikrz216yx1gswivdcad";
--  };
--
--  icon = fetchurl {
--    url = "https://github.com/Studio3T/robomongo/raw/${version}/trash/install/linux/robomongo.png";
--    sha256 = "15li8536x600kkfkb3h6mw7y0f2ljkv951pc45dpiw036vldibv2";
--  };
--
--  desktopItem = makeDesktopItem {
--    name = "robomongo";
--    exec = "robomongo";
--    icon = icon;
--    comment = "Query GUI for mongodb";
--    desktopName = "Robomongo";
--    genericName = "MongoDB management tool";
--    categories = "Development;IDE;mongodb;";
--  };
--
--  nativeBuildInputs = [makeWrapper];
--
--  ldLibraryPath = lib.makeLibraryPath [
--    stdenv.cc.cc
--    zlib
--    glib
--    xorg.libXi
--    xorg.libxcb
--    xorg.libXrender
--    xorg.libX11
--    xorg.libSM
--    xorg.libICE
--    xorg.libXext
--    dbus
--    fontconfig
--    freetype
--  ];
--
--  installPhase = ''
--    BASEDIR=$out/lib/robomongo
--
--    mkdir -p $BASEDIR/bin
--    cp bin/* $BASEDIR/bin
--
--    mkdir -p $BASEDIR/lib
--    cp -r lib/* $BASEDIR/lib
--
--    mkdir -p $out/share/applications
--    cp $desktopItem/share/applications/* $out/share/applications
--
--    mkdir -p $out/share/icons
--    cp ${icon} $out/share/icons/robomongo.png
--
--    patchelf --set-interpreter ${stdenv.glibc}/lib/ld-linux-x86-64.so.2 $BASEDIR/bin/robomongo
--
--    mkdir $out/bin
--
--    makeWrapper $BASEDIR/bin/robomongo $out/bin/robomongo \
--      --suffix LD_LIBRARY_PATH : ${ldLibraryPath} \
--      --suffix QT_XKB_CONFIG_ROOT : ${xkeyboard_config}/share/X11/xkb
--  '';
--
--  meta = {
--    homepage = "https://robomongo.org/";
--    description = "Query GUI for mongodb";
--    platforms = lib.intersectLists lib.platforms.linux lib.platforms.x86_64;
--    license = lib.licenses.gpl3;
--    maintainers = [ lib.maintainers.eperuffo ];
--  };
--}
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127614
+base-commit: a9d265cd39c37a47d3e4209c39437bf62bef7d71
