@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] Python package set minor updates
-Date: Mon, 21 Jun 2021 12:45:28 +0000
-Message-ID: <127419.rc655343911@nixpkgs.nixlore.dev>
-In-Reply-To: <127419@nixpkgs.nixlore.dev>
-References: <127419@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jun 2021 12:48:43 +0000
+Message-ID: <127419.rc655346255@nixpkgs.nixlore.dev>
+In-Reply-To: <127419.rc655343911@nixpkgs.nixlore.dev>
+References: <127419@nixpkgs.nixlore.dev> <127419.rc655343911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419#discussion_r655343911
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127419#discussion_r655346255
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >    };
 > -  patches = [(fetchpatch {
 
-Please remove the unused fetchpatch from inputs.
+Fixed in https://github.com/NixOS/nixpkgs/pull/127419/commits/7d9db0318371adb4f9770f83802dc15b233b731e, will be squashed into https://github.com/NixOS/nixpkgs/pull/127419/commits/4c229018efb2d2c5f20f10f0bceefdf565d5448a before merge.
