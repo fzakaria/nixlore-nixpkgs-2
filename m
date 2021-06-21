@@ -1,19 +1,28 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell-generic-builder: pass pname and version as is
-Date: Mon, 21 Jun 2021 22:03:55 +0000
-Message-ID: <127658.r688897118@nixpkgs.nixlore.dev>
-In-Reply-To: <127658@nixpkgs.nixlore.dev>
-References: <127658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wikidpad: init wikidpad-master-2019-07-31
+Date: Mon, 21 Jun 2021 22:12:39 +0000
+Message-ID: <127724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127658#pullrequestreview-688897118
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127724
+X-GitHub-Login: deliciouslytyped
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This commit adds a package for the latest WikidPad master commit and closes #55681.
 
-LGTM. Will merge this after the haskell-updates merge.
+The previous stable versions, 2.2 and 2.3 (not in nixpkgs), still used Python 2 and wxGTK 2.
 
-Reviewed-by: maralorn <maralorn@users.noreply.github.com>
+IIUC the first release to use Python 3 is tagged `WikidPad-2-4-alpha01`.
+
+The setup.py (as far as I can tell) doesn't do standard things like making a wheel,
+or running the test infrastructure, so I just copy the source to $out and a wrapper to $out/bin.
+
+With respect to packaging, the following things are done:
+- wrapGAppsHook because it's a GTK app.
+- WikidPad has it's own sqlite.so wrapper, so we add sqlite to LD_LIBRARY_PATH
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127724
+base-commit: 09ee9f4c72d8b564bd6f3e26f1911404883a6a61
