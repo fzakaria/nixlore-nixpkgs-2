@@ -1,28 +1,33 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wikidpad: init wikidpad-master-2019-07-31
-Date: Mon, 21 Jun 2021 22:28:48 +0000
-Message-ID: <127724.c865386124@nixpkgs.nixlore.dev>
-In-Reply-To: <127724@nixpkgs.nixlore.dev>
-References: <127724@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.keyoxide: init at 0.3.0
+Date: Mon, 21 Jun 2021 22:31:11 +0000
+Message-ID: <127725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127724#issuecomment-865386124
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127725
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as I can tell, it's not useful to try using the standard Python infrastructure here;
-The python infrastructure documentation says the following:
-```
-The buildPythonPackage mainly does four things:
-- In the buildPhase, it calls ${python.interpreter} setup.py bdist_wheel to build a wheel binary zipfile.
-- In the installPhase, it installs the wheel file using pip install *.whl.
-- In the postFixup phase, the wrapPythonPrograms bash function is called to wrap all programs in the $out/bin/* directory to include $PATH environment variable and add dependent libraries to script's sys.path.
-- In the installCheck phase, ${python.interpreter} setup.py test is ran.
-```
+###### Motivation for this change
+This is a command-line tool for decentralized identity verification, using the Keyoxide system. More about Keyoxide itself at <https://keyoxide.org/about>,  cli tool readme with some some command line usage examples at <https://codeberg.org/keyoxide/cli/src/tag/0.3.0/README.md>
 
-I don't know my way around setuptools, but AFAICT from looking at `setup.py --help`,
-the setup.py cannot build a wheel, doesn't have an install phase, and isn't set up to run pytest.
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-It would be nice if someone can confirm this for me.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127725
+base-commit: 9332bcad1813a87d7cd51e94dd9fd4a4aa11093c
