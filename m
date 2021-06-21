@@ -1,37 +1,32 @@
-From: "sugar700" <sugar700@users.noreply.github.com>
+From: "Konrad Borowski" <konrad@borowski.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/prometheus: allow state access for service only
-Date: Mon, 21 Jun 2021 08:20:06 +0000
-Message-ID: <127641@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/prometheus: allow state access for service only
+Date: Mon, 21 Jun 2021 08:20:07 +0000
+Message-ID: <127641.patch.447b1cf03d3b@nixpkgs.nixlore.dev>
+In-Reply-To: <127641@nixpkgs.nixlore.dev>
+References: <127641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127641/commits/447b1cf03d3b96e208de704c75eaaacc96ff7d55
 X-GitHub-Login: sugar700
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no reason for Prometheus state files to be world-readable.
-
-###### Motivation for this change
-
-Hardening my operating system configuration. Tested this on production machine, and it works for me.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+There is no reason for Prometheus state files to be
+world-readable.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127641
-base-commit: 44b5c7496099b9b310c15ff194e556c082f9246c
+ nixos/modules/services/monitoring/prometheus/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/monitoring/prometheus/default.nix b/nixos/modules/services/monitoring/prometheus/default.nix
+index e08f23d8eb04..8fe689ef3dbb 100644
+--- a/nixos/modules/services/monitoring/prometheus/default.nix
++++ b/nixos/modules/services/monitoring/prometheus/default.nix
+@@ -945,6 +945,7 @@ in {
+         RuntimeDirectoryMode = "0700";
+         WorkingDirectory = workingDir;
+         StateDirectory = cfg.stateDir;
++        StateDirectoryMode = "0700";
+       };
+     };
+   };
