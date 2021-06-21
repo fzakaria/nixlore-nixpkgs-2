@@ -1,36 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.abodepy: 1.2.1 -> 1.2.2
-Date: Mon, 21 Jun 2021 13:29:44 +0000
-Message-ID: <127668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.abodepy: 1.2.1 -> 1.2.2
+Date: Mon, 21 Jun 2021 13:29:45 +0000
+Message-ID: <127668.patch.76fbf5eaadf5@nixpkgs.nixlore.dev>
+In-Reply-To: <127668@nixpkgs.nixlore.dev>
+References: <127668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127668/commits/76fbf5eaadf51487e49c13b14ea7c32b99f1c622
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Update to latest upstream release 1.2.2
-
-Change log: https://github.com/MisterWil/abodepy/releases/tag/v1.2.2
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127668
-base-commit: 14afd6e5f98a105ba9c5ce66186564d908c56ee1
+ pkgs/development/python-modules/abodepy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/abodepy/default.nix b/pkgs/development/python-modules/abodepy/default.nix
+index e6ad75eb3896..47fc6148ed24 100644
+--- a/pkgs/development/python-modules/abodepy/default.nix
++++ b/pkgs/development/python-modules/abodepy/default.nix
+@@ -3,7 +3,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "abodepy";
+-  version = "1.2.1";
++  version = "1.2.2";
+ 
+   disabled = !isPy3k;
+ 
+@@ -11,7 +11,7 @@ buildPythonPackage rec {
+     owner = "MisterWil";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "0n8gczsml6y6anin1zi8j33sjk1bv9ka02zxpksn2fi1v1h0smap";
++    sha256 = "sha256-GrvNCgWGGBbUUONwS18csh4/A0MMkSk5Z6LlDhlQqok=";
+   };
+ 
+   propagatedBuildInputs = [ colorlog lomond requests ];
