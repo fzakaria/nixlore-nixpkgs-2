@@ -1,144 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "Birdthatcantfly" <Birdthatcantfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-analyzer: 2021-06-07 -> 2021-06-21 and fix the extension
-Date: Mon, 21 Jun 2021 19:25:53 +0000
-Message-ID: <127708.c865287127@nixpkgs.nixlore.dev>
-In-Reply-To: <127708@nixpkgs.nixlore.dev>
-References: <127708@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] adom: fix download url
+Date: Mon, 21 Jun 2021 19:31:32 +0000
+Message-ID: <127716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127708#issuecomment-865287127
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127716
+X-GitHub-Login: Birdthatcantfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127708` at c0ff5f85 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+adom: fix download url
 
-  2 packages skipped due to time constraints:
+###### Motivation for this change
 
-- iosevka
-- lumo
+###### Things done
 
-  9 packages built successfully:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- nixos-install-tools
-- parity-ui
-- rust-analyzer
-- rust-analyzer-unwrapped
-- teleprompter
-- vimPlugins.YouCompleteMe
-- vscode-extensions.matklad.rust-analyzer
-- vscode-extensions.vadimcn.vscode-lldb
-- ycmd
-
---------
-
-Result of `nixpkgs-review pr 127708` at c0ff5f85 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- netlify-cli <https://gist.github.com/6918f646e9e5da7b0af874c5d66f58fd>
-
-  4 packages skipped due to time constraints:
-
-- iosevka
-- lumo
-- sage
-- sageWithDoc
-
-  42 packages built successfully:
-
-- antora
-- balanceofsatoshis
-- castnow
-- create-cycle-app
-- epgstation
-- gtop
-- imgbrd-grabber
-- joplin
-- mirakurun
-- nixos-install-tools
-- parity-ui
-- pm2
-- postcss-cli
-- pyright
-- redoc-cli
-- rust-analyzer
-- rust-analyzer-unwrapped
-- slack
-- teleprompter
-- thelounge
-- timedoctor
-- vimPlugins.YouCompleteMe
-- vimPlugins.coc-explorer
-- vimPlugins.coc-git
-- vimPlugins.coc-html
-- vimPlugins.coc-json
-- vimPlugins.coc-lists
-- vimPlugins.coc-prettier
-- vimPlugins.coc-pyright
-- vimPlugins.coc-rust-analyzer
-- vimPlugins.coc-solargraph
-- vimPlugins.coc-stylelint
-- vimPlugins.coc-texlab
-- vimPlugins.coc-tslint
-- vimPlugins.coc-tsserver
-- vimPlugins.coc-vetur
-- vscode-extensions.matklad.rust-analyzer
-- vscode-extensions.ms-python.vscode-pylance
-- vscode-extensions.vadimcn.vscode-lldb
-- wasm-text-gen
-- yaml-language-server
-- ycmd
-
-  5 suggestions:
-
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`configurePhase` should probably contain `runHook preConfigure` and `runHook postConfigure`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: unused-argument
-
-Unused argument: `stdenv`.
-Near pkgs/development/node-packages/node-packages.nix:3:46:
-```
-  |
-3 | {nodeEnv, fetchurl, fetchgit, nix-gitignore, stdenv, lib, globalBuildInputs ? []}:
-  |                                              ^
-```
-- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
-
-`buildPhase` should probably contain `runHook preBuild` and `runHook postBuild`.
-
-Near pkgs/misc/vim-plugins/build-vim-plugin.nix:28:14:
-```
-   |
-28 |       inherit unpackPhase configurePhase buildPhase addonInfo preInstall postInstall;
-   |              ^
-```
-- warning: unused-argument
-
-Unused argument: `lib`.
-Near pkgs/development/node-packages/node-packages.nix:3:54:
-```
-  |
-3 | {nodeEnv, fetchurl, fetchgit, nix-gitignore, stdenv, lib, globalBuildInputs ? []}:
-  |                                                      ^
-```
-- warning: unused-argument
-
-Unused argument: `nix-gitignore`.
-Near pkgs/development/node-packages/node-packages.nix:3:31:
-```
-  |
-3 | {nodeEnv, fetchurl, fetchgit, nix-gitignore, stdenv, lib, globalBuildInputs ? []}:
-  |                               ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127716
+base-commit: 38d369643e49043923a6d0e66e60b7fe54291d69
