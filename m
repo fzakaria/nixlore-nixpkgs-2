@@ -1,17 +1,23 @@
-From: "lovesegfault" <lovesegfault@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] glibc: 2.32-35 -> 2.33-42
-Date: Sun, 20 Jun 2021 20:59:14 +0000
-Message-ID: <111616.c864611116@nixpkgs.nixlore.dev>
+Date: Mon, 21 Jun 2021 11:33:23 +0000
+Message-ID: <111616.rc655298215@nixpkgs.nixlore.dev>
 In-Reply-To: <111616@nixpkgs.nixlore.dev>
 References: <111616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111616#issuecomment-864611116
-X-GitHub-Login: lovesegfault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/111616#discussion_r655298215
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Ma27 Looks like this needs a rebase again :)
+> diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+> @@ -27,6 +28,8 @@ assert !nativeTools ->
+>  assert !(nativeLibc && noLibc);
+>  assert (noLibc || nativeLibc) == (libc == null);
+>  
+> +let cc' = if config.inBootstrap or false && cc ? override then cc.override { enableLTO = false; } else cc; in
+> +let cc = cc'; in
 
-@Ericson2314, @FRidh, @vcunat This still needs a look from y'all :)
+Maybe add a comment here?
