@@ -1,31 +1,17 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "badmutex" <badmutex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update pkgs/development/compilers/ponyc/pony-corral.nix
-Date: Mon, 21 Jun 2021 16:33:11 +0000
-Message-ID: <127695.patch.82800acd6432@nixpkgs.nixlore.dev>
-In-Reply-To: <127695@nixpkgs.nixlore.dev>
-References: <127695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plex: 1.23.2.4656-85f0adf5b -> 1.23.3.4707-ebb5fe9f3
+Date: Mon, 21 Jun 2021 16:41:23 +0000
+Message-ID: <127682.r688655500@nixpkgs.nixlore.dev>
+In-Reply-To: <127682@nixpkgs.nixlore.dev>
+References: <127682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127695/commits/82800acd6432136fa10f751c1f0dcba7846a0894
-X-GitHub-Login: redvers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127682#pullrequestreview-688655500
+X-GitHub-Login: badmutex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/ponyc/pony-corral.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/compilers/ponyc/pony-corral.nix b/pkgs/development/compilers/ponyc/pony-corral.nix
-index 8e62f1290501..3f40a4d7889e 100644
---- a/pkgs/development/compilers/ponyc/pony-corral.nix
-+++ b/pkgs/development/compilers/ponyc/pony-corral.nix
-@@ -8,7 +8,7 @@ stdenv.mkDerivation ( rec {
-     owner = "ponylang";
-     repo = pname;
-     rev = version;
--    sha256 = "sha256:1g4dkf5hsnykn3x6yx6ycjzmzzr1nwl59lj13j7zyka1ibv53hwf";
-+    sha256 = "1g4dkf5hsnykn3x6yx6ycjzmzzr1nwl59lj13j7zyka1ibv53hwf";
-   };
- 
-   buildInputs = [ ponyc ];
+Reviewed-by: badmutex <badmutex@users.noreply.github.com>
