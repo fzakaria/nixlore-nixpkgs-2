@@ -1,25 +1,19 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "endocrimes" <endocrimes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] games: /s/name/pname&version/
-Date: Tue, 22 Jun 2021 22:04:17 +0000
-Message-ID: <127823.rc656613374@nixpkgs.nixlore.dev>
-In-Reply-To: <127823.rc656611317@nixpkgs.nixlore.dev>
-References: <127823@nixpkgs.nixlore.dev> <127823.rc656611317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scli: 0.6.1 -> 0.6.3
+Date: Tue, 22 Jun 2021 22:05:08 +0000
+Message-ID: <127797.r690038809@nixpkgs.nixlore.dev>
+In-Reply-To: <127797@nixpkgs.nixlore.dev>
+References: <127797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127823#discussion_r656613374
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127797#pullrequestreview-690038809
+X-GitHub-Login: endocrimes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/xonotic/default.nix b/pkgs/games/xonotic/default.nix
-> @@ -119,8 +119,9 @@ let
->  
->  in rec {
->    xonotic-data = fetchzip {
-> -    name = "xonotic-data-${version}";
-> -    url = "https://dl.xonotic.org/${name}.zip";
-> +    name = "xonotic-data";
-> +    version = version;
+Approved.
 
-that is fine for me.
+tested, works, diff lgtm
+
+Reviewed-by: endocrimes <endocrimes@users.noreply.github.com>
