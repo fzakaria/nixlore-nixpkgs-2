@@ -1,17 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovide: 0b976c3 -> 4159c47f
-Date: Tue, 22 Jun 2021 21:14:15 +0000
-Message-ID: <127506.r690001994@nixpkgs.nixlore.dev>
-In-Reply-To: <127506@nixpkgs.nixlore.dev>
-References: <127506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/45] haskellPackages: update stackage and hackage
+Date: Tue, 22 Jun 2021 21:32:51 +0000
+Message-ID: <127438.merged.1624397571@nixpkgs.nixlore.dev>
+In-Reply-To: <127438@nixpkgs.nixlore.dev>
+References: <127438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127506#pullrequestreview-690001994
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127438
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: teto <teto@users.noreply.github.com>
+Merged into master as 35aa6b0fd8b551bc4f1d5e5ae25f3087fcea51af.
