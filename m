@@ -1,41 +1,38 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ncclient: 0.6.10 -> 0.6.12
-Date: Tue, 22 Jun 2021 07:35:23 +0000
-Message-ID: <127762.c865674111@nixpkgs.nixlore.dev>
-In-Reply-To: <127762@nixpkgs.nixlore.dev>
-References: <127762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.auth0-python: 3.14.0 -> 3.16.2
+Date: Tue, 22 Jun 2021 07:37:26 +0000
+Message-ID: <127765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127762#issuecomment-865674111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127765
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127762` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Motivation for this change
+Update to latest upstream release 3.16.2
 
-  23 packages built:
+Change log: https://github.com/auth0/auth0-python/releases/tag/3.16.2
 
-- ansible (ansible_2_11 ,python38Packages.ansible-core)
-- ansible-lint (python38Packages.ansible-lint)
-- ansible_2_10 (python38Packages.ansible-base)
-- ansible_2_9 (python38Packages.ansible)
-- kargo
-- python38Packages.ansible-collections
-- python38Packages.ansible-kernel
-- python38Packages.ansible-runner
-- python38Packages.entrance-with-router-features
-- python38Packages.junos-eznc
-- python38Packages.ncclient
-- python38Packages.pytest-ansible
-- python39Packages.ansible
-- python39Packages.ansible-base
-- python39Packages.ansible-collections
-- python39Packages.ansible-core
-- python39Packages.ansible-kernel
-- python39Packages.ansible-lint
-- python39Packages.ansible-runner
-- python39Packages.entrance-with-router-features
-- python39Packages.junos-eznc
-- python39Packages.ncclient
-- python39Packages.pytest-ansible
+Successor of #117736
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127765
+base-commit: a95eebd1cd1e06b7862ac1a99d9054eab94b97f7
