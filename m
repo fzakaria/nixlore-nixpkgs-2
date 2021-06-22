@@ -1,20 +1,25 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/go-neb: secret support
-Date: Tue, 22 Jun 2021 10:28:59 +0000
-Message-ID: <127767.c865864828@nixpkgs.nixlore.dev>
-In-Reply-To: <127767@nixpkgs.nixlore.dev>
-References: <127767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add JSON package to gitolite environment.
+Date: Tue, 22 Jun 2021 10:31:53 +0000
+Message-ID: <127683.rc656091051@nixpkgs.nixlore.dev>
+In-Reply-To: <127683.patch.a22d1d02a20b@nixpkgs.nixlore.dev>
+References: <127683@nixpkgs.nixlore.dev> <127683.patch.a22d1d02a20b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127767#issuecomment-865864828
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127683#discussion_r656091051
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127767` at 8a56a677 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/version-management/gitolite/default.nix b/pkgs/applications/version-management/gitolite/default.nix
+> @@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
+>  
+>    postFixup = ''
+>      wrapProgram $out/bin/gitolite-shell \
+> -      --prefix PATH : ${lib.makeBinPath [ git perl ]}
+> +      --prefix PATH : ${lib.makeBinPath [ git perl.withPackages (p: [ p.JSON ])]}
 
-  2 packages built successfully:
-
-- go-neb
-- nixos-install-tools
+```suggestion
+      --prefix PATH : ${lib.makeBinPath [ git (perl.withPackages (p: [ p.JSON ])) ]}
+```
