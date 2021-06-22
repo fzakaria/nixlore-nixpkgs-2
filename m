@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libjxl: init at 2021-06-22-409efe02 (jpeg-xl reference implementation)
-Date: Tue, 22 Jun 2021 18:14:10 +0000
-Message-ID: <103160.rc656468496@nixpkgs.nixlore.dev>
-In-Reply-To: <103160.patch.91ce10471138@nixpkgs.nixlore.dev>
-References: <103160@nixpkgs.nixlore.dev> <103160.patch.91ce10471138@nixpkgs.nixlore.dev>
+Date: Tue, 22 Jun 2021 18:19:53 +0000
+Message-ID: <103160.rc656473163@nixpkgs.nixlore.dev>
+In-Reply-To: <103160.rc656468496@nixpkgs.nixlore.dev>
+References: <103160@nixpkgs.nixlore.dev> <103160.rc656468496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103160#discussion_r656468496
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/103160#discussion_r656473163
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +    # There are various submodules in `third_party/`.
 > +    fetchSubmodules = true;
 
-Those should be probably devondered.
+See previous comment from https://github.com/NixOS/nixpkgs/pull/103160#discussion_r519525156
+
+I have de-vendored `brotli`, but `libjxl` has many other submodules (https://github.com/libjxl/libjxl/tree/409efe027d6a4a4446b84abe8d7b2fa40409257d/third_party) that are frequently updated to pre-release versions, so I would want to put effort into that not before `libjxl` has become more stable.
+
+I've added a code comment about that.
