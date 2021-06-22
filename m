@@ -1,12 +1,12 @@
 From: "Raphael Megzari" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 37/38] Update pkgs/stdenv/generic/setup.sh:use [[ instead of [
-Date: Tue, 22 Jun 2021 01:33:25 +0000
-Message-ID: <127736.patch.b39d47963152@nixpkgs.nixlore.dev>
+Subject: [PATCH 38/38] Update pkgs/build-support/setup-hooks/move-docs.sh: remove quote in conditional
+Date: Tue, 22 Jun 2021 01:33:26 +0000
+Message-ID: <127736.patch.60f0daf072a5@nixpkgs.nixlore.dev>
 In-Reply-To: <127736@nixpkgs.nixlore.dev>
 References: <127736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736/commits/b39d47963152e51b267f9217b4d6e1dd9fcd05cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736/commits/60f0daf072a586b232050a253f6a00a4cf4fc39f
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,19 +14,19 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/stdenv/generic/setup.sh | 2 +-
+ pkgs/build-support/setup-hooks/move-docs.sh | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index 13f9b0a53581..5eff0b3475ee 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -997,7 +997,7 @@ configurePhase() {
-         fi
+diff --git a/pkgs/build-support/setup-hooks/move-docs.sh b/pkgs/build-support/setup-hooks/move-docs.sh
+index 9e1bc26cdf12..965c16be2f62 100644
+--- a/pkgs/build-support/setup-hooks/move-docs.sh
++++ b/pkgs/build-support/setup-hooks/move-docs.sh
+@@ -6,7 +6,7 @@ preFixupHooks+=(_moveToShare)
  
-         # By default, disable static builds.
--        if [ -z "${dontDisableStatic:-}" ]; then
-+        if [[ -z ${dontDisableStatic:-} ]]; then
-             if grep -q enable-static "$configureScript"; then
-                 configureFlags="--disable-static $configureFlags"
-             fi
+ _moveToShare() {
+     forceShare=${forceShare:=man doc info}
+-    if [[ -z "$forceShare" || -z "$out" ]]; then return; fi
++    if [[ -z $forceShare || -z $out ]]; then return; fi
+ 
+     for d in $forceShare; do
+         if [ -d "$out/$d" ]; then
