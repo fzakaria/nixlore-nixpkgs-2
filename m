@@ -1,15 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lib.lists.groupBy docs are inaccurate
-Date: Tue, 22 Jun 2021 22:47:32 +0000
-Message-ID: <127227.c866386563@nixpkgs.nixlore.dev>
-In-Reply-To: <127227@nixpkgs.nixlore.dev>
-References: <127227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atomicparsley: 20210124.204813.840499f -> 20210617.200601.1ac7c08
+Date: Tue, 22 Jun 2021 22:48:35 +0000
+Message-ID: <127331.merged.1624402115@nixpkgs.nixlore.dev>
+In-Reply-To: <127331@nixpkgs.nixlore.dev>
+References: <127331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127227#issuecomment-866386563
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127331
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see a problem with this. It doesn't say "list of lists", it says "many lists", which is correct, because each output attribute has its own list.
+Merged into master as a3d3ec2ec7742f8ef6f560cfb2837cb4ec0caf30.
