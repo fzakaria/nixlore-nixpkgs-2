@@ -1,45 +1,30 @@
-From: "Olli Helenius" <liff@iki.fi>
+From: "Malte Brandy" <malte.brandy@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/22] haskellPackages.gi-wnck: broken -> unbroken
-Date: Tue, 22 Jun 2021 21:39:20 +0000
-Message-ID: <127833.patch.fd6e91c0c703@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/22] haskellPackages.hls-slice-plugin: dontCheck
+Date: Tue, 22 Jun 2021 21:39:21 +0000
+Message-ID: <127833.patch.ef6f25e6ff09@nixpkgs.nixlore.dev>
 In-Reply-To: <127833@nixpkgs.nixlore.dev>
 References: <127833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127833/commits/fd6e91c0c703b77b53832a241d37f78c67bfe940
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127833/commits/ef6f25e6ff09a81c8ef71385c06a68e2155bb8df
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It now links against correct version of libwnck.
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml       | 1 -
- pkgs/development/haskell-modules/hackage-packages.nix           | 2 --
- 2 files changed, 3 deletions(-)
+ pkgs/development/haskell-modules/configuration-darwin.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index d960d4ed8f07..aafc26fb1aaf 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -1640,7 +1640,6 @@ broken-packages:
-   - gitter
-   - git-vogue
-   - gi-vips
--  - gi-wnck
-   - glade
-   - glapp
-   - Gleam
-diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
-index b23a2304728e..422a17ea7c4a 100644
---- a/pkgs/development/haskell-modules/hackage-packages.nix
-+++ b/pkgs/development/haskell-modules/hackage-packages.nix
-@@ -104129,8 +104129,6 @@ self: {
-        libraryPkgconfigDepends = [ libwnck ];
-        description = "Wnck bindings";
-        license = lib.licenses.lgpl21Only;
--       hydraPlatforms = lib.platforms.none;
--       broken = true;
-      }) {inherit (pkgs) libwnck;};
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index 0c4b46360ba7..492af32edb14 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -173,6 +173,7 @@ self: super: {
+   hls-brittany-plugin = dontCheck super.hls-brittany-plugin;
+   hls-fourmolu-plugin = dontCheck super.hls-fourmolu-plugin;
+   hls-module-name-plugin = dontCheck super.hls-module-name-plugin;
++  hls-splice-plugin = dontCheck super.hls-splice-plugin;
  
-   "gi-xlib" = callPackage
+   # We are lacking pure pgrep at the moment for tests to work
+   tmp-postgres = dontCheck super.tmp-postgres;
