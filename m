@@ -1,31 +1,19 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: add section on sshfs file systems
-Date: Tue, 22 Jun 2021 15:21:57 +0000
-Message-ID: <127783.rc656329521@nixpkgs.nixlore.dev>
-In-Reply-To: <127783.patch.21a5268b26fc@nixpkgs.nixlore.dev>
-References: <127783@nixpkgs.nixlore.dev> <127783.patch.21a5268b26fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: convert 21.05 release notes to CommonMark
+Date: Tue, 22 Jun 2021 15:28:34 +0000
+Message-ID: <127734.c866085697@nixpkgs.nixlore.dev>
+In-Reply-To: <127734@nixpkgs.nixlore.dev>
+References: <127734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127783#discussion_r656329521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127734#issuecomment-866085697
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/sshfs-file-systems.section.md b/nixos/doc/manual/configuration/sshfs-file-systems.section.md
-> @@ -0,0 +1,104 @@
-> +# SSHFS File Systems {#sec-sshfs-file-systems}
-> +
-> +[SSHFS](sshfs) is a [FUSE](fuse) filesystem that allows easy access to directories on a remote machine using the SSH File Transfer Protocol (SFTP).
-> +It means that if you have SSH access to a machine, no additional setup is needed to mount a directory.
-> +
-> +[sshf]: https://github.com/libfuse/sshfs
-> +[fuse]: https://en.wikipedia.org/wiki/Filesystem_in_Userspace
+This PR converts the 21.05 release notes to CommonMark to continue work toward [RFC 72](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md).
 
-```suggestion
-[SSHFS][sshfs] is a [FUSE][fuse] filesystem that allows easy access to directories on a remote machine using the SSH File Transfer Protocol (SFTP).
-It means that if you have SSH access to a machine, no additional setup is needed to mount a directory.
+Since people are still editing the 21.05 release notes when doing backports, we should backport this conversion. Warning: this will mess up existing release note changes people have made but not merged yet. Our only other alternative is to wait until 2022 to convert this section of the manual, which I think is too long to wait.
 
-[sshfs]: https://github.com/libfuse/sshfs
-[fuse]: https://en.wikipedia.org/wiki/Filesystem_in_Userspace
-```
+After this is merged, people will have to follow the [Generating 21.11 release notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes) steps for 21.05 too.
