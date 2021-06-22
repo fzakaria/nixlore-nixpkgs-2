@@ -1,30 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] optparse-bash: Init at 2021-06-13
-Date: Sun, 20 Jun 2021 14:31:05 +0000
-Message-ID: <121937.rc654944167@nixpkgs.nixlore.dev>
-In-Reply-To: <121937.patch.7fc7a59e3c9c@nixpkgs.nixlore.dev>
-References: <121937@nixpkgs.nixlore.dev> <121937.patch.7fc7a59e3c9c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] bump R packages
+Date: Tue, 22 Jun 2021 04:36:52 +0000
+Message-ID: <121819.c865526470@nixpkgs.nixlore.dev>
+In-Reply-To: <121819@nixpkgs.nixlore.dev>
+References: <121819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121937#discussion_r654944167
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/121819#issuecomment-865526470
+X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/optparse-bash/default.nix b/pkgs/development/libraries/optparse-bash/default.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    bash ./sample_head.sh -v --file README.md
-> +    runHook postCheck
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    mkdir -p $out/bin
-> +    mv optparse.bash $out/bin/
+When someone with merge privileges is ready to act on this,  I had the same problem, but I missed this PR. #122409 is a duplicate that also bumps cran and bioc package sets. #122409 adds a few package fixes as well.
 
-./results/optparse-bash/bin/optparse.bash 
-bash: ./results/optparse-bash/bin/optparse.bash: Permission denied
+I also submitted #122408, which picks whatever version of BioConductor matches the current R version. I just couldn't figure out how to stop it failing the editor_config checks.
 
-You can use '[install](https://www.geeksforgeeks.org/install-command-in-linux-with-examples/)' command to set permission.
+Is there a way to merge PRs?
