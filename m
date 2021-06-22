@@ -1,27 +1,34 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "ckiee" <ckiee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfcat: init at 0.1.3
-Date: Tue, 22 Jun 2021 14:22:03 +0000
-Message-ID: <127802.rc656271406@nixpkgs.nixlore.dev>
-In-Reply-To: <127802.rc656260581@nixpkgs.nixlore.dev>
-References: <127802@nixpkgs.nixlore.dev> <127802.rc656260581@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tor-browser-bundle-bin: 10.0.17 -> 10.0.18
+Date: Tue, 22 Jun 2021 14:24:50 +0000
+Message-ID: <127804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127802#discussion_r656271406
-X-GitHub-Login: moni-dz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127804
+X-GitHub-Login: ckiee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/elfcat/default.nix b/pkgs/tools/misc/elfcat/default.nix
-> @@ -0,0 +1,22 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "ruslashev";
-> +    repo = pname;
-> +    rev = version;
-> +    sha256 = "sha256-s56FyRoD2IhgdwEV63jMaB265CodHUlvmrWzmXAmonY=";
-> +  };
-> +
-> +  cargoLock.lockFile = "${src}/Cargo.lock";
+###### Motivation for this change
+I didn't realize we had `10.0.17` (and the version before is a 404 already) so I updated it straight to `10.0.18`. (which buys more time until `10.0.19` comes and `10.0.17` becomes a 404)
 
-Well I tried, doesn't work here apparently :P
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [X] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [X] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127804
+base-commit: ab8167cc2203ab385653dcd6ce2d03cdefa89df7
