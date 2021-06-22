@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scli: 0.6.1 -> 0.6.3
-Date: Tue, 22 Jun 2021 22:08:45 +0000
-Message-ID: <127797.c866369799@nixpkgs.nixlore.dev>
-In-Reply-To: <127797@nixpkgs.nixlore.dev>
-References: <127797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Revert "use sqlalchemy 1.3.x for mautrix-telegram"
+Date: Tue, 22 Jun 2021 22:09:19 +0000
+Message-ID: <127707.c866370059@nixpkgs.nixlore.dev>
+In-Reply-To: <127707@nixpkgs.nixlore.dev>
+References: <127707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127797#issuecomment-866369799
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127707#issuecomment-866370059
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> works
-
-Really? You didn't hit https://github.com/AsamK/signal-cli/issues/315?
+Why can't we revert those cases where `python3Packages` incorrectly use versioned attributes, instead of reverting things like this that are totally valid uses of them?  Either way, we evidently can't always catch these things before they make get merged, but by choosing to revert the versioned attributes entirely, rather than only improper uses of them, we're just making things needlessly harder (and evaluation needlessly more complex) for legitimate uses of non-default Python package verisons.
