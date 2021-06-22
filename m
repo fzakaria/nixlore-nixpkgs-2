@@ -1,27 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] add tonelib-gfx
-Date: Tue, 22 Jun 2021 15:21:45 +0000
-Message-ID: <127712.rc656329240@nixpkgs.nixlore.dev>
-In-Reply-To: <127712.patch.082131efbf8e@nixpkgs.nixlore.dev>
-References: <127712@nixpkgs.nixlore.dev> <127712.patch.082131efbf8e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: add section on sshfs file systems
+Date: Tue, 22 Jun 2021 15:21:57 +0000
+Message-ID: <127783.rc656329521@nixpkgs.nixlore.dev>
+In-Reply-To: <127783.patch.21a5268b26fc@nixpkgs.nixlore.dev>
+References: <127783@nixpkgs.nixlore.dev> <127783.patch.21a5268b26fc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127712#discussion_r656329240
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127783#discussion_r656329521
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/tonelib-gfx/default.nix b/pkgs/applications/audio/tonelib-gfx/default.nix
-> @@ -0,0 +1,61 @@
-> [...]
-> +}:
+> diff --git a/nixos/doc/manual/configuration/sshfs-file-systems.section.md b/nixos/doc/manual/configuration/sshfs-file-systems.section.md
+> @@ -0,0 +1,104 @@
+> +# SSHFS File Systems {#sec-sshfs-file-systems}
 > +
-> +stdenv.mkDerivation rec {
-> +  pname = "tonelib-gfx";
-> +  version = "4.6.6";
+> +[SSHFS](sshfs) is a [FUSE](fuse) filesystem that allows easy access to directories on a remote machine using the SSH File Transfer Protocol (SFTP).
+> +It means that if you have SSH access to a machine, no additional setup is needed to mount a directory.
 > +
-> +  src = fetchurl {
-> +    url = "https://www.tonelib.net/download/0509/ToneLib-GFX-amd64.deb";
+> +[sshf]: https://github.com/libfuse/sshfs
+> +[fuse]: https://en.wikipedia.org/wiki/Filesystem_in_Userspace
 
-Does the 0509 mean this download is versioned or is the file later replaced when a new version comes out?
+```suggestion
+[SSHFS][sshfs] is a [FUSE][fuse] filesystem that allows easy access to directories on a remote machine using the SSH File Transfer Protocol (SFTP).
+It means that if you have SSH access to a machine, no additional setup is needed to mount a directory.
+
+[sshfs]: https://github.com/libfuse/sshfs
+[fuse]: https://en.wikipedia.org/wiki/Filesystem_in_Userspace
+```
