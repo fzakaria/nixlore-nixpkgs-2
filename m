@@ -1,39 +1,36 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "sternenseemann" <0rpkxez4ksa01gb3typccl0i@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/22] haskellPackages: update stackage and hackage
-Date: Tue, 22 Jun 2021 21:39:10 +0000
-Message-ID: <127833@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/22] haskell-generic-builder: pass pname and version as is
+Date: Tue, 22 Jun 2021 21:39:11 +0000
+Message-ID: <127833.patch.5e0c55b5818f@nixpkgs.nixlore.dev>
+In-Reply-To: <127833@nixpkgs.nixlore.dev>
+References: <127833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127833/commits/5e0c55b5818f5ade85536dc6e9661f4ad545e4ca
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### This Merge
-
-This PR is the regular merge of the `haskell-updates` branch into `master`.
-
-This branch is being continually built and tested by hydra at https://hydra.nixos.org/jobset/nixpkgs/haskell-updates.
-
-I will aim to merge this PR **by 2021-06-27**. If I can merge it earlier, there might be successor PRs in that time window. As part of our rotation @expipiplus1 will continue these merges from 2021-06-28 to 2021-07-11.
-
-### haskellPackages Workflow Summary
-
-Our workflow is currently described in
-[`pkgs/development/haskell-modules/HACKING.md`](https://github.com/NixOS/nixpkgs/blob/haskell-updates/pkgs/development/haskell-modules/HACKING.md).
-
-The short version is this:
-* We regularly update the Stackage and Hackage pins on `haskell-updates` (normally at the beginning of a merge window).
-* The community fixes builds of Haskell packages on that branch.
-* We aim at at least one merge of `haskell-updates` into `master` every two weeks.
-* We only do the merge if the [`mergeable`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/mergeable) job is succeeding on hydra.
-* If a [`maintained`](https://hydra.nixos.org/job/nixpkgs/haskell-updates/maintained) package is still broken at the time of merge, we will only merge if the maintainer has been pinged 7 days in advance. (If you care about a Haskell package, become a maintainer!)
-
+This is a full set rebuild, however it improves the name generation
+for the static and cross case since the respective additional
+components are now inserted between pname and version instead of after
+name like before. This prevents builtins.parseDrvName from mistaking a
+platform config string for a version component.
 ---
+ pkgs/development/haskell-modules/generic-builder.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-This is the follow-up to #127438.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/127833
-base-commit: 2e672ed71afb9d0cea962b694ddb4e63a9ee00eb
+diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
+index 2b2f23e20eaf..bc0d09589022 100644
+--- a/pkgs/development/haskell-modules/generic-builder.nix
++++ b/pkgs/development/haskell-modules/generic-builder.nix
+@@ -289,7 +289,7 @@ in lib.fix (drv:
+ assert allPkgconfigDepends != [] -> pkg-config != null;
+ 
+ stdenv.mkDerivation ({
+-  name = "${pname}-${version}";
++  inherit pname version;
+ 
+   outputs = [ "out" ]
+          ++ (optional enableSeparateDataOutput "data")
