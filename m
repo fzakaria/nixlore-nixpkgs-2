@@ -1,38 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] imagemagick6: 6.9.12-15 -> 6.9.12-16
-Date: Tue, 22 Jun 2021 09:59:22 +0000
-Message-ID: <127776.patch.4b1e53a46dd1@nixpkgs.nixlore.dev>
-In-Reply-To: <127776@nixpkgs.nixlore.dev>
-References: <127776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.25.72 -> 1.25.73
+Date: Tue, 22 Jun 2021 10:11:27 +0000
+Message-ID: <127662.c865853127@nixpkgs.nixlore.dev>
+In-Reply-To: <127662@nixpkgs.nixlore.dev>
+References: <127662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127776/commits/4b1e53a46dd1315aee3639cad59c6fc66ea2597b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127662#issuecomment-865853127
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/ImageMagick/6.x.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/ImageMagick/6.x.nix b/pkgs/applications/graphics/ImageMagick/6.x.nix
-index d0f5ecf4115e..bab1d6cfab74 100644
---- a/pkgs/applications/graphics/ImageMagick/6.x.nix
-+++ b/pkgs/applications/graphics/ImageMagick/6.x.nix
-@@ -16,13 +16,13 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "imagemagick";
--  version = "6.9.12-15";
-+  version = "6.9.12-16";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick6";
-     rev = version;
--    sha256 = "sha256-bel4p45eQfQPIp5/sawhTYTfyuYRQ5nFuGh4qqt1zDs=";
-+    sha256 = "sha256-kg8vt88G6huRbJlVYztKxHiFPhGz/QHuNKtbhmai790=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+duplicate of #127162
