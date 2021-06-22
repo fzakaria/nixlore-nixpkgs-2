@@ -1,36 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pythonPackages.vtk_{7,8,9}: drop
-Date: Tue, 22 Jun 2021 23:20:33 +0000
-Message-ID: <127847@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pythonPackages.vtk_{7,8,9}: drop
+Date: Tue, 22 Jun 2021 23:20:34 +0000
+Message-ID: <127847.patch.1f072553b36d@nixpkgs.nixlore.dev>
+In-Reply-To: <127847@nixpkgs.nixlore.dev>
+References: <127847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127847
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127847/commits/1f072553b36d4e43995c0442fef7a5dd007823ed
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 Versioned attributes in python-packages.nix should be avoided.
-This also wasn't in sync with `pkgs.vtk`
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127847
-base-commit: e85693afde878bb440fb11d4d9b145f7d93e29f1
+ pkgs/top-level/python-packages.nix | 11 +----------
+ 1 file changed, 1 insertion(+), 10 deletions(-)
+
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 29913ff47bc0..98cb0703bb13 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8974,16 +8974,7 @@ in {
+ 
+   vsure = callPackage ../development/python-modules/vsure { };
+ 
+-  vtk = self.vtk_7;
+-  vtk_7 = toPythonModule (pkgs.vtk_7.override {
+-    pythonInterpreter = python;
+-    enablePython = true;
+-  });
+-  vtk_8 = toPythonModule (pkgs.vtk_8.override {
+-    pythonInterpreter = python;
+-    enablePython = true;
+-  });
+-  vtk_9 = toPythonModule (pkgs.vtk_9.override {
++  vtk = toPythonModule (pkgs.vtk.override {
+     pythonInterpreter = python;
+     enablePython = true;
+   });
