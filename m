@@ -1,35 +1,39 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fuse-overlayfs: 1.5.0 -> 1.6
-Date: Tue, 22 Jun 2021 21:21:02 +0000
-Message-ID: <127830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fuse-overlayfs: 1.5.0 -> 1.6
+Date: Tue, 22 Jun 2021 21:21:03 +0000
+Message-ID: <127830.patch.33c1d9679c39@nixpkgs.nixlore.dev>
+In-Reply-To: <127830@nixpkgs.nixlore.dev>
+References: <127830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127830/commits/33c1d9679c391c321b6fd16ffbd81b331a90acfd
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/containers/fuse-overlayfs/releases/tag/v1.6
-
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127830
-base-commit: b51d8262d556ca3bfdc9ac443e0135133285a99f
+ pkgs/tools/filesystems/fuse-overlayfs/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/fuse-overlayfs/default.nix b/pkgs/tools/filesystems/fuse-overlayfs/default.nix
+index 3631e52d87d1..a3cb67c1bd3e 100644
+--- a/pkgs/tools/filesystems/fuse-overlayfs/default.nix
++++ b/pkgs/tools/filesystems/fuse-overlayfs/default.nix
+@@ -2,13 +2,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "fuse-overlayfs";
+-  version = "1.5.0";
++  version = "1.6";
+ 
+   src = fetchFromGitHub {
+     owner = "containers";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-/gdmrQhYsE4a/1sxtJ5IfVUWjh08wTVrOr4V7Fkn1i0=";
++    sha256 = "sha256-YNR9Cj2StbmA2MjoQEWgJCMoHXQ1wIYikXGUEkmJEIg=";
+   };
+ 
+   nativeBuildInputs = [ autoreconfHook pkg-config ];
