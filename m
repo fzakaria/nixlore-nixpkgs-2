@@ -1,35 +1,41 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.herepy: 3.5.2 -> 3.5.3
-Date: Tue, 22 Jun 2021 21:51:36 +0000
-Message-ID: <127836@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.herepy: 3.5.2 -> 3.5.3
+Date: Tue, 22 Jun 2021 21:51:37 +0000
+Message-ID: <127836.patch.aed1ec226a84@nixpkgs.nixlore.dev>
+In-Reply-To: <127836@nixpkgs.nixlore.dev>
+References: <127836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127836/commits/aed1ec226a848b07a50724137106d394c8f80f0e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
 https://github.com/abdullahselek/HerePy/releases/tag/3.5.3
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127836
-base-commit: 35aa6b0fd8b551bc4f1d5e5ae25f3087fcea51af
+ pkgs/development/python-modules/herepy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/herepy/default.nix b/pkgs/development/python-modules/herepy/default.nix
+index 6081f914c646..13454e4e1966 100644
+--- a/pkgs/development/python-modules/herepy/default.nix
++++ b/pkgs/development/python-modules/herepy/default.nix
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "herepy";
+-  version = "3.5.2";
++  version = "3.5.3";
+ 
+   disabled = pythonOlder "3.5";
+ 
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+     owner = "abdullahselek";
+     repo = "HerePy";
+     rev = version;
+-    sha256 = "0z1brgnrzdzfmnydipja4hhrhnz4fwdjy3xa05mz28bwi6z52bcj";
++    sha256 = "sha256-05x3EQoyv38j4UcixN0sf5BI2oTjfasAIQyZqQSjdPM=";
+   };
+ 
+   propagatedBuildInputs = [
