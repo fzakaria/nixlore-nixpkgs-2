@@ -1,36 +1,49 @@
-From: "amaxine" <amaxine@users.noreply.github.com>
+From: "Maxine Aubrey" <maxeaubrey@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] consul: 1.9.6 -> 1.9.7
-Date: Tue, 22 Jun 2021 15:50:59 +0000
-Message-ID: <127806@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] consul: 1.9.6 -> 1.9.7
+Date: Tue, 22 Jun 2021 15:51:00 +0000
+Message-ID: <127806.patch.0fdfa3172d69@nixpkgs.nixlore.dev>
+In-Reply-To: <127806@nixpkgs.nixlore.dev>
+References: <127806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127806
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127806/commits/0fdfa3172d6918124370af8dc3fc394bc8b7dbdd
 X-GitHub-Login: amaxine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Version bump.
-
-https://github.com/hashicorp/consul/releases/tag/v1.9.7
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127806
-base-commit: 5fa785a60a3377681d92e7e0436d93cf5b7d20d2
+ pkgs/servers/consul/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
+index 874b18ef9eb0..508451195994 100644
+--- a/pkgs/servers/consul/default.nix
++++ b/pkgs/servers/consul/default.nix
+@@ -2,7 +2,7 @@
+ 
+ buildGoModule rec {
+   pname = "consul";
+-  version = "1.9.6";
++  version = "1.9.7";
+   rev = "v${version}";
+ 
+   # Note: Currently only release tags are supported, because they have the Consul UI
+@@ -17,7 +17,7 @@ buildGoModule rec {
+     owner = "hashicorp";
+     repo = pname;
+     inherit rev;
+-    sha256 = "sha256-SuG/Q5Tjet4etd4Qy5NBQLYEe2QO0K8QHKmgxYMl09U=";
++    sha256 = "sha256-+s7IwbklJ9QLe5ZagEe6+C0dx/Vvj0O5YaNUP25e9ZA=";
+   };
+ 
+   passthru.tests.consul = nixosTests.consul;
+@@ -26,7 +26,7 @@ buildGoModule rec {
+   # has a split module structure in one repo
+   subPackages = ["." "connect/certgen"];
+ 
+-  vendorSha256 = "sha256-jVhj7pzJ8kxZk3ViA9zhVqD314biih/sP0Ql1GXcoRY=";
++  vendorSha256 = "sha256-HtuWfTtooD4/SzDp6yzNMI2nryOgy2e+lgz8q3M3vfw=";
+ 
+   doCheck = false;
+ 
