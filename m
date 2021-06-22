@@ -1,22 +1,19 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: 2021.6.5 -> 2021.6.6
-Date: Tue, 22 Jun 2021 03:46:17 +0000
-Message-ID: <127738.c865505186@nixpkgs.nixlore.dev>
-In-Reply-To: <127738@nixpkgs.nixlore.dev>
-References: <127738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmark: 0.29.0 -> 0.30.0; dynamically link; cleanup
+Date: Tue, 22 Jun 2021 03:56:30 +0000
+Message-ID: <127672.c865508105@nixpkgs.nixlore.dev>
+In-Reply-To: <127672@nixpkgs.nixlore.dev>
+References: <127672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127738#issuecomment-865505186
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127672#issuecomment-865508105
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127738` at 12e016b5 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Wow this is kind of a moster of a release. I looked at the release notes and they seem okay. I noticed we may want to turn off the CMARK_STATIC flag:
 
-  1 package failed to build:
-
-- home-assistant
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+> If CMARK_STATIC is off, link the executable with the shared library.
+> This wasn't supported before and should be the preferred way to
+> package cmark on Linux distros.
