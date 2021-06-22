@@ -1,27 +1,33 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "marsam" <marsam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-mail: init at unstable-2021-06-21
-Date: Tue, 22 Jun 2021 00:52:31 +0000
-Message-ID: <127696.rc655799285@nixpkgs.nixlore.dev>
-In-Reply-To: <127696.rc655786372@nixpkgs.nixlore.dev>
-References: <127696@nixpkgs.nixlore.dev> <127696.rc655786372@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vale: 2.10.2 -> 2.10.4
+Date: Tue, 22 Jun 2021 00:52:50 +0000
+Message-ID: <127732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127696#discussion_r655799285
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127732
+X-GitHub-Login: marsam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +  pname = "elementary-mail";
-> +  version = "unstable-2021-06-21";
-> +
-> +  repoName = "mail";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "elementary";
-> +    repo = repoName;
+###### Motivation for this change
 
-All the other files do this, I did it this way to keep it uniform.
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127732
+base-commit: 09ee9f4c72d8b564bd6f3e26f1911404883a6a61
