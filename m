@@ -1,37 +1,27 @@
-From: "ckie" <me@ronthecookie.me>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvidia_x11_beta: 465.31 -> 472.42.01
-Date: Tue, 22 Jun 2021 16:54:51 +0000
-Message-ID: <127812.patch.3b5153599756@nixpkgs.nixlore.dev>
-In-Reply-To: <127812@nixpkgs.nixlore.dev>
-References: <127812@nixpkgs.nixlore.dev>
+Subject: Find a way to reference NixOS options in CommonMark
+Date: Tue, 22 Jun 2021 17:01:49 +0000
+Message-ID: <127813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127812/commits/3b5153599756c9b6c7d8f1f380a5409f94b295e9
-X-GitHub-Login: ckiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127813
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/nvidia-x11/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+In #127134 the release-notes of older NixOS releases were migrated to Markdown as part of [RFC0072](https://github.com/NixOS/rfcs/blob/master/rfcs/0072-commonmark-docs.md). As we realized in a brief [conversation after the merge](https://github.com/NixOS/nixpkgs/pull/127134#discussion_r656341823), the CommonMark approach appears to have the downside that you can't really link NixOS options in codeblocks.
 
-diff --git a/pkgs/os-specific/linux/nvidia-x11/default.nix b/pkgs/os-specific/linux/nvidia-x11/default.nix
-index 8fc439aeb3c9..2cf9cddef4d6 100644
---- a/pkgs/os-specific/linux/nvidia-x11/default.nix
-+++ b/pkgs/os-specific/linux/nvidia-x11/default.nix
-@@ -27,10 +27,10 @@ rec {
-     else legacy_390;
- 
-   beta = generic {
--    version = "465.31";
--    sha256_64bit = "YAjQAckzWGMEnDOOe6arlkBvT3rzFCeqjBjG0ncnLNo=";
--    settingsSha256 = "33zHXxfG/t6REbHqhYjzBhtuus7jP34r2wK90sBT9vE=";
--    persistencedSha256 = "1r/QqjOxg6836mQ46hNsPscKliNAtpN9xW6M++02woY=";
-+    version = "470.42.01";
-+    sha256_64bit = "04w9nmi3vyww07pmgbd2r1x37s5p6xiy4qg9s06a1kjwzpm59xfd";
-+    settingsSha256 = "Ohbkm7j0/V0kzcxfsHujBkrdnaefneoLutf2Rju2hIQ=";
-+    persistencedSha256 = "1gfj4ffkidbhgjzdi6sv2sngdcb27w7b0rvfnj129rs36mcxy02j";
-   };
- 
-   # Vulkan developer beta driver
+For instance, in DocBook one would do something like `<programlisting>{ <xref linkend="opt-services.fooo.enable" /> = true; }</programlisting>` and the option would be a link that "guides" the reader to the documentation of the option itself (where relevant things such as the type or further information in the option's description can be found).
+
+Personally I really liked that and would be very upset to see that go as this is (well, for me at least - can't speak for anyone else) more intuitive than having to search for an option I just read about in the manual.
+
+Unless there's a way to either implement this somehow trivially in CommonMark (or - well - file a patch there) I can currently think of two other options:
+
+* As @blaggacao has pointed out correctly, this is pretty inconsistently used across the codebase, so perhaps I'm the only one who cares. If that's the case, we may want to leave it as-is.
+* As @ryantm suggested, we could also automatically add links to the options used in a code-snippet (IIUC).
+
+Apart from the folks I CCed above, I'd also like to ping @mboes who authored RFC72 and perhaps has an opinions (or some insights) on this.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/127813
