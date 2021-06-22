@@ -1,21 +1,18 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/test-driver: replace termlib with socat
-Date: Tue, 22 Jun 2021 09:07:58 +0000
-Message-ID: <127763.rc656027573@nixpkgs.nixlore.dev>
-In-Reply-To: <127763.patch.48aec70ea13a@nixpkgs.nixlore.dev>
-References: <127763@nixpkgs.nixlore.dev> <127763.patch.48aec70ea13a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: add yuka
+Date: Tue, 22 Jun 2021 09:16:48 +0000
+Message-ID: <127773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127763#discussion_r656027573
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127773
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/lib/test-driver/test-driver.py b/nixos/lib/test-driver/test-driver.py
-> @@ -462,9 +462,10 @@ def shell_interact(self) -> None:
->          Should only be used during test development, not in the production test."""
->          self.connect()
->          self.log("Terminal is ready (there is no prompt):")
+If this seems strange to you, or you are a maintainer of one of these
+packages, please contact me on Matrix: @yuka:yuka.dev
 
-Is this still relevant?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127773
+base-commit: 5efe86e393220b3885b59fcc831e546d5d7dcc7b
