@@ -1,33 +1,30 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Update pkgs/applications/editors/oed/default.nix
-Date: Tue, 22 Jun 2021 01:45:04 +0000
-Message-ID: <127739.patch.51c412dcf259@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] Removing myself from oed maintainer list
+Date: Tue, 22 Jun 2021 01:45:05 +0000
+Message-ID: <127739.patch.54fdc7235dcb@nixpkgs.nixlore.dev>
 In-Reply-To: <127739@nixpkgs.nixlore.dev>
 References: <127739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127739/commits/51c412dcf259afec675f71a8beaabc360660eb8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127739/commits/54fdc7235dcbbfe4c9cfe3cda88a828d60256033
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/oed/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/editors/oed/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/applications/editors/oed/default.nix b/pkgs/applications/editors/oed/default.nix
-index 8234f3e2664e..1039bfc4aa74 100644
+index 1039bfc4aa74..2281ca8c08b3 100644
 --- a/pkgs/applications/editors/oed/default.nix
 +++ b/pkgs/applications/editors/oed/default.nix
-@@ -9,8 +9,8 @@ stdenv.mkDerivation rec {
- 
-   src = fetchFromGitHub {
-     owner = "ibara";
--    repo = "${pname}";
--    rev = "${pname}-${version}";
-+    repo = "oed";
-+    rev = "oed-${version}";
-     hash = "sha256-Z8B1RIFve3UPj+9G/WJX0BNc2ynG/qtoGfoesarYGz8=";
+@@ -18,7 +18,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/ibara/oed";
+     description = "Portable ed editor from OpenBSD";
+     license = with licenses; [ bsd2 ];
+-    maintainers = with maintainers; [ AndersonTorres ];
+     platforms = platforms.unix;
    };
- 
+ }
