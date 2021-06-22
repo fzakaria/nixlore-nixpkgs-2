@@ -1,31 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-mail: init at unstable-2021-06-21
-Date: Tue, 22 Jun 2021 00:11:28 +0000
-Message-ID: <127696.rc655786372@nixpkgs.nixlore.dev>
-In-Reply-To: <127696.patch.246ae1de110e@nixpkgs.nixlore.dev>
-References: <127696@nixpkgs.nixlore.dev> <127696.patch.246ae1de110e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] nginxModules.rtmp: 1.2.1 -> 1.2.2
+Date: Tue, 22 Jun 2021 00:12:20 +0000
+Message-ID: <127730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127696#discussion_r655786372
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127730
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/pantheon/apps/elementary-mail/default.nix b/pkgs/desktops/pantheon/apps/elementary-mail/default.nix
-> @@ -0,0 +1,82 @@
-> [...]
-> +  pname = "elementary-mail";
-> +  version = "unstable-2021-06-21";
-> +
-> +  repoName = "mail";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "elementary";
-> +    repo = repoName;
+# Description
+Backport of #127705 to `release-21.05`.
 
-```suggestion
-  src = fetchFromGitHub {
-    owner = "elementary";
-    repo = "mail";
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127730
+base-commit: 0e03bcd64170e347a387211cb018f1ff9ea3d00d
