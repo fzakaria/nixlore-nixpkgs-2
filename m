@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kile-wl: unstable-2021-04-22 -> unstable-2021-06-01
-Date: Tue, 22 Jun 2021 00:29:06 +0000
-Message-ID: <125196.merged.1624321746@nixpkgs.nixlore.dev>
-In-Reply-To: <125196@nixpkgs.nixlore.dev>
-References: <125196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] phosh: 0.10.2 -> 0.11.0
+Date: Tue, 22 Jun 2021 06:23:30 +0000
+Message-ID: <125281.merged.1624343010@nixpkgs.nixlore.dev>
+In-Reply-To: <125281@nixpkgs.nixlore.dev>
+References: <125281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125196
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/125281
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bcd4ed1e989d629c4b0bb0c0c73aec8038e212b1.
+Merged into master as 203e81e4ee5a522c43352df6be645c7929a0b6c2.
