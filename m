@@ -1,30 +1,24 @@
-From: "Antoine Martin" <antoine@alarsyo.net>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] add clang12Stdenv alias
-Date: Tue, 22 Jun 2021 16:02:21 +0000
-Message-ID: <127808.patch.cf00d36e5a0f@nixpkgs.nixlore.dev>
-In-Reply-To: <127808@nixpkgs.nixlore.dev>
-References: <127808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ansible: 2.11.1 -> 2.11.2; 2.10.10 ->2.10.11; 2.9.22 -> 2.9.23
+Date: Tue, 22 Jun 2021 16:04:17 +0000
+Message-ID: <127793.rc656369077@nixpkgs.nixlore.dev>
+In-Reply-To: <127793.rc656325514@nixpkgs.nixlore.dev>
+References: <127793@nixpkgs.nixlore.dev> <127793.rc656325514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127808/commits/cf00d36e5a0f35135ac90c70bae25aa050076993
-X-GitHub-Login: alarsyo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127793#discussion_r656369077
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/aliases.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -441,8 +441,6 @@ in {
+>  
+>    ansible-base = callPackage ../development/python-modules/ansible/base.nix { };
+>  
+> -  ansible-collections = callPackage ../development/python-modules/ansible/collections.nix { };
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index c4e214ab6cbd..cc4d33024b0b 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -117,6 +117,7 @@ mapAliases ({
-   clang9Stdenv = lowPrio llvmPackages_9.stdenv;
-   clang10Stdenv = lowPrio llvmPackages_10.stdenv;
-   clang11Stdenv = lowPrio llvmPackages_11.stdenv;
-+  clang12Stdenv = lowPrio llvmPackages_12.stdenv;
- 
-   clangAnalyzer = clang-analyzer;  # added 2015-02-20
-   clawsMail = claws-mail; # added 2016-04-29
+No, ansible should be its only consumer.
+
+FWIW: they are `ansible.collections` and `ansible_2_10.collections` now, but that is only for convenience when updating them.
