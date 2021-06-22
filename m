@@ -1,15 +1,27 @@
-From: "schmittlauch" <schmittlauch@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kmail, kontact: wrap external executable dependencies
-Date: Tue, 22 Jun 2021 00:06:08 +0000
-Message-ID: <127728.c865425946@nixpkgs.nixlore.dev>
-In-Reply-To: <127728@nixpkgs.nixlore.dev>
-References: <127728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.libdecsync: init at 1.7.1
+Date: Tue, 22 Jun 2021 00:06:21 +0000
+Message-ID: <127632.rc655784765@nixpkgs.nixlore.dev>
+In-Reply-To: <127632.rc655247785@nixpkgs.nixlore.dev>
+References: <127632@nixpkgs.nixlore.dev> <127632.rc655247785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127728#issuecomment-865425946
-X-GitHub-Login: schmittlauch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127632#discussion_r655784765
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build [ kmail kontact ]
+> diff --git a/pkgs/development/python-modules/libdecsync/default.nix b/pkgs/development/python-modules/libdecsync/default.nix
+> @@ -0,0 +1,18 @@
+> [...]
+> +
+> +  src = python3Packages.fetchPypi {
+> +    inherit pname version;
+> +    sha256 = "IcdOOgkj3sfLuP+pkSEaHmqot+km3wLJNx+H/4ONz+g=";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "libdecsync is a Python3 wrapper around libdecsync for synchronizing using DecSync";
+
+We want to compile those files and not use some random binary files from a git repo.
