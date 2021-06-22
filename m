@@ -1,71 +1,46 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] powerdns-admin: use packageOverrides
-Date: Tue, 22 Jun 2021 21:39:55 +0000
-Message-ID: <127834.patch.ee06b3b1d0ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.dnspython_1: drop
+Date: Tue, 22 Jun 2021 21:39:56 +0000
+Message-ID: <127834.patch.a68aefeb0525@nixpkgs.nixlore.dev>
 In-Reply-To: <127834@nixpkgs.nixlore.dev>
 References: <127834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127834/commits/ee06b3b1d0ae7c4a198c797fb400c1e4fdd770b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127834/commits/a68aefeb0525543ea4f093d0da1d3cdc07f751aa
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Versioned attributes in python-packages.nix should be avoided.
 ---
- .../networking/powerdns-admin/default.nix     | 22 ++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+ pkgs/top-level/python-packages.nix  | 2 --
+ pkgs/top-level/python2-packages.nix | 2 +-
+ 2 files changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/powerdns-admin/default.nix b/pkgs/applications/networking/powerdns-admin/default.nix
-index 4ef89e261635..9dba30e3d884 100644
---- a/pkgs/applications/networking/powerdns-admin/default.nix
-+++ b/pkgs/applications/networking/powerdns-admin/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, mkYarnPackage, writeText, python3Packages }:
-+{ lib, stdenv, fetchFromGitHub, mkYarnPackage, writeText, python3 }:
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 29913ff47bc0..b6c5058a8746 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2106,8 +2106,6 @@ in {
  
- let
-   version = "0.2.3";
-@@ -9,10 +9,22 @@ let
-     sha256 = "16faz57d77mxkflkvwyi8gb9wvnq2vhw79b84v1fmqvxri1yaphw";
-   };
+   dnspython = callPackage ../development/python-modules/dnspython { };
  
--  pythonDeps = with python3Packages; [
-+  python = python3.override {
-+    packageOverrides = self: super: {
-+      dnspython = super.dnspython.overridePythonAttrs (oldAttrs: rec {
-+        version = "1.16.0";
-+        src = oldAttrs.src.override {
-+          inherit version;
-+          sha256 = "36c5e8e38d4369a08b6780b7f27d790a292b2b08eea01607865bf0936c558e01";
-+        };
-+      });
-+    };
-+  };
-+
-+  pythonDeps = with python.pkgs; [
-     flask flask_assets flask_login flask_sqlalchemy flask_migrate flask-seasurf flask_mail flask-sslify
-     mysqlclient sqlalchemy
--    configobj bcrypt requests ldap pyotp qrcode dnspython_1
-+    configobj bcrypt requests ldap pyotp qrcode dnspython
-     gunicorn python3-saml pyopenssl pytz cssmin jsmin authlib bravado-core
-     lima pytimeparse pyyaml
-   ];
-@@ -64,7 +76,7 @@ in stdenv.mkDerivation rec {
+-  dnspython_1 = callPackage ../development/python-modules/dnspython/1.nix { };
+-
+   dns = self.dnspython; # Alias for compatibility, 2017-12-10
  
-   inherit src version;
+   doc8 = callPackage ../development/python-modules/doc8 { };
+diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
+index bc37fd28db08..06cdba5eaee4 100644
+--- a/pkgs/top-level/python2-packages.nix
++++ b/pkgs/top-level/python2-packages.nix
+@@ -80,7 +80,7 @@ with self; with super; {
  
--  nativeBuildInputs = [ python3Packages.wrapPython ];
-+  nativeBuildInputs = [ python.pkgs.wrapPython ];
+   django_evolution = callPackage ../development/python-modules/django_evolution { };
  
-   pythonPath = pythonDeps;
+-  dnspython = super.dnspython_1;
++  dnspython = callPackage ../development/python-modules/dnspython/1.nix { };
  
-@@ -96,7 +108,7 @@ in stdenv.mkDerivation rec {
-     echo "$gunicornScript" > $out/bin/powerdns-admin
-     chmod +x $out/bin/powerdns-admin
-     wrapProgram $out/bin/powerdns-admin \
--      --set PATH ${python3Packages.python}/bin \
-+      --set PATH ${python.pkgs.python}/bin \
-       --set PYTHONPATH $out/share:$program_PYTHONPATH
+   docker-py = disabled super.docker-py;
  
-     runHook postInstall
