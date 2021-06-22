@@ -1,35 +1,49 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] esphome: 1.19.0 -> 1.19.2; python3Packages.databases: sqlalchemy 1.4.x compat
-Date: Tue, 22 Jun 2021 01:15:14 +0000
-Message-ID: <127735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.database: add patches for sqlalchemy 1.4 compat
+Date: Tue, 22 Jun 2021 01:15:15 +0000
+Message-ID: <127735.patch.382fc0d0bf21@nixpkgs.nixlore.dev>
+In-Reply-To: <127735@nixpkgs.nixlore.dev>
+References: <127735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127735/commits/382fc0d0bf219af9c9e1da942df8cc0387ee31b6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-https://github.com/esphome/esphome/releases/tag/v1.19.2
-https://github.com/esphome/esphome/releases/tag/v1.19.1
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127735
-base-commit: ab8167cc2203ab385653dcd6ce2d03cdefa89df7
+ .../python-modules/databases/default.nix            | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
+
+diff --git a/pkgs/development/python-modules/databases/default.nix b/pkgs/development/python-modules/databases/default.nix
+index 3a1da0697c0d..98e047836d01 100644
+--- a/pkgs/development/python-modules/databases/default.nix
++++ b/pkgs/development/python-modules/databases/default.nix
+@@ -1,6 +1,7 @@
+ { lib
+ , buildPythonPackage
+ , fetchFromGitHub
++, fetchpatch
+ , sqlalchemy
+ , aiocontextvars
+ , isPy27
+@@ -23,6 +24,18 @@ buildPythonPackage rec {
+     sha256 = "0aq88k7d9036cy6qvlfv9p2dxd6p6fic3j0az43gn6k1ardhdsgf";
+   };
+ 
++  patches = [
++    # sqlalchemy 1.4 compat, https://github.com/encode/databases/pull/299
++    (fetchpatch {
++      url = "https://github.com/encode/databases/commit/9d6e0c024833bd41421f0798a94ef2bbf27a31d5.patch";
++      sha256 = "0wz9dz6g88ifvvwlhy249cjvqpx72x99wklzcl7b23srpcvb5gv1";
++    })
++    (fetchpatch {
++      url = "https://github.com/encode/databases/commit/40c41c2b7b3fedae484ad94d81b27ce88a09c5ed.patch";
++      sha256 = "0z458l3vkg4faxbnf31lszfby5d10fa9kgxxy4xxcm0py6d8a2pi";
++    })
++  ];
++
+   propagatedBuildInputs = [
+     aiocontextvars
+     sqlalchemy
