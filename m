@@ -1,15 +1,15 @@
-From: "SeraphyBR" <SeraphyBR@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microsoft-edge-beta: init at 91.0.864.27
-Date: Mon, 21 Jun 2021 16:59:04 +0000
-Message-ID: <123805.c865195485@nixpkgs.nixlore.dev>
-In-Reply-To: <123805@nixpkgs.nixlore.dev>
-References: <123805@nixpkgs.nixlore.dev>
+Subject: Re: Phosh does not start g-s-d
+Date: Tue, 22 Jun 2021 06:23:30 +0000
+Message-ID: <123735.closed.1624343010@nixpkgs.nixlore.dev>
+In-Reply-To: <123735@nixpkgs.nixlore.dev>
+References: <123735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123805#issuecomment-865195485
-X-GitHub-Login: SeraphyBR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/123735
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-?
+Closed.
