@@ -1,17 +1,15 @@
-From: "jasoncarr0" <jasoncarr0@users.noreply.github.com>
+From: "ksiezak" <ksiezak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unbound: fix define-tag option
-Date: Tue, 22 Jun 2021 06:21:11 +0000
-Message-ID: <124799.c865632012@nixpkgs.nixlore.dev>
-In-Reply-To: <124799@nixpkgs.nixlore.dev>
-References: <124799@nixpkgs.nixlore.dev>
+Subject: Re: Radicale DecSync
+Date: Tue, 22 Jun 2021 10:54:57 +0000
+Message-ID: <124881.c865881298@nixpkgs.nixlore.dev>
+In-Reply-To: <124881@nixpkgs.nixlore.dev>
+References: <124881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/124799#issuecomment-865632012
-X-GitHub-Login: jasoncarr0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/124881#issuecomment-865881298
+X-GitHub-Login: ksiezak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to load and successfully use my full config and that #127386 isn't an issue with @rissson 's detected fix.
-
-This looks 100% good for me. Now to just have it merged so I don't have to build my system off of a branch :(
+@ethancedwards8 I would gladly finish and test this, but so far I am a total nix newbie. Could you point me at the right direction, what else should be done to complete this?
