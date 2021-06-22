@@ -1,34 +1,49 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "Yurii Matsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluxcd: 0.13.4 -> 0.15.3
-Date: Tue, 22 Jun 2021 18:23:18 +0000
-Message-ID: <127819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluxcd: 0.13.4 -> 0.15.3
+Date: Tue, 22 Jun 2021 18:23:19 +0000
+Message-ID: <127819.patch.6402af1feaf8@nixpkgs.nixlore.dev>
+In-Reply-To: <127819@nixpkgs.nixlore.dev>
+References: <127819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127819/commits/6402af1feaf89a68108ca17fd1a80ac82bce549e
 X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-version bump
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127819
-base-commit: d26902aef932e80eb772026433af13ce662e7872
+ pkgs/applications/networking/cluster/fluxcd/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/cluster/fluxcd/default.nix b/pkgs/applications/networking/cluster/fluxcd/default.nix
+index d7cf0a933df7..22dc5472a14d 100644
+--- a/pkgs/applications/networking/cluster/fluxcd/default.nix
++++ b/pkgs/applications/networking/cluster/fluxcd/default.nix
+@@ -1,11 +1,11 @@
+ { lib, buildGoModule, fetchFromGitHub, fetchzip, installShellFiles }:
+ 
+ let
+-  version = "0.13.4";
++  version = "0.15.3";
+ 
+   manifests = fetchzip {
+     url = "https://github.com/fluxcd/flux2/releases/download/v${version}/manifests.tar.gz";
+-    sha256 = "sha256-+2JvJFzH1CjU/WQ7MLtqd5Adfi/ktX9lPq4IyxPcUD8=";
++    sha256 = "sha256-/uD0hxtTJSr+2tZcwzOIQcEbikHOshWukEBSaK3FiP4=";
+     stripRoot = false;
+   };
+ in
+@@ -19,10 +19,10 @@ buildGoModule rec {
+     owner = "fluxcd";
+     repo = "flux2";
+     rev = "v${version}";
+-    sha256 = "sha256-edyqxVl8oIwKp/eqFIbu+qn9zhYEnKJKwUbYZ7uxx0I=";
++    sha256 = "sha256-Pyt5BaOawBwyBz7ULzOZr0Fc6bqM5dKn775AylUjDVE=";
+   };
+ 
+-  vendorSha256 = "sha256-keIzuqaLppu6+XK3MFiU0en+SVxWVLpfkKEKOAVOz7k=";
++  vendorSha256 = "sha256-17Kbun6Mrip4/XHN5eMHxgnSoX1KuGHwtb8yLTf/Mks=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
