@@ -1,44 +1,35 @@
-From: "NaN-git" <NaN-git@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: NixOS 21.05: Race condition in scripted network setup
-Date: Tue, 22 Jun 2021 15:51:42 +0000
-Message-ID: <127807@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.wxPython=5F4=5F0,_python3Packag?= =?utf-8?q?es.wxPython=5F4=5F1:_add_numpy=E2=80=A6?=
+Date: Tue, 22 Jun 2021 15:56:38 +0000
+Message-ID: <127768.c866112870@nixpkgs.nixlore.dev>
+In-Reply-To: <127768@nixpkgs.nixlore.dev>
+References: <127768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127807
-X-GitHub-Login: NaN-git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127768#issuecomment-866112870
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-I'm running NixOS 21.05 on a server with several ethernet interfaces and VLANs with static IP addresses. After boot sometimes some VLAN interfaces have no IP address because the `network-address-` service has failed. The VLAN interface is up after boot.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-**Expected behavior**
-All VLAN interfaces should get the assigned static IP addresses.
+Result of `nixpkgs-review pr 127768` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Additional context**
-As example the service `network-addresses-eno2.103.service` fails with
-```
-Starting Address configuration of eno2.103...
-Starting RTNETLINK answers: Network is down
-```
-Other VLANs on eno2 got their IP addresses. Also I've seen cases where all VLAN interfaces of a master interface had no IP address.
+15 packages built:
 
-**Analysis**: At the end of `createVlanDevice` (https://github.com/NixOS/nixpkgs/blob/nixos-21.05/nixos/modules/tasks/network-interfaces-scripted.nix#L517) the VLAN interface is not required to be up. Then the `network-address-` service is started, but it requires the interface to be up (https://github.com/NixOS/nixpkgs/blob/nixos-21.05/nixos/modules/tasks/network-interfaces-scripted.nix#L517), which might not be the case, if the master interface isn't up yet, resulting in failure. An IP address can be assigned to an interface, when it is down, but adding a route with `ip route` would not work. 
-
-**Metadata**
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.40, NixOS, 21.05.20210605.5de44c1 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - nixpkgs: `/nix/store/3jxr2pgi2yx614fcywam9h1n1aswkq0n-0p3wmqjpa9ra4bcdx6lrjsvbrhmjq5lv-source`
-
-Maintainer information:
-```yaml
-# a list of nixos modules affected by the problem
-module: tasks/network-interfaces-scripted.nix
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/127807
+- kicad-small
+- kicad-unstable-small
+- mavproxy
+- playonlinux
+- printrun
+- python38Packages.humblewx
+- python38Packages.kicad
+- python38Packages.wxPython_4_0
+- python38Packages.wxPython_4_1
+- python39Packages.humblewx
+- python39Packages.kicad
+- python39Packages.wxPython_4_0
+- python39Packages.wxPython_4_1
+- quisk
+- timeline
