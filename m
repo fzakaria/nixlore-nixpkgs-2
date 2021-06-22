@@ -1,28 +1,35 @@
-From: "mnajib" <mnajib@users.noreply.github.com>
+From: "git-machete-bot" <git-machete-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packaging requests: retroshare
-Date: Tue, 22 Jun 2021 17:27:09 +0000
-Message-ID: <127815@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitAndTools.git-machete: 3.2.0 -> 3.2.1
+Date: Tue, 22 Jun 2021 17:29:38 +0000
+Message-ID: <127816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127815
-X-GitHub-Login: mnajib
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127816
+X-GitHub-Login: git-machete-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Retroshare is a free and open-source peer-to-peer communication and file sharing app based on a friend-to-friend network built on GNU Privacy Guard (GPG). Optionally, peers may communicate certificates and IP addresses to and from their friends.
+###### Motivation for this change
+Update to latest upstream version
 
-![image](https://user-images.githubusercontent.com/2047490/122971310-7f21c300-d3c1-11eb-84b6-af4d409b0cc1.png)
+###### Things done
+ * [ ]  Tested using sandboxing ([nix.useSandbox](http://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](http://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+ * Built on platform(s)
 
-Connect with Friends and Family
+   * [x]  NixOS
+   * [ ]  macOS
+   * [ ]  other Linux distributions
+ * [ ]  Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+ * [ ]  Tested compilation of all pkgs that depend on this change using `nix-shell -p nix-review --run "nix-review wip"`
+ * [x]  Tested execution of all binary files (usually in `./result/bin/`)
+ * [ ]  Determined the impact on package closure size (by running `nix path-info -S` before and after)
+ * [ ]  Ensured that relevant documentation is up to date
+ * [x]  Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-**Metadata**
-
-* homepage URL: https://retroshare.cc/
-* source URL: https://github.com/RetroShare/RetroShare
-* license: agpl-3, apache, mit, gpl-3, lgpl-3 , ...
-* platforms: linux, macOS, Windows, ...
+###### Notify maintainers
+cc @blitz @tfc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/127815
+GitHub: https://github.com/NixOS/nixpkgs/pull/127816
+base-commit: d26902aef932e80eb772026433af13ce662e7872
