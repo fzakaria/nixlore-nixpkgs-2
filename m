@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "musfay" <musfay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] nixosTest: Force system.nixos.revision constant
-Date: Tue, 22 Jun 2021 14:35:33 +0000
-Message-ID: <127720.merged.1624372533@nixpkgs.nixlore.dev>
-In-Reply-To: <127720@nixpkgs.nixlore.dev>
-References: <127720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adom: fix download url
+Date: Tue, 22 Jun 2021 14:48:51 +0000
+Message-ID: <127702.c866050084@nixpkgs.nixlore.dev>
+In-Reply-To: <127702@nixpkgs.nixlore.dev>
+References: <127702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127720
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127702#issuecomment-866050084
+X-GitHub-Login: musfay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as eca1edd70d458610bfe51c02673639c3898ef16e.
+Actually you should get `adom` from steam or something else. I think we should remove this package.
