@@ -1,26 +1,17 @@
-From: "bnjmnt4n" <bnjmnt4n@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neovide: 0b976c3 -> 4159c47f
-Date: Tue, 22 Jun 2021 08:57:45 +0000
-Message-ID: <127506.rc656019208@nixpkgs.nixlore.dev>
-In-Reply-To: <127506.patch.b726f3ba962a@nixpkgs.nixlore.dev>
-References: <127506@nixpkgs.nixlore.dev> <127506.patch.b726f3ba962a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Kernels 2021-06-18
+Date: Tue, 22 Jun 2021 09:02:32 +0000
+Message-ID: <127428.c865774883@nixpkgs.nixlore.dev>
+In-Reply-To: <127428@nixpkgs.nixlore.dev>
+References: <127428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127506#discussion_r656019208
-X-GitHub-Login: bnjmnt4n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127428#issuecomment-865774883
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/neovide/default.nix b/pkgs/applications/editors/neovim/neovide/default.nix
-> @@ -92,9 +84,9 @@ rustPlatform.buildRustPackage rec {
->    ];
->  
->    postFixup = ''
-> -    wrapProgram $out/bin/neovide \
-> -      --prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib
-> -  '';
-> +      wrapProgram $out/bin/neovide \
-> +        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libglvnd xorg.libXcursor xorg.libXext xorg.libXrandr xorg.libXi ]}
+When a back-port is applied will it replace the existing `mirror://kernel/linux/kernel/v5.x/linux-X.Y.Z.tar.xz` file and require we update our `sha256`s, or just result in a new minor release?
 
-I also added `wayland` and `libxkbcommon` to allow Neovide to run without XWayland on Sway.
+I'm guessing we want it back-ported to all 3 that the patch is applied to: `5.4`, `5.10`, and `5.12`?
