@@ -1,25 +1,44 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multimc: hardcode jdk paths and use latest jdk by default
-Date: Tue, 22 Jun 2021 00:36:06 +0000
-Message-ID: <127456.rc655794457@nixpkgs.nixlore.dev>
-In-Reply-To: <127456.patch.3fd510878006@nixpkgs.nixlore.dev>
-References: <127456@nixpkgs.nixlore.dev> <127456.patch.3fd510878006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grapejuice: init at 3.11.4
+Date: Tue, 22 Jun 2021 00:40:09 +0000
+Message-ID: <127397.rc655795582@nixpkgs.nixlore.dev>
+In-Reply-To: <127397.patch.09a52f766264@nixpkgs.nixlore.dev>
+References: <127397@nixpkgs.nixlore.dev> <127397.patch.09a52f766264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127456#discussion_r655794457
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127397#discussion_r655795582
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/multimc/default.nix b/pkgs/games/multimc/default.nix
-> @@ -23,7 +34,7 @@ in mkDerivation rec {
->      install -Dm755 ../application/package/linux/multimc.desktop $out/share/applications/multimc.desktop
->  
->      # xorg.xrandr needed for LWJGL [2.9.2, 3) https://github.com/LWJGL/lwjgl/issues/128
-> -    wrapProgram $out/bin/multimc --set GAME_LIBRARY_PATH /run/opengl-driver/lib:${libpath} --prefix PATH : ${jdk}/bin/:${xorg.xrandr}/bin/
-> +    wrapProgram $out/bin/multimc --set GAME_LIBRARY_PATH /run/opengl-driver/lib:${libpath} --prefix PATH : ${xorg.xrandr}/bin/
+> diff --git a/pkgs/games/grapejuice/default.nix b/pkgs/games/grapejuice/default.nix
+> @@ -0,0 +1,91 @@
+> [...]
+> +      --replace \$GRAPEJUICE_EXECUTABLE "$out/bin/grapejuice" \
+> +      --replace \$PLAYER_ICON "grapejuice-roblox-player"
+> +
+> +    substituteInPlace src/grapejuice_common/assets/desktop/roblox-studio.desktop \
+> +      --replace \$GRAPEJUICE_EXECUTABLE "$out/bin/grapejuice" \
+> +      --replace \$STUDIO_ICON "grapejuice-roblox-studio"
+> +
+> +  '';
 
 ```suggestion
-    wrapProgram $out/bin/multimc --set GAME_LIBRARY_PATH /run/opengl-driver/lib:${libpath} --prefix PATH : ${lib.makeBinPath [ xorg.xrandr ]}
+    substituteInPlace src/grapejuice_common/assets/desktop/grapejuice.desktop \
+      --replace \$GRAPEJUICE_EXECUTABLE "$out/bin/grapejuice" \
+      --replace \$GRAPEJUICE_ICON grapejuice
+
+    substituteInPlace src/grapejuice_common/assets/desktop/roblox-player.desktop \
+      --replace \$GRAPEJUICE_EXECUTABLE "$out/bin/grapejuice" \
+      --replace \$PLAYER_ICON "grapejuice-roblox-player"
+
+    substituteInPlace src/grapejuice_common/assets/desktop/roblox-app.desktop \
+      --replace \$GRAPEJUICE_EXECUTABLE "$out/bin/grapejuice" \
+      --replace \$PLAYER_ICON "grapejuice-roblox-player"
+
+    substituteInPlace src/grapejuice_common/assets/desktop/roblox-studio.desktop \
+      --replace \$GRAPEJUICE_EXECUTABLE "$out/bin/grapejuice" \
+      --replace \$STUDIO_ICON "grapejuice-roblox-studio"
+  '';
 ```
