@@ -1,15 +1,15 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chromiumDev: 93.0.4542.2 -> 93.0.4549.3
-Date: Tue, 22 Jun 2021 22:51:47 +0000
-Message-ID: <127837.merged.1624402307@nixpkgs.nixlore.dev>
-In-Reply-To: <127837@nixpkgs.nixlore.dev>
-References: <127837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.hypothesis_4: drop
+Date: Tue, 22 Jun 2021 22:51:54 +0000
+Message-ID: <127835.c866388235@nixpkgs.nixlore.dev>
+In-Reply-To: <127835@nixpkgs.nixlore.dev>
+References: <127835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127837
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127835#issuecomment-866388235
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98984d21900d078a2ab5ce0936f7de3528d7aedc.
+This should be safe (numbers-wise) to go into master.
