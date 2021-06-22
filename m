@@ -1,17 +1,27 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Kernels 2021-06-18
-Date: Tue, 22 Jun 2021 06:49:02 +0000
-Message-ID: <127428.r689118473@nixpkgs.nixlore.dev>
-In-Reply-To: <127428@nixpkgs.nixlore.dev>
-References: <127428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hash-identifier: init at 1.2
+Date: Tue, 22 Jun 2021 06:49:33 +0000
+Message-ID: <127490.rc655924131@nixpkgs.nixlore.dev>
+In-Reply-To: <127490.rc654851197@nixpkgs.nixlore.dev>
+References: <127490@nixpkgs.nixlore.dev> <127490.rc654851197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127428#pullrequestreview-689118473
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127490#discussion_r655924131
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/security/hash-identifier/default.nix b/pkgs/tools/security/hash-identifier/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  dontBuild = true;
+> +  doCheck = false;
+> +
+> +  installPhase = ''
+> +    mkdir -p ${placeholder "out"}/bin
+> +    cp hash-id.py ${placeholder "out"}/bin/hash-identifier
+> +    chmod +x ${placeholder "out"}/bin/hash-identifier
+> +  '';
 
-Reviewed-by: ymatsiuk <ymatsiuk@users.noreply.github.com>
+About the naming. From my point of view we should use `hash-identifier`.
