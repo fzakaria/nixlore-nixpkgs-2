@@ -1,49 +1,44 @@
-From: "Maxine Aubrey" <maxeaubrey@gmail.com>
+From: "NaN-git" <NaN-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] consul: 1.9.6 -> 1.9.7
-Date: Tue, 22 Jun 2021 15:51:00 +0000
-Message-ID: <127806.patch.0fdfa3172d69@nixpkgs.nixlore.dev>
-In-Reply-To: <127806@nixpkgs.nixlore.dev>
-References: <127806@nixpkgs.nixlore.dev>
+Subject: NixOS 21.05: Race condition in scripted network setup
+Date: Tue, 22 Jun 2021 15:51:42 +0000
+Message-ID: <127807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127806/commits/0fdfa3172d6918124370af8dc3fc394bc8b7dbdd
-X-GitHub-Login: amaxine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127807
+X-GitHub-Login: NaN-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/consul/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Describe the bug**
+I'm running NixOS 21.05 on a server with several ethernet interfaces and VLANs with static IP addresses. After boot sometimes some VLAN interfaces have no IP address because the `network-address-` service has failed. The VLAN interface is up after boot.
 
-diff --git a/pkgs/servers/consul/default.nix b/pkgs/servers/consul/default.nix
-index 874b18ef9eb0..508451195994 100644
---- a/pkgs/servers/consul/default.nix
-+++ b/pkgs/servers/consul/default.nix
-@@ -2,7 +2,7 @@
- 
- buildGoModule rec {
-   pname = "consul";
--  version = "1.9.6";
-+  version = "1.9.7";
-   rev = "v${version}";
- 
-   # Note: Currently only release tags are supported, because they have the Consul UI
-@@ -17,7 +17,7 @@ buildGoModule rec {
-     owner = "hashicorp";
-     repo = pname;
-     inherit rev;
--    sha256 = "sha256-SuG/Q5Tjet4etd4Qy5NBQLYEe2QO0K8QHKmgxYMl09U=";
-+    sha256 = "sha256-+s7IwbklJ9QLe5ZagEe6+C0dx/Vvj0O5YaNUP25e9ZA=";
-   };
- 
-   passthru.tests.consul = nixosTests.consul;
-@@ -26,7 +26,7 @@ buildGoModule rec {
-   # has a split module structure in one repo
-   subPackages = ["." "connect/certgen"];
- 
--  vendorSha256 = "sha256-jVhj7pzJ8kxZk3ViA9zhVqD314biih/sP0Ql1GXcoRY=";
-+  vendorSha256 = "sha256-HtuWfTtooD4/SzDp6yzNMI2nryOgy2e+lgz8q3M3vfw=";
- 
-   doCheck = false;
- 
+**Expected behavior**
+All VLAN interfaces should get the assigned static IP addresses.
+
+**Additional context**
+As example the service `network-addresses-eno2.103.service` fails with
+```
+Starting Address configuration of eno2.103...
+Starting RTNETLINK answers: Network is down
+```
+Other VLANs on eno2 got their IP addresses. Also I've seen cases where all VLAN interfaces of a master interface had no IP address.
+
+**Analysis**: At the end of `createVlanDevice` (https://github.com/NixOS/nixpkgs/blob/nixos-21.05/nixos/modules/tasks/network-interfaces-scripted.nix#L517) the VLAN interface is not required to be up. Then the `network-address-` service is started, but it requires the interface to be up (https://github.com/NixOS/nixpkgs/blob/nixos-21.05/nixos/modules/tasks/network-interfaces-scripted.nix#L517), which might not be the case, if the master interface isn't up yet, resulting in failure. An IP address can be assigned to an interface, when it is down, but adding a route with `ip route` would not work. 
+
+**Metadata**
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.40, NixOS, 21.05.20210605.5de44c1 (Okapi)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.3.12`
+ - nixpkgs: `/nix/store/3jxr2pgi2yx614fcywam9h1n1aswkq0n-0p3wmqjpa9ra4bcdx6lrjsvbrhmjq5lv-source`
+
+Maintainer information:
+```yaml
+# a list of nixos modules affected by the problem
+module: tasks/network-interfaces-scripted.nix
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/127807
