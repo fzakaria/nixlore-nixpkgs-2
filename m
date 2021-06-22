@@ -1,24 +1,25 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: add section on sshfs file systems
-Date: Tue, 22 Jun 2021 14:10:50 +0000
-Message-ID: <127783.rc656261034@nixpkgs.nixlore.dev>
-In-Reply-To: <127783.rc656202019@nixpkgs.nixlore.dev>
-References: <127783@nixpkgs.nixlore.dev> <127783.rc656202019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zx: init at 1.14.2
+Date: Tue, 22 Jun 2021 14:11:14 +0000
+Message-ID: <127787.c866018856@nixpkgs.nixlore.dev>
+In-Reply-To: <127787@nixpkgs.nixlore.dev>
+References: <127787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127783#discussion_r656261034
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127787#issuecomment-866018856
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/sshfs-file-systems.section.md b/nixos/doc/manual/configuration/sshfs-file-systems.section.md
-> @@ -0,0 +1,111 @@
-> +# SSHFS File Systems {#sec-sshfs-file-systems}
-> +
-> +[SSHFS](sshfs) is a [FUSE](fuse) filesystem that allows easy access to
-> +directories on a remote machine using the SSH File Transfer Protocol (SFTP).
-> +It means that if you have SSH access to a machine, no additional setup is
-> +needed to mount a directory.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Ok, I'll reformat. I guess it will keep the diffs readable but It's kind of contrary to the philosophy of markdown, though: the plaintext should be as readable as the rendered document.
+Result of `nixpkgs-review pr 127787` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build and already failed to build on hydra master:
+
+- netlify-cli: log was empty
+
+1 package built:
+
+- mastodon-bot
