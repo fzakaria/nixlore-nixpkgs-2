@@ -1,15 +1,27 @@
-From: "marsam" <marsam@users.noreply.github.com>
+From: "elohmeier" <elohmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallery-dl: 1.17.5 -> 1.18.0
-Date: Tue, 22 Jun 2021 07:46:58 +0000
-Message-ID: <127589.c865681900@nixpkgs.nixlore.dev>
-In-Reply-To: <127589@nixpkgs.nixlore.dev>
-References: <127589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snmpcheck: init at 1.9
+Date: Tue, 22 Jun 2021 07:47:47 +0000
+Message-ID: <127655.rc655963613@nixpkgs.nixlore.dev>
+In-Reply-To: <127655.rc655351471@nixpkgs.nixlore.dev>
+References: <127655@nixpkgs.nixlore.dev> <127655.rc655351471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127589#issuecomment-865681900
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127655#discussion_r655963613
+X-GitHub-Login: elohmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+> diff --git a/pkgs/tools/networking/snmpcheck/default.nix b/pkgs/tools/networking/snmpcheck/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +    substituteInPlace "$out/bin/snmp-check" \
+> +      --replace "#!/usr/bin/env ruby" "#!${rubyEnv}/bin/ruby"
+> +    chmod +x $out/bin/snmp-check
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "SNMP enumerator";
+> +    homepage = "http://www.nothink.org/codes/snmpcheck/";
+
+Thanks, updated.
