@@ -1,22 +1,29 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcfm: init at 10.0.1
-Date: Tue, 22 Jun 2021 20:57:13 +0000
-Message-ID: <127826.c866328072@nixpkgs.nixlore.dev>
-In-Reply-To: <127826@nixpkgs.nixlore.dev>
-References: <127826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmark: 0.29.0 -> 0.30.0; dynamically link; cleanup
+Date: Tue, 22 Jun 2021 21:03:28 +0000
+Message-ID: <127672.c866331836@nixpkgs.nixlore.dev>
+In-Reply-To: <127672@nixpkgs.nixlore.dev>
+References: <127672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127826#issuecomment-866328072
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127672#issuecomment-866331836
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127826` at 04ad3dd9 run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package failed to build:
-
-- mcfm <https://gist.github.com/6d118d3213cd6d9fe8985a9421087ef5>
-
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+On nixos x86_64:
+```
+builder for '/nix/store/w5z0jvyzwjqbdxsnd5zhifpgdndhbbbg-python2.7-oildev-unstable-2021-02-26.drv' failed with exit code 1; last 10 log lines:
+  
+  OK
+  -rwxr-xr-x 1 nixbld nixbld 34776 Jun 22 20:32 _devbuild/bin/time-helper
+  Removing _devbuild/help/*
+  Traceback (most recent call last):
+    File "doctools/cmark.py", line 36, in <module>
+      cmark = ctypes.CDLL(libname)
+    File "/nix/store/qlfall352ps00z00cda6by3xrd2m88fv-python-2.7.18/lib/python2.7/ctypes/__init__.py", line 361, in __init__
+      self._handle = _dlopen(self._name, mode)
+  OSError: /nix/store/5jhkfg9z7r806pjlrkpyqqy5qqp3y2bx-cmark-0.30.0-bin/lib/libcmark.so: cannot open shared object file: No such file or directory
+```
+Similar for darwin.
