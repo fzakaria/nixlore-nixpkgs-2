@@ -1,37 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ansible_2_10: 2.10.10 -> 2.10.11
-Date: Tue, 22 Jun 2021 22:34:04 +0000
-Message-ID: <127843.patch.e352b011c261@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ansible_2_9: 2.9.22 -> 2.9.23
+Date: Tue, 22 Jun 2021 22:34:05 +0000
+Message-ID: <127843.patch.eab26236af13@nixpkgs.nixlore.dev>
 In-Reply-To: <127843@nixpkgs.nixlore.dev>
 References: <127843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127843/commits/e352b011c26127ed851357643a45790ed04b6703
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127843/commits/eab26236af131edad382624bb037b977f9297fad
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 10be06813dcd89516ceba01e6891a742bdcf63ef)
+(cherry picked from commit e578f0f7d06ef94030d45298296d6b8b2a61b97d)
 ---
- pkgs/development/python-modules/ansible/base.nix | 4 ++--
+ pkgs/development/python-modules/ansible/legacy.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ansible/base.nix b/pkgs/development/python-modules/ansible/base.nix
-index 99a63d699391..06f534232195 100644
---- a/pkgs/development/python-modules/ansible/base.nix
-+++ b/pkgs/development/python-modules/ansible/base.nix
-@@ -22,11 +22,11 @@
+diff --git a/pkgs/development/python-modules/ansible/legacy.nix b/pkgs/development/python-modules/ansible/legacy.nix
+index 174ab6dc6c46..12eed6bdb29e 100644
+--- a/pkgs/development/python-modules/ansible/legacy.nix
++++ b/pkgs/development/python-modules/ansible/legacy.nix
+@@ -18,13 +18,13 @@
  
  buildPythonPackage rec {
-   pname = "ansible-base";
--  version = "2.10.10";
-+  version = "2.10.11";
+   pname = "ansible";
+-  version = "2.9.22";
++  version = "2.9.23";
  
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "046ynyk9ldw35jbyw6jp0dmms735cd5i1f046f2lis8xv27bci3p";
-+    sha256 = "0jr3cxqiami9k07g2kmvfp54iafbcnd1d66l8fdnaqka5bc19wdw";
+   src = fetchFromGitHub {
+     owner = "ansible";
+     repo = "ansible";
+     rev = "v${version}";
+-    sha256 = "0gkv59cfxzs0ahgkxmmx9sqnfb2xqr10q4yh2662nbzajmvqmfgm";
++    sha256 = "0mikykpzyqpmaiczz53f71mcyc4qvahi9ckn7wgfx7sw7s2z3skk";
    };
  
-   # ansible_connection is already wrapped, so don't pass it through
+   prePatch = ''
