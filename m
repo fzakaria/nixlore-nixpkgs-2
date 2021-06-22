@@ -1,33 +1,31 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages.pg8000_1_12: drop
-Date: Tue, 22 Jun 2021 22:06:55 +0000
-Message-ID: <127838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python2Packages.pg8000: init at 1.12.5
+Date: Tue, 22 Jun 2021 22:06:56 +0000
+Message-ID: <127838.patch.d3ccac10d251@nixpkgs.nixlore.dev>
+In-Reply-To: <127838@nixpkgs.nixlore.dev>
+References: <127838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127838/commits/d3ccac10d251aa7808b77eac99256a2cb66c9d46
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127838
-base-commit: 465e5fc8cd73eca36e6bc4a320fdac8bd50bb160
+ pkgs/top-level/python2-packages.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/top-level/python2-packages.nix b/pkgs/top-level/python2-packages.nix
+index bc37fd28db08..7e430a065814 100644
+--- a/pkgs/top-level/python2-packages.nix
++++ b/pkgs/top-level/python2-packages.nix
+@@ -370,6 +370,8 @@ with self; with super; {
+ 
+   pathpy = callPackage ../development/python-modules/path.py/2.nix { };
+ 
++  pg8000 = callPackage ../development/python-modules/pg8000/1_12.nix { };
++
+   pillow = callPackage ../development/python-modules/pillow/6.nix {
+     inherit (pkgs) freetype libjpeg zlib libtiff libwebp tcl lcms2 tk;
+     inherit (pkgs.xorg) libX11;
