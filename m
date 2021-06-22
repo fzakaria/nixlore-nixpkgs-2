@@ -1,62 +1,33 @@
-From: "Michael Weiss" <dev.primeos@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromiumDev: 93.0.4542.2 -> 93.0.4549.3
-Date: Tue, 22 Jun 2021 22:06:22 +0000
-Message-ID: <127837.patch.c8fe353d8be0@nixpkgs.nixlore.dev>
-In-Reply-To: <127837@nixpkgs.nixlore.dev>
-References: <127837@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pythonPackages.pg8000_1_12: drop
+Date: Tue, 22 Jun 2021 22:06:55 +0000
+Message-ID: <127838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127837/commits/c8fe353d8be0cb96e91fae004afb0b2d7b02c502
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127838
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/browsers/chromium/common.nix          |  6 ------
- .../networking/browsers/chromium/upstream-info.json  | 12 ++++++------
- 2 files changed, 6 insertions(+), 12 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-index d036f086b038..18565f31a2fb 100644
---- a/pkgs/applications/networking/browsers/chromium/common.nix
-+++ b/pkgs/applications/networking/browsers/chromium/common.nix
-@@ -175,12 +175,6 @@ let
-         sha256 = "1bxdhxmiy6h4acq26lq43x2mxx6rawmfmlgsh5j7w8kyhkw5af0c";
-         revert = true;
-       })
--      # To fix building from a release tarball (which we do):
--      (githubPatch {
--        # Revert back to generating chromium_git_revision.h via version.py
--        commit = "bd524d08f8465364d12d32a84fd1aa983aecc502";
--        sha256 = "1jsxidg5jzwkrcpx3lylx4gyg56zjyd7sc957kaaqqc853bn83b4";
--      })
-     ];
- 
-     postPatch = ''
-diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.json b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-index e904409a1783..7e20a17d6e0b 100644
---- a/pkgs/applications/networking/browsers/chromium/upstream-info.json
-+++ b/pkgs/applications/networking/browsers/chromium/upstream-info.json
-@@ -31,15 +31,15 @@
-     }
-   },
-   "dev": {
--    "version": "93.0.4542.2",
--    "sha256": "0sfyi52kaxg5mllcvn61285fjnj72vglv9fjf36ri93v6gh34rgw",
--    "sha256bin64": "0hk31b9nk834gykv977dv7f1hyl7jp527bx5ldxhwcy27333h1hr",
-+    "version": "93.0.4549.3",
-+    "sha256": "0bkr67n1d75ayd1d9sa57c99j85r83gadzfs8iw7kwiha9g0mjgp",
-+    "sha256bin64": "1hac6m668nrdzvfqx3vyc74pnx8lf973m1jxnm3cfy83g7wynphz",
-     "deps": {
-       "gn": {
--        "version": "2021-06-11",
-+        "version": "2021-06-18",
-         "url": "https://gn.googlesource.com/gn",
--        "rev": "e0c476ffc83dc10897cb90b45c03ae2539352c5c",
--        "sha256": "01p5w57kksihzg9nb5096a74cw2rp8zzgdjcjm1pgrqvd1mxpjm4"
-+        "rev": "170c2dba1e0c0299fe8c6a441caf2f2352a42ae0",
-+        "sha256": "1ylx8a5fxq7aciqs0mx7fld763sqkqn39lb9k951w6gksm15lrn3"
-       }
-     }
-   },
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127838
+base-commit: 465e5fc8cd73eca36e6bc4a320fdac8bd50bb160
