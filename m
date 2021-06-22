@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c2ffi: init at 2021-06-16
-Date: Mon, 21 Jun 2021 10:30:41 +0000
-Message-ID: <119564.merged.1624271441@nixpkgs.nixlore.dev>
-In-Reply-To: <119564@nixpkgs.nixlore.dev>
-References: <119564@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.pysmartapp, python3Packages.pysmartthings, python3Packages.smhi, python3Packages.homeconnect
+Date: Tue, 22 Jun 2021 06:56:16 +0000
+Message-ID: <119628.c865649538@nixpkgs.nixlore.dev>
+In-Reply-To: <119628@nixpkgs.nixlore.dev>
+References: <119628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119564
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/119628#issuecomment-865649538
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e567a3d092b7de69cdf5deaeb8d9526de230916.
+This was done. Thanks @ulrikstrid for your contributions.
