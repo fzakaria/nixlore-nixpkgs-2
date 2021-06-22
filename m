@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.pysbd: 0.3.3 -> 0.3.4
-Date: Tue, 22 Jun 2021 18:43:41 +0000
-Message-ID: <127821@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.pysbd: 0.3.3 -> 0.3.4
+Date: Tue, 22 Jun 2021 18:43:42 +0000
+Message-ID: <127821.patch.68c7c1f02ebf@nixpkgs.nixlore.dev>
+In-Reply-To: <127821@nixpkgs.nixlore.dev>
+References: <127821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127821
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127821/commits/68c7c1f02ebf31a90dc5308ce50995971394e87e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,26 +14,39 @@ Content-Transfer-Encoding: 8bit
 
 The upstream does not provide sdists on PyPi anymore, so switch to the
 GitHub source instead.
-
-###### Motivation for this change
-
-https://github.com/nipunsadvilkar/pySBD/releases/tag/v0.3.4
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127821
-base-commit: d26902aef932e80eb772026433af13ce662e7872
+ pkgs/development/python-modules/pysbd/default.nix | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pysbd/default.nix b/pkgs/development/python-modules/pysbd/default.nix
+index f25283dbbbcc..b85d1f6cd531 100644
+--- a/pkgs/development/python-modules/pysbd/default.nix
++++ b/pkgs/development/python-modules/pysbd/default.nix
+@@ -1,6 +1,6 @@
+ { lib
+ , buildPythonPackage
+-, fetchPypi
++, fetchFromGitHub
+ , pythonOlder
+ , tqdm
+ , spacy
+@@ -8,12 +8,15 @@
+ 
+ buildPythonPackage rec {
+   pname = "pysbd";
+-  version = "0.3.3";
++  version = "0.3.4";
+   disabled = pythonOlder "3.5";
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "56ab48a28a8470f0042a4cb7c9da8a6dde8621ecf87a86d75f201cbf1837e77f";
++  # provides no sdist on pypi
++  src = fetchFromGitHub {
++    owner = "nipunsadvilkar";
++    repo = "pySBD";
++    rev = "v${version}";
++    sha256 = "12p7qm237z56hw4zr03n8rycgfymhki2m9c4w3ib0mvqq122a5dp";
+   };
+ 
+   checkInputs = [ tqdm spacy ];
