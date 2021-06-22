@@ -1,34 +1,46 @@
-From: "buckley310" <buckley310@users.noreply.github.com>
+From: "Sean Buckley" <sean.bck@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vmware-horizon-client: 2012 -> 2103
-Date: Tue, 22 Jun 2021 18:54:18 +0000
-Message-ID: <127822@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vmware-horizon-client: 2012 -> 2103
+Date: Tue, 22 Jun 2021 18:54:19 +0000
+Message-ID: <127822.patch.4045acdcee14@nixpkgs.nixlore.dev>
+In-Reply-To: <127822@nixpkgs.nixlore.dev>
+References: <127822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127822
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127822/commits/4045acdcee1453f45fbf2708296125bc5afa5662
 X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Video performance, and keyboard behavior improvements.
-https://docs.vmware.com/en/VMware-Horizon-Client-for-Linux/2103/rn/horizon-client-linux-2103-release-notes.html
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127822
-base-commit: d26902aef932e80eb772026433af13ce662e7872
+ .../networking/remote/vmware-horizon-client/default.nix   | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/networking/remote/vmware-horizon-client/default.nix b/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
+index 48ea229c2447..7c6e46c13792 100644
+--- a/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
++++ b/pkgs/applications/networking/remote/vmware-horizon-client/default.nix
+@@ -39,19 +39,19 @@
+ , zlib
+ }:
+ let
+-  version = "2012";
++  version = "2103";
+ 
+   sysArch =
+     if stdenv.hostPlatform.system == "x86_64-linux" then "x64"
+     else throw "Unsupported system: ${stdenv.hostPlatform.system}";
+-  # The downloaded archive also contains i386 and ARM binaries, but these have not been tested.
++  # The downloaded archive also contains ARM binaries, but these have not been tested.
+ 
+   vmwareHorizonClientFiles = stdenv.mkDerivation {
+     name = "vmwareHorizonClientFiles";
+     inherit version;
+     src = fetchurl {
+-      url = "https://download3.vmware.com/software/view/viewclients/CART21FQ4/VMware-Horizon-Client-Linux-2012-8.1.0-17349998.tar.gz";
+-      sha256 = "0afda1f3116e75a4e7f89990d8ee60ccea5f3bb8a2360652162fa11c795724ce";
++      url = "https://download3.vmware.com/software/view/viewclients/CART22FQ1/VMware-Horizon-Client-Linux-2103-8.2.0-17742757.tar.gz";
++      sha256 = "62f95bb802b058a98f5ee6c2296b89bd7e15884a24dc8a8ba7ce89de7e0798e4";
+     };
+     nativeBuildInputs = [ makeWrapper ];
+     installPhase = ''
