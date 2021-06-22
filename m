@@ -1,49 +1,66 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.database: add patches for sqlalchemy 1.4 compat
-Date: Tue, 22 Jun 2021 01:15:15 +0000
-Message-ID: <127735.patch.382fc0d0bf21@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] esphome: 1.19.0 -> 1.19.2
+Date: Tue, 22 Jun 2021 01:15:16 +0000
+Message-ID: <127735.patch.c8db4ba116b8@nixpkgs.nixlore.dev>
 In-Reply-To: <127735@nixpkgs.nixlore.dev>
 References: <127735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127735/commits/382fc0d0bf219af9c9e1da942df8cc0387ee31b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127735/commits/c8db4ba116b820bf263775d919d533b36ca4a317
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/databases/default.nix            | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+ pkgs/tools/misc/esphome/dashboard.nix | 11 +++++++++--
+ pkgs/tools/misc/esphome/default.nix   |  4 ++--
+ 2 files changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/databases/default.nix b/pkgs/development/python-modules/databases/default.nix
-index 3a1da0697c0d..98e047836d01 100644
---- a/pkgs/development/python-modules/databases/default.nix
-+++ b/pkgs/development/python-modules/databases/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , buildPythonPackage
- , fetchFromGitHub
-+, fetchpatch
- , sqlalchemy
- , aiocontextvars
- , isPy27
-@@ -23,6 +24,18 @@ buildPythonPackage rec {
-     sha256 = "0aq88k7d9036cy6qvlfv9p2dxd6p6fic3j0az43gn6k1ardhdsgf";
+diff --git a/pkgs/tools/misc/esphome/dashboard.nix b/pkgs/tools/misc/esphome/dashboard.nix
+index 3edf59002b3d..215ce20c79db 100644
+--- a/pkgs/tools/misc/esphome/dashboard.nix
++++ b/pkgs/tools/misc/esphome/dashboard.nix
+@@ -4,13 +4,20 @@
+ 
+ with python3.pkgs; buildPythonPackage rec {
+   pname = "esphome-dashboard";
+-  version = "20210615.0";
++  version = "20210617.1";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "07ammr46bipfi4b7nnjkip5l7966wxqhp5n3g2wqf68m3ymx24s9";
++    sha256 = "0kwg940pdzjsfbdmcml382khpxm6p1ip0bib0wk8rg8qdvmia7w5";
    };
  
-+  patches = [
-+    # sqlalchemy 1.4 compat, https://github.com/encode/databases/pull/299
-+    (fetchpatch {
-+      url = "https://github.com/encode/databases/commit/9d6e0c024833bd41421f0798a94ef2bbf27a31d5.patch";
-+      sha256 = "0wz9dz6g88ifvvwlhy249cjvqpx72x99wklzcl7b23srpcvb5gv1";
-+    })
-+    (fetchpatch {
-+      url = "https://github.com/encode/databases/commit/40c41c2b7b3fedae484ad94d81b27ce88a09c5ed.patch";
-+      sha256 = "0z458l3vkg4faxbnf31lszfby5d10fa9kgxxy4xxcm0py6d8a2pi";
-+    })
++  # no tests
++  doCheck = false;
++
++  pythonImportsCheck = [
++    "esphome_dashboard"
 +  ];
 +
-   propagatedBuildInputs = [
-     aiocontextvars
-     sqlalchemy
+   meta = with lib; {
+     description = "ESPHome dashboard";
+     homepage = "https://esphome.io/";
+diff --git a/pkgs/tools/misc/esphome/default.nix b/pkgs/tools/misc/esphome/default.nix
+index 1daf4f139cf6..c9de8abea95d 100644
+--- a/pkgs/tools/misc/esphome/default.nix
++++ b/pkgs/tools/misc/esphome/default.nix
+@@ -12,13 +12,13 @@ let
+ in
+ python3.pkgs.buildPythonApplication rec {
+   pname = "esphome";
+-  version = "1.19.0";
++  version = "1.19.2";
+ 
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "07brvpsy40jv30h0a0ywrw4bgwajjd37xznw34s8k53y92qs8lfi";
++    sha256 = "0bz6gkrvn7mwmjsqrazgpy9r64m5jj462v0izgvdymkx8bjd8mpi";
+   };
+ 
+   postPatch = ''
