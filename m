@@ -2,14 +2,14 @@ From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: tiger-/tightvnc depend on unfree font
 Date: Tue, 22 Jun 2021 08:25:23 +0000
-Message-ID: <126754.c865710751@nixpkgs.nixlore.dev>
+Message-ID: <126754.reopened.1624350323@nixpkgs.nixlore.dev>
 In-Reply-To: <126754@nixpkgs.nixlore.dev>
 References: <126754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126754#issuecomment-865710751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126754
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The font is now redistributable but still unfree.
+Reopened.
