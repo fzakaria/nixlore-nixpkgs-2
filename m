@@ -1,36 +1,65 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pythonPackages.python-louvain: init at 0.15
-Date: Tue, 22 Jun 2021 18:09:55 +0000
-Message-ID: <127818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pythonPackages.python-louvain: init at 0.15
+Date: Tue, 22 Jun 2021 18:09:56 +0000
+Message-ID: <127818.patch.4be2261dbe79@nixpkgs.nixlore.dev>
+In-Reply-To: <127818@nixpkgs.nixlore.dev>
+References: <127818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127818/commits/4be2261dbe79bf2a6a912fb69d9cb068300faf0e
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Motivation for this change
-
-I'm not sure about the [license](https://github.com/taynaud/python-louvain/blob/master/LICENSE) here.
-
-###### Things done
-
-- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127818
-base-commit: d26902aef932e80eb772026433af13ce662e7872
+ .../python-modules/python-louvain/default.nix | 26 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-louvain/default.nix
+
+diff --git a/pkgs/development/python-modules/python-louvain/default.nix b/pkgs/development/python-modules/python-louvain/default.nix
+new file mode 100644
+index 000000000000..6d22c1fd845a
+--- /dev/null
++++ b/pkgs/development/python-modules/python-louvain/default.nix
+@@ -0,0 +1,26 @@
++{ lib
++, fetchPypi
++, buildPythonPackage
++, networkx
++, numpy }:
++
++buildPythonPackage rec {
++  pname = "python-louvain";
++  version = "0.15";
++
++  src = fetchPypi {
++    inherit pname version;
++    sha256 = "sha256-KoVu374plSpgpVOKhLt4zKGPaISoi5Ml6FoRyN1JF+s=";
++  };
++
++  propagatedBuildInputs = [ networkx numpy ];
++
++  pythonImportsCheck = [ "community" ];
++
++  meta = with lib; {
++    homepage = "https://github.com/taynaud/python-louvain";
++    description = "Louvain Community Detection";
++    license = licenses.bsd3;
++    maintainers = with maintainers; [ erictapen ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 29913ff47bc0..ea55464ae3f5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6933,6 +6933,8 @@ in {
+ 
+   python-logstash = callPackage ../development/python-modules/python-logstash { };
+ 
++  python-louvain = callPackage ../development/python-modules/python-louvain { };
++
+   python-ly = callPackage ../development/python-modules/python-ly { };
+ 
+   python-lz4 = callPackage ../development/python-modules/python-lz4 { };
