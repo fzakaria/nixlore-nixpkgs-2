@@ -1,12 +1,12 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pythonPackages.spyder_3: drop
-Date: Tue, 22 Jun 2021 22:59:29 +0000
-Message-ID: <127846.patch.388ec1407319@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pythonPackages.spyder-kernels_0_5: drop
+Date: Tue, 22 Jun 2021 22:59:30 +0000
+Message-ID: <127846.patch.1dc70c3b9e08@nixpkgs.nixlore.dev>
 In-Reply-To: <127846@nixpkgs.nixlore.dev>
 References: <127846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127846/commits/388ec14073190ef9255515a9535fc60c70deac92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127846/commits/1dc70c3b9e08fa1a156f855be7134d67317135aa
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,75 +14,99 @@ Content-Transfer-Encoding: 8bit
 
 Versioned attributes in python-packages.nix should be avoided.
 ---
- pkgs/development/python-modules/spyder/3.nix | 48 --------------------
- pkgs/top-level/python-packages.nix           |  2 -
- 2 files changed, 50 deletions(-)
- delete mode 100644 pkgs/development/python-modules/spyder/3.nix
+ .../python-modules/spyder-kernels/0.x.nix     | 72 -------------------
+ pkgs/top-level/python-packages.nix            |  2 -
+ 2 files changed, 74 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/spyder-kernels/0.x.nix
 
-diff --git a/pkgs/development/python-modules/spyder/3.nix b/pkgs/development/python-modules/spyder/3.nix
+diff --git a/pkgs/development/python-modules/spyder-kernels/0.x.nix b/pkgs/development/python-modules/spyder-kernels/0.x.nix
 deleted file mode 100644
-index 2618ccfcd8c5..000000000000
---- a/pkgs/development/python-modules/spyder/3.nix
+index 43a2f5b460f6..000000000000
+--- a/pkgs/development/python-modules/spyder-kernels/0.x.nix
 +++ /dev/null
-@@ -1,48 +0,0 @@
--{ lib, buildPythonPackage, fetchFromGitHub, jedi, pycodestyle,
--  psutil, pyflakes, rope, pylint, keyring, numpydoc,
--  qtconsole, qtawesome, nbconvert, mccabe, pyopengl, cloudpickle, pygments,
--  spyder-kernels_0_5, qtpy, pyzmq, chardet, pyqtwebengine
+@@ -1,72 +0,0 @@
+-{ lib
+-, buildPythonPackage
+-, fetchFromGitHub
+-, cloudpickle
+-, ipykernel
+-, wurlitzer
+-, jupyter_client
+-, pyzmq
+-, numpy
+-, pandas
+-, scipy
+-, matplotlib
+-, xarray
+-, pytestCheckHook
+-, flaky
+-, isPy3k
 -}:
 -
 -buildPythonPackage rec {
--  pname = "spyder";
--  version = "3.3.6";
+-  pname = "spyder-kernels";
+-  version = "0.5.2";
 -
 -  src = fetchFromGitHub {
 -    owner = "spyder-ide";
--    repo = "spyder";
--    rev = "v3.3.6";
--    sha256 = "1sk9xajhzpklk5bcbdhpfhx3gxhyrahsmj9bv2m6kvbqxdlx6bq6";
+-    repo = "spyder-kernels";
+-    rev = "v${version}";
+-    sha256 = "1yan589g0470y61bcyjy3wj13i94ndyffckqdyrg97vw2qhfrisb";
 -  };
 -
+-  # requirement xarray not available on Py2k
+-  disabled = !isPy3k;
+-
 -  propagatedBuildInputs = [
--    jedi pycodestyle psutil pyflakes rope pylint keyring numpydoc
--    qtconsole qtawesome nbconvert mccabe pyopengl cloudpickle spyder-kernels_0_5
--    pygments qtpy pyzmq chardet pyqtwebengine
+-    cloudpickle
+-    ipykernel
+-    wurlitzer
+-    jupyter_client
+-    pyzmq
 -  ];
 -
--  # tests fail with a segfault
--  doCheck = false;
+-  checkInputs = [
+-    numpy
+-    pandas
+-    scipy
+-    matplotlib
+-    xarray
+-    pytestCheckHook
+-    flaky
+-  ];
 -
--  postPatch = ''
--    # remove dependency on pyqtwebengine
--    # this is still part of the pyqt 5.13 version we have in nixpkgs
--    sed -i /pyqtwebengine/d setup.py
--    substituteInPlace setup.py --replace "pyqt5<5.13" "pyqt5"
+-  preCheck = ''
+-    export JUPYTER_RUNTIME_DIR=$(mktemp -d)
 -  '';
 -
--  pythonImportsCheck = [ "spyder" ];
+-  # skipped tests:
+-  # turtle requires graphics
+-  # cython test fails, I don't think this can ever access cython?
+-  # umr pathlist test assumes standard directories, not compatible with nix
+-  disabledTests = [
+-    "test_turtle_launc"
+-    "test_umr_skip_cython"
+-    "test_umr_pathlist"
+-    "test_user_sitepackages_in_pathlist"
+-  ];
 -
 -  meta = with lib; {
--    description = "Library providing a scientific python development environment";
--    longDescription = ''
--      Spyder (previously known as Pydee) is a powerful interactive development
--      environment for the Python language with advanced editing, interactive
--      testing, debugging and introspection features.
--    '';
--    homepage = "https://github.com/spyder-ide/spyder/";
+-    description = "Jupyter kernels for Spyder's console";
+-    homepage = "https://github.com/spyder-ide/spyder-kernels";
 -    license = licenses.mit;
--    platforms = platforms.linux;
 -    maintainers = with maintainers; [ gebner marcus7070 ];
 -  };
 -}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 29913ff47bc0..ea4a6019518d 100644
+index ea4a6019518d..9b15efe3deb9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8153,8 +8153,6 @@ in {
+@@ -8155,8 +8155,6 @@ in {
  
-   spyder = callPackage ../development/python-modules/spyder { };
- 
--  spyder_3 = callPackage ../development/python-modules/spyder/3.nix { };
--
    spyder-kernels = callPackage ../development/python-modules/spyder-kernels { };
  
-   spyder-kernels_0_5 = callPackage ../development/python-modules/spyder-kernels/0.x.nix { };
+-  spyder-kernels_0_5 = callPackage ../development/python-modules/spyder-kernels/0.x.nix { };
+-
+   sqlalchemy = callPackage ../development/python-modules/sqlalchemy { };
+ 
+   sqlalchemy-citext = callPackage ../development/python-modules/sqlalchemy-citext { };
