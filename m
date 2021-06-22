@@ -1,12 +1,12 @@
 From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/doc: add section on sshfs file systems
-Date: Tue, 22 Jun 2021 18:54:51 +0000
-Message-ID: <127783.rc656497878@nixpkgs.nixlore.dev>
+Date: Tue, 22 Jun 2021 18:59:53 +0000
+Message-ID: <127783.rc656501049@nixpkgs.nixlore.dev>
 In-Reply-To: <127783.rc656496848@nixpkgs.nixlore.dev>
 References: <127783@nixpkgs.nixlore.dev> <127783.rc656496848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127783#discussion_r656497878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127783#discussion_r656501049
 X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +    <link xlink:href="sshfs">SSHFS</link> is a
 > +    <link xlink:href="fuse">FUSE</link> filesystem that allows easy
 
-Actually no, that isn't it: https://github.com/NixOS/nixpkgs/pull/127783/checks?check_run_id=2887715376#step:4:117 You just need to run the conversion again.
+Fixed in the version I just force pushed.
