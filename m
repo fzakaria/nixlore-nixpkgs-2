@@ -1,66 +1,65 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pythonPackages.connection-pool: init at 0.0.3
-Date: Tue, 22 Jun 2021 21:20:03 +0000
-Message-ID: <127829.patch.b8e7504c2b8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pythonPackages.stopit: init at 1.1.2
+Date: Tue, 22 Jun 2021 21:20:04 +0000
+Message-ID: <127829.patch.97d56c16c69a@nixpkgs.nixlore.dev>
 In-Reply-To: <127829@nixpkgs.nixlore.dev>
 References: <127829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127829/commits/b8e7504c2b8f38c37af2bc0063a6683a7570ff1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127829/commits/97d56c16c69af24fe4e39aedf0aa4d63546b7116
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../connection-pool/default.nix               | 27 +++++++++++++++++++
+ .../python-modules/stopit/default.nix         | 26 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 29 insertions(+)
- create mode 100644 pkgs/development/python-modules/connection-pool/default.nix
+ 2 files changed, 28 insertions(+)
+ create mode 100644 pkgs/development/python-modules/stopit/default.nix
 
-diff --git a/pkgs/development/python-modules/connection-pool/default.nix b/pkgs/development/python-modules/connection-pool/default.nix
+diff --git a/pkgs/development/python-modules/stopit/default.nix b/pkgs/development/python-modules/stopit/default.nix
 new file mode 100644
-index 000000000000..26e958f095ef
+index 000000000000..4d504da674c5
 --- /dev/null
-+++ b/pkgs/development/python-modules/connection-pool/default.nix
-@@ -0,0 +1,27 @@
++++ b/pkgs/development/python-modules/stopit/default.nix
+@@ -0,0 +1,26 @@
 +{ lib
 +, buildPythonPackage
-+, fetchPypi
-+, isPy3k
++, fetchFromGitHub
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "connection-pool";
-+  version = "0.0.3";
-+  disabled = !isPy3k;
++  pname = "stopit";
++  version = "1.1.2";
 +
-+  src = fetchPypi {
-+    pname = "connection_pool";
-+    inherit version;
-+    sha256 = "bf429e7aef65921c69b4ed48f3d48d3eac1383b05d2df91884705842d974d0dc";
++  # tests are missing from the PyPi tarball
++  src = fetchFromGitHub {
++    owner = "glenfant";
++    repo = pname;
++    rev = version;
++    sha256 = "sha256-uXJUA70JOGWT2NmS6S7fPrTWAJZ0mZ/hICahIUzjfbw=";
 +  };
 +
-+  doCheck = false; # no tests
-+  pythonImportsCheck = [ "connection_pool" ];
++  pythonImportsCheck = [ "stopit" ];
 +
 +  meta = with lib; {
-+    description = "Thread-safe connection pool";
-+    homepage = "https://github.com/zhouyl/ConnectionPool";
++    description = "Raise asynchronous exceptions in other thread, control the timeout of blocks or callables with a context manager or a decorator";
++    homepage = "https://github.com/glenfant/stopit";
 +    license = with licenses; [ mit ];
 +    maintainers = with maintainers; [ veprbl ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 29913ff47bc0..47f5f8154195 100644
+index 47f5f8154195..adb3b9e89082 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1337,6 +1337,8 @@ in {
+@@ -8239,6 +8239,8 @@ in {
  
-   connect-box = callPackage ../development/python-modules/connect_box { };
+   stone = callPackage ../development/python-modules/stone { };
  
-+  connection-pool = callPackage ../development/python-modules/connection-pool { };
++  stopit = callPackage ../development/python-modules/stopit { };
 +
-   coqpit = callPackage ../development/python-modules/coqpit { };
+   strategies = callPackage ../development/python-modules/strategies { };
  
-   cerberus = callPackage ../development/python-modules/cerberus { };
+   stravalib = callPackage ../development/python-modules/stravalib { };
