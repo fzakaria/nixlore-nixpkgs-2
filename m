@@ -1,15 +1,18 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflared: 2021.5.10 -> 2021.6.0
-Date: Tue, 22 Jun 2021 14:18:10 +0000
-Message-ID: <127801.c866024555@nixpkgs.nixlore.dev>
-In-Reply-To: <127801@nixpkgs.nixlore.dev>
-References: <127801@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-21.05] twemoji-color-font: 13.0.1 -> 13.1.0
+Date: Tue, 22 Jun 2021 14:19:02 +0000
+Message-ID: <127803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127801#issuecomment-866024555
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127803
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+# Description
+Backport of #127794 to `release-21.05`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127803
+base-commit: f5d1823254d5e85014072b6b0dcf9e27ece941ff
