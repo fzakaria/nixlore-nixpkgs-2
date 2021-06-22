@@ -1,72 +1,36 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ncclient: 0.6.10 -> 0.6.12
-Date: Tue, 22 Jun 2021 07:09:16 +0000
-Message-ID: <127762.patch.b3f39de83ce2@nixpkgs.nixlore.dev>
-In-Reply-To: <127762@nixpkgs.nixlore.dev>
-References: <127762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/test-driver: replace termlib with socat
+Date: Tue, 22 Jun 2021 07:09:57 +0000
+Message-ID: <127763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127762/commits/b3f39de83ce2cadeee3413cb253b125067df25af
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127763
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/ncclient/default.nix       | 30 +++++++++----------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+telnetlib does not handle unicode, which is annoying when using systemctl.
+Also this gives us a nice readline with history.
 
-diff --git a/pkgs/development/python-modules/ncclient/default.nix b/pkgs/development/python-modules/ncclient/default.nix
-index 2e352be412c1..010e2a5bae3f 100644
---- a/pkgs/development/python-modules/ncclient/default.nix
-+++ b/pkgs/development/python-modules/ncclient/default.nix
-@@ -1,34 +1,34 @@
- { lib
- , buildPythonPackage
--, fetchPypi
-+, fetchFromGitHub
- , paramiko
- , selectors2
- , lxml
--, nose
--, rednose
-+, pytestCheckHook
- }:
- 
- buildPythonPackage rec {
-   pname = "ncclient";
--  version = "0.6.10";
-+  version = "0.6.12";
- 
--  src = fetchPypi {
--    inherit pname version;
--    sha256 = "67b1eba5a6c7c6075746d8c33d4e8f4ded17604034c1fcd1c78996ef52bf66ff";
-+  src = fetchFromGitHub {
-+    owner = pname;
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1sjvqaxb54nmqljiw5bg1423msa9rg015wiix9fsm6djk3wpklmk";
-   };
- 
--  checkInputs = [ nose rednose ];
--
-   propagatedBuildInputs = [
--    paramiko lxml selectors2
-+    paramiko
-+    lxml
-+    selectors2
-   ];
- 
--  checkPhase = ''
--    nosetests test --rednose --verbosity=3 --with-coverage --cover-package ncclient
--  '';
-+  checkInputs = [
-+    pytestCheckHook
-+  ];
- 
--  #Unfortunately the test hangs at te end
--  doCheck = false;
-+  pythonImportsCheck = [ "ncclient" ];
- 
-   meta = with lib; {
-     homepage = "https://github.com/ncclient/ncclient";
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127763
+base-commit: a95eebd1cd1e06b7862ac1a99d9054eab94b97f7
