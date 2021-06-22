@@ -1,15 +1,23 @@
-From: "primeos" <primeos@users.noreply.github.com>
+From: "jonringer" <jonringer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-21.05] signal-desktop: 5.5.0 -> 5.6.1
-Date: Tue, 22 Jun 2021 23:24:30 +0000
-Message-ID: <127845.merged.1624404270@nixpkgs.nixlore.dev>
-In-Reply-To: <127845@nixpkgs.nixlore.dev>
-References: <127845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avocode: 4.14.1 -> 4.14.3
+Date: Tue, 22 Jun 2021 23:57:18 +0000
+Message-ID: <127556.r690089960@nixpkgs.nixlore.dev>
+In-Reply-To: <127556@nixpkgs.nixlore.dev>
+References: <127556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127845
-X-GitHub-Login: primeos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127556#pullrequestreview-690089960
+X-GitHub-Login: jonringer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 015d169c3f2771c39e7b16283d7ce868abcce9a6.
+Approved.
+
+LGTM
+
+Result of nixpkgs-review pr 127556 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
+
+- avocode
+
+Reviewed-by: jonringer <jonringer@users.noreply.github.com>
