@@ -1,45 +1,37 @@
-From: "Mario Rodas" <marsam@users.noreply.github.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] entr: fix segfault on darwin
-Date: Tue, 22 Jun 2021 01:00:07 +0000
-Message-ID: <127733.patch.23e36778a13c@nixpkgs.nixlore.dev>
-In-Reply-To: <127733@nixpkgs.nixlore.dev>
-References: <127733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-21.05] nginxModules.rtmp: 1.2.1 -> 1.2.2
+Date: Tue, 22 Jun 2021 01:01:42 +0000
+Message-ID: <127730.c865443782@nixpkgs.nixlore.dev>
+In-Reply-To: <127730@nixpkgs.nixlore.dev>
+References: <127730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127733/commits/23e36778a13ca70c16535fbbd47590ec4205178d
-X-GitHub-Login: marsam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127730#issuecomment-865443782
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/entr/default.nix | 12 +++++++++++-
- 1 file changed, 11 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 127730` at 8cdb09ee run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/misc/entr/default.nix b/pkgs/tools/misc/entr/default.nix
-index dd5d960085b1..abfd12523db9 100644
---- a/pkgs/tools/misc/entr/default.nix
-+++ b/pkgs/tools/misc/entr/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, coreutils, ncurses }:
-+{ lib, stdenv, fetchurl, coreutils, ncurses, fetchpatch }:
- 
- stdenv.mkDerivation rec {
-   pname = "entr";
-@@ -9,6 +9,16 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-4lak0vvkb2EyRggzukR+ZdfzW6nQsmXnxBUDl8xEBaI=";
-   };
- 
-+  patches = lib.optionals stdenv.isDarwin [
-+    # Fix v4.9 segfault on Darwin. remove with the next update
-+    # https://github.com/eradman/entr/issues/74
-+    (fetchpatch {
-+      url = "https://github.com/eradman/entr/commit/468d77d45925abba826bb1dcda01487dbe37eb33.patch";
-+      sha256 = "17kkcrsnac0pb930sf2kix71h4c7krzsrvz8pskx0vm39n1c9xfi";
-+      includes = [ "entr.c" ];
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace Makefile.bsd --replace /bin/echo echo
-     substituteInPlace entr.c --replace /bin/cat ${coreutils}/bin/cat
+  6 packages built successfully:
+
+- devpi-client
+- devpi-server
+- nginx (nginxStable)
+- nginxQuic
+- nginxShibboleth
+- tengine
+
+--------
+
+Result of `nixpkgs-review pr 127730` at 8cdb09ee run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built successfully:
+
+- devpi-client
+- devpi-server
+- nginx (nginxStable)
+- nginxQuic
+- nginxShibboleth
+- tengine
