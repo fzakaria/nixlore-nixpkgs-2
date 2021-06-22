@@ -1,36 +1,98 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/38] setup.sh: use [[ for combined conditionals
-Date: Tue, 22 Jun 2021 01:33:14 +0000
-Message-ID: <127736.patch.ebf3f629a7aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/38] setup.sh: remove bash empty array old hack
+Date: Tue, 22 Jun 2021 01:33:15 +0000
+Message-ID: <127736.patch.d685a680e74a@nixpkgs.nixlore.dev>
 In-Reply-To: <127736@nixpkgs.nixlore.dev>
 References: <127736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736/commits/ebf3f629a7aa8c052ca0381f395578f5c47e493a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736/commits/d685a680e74a65354d0700410877bfb350b2dca6
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/setup.sh | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/stdenv/generic/setup.sh | 30 +++++++++++++++---------------
+ 1 file changed, 15 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index fadf181e9e52..973ac7fae247 100644
+index 973ac7fae247..aa102149b85d 100644
 --- a/pkgs/stdenv/generic/setup.sh
 +++ b/pkgs/stdenv/generic/setup.sh
-@@ -651,11 +651,11 @@ export NIX_BUILD_CORES
+@@ -558,12 +558,12 @@ _addToEnv() {
+                 #
+                 # TODO(@Ericson2314): Don't special-case native compilation
+                 for pkg in \
+-                    ${pkgsBuildBuild+"${pkgsBuildBuild[@]}"} \
+-                    ${pkgsBuildHost+"${pkgsBuildHost[@]}"} \
+-                    ${pkgsBuildTarget+"${pkgsBuildTarget[@]}"} \
+-                    ${pkgsHostHost+"${pkgsHostHost[@]}"} \
+-                    ${pkgsHostTarget+"${pkgsHostTarget[@]}"} \
+-                    ${pkgsTargetTarget+"${pkgsTargetTarget[@]}"}
++                    "${pkgsBuildBuild[@]}" \
++                    "${pkgsBuildHost[@]}" \
++                    "${pkgsBuildTarget[@]}" \
++                    "${pkgsHostHost[@]}" \
++                    "${pkgsHostTarget[@]}" \
++                    "${pkgsTargetTarget[@]}"
+                 do
+                     if [[ "$visitedPkgs" = *"$pkg"* ]]; then
+                         continue
+@@ -1008,7 +1008,7 @@ configurePhase() {
+         IFS=" " read -r -a configureFlagsTemp <<< "$configureFlags"
+         local -a flagsArray=(
+             "${configureFlagsTemp[@]}"
+-            ${configureFlagsArray+"${configureFlagsArray[@]}"}
++            "${configureFlagsArray[@]}"
+         )
+         echoCmd 'configure flags' "${flagsArray[@]}"
+         # shellcheck disable=SC2086
+@@ -1039,9 +1039,9 @@ buildPhase() {
+             ${enableParallelBuilding:+-j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES}}
+             SHELL="$SHELL"
+             "${makeFlagsTemp[@]}"
+-            ${makeFlagsArray+"${makeFlagsArray[@]}"}
++            "${makeFlagsArray[@]}"
+             "${buildFlagsTemp[@]}"
+-            ${buildFlagsArray+"${buildFlagsArray[@]}"}
++            "${buildFlagsArray[@]}"
+         )
  
- # Prevent SSL libraries from using certificates in /etc/ssl, unless set explicitly.
- # Leave it in impure shells for convenience.
--if [ -z "${NIX_SSL_CERT_FILE:-}" ] && [ "${IN_NIX_SHELL:-}" != "impure" ]; then
-+if [[ -z "${NIX_SSL_CERT_FILE:-}" && "${IN_NIX_SHELL:-}" != "impure" ]]; then
-   export NIX_SSL_CERT_FILE=/no-cert-file.crt
- fi
- # Another variant left for compatibility.
--if [ -z "${SSL_CERT_FILE:-}" ] && [ "${IN_NIX_SHELL:-}" != "impure" ]; then
-+if [[ -z "${SSL_CERT_FILE:-}" && "${IN_NIX_SHELL:-}" != "impure" ]]; then
-   export SSL_CERT_FILE=/no-cert-file.crt
- fi
+         echoCmd 'build flags' "${flagsArray[@]}"
+@@ -1081,9 +1081,9 @@ checkPhase() {
+             ${enableParallelChecking:+-j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES}}
+             SHELL="$SHELL"
+             "${makeFlagsTemp[@]}"
+-            ${makeFlagsArray+"${makeFlagsArray[@]}"}
++            "${makeFlagsArray[@]}"
+             "${checkFlagsTemp[@]}"
+-            ${checkFlagsArray+"${checkFlagsArray[@]}"}
++            "${checkFlagsArray[@]}"
+             "${checkTargetTemp[@]}"
+         )
+ 
+@@ -1111,9 +1111,9 @@ installPhase() {
+     local -a flagsArray=(
+         SHELL="$SHELL"
+         "${makeFlagsTemp[@]}"
+-        ${makeFlagsArray+"${makeFlagsArray[@]}"}
++        "${makeFlagsArray[@]}"
+         "${installFlagsTemp[@]}"
+-        ${installFlagsArray+"${installFlagsArray[@]}"}
++        "${installFlagsArray[@]}"
+         "${installTargetsTemp[@]}"
+     )
+ 
+@@ -1227,9 +1227,9 @@ installCheckPhase() {
+             ${enableParallelChecking:+-j${NIX_BUILD_CORES} -l${NIX_BUILD_CORES}}
+             SHELL="$SHELL"
+             "${makeFlagsTemp[@]}"
+-            ${makeFlagsArray+"${makeFlagsArray[@]}"}
++            "${makeFlagsArray[@]}"
+             "${installCheckFlagsTemp[@]}"
+-            ${installCheckFlagsArray+"${installCheckFlagsArray[@]}"}
++            "${installCheckFlagsArray[@]}"
+             "${installCheckTargetTemp[@]}"
+         )
  
