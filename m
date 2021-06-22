@@ -1,33 +1,30 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Remove myself from oed maintainers list
-Date: Tue, 22 Jun 2021 01:55:35 +0000
-Message-ID: <127740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Remove myself from oed maintainers list
+Date: Tue, 22 Jun 2021 01:55:36 +0000
+Message-ID: <127740.patch.1eb89089af01@nixpkgs.nixlore.dev>
+In-Reply-To: <127740@nixpkgs.nixlore.dev>
+References: <127740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127740/commits/1eb89089af01ec9c6b639d36d8ee2c5329430441
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127740
-base-commit: 09ee9f4c72d8b564bd6f3e26f1911404883a6a61
+ pkgs/applications/editors/oed/default.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/applications/editors/oed/default.nix b/pkgs/applications/editors/oed/default.nix
+index 1039bfc4aa74..2281ca8c08b3 100644
+--- a/pkgs/applications/editors/oed/default.nix
++++ b/pkgs/applications/editors/oed/default.nix
+@@ -18,7 +18,6 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/ibara/oed";
+     description = "Portable ed editor from OpenBSD";
+     license = with licenses; [ bsd2 ];
+-    maintainers = with maintainers; [ AndersonTorres ];
+     platforms = platforms.unix;
+   };
+ }
