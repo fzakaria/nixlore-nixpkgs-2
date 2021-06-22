@@ -1,53 +1,35 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] snakemake: 6.0.5 -> 6.5.0
-Date: Tue, 22 Jun 2021 21:20:05 +0000
-Message-ID: <127829.patch.e3678ae8a6c0@nixpkgs.nixlore.dev>
-In-Reply-To: <127829@nixpkgs.nixlore.dev>
-References: <127829@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fuse-overlayfs: 1.5.0 -> 1.6
+Date: Tue, 22 Jun 2021 21:21:02 +0000
+Message-ID: <127830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127829/commits/e3678ae8a6c08e1c2b39cfccfa521ffb0e23087d
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127830
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/snakemake/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+https://github.com/containers/fuse-overlayfs/releases/tag/v1.6
 
-diff --git a/pkgs/applications/science/misc/snakemake/default.nix b/pkgs/applications/science/misc/snakemake/default.nix
-index 0818ca79622f..8919f85e44d9 100644
---- a/pkgs/applications/science/misc/snakemake/default.nix
-+++ b/pkgs/applications/science/misc/snakemake/default.nix
-@@ -2,11 +2,12 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "snakemake";
--  version = "6.0.5";
-+  version = "6.5.0";
- 
-   propagatedBuildInputs = with python3Packages; [
-     appdirs
-     ConfigArgParse
-+    connection-pool
-     datrie
-     docutils
-     filelock
-@@ -19,13 +20,15 @@ python3Packages.buildPythonApplication rec {
-     ratelimiter
-     requests
-     smart-open
-+    stopit
-+    tabulate
-     toposort
-     wrapt
-   ];
- 
-   src = python3Packages.fetchPypi {
-     inherit pname version;
--    sha256 = "9441169034cce46086a8b45486d75175db645b932e766d28fed312ec837792d3";
-+    sha256 = "b166ec74537e02553fcaf0ddcffc32dfdb9dcaa1260af297a56eded6a179b2ee";
-   };
- 
-   doCheck = false; # Tests depend on Google Cloud credentials at ${HOME}/gcloud-service-key.json
+###### Motivation for this change
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127830
+base-commit: b51d8262d556ca3bfdc9ac443e0135133285a99f
