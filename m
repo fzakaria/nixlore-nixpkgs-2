@@ -1,42 +1,36 @@
-From: "Yureka" <yuka@yuka.dev>
+From: "eraserhd" <eraserhd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/gitlab: require at least postgresql 12
-Date: Tue, 22 Jun 2021 19:39:03 +0000
-Message-ID: <127824.patch.2297eb35e5b9@nixpkgs.nixlore.dev>
-In-Reply-To: <127824@nixpkgs.nixlore.dev>
-References: <127824@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] weechat: fix build on darwin
+Date: Tue, 22 Jun 2021 20:02:40 +0000
+Message-ID: <127825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127824/commits/2297eb35e5b92f657b85dfe4ee535e2323e360c1
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127825
+X-GitHub-Login: eraserhd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/gitlab.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
-index b4fc4bf4b2cc..d5b328afc6cf 100644
---- a/nixos/modules/services/misc/gitlab.nix
-+++ b/nixos/modules/services/misc/gitlab.nix
-@@ -10,7 +10,7 @@ let
-   postgresqlPackage = if config.services.postgresql.enable then
-                         config.services.postgresql.package
-                       else
--                        pkgs.postgresql;
-+                        pkgs.postgresql_12;
- 
-   gitlabSocket = "${cfg.statePath}/tmp/sockets/gitlab.socket";
-   gitalySocket = "${cfg.statePath}/tmp/sockets/gitaly.socket";
-@@ -841,6 +841,10 @@ in {
-         assertion = cfg.secrets.jwsFile != null;
-         message = "services.gitlab.secrets.jwsFile must be set!";
-       }
-+      {
-+        assertion = versionAtLeast postgresqlPackage.version "12.0.0";
-+        message = "PostgreSQL >=12 is required to run GitLab 14.";
-+      }
-     ];
- 
-     environment.systemPackages = [ pkgs.git gitlab-rake gitlab-rails cfg.packages.gitlab-shell ];
+###### Motivation for this change
+
+Darwin fails with a missing prototype for `mkdtemp()`.  This is a regression in weechat discussed in weechat/weechat#1662, and fixed in https://github.com/weechat/weechat/commit/0b7e4977bef763993e361c23db0f52117b799949 .
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127825
+base-commit: 160831a5a8bfb0b204770272e89188e1b1921ae5
