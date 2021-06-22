@@ -1,36 +1,33 @@
-From: "Karl Hallsby" <karl@hallsby.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octavePackages/windows: 1.5.0 -> 1.6.1
-Date: Tue, 22 Jun 2021 05:14:14 +0000
-Message-ID: <127755.patch.89f5a0aeb2c9@nixpkgs.nixlore.dev>
-In-Reply-To: <127755@nixpkgs.nixlore.dev>
-References: <127755@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] octavePackages.matgeom: 1.2.2 -> 1.2.3
+Date: Tue, 22 Jun 2021 05:14:33 +0000
+Message-ID: <127756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127755/commits/89f5a0aeb2c950301df00c908634c10f761ed9ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127756
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/octave-modules/windows/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/octave-modules/windows/default.nix b/pkgs/development/octave-modules/windows/default.nix
-index 274ba1e3b7dd..bed63aef9263 100644
---- a/pkgs/development/octave-modules/windows/default.nix
-+++ b/pkgs/development/octave-modules/windows/default.nix
-@@ -5,11 +5,11 @@
- 
- buildOctavePackage rec {
-   pname = "windows";
--  version = "1.5.0";
-+  version = "1.6.1";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
--    sha256 = "05bsf3q816b9vwgmjdm761ybhmk8raq6dzxqvd11brma0granx3a";
-+    sha256 = "110dh6jz088c4fxp9gw79kfib0dl7r3rkcavxx4xpk7bjl2l3xb6";
-   };
- 
-   meta = with lib; {
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127756
+base-commit: b1da480910cfd8870cdc0896b3a422c513be05c1
