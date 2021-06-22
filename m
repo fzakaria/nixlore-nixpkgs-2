@@ -1,27 +1,17 @@
 From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: openmpi: build fails on aarch64-darwin
-Date: Tue, 22 Jun 2021 01:23:56 +0000
-Message-ID: <127608.c865451388@nixpkgs.nixlore.dev>
-In-Reply-To: <127608@nixpkgs.nixlore.dev>
-References: <127608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openmpi: make fortran support optional, disable fortran on aarch64-darwin
+Date: Tue, 22 Jun 2021 01:25:37 +0000
+Message-ID: <127694.c865451888@nixpkgs.nixlore.dev>
+In-Reply-To: <127694@nixpkgs.nixlore.dev>
+References: <127694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127608#issuecomment-865451388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127694#issuecomment-865451888
 X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To reproduce:
-```sh
-nix-shell -p gfortran
-cat <<EOF > foo.f90
-program fsize
-   external size
-   CHARACTER :: x(2)
-   call size(x(1),x(2))
-end program
-EOF
-gfortran   foo.f90 foo.o -o foo
-```
-I wonder if the gcc maintainers can offer any insight? @synthetica, @vcunat, @ericson2314
+>  Is there no option to rather fix gortran on aarch64-darwin? That would be a more natural first step. Lot's of packages need will need the Fortran support.
+
+I've pinged the GCC derivation maintainers on the related issue.
