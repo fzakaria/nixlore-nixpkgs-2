@@ -1,35 +1,74 @@
 From: "TredwellGit" <tredwell@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] linux/hardened/patches/5.4: 5.4.126-hardened1 -> 5.4.127-hardened1
-Date: Tue, 22 Jun 2021 08:42:10 +0000
-Message-ID: <127772.patch.1f180eafdb44@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] linux: fix regression in bridge VLAN configuration
+Date: Tue, 22 Jun 2021 08:42:11 +0000
+Message-ID: <127772.patch.220b8ca902cb@nixpkgs.nixlore.dev>
 In-Reply-To: <127772@nixpkgs.nixlore.dev>
 References: <127772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127772/commits/1f180eafdb44a811202e4499080a3846a392d721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127772/commits/220b8ca902cb245f89cbba4dc9d76453c466d7e1
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit df60fdef552ef8a1aaaf3b63a0e7941165a2e893)
+(cherry picked from commit 24a08441d52480cf3332a100e24fdf9b83a8351a)
 ---
- pkgs/os-specific/linux/kernel/hardened/patches.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/patches.nix | 9 +++++++++
+ pkgs/top-level/all-packages.nix           | 4 ++++
+ 2 files changed, 13 insertions(+)
 
-diff --git a/pkgs/os-specific/linux/kernel/hardened/patches.json b/pkgs/os-specific/linux/kernel/hardened/patches.json
-index 29a3d790d869..3d3ddfc3310c 100644
---- a/pkgs/os-specific/linux/kernel/hardened/patches.json
-+++ b/pkgs/os-specific/linux/kernel/hardened/patches.json
-@@ -25,8 +25,8 @@
-     },
-     "5.4": {
-         "extra": "-hardened1",
--        "name": "linux-hardened-5.4.126-hardened1.patch",
--        "sha256": "05bjry8390iy01nfvkp12x78brgndwm5rsqhnl7yp6vwgdi0fyj1",
--        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.126-hardened1/linux-hardened-5.4.126-hardened1.patch"
-+        "name": "linux-hardened-5.4.127-hardened1.patch",
-+        "sha256": "1qsz5cnm0ny138pbd9f7j5avvz69g51db7dgr1q4farrjml3nshy",
-+        "url": "https://github.com/anthraxx/linux-hardened/releases/download/5.4.127-hardened1/linux-hardened-5.4.127-hardened1.patch"
-     }
+diff --git a/pkgs/os-specific/linux/kernel/patches.nix b/pkgs/os-specific/linux/kernel/patches.nix
+index f41cedca0f69..48dd9b38d9b1 100644
+--- a/pkgs/os-specific/linux/kernel/patches.nix
++++ b/pkgs/os-specific/linux/kernel/patches.nix
+@@ -102,4 +102,13 @@
+     name = "mac_nvme_t2";
+     patch = ./mac-nvme-t2.patch;
+   };
++
++  rtnetlink_fix_regression_in_bridge_vlan_configuration = rec {
++    name = "rtnetlink_fix_regression_in_bridge_vlan_configuration";
++    patch = fetchpatch {
++      name = name + ".patch";
++      url = "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/patch/?id=d2e381c4963663bca6f30c3b996fa4dbafe8fcb5";
++      sha256 = "0ragdi13yh5ypp9x49vrdjqx8ddh7sq7i1qjp8fyrbk3n0jdaac3";
++    };
++  };
  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index db116204e9e9..417c2e0faf88 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20381,6 +20381,7 @@ in
+       kernelPatches.bridge_stp_helper
+       kernelPatches.request_key_helper
+       kernelPatches.rtl8761b_support
++      kernelPatches.rtnetlink_fix_regression_in_bridge_vlan_configuration
+     ];
+   };
+ 
+@@ -20395,6 +20396,7 @@ in
+     kernelPatches = [
+       kernelPatches.bridge_stp_helper
+       kernelPatches.request_key_helper
++      kernelPatches.rtnetlink_fix_regression_in_bridge_vlan_configuration
+     ];
+   };
+ 
+@@ -20402,6 +20404,7 @@ in
+     kernelPatches = [
+       kernelPatches.bridge_stp_helper
+       kernelPatches.request_key_helper
++      kernelPatches.rtnetlink_fix_regression_in_bridge_vlan_configuration
+     ];
+   };
+ 
+@@ -20461,6 +20464,7 @@ in
+     kernelPatches = [
+       kernelPatches.bridge_stp_helper
+       kernelPatches.request_key_helper
++      kernelPatches.rtnetlink_fix_regression_in_bridge_vlan_configuration
+     ];
+   };
+ 
