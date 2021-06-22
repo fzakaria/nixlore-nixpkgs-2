@@ -1,24 +1,27 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: add section on sshfs file systems
-Date: Tue, 22 Jun 2021 14:20:01 +0000
-Message-ID: <127783.rc656269586@nixpkgs.nixlore.dev>
-In-Reply-To: <127783.rc656202019@nixpkgs.nixlore.dev>
-References: <127783@nixpkgs.nixlore.dev> <127783.rc656202019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elfcat: init at 0.1.3
+Date: Tue, 22 Jun 2021 14:22:03 +0000
+Message-ID: <127802.rc656271406@nixpkgs.nixlore.dev>
+In-Reply-To: <127802.rc656260581@nixpkgs.nixlore.dev>
+References: <127802@nixpkgs.nixlore.dev> <127802.rc656260581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127783#discussion_r656269586
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127802#discussion_r656271406
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/configuration/sshfs-file-systems.section.md b/nixos/doc/manual/configuration/sshfs-file-systems.section.md
-> @@ -0,0 +1,111 @@
-> +# SSHFS File Systems {#sec-sshfs-file-systems}
+> diff --git a/pkgs/tools/misc/elfcat/default.nix b/pkgs/tools/misc/elfcat/default.nix
+> @@ -0,0 +1,22 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "ruslashev";
+> +    repo = pname;
+> +    rev = version;
+> +    sha256 = "sha256-s56FyRoD2IhgdwEV63jMaB265CodHUlvmrWzmXAmonY=";
+> +  };
 > +
-> +[SSHFS](sshfs) is a [FUSE](fuse) filesystem that allows easy access to
-> +directories on a remote machine using the SSH File Transfer Protocol (SFTP).
-> +It means that if you have SSH access to a machine, no additional setup is
-> +needed to mount a directory.
+> +  cargoLock.lockFile = "${src}/Cargo.lock";
 
-Done.
+Well I tried, doesn't work here apparently :P
