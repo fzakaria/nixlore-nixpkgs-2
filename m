@@ -1,32 +1,31 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/38] setup.sh: shellcheck disable=SC2034
-Date: Tue, 22 Jun 2021 01:33:03 +0000
-Message-ID: <127736.patch.836bf490918f@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/38] move-docs.sh: shellcheck 2166 https://github.com/koalaman/shellcheck/wiki/SC2166
+Date: Tue, 22 Jun 2021 01:33:04 +0000
+Message-ID: <127736.patch.f8d38a63cb90@nixpkgs.nixlore.dev>
 In-Reply-To: <127736@nixpkgs.nixlore.dev>
 References: <127736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736/commits/836bf490918f7219e48f3a1bb58a93d15cf92388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736/commits/f8d38a63cb908d911aee5f5e4e49f3d02e668901
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/koalaman/shellcheck/wiki/SC2034
 ---
- pkgs/stdenv/generic/setup.sh | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/build-support/setup-hooks/move-docs.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index dcacd8b462a8..b0a6ae504e37 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -1184,6 +1184,8 @@ fixupPhase() {
-         mkdir -p "${!outputDev}/nix-support"
-         local hook
-         for hook in $setupHooks; do
-+            # content is being assigned to in the following lines
-+            # shellcheck disable=SC2034
-             local content
-             consumeEntire content < "$hook"
-             substituteAllStream content "file '$hook'" >> "${!outputDev}/nix-support/setup-hook"
+diff --git a/pkgs/build-support/setup-hooks/move-docs.sh b/pkgs/build-support/setup-hooks/move-docs.sh
+index ef31dcdce274..379882ec767c 100644
+--- a/pkgs/build-support/setup-hooks/move-docs.sh
++++ b/pkgs/build-support/setup-hooks/move-docs.sh
+@@ -6,7 +6,7 @@ preFixupHooks+=(_moveToShare)
+ 
+ _moveToShare() {
+     forceShare=${forceShare:=man doc info}
+-    if [ -z "$forceShare" -o -z "$out" ]; then return; fi
++    if [ -z "$forceShare" ] || [ -z "$out" ]; then return; fi
+ 
+     for d in $forceShare; do
+         if [ -d "$out/$d" ]; then
