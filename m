@@ -1,15 +1,43 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] soundtracker: 1.0.1 -> 1.0.2.1
-Date: Tue, 22 Jun 2021 00:12:46 +0000
-Message-ID: <127251.c865428310@nixpkgs.nixlore.dev>
-In-Reply-To: <127251@nixpkgs.nixlore.dev>
-References: <127251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Staging next
+Date: Tue, 22 Jun 2021 00:14:42 +0000
+Message-ID: <127151.c865429014@nixpkgs.nixlore.dev>
+In-Reply-To: <127151@nixpkgs.nixlore.dev>
+References: <127151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127251#issuecomment-865428310
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127151#issuecomment-865429014
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build soundtracker
+Looks like gcc-unwrapped.x86_64-darwin ran out of disk space https://hydra.nixos.org/build/145529201
+```
+finding garbage collector roots...
+deleting garbage...
+deleting unused links...
+waiting for the big garbage collector lock...
+finding garbage collector roots...
+deleting garbage...
+deleting unused links...
+waiting for the big garbage collector lock...
+finding garbage collector roots...
+deleting garbage...
+deleting unused links...
+waiting for the big garbage collector lock...
+../../gcc-10.3.0/gcc/config/i386/sync.md:3388:1: fatal error: error writing to /private/tmp/nix-build-gcc-10.3.0.drv-0/ccjTDdpi.s: No space left on device
+compilation terminated.
+make[3]: *** [Makefile:1117: insn-emit.o] Error 1
+make[3]: Leaving directory '/private/tmp/nix-build-gcc-10.3.0.drv-0/build/gcc'
+make[2]: *** [Makefile:4848: all-stage3-gcc] Error 2
+make[2]: Leaving directory '/private/tmp/nix-build-gcc-10.3.0.drv-0/build'
+make[1]: *** [Makefile:21574: stage3-bubble] Error 2
+make[1]: Leaving directory '/private/tmp/nix-build-gcc-10.3.0.drv-0/build'
+make: *** [Makefile:21638: bootstrap] Error 2
+finding garbage collector roots...
+deleting garbage...
+deleting unused links...
+builder for '/nix/store/b1zipkwshrdij0w92sqdr9k3kjpzidkn-gcc-10.3.0.drv' failed with exit code 2
+```
+I assume it simply needs a restart, because it builds for me locally
