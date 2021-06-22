@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ansible_2_10: 2.10.9 -> 2.10.11; ansible_2_9: 2.9.21 -> 2.9.23
-Date: Tue, 22 Jun 2021 22:51:22 +0000
-Message-ID: <127843.merged.1624402282@nixpkgs.nixlore.dev>
-In-Reply-To: <127843@nixpkgs.nixlore.dev>
-References: <127843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop: 5.5.0 -> 5.6.1
+Date: Tue, 22 Jun 2021 22:51:29 +0000
+Message-ID: <127840.merged.1624402289@nixpkgs.nixlore.dev>
+In-Reply-To: <127840@nixpkgs.nixlore.dev>
+References: <127840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127843
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127840
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-21.05 as 3119030bdcef3faf9c7f14c79e71b7b2712c06ac.
+Merged into master as 3331ed5d1ac5048ec0945a41719f65fbd7876434.
