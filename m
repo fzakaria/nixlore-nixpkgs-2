@@ -1,17 +1,52 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "tomcur" <tomcur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [21.05] gnomeExtensions: normalize pnames
-Date: Tue, 22 Jun 2021 11:57:32 +0000
-Message-ID: <127499.c865920339@nixpkgs.nixlore.dev>
-In-Reply-To: <127499@nixpkgs.nixlore.dev>
-References: <127499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neovide: 0b976c3 -> 4159c47f
+Date: Tue, 22 Jun 2021 12:29:15 +0000
+Message-ID: <127506.c865941324@nixpkgs.nixlore.dev>
+In-Reply-To: <127506@nixpkgs.nixlore.dev>
+References: <127506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127499#issuecomment-865920339
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127506#issuecomment-865941324
+X-GitHub-Login: tomcur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't see any problems with 6613a30c5e3ee59753181512b4bedd4121569925 on https://hydra.nixos.org/jobset/nixos/release-21.05/evals. In fact it has +14 new succeeding builds. And on https://status.nixos.org/ it seems 6613a30c5e3ee59753181512b4bedd4121569925 is the last _succeeding_ build.
+With this patch applied to this PR, the latest Neovide commit (https://github.com/Kethku/neovide/commit/4159c47ff4f30073b92b9d63fc6ab70e07b74b6d) works on my machine.
 
-I'm currently looking at https://github.com/NixOS/nixpkgs/commit/571d540abf447f97b9b4db4a1e0665ec0a4dc06f to see how to reproduce the issue.
+```patch
+--- a/default.nix	2021-06-22 13:22:11.259429723 +0100
++++ b/default.nix	2021-06-22 13:23:29.360111759 +0100
+@@ -15,6 +15,7 @@
+ , llvmPackages
+ , makeFontsConf
+ , libglvnd
++, libxkbcommon
+ , xorg
+ }:
+ rustPlatform.buildRustPackage rec {
+@@ -24,11 +25,11 @@
+   src = fetchFromGitHub {
+     owner = "Kethku";
+     repo = "neovide";
+-    rev = "599dc5887d8799ae8971259bc3bdbaa7b6e2ef45";
+-    sha256 = "sha256-mwIJ9kI0N6W/3km8H6TdDfSO3TdLg+A/5DSxejRg3i8=";
++    rev = "4159c47ff4f30073b92b9d63fc6ab70e07b74b6d";
++    sha256 = "sha256-XwirJGXMGxc/NkpSeHBUc16ppvJ+H4ECnrOVu030Qfg=";
+   };
+
+-  cargoSha256 = "sha256-Fg2cDwjW6Ex5uUZ8226kgNd/6EoeJddp/rULqH70NRs=";
++  cargoSha256 = "sha256-w9xpNvdUZEOUeM+nTY7RjaVTYC9AahEMt5Igq37N7Bo=";
+
+   SKIA_SOURCE_DIR =
+     let
+@@ -85,7 +86,7 @@
+
+   postFixup = ''
+       wrapProgram $out/bin/neovide \
+-        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libglvnd xorg.libXcursor xorg.libXext xorg.libXrandr xorg.libXi ]}
++        --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libglvnd libxkbcommon xorg.libXcursor xorg.libXext xorg.libXrandr xorg.libXi ]}
+     '';
+
+   postInstall = ''
+```
