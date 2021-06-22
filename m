@@ -1,37 +1,68 @@
-From: "moni-dz" <moni-dz@users.noreply.github.com>
+From: "fortuneteller2k" <lythe1107@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [21.05] linux_xanmod: 5.12.5 -> 5.12.12
-Date: Tue, 22 Jun 2021 12:13:10 +0000
-Message-ID: <127789@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linux_xanmod: 5.12.5 -> 5.12.12
+Date: Tue, 22 Jun 2021 12:13:11 +0000
+Message-ID: <127789.patch.6fb054dda077@nixpkgs.nixlore.dev>
+In-Reply-To: <127789@nixpkgs.nixlore.dev>
+References: <127789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127789
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127789/commits/6fb054dda07783fc43eecdb303940e7803a1e15c
 X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 4fa80ae13ab707bd11074cf18d6203f15d65f613)
-
-https://github.com/NixOS/nixpkgs/pull/127772#issuecomment-865917325
-
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127789
-base-commit: f5d1823254d5e85014072b6b0dcf9e27ece941ff
+ .../os-specific/linux/kernel/linux-xanmod.nix | 37 +++++++++----------
+ 1 file changed, 17 insertions(+), 20 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/linux-xanmod.nix b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
+index eecdc09ca201..4d6ff1ce76b2 100644
+--- a/pkgs/os-specific/linux/kernel/linux-xanmod.nix
++++ b/pkgs/os-specific/linux/kernel/linux-xanmod.nix
+@@ -1,27 +1,24 @@
+ { lib, stdenv, buildLinux, fetchFromGitHub, ... } @ args:
+ 
+ let
+-  version = "5.12.5";
++  version = "5.12.12";
+   suffix = "xanmod1-cacule";
+ in
+-  buildLinux (args // rec {
+-    modDirVersion = "${version}-${suffix}";
+-    inherit version;
++buildLinux (args // rec {
++  inherit version;
++  modDirVersion = "${version}-${suffix}";
+ 
+-    src = fetchFromGitHub {
+-      owner = "xanmod";
+-      repo = "linux";
+-      rev = modDirVersion;
+-      sha256 = "sha256-u9ebl2M8zrCNdangcUdk/78KwPCYV41PIB6YKTqCgIY=";
+-      extraPostFetch = ''
+-        rm $out/.config
+-      '';
+-    };
++  src = fetchFromGitHub {
++    owner = "xanmod";
++    repo = "linux";
++    rev = modDirVersion;
++    sha256 = "sha256-99gVqdYhnBx3MDTCCHbxsljmvi+DixHp19vtNwCRM/M=";
++  };
+ 
+-    extraMeta = {
+-      branch = "5.12-cacule";
+-      maintainers = with lib.maintainers; [ fortuneteller2k ];
+-      description = "Built with custom settings and new features built to provide a stable, responsive and smooth desktop experience";
+-      broken = stdenv.hostPlatform.isAarch64;
+-    };
+-  } // (args.argsOverride or { }))
++  extraMeta = {
++    branch = "5.12-cacule";
++    maintainers = with lib.maintainers; [ fortuneteller2k ];
++    description = "Built with custom settings and new features built to provide a stable, responsive and smooth desktop experience";
++    broken = stdenv.hostPlatform.isAarch64;
++  };
++} // (args.argsOverride or { }))
