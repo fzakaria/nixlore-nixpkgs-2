@@ -1,40 +1,34 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inter: 3.18 -> 3.19
-Date: Tue, 22 Jun 2021 01:34:20 +0000
-Message-ID: <127737.patch.765afa2d2c97@nixpkgs.nixlore.dev>
-In-Reply-To: <127737@nixpkgs.nixlore.dev>
-References: <127737@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant: 2021.6.5 -> 2021.6.6
+Date: Tue, 22 Jun 2021 01:36:25 +0000
+Message-ID: <127738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127737/commits/765afa2d2c9736c45dd03a672ea043b5e24effb7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127738
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/fonts/inter/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+https://github.com/home-assistant/core/releases/tag/2021.6.6
 
-diff --git a/pkgs/data/fonts/inter/default.nix b/pkgs/data/fonts/inter/default.nix
-index 00117840cd54..ca01acd0c54b 100644
---- a/pkgs/data/fonts/inter/default.nix
-+++ b/pkgs/data/fonts/inter/default.nix
-@@ -1,7 +1,7 @@
- { lib, fetchzip }:
- 
- let
--  version = "3.18";
-+  version = "3.19";
- in fetchzip {
-   name = "inter-${version}";
- 
-@@ -12,7 +12,7 @@ in fetchzip {
-     unzip -j $downloadedFile \*.otf -d $out/share/fonts/opentype
-   '';
- 
--  sha256 = "sha256-+wbN1vSS8v1Z1VIfDNeY9DB8Kr6v7UnFg37EPPAD7wI=";
-+  sha256 = "sha256-8p15thg3xyvCA/8dH2jGQoc54nzESFDyv5m47FgWrSI=";
- 
-   meta = with lib; {
-     homepage = "https://rsms.me/inter/";
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127738
+base-commit: 09ee9f4c72d8b564bd6f3e26f1911404883a6a61
