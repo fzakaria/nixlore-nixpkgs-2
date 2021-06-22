@@ -1,49 +1,54 @@
 From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/38] setup-hook.sh: use eval for dynamic variable export
-Date: Tue, 22 Jun 2021 01:33:20 +0000
-Message-ID: <127736.patch.d322ae5ac29f@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/38] multiple-outputs.sh: remove grep from combined conditional
+Date: Tue, 22 Jun 2021 01:33:21 +0000
+Message-ID: <127736.patch.62c1f338f41d@nixpkgs.nixlore.dev>
 In-Reply-To: <127736@nixpkgs.nixlore.dev>
 References: <127736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736/commits/d322ae5ac29fe3ec8c24e9d6c3b74776e98eb7b5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736/commits/62c1f338f41d8c61b2656d1c5d2e011643dff8a5
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/bintools-wrapper/setup-hook.sh | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../build-support/setup-hooks/multiple-outputs.sh | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/build-support/bintools-wrapper/setup-hook.sh b/pkgs/build-support/bintools-wrapper/setup-hook.sh
-index 7e9547b96c25..ba09d19b1f26 100644
---- a/pkgs/build-support/bintools-wrapper/setup-hook.sh
-+++ b/pkgs/build-support/bintools-wrapper/setup-hook.sh
-@@ -1,3 +1,4 @@
-+# shellcheck shell=bash
- # Binutils Wrapper hygiene
- #
- # See comments in cc-wrapper's setup hook. This works exactly the same way.
-@@ -14,7 +15,9 @@ bintoolsWrapper_addLDVars () {
-     getHostRoleEnvHook
+diff --git a/pkgs/build-support/setup-hooks/multiple-outputs.sh b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+index babcd7cdd6cd..91f056cc89bd 100644
+--- a/pkgs/build-support/setup-hooks/multiple-outputs.sh
++++ b/pkgs/build-support/setup-hooks/multiple-outputs.sh
+@@ -48,22 +48,25 @@ _overrideFirst outputInfo "info" "$outputBin"
  
-     if [[ -d "$1/lib64" && ! -L "$1/lib64" ]]; then
--        export NIX_LDFLAGS${role_post}+=" -L$1/lib64"
-+        varName=NIX_LDFLAGS${role_post}
-+        eval "$varName=\"${!varName:-} -L$1/lib64\""
-+        export "${varName?}"
-     fi
+ # Add standard flags to put files into the desired outputs.
+ _multioutConfig() {
+-    if [ "$outputs" = "out" ] || [ -z "${setOutputFlags-1}" ]; then return; fi;
++    if [[ "$outputs" = "out" || -z "${setOutputFlags-1}" ]]; then
++        return
++    fi
  
-     if [[ -d "$1/lib" ]]; then
-@@ -24,7 +27,9 @@ bintoolsWrapper_addLDVars () {
-         # directories and bloats the size of the environment variable space.
-         local -a glob=( $1/lib/lib* )
-         if [ "${#glob[*]}" -gt 0 ]; then
--            export NIX_LDFLAGS${role_post}+=" -L$1/lib"
-+            varName=NIX_LDFLAGS${role_post}
-+            eval "$varName=\"${!varName:-} -L$1/lib\""
-+            export "${varName?}"
+     # try to detect share/doc/${shareDocName}
+     # Note: sadly, $configureScript detection comes later in configurePhase,
+     #   and reordering would cause more trouble than worth.
+     if [ -z "$shareDocName" ]; then
+         local confScript="$configureScript"
+-        if [ -z "$confScript" ] && [ -x ./configure ]; then
++        if [[ -z "$confScript" && -x ./configure ]]; then
+             confScript=./configure
+         fi
+         if [ -f "$confScript" ]; then
+             local shareDocName="$(sed -n "s/^PACKAGE_TARNAME='\(.*\)'$/\1/p" < "$confScript")"
+-        fi
+-                                    # PACKAGE_TARNAME sometimes contains garbage.
+-        if [ -z "$shareDocName" ] || echo "$shareDocName" | grep -q '[^a-zA-Z0-9_-]'; then
+-            shareDocName="$(echo "$name" | sed 's/-[^a-zA-Z].*//')"
++            # PACKAGE_TARNAME sometimes contains garbage.
++            # verify that shareDocName contains only valid characters
++            if ! [[ $shareDocName =~ ^[a-zA-Z0f9_-]+$ ]]; then
++                shareDocName="$(echo "$name" | sed 's/-[^a-zA-Z].*//')"
++            fi
          fi
      fi
- }
+ 
