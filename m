@@ -1,15 +1,15 @@
-From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
+From: "Sohalt" <Sohalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/tor: services.tor.torsocks.server not honored
-Date: Tue, 22 Jun 2021 08:31:30 +0000
-Message-ID: <94236.c865724716@nixpkgs.nixlore.dev>
-In-Reply-To: <94236@nixpkgs.nixlore.dev>
-References: <94236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] spacenav: init package and module
+Date: Tue, 22 Jun 2021 16:17:45 +0000
+Message-ID: <94234.closed.1624378665@nixpkgs.nixlore.dev>
+In-Reply-To: <94234@nixpkgs.nixlore.dev>
+References: <94234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/94236#issuecomment-865724716
-X-GitHub-Login: bbjubjub2494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/94234
+X-GitHub-Login: Sohalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The issue is still present and relevant to me.
+Closed without merging.
