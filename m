@@ -1,36 +1,33 @@
-From: "Karl Hallsby" <karl@hallsby.com>
+From: "ravenjoad" <ravenjoad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] octavePackages/communications: 1.2.2 -> 1.2.3
-Date: Tue, 22 Jun 2021 04:45:17 +0000
-Message-ID: <127747.patch.ab799420cc38@nixpkgs.nixlore.dev>
-In-Reply-To: <127747@nixpkgs.nixlore.dev>
-References: <127747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] octavePackages.control: 3.2.0 -> 3.3.0
+Date: Tue, 22 Jun 2021 04:48:19 +0000
+Message-ID: <127748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127747/commits/ab799420cc384978abe10edbb97357a602b64267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127748
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/octave-modules/communications/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
 
-diff --git a/pkgs/development/octave-modules/communications/default.nix b/pkgs/development/octave-modules/communications/default.nix
-index 492c837255f7..6c517ec6e5b6 100644
---- a/pkgs/development/octave-modules/communications/default.nix
-+++ b/pkgs/development/octave-modules/communications/default.nix
-@@ -7,11 +7,11 @@
- 
- buildOctavePackage rec {
-   pname = "communications";
--  version = "1.2.2";
-+  version = "1.2.3";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
--    sha256 = "1xay2vjyadv3ja8dmqqzm2his8s0rvidz23nq1c2yl3xh1gavyck";
-+    sha256 = "1r4r0cia5l5fann1n78c1qdc6q8nizgb09n2fdwb76xnwjan23g3";
-   };
- 
-   buildInputs = [
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127748
+base-commit: b1da480910cfd8870cdc0896b3a422c513be05c1
