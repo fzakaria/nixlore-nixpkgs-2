@@ -1,23 +1,16 @@
-From: "jonringer" <jonringer@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] analog: 6.0.16 -> 6.0.17
-Date: Tue, 22 Jun 2021 23:57:18 +0000
-Message-ID: <127659.r690089964@nixpkgs.nixlore.dev>
-In-Reply-To: <127659@nixpkgs.nixlore.dev>
-References: <127659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/38] Shell changes towards enabling an alternative shell (backward compatible with bash)
+Date: Tue, 22 Jun 2021 23:57:48 +0000
+Message-ID: <127736.c866413466@nixpkgs.nixlore.dev>
+In-Reply-To: <127736@nixpkgs.nixlore.dev>
+References: <127736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127659#pullrequestreview-690089964
-X-GitHub-Login: jonringer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736#issuecomment-866413466
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Result of nixpkgs-review pr 127659 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  1 package built:
-
-- analog
-
-Reviewed-by: jonringer <jonringer@users.noreply.github.com>
+That did not work. on strict errexit, adding `|| false` still generated the exit code 1 and made the thing fail.
+I guess that the `type  -p` can't be used here. I'm trying `test -e` which is to test if a file exists (I thought it was to test if a variable exists).
