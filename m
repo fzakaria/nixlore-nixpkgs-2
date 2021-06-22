@@ -1,19 +1,36 @@
-From: "milibopp" <milibopp@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Python environments miss packages on WSL
-Date: Tue, 22 Jun 2021 10:34:30 +0000
-Message-ID: <127644.c865868316@nixpkgs.nixlore.dev>
-In-Reply-To: <127644@nixpkgs.nixlore.dev>
-References: <127644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] armTrustedFirmware*: fix hash
+Date: Tue, 22 Jun 2021 10:35:29 +0000
+Message-ID: <127777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127644#issuecomment-865868316
-X-GitHub-Login: milibopp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127777
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm… for practical reasons I decided to switch to [NixOS WSL](https://github.com/Trundle/NixOS-WSL) directly instead of my previous Ubuntu WSL + Nix setup. I can't reproduce the issue in there either.
+Either this was republished with another hash, or the hash was wrong
+before all ready. Now I'm able to fetch and build it :-)
 
-I checked my `.profile` and it has the Nix environment scripts.
+###### Motivation for this change
 
-Interestingly, a simple `nix store repair ...` on the faulty python-3.8.9-env store path fixed my simple reproduction reported here. However, for my real more complex use case this had no effect. Also just by adding another package (I tried scipy), it broke again. I feel like something's still fishy here, but perhaps this is more of a Nix issue than a nixpkgs issue?
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127777
+base-commit: b27eaa18b47b77fbbf9f3bd7a17046b2d64b637b
