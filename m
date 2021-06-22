@@ -1,33 +1,36 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octavePackages.matgeom: 1.2.2 -> 1.2.3
-Date: Tue, 22 Jun 2021 05:14:33 +0000
-Message-ID: <127756@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] octavePackages/matgeom: 1.2.2 -> 1.2.3
+Date: Tue, 22 Jun 2021 05:14:34 +0000
+Message-ID: <127756.patch.6b9049f722b3@nixpkgs.nixlore.dev>
+In-Reply-To: <127756@nixpkgs.nixlore.dev>
+References: <127756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127756/commits/6b9049f722b34d4e60679635e74d857b523da631
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127756
-base-commit: b1da480910cfd8870cdc0896b3a422c513be05c1
+ pkgs/development/octave-modules/matgeom/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/octave-modules/matgeom/default.nix b/pkgs/development/octave-modules/matgeom/default.nix
+index b8607cf5dff9..c74b8b00cfbe 100644
+--- a/pkgs/development/octave-modules/matgeom/default.nix
++++ b/pkgs/development/octave-modules/matgeom/default.nix
+@@ -5,11 +5,11 @@
+ 
+ buildOctavePackage rec {
+   pname = "matgeom";
+-  version = "1.2.2";
++  version = "1.2.3";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
+-    sha256 = "05xfmlh1k3mhq8yag7gr8q1ysl1s43vm46fr1i3gcg9b1kkwi8by";
++    sha256 = "12q66dy4ninhki3jslzcamfblcb3cdkfbbzn3a5har1s212lsfiw";
+   };
+ 
+   meta = with lib; {
