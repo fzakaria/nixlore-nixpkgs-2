@@ -1,19 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdu: 5.1.0 -> 5.1.1
-Date: Tue, 22 Jun 2021 17:23:50 +0000
-Message-ID: <127810.c866182492@nixpkgs.nixlore.dev>
-In-Reply-To: <127810@nixpkgs.nixlore.dev>
-References: <127810@nixpkgs.nixlore.dev>
+Subject: Re: Find a way to reference NixOS options in CommonMark
+Date: Tue, 22 Jun 2021 17:24:06 +0000
+Message-ID: <127813.c866182699@nixpkgs.nixlore.dev>
+In-Reply-To: <127813@nixpkgs.nixlore.dev>
+References: <127813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127810#issuecomment-866182492
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127813#issuecomment-866182699
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127810` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- gdu
+cc @jtojnar too
