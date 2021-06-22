@@ -1,34 +1,64 @@
-From: "rileyinman" <rileyinman@users.noreply.github.com>
+From: "Riley Inman" <rileyminman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] koreader: Add gnutar and sdvc dependencies
-Date: Tue, 22 Jun 2021 16:06:51 +0000
-Message-ID: <127809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] koreader: Add gnutar and sdvc dependencies
+Date: Tue, 22 Jun 2021 16:06:52 +0000
+Message-ID: <127809.patch.88901d789aca@nixpkgs.nixlore.dev>
+In-Reply-To: <127809@nixpkgs.nixlore.dev>
+References: <127809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127809/commits/88901d789aca6e90793f12597c85c6323e299175
 X-GitHub-Login: rileyinman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-The included tar and sdvc binaries don't work on NixOS, which causes issues when attempting to download and unpack a dictionary. Initially I planned on updating koreader as well, but the new release has a crash I'm still investigating.
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127809
-base-commit: c601d56e19dd2ed71b23d8aa76be8437d043d4c5
+ pkgs/applications/misc/koreader/default.nix | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/koreader/default.nix b/pkgs/applications/misc/koreader/default.nix
+index eadd5cae50d5..249569ffbab0 100644
+--- a/pkgs/applications/misc/koreader/default.nix
++++ b/pkgs/applications/misc/koreader/default.nix
+@@ -2,10 +2,12 @@
+ , fetchurl
+ , makeWrapper
+ , dpkg
+-, luajit
++, glib
++, gnutar
+ , gtk3-x11
++, luajit
++, sdcv
+ , SDL2
+-, glib
+ , noto-fonts
+ , nerdfonts }:
+ let font-droid = nerdfonts.override { fonts = [ "DroidSansMono" ]; };
+@@ -21,7 +23,14 @@ in stdenv.mkDerivation rec {
+ 
+   sourceRoot = ".";
+   nativeBuildInputs = [ makeWrapper dpkg ];
+-  buildInputs = [ luajit gtk3-x11 SDL2 glib ];
++  buildInputs = [
++    glib
++    gnutar
++    gtk3-x11
++    luajit
++    sdcv
++    SDL2
++  ];
+   unpackCmd = "dpkg-deb -x ${src} .";
+ 
+   dontConfigure = true;
+@@ -30,7 +39,9 @@ in stdenv.mkDerivation rec {
+   installPhase = ''
+     mkdir -p $out
+     cp -R usr/* $out/
+-    cp ${luajit}/bin/luajit $out/lib/koreader/luajit
++    ln -sf ${luajit}/bin/luajit $out/lib/koreader/luajit
++    ln -sf ${sdcv}/bin/sdcv $out/lib/koreader/sdcv
++    ln -sf ${gnutar}/bin/tar $out/lib/koreader/tar
+     find $out -xtype l -delete
+     for i in ${noto-fonts}/share/fonts/truetype/noto/*; do
+         ln -s "$i" $out/lib/koreader/fonts/noto/
