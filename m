@@ -1,47 +1,33 @@
-From: "k4leg" <k4leg@users.noreply.github.com>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Packages are not installed via `nixos-install`.
-Date: Tue, 22 Jun 2021 22:09:40 +0000
-Message-ID: <127839@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] signal-desktop: 5.5.0 -> 5.6.1
+Date: Tue, 22 Jun 2021 22:13:53 +0000
+Message-ID: <127840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127839
-X-GitHub-Login: k4leg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127840
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Describe the bug**
-Packages are not installed via `nixos-install`.
+###### Motivation for this change
 
-**To Reproduce**
-Steps to reproduce the behavior:
-1. Boot in LiveCD NixOS KDE Plasma 21.05.1105.6613a30c5e3.
-2. Try to install a system with default config, `environment.systemPackages = with pkgs; [ anki (texlive.combine { inherit (texlive) metafont collection-latexrecommended collection-fontsrecommended collection-langcyrillic; }) ];` and `fonts.fonts = [ pkgs.jetbrains-mono ];`.
+###### Things done
 
-**Expected behavior**
-Installation without errors.
-
-**Additional context**
-[Log #1](https://pastebin.com/CYqfcp3A), [log #2](https://pastebin.com/02GGvc4s), [log #3](https://pastebin.com/250sTMdC).
-
-**Notify maintainers**
-
-@oxij @Profpatsch @marsam @veprbl @lovek323 @raskin @jwiegley
-
-**Metadata**
-```
- - system: `"x86_64-linux"`
- - host os: `Linux 5.10.44, NixOS, 21.05.1105.6613a30c5e3 (Okapi)`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.3.12`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-Maintainer information:
-```yaml
-# a list of nixpkgs attributes affected by the problem
-attribute: pkgs.anki, pkgs.jetbrains-mono, pkgs.texlive.combine
-```
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/127839
+GitHub: https://github.com/NixOS/nixpkgs/pull/127840
+base-commit: 465e5fc8cd73eca36e6bc4a320fdac8bd50bb160
