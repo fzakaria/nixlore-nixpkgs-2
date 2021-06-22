@@ -1,75 +1,109 @@
-From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
+From: "berbiche" <berbiche@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mcfm: init at 10.0.1
-Date: Tue, 22 Jun 2021 20:24:56 +0000
-Message-ID: <127826.patch.2aafbfb61874@nixpkgs.nixlore.dev>
-In-Reply-To: <127826@nixpkgs.nixlore.dev>
-References: <127826@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild --install-bootloader does not add an efi boot entry
+Date: Tue, 22 Jun 2021 20:34:00 +0000
+Message-ID: <127827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127826/commits/2aafbfb61874339d9eebe169ea5e3c4e5fbb614a
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127827
+X-GitHub-Login: berbiche
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../science/physics/MCFM/default.nix          | 33 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  5 +++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/science/physics/MCFM/default.nix
+**Describe the bug**
 
-diff --git a/pkgs/applications/science/physics/MCFM/default.nix b/pkgs/applications/science/physics/MCFM/default.nix
-new file mode 100644
-index 000000000000..7b6000dfea8d
---- /dev/null
-+++ b/pkgs/applications/science/physics/MCFM/default.nix
-@@ -0,0 +1,33 @@
-+{ lib, stdenv, fetchurl, cmake, gfortran, lhapdf }:
-+
-+stdenv.mkDerivation rec {
-+  pname = "MCFM";
-+  version = "10.0.1";
-+
-+  src = fetchurl {
-+    url = "https://mcfm.fnal.gov/downloads/${pname}-${version}.tar.gz";
-+    sha256 = "sha256-3Dg4KoILb0XhgGkzItDh/1opCtYrrIvtbuALYqPUvE8=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace CMakeLists.txt \
-+      --replace 'target_link_libraries(mcfm lhapdf_lib)' \
-+                'target_link_libraries(mcfm ''${lhapdf_lib})'
-+  '';
-+
-+  nativeBuildInputs = [ cmake gfortran ];
-+  buildInputs = [ lhapdf ];
-+
-+  cmakeFlags = [
-+    "-Duse_external_lhapdf=ON"
-+    "-Duse_internal_lhapdf=OFF"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Monte Carlo for FeMtobarn processes";
-+    homepage = "https://mcfm.fnal.gov";
-+    license = licenses.gpl3Plus;
-+    maintainers = with maintainers; [ veprbl ];
-+    platforms = lib.platforms.x86_64;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 5f8cf1fd4f2c..b1d9aee02e6c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -29879,6 +29879,11 @@ in
- 
-   elmerfem = callPackage ../applications/science/physics/elmerfem {};
- 
-+  mcfm = callPackage ../applications/science/physics/MCFM {
-+    stdenv = gccStdenv;
-+    lhapdf = lhapdf.override { stdenv = gccStdenv; };
-+  };
-+
-   professor = callPackage ../applications/science/physics/professor { };
- 
-   sacrifice = callPackage ../applications/science/physics/sacrifice {};
+I had to do a bios upgrade and my EFI boot entries and boot order were cleared.
+
+Using a spare usb key with nixos, I booted into systemd-boot through refind.
+
+I then tried to reinstall the bootloader with `nixos-rebuild --install-bootloader ....` but it did not work.
+
+**edit**: excerpt from my config
+``` nix
+{
+  boot.loader = {
+    timeout = 10;
+    efi = {
+      canTouchEfiVariables = true;
+      efiSysMountPoint = "/boot/efi";
+    };
+    systemd-boot = {
+      enable = true;
+      editor = true;
+      consoleMode = "auto";
+    };
+  };
+}
+```
+I then tracked down what I assume was the problem:
+
+https://github.com/NixOS/nixpkgs/blob/2136e90fa39c2cfc5ec48e67315be4e08c741493/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py#L206-L222
+
+For some reason, even when using the `install-bootloader`, `bootctl install` is never called.
+``` sh-session
+$ sudo strace -f -e execve nixos-rebuild --install-bootloader switch --flake ~/dotfiles -v -L 2>&1 | grep bootctl
+[pid 70140] execve("/nix/store/ss3pnkjknb8bc9ljdyy9wn00n0y7bxhp-systemd-247.6/bin/bootctl", ["/nix/store/ss3pnkjknb8bc9ljdyy9w"..., "--version"], 0x7fff6dae38b0 /* 36 vars */) = 0
+[pid 70141] execve("/nix/store/ss3pnkjknb8bc9ljdyy9wn00n0y7bxhp-systemd-247.6/bin/bootctl", ["/nix/store/ss3pnkjknb8bc9ljdyy9w"..., "--path=/boot/efi", "status"], 0x7fff6dae38b0 /* 36 vars */) = 0
+```
+``` sh-session
+$ efibootmgr -v
+BootCurrent: 0006
+Timeout: 1 seconds
+BootOrder: 0000,0006,0003,0004,0005
+Boot0000* Windows Boot Manager	HD(1,GPT,c704235b-4cb8-bc4c-b519-4d738078be4b,0x800,0x142000)/File(\EFI\MICROSOFT\BOOT\BOOTMGFW.EFI)WINDOWS
+Boot0003* HDD ...
+Boot0004* SSD ...
+Boot0005* USB .....
+Boot0006* UEFI: USB ....
+```
+I had to use `bootctl install` manually to resolve the issue.
+
+**To Reproduce**
+``` sh-session
+$ efibootmgr -v | grep -i linux
+Boot0001* Linux Boot Manager	HD(1,GPT,c704235b-4cb8-bc4c-b519-4d738078be4b,0x800,0x142000)/File(\EFI\systemd\systemd-bootx64.efi)
+# Delete the Linux entry if present
+$ efibootmgr -B -b 0001
+
+$ nixos-rebuild --install-bootloader ......
+
+$ efibootmgr -v | grep -i linux
+<nothing>
+```
+**Expected behavior**
+
+I expect a boot entry to be present
+``` sh-session
+$ efibootmgr -v | grep -i linux
+Boot0001* Linux Boot Manager	HD(1,GPT,c704235b-4cb8-bc4c-b519-4d738078be4b,0x800,0x142000)/File(\EFI\systemd\systemd-bootx64.efi)
+```
+**Screenshots**
+If applicable, add screenshots to help explain your problem.
+
+**Additional context**
+Add any other context about the problem here.
+
+**Notify maintainers**
+
+**Metadata**
+``` sh-session
+$ nix run nixpkgs#nix-info -- -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.12.9-zen1, NixOS, 21.11.20210613.6aa2bb6 (Porcupine)`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.4pre20210601_5985b8b`
+ - channels(root): `""`
+ - channels(nicolas): `""`
+ - nixpkgs: `/nix/store/d5yawhdysxikaf01cf2kd9ngz4i9ahj8-s9kqqhxvs8234vznjjp5961x47apc5nw-source`
+```
+Maintainer information:
+```yaml
+# a list of nixpkgs attributes affected by the problem
+attribute:
+# a list of nixos modules affected by the problem
+module:
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/127827
