@@ -1,13 +1,13 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: convert rel notes to CommonMark
-Date: Tue, 22 Jun 2021 16:23:26 +0000
-Message-ID: <127134.rc656384719@nixpkgs.nixlore.dev>
+Date: Tue, 22 Jun 2021 16:27:23 +0000
+Message-ID: <127134.rc656389839@nixpkgs.nixlore.dev>
 In-Reply-To: <127134.rc656341823@nixpkgs.nixlore.dev>
 References: <127134@nixpkgs.nixlore.dev> <127134.rc656341823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127134#discussion_r656384719
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127134#discussion_r656389839
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    { ... }: {
 > +      services.matrix-synapse = {
 
-> add them below fenced code blocks automatically?
-
-That would be nice! (and generalised, because the usage was not very consistent, anyway)
+I'll open a new issue later today because I think that this is an issue that affects the entire migration and should get more attention than a review comment on a merged PR :) 
+(I asked here initially because I wanted to make sure that this isn't just something that got missed - can happen on such a big diff :))
