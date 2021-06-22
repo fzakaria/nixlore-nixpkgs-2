@@ -1,36 +1,33 @@
-From: "deliciouslytyped" <deliciouslytyped@users.noreply.github.com>
+From: "moni-dz" <moni-dz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.wxPython=5F4=5F0,_python3Packag?= =?utf-8?q?es.wxPython=5F4=5F1:_add_numpy=E2=80=A6?=
-Date: Tue, 22 Jun 2021 08:11:29 +0000
-Message-ID: <127768.c865698484@nixpkgs.nixlore.dev>
-In-Reply-To: <127768@nixpkgs.nixlore.dev>
-References: <127768@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stevenblack-blocklist: 3.7.8 -> 3.7.9
+Date: Tue, 22 Jun 2021 08:13:54 +0000
+Message-ID: <127770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127768#issuecomment-865698484
-X-GitHub-Login: deliciouslytyped
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127770
+X-GitHub-Login: moni-dz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Searching nixpkgs for mentions of `wxPython_4` yields:
-```
-$ grep -ir wxpython_4
-development/python-modules/humblewx/default.nix:, wxPython_4_0
-development/python-modules/humblewx/default.nix:  # timeline is not compatible with wxPython_4_1. reported upstream
-development/python-modules/humblewx/default.nix:  propagatedBuildInputs = [ wxPython_4_0 ];
-top-level/python-packages.nix:  wxPython_4_0 = callPackage ../development/python-modules/wxPython/4.0.nix {
-top-level/python-packages.nix:  wxPython_4_1 = callPackage ../development/python-modules/wxPython/4.1.nix {
-applications/office/timeline/default.nix:    wxPython_4_0 # not compatible with wxPython_4_1. reported upstream https://github.com/wxWidgets/Phoenix/issues/1956
-applications/science/electronics/kicad/default.nix:    then python.pkgs.wxPython_4_0
-applications/science/electronics/kicad/default.nix:    else python.pkgs.wxPython_4_1;
-applications/science/electronics/kicad/default.nix:    # and wxPython_4_0 does not account for this
-applications/science/electronics/kicad/default.nix:    # seems like more trouble than fixing wxPython_4_0 would be
-applications/science/robotics/mavproxy/default.nix:, setuptools, wxPython_4_0, billiard, gnureadline }:
-applications/science/robotics/mavproxy/default.nix:    wxPython_4_0
-applications/radio/quisk/default.nix:, fftw, alsa-lib, pulseaudio, wxPython_4_0 }:
-applications/radio/quisk/default.nix:  propagatedBuildInputs = [ wxPython_4_0 ];
-applications/misc/playonlinux/default.nix:    wxPython_4_1
-applications/misc/printrun/default.nix:    appdirs cython dbus-python numpy six wxPython_4_0 psutil pyglet pyopengl pyserial
-```
+###### Motivation for this change
 
-Most of these don't have both `numpy` and `pillow`, what gives? (perhaps pulled in already by other deps?)
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127770
+base-commit: cb86e4e62fa55037c1311bff0d6988f142914270
