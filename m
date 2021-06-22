@@ -1,27 +1,19 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "starcraft66" <starcraft66@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hash-identifier: init at 1.2
-Date: Tue, 22 Jun 2021 17:29:09 +0000
-Message-ID: <127490.rc656435127@nixpkgs.nixlore.dev>
-In-Reply-To: <127490.rc655925368@nixpkgs.nixlore.dev>
-References: <127490@nixpkgs.nixlore.dev> <127490.rc655925368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] multimc: hardcode jdk paths and use latest jdk by default
+Date: Tue, 22 Jun 2021 18:22:34 +0000
+Message-ID: <127456.c866226376@nixpkgs.nixlore.dev>
+In-Reply-To: <127456@nixpkgs.nixlore.dev>
+References: <127456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127490#discussion_r656435127
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127456#issuecomment-866226376
+X-GitHub-Login: starcraft66
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/hash-identifier/default.nix b/pkgs/tools/security/hash-identifier/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  pname = "hash-identifier";
-> +  version = "1.2";
-> +
-> +  src = fetchFromGitLab {
-> +    owner = "kalilinux";
-> +    repo = "packages/hash-identifier";
-> +    rev = "kali/${version}+git20180314-0kali1";
-> +    sha256 = "1amz48ijwjjkccg6gmdn3ffnyp2p52ksagy4m9gy8l2v5wj3j32h";
+@musfay I just checked it out and the sorting of java versions doesn't seem quite right. MultiMC picks up the `java` executable I have installed globally in the list of JVMs and selects that by default instead of the highest java version number.
 
-I see this issue: https://github.com/blackploit/hash-identifier/issues/4 hopefully we'll get a response.
+https://user-images.githubusercontent.com/1858154/122979160-39cfa800-d365-11eb-8f88-be71f5bf2f74.png
+
+I took a look at the changes and it looks like the patch to fix the version sorting was removed when you force-pushed.
