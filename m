@@ -1,15 +1,24 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twemoji-color-font: 13.0.1 -> 13.1.0
-Date: Tue, 22 Jun 2021 14:19:04 +0000
-Message-ID: <127794.c866025268@nixpkgs.nixlore.dev>
-In-Reply-To: <127794@nixpkgs.nixlore.dev>
-References: <127794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: add section on sshfs file systems
+Date: Tue, 22 Jun 2021 14:20:01 +0000
+Message-ID: <127783.rc656269586@nixpkgs.nixlore.dev>
+In-Reply-To: <127783.rc656202019@nixpkgs.nixlore.dev>
+References: <127783@nixpkgs.nixlore.dev> <127783.rc656202019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127794#issuecomment-866025268
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127783#discussion_r656269586
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR #127803 for `release-21.05`.
+> diff --git a/nixos/doc/manual/configuration/sshfs-file-systems.section.md b/nixos/doc/manual/configuration/sshfs-file-systems.section.md
+> @@ -0,0 +1,111 @@
+> +# SSHFS File Systems {#sec-sshfs-file-systems}
+> +
+> +[SSHFS](sshfs) is a [FUSE](fuse) filesystem that allows easy access to
+> +directories on a remote machine using the SSH File Transfer Protocol (SFTP).
+> +It means that if you have SSH access to a machine, no additional setup is
+> +needed to mount a directory.
+
+Done.
