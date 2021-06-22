@@ -1,54 +1,33 @@
-From: "happysalada" <raphael@megzari.com>
+From: "Raphael Megzari" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/38] multiple-outputs.sh: remove grep from combined conditional
-Date: Tue, 22 Jun 2021 01:33:21 +0000
-Message-ID: <127736.patch.62c1f338f41d@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/38] Update pkgs/stdenv/generic/setup.sh: group var declaration
+Date: Tue, 22 Jun 2021 01:33:22 +0000
+Message-ID: <127736.patch.dede942870e5@nixpkgs.nixlore.dev>
 In-Reply-To: <127736@nixpkgs.nixlore.dev>
 References: <127736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736/commits/62c1f338f41d8c61b2656d1c5d2e011643dff8a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736/commits/dede942870e5c4e99bdb8a3182290e23f7728943
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- .../build-support/setup-hooks/multiple-outputs.sh | 15 +++++++++------
- 1 file changed, 9 insertions(+), 6 deletions(-)
+ pkgs/stdenv/generic/setup.sh | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/multiple-outputs.sh b/pkgs/build-support/setup-hooks/multiple-outputs.sh
-index babcd7cdd6cd..91f056cc89bd 100644
---- a/pkgs/build-support/setup-hooks/multiple-outputs.sh
-+++ b/pkgs/build-support/setup-hooks/multiple-outputs.sh
-@@ -48,22 +48,25 @@ _overrideFirst outputInfo "info" "$outputBin"
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index f2cadbd9c4b1..a0c2266507a1 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -511,8 +511,7 @@ activatePackage() {
+ }
  
- # Add standard flags to put files into the desired outputs.
- _multioutConfig() {
--    if [ "$outputs" = "out" ] || [ -z "${setOutputFlags-1}" ]; then return; fi;
-+    if [[ "$outputs" = "out" || -z "${setOutputFlags-1}" ]]; then
-+        return
-+    fi
+ _activatePkgs() {
+-    local hostOffset targetOffset
+-    local pkg
++    local hostOffset targetOffset pkg
  
-     # try to detect share/doc/${shareDocName}
-     # Note: sadly, $configureScript detection comes later in configurePhase,
-     #   and reordering would cause more trouble than worth.
-     if [ -z "$shareDocName" ]; then
-         local confScript="$configureScript"
--        if [ -z "$confScript" ] && [ -x ./configure ]; then
-+        if [[ -z "$confScript" && -x ./configure ]]; then
-             confScript=./configure
-         fi
-         if [ -f "$confScript" ]; then
-             local shareDocName="$(sed -n "s/^PACKAGE_TARNAME='\(.*\)'$/\1/p" < "$confScript")"
--        fi
--                                    # PACKAGE_TARNAME sometimes contains garbage.
--        if [ -z "$shareDocName" ] || echo "$shareDocName" | grep -q '[^a-zA-Z0-9_-]'; then
--            shareDocName="$(echo "$name" | sed 's/-[^a-zA-Z].*//')"
-+            # PACKAGE_TARNAME sometimes contains garbage.
-+            # verify that shareDocName contains only valid characters
-+            if ! [[ $shareDocName =~ ^[a-zA-Z0f9_-]+$ ]]; then
-+                shareDocName="$(echo "$name" | sed 's/-[^a-zA-Z].*//')"
-+            fi
-         fi
-     fi
- 
+     for hostOffset in "${allPlatOffsets[@]}"; do
+         local pkgsVar="${pkgAccumVarVars[$(( hostOffset + 1 ))]}"
