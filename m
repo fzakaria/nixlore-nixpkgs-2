@@ -1,27 +1,33 @@
-From: "elohmeier" <elohmeier@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snmpcheck: init at 1.9
-Date: Tue, 22 Jun 2021 07:47:47 +0000
-Message-ID: <127655.rc655963613@nixpkgs.nixlore.dev>
-In-Reply-To: <127655.rc655351471@nixpkgs.nixlore.dev>
-References: <127655@nixpkgs.nixlore.dev> <127655.rc655351471@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/go-neb: secret support
+Date: Tue, 22 Jun 2021 07:48:27 +0000
+Message-ID: <127767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127655#discussion_r655963613
-X-GitHub-Login: elohmeier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127767
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/snmpcheck/default.nix b/pkgs/tools/networking/snmpcheck/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +    substituteInPlace "$out/bin/snmp-check" \
-> +      --replace "#!/usr/bin/env ruby" "#!${rubyEnv}/bin/ruby"
-> +    chmod +x $out/bin/snmp-check
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "SNMP enumerator";
-> +    homepage = "http://www.nothink.org/codes/snmpcheck/";
+###### Motivation for this change
 
-Thanks, updated.
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127767
+base-commit: 4d6ed6d86cf5db510a3f8d0fcc9ac89ac6b97c65
