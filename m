@@ -1,17 +1,27 @@
-From: "starcraft66" <starcraft66@users.noreply.github.com>
+From: "malbarbo" <malbarbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] multimc: hardcode jdk paths and use latest jdk by default
-Date: Tue, 22 Jun 2021 14:36:17 +0000
-Message-ID: <127456.c866039567@nixpkgs.nixlore.dev>
-In-Reply-To: <127456@nixpkgs.nixlore.dev>
-References: <127456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lua: support static only builds
+Date: Tue, 22 Jun 2021 14:37:57 +0000
+Message-ID: <127425.rc656286378@nixpkgs.nixlore.dev>
+In-Reply-To: <127425.rc654808369@nixpkgs.nixlore.dev>
+References: <127425@nixpkgs.nixlore.dev> <127425.rc654808369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127456#issuecomment-866039567
-X-GitHub-Login: starcraft66
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127425#discussion_r656286378
+X-GitHub-Login: malbarbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah I want to test it yesterday but totally forgot. I will give it a go during my lunch time today.
+> diff --git a/pkgs/development/interpreters/lua-5/interpreter.nix b/pkgs/development/interpreters/lua-5/interpreter.nix
+> @@ -56,7 +59,12 @@ self = stdenv.mkDerivation rec {
+> [...]
+>      "RANLIB=${stdenv.cc.targetPrefix}ranlib"
+> -  ];
+> +  ] ++ (if staticOnly then [
+> +    # Lua links with readline wich depends on ncurses. For some reason when
+> +    # building pkgsStatic.lua it fails because symbols from ncurses are not
+> +    # found. Adding ncurses here fixes the problem.
+> +    "MYLIBS=-lncurses"
+> +  ] else []);
 
-As for backporting, I have no opposition. I run unstable but it would be nice for 1.17 to work on 21.05.
+Ok, I made the change.
