@@ -1,33 +1,36 @@
-From: "ravenjoad" <ravenjoad@users.noreply.github.com>
+From: "Karl Hallsby" <karl@hallsby.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octavePackages.optim: 1.6.0 -> 1.6.1
-Date: Tue, 22 Jun 2021 04:58:55 +0000
-Message-ID: <127751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] octavePackages/optim: 1.6.0 -> 1.6.1
+Date: Tue, 22 Jun 2021 04:58:56 +0000
+Message-ID: <127751.patch.7bd7fdc995f5@nixpkgs.nixlore.dev>
+In-Reply-To: <127751@nixpkgs.nixlore.dev>
+References: <127751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127751/commits/7bd7fdc995f50327137afd69e083510de39db8ff
 X-GitHub-Login: ravenjoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127751
-base-commit: b1da480910cfd8870cdc0896b3a422c513be05c1
+ pkgs/development/octave-modules/optim/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/octave-modules/optim/default.nix b/pkgs/development/octave-modules/optim/default.nix
+index b9561faafb12..57a606d3d58d 100644
+--- a/pkgs/development/octave-modules/optim/default.nix
++++ b/pkgs/development/octave-modules/optim/default.nix
+@@ -9,11 +9,11 @@
+ 
+ buildOctavePackage rec {
+   pname = "optim";
+-  version = "1.6.0";
++  version = "1.6.1";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/octave/${pname}-${version}.tar.gz";
+-    sha256 = "1z2h8gy99glxh5qi3r22am2vdirlbklkq0lx4r8jrx1ak7awh47r";
++    sha256 = "1175bckiryz0i6zm8zvq7y5rq3lwkmhyiky1gbn33np9qzxcsl3i";
+   };
+ 
+   buildInputs = [
