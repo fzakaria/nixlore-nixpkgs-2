@@ -1,32 +1,37 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fmt: 7.1.3 -> 8.0.0
-Date: Tue, 22 Jun 2021 03:05:46 +0000
-Message-ID: <127742.patch.f02c5cb31ecd@nixpkgs.nixlore.dev>
-In-Reply-To: <127742@nixpkgs.nixlore.dev>
-References: <127742@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmake: add wrapQtAppsHook
+Date: Tue, 22 Jun 2021 03:08:42 +0000
+Message-ID: <127743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127742/commits/f02c5cb31ecdc26db465d0e188cc20456cec97dd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127743
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/fmt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+###### Motivation for this change
+Closes #112480
 
-diff --git a/pkgs/development/libraries/fmt/default.nix b/pkgs/development/libraries/fmt/default.nix
-index 474c990d5177..76717fdb8e6e 100644
---- a/pkgs/development/libraries/fmt/default.nix
-+++ b/pkgs/development/libraries/fmt/default.nix
-@@ -44,7 +44,7 @@ let
- in
- {
-   fmt_7 = generic {
--    version = "7.1.3";
--    sha256 = "08hyv73qp2ndbs0isk8pspsphdzz5qh8czl3wgyxy3mmif9xdg29";
-+    version = "8.0.0";
-+    sha256 = "sha256-Ek8MC/B66Eu23xhnrb21Ozg36Uq7Yfzke8PqJlxz2fo=";
-   };
- }
+###### Things done
+
+`(if withQt5 then { dontWrapQtApps = true; } else {})` was there because of no `wrapQtAppsHook`
+https://github.com/NixOS/nixpkgs/pull/108888
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127743
+base-commit: b1da480910cfd8870cdc0896b3a422c513be05c1
