@@ -1,19 +1,18 @@
-From: "siraben" <siraben@users.noreply.github.com>
+From: "hlandau" <hlandau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.semantics: init
-Date: Tue, 22 Jun 2021 02:55:48 +0000
-Message-ID: <127537.c865488392@nixpkgs.nixlore.dev>
-In-Reply-To: <127537@nixpkgs.nixlore.dev>
-References: <127537@nixpkgs.nixlore.dev>
+Subject: Re: PyQt5 fails in nix-shell ("Could not find the Qt platform plugin")
+Date: Tue, 22 Jun 2021 03:47:26 +0000
+Message-ID: <127277.c865505501@nixpkgs.nixlore.dev>
+In-Reply-To: <127277@nixpkgs.nixlore.dev>
+References: <127277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127537#issuecomment-865488392
-X-GitHub-Login: siraben
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127277#issuecomment-865505501
+X-GitHub-Login: hlandau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@vbgl @CohenCyril I run into this error which I'm not sure how to resolve, it seems that I can't use an older version of OCaml in the line
+I've been able to work around this by setting `QT_PLUGINS_PATH`.
 
-```nix
-extraBuildInputs = (with coq.ocamlPackages; [ ocaml bignum findlib ocamlbuild ]);
-```
+Presumably a shell hook could be created which sets this env.
+At a pinch it might also be possible to patch pyqt to setenv it before it tries to load Qt shared libraries.
