@@ -1,40 +1,37 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pythonPackages.scipy_1_3: drop
-Date: Tue, 22 Jun 2021 22:32:32 +0000
-Message-ID: <127842.patch.0bce48d5b77d@nixpkgs.nixlore.dev>
-In-Reply-To: <127842@nixpkgs.nixlore.dev>
-References: <127842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] ansible_2_10: 2.10.9 -> 2.10.11; ansible_2_9: 2.9.21 -> 2.9.23
+Date: Tue, 22 Jun 2021 22:34:01 +0000
+Message-ID: <127843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127842/commits/0bce48d5b77d399b5a127bef68b9b84898e19dc5
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127843
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Versioned attributes in python-packages.nix should be avoided.
----
- pkgs/top-level/python-packages.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+(cherry picked from commit 6960d3b17088433c63a8f6e39ef9b64c27e2f34b)
 
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 29913ff47bc0..7056c935efc3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -7702,16 +7702,6 @@ in {
- 
-   scikit-tda = callPackage ../development/python-modules/scikit-tda { };
- 
--  scipy_1_3 = self.scipy.overridePythonAttrs (oldAttrs: rec {
--    version = "1.3.3";
--    src = oldAttrs.src.override {
--      inherit version;
--      sha256 = "02iqb7ws7fw5fd1a83hx705pzrw1imj7z0bphjsl4bfvw254xgv4";
--    };
--    doCheck = false;
--    disabled = !isPy3k;
--  });
--
-   scipy_1_4 = self.scipy.overridePythonAttrs (oldAttrs: rec {
-     version = "1.4.1";
-     src = oldAttrs.src.override {
+###### Motivation for this change
+
+Backport #127793
+
+###### Things done
+
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127843
+base-commit: dfc7bf3a658db4600dc9704697a8d710fde841be
