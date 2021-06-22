@@ -1,29 +1,30 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kmail, kontact: wrap external executable dependencies
-Date: Tue, 22 Jun 2021 00:04:04 +0000
-Message-ID: <127728.rc655783853@nixpkgs.nixlore.dev>
-In-Reply-To: <127728.patch.7838b517411b@nixpkgs.nixlore.dev>
-References: <127728@nixpkgs.nixlore.dev> <127728.patch.7838b517411b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] oed: init at 6.7
+Date: Tue, 22 Jun 2021 00:05:21 +0000
+Message-ID: <127690.rc655784472@nixpkgs.nixlore.dev>
+In-Reply-To: <127690.patch.8723ad90ebda@nixpkgs.nixlore.dev>
+References: <127690@nixpkgs.nixlore.dev> <127690.patch.8723ad90ebda@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127728#discussion_r655783853
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127690#discussion_r655784472
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/kde/kontact.nix b/pkgs/applications/kde/kontact.nix
-> @@ -19,5 +21,12 @@ mkDerivation {
+> diff --git a/pkgs/applications/editors/oed/default.nix b/pkgs/applications/editors/oed/default.nix
+> @@ -0,0 +1,24 @@
 > [...]
-> -  ];
-> +  ]
-> +  ++ pimExternalApplications.kmailApplications;
-> +  # create wrapper for being able to call external executables,
-> +  # please concatenate the external dependencies of all PIM components specified in `pimExternalApplications`
-> +  postFixup = ''
-> +    wrapProgram "$out/bin/kontact" \
-> +    --prefix PATH : "${lib.makeBinPath ([] ++ pimExternalApplications.kmailApplications)}"
+> +stdenv.mkDerivation rec {
+> +  pname = "oed";
+> +  version = "6.7";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "ibara";
+> +    repo = "${pname}";
+> +    rev = "${pname}-${version}";
 
 ```suggestion
-    --prefix PATH : "${lib.makeBinPath pimExternalApplications.kmailApplications}"
+    repo = "oed";
+    rev = "oed-${version}";
 ```
