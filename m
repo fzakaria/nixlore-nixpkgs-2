@@ -1,76 +1,34 @@
-From: "Emile" <mail@emile.space>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] notify: init at 0.0.2
-Date: Tue, 22 Jun 2021 09:36:11 +0000
-Message-ID: <127774.patch.c118430db0d4@nixpkgs.nixlore.dev>
-In-Reply-To: <127774@nixpkgs.nixlore.dev>
-References: <127774@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imagemagick: 7.1.0-0 -> 7.1.0-1
+Date: Tue, 22 Jun 2021 09:48:16 +0000
+Message-ID: <127775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127774/commits/c118430db0d4e2540f1d5783ebef89a4562f728f
-X-GitHub-Login: HanEmile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127775
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/notify/default.nix | 37 ++++++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix    |  2 ++
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/tools/misc/notify/default.nix
 
-diff --git a/pkgs/tools/misc/notify/default.nix b/pkgs/tools/misc/notify/default.nix
-new file mode 100644
-index 000000000000..0d7e6af8363f
---- /dev/null
-+++ b/pkgs/tools/misc/notify/default.nix
-@@ -0,0 +1,37 @@
-+{ lib
-+, buildGoModule
-+, fetchFromGitHub
-+}:
-+
-+buildGoModule rec {
-+  pname = "notify";
-+  version = "0.0.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "projectdiscovery";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "1nlsl4himxs5jv0fcd48jkwjnmn1w3alp0dcm1awmp6702zrsgqj";
-+  };
-+
-+  vendorSha256 = "13dz0sk3561hrixsl1ghr9y0pzap2a8zrlbzzb7zs7550snbdcyg";
-+
-+  modRoot = ".";
-+  subPackages = [
-+    "cmd/notify/"
-+  ];
-+
-+  # Test files are not part of the release tarball
-+  doCheck = false;
-+
-+  meta = with lib; {
-+    description = "Notify allows sending the output from any tool to Slack, Discord and Telegram";
-+    longDescription = ''
-+      Notify is a helper utility written in Go that allows you to post the output from any tool
-+      to Slack, Discord, and Telegram.
-+    '';
-+    homepage = "https://github.com/projectdiscovery/notify";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ hanemile ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9cbd058bb58f..af86f48e564b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3069,6 +3069,8 @@ in
-     inherit (darwin.apple_sdk.frameworks) Cocoa;
-   };
- 
-+  notify = callPackage ../tools/misc/notify { };
-+
-   nrsc5 = callPackage ../applications/misc/nrsc5 { };
- 
-   nwipe = callPackage ../tools/security/nwipe { };
+###### Motivation for this change
+
+###### Things done
+
+- [X] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [X] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127775
+base-commit: 9c06f438418a75c9be5372ac3f9907ef06106c6d
