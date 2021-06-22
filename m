@@ -1,33 +1,34 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "AndersonTorres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] oed: removing myself friom maintainers list
-Date: Tue, 22 Jun 2021 01:45:02 +0000
-Message-ID: <127739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] oed: init at 6.7
+Date: Tue, 22 Jun 2021 01:45:03 +0000
+Message-ID: <127739.patch.4b3991e7a477@nixpkgs.nixlore.dev>
+In-Reply-To: <127739@nixpkgs.nixlore.dev>
+References: <127739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127739/commits/4b3991e7a47791426ee56b548c3f22c83d2578e0
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [ ] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+oed is the portable OpenBSD implementation of the classical ed editor.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127739
-base-commit: 09ee9f4c72d8b564bd6f3e26f1911404883a6a61
+ pkgs/applications/editors/oed/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/oed/default.nix b/pkgs/applications/editors/oed/default.nix
+index 1039bfc4aa74..8234f3e2664e 100644
+--- a/pkgs/applications/editors/oed/default.nix
++++ b/pkgs/applications/editors/oed/default.nix
+@@ -9,8 +9,8 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchFromGitHub {
+     owner = "ibara";
+-    repo = "oed";
+-    rev = "oed-${version}";
++    repo = "${pname}";
++    rev = "${pname}-${version}";
+     hash = "sha256-Z8B1RIFve3UPj+9G/WJX0BNc2ynG/qtoGfoesarYGz8=";
+   };
+ 
