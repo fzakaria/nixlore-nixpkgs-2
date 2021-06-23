@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: support honeywell component
-Date: Wed, 23 Jun 2021 15:29:56 +0000
-Message-ID: <127921.merged.1624462196@nixpkgs.nixlore.dev>
-In-Reply-To: <127921@nixpkgs.nixlore.dev>
-References: <127921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.python-louvain: init at 0.15
+Date: Wed, 23 Jun 2021 15:30:40 +0000
+Message-ID: <127818.c866939162@nixpkgs.nixlore.dev>
+In-Reply-To: <127818@nixpkgs.nixlore.dev>
+References: <127818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127921
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127818#issuecomment-866939162
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9145f0382d79ddfc44e1e106dfa3c42395ff8742.
+> Even if it had none, wouldn't it be better to run checkPhase nonetheless?
+
+No because it is unclear what then happens.
