@@ -1,22 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Fix mdadm monitor service
-Date: Wed, 23 Jun 2021 00:47:21 +0000
-Message-ID: <123466.rc656675746@nixpkgs.nixlore.dev>
-In-Reply-To: <123466.rc634303397@nixpkgs.nixlore.dev>
-References: <123466@nixpkgs.nixlore.dev> <123466.rc634303397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/19] python3Packages.sip: 5.5.0 -> 6.1.1, pythonPackages.pyqt5: 5.15.2 -> 5.15.4, python3Packages.pyqt-builder: 1.6.0 -> 1.10.1
+Date: Wed, 23 Jun 2021 11:27:45 +0000
+Message-ID: <123378.c866756594@nixpkgs.nixlore.dev>
+In-Reply-To: <123378@nixpkgs.nixlore.dev>
+References: <123378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123466#discussion_r656675746
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/123378#issuecomment-866756594
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/mdadm/default.nix b/pkgs/os-specific/linux/mdadm/default.nix
-> @@ -12,15 +12,12 @@ stdenv.mkDerivation rec {
->  
->    makeFlags = [
->      "NIXOS=1" "INSTALL=install" "BINDIR=$(out)/sbin"
-> -    "SYSTEMD_DIR=$(out)/lib/systemd/system"
+Do we still want to support Python 2? It would simplify our expression for PyQt5 a lot if we don't.
 
-I really think we should leave this in and then override the upstream units where necessary. I have already pointed out in another comment how this can be achieved... Let me know if any help is needed.
+cc @NixOS/qt-kde
