@@ -1,66 +1,32 @@
-From: "Filippo Berto" <berto.f@protonmail.com>
+From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] joystickwake: init at 0.2.4
-Date: Wed, 23 Jun 2021 10:24:41 +0000
-Message-ID: <127879.patch.aecc760c0515@nixpkgs.nixlore.dev>
-In-Reply-To: <127879@nixpkgs.nixlore.dev>
-References: <127879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2021-06-19 -> 2021-06-23
+Date: Wed, 23 Jun 2021 10:26:06 +0000
+Message-ID: <127874.c866720086@nixpkgs.nixlore.dev>
+In-Reply-To: <127874@nixpkgs.nixlore.dev>
+References: <127874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127879/commits/aecc760c0515ab104d19cc535e3bc957f9d40e60
-X-GitHub-Login: bertof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127874#issuecomment-866720086
+X-GitHub-Login: r-rmcgibbo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add package for [joystickwake](https://github.com/foresto/joystickwake), an utility for disabling screensavers and auto-lock while any input is received from a gamepad. This solves the annoying issue of auto-lock locking the session while playing games.
----
- pkgs/tools/games/joystickwake/default.nix | 26 +++++++++++++++++++++++
- pkgs/top-level/all-packages.nix           |  2 ++
- 2 files changed, 28 insertions(+)
- create mode 100644 pkgs/tools/games/joystickwake/default.nix
+Result of `nixpkgs-review pr 127874` at bbe12794 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/games/joystickwake/default.nix b/pkgs/tools/games/joystickwake/default.nix
-new file mode 100644
-index 000000000000..01800aff8493
---- /dev/null
-+++ b/pkgs/tools/games/joystickwake/default.nix
-@@ -0,0 +1,26 @@
-+{ lib, python3, fetchFromGitHub }:
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "joystickwake";
-+  version = "0.2.4";
-+
-+  src = fetchFromGitHub {
-+    owner = "foresto";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "0j8xwfmzzmc9s88zvzc3lv67821r6x28vy6vli3srvx859wprppd";
-+  };
-+
-+  propagatedBuildInputs = with python3.pkgs; [ pyudev xlib ];
-+
-+  meta = with lib; {
-+    description = "A joystick-aware screen waker";
-+    longDescription = ''
-+      Linux gamers often find themselves unexpectedly staring at a blank screen, because their display server fails to recognize game controllers as input devices, allowing the screen blanker to activate during gameplay.
-+      This program works around the problem by temporarily disabling screen blankers when joystick activity is detected.
-+    '';
-+    homepage = "https://github.com/foresto/joystickwake";
-+    maintainers = with maintainers; [ bertof ];
-+    license = licenses.mit;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 1934bc3e4f7c..be57c28dfde5 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -2887,6 +2887,8 @@ in
- 
-   joycond = callPackage ../os-specific/linux/joycond { };
- 
-+  joystickwake = callPackage ../tools/games/joystickwake {};
-+
-   jwt-cli = callPackage ../tools/security/jwt-cli {
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+  1 package built successfully:
+
+- exploitdb
+
+  1 suggestion:
+
+- warning: missing-phase-hooks <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/missing-phase-hooks.md>
+
+`installPhase` should probably contain `runHook preInstall` and `runHook postInstall`.
+
+Near pkgs/tools/security/exploitdb/default.nix:14:3:
+```
+   |
+14 |   installPhase = ''
+   |   ^
+```
