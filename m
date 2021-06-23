@@ -1,17 +1,24 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: 13.12.4 -> 14.0.1
-Date: Wed, 23 Jun 2021 09:18:53 +0000
-Message-ID: <127824.c866674993@nixpkgs.nixlore.dev>
-In-Reply-To: <127824@nixpkgs.nixlore.dev>
-References: <127824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pythonPackages.dnspython_1: drop
+Date: Wed, 23 Jun 2021 09:20:05 +0000
+Message-ID: <127834.rc656915765@nixpkgs.nixlore.dev>
+In-Reply-To: <127834.patch.b128806d993a@nixpkgs.nixlore.dev>
+References: <127834@nixpkgs.nixlore.dev> <127834.patch.b128806d993a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127824#issuecomment-866674993
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127834#discussion_r656915765
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Ofborg aarch64 job ran into a timeout, but it works fine locally ✅
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -36,6 +36,7 @@ mapAliases ({
+>    blockdiagcontrib-cisco = throw "blockdiagcontrib-cisco is not compatible with blockdiag 2.0.0 and has been removed."; # Added 2020-11-29
+>    bugseverywhere = throw "bugseverywhere has been removed: Abandoned by upstream."; # Added 2019-11-27
+>    detox = throw "detox is no longer maintained, and was broken since may 2019"; # added 2020-07-04
+> +  dns = self.dnspython; # Alias for compatibility, 2017-12-10
 
-It should be noted that this requires upgrading Postgres to >=12, which was not the default in 21.05. I still think it should be backported, since we will not be able to provide security fixes for GitLab 13.x until the end of the 21.05 release cycle.
+```suggestion
+  dns = dnspython; # Alias for compatibility, 2017-12-10
+```
