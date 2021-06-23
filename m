@@ -1,32 +1,22 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/38] Shell changes towards enabling an alternative shell (backward compatible with bash)
-Date: Wed, 23 Jun 2021 11:11:53 +0000
-Message-ID: <127736.c866746987@nixpkgs.nixlore.dev>
-In-Reply-To: <127736@nixpkgs.nixlore.dev>
-References: <127736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.python-louvain: init at 0.15
+Date: Wed, 23 Jun 2021 11:12:27 +0000
+Message-ID: <127818.c866747348@nixpkgs.nixlore.dev>
+In-Reply-To: <127818@nixpkgs.nixlore.dev>
+References: <127818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127736#issuecomment-866746987
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127818#issuecomment-866747348
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the following error
-```
-     case "${var[@]}" in
-            ^~
-/nix/store/0ywdaif5l83acmzx5d1ysg8miiyy07p7-bootstrap-stage3-stdenv-darwin/setup:382: fatal: Can't index string with @
-```
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-looking at the statements there is
-`local var=pkgsBuildHost`
-which makes me think there is one more level of indirection.
-So thinking that
-```
-    # check if $pkgs is in the array referenced by var
-    case "${!var}[@]" in
-        *" $pkg "*) return 0 ;;
-    esac
-```
-should do the trick
+Result of `nixpkgs-review pr 127818` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- python38Packages.python-louvain
+- python39Packages.python-louvain
