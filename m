@@ -1,15 +1,15 @@
-From: "blaggacao" <blaggacao@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: convert 21.05 release notes to CommonMark
-Date: Wed, 23 Jun 2021 17:33:57 +0000
-Message-ID: <127734.c867028569@nixpkgs.nixlore.dev>
-In-Reply-To: <127734@nixpkgs.nixlore.dev>
-References: <127734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-kernel: Enable BTF
+Date: Wed, 23 Jun 2021 17:38:07 +0000
+Message-ID: <127922.c867031946@nixpkgs.nixlore.dev>
+In-Reply-To: <127922@nixpkgs.nixlore.dev>
+References: <127922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127734#issuecomment-867028569
-X-GitHub-Login: blaggacao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127922#issuecomment-867031946
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg eval
+Please target staging, this causes a ton of rebuilds which most users won't directly benefit from any time soon.
