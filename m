@@ -1,37 +1,54 @@
-From: "orthros" <orthros@users.noreply.github.com>
+From: "Colin Nelson" <colin@orthros.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bunnyfetch: fix build of bunnyfetch
-Date: Wed, 23 Jun 2021 17:12:18 +0000
-Message-ID: <127936@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bunnyfetch: unstable-2021-05-24 -> unstable-2021-06-19
+Date: Wed, 23 Jun 2021 17:12:19 +0000
+Message-ID: <127936.patch.74e4ba987e6b@nixpkgs.nixlore.dev>
+In-Reply-To: <127936@nixpkgs.nixlore.dev>
+References: <127936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127936
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127936/commits/74e4ba987e6b7f6b8d7cc211a9dc1efb7285639b
 X-GitHub-Login: orthros
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bunnyfetch moved organizations and now requires Go 1.16
-
-###### Motivation for this change
-
-The build for `bunnyfetch` is broken. It requires Go 1.16 and has moved from the Mewyuna organization to Rosettea.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [x] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [x] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127936
-base-commit: 997977a64e6501e68543ac9491987556aa38b5c8
+ pkgs/tools/misc/bunnyfetch/default.nix | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/tools/misc/bunnyfetch/default.nix b/pkgs/tools/misc/bunnyfetch/default.nix
+index 37e1be80e3c3..37a65d8c0718 100644
+--- a/pkgs/tools/misc/bunnyfetch/default.nix
++++ b/pkgs/tools/misc/bunnyfetch/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "bunnyfetch";
+-  version = "unstable-2021-05-24";
++  version = "unstable-2021-06-19";
+ 
+   src = fetchFromGitHub {
+-    owner = "Mewyuna";
+-    repo = pname;
+-    rev = "7bcc45fb590b37f410e60af893e679eb0729ecb1";
+-    sha256 = "1lgqrwmxdxd1d99rr0akydfwcsbcmz75fkbq9zrl842rksnp5q3r";
++    owner = "Rosettea";
++    repo = "bunnyfetch";
++    rev = "24370338b936bae1ebdefea73e8372ac0b4d2858";
++    sha256 = "09wcffx6ak4djm2lrxq43n27p9qmczng4rf11qpwx3w4w67jvpz9";
+   };
+ 
+   vendorSha256 = "1vv69y0x06kn99lw995sbkb7vgd0yb18flkr2ml8ss7q2yvz37vi";
+@@ -16,11 +16,9 @@ buildGoModule rec {
+   # No upstream tests
+   doCheck = false;
+ 
+-  subPackages = [ "." ];
+-
+   meta = with lib; {
+     description = "Tiny system info fetch utility";
+-    homepage = "https://github.com/Mewyuna/bunnyfetch";
++    homepage = "https://github.com/Rosettea/bunnyfetch";
+     license = licenses.mit;
+     maintainers = with maintainers; [ devins2518 ];
+     platforms = platforms.linux;
