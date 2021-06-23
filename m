@@ -1,34 +1,54 @@
-From: "jlesquembre" <jlesquembre@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Luis_Lafuente?= <jl@lafuente.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.vim-alias: init at 2021-06-23
-Date: Wed, 23 Jun 2021 13:03:26 +0000
-Message-ID: <127899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.vim-alias: init at 2021-06-23
+Date: Wed, 23 Jun 2021 13:03:27 +0000
+Message-ID: <127899.patch.cf496ea5cff0@nixpkgs.nixlore.dev>
+In-Reply-To: <127899@nixpkgs.nixlore.dev>
+References: <127899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127899/commits/cf496ea5cff0129c6375bd3d4e139900298c3ff4
 X-GitHub-Login: jlesquembre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Add https://github.com/Konfekt/vim-alias
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127899
-base-commit: 72dac3d449e238a1b223c8275dcacf8b48e719ab
+ pkgs/misc/vim-plugins/generated.nix    | 12 ++++++++++++
+ pkgs/misc/vim-plugins/vim-plugin-names |  1 +
+ 2 files changed, 13 insertions(+)
+
+diff --git a/pkgs/misc/vim-plugins/generated.nix b/pkgs/misc/vim-plugins/generated.nix
+index 531fc45ac182..9695b8da6f26 100644
+--- a/pkgs/misc/vim-plugins/generated.nix
++++ b/pkgs/misc/vim-plugins/generated.nix
+@@ -5535,6 +5535,18 @@ final: prev:
+     meta.homepage = "https://github.com/vim-airline/vim-airline-themes/";
+   };
+ 
++  vim-alias = buildVimPluginFrom2Nix {
++    pname = "vim-alias";
++    version = "2021-06-23";
++    src = fetchFromGitHub {
++      owner = "Konfekt";
++      repo = "vim-alias";
++      rev = "9d1a86284c223fad488137075867ba1c1bd20599";
++      sha256 = "1fqa39j3ax7cvj7bn33r545zwbplmf4b6n7z5jgqqn8h03hsq7x1";
++    };
++    meta.homepage = "https://github.com/Konfekt/vim-alias/";
++  };
++
+   vim-android = buildVimPluginFrom2Nix {
+     pname = "vim-android";
+     version = "2021-05-28";
+diff --git a/pkgs/misc/vim-plugins/vim-plugin-names b/pkgs/misc/vim-plugins/vim-plugin-names
+index 942d358f0def..4aecb99dc36d 100644
+--- a/pkgs/misc/vim-plugins/vim-plugin-names
++++ b/pkgs/misc/vim-plugins/vim-plugin-names
+@@ -301,6 +301,7 @@ kevinhwang91/rnvimr@main
+ kien/rainbow_parentheses.vim
+ knubie/vim-kitty-navigator
+ konfekt/fastfold
++Konfekt/vim-alias
+ konfekt/vim-DetectSpellLang
+ kosayoda/nvim-lightbulb
+ kristijanhusak/defx-git
