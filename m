@@ -1,34 +1,19 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "caugner" <caugner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.semantics: init
-Date: Wed, 23 Jun 2021 06:18:23 +0000
-Message-ID: <127537.rc656791007@nixpkgs.nixlore.dev>
-In-Reply-To: <127537.patch.404630349f5d@nixpkgs.nixlore.dev>
-References: <127537@nixpkgs.nixlore.dev> <127537.patch.404630349f5d@nixpkgs.nixlore.dev>
+Subject: Re: nextcloud-desktop crashes on startup
+Date: Wed, 23 Jun 2021 06:38:37 +0000
+Message-ID: <127324.c866571238@nixpkgs.nixlore.dev>
+In-Reply-To: <127324@nixpkgs.nixlore.dev>
+References: <127324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127537#discussion_r656791007
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127324#issuecomment-866571238
+X-GitHub-Login: caugner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/semantics/default.nix b/pkgs/development/coq-modules/semantics/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    { case = "8.5"; out = "8.5.0"; }
-> +  ] null;
-> +
-> +  mlPlugin = true;
-> +  extraBuildInputs = (with coq.ocamlPackages; [ num ocamlbuild ]);
-> +
-> +  postPatch = ''
-> +    substituteInPlace Makefile.coq.local --replace "-libs nums" "-use-ocamlfind -package num"
+Are you using more than one display/monitor?
 
-```suggestion
-    for p in Make Makefile.coq.local
-    do
-      substituteInPlace $p --replace "-libs nums" "-use-ocamlfind -package num" || true
-    done
-```
+> Just updated to latest stable ([246502a](https://github.com/NixOS/nixpkgs/commit/246502ae2d5ca9def252abe0ce6363a0f08382a7)), issue still exists.
 
-If you want to fix old versions.
+Does this mean you're running 3.2.2 now?
