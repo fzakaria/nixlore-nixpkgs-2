@@ -1,22 +1,35 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.python-louvain: init at 0.15
-Date: Wed, 23 Jun 2021 11:12:27 +0000
-Message-ID: <127818.c866747348@nixpkgs.nixlore.dev>
-In-Reply-To: <127818@nixpkgs.nixlore.dev>
-References: <127818@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esphome: 1.19.2 -> 1.19.3
+Date: Wed, 23 Jun 2021 11:16:17 +0000
+Message-ID: <127888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127818#issuecomment-866747348
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127888
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+###### Motivation for this change
+https://github.com/esphome/esphome/releases/tag/v1.19.3
+https://github.com/esphome/dashboard/releases/tag/20210622.0
 
-Result of `nixpkgs-review pr 127818` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+###### Things done
 
-2 packages built:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- python38Packages.python-louvain
-- python39Packages.python-louvain
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127888
+base-commit: 439ea54d4dafc27e81908276672d45e13cf85404
