@@ -1,34 +1,66 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pythonPackages.scipy_1_4: drop
-Date: Wed, 23 Jun 2021 14:20:32 +0000
-Message-ID: <127910@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nanovna-saver: use packageOverrides
+Date: Wed, 23 Jun 2021 14:20:33 +0000
+Message-ID: <127910.patch.8df3adc8f83a@nixpkgs.nixlore.dev>
+In-Reply-To: <127910@nixpkgs.nixlore.dev>
+References: <127910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127910
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127910/commits/8df3adc8f83ac4b76d97e1506fb2db95fe2081b8
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-Versioned attributes in python-packages.nix should be avoided.
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127910
-base-commit: 16bedb4e991554666fa6dfbcbaa76ea7dbb8cca9
+ .../electronics/nanovna-saver/default.nix     | 29 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/applications/science/electronics/nanovna-saver/default.nix b/pkgs/applications/science/electronics/nanovna-saver/default.nix
+index 9f959bddf2d2..83100db00c33 100644
+--- a/pkgs/applications/science/electronics/nanovna-saver/default.nix
++++ b/pkgs/applications/science/electronics/nanovna-saver/default.nix
+@@ -1,12 +1,25 @@
+-{ lib, mkDerivationWith, wrapQtAppsHook, python3Packages, fetchFromGitHub
+-, qtbase }:
++{ lib
++, python3
++, fetchFromGitHub
++, wrapQtAppsHook
++}:
+ 
+ let
+-  version = "0.3.8";
++  python = python3.override {
++    packageOverrides = self: super: {
++      scipy = super.scipy.overridePythonAttrs (oldAttrs: rec {
++        version = "1.4.1";
++        src = oldAttrs.src.override {
++          inherit version;
++          sha256 = "0ndw7zyxd2dj37775mc75zm4fcyiipnqxclc45mkpxy8lvrvpqfy";
++        };
++        doCheck = false;
++      });
++    };
++  };
++in python.pkgs.buildPythonApplication rec {
+   pname = "nanovna-saver";
+-
+-in mkDerivationWith python3Packages.buildPythonApplication {
+-  inherit pname version;
++  version = "0.3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "NanoVNA-Saver";
+@@ -17,9 +30,9 @@ in mkDerivationWith python3Packages.buildPythonApplication {
+ 
+   nativeBuildInputs = [ wrapQtAppsHook ];
+ 
+-  propagatedBuildInputs = with python3Packages; [
++  propagatedBuildInputs = with python.pkgs; [
+     cython
+-    scipy_1_4
++    scipy
+     pyqt5
+     pyserial
+     numpy
