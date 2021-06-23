@@ -1,21 +1,17 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vaultwarden: update to 1.21.0, rename from bitwarden_rs
-Date: Wed, 23 Jun 2021 00:31:17 +0000
-Message-ID: <126187.r690104559@nixpkgs.nixlore.dev>
-In-Reply-To: <126187@nixpkgs.nixlore.dev>
-References: <126187@nixpkgs.nixlore.dev>
+Subject: Re: nixos-install fails with getting attributes of path /nix/store/...: No such file or directory
+Date: Wed, 23 Jun 2021 15:06:49 +0000
+Message-ID: <126141.c866919740@nixpkgs.nixlore.dev>
+In-Reply-To: <126141@nixpkgs.nixlore.dev>
+References: <126141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126187#pullrequestreview-690104559
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/126141#issuecomment-866919740
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-LGTM but I would prefer if @msteen, or anyone else familiar with this package & module, to approve if possible before we merge.
-
-If we don't hear anything back in a week or so ping me and we'll go ahead and merge.
-
-Reviewed-by: aanderse <aanderse@users.noreply.github.com>
+https://discourse.nixos.org/t/nixos-21-05-installation-failed-installing-from-an-existing-distro/13627/4
