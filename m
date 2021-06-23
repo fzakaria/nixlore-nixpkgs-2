@@ -1,15 +1,29 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] binutils: apply R_ARM_COPY.patch only when cross-compiling to armv7l
-Date: Wed, 23 Jun 2021 08:36:03 +0000
-Message-ID: <127875.c866644602@nixpkgs.nixlore.dev>
-In-Reply-To: <127875@nixpkgs.nixlore.dev>
-References: <127875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.pyvis: init at 2021-04-29
+Date: Wed, 23 Jun 2021 08:37:22 +0000
+Message-ID: <127811.rc656882189@nixpkgs.nixlore.dev>
+In-Reply-To: <127811.patch.d544b7bc8692@nixpkgs.nixlore.dev>
+References: <127811@nixpkgs.nixlore.dev> <127811.patch.d544b7bc8692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127875#issuecomment-866644602
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127811#discussion_r656882189
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you add some context for this to the commit message so future git archaeologists can see why the change was made?  Thanks!
+> diff --git a/pkgs/development/python-modules/pyvis/default.nix b/pkgs/development/python-modules/pyvis/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +, jinja2
+> +, ipython
+> +, jsonpickle
+> +, numpy }:
+> +
+> +buildPythonPackage rec {
+> +  pname = "pyvis";
+> +  version = "2021-04-29";
+
+```suggestion
+  version = "unstable-2021-04-29";
+```
