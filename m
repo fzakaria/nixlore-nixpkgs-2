@@ -1,15 +1,16 @@
-From: "TredwellGit" <TredwellGit@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: in all packages llvm_latest is set to 11, when 12 is out and in nixpkgs
-Date: Wed, 23 Jun 2021 22:06:02 +0000
-Message-ID: <127957.c867191725@nixpkgs.nixlore.dev>
-In-Reply-To: <127957@nixpkgs.nixlore.dev>
-References: <127957@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_idris2:_0.3.0_=E2=86=92_0.4.0?=
+Date: Wed, 23 Jun 2021 22:21:56 +0000
+Message-ID: <127948.c867198768@nixpkgs.nixlore.dev>
+In-Reply-To: <127948@nixpkgs.nixlore.dev>
+References: <127948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127957#issuecomment-867191725
-X-GitHub-Login: TredwellGit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127948#issuecomment-867198768
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I closed it because it is already merged on staging and staging-next. https://github.com/NixOS/nixpkgs/commit/3045b009def9f9eb7ebaa7620419df9420bf7736
+Added notes to commit message as requested @wchresta:
+![image](https://user-images.githubusercontent.com/303897/123175508-812e6500-d447-11eb-924c-9fd764056655.png)
