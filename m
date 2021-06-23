@@ -1,34 +1,35 @@
-From: "r-rmcgibbo" <r-rmcgibbo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] pyscf: init at 1.7.6
-Date: Wed, 23 Jun 2021 12:25:36 +0000
-Message-ID: <127880.c866790981@nixpkgs.nixlore.dev>
-In-Reply-To: <127880@nixpkgs.nixlore.dev>
-References: <127880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.coqpit: 0.0.9 -> 0.0.10
+Date: Wed, 23 Jun 2021 12:26:34 +0000
+Message-ID: <127896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127880#issuecomment-866790981
-X-GitHub-Login: r-rmcgibbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127896
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127880` at b58bdd8b run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+###### Motivation for this change
+https://github.com/coqui-ai/coqpit/releases/tag/v0.0.10
 
-- python38Packages.pyscf <https://gist.github.com/91a81ef2fbd2ce38e64a2f6d62c62698>
-- python39Packages.pyscf <https://gist.github.com/f98606bfcc604bb9c3039864d39df940>
+###### Things done
 
-  1 suggestion:
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-- warning: no-uri-literals <https://github.com/jtojnar/nixpkgs-hammering/blob/master/explanations/no-uri-literals.md>
-
-URI literals are deprecated.
-Near pkgs/development/python-modules/pyscf/default.nix:38:16:
-```
-   |
-38 |     homepage = https://pyscf.github.io/;
-   |                ^
-```
-Note that build failures [may predate](https://github.com/nix-community/hydra-check) this PR, and could be nondeterministic or hardware dependent.
-Please exercise your independent judgement. Does something look off? Please file an [issue](https://github.com/rmcgibbo/r-rmcgibbo/issues) or reach out on IRC.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127896
+base-commit: 9f810d9abde422e5b4cbcaaf3c481e996ee71bce
