@@ -1,38 +1,22 @@
-From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_ipfs:_0.8.0_=E2=86=92_0.9.0?=
-Date: Wed, 23 Jun 2021 05:59:37 +0000
-Message-ID: <127871.patch.d96ccfaf16c5@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ipfs:_0.8.0_=E2=86=92_0.9.0?=
+Date: Wed, 23 Jun 2021 06:02:51 +0000
+Message-ID: <127871.c866553702@nixpkgs.nixlore.dev>
 In-Reply-To: <127871@nixpkgs.nixlore.dev>
 References: <127871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127871/commits/d96ccfaf16c5454aaa920ff39b38c81bcf104a3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127871#issuecomment-866553702
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/ipfs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Note:
 
-diff --git a/pkgs/applications/networking/ipfs/default.nix b/pkgs/applications/networking/ipfs/default.nix
-index 1b648108e787..e96602a54c53 100644
---- a/pkgs/applications/networking/ipfs/default.nix
-+++ b/pkgs/applications/networking/ipfs/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "ipfs";
--  version = "0.8.0";
-+  version = "0.9.0";
-   rev = "v${version}";
- 
-   # go-ipfs makes changes to it's source tarball that don't match the git source.
-   src = fetchurl {
-     url = "https://github.com/ipfs/go-ipfs/releases/download/${rev}/go-ipfs-source.tar.gz";
--    sha256 = "sha256-uK3+Ekr5AM6mmGmjFSj1Rotm5pbH657BYUlP9B39WEw=";
-+    sha256 = "sha256:1fyffnw1d860w7gwm6ijbgrh68297z5bmvww8yqfshm3xgvcs6bf";
-   };
- 
-   # tarball contains multiple files/directories
+```
+2 packages failed to build:
+python38Packages.ipfshttpclient python39Packages.ipfshttpclient
+```
+
+However they are unsupported on 0.8.0 as well: https://github.com/ipfs-shipyard/py-ipfs-http-client/issues/282
