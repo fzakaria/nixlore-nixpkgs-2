@@ -1,34 +1,38 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.hashicorp.terraform: 2.12.1 -> 2.13.0
-Date: Wed, 23 Jun 2021 21:37:20 +0000
-Message-ID: <127956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.hashicorp.terraform: 2.12.1 -> 2.13.0
+Date: Wed, 23 Jun 2021 21:37:21 +0000
+Message-ID: <127956.patch.c0591a4b6a00@nixpkgs.nixlore.dev>
+In-Reply-To: <127956@nixpkgs.nixlore.dev>
+References: <127956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127956/commits/c0591a4b6a00737d3ff0a75b24ecdfc9d34c97d6
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-
-- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [X] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127956
-base-commit: bf2a9ccb7e102609ff66a241c78f1767b46cfdce
+ pkgs/misc/vscode-extensions/terraform/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/misc/vscode-extensions/terraform/default.nix b/pkgs/misc/vscode-extensions/terraform/default.nix
+index cd6d7b8615c7..658495296bf6 100644
+--- a/pkgs/misc/vscode-extensions/terraform/default.nix
++++ b/pkgs/misc/vscode-extensions/terraform/default.nix
+@@ -3,13 +3,13 @@ vscode-utils.buildVscodeMarketplaceExtension rec {
+   mktplcRef = {
+     name = "terraform";
+     publisher = "hashicorp";
+-    version = "2.12.1";
++    version = "2.13.0";
+   };
+ 
+   vsix = fetchurl {
+     name = "${mktplcRef.publisher}-${mktplcRef.name}.zip";
+     url = "https://github.com/hashicorp/vscode-terraform/releases/download/v${mktplcRef.version}/${mktplcRef.name}-${mktplcRef.version}.vsix";
+-    sha256 = "0mna2agv2g0fw17m2swlzvj5qdqkr074n630x8yibi4ihv6z3l3y";
++    sha256 = "1wc4jl4h3ja4ivynf20yxzwqssi6yd7alvqvcjrkksic98480qcz";
+   };
+ 
+   patches = [ ./fix-terraform-ls.patch ];
