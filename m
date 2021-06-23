@@ -1,24 +1,17 @@
-From: "ElXreno" <ElXreno@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ipfs:_0.8.0_=E2=86=92_0.9.0?=
-Date: Wed, 23 Jun 2021 08:02:30 +0000
-Message-ID: <127871.c866621233@nixpkgs.nixlore.dev>
-In-Reply-To: <127871@nixpkgs.nixlore.dev>
-References: <127871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-21.05] cherrytree: 0.39.4 -> 0.99.37
+Date: Wed, 23 Jun 2021 08:17:43 +0000
+Message-ID: <127714.c866632022@nixpkgs.nixlore.dev>
+In-Reply-To: <127714@nixpkgs.nixlore.dev>
+References: <127714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127871#issuecomment-866621233
-X-GitHub-Login: ElXreno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127714#issuecomment-866632022
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 127871` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Mmh, it sounded like everything worked fine in the port but I see your point. Closing the backport.
 
-  2 packages failed to build:
-
-- python38Packages.ipfshttpclient
-- python39Packages.ipfshttpclient
-
-  1 package built:
-
-- ipfs
+@cicildihar since you asked about a backport, do you know how to use the unstable channel for specific packages?
