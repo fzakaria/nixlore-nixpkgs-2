@@ -1,21 +1,29 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "blaggacao" <blaggacao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/sysctl: dynamic inotify watches or higher defaults
-Date: Wed, 23 Jun 2021 13:46:15 +0000
-Message-ID: <126777.c866850126@nixpkgs.nixlore.dev>
+Date: Wed, 23 Jun 2021 14:29:39 +0000
+Message-ID: <126777.c866888470@nixpkgs.nixlore.dev>
 In-Reply-To: <126777@nixpkgs.nixlore.dev>
 References: <126777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126777#issuecomment-866850126
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/126777#issuecomment-866888470
+X-GitHub-Login: blaggacao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don‘t understand the `max_user_instances` default.
+> Can you maybe elaborate that?
 
-I guess it makes sense for `max_user_watches`. The commit explains that the default value changes with 5.11 so we set that same value for everything below 5.11. Seems reasonable.
+The upstream commit formulation is so intricate that I don't dare to give an approximate interpretation here inline.
 
-For `max_user_instances` we only change the default for everything above 5.12, if I understand `kernelAtLeast` correctly. Why is that?
+https://github.com/torvalds/linux/commit/ac7b79fd190b02e7151bc7d2b9da692f537657f3
 
-It might be just right, but it looks like different cases. So describing them both with "Dynamic since X" confuses me. Can you maybe elaborate that?
+It reads:
+
+> With inotify instances charged to memcg [since 5.12], the admin can simply set max_user_instances to INT_MAX and let the memcg limits of the jobs limit their inotify instances.
+
+---
+
+> everything above 5.12
+
+... and including 5.12.
