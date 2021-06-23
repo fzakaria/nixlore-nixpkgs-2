@@ -1,27 +1,30 @@
-From: "aszlig" <aszlig@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python2Packages.certifi: init at 2019.11.28
-Date: Wed, 23 Jun 2021 02:28:04 +0000
-Message-ID: <127453.rc656713063@nixpkgs.nixlore.dev>
-In-Reply-To: <127453.rc654976234@nixpkgs.nixlore.dev>
-References: <127453@nixpkgs.nixlore.dev> <127453.rc654976234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] coqPackages.semantics: init
+Date: Wed, 23 Jun 2021 06:17:07 +0000
+Message-ID: <127537.rc656790388@nixpkgs.nixlore.dev>
+In-Reply-To: <127537.patch.404630349f5d@nixpkgs.nixlore.dev>
+References: <127537@nixpkgs.nixlore.dev> <127537.patch.404630349f5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127453#discussion_r656713063
-X-GitHub-Login: aszlig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127537#discussion_r656790388
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/certifi/2019.11.28.nix b/pkgs/development/python-modules/certifi/2019.11.28.nix
-> @@ -0,0 +1,29 @@
+> diff --git a/pkgs/development/coq-modules/semantics/default.nix b/pkgs/development/coq-modules/semantics/default.nix
+> @@ -0,0 +1,45 @@
 > [...]
 > +
-> +  meta = with lib; {
-> +    homepage = "https://certifi.io/";
-> +    description = "Python package for providing Mozilla's CA Bundle";
-> +    license = licenses.isc;
-> +    maintainers = with maintainers; [ ]; # NixOps team
-> +    knownVulnerabilities = [
-> +      "Python 2 supported for certifi ended in 2019 and shipping an outdated certificate store carries a non-negligble risk"
+> +  release."8.13.0".sha256 = "sha256-8bDr/Ovl6s8BFaRcHeS5H33/K/pYdeKfSN+krVuKulQ=";
+> +  release."8.11.1".sha256 = "sha256-jTPgcXSNn1G2mMDC7ocFcmqs8svB7Yo1emXP15iuxiU=";
+> +  release."8.9.0".sha256 = "sha256-UBsvzlDEZsZsVkbUI0GbFEhpxnnLCiaqlqDyWVC5I6s=";
+> +  release."8.8.0".sha256 = "sha256-k2nQyNw9KT3wY7bGy8KGILF44sLxkBYqdFpzFE9fgyw=";
+> +  release."8.7.0".sha256 = "sha256-k2nQyNw9KT3wY7bGy8KGILF44sLxkBYqdFpzFE9fgyw=";
+> +  release."8.6.0".sha256 = "sha256-GltkGQ3tJqUPAbdDkqqvKLLhMOap50XvGaCkjshiNdY=";
+> +  release."8.5.0".sha256 = "sha256-sS+kAmC3c4YVPWsFH62AbHALVbUaSeh7DMOS5ACzfLY=";
 
-Hm, what about re-using the bundle from the `cacert` package instead? This would not only solve this issue but also would consolidate the CA bundle to a single location. For example when writing integration tests involving Python software, one usually needs to not only override `cacert` but also `python*Packages.certifi` to inject testing certificates.
+```suggestion
+```
+
+Version 8.5.0 is more broken that the other versions (harder to patch).
