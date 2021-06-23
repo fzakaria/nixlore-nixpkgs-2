@@ -1,19 +1,17 @@
-From: "ryantm" <ryantm@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/doc: convert 21.05 release notes to CommonMark
-Date: Wed, 23 Jun 2021 17:24:11 +0000
-Message-ID: <127734.r690945517@nixpkgs.nixlore.dev>
-In-Reply-To: <127734@nixpkgs.nixlore.dev>
-References: <127734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flip-link: 0.1.3 -> 0.1.4
+Date: Wed, 23 Jun 2021 17:27:57 +0000
+Message-ID: <127908.c867024815@nixpkgs.nixlore.dev>
+In-Reply-To: <127908@nixpkgs.nixlore.dev>
+References: <127908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127734#pullrequestreview-690945517
-X-GitHub-Login: ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127908#issuecomment-867024815
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Whoops, there is already a PR for this at: https://github.com/NixOS/nixpkgs/pull/123962
 
-There's an issue with the indentation of a few code blocks:
-
-![image](https://user-images.githubusercontent.com/4804/123141345-2415bd80-d40d-11eb-9aed-01e309938251.png)
+Closing.
