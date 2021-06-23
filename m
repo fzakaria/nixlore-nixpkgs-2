@@ -1,15 +1,25 @@
-From: "afontaine" <afontaine@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qmk: 0.0.45 -> 0.0.52
-Date: Wed, 23 Jun 2021 14:03:29 +0000
-Message-ID: <127863.c866864421@nixpkgs.nixlore.dev>
-In-Reply-To: <127863@nixpkgs.nixlore.dev>
-References: <127863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pyscf: init at 1.7.6
+Date: Wed, 23 Jun 2021 14:05:09 +0000
+Message-ID: <127880.rc657135766@nixpkgs.nixlore.dev>
+In-Reply-To: <127880.rc657112458@nixpkgs.nixlore.dev>
+References: <127880@nixpkgs.nixlore.dev> <127880.rc657112458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127863#issuecomment-866864421
-X-GitHub-Login: afontaine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127880#discussion_r657135766
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It looks like `pyusb` [patches itself](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/pyusb/default.nix#L17), as does [`hidapi`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/hidapi/default.nix#L28)
+> diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
+> @@ -0,0 +1,41 @@
+> +{ buildPythonPackage, lib, fetchFromGitHub, libcint, libxc, xcfun, blas,
+> +  numpy, scipy, h5py, python3
+> +} :
+> +
+> +buildPythonPackage rec {
+> +  pname = "pyscf";
+> +  version = "1.7.6.post1";
+
+Ok, then let's keep it `1.7.6.post1` to be consistent with PyPi.
