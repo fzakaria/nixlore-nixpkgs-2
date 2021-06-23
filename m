@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "romatthe" <romatthe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sway: Drop rxvt-unicode from the extraPackages default
-Date: Wed, 23 Jun 2021 16:23:12 +0000
-Message-ID: <127927.merged.1624465392@nixpkgs.nixlore.dev>
-In-Reply-To: <127927@nixpkgs.nixlore.dev>
-References: <127927@nixpkgs.nixlore.dev>
+Subject: Re: Shells installed via Nix are not included in `/etc/shells`
+Date: Wed, 23 Jun 2021 16:25:10 +0000
+Message-ID: <127924.c866983752@nixpkgs.nixlore.dev>
+In-Reply-To: <127924@nixpkgs.nixlore.dev>
+References: <127924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127927
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127924#issuecomment-866983752
+X-GitHub-Login: romatthe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 25351c1ec086740cf5a7884a754a9bb5b6f74c14.
+Reading your reply I did just realize that I do have `programs.fish.enable = true;` set via home-manager, and not through the regular NixOS system configuration. Would that make any difference?
