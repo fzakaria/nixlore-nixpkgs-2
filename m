@@ -1,33 +1,70 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] home-assistant: support hisense_aehw4a1 component
-Date: Wed, 23 Jun 2021 13:19:58 +0000
-Message-ID: <127903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python3Packages.pyaehw4a1: init at 0.3.9
+Date: Wed, 23 Jun 2021 13:19:59 +0000
+Message-ID: <127903.patch.aac0961f4d59@nixpkgs.nixlore.dev>
+In-Reply-To: <127903@nixpkgs.nixlore.dev>
+References: <127903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127903/commits/aac0961f4d599e0783c69dc843226373671ac146
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127903
-base-commit: 99a9e3ed165c9f9480976374ba3f31b838d352c4
+ .../python-modules/pyaehw4a1/default.nix      | 31 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyaehw4a1/default.nix
+
+diff --git a/pkgs/development/python-modules/pyaehw4a1/default.nix b/pkgs/development/python-modules/pyaehw4a1/default.nix
+new file mode 100644
+index 000000000000..0aa37cbae1e5
+--- /dev/null
++++ b/pkgs/development/python-modules/pyaehw4a1/default.nix
+@@ -0,0 +1,31 @@
++{ lib
++, buildPythonPackage
++, isPy27
++, fetchFromGitHub
++}:
++
++buildPythonPackage rec {
++  pname = "pyaehw4a1";
++  version = "0.3.9";
++
++  disabled = isPy27;
++
++  src = fetchFromGitHub {
++    owner = "bannhead";
++    repo = "pyaehw4a1";
++    rev = "v${version}";
++    sha256 = "0grs7kiyhzlwqzmw2yxkkglnwjfpimgwxbgp0047rlp3k8md7sjv";
++  };
++
++  # no tests implemented
++  doCheck = false;
++
++  pythonImportsCheck = [ "pyaehw4a1" ];
++
++  meta = with lib; {
++    description = "Python interface for Hisense AEH-W4A1 module";
++    homepage = "https://github.com/bannhead/pyaehw4a1";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7e8624e496da..004c2b21fc06 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5278,6 +5278,8 @@ in {
+ 
+   ppdeep = callPackage ../development/python-modules/ppdeep { };
+ 
++  pyaehw4a1 = callPackage ../development/python-modules/pyaehw4a1 { };
++
+   pyatag = callPackage ../development/python-modules/pyatag { };
+ 
+   pycontrol4 = callPackage ../development/python-modules/pycontrol4 { };
