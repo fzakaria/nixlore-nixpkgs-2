@@ -1,15 +1,29 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] srt: 1.4.2 -> 1.4.3
-Date: Wed, 23 Jun 2021 13:38:47 +0000
-Message-ID: <127890.merged.1624455527@nixpkgs.nixlore.dev>
-In-Reply-To: <127890@nixpkgs.nixlore.dev>
-References: <127890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pyscf: init at 1.7.6
+Date: Wed, 23 Jun 2021 13:39:44 +0000
+Message-ID: <127880.rc657111740@nixpkgs.nixlore.dev>
+In-Reply-To: <127880.patch.02c2cfc53e9a@nixpkgs.nixlore.dev>
+References: <127880@nixpkgs.nixlore.dev> <127880.patch.02c2cfc53e9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127890
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127880#discussion_r657111740
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f0cd1082ffa5af34fe6a067f8dcf42f88aedc36.
+> diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +
+> +  PYSCF_INC_DIR="${libcint}:${libxc}:${xcfun}";
+> +
+> +  doCheck = true;
+> +
+> +  meta = with lib; {
+> +    description = "Python-based simulations of chemistry framework";
+> +    homepage = "https://pyscf.github.io/";
+
+```suggestion
+    homepage = "https://github.com/pyscf/pyscf";
+```
