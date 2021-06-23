@@ -1,15 +1,19 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_idris2:_0.3.0_=E2=86=92_0.4.0?=
-Date: Wed, 23 Jun 2021 23:15:39 +0000
-Message-ID: <127948.c867218719@nixpkgs.nixlore.dev>
-In-Reply-To: <127948@nixpkgs.nixlore.dev>
-References: <127948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] consul: 1.9.7 -> 1.10.0
+Date: Wed, 23 Jun 2021 23:24:44 +0000
+Message-ID: <127894.r691220178@nixpkgs.nixlore.dev>
+In-Reply-To: <127894@nixpkgs.nixlore.dev>
+References: <127894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127948#issuecomment-867218719
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127894#pullrequestreview-691220178
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe a @NixOS/darwin-maintainers could help out, I don't have access to a MacOS computer unu
+Approved.
+
+`nixpkgs-review` happy, macos 10.15 & nixos x86_64. `nixosTests.consul` successful.
+
+Reviewed-by: risicle <risicle@users.noreply.github.com>
