@@ -1,57 +1,33 @@
-From: "eliasp" <eliasp@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kmail, kontact: wrap external executable dependencies
-Date: Wed, 23 Jun 2021 00:04:35 +0000
-Message-ID: <127728.c866415953@nixpkgs.nixlore.dev>
-In-Reply-To: <127728@nixpkgs.nixlore.dev>
-References: <127728@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xserver module: Make user-provided config render after default config
+Date: Wed, 23 Jun 2021 00:15:18 +0000
+Message-ID: <127848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127728#issuecomment-866415953
-X-GitHub-Login: eliasp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127848
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not really sure what's the right thing to do here now - sure, this would fix + circumvent the problem for this specific case, but I ran the following script to get some rough numbers on the usage of `QStandardPaths::findExecutable()` and I feel like we'll see this same problem in a lot other places as well:
-```bash
-for project in ${projects};                   
-do
-mkdir -p ~/tmp/kde/${project}
-pushd ~/tmp/kde/${project}
-curl https://invent.kde.org/groups/${project}/-/children.json\?per_page\=200 | \
-  jq '.[]."relative_path"' -r | \
-  xargs -I{} -n1 git clone --depth 1 https://invent.kde.org{}.git
-popd
-done
-for project in ${projects};     
-do
-echo ${project}": "$(ack -ch 'QStandardPaths::findExecutable' kde/${project});
-done
-```
+###### Motivation for this change
 
-**Results:**
-```
-accessibility: 1
-education: 54
-frameworks: 113
-games: 4
-graphics: 34
-kdevelop: 54
-libraries: 9
-maui: 0
-multimedia: 50
-network: 45
-office: 26
-pim: 53
-plasma: 51
-plasma-mobile: 0
-sdk: 17
-system: 15
-utilities: 39
-```
+Implements https://github.com/NixOS/nixpkgs/pull/127166#issuecomment-864828352, fixing the user's `services.xorg.config` being silently overridden by the NixOS default config.
 
-Are there better solutions, which could be applied upstream as well? I believe a KDE application launching another KDE application using `QStandardPaths::findExecutable()` + `QProcess()` (or the likes) is definitely not the right way to do it and the proper alternative seems to be [`KIO::ApplicationLauncherJob()`](https://api.kde.org/frameworks/kio/html/classKIO_1_1ApplicationLauncherJob.html), as otherwise the child process won't even get a new resource scope (e.g. when systemd user-session support is active) or could be properly tracked as application by the desktop environment.
+###### Things done
 
-When a regular system binary is executed (e.g. K3b executing `lame`), I can't think of an alternative right now.
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [ ] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [x] (Module updates) Added a release notes entry if the change is significant
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
 
-Should we possibly get someone from upstream involved in this discussion or at least try to get one started on *#kde-devel:kde.org*?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127848
+base-commit: 7cbb56ffe0298a6d55233b9ccb857eff3e65509d
