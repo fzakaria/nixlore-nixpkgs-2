@@ -1,30 +1,33 @@
-From: "Sandro" <sandro.jaeckel@gmail.com>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] Update pkgs/development/python-modules/pyscf/default.nix
-Date: Wed, 23 Jun 2021 10:27:10 +0000
-Message-ID: <127880.patch.02c2cfc53e9a@nixpkgs.nixlore.dev>
-In-Reply-To: <127880@nixpkgs.nixlore.dev>
-References: <127880@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taskspooler: init at 1.0
+Date: Wed, 23 Jun 2021 10:38:37 +0000
+Message-ID: <127881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127880/commits/02c2cfc53e9a8a68218e238066394b8f259b1d59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127881
 X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyscf/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+###### Motivation for this change
+Adds the small taskspooler tool. It provides a queue management system for a single node and helps scheduling multiple long running task on a workstation. Especially useful for long running calculations.
 
-diff --git a/pkgs/development/python-modules/pyscf/default.nix b/pkgs/development/python-modules/pyscf/default.nix
-index ca903df3656b..0af38e3f8bea 100644
---- a/pkgs/development/python-modules/pyscf/default.nix
-+++ b/pkgs/development/python-modules/pyscf/default.nix
-@@ -1,6 +1,6 @@
- { buildPythonPackage, lib, fetchFromGitHub, libcint, libxc, xcfun, blas
- , numpy, scipy, h5py
--} :
-+}:
- 
- buildPythonPackage rec {
-   pname = "pyscf";
+###### Things done
+- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [ ] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [ ] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127881
+base-commit: 46113713d4f25579e07b78116a61ab6f178f4153
