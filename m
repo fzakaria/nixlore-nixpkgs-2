@@ -1,28 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ptman" <ptman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] materia-kde-theme: init at 20210612
+Subject: headscale - open source tailscale control server implementation
 Date: Wed, 23 Jun 2021 11:08:04 +0000
-Message-ID: <127873.rc656991037@nixpkgs.nixlore.dev>
-In-Reply-To: <127873.patch.52bc9372bfab@nixpkgs.nixlore.dev>
-References: <127873@nixpkgs.nixlore.dev> <127873.patch.52bc9372bfab@nixpkgs.nixlore.dev>
+Message-ID: <127887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127873#discussion_r656991037
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127887
+X-GitHub-Login: ptman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/data/themes/materia-kde/default.nix b/pkgs/data/themes/materia-kde/default.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +  };
-> +
-> +  makeFlags = [ "PREFIX=$(out)" ];
-> +
-> +  # Make this a fixed-output derivation
-> +  outputHashMode = "recursive";
-> +  outputHashAlgo = "sha256";
-> +  ouputHash = "Xvr2yoIcErt5tCvwonSDN696juc9S9/F/RkAQgrIXOM=";
+**Project description**
+An open source implementation of the Tailscale control server 
 
-```suggestion
-```
+**Metadata**
+
+* homepage URL: https://github.com/juanfont/headscale
+* source URL: https://github.com/juanfont/headscale
+* license: bsd
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/127887
