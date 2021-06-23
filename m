@@ -1,32 +1,90 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: =?utf-8?q?Fabi=C3=A1n_Heredia_Montiel?= <fabianhjr@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_idris2:_0.3.0_=E2=86=92_0.4.0?=
-Date: Wed, 23 Jun 2021 19:15:17 +0000
-Message-ID: <127948@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_idris2:_0.3.0_=E2=86=92_0.4.0?=
+Date: Wed, 23 Jun 2021 19:15:18 +0000
+Message-ID: <127948.patch.c454c6855ee7@nixpkgs.nixlore.dev>
+In-Reply-To: <127948@nixpkgs.nixlore.dev>
+References: <127948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127948/commits/c454c6855ee7fa149e0086a7e8a2ef33f700e932
 X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-###### Things done
-
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [x] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+v0.4.0:
+ - Added gmp as a build dependency
+ - Removed bootstrap-test (test still available and more general)
+ - Renamed bootstrap-build to bootstrap (bootstrap previously did
+   bootstrap-build and bootstrap-test)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127948
-base-commit: 8004e04140b1c8a2cb34768e99c1209b349fc708
+ pkgs/development/compilers/idris2/default.nix | 31 +++++++++++++------
+ 1 file changed, 22 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/compilers/idris2/default.nix b/pkgs/development/compilers/idris2/default.nix
+index ec0d8fe5c727..ac0f3312414e 100644
+--- a/pkgs/development/compilers/idris2/default.nix
++++ b/pkgs/development/compilers/idris2/default.nix
+@@ -1,22 +1,35 @@
+-{ lib, stdenv, fetchFromGitHub, makeWrapper
+-, clang, chez
++{ lib
++, stdenv
++, fetchFromGitHub
++, makeWrapper
++, clang
++, chez
++, gmp
++, zsh
+ }:
+ 
++# NOTICE: An `idris2WithPackages` is available at: https://github.com/claymager/idris2-pkgs
++
+ # Uses scheme to bootstrap the build of idris2
+ stdenv.mkDerivation rec {
+   pname = "idris2";
+-  version = "0.3.0";
++  version = "0.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "idris-lang";
+     repo = "Idris2";
+     rev = "v${version}";
+-    sha256 = "0sa2lpb7n6xqfknwld9rzm4bnb6qcd0ja1n63cnc5v8wdzr8q7kh";
++    sha256 = "105jybjf5s0k6003qzfxchzsfcpsxip180bh3mdmi74d464d0h8g";
+   };
+ 
++  # We do not add any propagatedNativeBuildInputs because we do not want the
++  # executables idris2 produces to depend on the nix-store. As such, it is left
++  # to the user to guarantee chez (or any other codgen dependency) is available
++  # in the path during compilation of programs with idris2.
+   strictDeps = true;
+-  nativeBuildInputs = [ makeWrapper clang chez ];
+-  buildInputs = [ chez ];
++  nativeBuildInputs = [ makeWrapper clang chez ]
++    ++ lib.optional stdenv.isDarwin [ zsh ];
++  buildInputs = [ gmp ];
+ 
+   prePatch = ''
+     patchShebangs --build tests
+@@ -26,9 +39,9 @@ stdenv.mkDerivation rec {
+     ++ lib.optional stdenv.isDarwin "OS=";
+ 
+   # The name of the main executable of pkgs.chez is `scheme`
+-  buildFlags = [ "bootstrap-build" "SCHEME=scheme" ];
++  buildFlags = [ "bootstrap" "SCHEME=scheme" ];
+ 
+-  checkTarget = "bootstrap-test";
++  checkTarget = "test";
+ 
+   # TODO: Move this into its own derivation, such that this can be changed
+   #       without having to recompile idris2 every time.
+@@ -72,7 +85,7 @@ stdenv.mkDerivation rec {
+     description = "A purely functional programming language with first class types";
+     homepage = "https://github.com/idris-lang/Idris2";
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ wchresta ];
++    maintainers = with lib.maintainers; [ fabianhjr wchresta ];
+     inherit (chez.meta) platforms;
+   };
+ }
