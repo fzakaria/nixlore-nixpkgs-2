@@ -1,30 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "primeos" <primeos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: test huisbaasje component
-Date: Wed, 23 Jun 2021 16:58:52 +0000
-Message-ID: <127934.patch.6a50f94d2384@nixpkgs.nixlore.dev>
-In-Reply-To: <127934@nixpkgs.nixlore.dev>
-References: <127934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libva-utils: 2.11.1 -> 2.12.0
+Date: Wed, 23 Jun 2021 17:04:42 +0000
+Message-ID: <127920.merged.1624467882@nixpkgs.nixlore.dev>
+In-Reply-To: <127920@nixpkgs.nixlore.dev>
+References: <127920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127934/commits/6a50f94d238403ee8e02b736e607b07a9152b9aa
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127920
+X-GitHub-Login: primeos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 3752e2c6d74c..0a603f856172 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -459,6 +459,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "http"
-     "huawei_lte"
-     "hue"
-+    "huisbaasje"
-     "humidifier"
-     "hyperion"
-     "ialarm"
+Merged into staging-next as 8f424621d03db5cfaa89819edc4a910bc7d84b13.
