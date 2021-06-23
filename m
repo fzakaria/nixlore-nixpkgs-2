@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] poppler: 21.05.0 -> 21.06.01
-Date: Wed, 23 Jun 2021 11:22:08 +0000
-Message-ID: <127832.r690522557@nixpkgs.nixlore.dev>
-In-Reply-To: <127832@nixpkgs.nixlore.dev>
-References: <127832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scli: 0.6.1 -> 0.6.3
+Date: Wed, 23 Jun 2021 11:24:28 +0000
+Message-ID: <127797.merged.1624447468@nixpkgs.nixlore.dev>
+In-Reply-To: <127797@nixpkgs.nixlore.dev>
+References: <127797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127832#pullrequestreview-690522557
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127797
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as e35ddac464b248870c58aaf34ceb662c798325a6.
