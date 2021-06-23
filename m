@@ -1,15 +1,37 @@
-From: "romatthe" <romatthe@users.noreply.github.com>
+From: "cideM" <cideM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Shells installed via Nix are not included in `/etc/shells`
-Date: Wed, 23 Jun 2021 16:25:10 +0000
-Message-ID: <127924.c866983752@nixpkgs.nixlore.dev>
-In-Reply-To: <127924@nixpkgs.nixlore.dev>
-References: <127924@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.netlify-cli: update esbuild
+Date: Wed, 23 Jun 2021 16:29:44 +0000
+Message-ID: <127930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/127924#issuecomment-866983752
-X-GitHub-Login: romatthe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127930
+X-GitHub-Login: cideM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reading your reply I did just realize that I do have `programs.fish.enable = true;` set via home-manager, and not through the regular NixOS system configuration. Would that make any difference?
+###### Motivation for this change
+
+Netlify CLI moved to a fork of esbuild which now requires a different "src" value in addition to a more recent version
+
+This is in reference to https://github.com/NixOS/nixpkgs/pull/127291 @happysalada
+
+###### Things done
+
+- [ ] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
+- Built on platform(s)
+   - [x] NixOS
+   - [x] macOS
+   - [ ] other Linux distributions
+- [ ] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
+- [x] Tested execution of all binary files (usually in `./result/bin/`)
+- [21.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/127930
+base-commit: 25351c1ec086740cf5a7884a754a9bb5b6f74c14
