@@ -1,30 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <dev@schuetz-co.de>
+From: "ryantm" <ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant: test ign_sismologia component
-Date: Wed, 23 Jun 2021 17:17:05 +0000
-Message-ID: <127937.patch.3cac86ca3cc2@nixpkgs.nixlore.dev>
-In-Reply-To: <127937@nixpkgs.nixlore.dev>
-References: <127937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/doc: convert 21.05 release notes to CommonMark
+Date: Wed, 23 Jun 2021 17:24:11 +0000
+Message-ID: <127734.r690945517@nixpkgs.nixlore.dev>
+In-Reply-To: <127734@nixpkgs.nixlore.dev>
+References: <127734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127937/commits/3cac86ca3cc28bafccd478fbadc7c75040066b12
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127734#pullrequestreview-690945517
+X-GitHub-Login: ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Changes requested.
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 3752e2c6d74c..de85e7435e5e 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -465,6 +465,7 @@ in with py.pkgs; buildPythonApplication rec {
-     "iaqualink"
-     "icloud"
-     "ifttt"
-+    "ign_sismologia"
-     "image"
-     "image_processing"
-     "imap_email_content"
+There's an issue with the indentation of a few code blocks:
+
+![image](https://user-images.githubusercontent.com/4804/123141345-2415bd80-d40d-11eb-9aed-01e309938251.png)
