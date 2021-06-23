@@ -1,33 +1,32 @@
-From: "ajs124" <ajs124@users.noreply.github.com>
+From: "ajs124" <git@ajs124.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mariadb: 10.5.10 -> 10.5.11, mariadb-connector-c: 3.1.12 -> 3.1.13
-Date: Wed, 23 Jun 2021 22:26:00 +0000
-Message-ID: <127958@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mariadb-connector-c: 3.1.12 -> 3.1.13
+Date: Wed, 23 Jun 2021 22:26:01 +0000
+Message-ID: <127958.patch.8cde2b8d3797@nixpkgs.nixlore.dev>
+In-Reply-To: <127958@nixpkgs.nixlore.dev>
+References: <127958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127958/commits/8cde2b8d379789626f5d77b06347c2f8635911de
 X-GitHub-Login: ajs124
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-###### Motivation for this change
-
-
-###### Things done
-- [x] Tested using sandboxing ([nix.useSandbox](https://nixos.org/nixos/manual/options.html#opt-nix.useSandbox) on NixOS, or option `sandbox` in [`nix.conf`](https://nixos.org/nix/manual/#sec-conf-file) on non-NixOS linux)
-- Built on platform(s)
-   - [x] NixOS
-   - [ ] macOS
-   - [ ] other Linux distributions
-- [x] Tested via one or more NixOS test(s) if existing and applicable for the change (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all pkgs that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review wip"`
-- [ ] Tested execution of all binary files (usually in `./result/bin/`)
-- [21.11 Release Notes (or backporting 21.05 Relase notes)](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md#generating-2111-release-notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/.github/CONTRIBUTING.md).
-
+https://mariadb.com/kb/en/mariadb-connector-c-3113-release-notes/
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/127958
-base-commit: efa4262986332eaefaacfc7adcd0326aee71eaf4
+ pkgs/servers/sql/mariadb/connector-c/3_1.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/sql/mariadb/connector-c/3_1.nix b/pkgs/servers/sql/mariadb/connector-c/3_1.nix
+index 477d6113b7a4..40a00313639b 100644
+--- a/pkgs/servers/sql/mariadb/connector-c/3_1.nix
++++ b/pkgs/servers/sql/mariadb/connector-c/3_1.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... } @ args:
+ 
+ callPackage ./. (args // {
+-  version = "3.1.12";
+-  sha256 = "0qzyahr8x9l1xz0l79wz3iahxz7648n1azc5yr7kx0dl113y2nig";
++  version = "3.1.13";
++  sha256 = "0xb8fiissblxb319y5ifqqp86zblwis789ipb753pcb4zpnsaw82";
+ })
