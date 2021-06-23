@@ -1,17 +1,25 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] esphome: 1.19.2 -> 1.19.3
-Date: Wed, 23 Jun 2021 11:37:02 +0000
-Message-ID: <127888.r690535502@nixpkgs.nixlore.dev>
-In-Reply-To: <127888@nixpkgs.nixlore.dev>
-References: <127888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] graalvm: fix graalvm dependencies compilation on darwin
+Date: Wed, 23 Jun 2021 11:38:43 +0000
+Message-ID: <127882.rc657010863@nixpkgs.nixlore.dev>
+In-Reply-To: <127882.patch.b19285d9f6ee@nixpkgs.nixlore.dev>
+References: <127882@nixpkgs.nixlore.dev> <127882.patch.b19285d9f6ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127888#pullrequestreview-690535502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127882#discussion_r657010863
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/misc/clojure-lsp/default.nix b/pkgs/development/tools/misc/clojure-lsp/default.nix
+> @@ -52,7 +62,7 @@ stdenv.mkDerivation rec {
+>      description = "Language Server Protocol (LSP) for Clojure";
+>      homepage = "https://github.com/clojure-lsp/clojure-lsp";
+>      license = licenses.mit;
+> -    maintainers = [ maintainers.ericdallo ];
+> +    maintainers = [ maintainers.ericdallo maintainers.babariviere ];
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+```suggestion
+    maintainers = with maintainers; [ ericdallo babariviere ];
+```
