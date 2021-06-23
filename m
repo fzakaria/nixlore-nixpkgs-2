@@ -1,17 +1,15 @@
-From: "ktor" <ktor@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eclipse-mat: 1.11.0.20201202 -> 1.12.0.20210602
-Date: Wed, 23 Jun 2021 13:20:18 +0000
-Message-ID: <127895.r690643297@nixpkgs.nixlore.dev>
-In-Reply-To: <127895@nixpkgs.nixlore.dev>
-References: <127895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] du-dust: 0.5.4 -> 0.6.0
+Date: Wed, 23 Jun 2021 13:20:37 +0000
+Message-ID: <127891.c866830174@nixpkgs.nixlore.dev>
+In-Reply-To: <127891@nixpkgs.nixlore.dev>
+References: <127891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127895#pullrequestreview-690643297
-X-GitHub-Login: ktor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127891#issuecomment-866830174
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ktor <ktor@users.noreply.github.com>
+@ofborg eval
