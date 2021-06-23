@@ -1,27 +1,15 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "cicildihar" <cicildihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pythonPackages.pyvis: init at 2021-04-29
-Date: Wed, 23 Jun 2021 12:52:52 +0000
-Message-ID: <127811.rc657065361@nixpkgs.nixlore.dev>
-In-Reply-To: <127811.rc656882298@nixpkgs.nixlore.dev>
-References: <127811@nixpkgs.nixlore.dev> <127811.rc656882298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-21.05] cherrytree: 0.39.4 -> 0.99.37
+Date: Wed, 23 Jun 2021 12:55:55 +0000
+Message-ID: <127714.c866810883@nixpkgs.nixlore.dev>
+In-Reply-To: <127714@nixpkgs.nixlore.dev>
+References: <127714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127811#discussion_r657065361
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127714#issuecomment-866810883
+X-GitHub-Login: cicildihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyvis/default.nix b/pkgs/development/python-modules/pyvis/default.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    rev = "4c521302abf9725dcbe7f59962baf85360b2718d";
-> +    sha256 = "sha256-DYbHQpxtSfiLbzmBGclym/ChM0WLBzSEC/3phDTtGY8=";
-> +  };
-> +
-> +  patches = [
-> +    # Remove when https://github.com/WestHealth/pyvis/pull/101 is merged.
-> +    (fetchpatch {
-> +      url = "https://github.com/WestHealth/pyvis/pull/101/commits/158a34de45f970b17ffd746c6e705b89128e2445.patch";
-
-Done.
+@OPNA2608 I guess either I fetch the repository by the commit hash, use an unstable channel, or using flakes? Unfortunately I'm not on flakes right now, so I guess my option is limited to using the fetchGithub/fetchTarball...
