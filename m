@@ -1,21 +1,15 @@
-From: "marcus7070" <marcus7070@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pythonPackages.spyder_3: drop
-Date: Wed, 23 Jun 2021 11:27:37 +0000
-Message-ID: <127846.c866756481@nixpkgs.nixlore.dev>
-In-Reply-To: <127846@nixpkgs.nixlore.dev>
-References: <127846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fluxcd: 0.13.4 -> 0.15.3
+Date: Wed, 23 Jun 2021 11:27:47 +0000
+Message-ID: <127819.merged.1624447667@nixpkgs.nixlore.dev>
+In-Reply-To: <127819@nixpkgs.nixlore.dev>
+References: <127819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127846#issuecomment-866756481
-X-GitHub-Login: marcus7070
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/127819
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changes needed for spyder4 compatibility came from here: https://github.com/CadQuery/CQ-editor/pull/195
-
-That didn't apply cleanly so I wrote that patch myself.
-
-Regarding CQ-editor v0.2, that version replaces pythonocc with OCP, which we don't have in nixpkgs. I do have it in a flake, which I think is the more appropriate place for it: https://github.com/marcus7070/cq-flake
-
-Are you using CQ or is this just housekeeping?
+Merged into master as e2e77dc3f18db4c28d557757d34d3c84ff3f4f4c.
